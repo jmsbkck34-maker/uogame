@@ -4,10 +4,10 @@ namespace Server
 {
   internal static class RuntimeUtility
   {
-    public static bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-    public static bool IsDarwin = RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
-    public static bool IsFreeBSD = RuntimeInformation.IsOSPlatform(OSPlatform.FreeBSD);
-    public static bool IsLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || IsFreeBSD;
-    public static bool Unix = IsDarwin || IsFreeBSD || IsLinux;
+    internal static readonly bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+    internal static readonly bool IsDarwin = RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
+    internal static readonly bool IsFreeBSD = RuntimeInformation.IsOSPlatform(OSPlatform.FreeBSD);
+    internal static readonly bool IsLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || IsFreeBSD;
+    internal static readonly bool IsUnix = IsDarwin || IsFreeBSD || IsLinux;
   }
 }
