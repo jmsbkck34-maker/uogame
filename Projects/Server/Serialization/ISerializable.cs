@@ -13,14 +13,18 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>. *
  *************************************************************************/
 
+using System;
+
 namespace Server
 {
     public interface ISerializable
     {
-        BufferedFileWriter SaveBuffer { get; }
+        BufferWriter SaveBuffer { get; set; }
         int TypeRef { get; }
         Serial Serial { get; }
-        void Serialize();
+        void Serialize(DateTime serializeStart);
+        void Deserialize(IGenericReader reader);
         void Serialize(IGenericWriter writer);
+        void Delete();
     }
 }
