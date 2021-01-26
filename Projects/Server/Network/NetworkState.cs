@@ -29,10 +29,10 @@ namespace Server.Network
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool Pause(ref NetworkState state) =>
-            Interlocked.Exchange(ref state, PauseState)?.Paused != true;
+            Interlocked.CompareExchange(ref state, PauseState, ResumeState) != PauseState;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool Resume(ref NetworkState state) =>
-            Interlocked.Exchange(ref state, ResumeState)?.Paused == true;
+            Interlocked.CompareExchange(ref state, ResumeState, PauseState) != ResumeState;
     }
 }
