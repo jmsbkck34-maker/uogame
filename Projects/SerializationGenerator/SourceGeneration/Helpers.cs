@@ -18,7 +18,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 
-namespace SerializationGenerator
+namespace SourceGeneration
 {
     public static class Helpers
     {

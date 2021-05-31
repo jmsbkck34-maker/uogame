@@ -15,7 +15,7 @@
 
 using System.Text.Json.Serialization;
 
-namespace SerializationGenerator
+namespace SerializableMigration
 {
     public record SerializableProperty
     {
