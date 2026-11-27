@@ -18,16 +18,16 @@ public static class BankHub
 {
     public const string Tag = "ShardHub";
 
-    // Vendors stand still in one row on the open street south of the bank, two tiles apart.
+    // Vendors stand still side by side in one row on the street south of the bank.
     private static readonly string[] _vendors =
     {
         "Mage", "Alchemist", "Herbalist", "Healer", "Provisioner", "Blacksmith", "Weaponsmith", "Armorer", "Bowyer",
         "Tailor", "Tinker", "Carpenter", "Scribe", "AnimalTrainer", "Fisherman", "Jeweler", "Baker", "Butcher"
     };
 
-    private const int RowY = 1706;
-    private const int RowStartX = 1411;
-    private const int RowSpacing = 2;
+    private const int RowY = 1700;
+    private const int RowStartX = 1420;
+    private const int RowSpacing = 1;
 
     // Area the hub occupies, used to find vendors from an earlier build.
     private static readonly Rectangle2D _hubArea = new(new Point2D(1405, 1694), new Point2D(1450, 1712));
