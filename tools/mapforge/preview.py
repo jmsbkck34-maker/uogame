@@ -28,7 +28,8 @@ for y in range(y1, y2 + 1):
     row = []
     for x in range(x1, x2 + 1):
         t = land.get(x, y)[0]
-        c = special.get((x, y)) or ((150, 120, 90) if 0x245 <= t <= 0x250 else (10, 10, 14))
+        is_floor = 0x245 <= t <= 0x250
+        c = (special.get((x, y)) if is_floor else None) or ((150, 120, 90) if is_floor else (10, 10, 14))
         row += list(c) * S
     for _ in range(S):
         rows.append(row)

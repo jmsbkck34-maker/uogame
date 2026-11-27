@@ -36,6 +36,8 @@ class Room:
 
     @property
     def center(self):
+        if hasattr(self, "cx"):
+            return self.cx, self.cy
         return self.x + self.w // 2, self.y + self.h // 2
 
     def overlaps(self, other, margin):
@@ -47,66 +49,96 @@ class Room:
         return {"x": self.x, "y": self.y, "w": self.w, "h": self.h, "cx": cx, "cy": cy}
 
 
-def generate_layout(rng, x0, y0, size, room_count, min_room, max_room, corridor_width):
-    rooms = []
-    attempts = 0
-    while len(rooms) < room_count and attempts < room_count * 200:
-        attempts += 1
-        w = rng.randint(min_room, max_room)
-        h = rng.randint(min_room, max_room)
-        x = rng.randint(x0 + 4, x0 + size - w - 4)
-        y = rng.randint(y0 + 4, y0 + size - h - 4)
-        room = Room(x, y, w, h)
-        if all(not room.overlaps(r, 4) for r in rooms):
-            rooms.append(room)
+def carve_blob(rng, cx, cy, size, floor):
+    """Irregular cavern: a union of overlapping ellipses around (cx, cy). Returns its tiles."""
+    tiles = set()
+    for _ in range(rng.randint(3, 6)):
+        ox = cx + rng.randint(-size // 2, size // 2)
+        oy = cy + rng.randint(-size // 2, size // 2)
+        rx = rng.randint(max(4, size // 3), size)
+        ry = rng.randint(max(4, size // 3), size)
+        for x in range(ox - rx, ox + rx + 1):
+            for y in range(oy - ry, oy + ry + 1):
+                if ((x - ox) / rx) ** 2 + ((y - oy) / ry) ** 2 <= 1.0:
+                    tiles.add((x, y))
+    floor |= tiles
+    return tiles
 
-    # Minimum spanning tree over room centers, plus a few loops so it isn't a pure tree.
-    def dist(a, b):
-        (ax, ay), (bx, by) = a.center, b.center
-        return abs(ax - bx) + abs(ay - by)
+
+def carve_tunnel(rng, a, b, width, floor):
+    """Winding tunnel from a to b: a biased random walk with a round brush."""
+    (x, y), (tx, ty) = a, b
+    r = width // 2
+    steps = 0
+    while (abs(x - tx) > 1 or abs(y - ty) > 1) and steps < 20000:
+        steps += 1
+        if rng.random() < 0.6:
+            if abs(tx - x) > abs(ty - y):
+                x += 1 if tx > x else -1
+            else:
+                y += 1 if ty > y else -1
+        else:
+            dx, dy = rng.choice(((1, 0), (-1, 0), (0, 1), (0, -1)))
+            x += dx
+            y += dy
+        for bx in range(x - r, x + r + 1):
+            for by in range(y - r, y + r + 1):
+                if (bx - x) ** 2 + (by - y) ** 2 <= r * r + 1:
+                    floor.add((bx, by))
+
+
+def generate_layout(rng, x0, y0, size, room_count, min_room, max_room, corridor_width):
+    """Caverns (irregular blobs) connected by winding tunnels. min/max_room are cavern radii."""
+    margin = max_room + 8
+    centers = []
+    attempts = 0
+    while len(centers) < room_count and attempts < room_count * 400:
+        attempts += 1
+        rad = rng.randint(min_room, max_room)
+        cx = rng.randint(x0 + margin, x0 + size - margin)
+        cy = rng.randint(y0 + margin, y0 + size - margin)
+        if all((cx - ox) ** 2 + (cy - oy) ** 2 >= (rad + orad + 4) ** 2 for ox, oy, orad in centers):
+            centers.append((cx, cy, rad))
+
+    def dist(i, j):
+        return abs(centers[i][0] - centers[j][0]) + abs(centers[i][1] - centers[j][1])
 
     connected = {0}
     edges = []
-    while len(connected) < len(rooms):
+    while len(connected) < len(centers):
         best = None
         for i in connected:
-            for j in range(len(rooms)):
-                if j not in connected:
-                    d = dist(rooms[i], rooms[j])
-                    if best is None or d < best[0]:
-                        best = (d, i, j)
-        _, i, j = best
-        edges.append((i, j))
-        connected.add(j)
-
-    for _ in range(max(1, len(rooms) // 4)):
-        i, j = rng.sample(range(len(rooms)), 2)
+            for j in range(len(centers)):
+                if j not in connected and (best is None or dist(i, j) < best[0]):
+                    best = (dist(i, j), i, j)
+        edges.append((best[1], best[2]))
+        connected.add(best[2])
+    for _ in range(max(1, len(centers) // 3)):
+        i, j = rng.sample(range(len(centers)), 2)
         if (i, j) not in edges and (j, i) not in edges:
             edges.append((i, j))
 
     floor = set()
+    rooms = []
     room_tiles = set()
-    for r in rooms:
-        for x in range(r.x, r.x + r.w):
-            for y in range(r.y, r.y + r.h):
-                floor.add((x, y))
-                room_tiles.add((x, y))
+    for cx, cy, rad in centers:
+        tiles = carve_blob(rng, cx, cy, rad, floor)
+        room_tiles |= tiles
+        xs = [t[0] for t in tiles]
+        ys = [t[1] for t in tiles]
+        room = Room(min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+        room.cx, room.cy = cx, cy
+        rooms.append(room)
 
-    half = corridor_width // 2
     for i, j in edges:
-        (ax, ay), (bx, by) = rooms[i].center, rooms[j].center
-        if rng.random() < 0.5:
-            corners = [(ax, ay), (bx, ay), (bx, by)]
-        else:
-            corners = [(ax, ay), (ax, by), (bx, by)]
-        for (sx, sy), (ex, ey) in zip(corners, corners[1:]):
-            for x in range(min(sx, ex) - half, max(sx, ex) + half + 1):
-                for y in range(min(sy, ey) - half, max(sy, ey) + half + 1):
-                    floor.add((x, y))
+        carve_tunnel(rng, centers[i][:2], centers[j][:2], corridor_width, floor)
 
-    # Boss room: the room farthest (by straight distance) from the entrance room.
+    # Keep everything inside the dungeon's square (with a 2-tile void border).
+    floor = {(x, y) for (x, y) in floor if x0 + 2 <= x < x0 + size - 2 and y0 + 2 <= y < y0 + size - 2}
+    room_tiles &= floor
+
     entrance = 0
-    boss = max(range(len(rooms)), key=lambda k: dist(rooms[entrance], rooms[k]))
+    boss = max(range(len(rooms)), key=lambda k: dist(entrance, k))
     return rooms, floor, room_tiles, edges, entrance, boss
 
 
@@ -158,19 +190,31 @@ def main():
         def is_edge(x, y):
             return any((x + dx, y + dy) not in floor for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
 
+        # Braziers (walkable light sources) scattered around each cavern.
         for r in rooms:
-            # Braziers inset in the four corners light each room.
-            for (bx, by) in ((r.x + 1, r.y + 1), (r.x + r.w - 2, r.y + 1), (r.x + 1, r.y + r.h - 2), (r.x + r.w - 2, r.y + r.h - 2)):
-                add_static(bx, by, BRAZIER)
+            cx, cy = r.center
+            for _ in range(4):
+                for _try in range(30):
+                    bx = cx + rng.randint(-r.w // 3, r.w // 3)
+                    by = cy + rng.randint(-r.h // 3, r.h // 3)
+                    if (bx, by) in floor:
+                        add_static(bx, by, BRAZIER)
+                        break
 
-        corridor = floor - room_tiles
-        for (x, y) in room_tiles:
-            if is_edge(x, y) and rng.random() < 0.35:
+        # Rocks frame the cave walls: placed only on void tiles touching the floor, never on it.
+        edge_void = set()
+        for (x, y) in floor:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                p = (x + dx, y + dy)
+                if p not in floor:
+                    edge_void.add(p)
+        for (x, y) in edge_void:
+            if rng.random() < 0.45:
                 add_static(x, y, rng.choice(ROCKS))
-            elif not is_edge(x, y) and rng.random() < 0.01:
-                add_static(x, y, rng.choice(DEBRIS))
-        for (x, y) in corridor:
-            if rng.random() < 0.01:
+
+        # A little walkable rubble on the floor.
+        for (x, y) in floor:
+            if rng.random() < 0.004:
                 add_static(x, y, rng.choice(DEBRIS))
 
         for (bx, by), entries in blocks.items():
