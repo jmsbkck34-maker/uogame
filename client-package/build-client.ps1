@@ -1,0 +1,71 @@
+<#
+  Builds the player download: ClassicUO + Razor Enhanced, preconfigured for this shard.
+  The official Ultima Online game files are NOT included (they can't be redistributed);
+  players install them free from uo.com and Play.cmd finds them.
+
+  Usage (from this folder):
+    .\build-client.ps1                                   # placeholder address
+    .\build-client.ps1 -ServerHost play.myshard.com      # real address
+    .\build-client.ps1 -ServerHost 127.0.0.1 -ShardName "My Shard (local test)"
+#>
+param(
+    [string]$ServerHost = "SERVER.ADDRESS.HERE",
+    [int]$ServerPort = 2593,
+    [string]$ShardName = "My Shard",
+    [string]$ClientVersion = "7.0.108.0"
+)
+
+$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$root      = $PSScriptRoot
+$downloads = Join-Path $root "downloads"
+$template  = Join-Path $root "template"
+$folder    = ($ShardName -replace '[^A-Za-z0-9 _-]', '').Trim()
+$staging   = Join-Path $root "build\$folder"
+$dist      = Join-Path $root "dist"
+
+$cuoZip = Get-ChildItem $downloads -Filter "ClassicUO-win-x64*.zip" | Select-Object -First 1
+$reZip  = Get-ChildItem $downloads -Filter "RazorEnhanced-*.zip" | Sort-Object Name -Descending | Select-Object -First 1
+if (-not $cuoZip -or -not $reZip) { throw "Put ClassicUO-win-x64-release.zip and RazorEnhanced-*.zip in $downloads" }
+
+if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
+New-Item -ItemType Directory -Force $staging, $dist | Out-Null
+
+$cuoDir = Join-Path $staging "ClassicUO"
+[IO.Compression.ZipFile]::ExtractToDirectory($cuoZip.FullName, $cuoDir)
+[IO.Compression.ZipFile]::ExtractToDirectory($reZip.FullName, (Join-Path $cuoDir "RazorEnhanced"))
+
+# Default settings so ClassicUO is also correct when started directly.
+# Play.cmd passes the same values (plus the player's UO folder) on every launch.
+$settings = [ordered]@{
+    username              = ""
+    password              = ""
+    ip                    = $ServerHost
+    port                  = $ServerPort
+    ultimaonlinedirectory = ""
+    clientversion         = $ClientVersion
+    last_server_name      = $ShardName
+    saveaccount           = $true
+    login_music           = $true
+    plugins               = @("./RazorEnhanced/RazorEnhanced.exe")
+}
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+[IO.File]::WriteAllText((Join-Path $cuoDir "settings.json"), ($settings | ConvertTo-Json), $utf8)
+
+function Expand-Template($name) {
+    $text = [IO.File]::ReadAllText((Join-Path $template $name))
+    $text = $text.Replace("__SERVER_HOST__", $ServerHost).Replace("__SERVER_PORT__", "$ServerPort")
+    $text = $text.Replace("__CLIENT_VERSION__", $ClientVersion).Replace("__SHARD_NAME__", $ShardName)
+    # Windows batch files need CRLF line endings.
+    $text = ($text -replace "`r?`n", "`r`n")
+    [IO.File]::WriteAllText((Join-Path $staging $name), $text, (New-Object System.Text.ASCIIEncoding))
+}
+Expand-Template "Play.cmd"
+Expand-Template "README.txt"
+
+$zipPath = Join-Path $dist "$folder-Client.zip"
+if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+[IO.Compression.ZipFile]::CreateFromDirectory($staging, $zipPath, [IO.Compression.CompressionLevel]::Optimal, $true)
+
+"Built $zipPath ($([math]::Round((Get-Item $zipPath).Length / 1MB, 1)) MB) for $ServerHost`:$ServerPort"

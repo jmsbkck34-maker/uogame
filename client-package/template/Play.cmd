@@ -1,0 +1,38 @@
+@echo off
+setlocal EnableExtensions
+title __SHARD_NAME__
+set "HERE=%~dp0"
+set "UODIR="
+
+rem 1) A custom location written in uo-path.txt always wins.
+if exist "%HERE%uo-path.txt" set /p UODIR=<"%HERE%uo-path.txt"
+
+rem 2) The official Classic Client installer records its folder in the registry.
+if not defined UODIR (
+  for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\WOW6432Node\Electronic Arts\EA Games\Ultima Online Classic" /v InstallDir 2^>nul ^| find /i "InstallDir"') do set "UODIR=%%B"
+)
+
+rem 3) Default install folder.
+if not defined UODIR if exist "%ProgramFiles(x86)%\Electronic Arts\Ultima Online Classic\tiledata.mul" set "UODIR=%ProgramFiles(x86)%\Electronic Arts\Ultima Online Classic"
+
+if not defined UODIR goto :nouo
+if not exist "%UODIR%\tiledata.mul" goto :nouo
+
+start "" "%HERE%ClassicUO\ClassicUO.exe" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "./RazorEnhanced/RazorEnhanced.exe" -last_server_name "__SHARD_NAME__"
+exit /b 0
+
+:nouo
+echo.
+echo  Ultima Online game files were not found.
+echo.
+echo  1. Install the free "Ultima Online Classic Client" from uo.com
+echo     (the page will open now). You do not need an EA subscription.
+echo  2. Run Play.cmd again.
+echo.
+echo  Installed it somewhere else? Put the folder path on one line in
+echo  uo-path.txt next to Play.cmd, for example:
+echo     D:\Games\Ultima Online Classic
+echo.
+start "" "https://uo.com/client-download/"
+pause
+exit /b 1

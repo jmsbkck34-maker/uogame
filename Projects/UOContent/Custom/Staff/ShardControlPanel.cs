@@ -84,7 +84,9 @@ public class ShardControlGump : DynamicGump
         ResetSkills,
         Save,
         CreateWorld,
-        WBB
+        WBB,
+        Teleport,
+        CommandBar
     }
 
     private readonly PlayerMobile _pm;
@@ -98,8 +100,8 @@ public class ShardControlGump : DynamicGump
         var playerMode = _pm.AccessLevel == AccessLevel.Player;
 
         builder.AddPage();
-        builder.AddBackground(0, 0, 520, 520, 9270);
-        builder.AddAlphaRegion(10, 10, 500, 500);
+        builder.AddBackground(0, 0, 520, 570, 9270);
+        builder.AddAlphaRegion(10, 10, 500, 550);
         builder.AddHtml(20, 18, 480, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Shard Control Panel</BIG></CENTER></BASEFONT>");
 
         var mode = playerMode ? "<BASEFONT COLOR=#66FF66>PLAYER</BASEFONT>" : "<BASEFONT COLOR=#FF6666>OWNER</BASEFONT>";
@@ -127,7 +129,8 @@ public class ShardControlGump : DynamicGump
 
         Header(ref builder, ref y, "World");
         Pair(ref builder, ref y, Btn.Save, "Save world", Btn.CreateWorld, "Build world (doors, spawns...)");
-        Row(ref builder, ref y, Btn.WBB, "Go to West Britain bank (no-gain zone)");
+        Pair(ref builder, ref y, Btn.Teleport, "Teleport to any location", Btn.WBB, "West Britain bank (no-gain)");
+        Row(ref builder, ref y, Btn.CommandBar, "Show the command bar ([cmdbar)");
 
         var skills = HouseRequirements.GetAccountSkillPoints(_pm);
         var played = HouseRequirements.GetAccountGameTime(_pm);
@@ -296,6 +299,17 @@ public class ShardControlGump : DynamicGump
                     }
 
                     _pm.SendMessage(0x3F, "World build finished. Type [save to keep it.");
+                    break;
+                }
+            case Btn.Teleport:
+                {
+                    reopen = false;
+                    _pm.SendGump(new ShardTeleportGump(_pm));
+                    break;
+                }
+            case Btn.CommandBar:
+                {
+                    _pm.SendGump(new ShardCommandBar(_pm));
                     break;
                 }
             case Btn.WBB:
