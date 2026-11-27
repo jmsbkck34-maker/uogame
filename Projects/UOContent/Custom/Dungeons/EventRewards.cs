@@ -24,6 +24,8 @@ public static class EventRewards
     private static int PowerScrollChance => ServerConfiguration.GetSetting("shard.eventDungeons.powerScrollChancePercent", 40);
     private static int StatScrollChance => ServerConfiguration.GetSetting("shard.eventDungeons.statScrollChancePercent", 15);
     private static int CosmeticChance => ServerConfiguration.GetSetting("shard.eventDungeons.cosmeticChancePercent", 35);
+    private static int BrightSigilChance => ServerConfiguration.GetSetting("shard.eventDungeons.brightSigilChancePercent", 30);
+    private static int RadiantSigilChance => ServerConfiguration.GetSetting("shard.eventDungeons.radiantSigilChancePercent", 15);
 
     public static void Give(ShardDungeons.DungeonInfo dungeon, List<DamageStore> rights)
     {
@@ -69,6 +71,20 @@ public static class EventRewards
             if (Utility.Random(100) < StatScrollChance)
             {
                 Deliver(pm, new StatCapScroll(Utility.RandomBool() ? 230 : 235), "a stat cap scroll");
+            }
+
+            // Talisman sigils: bright for the winners, sometimes radiant for the top damager
+            var prefer = (pm.Talisman as Talismans.AscendantTalisman)?.Kind;
+            if (Utility.Random(100) < BrightSigilChance)
+            {
+                var sigil = Talismans.SigilStone.CreateRandom(Talismans.SigilQuality.Bright, prefer);
+                Deliver(pm, sigil, sigil.DefaultName);
+            }
+
+            if (pm == top && Utility.Random(100) < RadiantSigilChance)
+            {
+                var sigil = Talismans.SigilStone.CreateRandom(Talismans.SigilQuality.Radiant, prefer);
+                Deliver(pm, sigil, sigil.DefaultName);
             }
 
             Achievements.ShardAchievements.Add(pm, Achievements.AchievementCounter.BossKills);

@@ -1,0 +1,48 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Talismans.AscendantTalisman",
+  "properties": [
+    {
+      "name": "Kind",
+      "type": "Server.Custom.Talismans.TalismanKind",
+      "rule": "EnumMigrationRule"
+    },
+    {
+      "name": "TalismanLevel",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "Experience",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "BoundTo",
+      "type": "Server.Mobile",
+      "rule": "SerializableInterfaceMigrationRule"
+    },
+    {
+      "name": "SigilData",
+      "type": "string",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "AttunedAt",
+      "type": "System.DateTime",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

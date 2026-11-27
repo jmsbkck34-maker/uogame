@@ -1858,6 +1858,9 @@ public abstract partial class BaseWeapon
             percentageBonus += talisman.Killer.DamageBonus(defender);
         }
 
+        // Shard custom: Ascendant talisman weapon damage
+        percentageBonus += Server.Custom.Talismans.TalismanSystem.WeaponDamageBonus(attacker, defender, this);
+
         percentageBonus = Math.Min(percentageBonus, 300);
 
         damage = AOS.Scale(damage, 100 + percentageBonus);
@@ -2005,6 +2008,9 @@ public abstract partial class BaseWeapon
             false,
             this is BaseRanged
         );
+
+        // Shard custom: Ascendant talisman experience and on-hit sigils
+        Server.Custom.Talismans.TalismanSystem.OnWeaponHit(attacker, defender, this, damageGiven);
 
         if (damageGiven > 0)
         {

@@ -648,6 +648,9 @@ namespace Server.Spells
 
             scalar -= (double)lmc / 100;
 
+            // Shard custom: Ascendant talisman mana cost reduction
+            scalar -= Server.Custom.Talismans.TalismanSystem.ManaCostReduction(Caster);
+
             return (int)(mana * scalar);
         }
 

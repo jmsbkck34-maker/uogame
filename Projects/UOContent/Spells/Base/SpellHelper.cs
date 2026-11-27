@@ -912,6 +912,9 @@ namespace Server.Spells
 
         public static void Damage(Spell spell, TimeSpan delay, Mobile target, Mobile from, double damage)
         {
+            // Shard custom: Ascendant talisman spell damage (this overload's timer applies damage directly)
+            damage = Server.Custom.Talismans.TalismanSystem.ModifySpellDamage(from ?? spell?.Caster, target, damage);
+
             var damageGiven = (int)damage;
 
             if (delay == TimeSpan.Zero)
@@ -984,6 +987,9 @@ namespace Server.Spells
 
             if (delay == TimeSpan.Zero)
             {
+                // Shard custom: Ascendant talisman spell damage (delayed hits come back here with no delay)
+                dmg = (int)Server.Custom.Talismans.TalismanSystem.ModifySpellDamage(from ?? spell?.Caster, target, dmg);
+
                 var bcFrom = from as BaseCreature;
                 var bcTarget = target as BaseCreature;
                 bcFrom?.AlterSpellDamageTo(target, ref dmg);

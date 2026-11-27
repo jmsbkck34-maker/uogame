@@ -1,0 +1,185 @@
+using System;
+
+namespace Server.Custom.Talismans;
+
+/// <summary>Shard custom: the five Ascendant talismans, one per playstyle.</summary>
+public enum TalismanKind
+{
+    Archmage, // spell casters
+    Bulwark,  // tanks (melee, takes less damage)
+    Warlord,  // melee damage
+    Hunter,   // archery
+    Shadow    // fencing and daggers
+}
+
+/// <summary>Shard custom: every sigil (ability) a talisman can hold. Values are saved: append only.</summary>
+public enum SigilKind
+{
+    // Archmage
+    ArcLightning,
+    Overcharge,
+    Siphon,
+    Clarity,
+    ManaShield,
+
+    // Bulwark
+    Thornhide,
+    SecondWind,
+    Antivenom,
+    ShieldSlam,
+    Bloodleech,
+
+    // Warlord
+    Flurry,
+    Rend,
+    Cleave,
+    BattleCry,
+    Bloodlust,
+
+    // Hunter
+    PiercingShot,
+    Hamstring,
+    ArrowStorm,
+    Scavenger,
+    MarkedPrey,
+
+    // Shadow
+    ExploitWeakness,
+    VenomEdge,
+    GuttingStrike,
+    SmokeVeil,
+    Evasion
+}
+
+public enum SigilQuality
+{
+    Faint,  // raises the sigil's level cap by 1, up to 5
+    Bright, // raises it by 2, up to 10
+    Radiant // raises it by 1, from 10 up to 15
+}
+
+public record TalismanInfo(TalismanKind Kind, string Name, int ItemId, int Hue, string Style, string Bonus);
+
+public record SigilInfo(SigilKind Kind, TalismanKind Talisman, string Name, bool Active, string Description);
+
+public static class TalismanDefs
+{
+    public const int MaxLevel = 10;
+    public const int MaxSigilLevel = 15;
+    public const int MaxActiveSigils = 4;
+
+    public static readonly TalismanInfo[] Talismans =
+    {
+        new(TalismanKind.Archmage, "Talisman of the Archmage", 0x2F58, 0x4F2, "Spell casters",
+            "+4% spell damage and -2% mana cost per level. Experience from spell damage; armor slows it."),
+        new(TalismanKind.Bulwark, "Bulwark Talisman", 0x2F59, 0x3B2, "Tanks",
+            "-3% damage taken from creatures per level. Experience from melee damage."),
+        new(TalismanKind.Warlord, "Warlord's Talisman", 0x2F5A, 0x21, "Melee fighters",
+            "+4% melee damage per level. Experience from melee damage."),
+        new(TalismanKind.Hunter, "Hunter's Talisman", 0x2F5B, 0x59B, "Archers",
+            "+4% bow and crossbow damage per level. Experience from archery damage."),
+        new(TalismanKind.Shadow, "Shadow Talisman", 0x2F58, 0x455, "Fencers and dagger fighters",
+            "+5% fencing and dagger damage per level. Experience from fencing and dagger damage.")
+    };
+
+    public static readonly SigilInfo[] Sigils =
+    {
+        new(SigilKind.ArcLightning, TalismanKind.Archmage, "Arc Lightning", false,
+            "Spell damage can arc to nearby creatures for part of the damage. More targets with levels."),
+        new(SigilKind.Overcharge, TalismanKind.Archmage, "Overcharge", false,
+            "Your next damaging spell after the cooldown hits harder."),
+        new(SigilKind.Siphon, TalismanKind.Archmage, "Siphon", false,
+            "Spell damage can return part of the damage as mana."),
+        new(SigilKind.Clarity, TalismanKind.Archmage, "Clarity", true,
+            "Use: spells cost much less mana for 15 seconds."),
+        new(SigilKind.ManaShield, TalismanKind.Archmage, "Mana Shield", true,
+            "Use: for 20 seconds, half of creature damage is paid with mana instead of hits."),
+
+        new(SigilKind.Thornhide, TalismanKind.Bulwark, "Thornhide", false,
+            "Creatures that strike you can take part of the damage back."),
+        new(SigilKind.SecondWind, TalismanKind.Bulwark, "Second Wind", false,
+            "Below 35% hits, you recover a burst of health."),
+        new(SigilKind.Antivenom, TalismanKind.Bulwark, "Antivenom", false,
+            "While poisoned, taking damage can cure the poison."),
+        new(SigilKind.ShieldSlam, TalismanKind.Bulwark, "Shield Slam", false,
+            "With a shield equipped, your melee hits can stun the creature."),
+        new(SigilKind.Bloodleech, TalismanKind.Bulwark, "Bloodleech", false,
+            "When hurt, you can drain health from creatures around you."),
+
+        new(SigilKind.Flurry, TalismanKind.Warlord, "Flurry", false,
+            "Melee hits can strike a second time at once."),
+        new(SigilKind.Rend, TalismanKind.Warlord, "Rend", false,
+            "Melee hits can open a bleeding wound."),
+        new(SigilKind.Cleave, TalismanKind.Warlord, "Cleave", false,
+            "Melee hits can also strike other creatures next to you."),
+        new(SigilKind.BattleCry, TalismanKind.Warlord, "Battle Cry", true,
+            "Use: restores your stamina and raises dexterity for 20 seconds."),
+        new(SigilKind.Bloodlust, TalismanKind.Warlord, "Bloodlust", false,
+            "Melee hits can heal you for part of the damage."),
+
+        new(SigilKind.PiercingShot, TalismanKind.Hunter, "Piercing Shot", true,
+            "Use: a shot that hits every creature in a line toward your target."),
+        new(SigilKind.Hamstring, TalismanKind.Hunter, "Hamstring", false,
+            "Archery hits can pin a creature in place (not champions or bosses)."),
+        new(SigilKind.ArrowStorm, TalismanKind.Hunter, "Arrow Storm", true,
+            "Use: four volleys rain down on creatures around your target."),
+        new(SigilKind.Scavenger, TalismanKind.Hunter, "Scavenger", false,
+            "When a creature you shot dies, nearby arrows and bolts return to your pack."),
+        new(SigilKind.MarkedPrey, TalismanKind.Hunter, "Marked Prey", false,
+            "Your first shot marks a creature: your shots deal more damage to it for 10 seconds."),
+
+        new(SigilKind.ExploitWeakness, TalismanKind.Shadow, "Exploit Weakness", false,
+            "More damage against creatures below half health."),
+        new(SigilKind.VenomEdge, TalismanKind.Shadow, "Venom Edge", false,
+            "More damage against poisoned creatures."),
+        new(SigilKind.GuttingStrike, TalismanKind.Shadow, "Gutting Strike", false,
+            "Hits can open a deep bleeding wound."),
+        new(SigilKind.SmokeVeil, TalismanKind.Shadow, "Smoke Veil", true,
+            "Use: vanish into hiding at once."),
+        new(SigilKind.Evasion, TalismanKind.Shadow, "Evasion", false,
+            "Creature hits can glance off you for less damage.")
+    };
+
+    public static TalismanInfo Get(TalismanKind kind) => Talismans[(int)kind];
+
+    public static SigilInfo Get(SigilKind kind) => Sigils[(int)kind];
+
+    /// <summary>Talisman experience needed to go from a level to the next (level 0 = not yet level 1).</summary>
+    public static int ExperienceToNext(int level) =>
+        level >= MaxLevel ? 0 : (int)(6000 * Math.Pow(level + 1, 1.35));
+
+    /// <summary>Sigil uses needed to go from a level to the next.</summary>
+    public static int SigilUsesToNext(int level) =>
+        level >= MaxSigilLevel ? 0 : (int)Math.Round(6 * Math.Pow(level + 1, 1.45));
+
+    /// <summary>Talisman levels at which the 1st, 2nd, 3rd and 4th active sigil slots open.</summary>
+    public static readonly int[] SlotLevels = { 1, 3, 6, 9 };
+
+    public static int OpenSlots(int talismanLevel)
+    {
+        var slots = 0;
+        foreach (var l in SlotLevels)
+        {
+            if (talismanLevel >= l)
+            {
+                slots++;
+            }
+        }
+
+        return slots;
+    }
+
+    public static string QualityName(SigilQuality q) => q switch
+    {
+        SigilQuality.Faint   => "faint",
+        SigilQuality.Bright  => "bright",
+        _                    => "radiant"
+    };
+
+    public static int QualityHue(SigilQuality q) => q switch
+    {
+        SigilQuality.Faint  => 0x3B2,
+        SigilQuality.Bright => 0x501,
+        _                   => 0x8A5
+    };
+}

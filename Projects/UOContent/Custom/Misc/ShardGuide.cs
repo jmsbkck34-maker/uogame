@@ -37,6 +37,19 @@ public static class ShardGuide
             "Champion spawns work as on Publish 16 Felucca: clear the waves around the altar to raise the " +
             "champion, and its killers can win <B>power scrolls</B> (110 to 120). Event dungeon masters also " +
             "drop power scrolls, stat cap scrolls and the shard-only <B>Ascendant</B> 125 scroll."),
+        new("Ascendant talismans",
+            "Visit the <B>Talisman Shrine</B> at the West Britain Bank. Complete the <B>Trial of Might</B> (slay 150 " +
+            "creatures with 400+ hit points) to claim a talisman for free, or buy one. Five kinds: <B>Archmage</B> " +
+            "(spells), <B>Bulwark</B> (tank), <B>Warlord</B> (melee), <B>Hunter</B> (archery) and <B>Shadow</B> " +
+            "(fencing and daggers).<BR><BR>" +
+            "Wear it in your talisman slot. After 10 minutes of attuning (or a 5,000 gold tribute) it gives its bonus " +
+            "and gains experience from the damage you deal with its style, up to level 10.<BR><BR>" +
+            "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event " +
+            "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
+            "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +
+            "the cap to 5, bright to 10, radiant to 15. Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
+            "<B>[talisman</B> opens your talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
+            "Razor hotkeys). Talismans never work against players, and fighting a player makes them attune again."),
         new("Bosses and adventures",
             "<B>Boss altars:</B> monsters in dungeons drop summoning crystals; offer enough at an altar to summon " +
             "its boss.<BR><BR><B>Kill totems:</B> slay creatures near a totem and its boss appears after enough " +
@@ -94,6 +107,8 @@ public static class ShardGuide
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +
             "<B>[title</B> choose a title<BR><B>[mail</B> send an item to a player's bank<BR>" +
+            "<B>[talisman</B> your talisman<BR><B>[sigil 1-4</B> use a talisman sigil<BR>" +
+            "<B>[fusesigils</B> fuse six identical sigils<BR>" +
             "<B>[statloss</B> your murder penalty")
     };
 

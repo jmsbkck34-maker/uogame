@@ -1,0 +1,16 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Talismans.SigilStone",
+  "properties": [
+    {
+      "name": "Sigil",
+      "type": "Server.Custom.Talismans.SigilKind",
+      "rule": "EnumMigrationRule"
+    },
+    {
+      "name": "Quality",
+      "type": "Server.Custom.Talismans.SigilQuality",
+      "rule": "EnumMigrationRule"
+    }
+  ]
+}

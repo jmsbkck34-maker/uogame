@@ -2749,9 +2749,15 @@ namespace Server.Mobiles
                     hasBloodOath = true;
                     damageBonus += 0.2;
                 }
+
+                // Shard custom: Ascendant talisman damage reduction (creatures only)
+                damageBonus -= Server.Custom.Talismans.TalismanSystem.IncomingDamageReduction(this, from, amount);
             }
 
             base.Damage((int)(amount * damageBonus), from, informMount);
+
+            // Shard custom: Ascendant talisman defensive sigils
+            Server.Custom.Talismans.TalismanSystem.OnPlayerDamaged(this, from, amount);
 
             // If the blood oath caster will die then damage is not reflected back to the attacker
             if (hasBloodOath && Alive && !Deleted && !IsDeadBondedPet)

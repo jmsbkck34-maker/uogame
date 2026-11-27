@@ -76,6 +76,7 @@ public static class ShardDeathEvents
         Invasions.Invasions.OnCreatureDeath(bc, rights);
         Events.DungeonAdventures.OnCreatureDeath(bc, rights);
         Dungeons.EventDungeons.OnCreatureDeath(bc, top, rights);
+        Talismans.TalismanSystem.OnCreatureDeath(bc, top, rights);
     }
 
     private static PlayerMobile GetTopPlayer(BaseCreature bc, List<DamageStore> rights)
