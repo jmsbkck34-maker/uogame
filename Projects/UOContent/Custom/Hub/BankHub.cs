@@ -1,0 +1,291 @@
+using System;
+using System.Collections.Generic;
+using ModernUO.Serialization;
+using Server.Engines.Spawners;
+using Server.Gumps;
+using Server.Items;
+using Server.Mobiles;
+using Server.Network;
+
+namespace Server.Custom.Hub;
+
+/// <summary>
+/// Shard custom: the West Britain Bank hub. [BuildHub places a row of vendor NPCs (on 1-mobile
+/// spawners so they come back if killed or deleted) and a free supply shelf outside the bank.
+/// Running it again replaces what it placed before.
+/// </summary>
+public static class BankHub
+{
+    public const string Tag = "ShardHub";
+
+    // Vendors stand in a row on the street south of the bank (y 1700), clear of the door path.
+    private static readonly (string Type, int X, int Y)[] _vendors =
+    {
+        ("Mage", 1416, 1700),
+        ("Alchemist", 1419, 1700),
+        ("Herbalist", 1422, 1700),
+        ("Healer", 1425, 1700),
+        ("Provisioner", 1428, 1700),
+        ("Blacksmith", 1431, 1700),
+        ("Weaponsmith", 1434, 1700),
+        ("Armorer", 1437, 1703),
+        ("Bowyer", 1440, 1700),
+        ("Tailor", 1443, 1700),
+        ("Tinker", 1416, 1704),
+        ("Carpenter", 1419, 1704),
+        ("Scribe", 1422, 1704),
+        ("AnimalTrainer", 1428, 1704),
+        ("Fisherman", 1431, 1704),
+        ("Jeweler", 1434, 1704),
+        ("Baker", 1440, 1704),
+        ("Butcher", 1443, 1704)
+    };
+
+    private static readonly Point3D _shelfSpot = new(1443, 1695, 0);
+
+    public static void Initialize()
+    {
+        CommandSystem.Register("BuildHub", AccessLevel.Developer, e => Build(e.Mobile));
+    }
+
+    public static void Build(Mobile from)
+    {
+        var old = new List<Item>();
+        foreach (var item in World.Items.Values)
+        {
+            if (item is SupplyShelf || item.Name?.StartsWith(Tag, StringComparison.Ordinal) == true)
+            {
+                old.Add(item);
+            }
+        }
+
+        foreach (var item in old)
+        {
+            if (item is BaseSpawner spawner)
+            {
+                spawner.RemoveSpawns();
+            }
+
+            item.Delete();
+        }
+
+        var map = Map.Felucca;
+        var placed = 0;
+        foreach (var (type, x, y) in _vendors)
+        {
+            var spot = FindSpot(map, new Point3D(x, y, 0), 2);
+            var bounds = new Rectangle3D(new Point3D(spot.X - 1, spot.Y - 1, spot.Z - 5), new Point3D(spot.X + 2, spot.Y + 2, spot.Z + 15));
+            var spawner = new Spawner(1, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(2), 0, bounds, type)
+            {
+                Name = $"{Tag}: {type}"
+            };
+            spawner.MoveToWorld(spot, map);
+            spawner.Respawn();
+            placed++;
+        }
+
+        new SupplyShelf().MoveToWorld(FindSpot(map, _shelfSpot, 2), map);
+        from.SendMessage(0x3F, $"West Britain Bank hub built: {placed} vendors and a supply shelf. Type [save to keep it.");
+    }
+
+    private static Point3D FindSpot(Map map, Point3D p, int range)
+    {
+        for (var r = 0; r <= range; r++)
+        {
+            for (var dx = -r; dx <= r; dx++)
+            {
+                for (var dy = -r; dy <= r; dy++)
+                {
+                    var x = p.X + dx;
+                    var y = p.Y + dy;
+                    var z = map.GetAverageZ(x, y);
+                    if (map.CanSpawnMobile(x, y, z))
+                    {
+                        return new Point3D(x, y, z);
+                    }
+                }
+            }
+        }
+
+        return p;
+    }
+}
+
+/// <summary>
+/// Shard custom: a free supply shelf. Each character can take each kit once per cooldown.
+/// Staff place it with [add SupplyShelf (or [BuildHub).
+/// </summary>
+[SerializationGenerator(0)]
+public partial class SupplyShelf : Item
+{
+    public record Kit(string Name, string Description, Func<Item[]> Make);
+
+    public static readonly Kit[] Kits =
+    {
+        new("Reagents", "50 of each mage reagent", () => new Item[]
+        {
+            new BlackPearl(50), new Bloodmoss(50), new Garlic(50), new Ginseng(50),
+            new MandrakeRoot(50), new Nightshade(50), new SulfurousAsh(50), new SpidersSilk(50)
+        }),
+        new("Healing", "100 bandages, 5 greater heal and 5 greater cure potions", () => new Item[]
+        {
+            new Bandage(100), Stack<GreaterHealPotion>(5), Stack<GreaterCurePotion>(5), Stack<RefreshPotion>(5)
+        }),
+        new("Archery", "200 arrows and 200 bolts", () => new Item[] { new Arrow(200), new Bolt(200) }),
+        new("Gathering tools", "pickaxe, shovel, hatchet, fishing pole", () => new Item[]
+        {
+            new Pickaxe(), new Shovel(), new Hatchet(), new FishingPole()
+        }),
+        new("Crafting tools", "smith hammer, tinker tools, sewing kit, scissors", () => new Item[]
+        {
+            new SmithHammer(), new TinkerTools(), new SewingKit(), new Scissors()
+        }),
+        new("Travel", "10 blank recall runes and a spellbook", () => new Item[]
+        {
+            Stack<RecallRune>(10), new Spellbook()
+        }),
+        new("Food", "10 bread loaves and 10 cooked birds", () => new Item[] { new BreadLoaf(10), new CookedBird(10) })
+    };
+
+    private static Item Stack<T>(int count) where T : Item, new()
+    {
+        var bag = new Bag { Name = $"a bag of {count} {typeof(T).Name}" };
+        for (var i = 0; i < count; i++)
+        {
+            bag.DropItem(new T());
+        }
+
+        return bag;
+    }
+
+    public static TimeSpan Cooldown => ServerConfiguration.GetSetting("shard.supply.cooldown", TimeSpan.FromHours(4));
+
+    [Constructible(AccessLevel.GameMaster)]
+    public SupplyShelf() : base(0x1E76)
+    {
+        Movable = false;
+        Hue = 0x8A5;
+    }
+
+    public override string DefaultName => "a supply shelf";
+
+    public override void OnSingleClick(Mobile from)
+    {
+        base.OnSingleClick(from);
+        LabelTo(from, "free supplies: double-click");
+    }
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (!from.InRange(GetWorldLocation(), 3))
+        {
+            from.SendLocalizedMessage(500446); // That is too far away.
+            return;
+        }
+
+        if (from is PlayerMobile pm)
+        {
+            pm.SendGump(new SupplyShelfGump(pm, this));
+        }
+    }
+
+    /// <summary>Time left before this character can take the kit again (zero if available).</summary>
+    public static TimeSpan GetWait(PlayerMobile pm, int kit)
+    {
+        foreach (var flag in ShardData.PeekFlagsWithPrefix(pm, $"supply:{kit}:"))
+        {
+            if (long.TryParse(flag[(flag.LastIndexOf(':') + 1)..], out var ticks))
+            {
+                var ready = new DateTime(ticks) + Cooldown;
+                if (ready > Core.Now)
+                {
+                    return ready - Core.Now;
+                }
+            }
+        }
+
+        return TimeSpan.Zero;
+    }
+
+    public static void Take(PlayerMobile pm, int kit)
+    {
+        var wait = GetWait(pm, kit);
+        if (wait > TimeSpan.Zero)
+        {
+            pm.SendMessage($"You can take that kit again in {Murder.MurderPenalty.FormatTime(wait)}.");
+            return;
+        }
+
+        ShardData.TakeFlagsWithPrefix(pm, $"supply:{kit}:");
+        ShardData.SetFlag(pm, $"supply:{kit}:{Core.Now.Ticks}");
+
+        var bag = new Bag { Name = $"{Kits[kit].Name} supplies", Hue = 0x8A5 };
+        foreach (var item in Kits[kit].Make())
+        {
+            bag.DropItem(item);
+        }
+
+        pm.AddToBackpack(bag);
+        pm.SendMessage(0x3F, $"You take the {Kits[kit].Name.ToLowerInvariant()} kit.");
+    }
+}
+
+public class SupplyShelfGump : DynamicGump
+{
+    private readonly PlayerMobile _pm;
+    private readonly SupplyShelf _shelf;
+
+    public override bool Singleton => true;
+
+    public SupplyShelfGump(PlayerMobile pm, SupplyShelf shelf) : base(120, 120)
+    {
+        _pm = pm;
+        _shelf = shelf;
+    }
+
+    protected override void BuildLayout(ref DynamicGumpBuilder builder)
+    {
+        var height = 80 + SupplyShelf.Kits.Length * 40;
+        builder.AddPage();
+        builder.AddBackground(0, 0, 420, height, 9270);
+        builder.AddAlphaRegion(10, 10, 400, height - 20);
+        builder.AddHtml(20, 18, 380, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Supply Shelf</BIG></CENTER></BASEFONT>");
+        builder.AddHtml(
+            20,
+            40,
+            380,
+            20,
+            $"<BASEFONT COLOR=#AAAAAA><CENTER>Free kits, each once every {Murder.MurderPenalty.FormatTime(SupplyShelf.Cooldown)}</CENTER></BASEFONT>"
+        );
+
+        var y = 66;
+        for (var i = 0; i < SupplyShelf.Kits.Length; i++)
+        {
+            var kit = SupplyShelf.Kits[i];
+            var wait = SupplyShelf.GetWait(_pm, i);
+            var ready = wait <= TimeSpan.Zero;
+
+            if (ready)
+            {
+                builder.AddButton(25, y, 4005, 4007, i + 1);
+            }
+
+            var status = ready ? "" : $" <BASEFONT COLOR=#FF6666>({Murder.MurderPenalty.FormatTime(wait)})</BASEFONT>";
+            builder.AddHtml(60, y, 340, 20, $"<BASEFONT COLOR=#FFFFFF>{kit.Name}</BASEFONT>{status}");
+            builder.AddHtml(60, y + 17, 340, 20, $"<BASEFONT COLOR=#AAAAAA>{kit.Description}</BASEFONT>");
+            y += 40;
+        }
+    }
+
+    public override void OnResponse(NetState state, in RelayInfo info)
+    {
+        var index = info.ButtonID - 1;
+        if (index < 0 || index >= SupplyShelf.Kits.Length || _shelf.Deleted || !_pm.InRange(_shelf.GetWorldLocation(), 3))
+        {
+            return;
+        }
+
+        SupplyShelf.Take(_pm, index);
+        _pm.SendGump(new SupplyShelfGump(_pm, _shelf));
+    }
+}

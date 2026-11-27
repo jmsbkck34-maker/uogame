@@ -35,6 +35,24 @@ public class ShardData : GenericPersistence
         return set.Add(flag);
     }
 
+    /// <summary>Returns (without removing) every flag that starts with the prefix.</summary>
+    public static List<string> PeekFlagsWithPrefix(PlayerMobile pm, string prefix)
+    {
+        var found = new List<string>();
+        if (_flags.TryGetValue(pm, out var set))
+        {
+            foreach (var flag in set)
+            {
+                if (flag.StartsWith(prefix, System.StringComparison.Ordinal))
+                {
+                    found.Add(flag);
+                }
+            }
+        }
+
+        return found;
+    }
+
     /// <summary>Removes and returns every flag that starts with the prefix (used for queued messages).</summary>
     public static List<string> TakeFlagsWithPrefix(PlayerMobile pm, string prefix)
     {

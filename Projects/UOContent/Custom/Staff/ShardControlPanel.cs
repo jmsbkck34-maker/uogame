@@ -291,7 +291,7 @@ public class ShardControlGump : DynamicGump
                     {
                         "DoorGen", "SignGen", "TelGen", "MoonGen", "Decorate",
                         "ImportSpawners Data/Spawns/shared/felucca/*.json", "GenChamps", "GenerateFactions",
-                        "BuildDungeons"
+                        "BuildDungeons", "BuildHub"
                     };
 
                     foreach (var step in steps)

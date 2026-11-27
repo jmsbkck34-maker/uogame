@@ -18,10 +18,10 @@
         "z": 0
       },
       "townPortal": {
-        "x": 1475,
-        "y": 1645,
-        "z": 20,
-        "town": "Britain"
+        "x": 1424,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
       },
       "spawns": [
         {
@@ -178,10 +178,10 @@
         "z": 0
       },
       "townPortal": {
-        "x": 2471,
-        "y": 439,
-        "z": 15,
-        "town": "Minoc"
+        "x": 1427,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
       },
       "spawns": [
         {
@@ -328,10 +328,10 @@
         "z": 0
       },
       "townPortal": {
-        "x": 2982,
-        "y": 818,
+        "x": 1430,
+        "y": 1696,
         "z": 0,
-        "town": "Vesper"
+        "town": "West Britain Bank"
       },
       "spawns": [
         {
@@ -486,10 +486,10 @@
         "z": 0
       },
       "townPortal": {
-        "x": 1914,
-        "y": 2717,
-        "z": 20,
-        "town": "Trinsic"
+        "x": 1433,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
       },
       "spawns": [
         {
@@ -663,10 +663,10 @@
         "z": 0
       },
       "townPortal": {
-        "x": 1490,
-        "y": 1645,
-        "z": 20,
-        "town": "Britain"
+        "x": 1436,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
       },
       "spawns": [
         {

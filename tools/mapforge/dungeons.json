@@ -4,76 +4,272 @@
       "name": "The Sunken Crypt",
       "theme": "undead",
       "seed": 1101,
-      "x": 6176, "y": 3048, "size": 230,
-      "rooms": 12, "minRoom": 10, "maxRoom": 20, "corridorWidth": 3,
-      "townPortal": { "x": 1475, "y": 1645, "z": 20, "town": "Britain" },
+      "x": 6176,
+      "y": 3048,
+      "size": 230,
+      "rooms": 12,
+      "minRoom": 10,
+      "maxRoom": 20,
+      "corridorWidth": 3,
+      "townPortal": {
+        "x": 1424,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
+      },
       "spawns": [
-        { "types": ["Skeleton", "Zombie", "Ghoul"], "count": 8 },
-        { "types": ["SkeletalKnight", "BoneKnight", "Wraith"], "count": 6 },
-        { "types": ["Lich", "BoneMagi", "Spectre"], "count": 5 },
-        { "types": ["Mummy", "RottingCorpse"], "count": 4 }
+        {
+          "types": [
+            "Skeleton",
+            "Zombie",
+            "Ghoul"
+          ],
+          "count": 8
+        },
+        {
+          "types": [
+            "SkeletalKnight",
+            "BoneKnight",
+            "Wraith"
+          ],
+          "count": 6
+        },
+        {
+          "types": [
+            "Lich",
+            "BoneMagi",
+            "Spectre"
+          ],
+          "count": 5
+        },
+        {
+          "types": [
+            "Mummy",
+            "RottingCorpse"
+          ],
+          "count": 4
+        }
       ],
-      "boss": { "type": "AncientLich", "name": "the Crypt King", "kills": 400 }
+      "boss": {
+        "type": "AncientLich",
+        "name": "the Crypt King",
+        "kills": 400
+      }
     },
     {
       "name": "Wyrmdeep Caverns",
       "theme": "dragons",
       "seed": 2202,
-      "x": 6432, "y": 3048, "size": 230,
-      "rooms": 11, "minRoom": 12, "maxRoom": 22, "corridorWidth": 4,
-      "townPortal": { "x": 2471, "y": 439, "z": 15, "town": "Minoc" },
+      "x": 6432,
+      "y": 3048,
+      "size": 230,
+      "rooms": 11,
+      "minRoom": 12,
+      "maxRoom": 22,
+      "corridorWidth": 4,
+      "townPortal": {
+        "x": 1427,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
+      },
       "spawns": [
-        { "types": ["Drake", "Wyvern"], "count": 5 },
-        { "types": ["Dragon", "Drake"], "count": 4 },
-        { "types": ["LavaLizard", "Lizardman", "Wyvern"], "count": 7 },
-        { "types": ["WhiteWyrm", "Dragon"], "count": 3 }
+        {
+          "types": [
+            "Drake",
+            "Wyvern"
+          ],
+          "count": 5
+        },
+        {
+          "types": [
+            "Dragon",
+            "Drake"
+          ],
+          "count": 4
+        },
+        {
+          "types": [
+            "LavaLizard",
+            "Lizardman",
+            "Wyvern"
+          ],
+          "count": 7
+        },
+        {
+          "types": [
+            "WhiteWyrm",
+            "Dragon"
+          ],
+          "count": 3
+        }
       ],
-      "boss": { "type": "AncientWyrm", "name": "Vyrathax the Undying", "kills": 300 }
+      "boss": {
+        "type": "AncientWyrm",
+        "name": "Vyrathax the Undying",
+        "kills": 300
+      }
     },
     {
       "name": "The Frost Hollow",
       "theme": "ice",
       "seed": 3303,
-      "x": 6176, "y": 3304, "size": 230,
-      "rooms": 12, "minRoom": 10, "maxRoom": 18, "corridorWidth": 3,
-      "townPortal": { "x": 2982, "y": 818, "z": 0, "town": "Vesper" },
+      "x": 6176,
+      "y": 3304,
+      "size": 230,
+      "rooms": 12,
+      "minRoom": 10,
+      "maxRoom": 18,
+      "corridorWidth": 3,
+      "townPortal": {
+        "x": 1430,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
+      },
       "spawns": [
-        { "types": ["IceSnake", "SnowLeopard", "FrostSpider"], "count": 8 },
-        { "types": ["IceElemental", "SnowElemental"], "count": 6 },
-        { "types": ["FrostTroll", "IceFiend"], "count": 4 },
-        { "types": ["FrostOoze", "IceSerpent"], "count": 6 }
+        {
+          "types": [
+            "IceSnake",
+            "SnowLeopard",
+            "FrostSpider"
+          ],
+          "count": 8
+        },
+        {
+          "types": [
+            "IceElemental",
+            "SnowElemental"
+          ],
+          "count": 6
+        },
+        {
+          "types": [
+            "FrostTroll",
+            "IceFiend"
+          ],
+          "count": 4
+        },
+        {
+          "types": [
+            "FrostOoze",
+            "IceSerpent"
+          ],
+          "count": 6
+        }
       ],
-      "boss": { "type": "IceFiend", "name": "the Winter Tyrant", "kills": 400 }
+      "boss": {
+        "type": "IceFiend",
+        "name": "the Winter Tyrant",
+        "kills": 400
+      }
     },
     {
       "name": "Bloodmoss Warrens",
       "theme": "orcs and ratmen",
       "seed": 4404,
-      "x": 6432, "y": 3304, "size": 230,
-      "rooms": 14, "minRoom": 9, "maxRoom": 16, "corridorWidth": 3,
-      "townPortal": { "x": 1914, "y": 2717, "z": 20, "town": "Trinsic" },
+      "x": 6432,
+      "y": 3304,
+      "size": 230,
+      "rooms": 14,
+      "minRoom": 9,
+      "maxRoom": 16,
+      "corridorWidth": 3,
+      "townPortal": {
+        "x": 1433,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
+      },
       "spawns": [
-        { "types": ["Orc", "OrcishMage", "OrcCaptain"], "count": 8 },
-        { "types": ["Ratman", "RatmanArcher", "RatmanMage"], "count": 8 },
-        { "types": ["OrcishLord", "OrcBomber", "OrcBrute"], "count": 5 },
-        { "types": ["Troll", "Ettin", "Ogre"], "count": 4 }
+        {
+          "types": [
+            "Orc",
+            "OrcishMage",
+            "OrcCaptain"
+          ],
+          "count": 8
+        },
+        {
+          "types": [
+            "Ratman",
+            "RatmanArcher",
+            "RatmanMage"
+          ],
+          "count": 8
+        },
+        {
+          "types": [
+            "OrcishLord",
+            "OrcBomber",
+            "OrcBrute"
+          ],
+          "count": 5
+        },
+        {
+          "types": [
+            "Troll",
+            "Ettin",
+            "Ogre"
+          ],
+          "count": 4
+        }
       ],
-      "boss": { "type": "OgreLord", "name": "Grubnak the Warlord", "kills": 500 }
+      "boss": {
+        "type": "OgreLord",
+        "name": "Grubnak the Warlord",
+        "kills": 500
+      }
     },
     {
       "name": "Fledgling Caves",
       "theme": "young players only",
       "youngOnly": true,
       "seed": 5505,
-      "x": 6688, "y": 3048, "size": 160,
-      "rooms": 8, "minRoom": 9, "maxRoom": 15, "corridorWidth": 3,
-      "townPortal": { "x": 1490, "y": 1645, "z": 20, "town": "Britain" },
+      "x": 6688,
+      "y": 3048,
+      "size": 160,
+      "rooms": 8,
+      "minRoom": 9,
+      "maxRoom": 15,
+      "corridorWidth": 3,
+      "townPortal": {
+        "x": 1436,
+        "y": 1696,
+        "z": 0,
+        "town": "West Britain Bank"
+      },
       "spawns": [
-        { "types": ["GiantRat", "Slime", "GiantSpider"], "count": 7 },
-        { "types": ["Skeleton", "Zombie", "HeadlessOne"], "count": 6 },
-        { "types": ["Orc", "Ratman", "Imp"], "count": 6 }
+        {
+          "types": [
+            "GiantRat",
+            "Slime",
+            "GiantSpider"
+          ],
+          "count": 7
+        },
+        {
+          "types": [
+            "Skeleton",
+            "Zombie",
+            "HeadlessOne"
+          ],
+          "count": 6
+        },
+        {
+          "types": [
+            "Orc",
+            "Ratman",
+            "Imp"
+          ],
+          "count": 6
+        }
       ],
-      "boss": { "type": "Ettin", "name": "Old Grumbleguts", "kills": 150 }
+      "boss": {
+        "type": "Ettin",
+        "name": "Old Grumbleguts",
+        "kills": 150
+      }
     }
   ]
 }

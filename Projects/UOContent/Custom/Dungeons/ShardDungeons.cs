@@ -85,22 +85,15 @@ public static class ShardDungeons
     {
         CommandSystem.Register("BuildDungeons", AccessLevel.Developer, e => Build(e.Mobile));
 
-        var path = Path.Combine(Core.BaseDirectory, "Data", "ShardDungeons.json");
-        if (!File.Exists(path))
+        if (!LoadLayout())
         {
             return;
         }
 
         try
         {
-            var layout = JsonSerializer.Deserialize<Layout>(
-                File.ReadAllText(path),
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-            );
-
-            foreach (var d in layout?.Dungeons ?? Array.Empty<DungeonInfo>())
+            foreach (var d in Dungeons)
             {
-                Dungeons.Add(d);
                 var rect = new Rectangle3D(
                     new Point3D(d.Area.X1, d.Area.Y1, -128),
                     new Point3D(d.Area.X2 + 1, d.Area.Y2 + 1, 128)
@@ -139,8 +132,38 @@ public static class ShardDungeons
         }
     }
 
+    private static string LayoutPath => Path.Combine(Core.BaseDirectory, "Data", "ShardDungeons.json");
+
+    /// <summary>Reads Data/ShardDungeons.json. Regions are only registered at startup; the rest is reread on each build.</summary>
+    private static bool LoadLayout()
+    {
+        if (!File.Exists(LayoutPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var layout = JsonSerializer.Deserialize<Layout>(
+                File.ReadAllText(LayoutPath),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+            );
+
+            Dungeons.Clear();
+            Dungeons.AddRange(layout?.Dungeons ?? Array.Empty<DungeonInfo>());
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Shard: could not load ShardDungeons.json: {ex.Message}");
+            return false;
+        }
+    }
+
     public static void Build(Mobile from)
     {
+        LoadLayout();
+
         if (Dungeons.Count == 0)
         {
             from.SendMessage("No custom dungeons are defined (Data/ShardDungeons.json is missing).");
@@ -160,6 +183,11 @@ public static class ShardDungeons
 
         foreach (var item in old)
         {
+            if (item is BaseSpawner spawner)
+            {
+                spawner.RemoveSpawns();
+            }
+
             item.Delete();
         }
 
