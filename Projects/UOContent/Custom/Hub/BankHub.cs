@@ -18,28 +18,19 @@ public static class BankHub
 {
     public const string Tag = "ShardHub";
 
-    // Vendors stand in a row on the street south of the bank (y 1700), clear of the door path.
-    private static readonly (string Type, int X, int Y)[] _vendors =
+    // Vendors stand still in one row on the open street south of the bank, two tiles apart.
+    private static readonly string[] _vendors =
     {
-        ("Mage", 1416, 1700),
-        ("Alchemist", 1419, 1700),
-        ("Herbalist", 1422, 1700),
-        ("Healer", 1425, 1700),
-        ("Provisioner", 1428, 1700),
-        ("Blacksmith", 1431, 1700),
-        ("Weaponsmith", 1434, 1700),
-        ("Armorer", 1437, 1703),
-        ("Bowyer", 1440, 1700),
-        ("Tailor", 1443, 1700),
-        ("Tinker", 1416, 1704),
-        ("Carpenter", 1419, 1704),
-        ("Scribe", 1422, 1704),
-        ("AnimalTrainer", 1428, 1704),
-        ("Fisherman", 1431, 1704),
-        ("Jeweler", 1434, 1704),
-        ("Baker", 1440, 1704),
-        ("Butcher", 1443, 1704)
+        "Mage", "Alchemist", "Herbalist", "Healer", "Provisioner", "Blacksmith", "Weaponsmith", "Armorer", "Bowyer",
+        "Tailor", "Tinker", "Carpenter", "Scribe", "AnimalTrainer", "Fisherman", "Jeweler", "Baker", "Butcher"
     };
+
+    private const int RowY = 1706;
+    private const int RowStartX = 1411;
+    private const int RowSpacing = 2;
+
+    // Area the hub occupies, used to find vendors from an earlier build.
+    private static readonly Rectangle2D _hubArea = new(new Point2D(1405, 1694), new Point2D(1450, 1712));
 
     private static readonly Point3D _shelfSpot = new(1443, 1695, 0);
 
@@ -69,18 +60,40 @@ public static class BankHub
             item.Delete();
         }
 
+        // Remove stationary vendors placed by an earlier build.
+        var oldVendors = new List<Mobile>();
+        foreach (var m in Map.Felucca.GetMobilesInBounds(_hubArea))
+        {
+            if (m is BaseVendor { CantWalk: true })
+            {
+                oldVendors.Add(m);
+            }
+        }
+
+        foreach (var m in oldVendors)
+        {
+            m.Delete();
+        }
+
         var map = Map.Felucca;
         var placed = 0;
-        foreach (var (type, x, y) in _vendors)
+        for (var i = 0; i < _vendors.Length; i++)
         {
-            var spot = FindSpot(map, new Point3D(x, y, 0), 2);
-            var bounds = new Rectangle3D(new Point3D(spot.X - 1, spot.Y - 1, spot.Z - 5), new Point3D(spot.X + 2, spot.Y + 2, spot.Z + 15));
-            var spawner = new Spawner(1, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(2), 0, bounds, type)
+            var type = AssemblyHandler.FindTypeByName(_vendors[i]);
+            if (type == null || !typeof(BaseVendor).IsAssignableFrom(type))
             {
-                Name = $"{Tag}: {type}"
-            };
-            spawner.MoveToWorld(spot, map);
-            spawner.Respawn();
+                from.SendMessage($"Unknown vendor type {_vendors[i]}.");
+                continue;
+            }
+
+            var x = RowStartX + i * RowSpacing;
+            var spot = new Point3D(x, RowY, map.GetAverageZ(x, RowY));
+            var vendor = (BaseVendor)Activator.CreateInstance(type);
+            vendor.CantWalk = true;
+            vendor.Home = spot;
+            vendor.RangeHome = 0;
+            vendor.Direction = Direction.North;
+            vendor.MoveToWorld(spot, map);
             placed++;
         }
 
@@ -245,7 +258,7 @@ public class SupplyShelfGump : DynamicGump
 
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
-        var height = 80 + SupplyShelf.Kits.Length * 40;
+        var height = 120 + SupplyShelf.Kits.Length * 40;
         builder.AddPage();
         builder.AddBackground(0, 0, 420, height, 9270);
         builder.AddAlphaRegion(10, 10, 400, height - 20);
@@ -275,10 +288,21 @@ public class SupplyShelfGump : DynamicGump
             builder.AddHtml(60, y + 17, 340, 20, $"<BASEFONT COLOR=#AAAAAA>{kit.Description}</BASEFONT>");
             y += 40;
         }
+
+        builder.AddButton(25, y + 4, 4011, 4013, CatalogButton);
+        builder.AddHtml(60, y + 6, 340, 20, "<BASEFONT COLOR=#FFD700>Catalog: every weapon, armor piece and crafting resource</BASEFONT>");
     }
+
+    private const int CatalogButton = 500;
 
     public override void OnResponse(NetState state, in RelayInfo info)
     {
+        if (info.ButtonID == CatalogButton && !_shelf.Deleted && _pm.InRange(_shelf.GetWorldLocation(), 3))
+        {
+            _pm.SendGump(new SupplyCatalogGump(_pm, _shelf));
+            return;
+        }
+
         var index = info.ButtonID - 1;
         if (index < 0 || index >= SupplyShelf.Kits.Length || _shelf.Deleted || !_pm.InRange(_shelf.GetWorldLocation(), 3))
         {
