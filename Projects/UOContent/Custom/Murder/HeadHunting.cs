@@ -30,6 +30,25 @@ public static class HeadHunting
         BuyBackWindow = ServerConfiguration.GetOrUpdateSetting("shard.headHunting.buyBackWindow", TimeSpan.FromMinutes(4));
         HeadExpiry = ServerConfiguration.GetOrUpdateSetting("shard.headHunting.headExpiry", TimeSpan.FromHours(10));
         MaxBountyPerReport = ServerConfiguration.GetOrUpdateSetting("shard.bounty.maxPerReport", 25000);
+        _noCarveRegions = ServerConfiguration.GetOrUpdateSetting("shard.headHunting.noCarveRegions", "Orc Cave,Orc Fortress")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    }
+
+    private static string[] _noCarveRegions = Array.Empty<string>();
+
+    /// <summary>Player corpses cannot be carved in these regions (comma separated region names).</summary>
+    public static bool IsNoCarveZone(Item corpse)
+    {
+        var region = Region.Find(corpse.GetWorldLocation(), corpse.Map);
+        foreach (var name in _noCarveRegions)
+        {
+            if (region.IsPartOf(name))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>Called from Corpse carving after a player's head has been created.</summary>

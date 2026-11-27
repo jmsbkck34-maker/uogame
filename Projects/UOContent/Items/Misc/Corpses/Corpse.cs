@@ -426,6 +426,11 @@ public partial class Corpse : Container, ICarvable
         {
             from.SendLocalizedMessage(500485); // You see nothing useful to carve from the corpse.
         }
+        else if (ShowsWornGear && Server.Custom.Murder.HeadHunting.IsNoCarveZone(this))
+        {
+            // Shard custom: no-carve zones
+            from.SendMessage("You may not carve corpses in this area.");
+        }
         else if (ShowsWornGear)
         {
             new Blood(0x122D).MoveToWorld(Location, Map);

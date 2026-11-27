@@ -22,6 +22,9 @@ public class ShardCommandBar : DynamicGump
         new("Murder penalty", "StatLoss", AccessLevel.Player),
         new("Pet level", "PetLevel", AccessLevel.Player),
         new("Invasion status", "Invasions", AccessLevel.Player),
+        new("Dungeon adventure", "RDA", AccessLevel.Player),
+        new("Choose title", "Title", AccessLevel.Player),
+        new("Send mail", "Mail", AccessLevel.Player),
         new("Help", "Help", AccessLevel.Player),
 
         new("Go (travel menu)", "Go", AccessLevel.Counselor),

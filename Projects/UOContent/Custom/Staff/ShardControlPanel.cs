@@ -86,7 +86,8 @@ public class ShardControlGump : DynamicGump
         CreateWorld,
         WBB,
         Teleport,
-        CommandBar
+        CommandBar,
+        Items
     }
 
     private readonly PlayerMobile _pm;
@@ -130,7 +131,7 @@ public class ShardControlGump : DynamicGump
         Header(ref builder, ref y, "World");
         Pair(ref builder, ref y, Btn.Save, "Save world", Btn.CreateWorld, "Build world (doors, spawns...)");
         Pair(ref builder, ref y, Btn.Teleport, "Teleport to any location", Btn.WBB, "West Britain bank (no-gain)");
-        Row(ref builder, ref y, Btn.CommandBar, "Show the command bar ([cmdbar)");
+        Pair(ref builder, ref y, Btn.CommandBar, "Show the command bar", Btn.Items, "Items and events page");
 
         var skills = HouseRequirements.GetAccountSkillPoints(_pm);
         var played = HouseRequirements.GetAccountGameTime(_pm);
@@ -305,6 +306,12 @@ public class ShardControlGump : DynamicGump
                 {
                     reopen = false;
                     _pm.SendGump(new ShardTeleportGump(_pm));
+                    break;
+                }
+            case Btn.Items:
+                {
+                    reopen = false;
+                    _pm.SendGump(new ShardItemsGump(_pm));
                     break;
                 }
             case Btn.CommandBar:
