@@ -15,6 +15,9 @@ namespace Server.Custom;
 /// </summary>
 public static class ShardDeathEvents
 {
+    private static int SkillScrollDropChancePerThousand =>
+        ServerConfiguration.GetSetting("shard.skillScrolls.dropChancePerThousand", 5);
+
     private static int ContractDropChancePerThousand =>
         ServerConfiguration.GetSetting("shard.contracts.dropChancePerThousand", 10);
 
@@ -46,6 +49,12 @@ public static class ShardDeathEvents
             if (bounty && Utility.Random(100) < ShardBoosts.PlentifulBountyPercent)
             {
                 corpse.DropItem(Loot.RandomGem());
+            }
+
+            // Skill scrolls (+1.0) drop rarely from tougher creatures
+            if (bc.Fame >= 3000 && Utility.Random(1000) < SkillScrollDropChancePerThousand)
+            {
+                corpse.DropItem(new Deeds.ShardSkillScroll());
             }
 
             // Monster contracts: count the kill, and rarely drop a new contract for this creature
