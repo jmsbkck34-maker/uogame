@@ -1,6 +1,5 @@
 using System;
 using Server.Accounting;
-using Server.Mobiles;
 
 namespace Server.Custom.Housing;
 
@@ -50,15 +49,8 @@ public static class HouseRequirements
             return TimeSpan.Zero;
         }
 
-        var time = acct.TotalGameTime;
-
-        // TotalGameTime is only updated at logout, so include the current session.
-        if (m is PlayerMobile { NetState: not null } pm)
-        {
-            time += Core.Now - pm.SessionStart;
-        }
-
-        return time;
+        // Account.TotalGameTime already includes the current session of an online character.
+        return acct.TotalGameTime;
     }
 
     /// <summary>Returns true if the mobile may place a house. Sends the reason when it may not.</summary>
