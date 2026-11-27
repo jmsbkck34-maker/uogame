@@ -100,7 +100,7 @@ public class ShardControlGump : DynamicGump
         Row(ref builder, ref y, Btn.ResetSkills, "All skills to 0");
 
         Header(ref builder, ref y, "World");
-        Pair(ref builder, ref y, Btn.Save, "Save world", Btn.CreateWorld, "Run [createworld");
+        Pair(ref builder, ref y, Btn.Save, "Save world", Btn.CreateWorld, "Build world (doors, spawns...)");
         Row(ref builder, ref y, Btn.WBB, "Go to West Britain bank (no-gain zone)");
 
         var skills = HouseRequirements.GetAccountSkillPoints(_pm);
@@ -250,7 +250,26 @@ public class ShardControlGump : DynamicGump
             case Btn.CreateWorld:
                 {
                     reopen = false;
-                    CommandSystem.Handle(_pm, $"{CommandSystem.Prefix}CreateWorld");
+                    if (_pm.AccessLevel < AccessLevel.Developer)
+                    {
+                        _pm.SendMessage("Switch to OWNER mode first.");
+                        break;
+                    }
+
+                    // ModernUO has no single CreateWorld command; run each generator in turn.
+                    string[] steps =
+                    {
+                        "DoorGen", "SignGen", "TelGen", "MoonGen", "Decorate",
+                        "ImportSpawners Data/Spawns/shared/felucca/*.json", "GenChamps", "GenerateFactions"
+                    };
+
+                    foreach (var step in steps)
+                    {
+                        _pm.SendMessage($"Running [{step} ...");
+                        CommandSystem.Handle(_pm, $"{CommandSystem.Prefix}{step}");
+                    }
+
+                    _pm.SendMessage(0x3F, "World build finished. Type [save to keep it.");
                     break;
                 }
             case Btn.WBB:
