@@ -26,6 +26,17 @@ set "OVR=%HERE%ClassicUO\shard-files.txt"
   echo statics0.mul=%HERE%MapData\statics0.mul
 ) > "%OVR%"
 
+rem Shard models (custom creature art): our own anim7 files, and the player's own
+rem Bodyconv.def with the shard's body lines added. No game file is changed.
+if exist "%HERE%ClientArt\anim7.mul" (
+  copy /b "%UODIR%\Bodyconv.def"+"%HERE%ClientArt\bodyconv-shard.def" "%HERE%ClassicUO\shard-bodyconv.def" >nul
+  (
+    echo anim7.idx=%HERE%ClientArt\anim7.idx
+    echo anim7.mul=%HERE%ClientArt\anim7.mul
+    echo bodyconv.def=%HERE%ClassicUO\shard-bodyconv.def
+  ) >> "%OVR%"
+)
+
 start "" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "./RazorEnhanced/RazorEnhanced.exe" -last_server_name "__SHARD_NAME__"
 exit /b 0
 

@@ -1,0 +1,7 @@
+{
+  "name": "Gloom Wisp",
+  "body": 1000,
+  "kind": "monster",
+  "anchor": [48, 96],
+  "note": "Original placeholder drawn by placeholder_wisp.py"
+}

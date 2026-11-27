@@ -69,6 +69,15 @@ if (Test-Path $mapData) {
     Write-Warning "No Distribution\MapData folder: the client will not see custom dungeons."
 }
 
+# Shard models (custom creature art), if any have been built.
+$clientArt = Join-Path (Split-Path $root -Parent) "Distribution\ClientArt"
+if (Test-Path (Join-Path $clientArt "anim7.mul")) {
+    New-Item -ItemType Directory (Join-Path $staging "ClientArt") | Out-Null
+    foreach ($f in "anim7.idx", "anim7.mul", "bodyconv-shard.def") {
+        Copy-Item (Join-Path $clientArt $f) (Join-Path $staging "ClientArt")
+    }
+}
+
 Expand-Template "Play.cmd"
 Expand-Template "README.txt"
 
