@@ -36,6 +36,16 @@ $cuoDir = Join-Path $staging "ClassicUO"
 [IO.Compression.ZipFile]::ExtractToDirectory($cuoZip.FullName, $cuoDir)
 [IO.Compression.ZipFile]::ExtractToDirectory($reZip.FullName, (Join-Path $cuoDir "RazorEnhanced"))
 
+# Classic Razor (Razor Community Edition) as the alternative assistant.
+$razorZip = Get-ChildItem $downloads -Filter "RazorCE-x64-*.zip" | Sort-Object Name -Descending | Select-Object -First 1
+if ($razorZip) {
+    [IO.Compression.ZipFile]::ExtractToDirectory($razorZip.FullName, (Join-Path $cuoDir "Razor"))
+} else {
+    Write-Warning "No RazorCE-x64-*.zip in downloads: only Razor Enhanced will be included."
+}
+# Which assistant Play.cmd loads: razorenhanced, razor or none (the installer asks the player).
+[IO.File]::WriteAllText((Join-Path $staging "assistant.txt"), "razorenhanced", (New-Object System.Text.ASCIIEncoding))
+
 # Default settings so ClassicUO is also correct when started directly.
 # Play.cmd passes the same values (plus the player's UO folder) on every launch.
 $settings = [ordered]@{
@@ -86,3 +96,26 @@ if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 [IO.Compression.ZipFile]::CreateFromDirectory($staging, $zipPath, [IO.Compression.CompressionLevel]::Optimal, $true)
 
 "Built $zipPath ($([math]::Round((Get-Item $zipPath).Length / 1MB, 1)) MB) for $ServerHost`:$ServerPort"
+
+# Player installer (Setup.exe), if Inno Setup is installed (winget install JRSoftware.InnoSetup).
+$iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") |
+    Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($iscc) {
+    $setupName = "$folder-Setup"
+    $isccArgs = @(
+        "/Q",
+        "/DShardName=$ShardName",
+        "/DAppKey=Shard-$($folder -replace ' ', '')",
+        "/DSourceDir=$staging",
+        "/DOutputDir=$dist",
+        "/DOutputName=$setupName",
+        "/DAppVersion=$(Get-Date -Format 'yyyy.M.d.Hmm')",
+        (Join-Path $template "installer.iss")
+    )
+    & $iscc @isccArgs
+    if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed (exit $LASTEXITCODE)" }
+    $setupPath = Join-Path $dist "$setupName.exe"
+    "Built $setupPath ($([math]::Round((Get-Item $setupPath).Length / 1MB, 1)) MB)"
+} else {
+    Write-Warning "Inno Setup not found: skipped the Setup.exe installer."
+}
