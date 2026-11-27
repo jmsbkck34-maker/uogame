@@ -22,7 +22,7 @@ import sys
 from uofiles import LandMap, Statics
 
 VOID_LAND = {0x244, 0x1FA, 0x1FB, 0x1FC, 0x1FD, 0x1FE, 0x1FF, 0x2}
-CAVE_FLOOR = list(range(0x245, 0x251))   # land "cave"
+CAVE_FLOOR = list(range(0x245, 0x24A))  # land "cave" tiles that are walkable (0x24A+ are impassable wall pieces)
 BRAZIER = 0x0E31                         # light source
 ROCKS = [0x1363, 0x1364, 0x1365, 0x1366, 0x1368, 0x1369, 0x136B, 0x136C]
 DEBRIS = [0x1771, 0x1773, 0x1774, 0x1776]  # small walkable rubble
@@ -142,6 +142,21 @@ def generate_layout(rng, x0, y0, size, room_count, min_room, max_room, corridor_
     return rooms, floor, room_tiles, edges, entrance, boss
 
 
+def check_walkable_floor(tiledata_path):
+    """Stops if any floor tile is flagged impassable in tiledata (land flags: 0x40 = Impassable)."""
+    import struct
+    data = open(tiledata_path, "rb").read()
+    bad = []
+    for tile in CAVE_FLOOR:
+        group, index = divmod(tile, 32)
+        offset = group * (4 + 32 * 30) + 4 + index * 30
+        flags = struct.unpack_from("<Q", data, offset)[0]
+        if flags & 0x40:
+            bad.append(hex(tile))
+    if bad:
+        sys.exit(f"Floor tiles {', '.join(bad)} are impassable in tiledata; fix CAVE_FLOOR")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--uo", required=True)
@@ -154,6 +169,7 @@ def main():
     uo = args.uo
 
     print("Reading game files...")
+    check_walkable_floor(os.path.join(uo, "tiledata.mul"))
     land = LandMap(bytearray(open(os.path.join(uo, "map0LegacyMUL.uop"), "rb").read()), "map0legacymul", FACET_W, FACET_H)
     statics = Statics(open(os.path.join(uo, "staidx0.mul"), "rb").read(),
                       open(os.path.join(uo, "statics0.mul"), "rb").read(), FACET_H)
