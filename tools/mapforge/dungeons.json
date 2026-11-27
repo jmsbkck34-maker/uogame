@@ -54,7 +54,8 @@
         "type": "AncientLich",
         "name": "the Crypt King",
         "kills": 400
-      }
+      },
+      "decor": "undead"
     },
     {
       "name": "Wyrmdeep Caverns",
@@ -108,7 +109,8 @@
         "type": "AncientWyrm",
         "name": "Vyrathax the Undying",
         "kills": 300
-      }
+      },
+      "decor": "dragons"
     },
     {
       "name": "The Frost Hollow",
@@ -162,7 +164,8 @@
         "type": "IceFiend",
         "name": "the Winter Tyrant",
         "kills": 400
-      }
+      },
+      "decor": "ice"
     },
     {
       "name": "Bloodmoss Warrens",
@@ -219,7 +222,8 @@
         "type": "OgreLord",
         "name": "Grubnak the Warlord",
         "kills": 500
-      }
+      },
+      "decor": "orcs"
     },
     {
       "name": "Fledgling Caves",
@@ -269,7 +273,8 @@
         "type": "Ettin",
         "name": "Old Grumbleguts",
         "kills": 150
-      }
+      },
+      "decor": "young"
     }
   ]
 }

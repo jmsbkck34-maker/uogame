@@ -20,6 +20,7 @@ import random
 import sys
 
 from uofiles import LandMap, Statics
+import themes
 
 VOID_LAND = {0x244, 0x1FA, 0x1FB, 0x1FC, 0x1FD, 0x1FE, 0x1FF, 0x2}
 CAVE_FLOOR = list(range(0x245, 0x24A))  # land "cave" tiles that are walkable (0x24A+ are impassable wall pieces)
@@ -147,7 +148,7 @@ def check_walkable_floor(tiledata_path):
     import struct
     data = open(tiledata_path, "rb").read()
     bad = []
-    for tile in CAVE_FLOOR:
+    for tile in sorted(set(CAVE_FLOOR + themes.FLAGSTONE + themes.MARBLE + themes.SNOW + themes.DIRT)):
         group, index = divmod(tile, 32)
         offset = group * (4 + 32 * 30) + 4 + index * 30
         flags = struct.unpack_from("<Q", data, offset)[0]
@@ -194,44 +195,15 @@ def main():
             rng, x0, y0, size, d.get("rooms", 10), d.get("minRoom", 9), d.get("maxRoom", 18), d.get("corridorWidth", 3)
         )
 
-        for (x, y) in floor:
-            land.set(x, y, rng.choice(CAVE_FLOOR), 0)
-
         # Statics, grouped per 8x8 block.
         blocks = {}
 
         def add_static(x, y, tile, z=0, hue=0):
             blocks.setdefault((x // 8, y // 8), []).append((tile, x % 8, y % 8, z, hue))
 
-        def is_edge(x, y):
-            return any((x + dx, y + dy) not in floor for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-
-        # Braziers (walkable light sources) scattered around each cavern.
-        for r in rooms:
-            cx, cy = r.center
-            for _ in range(4):
-                for _try in range(30):
-                    bx = cx + rng.randint(-r.w // 3, r.w // 3)
-                    by = cy + rng.randint(-r.h // 3, r.h // 3)
-                    if (bx, by) in floor:
-                        add_static(bx, by, BRAZIER)
-                        break
-
-        # Rocks frame the cave walls: placed only on void tiles touching the floor, never on it.
-        edge_void = set()
-        for (x, y) in floor:
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                p = (x + dx, y + dy)
-                if p not in floor:
-                    edge_void.add(p)
-        for (x, y) in edge_void:
-            if rng.random() < 0.45:
-                add_static(x, y, rng.choice(ROCKS))
-
-        # A little walkable rubble on the floor.
-        for (x, y) in floor:
-            if rng.random() < 0.004:
-                add_static(x, y, rng.choice(DEBRIS))
+        kept = themes.decorate(rng, d.get("decor", "young"), rooms, floor, room_tiles, entrance, boss, land, add_static)
+        print(f"  {d['name']}: theme {d.get('decor', 'young')}, {kept} blocking props, "
+              f"{sum(len(v) for v in blocks.values())} decorations")
 
         for (bx, by), entries in blocks.items():
             statics.set_block(bx, by, statics.block_entries(bx, by) + entries)

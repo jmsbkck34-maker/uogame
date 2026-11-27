@@ -113,10 +113,11 @@ public static class ShardDungeons
                 foreach (var d in Dungeons)
                 {
                     var tile = Map.Felucca.Tiles.GetLandTile(d.Entrance.X, d.Entrance.Y);
-                    if (tile.ID is < 0x245 or > 0x250)
+                    // Unedited map: the entrance is still black void (0x244 or 0x1FA-0x1FF).
+                    if (tile.ID is 0x244 or >= 0x1FA and <= 0x1FF)
                     {
                         Console.WriteLine(
-                            $"Shard WARNING: {d.Name} entrance is not cave floor (tile 0x{tile.ID:X}). " +
+                            $"Shard WARNING: {d.Name} entrance is still void (tile 0x{tile.ID:X}). " +
                             "Put Distribution/MapData first in dataDirectories in modernuo.json."
                         );
                         return;
