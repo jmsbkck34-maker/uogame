@@ -1671,6 +1671,12 @@ namespace Server.Mobiles
                 return false;
             }
 
+            // Shard custom: one PvP character per household
+            if (!Server.Custom.Misc.ShardRules.CheckPvP(this, target, message))
+            {
+                return false;
+            }
+
             if (target is BaseCreature creature && creature.IsInvulnerable || target is PlayerVendor or TownCrier)
             {
                 if (message)

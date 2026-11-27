@@ -24,7 +24,9 @@ public class ShardItemsGump : DynamicGump
         new("Skill scroll (random skill)", _ => new ShardSkillScroll(), false),
         new("Monster contract (orcs)", _ => new MonsterContract("Orc", 10, 2000), false),
         new("Place raffle stone here", _ => new RaffleStone(), true),
-        new("Place slot machine here", _ => new SlotMachine(), true)
+        new("Place slot machine here", _ => new SlotMachine(), true),
+        new("Place auction stone here", _ => new AuctionStone(), true),
+        new("Place kill totem here (1,000 kills)", _ => new Bosses.KillTotem(), true)
     };
 
     private const int BtnInformant = 900;
