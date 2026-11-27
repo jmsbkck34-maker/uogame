@@ -10,7 +10,8 @@ public static class Paragon
 
     public static Map[] Maps =
     {
-        Map.Ilshenar
+        Map.Ilshenar,
+        Map.Felucca // Shard custom: paragons in Felucca
     };
 
     private static readonly TimeSpan FastRegenRate = TimeSpan.FromSeconds(0.5);
@@ -166,7 +167,8 @@ public static class Paragon
 
     public static bool CheckConvert(BaseCreature bc, Point3D location, Map m)
     {
-        if (!Core.AOS)
+        // Shard custom: paragons can be enabled before Age of Shadows
+        if (!Core.AOS && !ServerConfiguration.GetSetting("shard.paragons.enabled", true))
         {
             return false;
         }

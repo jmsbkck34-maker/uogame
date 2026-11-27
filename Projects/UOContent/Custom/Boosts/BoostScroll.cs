@@ -42,6 +42,9 @@ public partial class BoostScroll : Item
         BoostType.Wealth    => 0x8A5,
         BoostType.Harvest   => 0x59B,
         BoostType.PetXP     => 0x501,
+        BoostType.AnimalAffinity => 0x55D,
+        BoostType.Craftsmanship  => 0x973,
+        BoostType.PlentifulBounty => 0x8A0,
         _                   => 0
     };
 

@@ -15,6 +15,9 @@ namespace Server.Custom;
 /// </summary>
 public static class ShardDeathEvents
 {
+    private static int ContractDropChancePerThousand =>
+        ServerConfiguration.GetSetting("shard.contracts.dropChancePerThousand", 10);
+
     [OnEvent(nameof(CreatureEvents.CreatureDeathEvent))]
     public static void OnCreatureDeath(BaseCreature bc)
     {
@@ -30,10 +33,26 @@ public static class ShardDeathEvents
         {
             ApplyWealth(top, corpse);
 
+            var bounty = ShardBoosts.IsActive(top, BoostType.PlentifulBounty);
+            var crystalChance = BossCrystal.DropChancePercent * (bounty ? 2 : 1);
+
             if (bc.Region.IsPartOf<DungeonRegion>() && !Invasions.Invasions.IsInvader(bc) &&
-                Utility.Random(100) < BossCrystal.DropChancePercent)
+                Utility.Random(100) < crystalChance)
             {
                 corpse.DropItem(new BossCrystal());
+            }
+
+            // Plentiful Bounty: chance of a bonus gem
+            if (bounty && Utility.Random(100) < ShardBoosts.PlentifulBountyPercent)
+            {
+                corpse.DropItem(Loot.RandomGem());
+            }
+
+            // Monster contracts: count the kill, and rarely drop a new contract for this creature
+            Contracts.MonsterContract.OnCreatureDeath(bc, top);
+            if (bc.Fame >= 500 && Utility.Random(1000) < ContractDropChancePerThousand)
+            {
+                corpse.DropItem(Contracts.MonsterContract.CreateFor(bc));
             }
         }
 
@@ -45,6 +64,7 @@ public static class ShardDeathEvents
         Pets.PetLeveling.OnCreatureDeath(bc);
         BossAltar.OnCreatureDeath(bc, rights);
         Invasions.Invasions.OnCreatureDeath(bc, rights);
+        Events.DungeonAdventures.OnCreatureDeath(bc, rights);
     }
 
     private static PlayerMobile GetTopPlayer(BaseCreature bc, List<DamageStore> rights)

@@ -14,7 +14,9 @@ public enum AchievementCounter
     InvasionVictories,
     BountyHeads,
     ResourcesHarvested,
-    HighestPetLevel
+    HighestPetLevel,
+    LegendaryCrafts,
+    MonsterContracts
 }
 
 /// <summary>
@@ -41,7 +43,11 @@ public class ShardAchievements : GenericPersistence
         new(40, "Gatherer", "Harvest 1,000 resources", AchievementCounter.ResourcesHarvested, 1000, 2500, 60),
         new(41, "Master Gatherer", "Harvest 50,000 resources", AchievementCounter.ResourcesHarvested, 50000, 50000, 240),
         new(50, "Beast Friend", "Raise a pet to level 10", AchievementCounter.HighestPetLevel, 10, 5000, 60),
-        new(51, "Beast Master", "Raise a pet to level 30", AchievementCounter.HighestPetLevel, 30, 50000, 240)
+        new(51, "Beast Master", "Raise a pet to level 30", AchievementCounter.HighestPetLevel, 30, 50000, 240),
+        new(60, "Legendary Smith", "Craft a legendary item", AchievementCounter.LegendaryCrafts, 1, 10000, 120),
+        new(61, "Living Legend", "Craft 25 legendary items", AchievementCounter.LegendaryCrafts, 25, 100000, 240),
+        new(70, "Contractor", "Complete a monster contract", AchievementCounter.MonsterContracts, 1, 1000, 0),
+        new(71, "Professional Hunter", "Complete 50 monster contracts", AchievementCounter.MonsterContracts, 50, 50000, 240)
     };
 
     private class Progress

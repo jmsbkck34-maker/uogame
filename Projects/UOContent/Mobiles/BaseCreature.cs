@@ -1826,6 +1826,12 @@ namespace Server.Mobiles
                 return 1.0;
             }
 
+            // Shard custom: Animal Affinity boost gives full pet control
+            if (Server.Custom.Boosts.ShardBoosts.HasAnimalAffinity(m))
+            {
+                return 1.0;
+            }
+
             var minTameSkill = MinTameSkill;
 
             if (minTameSkill > -24.9 && AnimalTaming.CheckMastery(m, this))

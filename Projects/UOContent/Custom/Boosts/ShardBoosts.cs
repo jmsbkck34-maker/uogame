@@ -11,7 +11,10 @@ public enum BoostType
     SkillGain,
     Wealth,
     Harvest,
-    PetXP
+    PetXP,
+    AnimalAffinity,
+    Craftsmanship,
+    PlentifulBounty
 }
 
 /// <summary>
@@ -28,6 +31,8 @@ public class ShardBoosts : GenericPersistence
     public static int HarvestDoubleChance { get; private set; }
     public static TimeSpan MaxStack { get; private set; }
     public static int PetXPPercent { get; private set; }
+    public static int CraftsmanshipPercent { get; private set; }
+    public static int PlentifulBountyPercent { get; private set; }
 
     public ShardBoosts() : base("ShardBoosts", 10)
     {
@@ -40,6 +45,8 @@ public class ShardBoosts : GenericPersistence
         HarvestDoubleChance = ServerConfiguration.GetOrUpdateSetting("shard.boosts.harvestDoubleChancePercent", 25);
         MaxStack = ServerConfiguration.GetOrUpdateSetting("shard.boosts.maxStack", TimeSpan.FromHours(4));
         PetXPPercent = ServerConfiguration.GetOrUpdateSetting("shard.boosts.petXPBonusPercent", 50);
+        CraftsmanshipPercent = ServerConfiguration.GetOrUpdateSetting("shard.boosts.craftsmanshipExceptionalPercent", 10);
+        PlentifulBountyPercent = ServerConfiguration.GetOrUpdateSetting("shard.boosts.plentifulBountyChancePercent", 20);
 
         _persistence = new ShardBoosts();
     }
@@ -55,6 +62,9 @@ public class ShardBoosts : GenericPersistence
         BoostType.Wealth    => "Wealth",
         BoostType.Harvest   => "Bountiful Harvest",
         BoostType.PetXP     => "Pet Experience",
+        BoostType.AnimalAffinity => "Animal Affinity",
+        BoostType.Craftsmanship  => "Craftsmanship",
+        BoostType.PlentifulBounty => "Plentiful Bounty",
         _                   => type.ToString()
     };
 
@@ -64,6 +74,9 @@ public class ShardBoosts : GenericPersistence
         BoostType.Wealth    => $"+{WealthPercent}% gold from creatures you kill",
         BoostType.Harvest   => $"{HarvestDoubleChance}% chance to double mining, lumberjacking and fishing yields",
         BoostType.PetXP     => $"+{PetXPPercent}% experience for your pets",
+        BoostType.AnimalAffinity => "your pets always obey you",
+        BoostType.Craftsmanship  => $"+{CraftsmanshipPercent}% chance to craft exceptional items",
+        BoostType.PlentifulBounty => $"{PlentifulBountyPercent}% chance of a bonus gem from kills, and double summoning crystal chance",
         _                   => ""
     };
 
@@ -107,6 +120,11 @@ public class ShardBoosts : GenericPersistence
 
     public static int ApplyWealth(Mobile m, int gold) =>
         IsActive(m, BoostType.Wealth) ? gold + gold * WealthPercent / 100 : gold;
+
+    public static bool HasAnimalAffinity(Mobile m) => IsActive(m, BoostType.AnimalAffinity);
+
+    public static double GetCraftExceptionalBonus(Mobile m) =>
+        IsActive(m, BoostType.Craftsmanship) ? CraftsmanshipPercent / 100.0 : 0.0;
 
     public static int ApplyHarvest(Mobile m, int amount) =>
         IsActive(m, BoostType.Harvest) && Utility.Random(100) < HarvestDoubleChance ? amount * 2 : amount;
