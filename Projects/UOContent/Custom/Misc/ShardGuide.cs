@@ -127,7 +127,16 @@ public partial class ShardGuideBook : Item
         Name = "the Shard Guide";
         Hue = 0x8A5;
         LootType = LootType.Blessed;
-        Weight = 1.0;
+    }
+
+    public override double DefaultWeight => 0.0;
+
+    // Books handed out before this change were saved with their old weight.
+    [AfterDeserialization]
+    private void AfterDeserialization()
+    {
+        Weight = 0.0;
+        LootType = LootType.Blessed;
     }
 
     public override void OnDoubleClick(Mobile from)
@@ -138,35 +147,41 @@ public partial class ShardGuideBook : Item
 
 public class ShardGuideGump : DynamicGump
 {
-    private const int RowHeight = 24;
+    private const int Width = 900;
+    private const int RowHeight = 30;
+    private const int ListWidth = 270;
     private readonly int _topic;
 
     public override bool Singleton => true;
 
-    public ShardGuideGump(int topic = 0) : base(80, 40) => _topic = topic;
+    public ShardGuideGump(int topic = 0) : base(40, 20) => _topic = topic;
 
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
         var topics = ShardGuide.Topics;
-        var height = 60 + topics.Length * RowHeight + 20;
+        var height = 70 + topics.Length * RowHeight + 20;
+        var textX = 25 + ListWidth + 20;
+        var textWidth = Width - textX - 25;
 
         builder.AddPage();
-        builder.AddBackground(0, 0, 660, height, 9270);
-        builder.AddAlphaRegion(10, 10, 640, height - 20);
-        builder.AddHtml(20, 18, 620, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Shard Guide</BIG></CENTER></BASEFONT>");
+        builder.AddBackground(0, 0, Width, height, 9270);
+        builder.AddAlphaRegion(10, 10, Width - 20, height - 20);
+        builder.AddHtml(20, 20, Width - 40, 30,
+            "<BASEFONT COLOR=#FFD700 SIZE=7><CENTER><BIG><B>Shard Guide</B></BIG></CENTER></BASEFONT>");
 
-        var y = 50;
+        var y = 64;
         for (var i = 0; i < topics.Length; i++)
         {
-            builder.AddButton(20, y, i == _topic ? 4006 : 4005, 4007, i + 1);
+            builder.AddButton(25, y, i == _topic ? 4006 : 4005, 4007, i + 1);
             var color = i == _topic ? "#FFD700" : "#FFFFFF";
-            builder.AddHtml(55, y + 2, 200, 20, $"<BASEFONT COLOR={color}>{topics[i].Title}</BASEFONT>");
+            builder.AddHtml(62, y + 2, ListWidth - 40, 26, $"<BASEFONT COLOR={color}><BIG>{topics[i].Title}</BIG></BASEFONT>");
             y += RowHeight;
         }
 
         var t = topics[_topic];
-        builder.AddHtml(265, 50, 375, 22, $"<BASEFONT COLOR=#FFD700><BIG>{t.Title}</BIG></BASEFONT>");
-        builder.AddHtml(265, 78, 375, height - 100, $"<BASEFONT COLOR=#FFFFFF>{t.Html}</BASEFONT>", scrollbar: true);
+        builder.AddHtml(textX, 64, textWidth, 30, $"<BASEFONT COLOR=#FFD700><BIG><B>{t.Title}</B></BIG></BASEFONT>");
+        builder.AddHtml(textX, 100, textWidth, height - 125,
+            $"<BASEFONT COLOR=#FFFFFF><BIG>{t.Html}</BIG></BASEFONT>", scrollbar: true);
     }
 
     public override void OnResponse(NetState state, in RelayInfo info)
