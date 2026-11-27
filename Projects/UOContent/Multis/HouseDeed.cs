@@ -37,6 +37,10 @@ public abstract partial class HouseDeed : Item
         {
             from.SendLocalizedMessage(501271); // You already own a house, you may not place another!
         }
+        else if (!Server.Custom.Housing.HouseRequirements.CheckCanPlace(from))
+        {
+            // Shard custom: account skill and play-time requirement (message already sent)
+        }
         else
         {
             /* House placement cancellation could result in a
@@ -64,6 +68,10 @@ public abstract partial class HouseDeed : Item
         else if (from.AccessLevel < AccessLevel.GameMaster && BaseHouse.HasAccountHouse(from))
         {
             from.SendLocalizedMessage(501271); // You already own a house, you may not place another!
+        }
+        else if (!Server.Custom.Housing.HouseRequirements.CheckCanPlace(from))
+        {
+            // Shard custom: account skill and play-time requirement (message already sent)
         }
         else
         {

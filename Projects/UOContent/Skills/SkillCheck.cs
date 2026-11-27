@@ -142,7 +142,11 @@ public static class SkillCheck
                     gc *= 2;
                 }
 
-                if (gc >= Utility.RandomDouble())
+                // Shard custom: location-based skill gain (dungeons faster, houses slower, no-gain areas)
+                gc *= Server.Custom.Skills.SkillGainZones.GetMultiplier(from);
+                gc *= Server.Custom.Boosts.ShardBoosts.GetSkillGainMultiplier(from);
+
+                if (gc > 0 && gc >= Utility.RandomDouble())
                 {
                     Gain(from, skill);
                 }

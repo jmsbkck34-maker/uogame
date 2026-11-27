@@ -196,8 +196,23 @@ namespace Server.Engines.Harvest
 
                         bank.Consume(item.Amount, from);
 
+                        // Shard custom: Bountiful Harvest boost can double the yield
+                        if (item.Stackable)
+                        {
+                            item.Amount = Server.Custom.Boosts.ShardBoosts.ApplyHarvest(from, item.Amount);
+                        }
+
+                        var harvestedAmount = item.Amount;
+
                         if (Give(from, item, def.PlaceAtFeetIfFull))
                         {
+                            // Shard custom: achievement progress
+                            Server.Custom.Achievements.ShardAchievements.Add(
+                                from,
+                                Server.Custom.Achievements.AchievementCounter.ResourcesHarvested,
+                                harvestedAmount
+                            );
+
                             SendSuccessTo(from, item, resource);
                         }
                         else

@@ -145,11 +145,18 @@ public abstract partial class BaseGuard : Mobile
 
     public override bool OnDragDrop(Mobile from, Item dropped)
     {
-        if (PlayerMurderSystem.BountiesEnabled && dropped is Head head && head.PlayerName != null)
+        if ((PlayerMurderSystem.BountiesEnabled || Server.Custom.Murder.HeadHunting.Enabled) &&
+            dropped is Head head && head.PlayerName != null)
         {
             var target = head.BountyTarget;
+            var headExpiry = Server.Custom.Murder.HeadHunting.Enabled
+                ? Server.Custom.Murder.HeadHunting.HeadExpiry
+                : TimeSpan.FromHours(24);
 
-            if (target == null || Core.Now - head.CarvedTime > TimeSpan.FromHours(24))
+            // Shard custom: turning in a head ends any open buy-back offer with a penalty
+            Server.Custom.Murder.HeadHunting.OnHeadTurnedIn(head);
+
+            if (target == null || Core.Now - head.CarvedTime > headExpiry)
             {
                 SayNonBountyHeadResponse();
                 head.Delete();
@@ -159,6 +166,15 @@ public abstract partial class BaseGuard : Mobile
             Say(500670); // Ah, a head!  Let me check to see if there is a bounty on this.
             head.Delete();
             ClaimBounty(from, target);
+
+            // Shard custom: achievement credit for turning in a murderer's head
+            if (target.Murderer && from != target)
+            {
+                Server.Custom.Achievements.ShardAchievements.Add(
+                    from,
+                    Server.Custom.Achievements.AchievementCounter.BountyHeads
+                );
+            }
             return true;
         }
 

@@ -255,7 +255,11 @@ public class ResurrectGump : DynamicGump
                 }
             }
 
-            TryGiveStatLoss(player);
+            // Shard custom: the timed murder penalty replaces classic permanent resurrection stat loss
+            if (!Server.Custom.Murder.MurderPenalty.Enabled)
+            {
+                TryGiveStatLoss(player);
+            }
         }
 
         if (from.Fame > 0)

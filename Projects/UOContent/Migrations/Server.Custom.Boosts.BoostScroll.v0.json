@@ -1,0 +1,19 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Boosts.BoostScroll",
+  "properties": [
+    {
+      "name": "BoostType",
+      "type": "Server.Custom.Boosts.BoostType",
+      "rule": "EnumMigrationRule"
+    },
+    {
+      "name": "Minutes",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

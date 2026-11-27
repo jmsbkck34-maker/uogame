@@ -444,6 +444,12 @@ public partial class Corpse : Container, ICarvable
 
             head.MoveToWorld(Location, Map);
 
+            // Shard custom: murderer heads can be bought back from the guards
+            if (dead is PlayerMobile headOwner)
+            {
+                Server.Custom.Murder.HeadHunting.OnHeadCarved(from, head, headOwner);
+            }
+
             SetFlag(CorpseFlag.Carved, true);
 
             ProcessDelta();

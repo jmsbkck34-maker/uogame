@@ -196,6 +196,10 @@ public class HousePlacementListGump : DynamicGump
         {
             _from.SendLocalizedMessage(501271); // You already own a house, you may not place another!
         }
+        else if (!Server.Custom.Housing.HouseRequirements.CheckCanPlace(_from))
+        {
+            // Shard custom: account skill and play-time requirement (message already sent)
+        }
         else
         {
             _from.Target = new NewHousePlacementTarget(_entries, _entries[index]);
@@ -2078,6 +2082,12 @@ public class HousePlacementEntry
     public bool OnPlacement(Mobile from, Point3D p)
     {
         if (!from.CheckAlive() || from.Backpack?.FindItemByType<HousePlacementTool>() == null)
+        {
+            return false;
+        }
+
+        // Shard custom: account skill and play-time requirement
+        if (!Server.Custom.Housing.HouseRequirements.CheckCanPlace(from))
         {
             return false;
         }

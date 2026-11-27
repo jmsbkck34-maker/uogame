@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Bosses.BossCrystal",
+  "properties": [
+    {
+      "name": "Expires",
+      "type": "System.DateTime",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ public class BountyReportMurdererGump : DynamicGump
         builder.AddHtml(325, 255, 300, 60,
             $"<BIG>Would you like to report {_killers[_idx].Name} as a murderer?</BIG>");
 
-        var bountyMax = Banker.GetBalance(_victim);
+        var bountyMax = Math.Min(Banker.GetBalance(_victim), Server.Custom.Murder.HeadHunting.MaxBountyPerReport);
 
         if (_killers[_idx].Kills >= 4 && bountyMax > 0)
         {
@@ -58,7 +58,10 @@ public class BountyReportMurdererGump : DynamicGump
                 var text = info.GetTextEntry(1);
                 if (!string.IsNullOrWhiteSpace(text) && int.TryParse(text, out var requested) && requested > 0)
                 {
-                    var bounty = Math.Min(requested, Banker.GetBalance(from));
+                    var bounty = Math.Min(
+                        Math.Min(requested, Banker.GetBalance(from)),
+                        Server.Custom.Murder.HeadHunting.MaxBountyPerReport
+                    );
                     if (bounty > 0 && Banker.Withdraw(from, bounty))
                     {
                         PlayerMurderSystem.AddBounty(pk, bounty);
