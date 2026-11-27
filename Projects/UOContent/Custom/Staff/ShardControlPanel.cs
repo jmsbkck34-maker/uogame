@@ -22,6 +22,10 @@ public static class ShardControlPanel
 {
     public static void Initialize()
     {
+        // Accounts listed here (comma separated) are promoted to Owner every time the server starts.
+        var owners = ServerConfiguration.GetOrUpdateSetting("shard.ownerAccounts", "");
+        EventSink.ServerStarted += () => PromoteOwners(owners);
+
         CommandSystem.Register("Shard", AccessLevel.Player, e =>
         {
             if (IsShardOwner(e.Mobile) && e.Mobile is PlayerMobile pm)
@@ -29,6 +33,28 @@ public static class ShardControlPanel
                 pm.SendGump(new ShardControlGump(pm));
             }
         });
+    }
+
+    private static void PromoteOwners(string list)
+    {
+        foreach (var name in list.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (Accounts.GetAccount(name) is Account acct && acct.AccessLevel < AccessLevel.Owner)
+            {
+                acct.AccessLevel = AccessLevel.Owner;
+
+                // Existing characters keep their own access level, so raise them once here.
+                for (var i = 0; i < acct.Length; i++)
+                {
+                    if (acct[i] is { } ch)
+                    {
+                        ch.AccessLevel = AccessLevel.Owner;
+                    }
+                }
+
+                Console.WriteLine($"Shard: account '{name}' promoted to Owner (shard.ownerAccounts).");
+            }
+        }
     }
 
     public static bool IsShardOwner(Mobile m) =>
