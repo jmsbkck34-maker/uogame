@@ -87,7 +87,8 @@ public class ShardControlGump : DynamicGump
         WBB,
         Teleport,
         CommandBar,
-        Items
+        Items,
+        Blessed
     }
 
     private readonly PlayerMobile _pm;
@@ -101,8 +102,8 @@ public class ShardControlGump : DynamicGump
         var playerMode = _pm.AccessLevel == AccessLevel.Player;
 
         builder.AddPage();
-        builder.AddBackground(0, 0, 520, 570, 9270);
-        builder.AddAlphaRegion(10, 10, 500, 550);
+        builder.AddBackground(0, 0, 520, 594, 9270);
+        builder.AddAlphaRegion(10, 10, 500, 574);
         builder.AddHtml(20, 18, 480, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Shard Control Panel</BIG></CENTER></BASEFONT>");
 
         var mode = playerMode ? "<BASEFONT COLOR=#66FF66>PLAYER</BASEFONT>" : "<BASEFONT COLOR=#FF6666>OWNER</BASEFONT>";
@@ -110,6 +111,9 @@ public class ShardControlGump : DynamicGump
 
         var y = 70;
         Row(ref builder, ref y, Btn.ToggleMode, playerMode ? "Switch to OWNER mode (staff powers)" : "Switch to PLAYER mode (test as a normal player)");
+        Row(ref builder, ref y, Btn.Blessed, _pm.Blessed
+            ? "Invulnerable: ON (you cannot attack or be hurt) - turn off"
+            : "Invulnerable: OFF (you can fight and die) - turn on");
 
         Header(ref builder, ref y, "Boosts (1 hour scroll to backpack)");
         Pair(ref builder, ref y, Btn.BoostSkill, "Skill Gain", Btn.BoostWealth, "Wealth");
@@ -185,7 +189,19 @@ public class ShardControlGump : DynamicGump
                     _pm.AccessLevel = _pm.AccessLevel == AccessLevel.Player
                         ? ((Account)_pm.Account).AccessLevel
                         : AccessLevel.Player;
+                    if (_pm.AccessLevel == AccessLevel.Player)
+                    {
+                        // Staff characters start blessed, which also stops them attacking.
+                        _pm.Blessed = false;
+                    }
+
                     _pm.SendMessage(0x35, $"You are now in {(_pm.AccessLevel == AccessLevel.Player ? "PLAYER" : "OWNER")} mode. [shard still works.");
+                    break;
+                }
+            case Btn.Blessed:
+                {
+                    _pm.Blessed = !_pm.Blessed;
+                    _pm.SendMessage(_pm.Blessed ? "You are now invulnerable (and cannot attack)." : "You are no longer invulnerable. You can fight, and you can die.");
                     break;
                 }
             case Btn.BoostSkill:   GiveBoost(BoostType.SkillGain); break;
