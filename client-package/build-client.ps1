@@ -36,6 +36,12 @@ $cuoDir = Join-Path $staging "ClassicUO"
 [IO.Compression.ZipFile]::ExtractToDirectory($cuoZip.FullName, $cuoDir)
 [IO.Compression.ZipFile]::ExtractToDirectory($reZip.FullName, (Join-Path $cuoDir "RazorEnhanced"))
 
+# The shard's own Razor Enhanced script pack (written for this shard, ours to share).
+$shardScripts = Join-Path $root "razor-scripts\Shard"
+if (Test-Path $shardScripts) {
+    Copy-Item $shardScripts (Join-Path $cuoDir "RazorEnhanced\Scripts\Shard") -Recurse
+}
+
 # Classic Razor (Razor Community Edition) as the alternative assistant.
 $razorZip = Get-ChildItem $downloads -Filter "RazorCE-x64-*.zip" | Sort-Object Name -Descending | Select-Object -First 1
 if ($razorZip) {

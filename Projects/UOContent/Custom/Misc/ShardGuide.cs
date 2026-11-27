@@ -1,4 +1,5 @@
 using ModernUO.CodeGeneratedEvents;
+using ModernUO.Serialization;
 using Server.Gumps;
 using Server.Mobiles;
 using Server.Network;
@@ -6,8 +7,8 @@ using Server.Network;
 namespace Server.Custom.Misc;
 
 /// <summary>
-/// Shard custom: [guide shows every custom feature of the shard and how to try it.
-/// Players are reminded of it when they log in.
+/// Shard custom: the in-game shard guide. [guide (or double-clicking the Shard Guide book that
+/// every character is given once) shows every custom feature and how to try it.
 /// </summary>
 public static class ShardGuide
 {
@@ -15,6 +16,14 @@ public static class ShardGuide
 
     public static readonly Topic[] Topics =
     {
+        new("Getting started",
+            "Welcome! This shard plays by <B>Publish 16</B> rules in <B>Felucca</B>, with factions, champion " +
+            "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
+            "New characters get a <B>starter kit</B> (gold, reagents, leather armor). Visit the " +
+            "<B>West Britain Bank</B>: vendors and a free supply shelf stand outside.<BR><BR>" +
+            "Useful commands: <B>[guide</B> (this book), <B>[cmdbar</B> (one-click command buttons), " +
+            "<B>[rifts</B>, <B>[rda</B>, <B>[invasions</B>, <B>[boosts</B>, <B>[achievements</B>. " +
+            "See <I>Player commands</I> for the full list."),
         new("Event dungeons (rifts)",
             "Five custom dungeons are sealed until a rift opens. Slaying a powerful creature (dragons, daemons, " +
             "liches, balrons and the like) has a small chance to tear a rift open where it died; the whole shard " +
@@ -22,39 +31,70 @@ public static class ShardGuide
             "Inside, every kill counts toward the dungeon's master. When enough creatures fall, the master rises. " +
             "Its slayers win a legendary power scroll, gold, chances at power scrolls and stat cap scrolls, the " +
             "dungeon's unique weapon or armor, and rarely an <B>Ascendant power scroll</B> that raises a skill to 125. " +
-            "The rift collapses 45 minutes after it opens (5 minutes after the master dies)."),
+            "The rift collapses 45 minutes after it opens (5 minutes after the master dies), and anyone left " +
+            "inside is sent to the West Britain Bank."),
+        new("Champions and power scrolls",
+            "Champion spawns work as on Publish 16 Felucca: clear the waves around the altar to raise the " +
+            "champion, and its killers can win <B>power scrolls</B> (110 to 120). Event dungeon masters also " +
+            "drop power scrolls, stat cap scrolls and the shard-only <B>Ascendant</B> 125 scroll."),
+        new("Bosses and adventures",
+            "<B>Boss altars:</B> monsters in dungeons drop summoning crystals; offer enough at an altar to summon " +
+            "its boss.<BR><BR><B>Kill totems:</B> slay creatures near a totem and its boss appears after enough " +
+            "kills.<BR><BR><B>Dungeon adventures:</B> every 45 to 90 minutes a powerful boss appears in a random " +
+            "dungeon for an hour. Type <B>[rda</B> to find it. Top damage earns gold, boosts and a chance at a deed."),
+        new("Town invasions",
+            "Every 6 hours an army of orcs, undead, daemons or ratmen attacks a town in waves. Kill at least 5 " +
+            "invaders to earn gold and a boost when the town is saved. Type <B>[invasions</B> to see where."),
+        new("Paragons and contracts",
+            "<B>Paragons</B> are golden, tougher versions of monsters with better loot; they appear in Felucca " +
+            "dungeons.<BR><BR><B>Monster contracts</B> drop rarely from monsters: slay the number of creatures " +
+            "on the contract, then double-click it to collect the gold."),
         new("West Britain Bank hub",
             "A row of vendors stands outside the West Britain Bank, next to a <B>supply shelf</B>: double-click it " +
             "for free kits (reagents, healing, arrows, tools, food) every few hours, and its <B>Catalog</B> for any " +
-            "weapon, armor piece or crafting resource."),
-        new("Dungeon bosses and crystals",
-            "Monsters in dungeons drop <B>summoning crystals</B>. Offer them at a boss altar to summon its boss. " +
-            "Type <B>[rda</B> to find the current Random Dungeon Adventure boss, which appears in a random dungeon " +
-            "every hour or so."),
+            "weapon, armor piece or crafting resource. Skills don't gain inside the bank."),
         new("Boosts",
-            "Boost scrolls drop from bosses: Skill Gain, Wealth, Bountiful Harvest, Pet XP, Animal Affinity, " +
-            "Craftsmanship and Plentiful Bounty. Double-click to start one. Type <B>[boosts</B> to see yours."),
+            "Boost scrolls drop from bosses, invasions and adventures: Skill Gain, Wealth, Bountiful Harvest, " +
+            "Pet XP, Animal Affinity, Craftsmanship and Plentiful Bounty. Double-click to start one. Timers keep " +
+            "running while you are offline and stack up to 4 hours. Type <B>[boosts</B> to see yours."),
         new("Skills and gains",
             "Skills gain 50% faster in dungeons and a little slower in houses; there is no gain inside the West " +
-            "Britain Bank. Rare <B>skill scrolls</B> (+1.0) drop from tougher monsters."),
+            "Britain Bank. Rare <B>skill scrolls</B> (+1.0 to a skill) drop from tougher monsters."),
         new("Pets",
-            "Pets level up from kills, up to level 30 (<B>[petlevel</B>). Deeds can bond a pet or add a sixth " +
-            "follower slot."),
+            "Pets level up from kills, up to level 30, growing stronger as they go (<B>[petlevel</B>). Deeds can " +
+            "bond a pet or add an extra follower slot (up to 6)."),
         new("Achievements and titles",
-            "Type <B>[achievements</B> to see your progress and <B>[title</B> to wear a title you have earned."),
-        new("Murderers and bounties",
+            "Kills, crafting, gathering and more count toward achievements with rewards. Type " +
+            "<B>[achievements</B> to see your progress and <B>[title</B> to wear a title you have earned."),
+        new("PvP, factions and murderers",
+            "Felucca is open PvP. <B>Factions</B> are active: join at a faction stronghold.<BR><BR>" +
             "Murderers suffer timed stat and skill loss (<B>[statloss</B>). Victims can post bounties, and a " +
             "murderer's carved head can be turned in to the guards. A beheaded murderer has 4 minutes to buy the " +
-            "head back."),
+            "head back.<BR><BR>House rules: up to 3 accounts per household, and only one character per household " +
+            "may fight other players at a time. Corpses can't be carved in Orc Cave or the Orc Fortress."),
         new("Housing",
-            "Placing a house needs 1,200 skill points on your account and 24 hours played. Norton the informant " +
-            "sells the location of houses about to collapse."),
-        new("Fun and trade",
-            "Raffle stones, slot machines and the auction stone; <B>[mail</B> sends an item to a player's bank; " +
-            "holiday gift boxes arrive at login during festivals; monster contracts pay for slaying creatures."),
+            "Placing a house needs 1,200 skill points on your account and 24 hours played. Deeds add storage or " +
+            "make a house ageless. Norton the informant sells the location of houses about to collapse."),
         new("Crafting",
             "At 120 skill, crafters have a small chance to make a <B>legendary</B> weapon or armor piece. Swamp " +
-            "dragon barding can be crafted.")
+            "dragon barding can be crafted."),
+        new("Fun and trade",
+            "Raffle stones, slot machines and the auction stone; <B>[mail</B> sends an item to a player's bank " +
+            "(100 gold postage); holiday gift boxes arrive at login during festivals."),
+        new("Razor Enhanced scripts",
+            "The shard's client comes with <B>Razor Enhanced</B> and a pack of scripts made for this shard, in " +
+            "<I>RazorEnhanced\\Scripts\\Shard</I>: healing and bandage loops, potions, recall home, targeting, " +
+            "weapon swap, trap pouches, skill trainers, lumberjacking, mining, fishing, sailing and more.<BR><BR>" +
+            "In Razor Enhanced open <B>Scripting</B>, click <B>Add</B>, pick a script and press Play. Put favorites " +
+            "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
+            "stay at your keyboard while a looping script runs."),
+        new("Player commands",
+            "<B>[guide</B> this guide<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
+            "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
+            "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +
+            "<B>[title</B> choose a title<BR><B>[mail</B> send an item to a player's bank<BR>" +
+            "<B>[statloss</B> your murder penalty")
     };
 
     public static void Initialize()
@@ -65,38 +105,68 @@ public static class ShardGuide
     [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
     public static void OnLogin(PlayerMobile pm)
     {
+        if (ShardData.SetFlag(pm, "guidebook"))
+        {
+            pm.AddToBackpack(new ShardGuideBook());
+            pm.SendMessage(0x8A5, "A Shard Guide book has been placed in your backpack. Double-click it any time.");
+        }
+
         pm.SendMessage(0x8A5, "Welcome! Type [guide to see this shard's features, and [rifts for open event dungeons.");
+    }
+}
+
+/// <summary>
+/// Shard custom: a blessed book that opens the shard guide when double-clicked.
+/// </summary>
+[SerializationGenerator(0, false)]
+public partial class ShardGuideBook : Item
+{
+    [Constructible]
+    public ShardGuideBook() : base(0x0FF2)
+    {
+        Name = "the Shard Guide";
+        Hue = 0x8A5;
+        LootType = LootType.Blessed;
+        Weight = 1.0;
+    }
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        from.SendGump(new ShardGuideGump());
     }
 }
 
 public class ShardGuideGump : DynamicGump
 {
+    private const int RowHeight = 24;
     private readonly int _topic;
 
     public override bool Singleton => true;
 
-    public ShardGuideGump(int topic = 0) : base(80, 60) => _topic = topic;
+    public ShardGuideGump(int topic = 0) : base(80, 40) => _topic = topic;
 
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
         var topics = ShardGuide.Topics;
+        var height = 60 + topics.Length * RowHeight + 20;
+
         builder.AddPage();
-        builder.AddBackground(0, 0, 640, 440, 9270);
-        builder.AddAlphaRegion(10, 10, 620, 420);
-        builder.AddHtml(20, 18, 600, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Shard Guide</BIG></CENTER></BASEFONT>");
+        builder.AddBackground(0, 0, 660, height, 9270);
+        builder.AddAlphaRegion(10, 10, 640, height - 20);
+        builder.AddHtml(20, 18, 620, 20, "<BASEFONT COLOR=#FFD700><CENTER><BIG>Shard Guide</BIG></CENTER></BASEFONT>");
 
         var y = 50;
         for (var i = 0; i < topics.Length; i++)
         {
             builder.AddButton(20, y, i == _topic ? 4006 : 4005, 4007, i + 1);
             var color = i == _topic ? "#FFD700" : "#FFFFFF";
-            builder.AddHtml(55, y + 2, 180, 20, $"<BASEFONT COLOR={color}>{topics[i].Title}</BASEFONT>");
-            y += 32;
+            builder.AddHtml(55, y + 2, 200, 20, $"<BASEFONT COLOR={color}>{topics[i].Title}</BASEFONT>");
+            y += RowHeight;
         }
 
         var t = topics[_topic];
-        builder.AddHtml(250, 50, 370, 22, $"<BASEFONT COLOR=#FFD700><BIG>{t.Title}</BIG></BASEFONT>");
-        builder.AddHtml(250, 78, 370, 340, $"<BASEFONT COLOR=#FFFFFF>{t.Html}</BASEFONT>", scrollbar: true);
+        builder.AddHtml(265, 50, 375, 22, $"<BASEFONT COLOR=#FFD700><BIG>{t.Title}</BIG></BASEFONT>");
+        builder.AddHtml(265, 78, 375, height - 100, $"<BASEFONT COLOR=#FFFFFF>{t.Html}</BASEFONT>", scrollbar: true);
     }
 
     public override void OnResponse(NetState state, in RelayInfo info)

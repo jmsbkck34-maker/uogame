@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Dungeons.EventRift",
+  "properties": [
+    {
+      "name": "Dungeon",
+      "type": "string",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "Destination",
+      "type": "Server.Point3D",
+      "rule": "PrimitiveUOTypeMigrationRule",
+      "ruleArguments": [
+        "Point3D"
+      ]
+    }
+  ]
+}

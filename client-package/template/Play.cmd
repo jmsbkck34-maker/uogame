@@ -40,11 +40,12 @@ if exist "%HERE%ClientArt\anim7.mul" (
 rem Assistant: razorenhanced (default), razor or none. Set by the installer in assistant.txt.
 set "ASSIST=razorenhanced"
 if exist "%HERE%assistant.txt" set /p ASSIST=<"%HERE%assistant.txt"
-set "PLUGIN=./RazorEnhanced/RazorEnhanced.exe"
-if /i "%ASSIST%"=="razor" set "PLUGIN=./Razor/Razor.exe"
+rem Full paths: ClassicUO resolves relative plugin paths against its Data\Plugins folder.
+set "PLUGIN=%HERE%ClassicUO\RazorEnhanced\RazorEnhanced.exe"
+if /i "%ASSIST%"=="razor" set "PLUGIN=%HERE%ClassicUO\Razor\Razor.exe"
 if /i "%ASSIST%"=="none" set "PLUGIN="
 
-start "" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "%PLUGIN%" -last_server_name "__SHARD_NAME__"
+start "" /D "%HERE%ClassicUO" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "%PLUGIN%" -last_server_name "__SHARD_NAME__"
 exit /b 0
 
 :nouo
