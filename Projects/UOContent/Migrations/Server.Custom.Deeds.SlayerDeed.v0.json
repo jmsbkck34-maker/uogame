@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Deeds.SlayerDeed",
+  "properties": [
+    {
+      "name": "Slayer",
+      "type": "Server.Items.SlayerName",
+      "rule": "EnumMigrationRule"
+    }
+  ]
+}

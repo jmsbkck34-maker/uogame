@@ -27,6 +27,11 @@ public partial class KillTotem : BossAltar
     [SerializedCommandProperty(AccessLevel.GameMaster)]
     private int _kills;
 
+    // Set when placed by [BuildDungeons, so a rebuild can replace it.
+    [SerializableField(3)]
+    [SerializedCommandProperty(AccessLevel.GameMaster)]
+    private string _dungeonTag;
+
     [Constructible(AccessLevel.GameMaster)]
     public KillTotem() : this("Dragon", "the Dread Wyrm")
     {

@@ -32,6 +32,7 @@ public class ShardItemsGump : DynamicGump
     private const int BtnInformant = 900;
     private const int BtnRda = 901;
     private const int BtnBack = 902;
+    private const int BtnDungeons = 903;
 
     private readonly PlayerMobile _pm;
 
@@ -41,7 +42,7 @@ public class ShardItemsGump : DynamicGump
 
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
-        var height = 90 + (_entries.Length + 3) * 24;
+        var height = 90 + (_entries.Length + 4) * 24;
         builder.AddPage();
         builder.AddBackground(0, 0, 340, height, 9270);
         builder.AddAlphaRegion(10, 10, 320, height - 20);
@@ -63,6 +64,10 @@ public class ShardItemsGump : DynamicGump
         builder.AddHtml(60, y + 2, 260, 20, "<BASEFONT COLOR=#FFFFFF>Start a dungeon adventure now</BASEFONT>");
         y += 24;
 
+        builder.AddButton(25, y, 4005, 4007, BtnDungeons);
+        builder.AddHtml(60, y + 2, 260, 20, "<BASEFONT COLOR=#FFFFFF>Rebuild custom dungeons (portals, spawns, bosses)</BASEFONT>");
+        y += 24;
+
         builder.AddButton(25, y, 4014, 4016, BtnBack);
         builder.AddHtml(60, y + 2, 260, 20, "<BASEFONT COLOR=#FFFFFF>Back to panel</BASEFONT>");
     }
@@ -82,6 +87,9 @@ public class ShardItemsGump : DynamicGump
             case BtnInformant:
                 new HouseInformant().MoveToWorld(_pm.Location, _pm.Map);
                 _pm.SendMessage("Norton the informant has been placed.");
+                break;
+            case BtnDungeons:
+                Dungeons.ShardDungeons.Build(_pm);
                 break;
             case BtnRda:
                 _pm.SendMessage(DungeonAdventures.Start() ? "A dungeon adventure has begun. Type [rda for its location." : "An adventure is already running.");

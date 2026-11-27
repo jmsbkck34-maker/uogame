@@ -18,7 +18,15 @@ if not defined UODIR if exist "%ProgramFiles(x86)%\Electronic Arts\Ultima Online
 if not defined UODIR goto :nouo
 if not exist "%UODIR%\tiledata.mul" goto :nouo
 
-start "" "%HERE%ClassicUO\ClassicUO.exe" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "./RazorEnhanced/RazorEnhanced.exe" -last_server_name "__SHARD_NAME__"
+rem Shard map files (custom dungeons) replace the matching official files.
+set "OVR=%HERE%ClassicUO\shard-files.txt"
+(
+  echo map0LegacyMUL.uop=%HERE%MapData\map0LegacyMUL.uop
+  echo staidx0.mul=%HERE%MapData\staidx0.mul
+  echo statics0.mul=%HERE%MapData\statics0.mul
+) > "%OVR%"
+
+start "" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip __SERVER_HOST__ -port __SERVER_PORT__ -clientversion __CLIENT_VERSION__ -plugins "./RazorEnhanced/RazorEnhanced.exe" -last_server_name "__SHARD_NAME__"
 exit /b 0
 
 :nouo

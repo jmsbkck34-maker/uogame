@@ -61,6 +61,14 @@ function Expand-Template($name) {
     $text = ($text -replace "`r?`n", "`r`n")
     [IO.File]::WriteAllText((Join-Path $staging $name), $text, (New-Object System.Text.ASCIIEncoding))
 }
+# Shard map files (custom dungeons), if they have been generated.
+$mapData = Join-Path (Split-Path $root -Parent) "Distribution\MapData"
+if (Test-Path $mapData) {
+    Copy-Item $mapData (Join-Path $staging "MapData") -Recurse
+} else {
+    Write-Warning "No Distribution\MapData folder: the client will not see custom dungeons."
+}
+
 Expand-Template "Play.cmd"
 Expand-Template "README.txt"
 

@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Events.SlotMachine",
+  "properties": [
+    {
+      "name": "Bet",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

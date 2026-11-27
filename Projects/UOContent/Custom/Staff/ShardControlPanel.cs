@@ -290,7 +290,8 @@ public class ShardControlGump : DynamicGump
                     string[] steps =
                     {
                         "DoorGen", "SignGen", "TelGen", "MoonGen", "Decorate",
-                        "ImportSpawners Data/Spawns/shared/felucca/*.json", "GenChamps", "GenerateFactions"
+                        "ImportSpawners Data/Spawns/shared/felucca/*.json", "GenChamps", "GenerateFactions",
+                        "BuildDungeons"
                     };
 
                     foreach (var step in steps)

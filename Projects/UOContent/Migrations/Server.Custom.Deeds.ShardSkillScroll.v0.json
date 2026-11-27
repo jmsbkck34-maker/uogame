@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Deeds.ShardSkillScroll",
+  "properties": [
+    {
+      "name": "Skill",
+      "type": "Server.SkillName",
+      "rule": "EnumMigrationRule"
+    }
+  ]
+}
