@@ -154,13 +154,13 @@ public static class TalismanSystem
         }
     }
 
-    private static bool IsFencing(BaseWeapon w) => w is Dagger || w.Skill == SkillName.Fencing;
+    private static bool IsOneHandedMelee(BaseWeapon w) => w is not BaseRanged and not Fists && w.Layer == Layer.OneHanded;
 
     private static bool MatchesStyle(TalismanKind kind, BaseWeapon w) => kind switch
     {
         TalismanKind.Warlord or TalismanKind.Bulwark => w is not BaseRanged,
         TalismanKind.Hunter                          => w is BaseRanged,
-        TalismanKind.Shadow                          => IsFencing(w),
+        TalismanKind.Assassin                        => IsOneHandedMelee(w),
         _                                            => false
     };
 
@@ -204,6 +204,35 @@ public static class TalismanSystem
         }
     }
 
+    // ------------------------------------------------------------------ poison (Assassin)
+
+    /// <summary>
+    /// Assassin: chance a poisoned one-handed weapon keeps its poison charge on a hit, 2% per level (20% at level 10).
+    /// Called from BaseSword, BaseKnife and BaseSpear before a charge is used.
+    /// </summary>
+    public static bool KeepPoisonCharge(Mobile attacker, Mobile defender, BaseWeapon weapon)
+    {
+        var t = GetActive(attacker);
+        if (t == null || t.Kind != TalismanKind.Assassin || !IsHostileCreature(defender) || !MatchesStyle(t.Kind, weapon))
+        {
+            return false;
+        }
+
+        return Utility.Random(100) < 2 * t.TalismanLevel;
+    }
+
+    /// <summary>Assassin: poison ticks the wearer caused deal +2% damage per level (+20% at level 10). Called from Poison.cs.</summary>
+    public static int ModifyPoisonDamage(Mobile from, Mobile target, int damage)
+    {
+        var t = GetActive(from);
+        if (t == null || t.Kind != TalismanKind.Assassin || !IsHostileCreature(target) || damage <= 0)
+        {
+            return damage;
+        }
+
+        return (int)Math.Round(damage * (1 + 0.02 * t.TalismanLevel), MidpointRounding.AwayFromZero);
+    }
+
     // ------------------------------------------------------------------ weapons
 
     /// <summary>Hunter: relative hit chance bonus with bows and crossbows, +2% per level (+20% at level 10).</summary>
@@ -233,7 +262,7 @@ public static class TalismanSystem
         {
             TalismanKind.Warlord => 4 * t.TalismanLevel,
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
-            TalismanKind.Shadow  => 5 * t.TalismanLevel,
+            TalismanKind.Assassin => 2 * t.TalismanLevel,
             _                    => 0
         };
 
@@ -250,7 +279,7 @@ public static class TalismanSystem
             bonus += 5 + 2 * mark.Level;
         }
 
-        if (t.Kind == TalismanKind.Shadow)
+        if (t.Kind == TalismanKind.Assassin)
         {
             if (t.ActiveSigil(SigilKind.ExploitWeakness) is { } ew && defender.Hits < defender.HitsMax / 2)
             {
@@ -360,7 +389,7 @@ public static class TalismanSystem
 
                 break;
 
-            case TalismanKind.Shadow:
+            case TalismanKind.Assassin:
                 if (Proc(pm, t, SigilKind.GuttingStrike, 20, 30, out lvl))
                 {
                     SetCooldown(pm, SigilKind.GuttingStrike, Math.Max(8, 30 - lvl));
@@ -532,7 +561,7 @@ public static class TalismanSystem
             // Trade-off for its damage: +1% damage taken from creatures per level (+10% at level 10).
             reduction -= 0.01 * t.TalismanLevel;
         }
-        else if (t.Kind == TalismanKind.Shadow && Proc(pm, t, SigilKind.Evasion, 20, 8, out lvl))
+        else if (t.Kind == TalismanKind.Assassin && Proc(pm, t, SigilKind.Evasion, 20, 8, out lvl))
         {
             reduction += (10 + 3 * lvl) / 100.0;
             pm.FixedEffect(0x37B9, 10, 5, 0x455, 0);

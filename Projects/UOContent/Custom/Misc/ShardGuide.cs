@@ -40,15 +40,16 @@ public static class ShardGuide
         new("Ascendant talismans",
             "Visit the <B>Talisman Shrine</B> at the West Britain Bank. Complete the <B>Trial of Might</B> (slay 150 " +
             "creatures with 400+ hit points) to claim a talisman for free, or buy one. Five kinds: <B>Archmage</B> " +
-            "(spells), <B>Bulwark</B> (tank), <B>Warlord</B> (melee), <B>Hunter</B> (archery) and <B>Shadow</B> " +
-            "(fencing and daggers).<BR><BR>" +
+            "(spells), <B>Bulwark</B> (tank), <B>Warlord</B> (melee), <B>Hunter</B> (archery) and <B>Assassin</B> " +
+            "(one-handed weapons and poison).<BR><BR>" +
             "Wear it in your talisman slot. After 10 minutes of attuning (or a 5,000 gold tribute) it gives its bonus " +
             "and gains experience from the damage you deal with its style, up to level 10.<BR><BR>" +
             "<B>Bulwark</B> cuts creature damage, stops any single creature hit (weapons, breath, spells, specials) " +
             "from taking more than 30% of your max hits at level 10, and after you parry, your next melee hit deals up to " +
             "+10% damage. <B>Warlord</B> hits harder but takes up to 10% more damage from creatures. <B>Hunter</B> gives " +
             "up to +20% archery damage and +20% hit chance. <B>Archmage</B> gives up to +20% spell damage and 20% " +
-            "cheaper spells.<BR><BR>" +
+            "cheaper spells. <B>Assassin</B> gives up to +20% one-handed weapon damage, +20% poison damage and a 20% chance " +
+            "per hit to keep your weapon's poison charge.<BR><BR>" +
             "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event " +
             "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
             "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +

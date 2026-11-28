@@ -35,7 +35,11 @@ namespace Server.Items
 
             if (!Core.AOS && Poison != null && PoisonCharges > 0)
             {
-                --PoisonCharges;
+                // Shard custom: Assassin talisman can keep the poison charge.
+                if (!Server.Custom.Talismans.TalismanSystem.KeepPoisonCharge(attacker, defender, this))
+                {
+                    --PoisonCharges;
+                }
 
                 if (Utility.RandomBool()) // 50% chance to poison
                 {

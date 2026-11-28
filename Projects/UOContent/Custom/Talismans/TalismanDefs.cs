@@ -9,7 +9,7 @@ public enum TalismanKind
     Bulwark,  // tanks (melee, takes less damage)
     Warlord,  // melee damage
     Hunter,   // archery
-    Shadow    // fencing and daggers
+    Assassin  // one-handed weapons and poison (was "Shadow"; same saved value)
 }
 
 /// <summary>Shard custom: every sigil (ability) a talisman can hold. Values are saved: append only.</summary>
@@ -43,7 +43,7 @@ public enum SigilKind
     Scavenger,
     MarkedPrey,
 
-    // Shadow
+    // Assassin
     ExploitWeakness,
     VenomEdge,
     GuttingStrike,
@@ -71,15 +71,15 @@ public static class TalismanDefs
     public static readonly TalismanInfo[] Talismans =
     {
         new(TalismanKind.Archmage, "Talisman of the Archmage", 0x2F58, 0x4F2, "Spell casters",
-            "+4% spell damage and -2% mana cost per level. Experience from spell damage; armor slows it."),
+            "+2% spell damage and -2% mana cost per level. Experience from spell damage; armor slows it."),
         new(TalismanKind.Bulwark, "Bulwark Talisman", 0x2F59, 0x3B2, "Tanks",
-            "-3% damage taken from creatures per level. Experience from melee damage."),
+            "-3% damage taken from creatures per level; caps one creature hit; parry empowers your next hit. Experience from melee damage."),
         new(TalismanKind.Warlord, "Warlord's Talisman", 0x2F5A, 0x21, "Melee fighters",
-            "+4% melee damage per level. Experience from melee damage."),
+            "+4% melee damage and +1% damage taken per level. Experience from melee damage."),
         new(TalismanKind.Hunter, "Hunter's Talisman", 0x2F5B, 0x59B, "Archers",
-            "+4% bow and crossbow damage per level. Experience from archery damage."),
-        new(TalismanKind.Shadow, "Shadow Talisman", 0x2F58, 0x455, "Fencers and dagger fighters",
-            "+5% fencing and dagger damage per level. Experience from fencing and dagger damage.")
+            "+2% bow and crossbow damage and +2% hit chance per level. Experience from archery damage."),
+        new(TalismanKind.Assassin, "Assassin's Talisman", 0x2F58, 0x455, "One-handed weapons and poisoners",
+            "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to keep a poison charge, per level. Experience from one-handed weapon damage.")
     };
 
     public static readonly SigilInfo[] Sigils =
@@ -128,15 +128,15 @@ public static class TalismanDefs
         new(SigilKind.MarkedPrey, TalismanKind.Hunter, "Marked Prey", false,
             "Your first shot marks a creature: your shots deal more damage to it for 10 seconds."),
 
-        new(SigilKind.ExploitWeakness, TalismanKind.Shadow, "Exploit Weakness", false,
+        new(SigilKind.ExploitWeakness, TalismanKind.Assassin, "Exploit Weakness", false,
             "More damage against creatures below half health."),
-        new(SigilKind.VenomEdge, TalismanKind.Shadow, "Venom Edge", false,
+        new(SigilKind.VenomEdge, TalismanKind.Assassin, "Venom Edge", false,
             "More damage against poisoned creatures."),
-        new(SigilKind.GuttingStrike, TalismanKind.Shadow, "Gutting Strike", false,
+        new(SigilKind.GuttingStrike, TalismanKind.Assassin, "Gutting Strike", false,
             "Hits can open a deep bleeding wound."),
-        new(SigilKind.SmokeVeil, TalismanKind.Shadow, "Smoke Veil", true,
+        new(SigilKind.SmokeVeil, TalismanKind.Assassin, "Smoke Veil", true,
             "Use: vanish into hiding at once."),
-        new(SigilKind.Evasion, TalismanKind.Shadow, "Evasion", false,
+        new(SigilKind.Evasion, TalismanKind.Assassin, "Evasion", false,
             "Creature hits can glance off you for less damage.")
     };
 

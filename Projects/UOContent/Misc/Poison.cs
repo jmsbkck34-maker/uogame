@@ -132,6 +132,9 @@ public class PoisonImpl : Poison
                 From.SendLocalizedMessage(1072850);
             }
 
+            // Shard custom: Assassin talisman poison damage
+            damage = Server.Custom.Talismans.TalismanSystem.ModifyPoisonDamage(From, _mobile, damage);
+
             From?.DoHarmful(_mobile, true);
 
             (_mobile as IHonorTarget)?.ReceivedHonorContext?.OnTargetPoisoned();
