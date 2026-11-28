@@ -40,7 +40,33 @@ public static class VendorModels
         [typeof(Barkeeper)] = new[] { 1130, 1131, 1132 }, // shares the Tavern Keeper look
         [typeof(Waiter)] = new[] { 1133, 1134, 1135 },
         [typeof(Cook)] = new[] { 1136, 1137, 1138 },
-        [typeof(Baker)] = new[] { 1139, 1140, 1141 }
+        [typeof(Baker)] = new[] { 1139, 1140, 1141 },
+        [typeof(AnimalTrainer)] = new[] { 1142, 1143, 1144 },
+        [typeof(Shipwright)] = new[] { 1145, 1146, 1147 },
+        [typeof(Herbalist)] = new[] { 1148, 1149, 1150 },
+        [typeof(Carpenter)] = new[] { 1151, 1152, 1153 },
+        [typeof(Architect)] = new[] { 1154, 1155, 1156 },
+        [typeof(RealEstateBroker)] = new[] { 1154, 1155, 1156 }, // shares the Architect look
+        [typeof(Mapmaker)] = new[] { 1157, 1158, 1159 },
+        [typeof(Tinker)] = new[] { 1160, 1161, 1162 },
+        [typeof(TinkerGuildmaster)] = new[] { 1160, 1161, 1162 },
+        [typeof(Jeweler)] = new[] { 1163, 1164, 1165 },
+        [typeof(Tanner)] = new[] { 1166, 1167, 1168 },
+        [typeof(Furtrader)] = new[] { 1166, 1167, 1168 }, // shares the Tanner look
+        [typeof(CustomHairstylist)] = new[] { 1169, 1170, 1171 },
+        [typeof(Scribe)] = new[] { 1172, 1173, 1174 },
+        [typeof(Bowyer)] = new[] { 1175, 1176, 1177 },
+        [typeof(RangerGuildmaster)] = new[] { 1175, 1176, 1177 }, // shares the Bowyer look
+        [typeof(Farmer)] = new[] { 1178, 1179, 1180 },
+        [typeof(Rancher)] = new[] { 1178, 1179, 1180 }, // shares the Farmer look
+        [typeof(Beekeeper)] = new[] { 1178, 1179, 1180 }, // shares the Farmer look
+        [typeof(Bard)] = new[] { 1181, 1182, 1183 },
+        [typeof(BardGuildmaster)] = new[] { 1181, 1182, 1183 },
+        [typeof(WarriorGuildmaster)] = new[] { 1184, 1185, 1186 },
+        [typeof(MinerGuildmaster)] = new[] { 1187, 1188, 1189 },
+        [typeof(ThiefGuildmaster)] = new[] { 1190, 1191, 1192 },
+        [typeof(FisherGuildmaster)] = new[] { 1121, 1122, 1123 }, // shares the Fisherman look
+        [typeof(MerchantGuildmaster)] = new[] { 1115, 1116, 1117 } // shares the Provisioner look
     };
 
     private static readonly HashSet<int> _allBodies = new();
