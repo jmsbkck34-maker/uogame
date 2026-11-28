@@ -59,7 +59,9 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1092 | bard-player | people | Bard player body (class look, male) |
 | 1093 | beastmaster-player | people | Beastmaster player body (class look, male) |
 | 1094 | shapeshifter-player | people | Shapeshifter player body (class look, female) |
-| Free | 1007–1009, 1013–1019, 1025, 1095–1099, 1193–1238 | | Use these for new models |
+| 1095 | archmage-player-female | people | Female Archmage player body |
+| 1096 | cleric-player-male | people | Male Cleric player body |
+| Free | 1007–1009, 1013–1019, 1025, 1097–1099, 1193–1238 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |
