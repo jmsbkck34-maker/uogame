@@ -39,9 +39,9 @@ public class TalismanGump : DynamicGump
         builder.AddHtml(30, 85, 700, 22, $"<BASEFONT COLOR=#FFD700><BIG>{levelText}</BIG></BASEFONT>");
 
         string status;
-        if (t.Parent != _pm)
+        if (t.Wearer != _pm)
         {
-            status = "<BASEFONT COLOR=#AAAAAA>Not worn. Put it on in your talisman slot to use it.</BASEFONT>";
+            status = "<BASEFONT COLOR=#AAAAAA>Not in use. Wear it in your talisman slot, or make it the active talisman in your codex.</BASEFONT>";
         }
         else if (t.IsAttuned)
         {
@@ -108,7 +108,7 @@ public class TalismanGump : DynamicGump
     public override void OnResponse(NetState state, in RelayInfo info)
     {
         var t = _talisman;
-        if (t.Deleted || !(t.IsChildOf(_pm.Backpack) || t.Parent == _pm))
+        if (t.Deleted || !t.IsOwnedBy(_pm))
         {
             return;
         }
@@ -121,7 +121,7 @@ public class TalismanGump : DynamicGump
 
         if (id == 2)
         {
-            if (t.Parent != _pm || t.IsAttuned)
+            if (t.Wearer != _pm || t.IsAttuned)
             {
                 // nothing to do
             }

@@ -86,6 +86,12 @@ public enum Stat
 [PropertyObject]
 public class Skill
 {
+    /// <summary>Shard custom: skill value used while <see cref="PvpCapCheck"/> says a mobile is fighting players.</summary>
+    public static double PvpSkillCap { get; set; } = 100.0;
+
+    /// <summary>Shard custom: set by content; returns true while a mobile is in combat with a player.</summary>
+    public static Func<Mobile, bool> PvpCapCheck { get; set; }
+
     private ushort m_Base;
     private ushort m_Cap;
 
@@ -240,6 +246,12 @@ public class Skill
             if (raceBonus > value)
             {
                 value = raceBonus;
+            }
+
+            // Shard custom: skills above 100 (power scrolls) count as 100 while fighting players.
+            if (value > PvpSkillCap && PvpCapCheck?.Invoke(Owner.Owner) == true)
+            {
+                value = PvpSkillCap;
             }
 
             return value;

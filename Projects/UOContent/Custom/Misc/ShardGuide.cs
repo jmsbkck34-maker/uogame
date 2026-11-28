@@ -54,7 +54,10 @@ public static class ShardGuide
             "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
             "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +
             "the cap to 5, bright to 10, radiant to 15. Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
-            "<B>[talisman</B> opens your talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
+            "<B>Talisman Codex:</B> every character gets one. Wear it in your talisman slot; it holds up to 5 talismans and " +
+            "runs one at a time. Drop a talisman on it (or use its Add button), then pick which one to use. Switching starts a " +
+            "new attunement. Target the codex with a sigil stone to apply it to the right talisman inside.<BR><BR>" +
+            "<B>[talisman</B> opens your codex or talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
             "Razor hotkeys). Talismans never work against players, and fighting a player makes them attune again."),
         new("Bosses and adventures",
             "<B>Boss altars:</B> monsters in dungeons drop summoning crystals; offer enough at an altar to summon " +
@@ -87,6 +90,8 @@ public static class ShardGuide
             "<B>[achievements</B> to see your progress and <B>[title</B> to wear a title you have earned."),
         new("PvP, factions and murderers",
             "Felucca is open PvP. <B>Factions</B> are active: join at a faction stronghold.<BR><BR>" +
+            "<B>UOR rules in PvP:</B> while you are fighting a player or a player's pet, skills above 100 (power scrolls) " +
+            "count as 100, and talismans and sigils do nothing.<BR><BR>" +
             "Murderers suffer timed stat and skill loss (<B>[statloss</B>). Victims can post bounties, and a " +
             "murderer's carved head can be turned in to the guards. A beheaded murderer has 4 minutes to buy the " +
             "head back.<BR><BR>House rules: up to 3 accounts per household, and only one character per household " +

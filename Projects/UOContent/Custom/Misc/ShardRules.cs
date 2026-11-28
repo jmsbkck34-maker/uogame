@@ -16,6 +16,11 @@ public static class ShardRules
     public static void Configure()
     {
         OnePvPCharacterPerIP = ServerConfiguration.GetOrUpdateSetting("shard.rules.onePvPCharacterPerIP", true);
+
+        // UOR-style PvP: skills above this count as this while fighting a player or a player's pet (0 = off).
+        var cap = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpSkillCap", 100.0);
+        Skill.PvpSkillCap = cap;
+        Skill.PvpCapCheck = cap > 0 ? m => m is PlayerMobile pm && InPvpCombat(pm) : null;
     }
 
     /// <summary>Returns false (and explains why) if this harmful action breaks the multi-client PvP rule.</summary>
@@ -47,6 +52,31 @@ public static class ShardRules
         }
 
         return true;
+    }
+
+    /// <summary>True while a player is in combat (2 minute aggression) with another player or a player's pet or summon.</summary>
+    public static bool InPvpCombat(PlayerMobile pm) =>
+        HasPlayerSide(pm, pm.Aggressors, true) || HasPlayerSide(pm, pm.Aggressed, false);
+
+    private static bool HasPlayerSide(PlayerMobile pm, List<AggressorInfo> list, bool attacker)
+    {
+        if (list == null)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < list.Count; i++)
+        {
+            var info = list[i];
+            var other = attacker ? info.Attacker : info.Defender;
+            var owner = other is BaseCreature bc ? bc.GetMaster() : other;
+            if (owner is PlayerMobile && owner != pm && !info.Expired)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool InPlayerCombat(Mobile m) => HasPlayerEntry(m.Aggressors, true) || HasPlayerEntry(m.Aggressed, false);

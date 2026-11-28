@@ -59,7 +59,11 @@ public static class TalismanSystem
     {
         CommandSystem.Register("Talisman", AccessLevel.Player, e =>
         {
-            if (e.Mobile is PlayerMobile pm && pm.Talisman is AscendantTalisman t)
+            if (e.Mobile is PlayerMobile cpm && cpm.Talisman is TalismanCodex codex)
+            {
+                cpm.SendGump(new TalismanCodexGump(cpm, codex));
+            }
+            else if (e.Mobile is PlayerMobile pm && pm.Talisman is AscendantTalisman t)
             {
                 pm.SendGump(new TalismanGump(pm, t));
             }
@@ -83,7 +87,15 @@ public static class TalismanSystem
     // ------------------------------------------------------------------ helpers
 
     public static AscendantTalisman GetActive(Mobile m) =>
-        Enabled && m is PlayerMobile { Alive: true } pm && pm.Talisman is AscendantTalisman { IsAttuned: true } t ? t : null;
+        Enabled && m is PlayerMobile { Alive: true } pm && GetWorn(pm) is { IsAttuned: true } t ? t : null;
+
+    /// <summary>The talisman a player is using: worn directly, or the active one in a worn codex.</summary>
+    public static AscendantTalisman GetWorn(Mobile m) => m?.Talisman switch
+    {
+        AscendantTalisman t => t,
+        TalismanCodex c     => c.Active,
+        _                   => null
+    };
 
     /// <summary>Players and everything they control (pets, summons).</summary>
     public static bool IsPlayerSide(Mobile m) =>
@@ -180,7 +192,7 @@ public static class TalismanSystem
     /// <summary>Called whenever a player fights another player: the talisman goes back to sleep.</summary>
     public static void OnPvp(Mobile m)
     {
-        if (m is not PlayerMobile pm || pm.Talisman is not AscendantTalisman t)
+        if (m is not PlayerMobile pm || GetWorn(pm) is not { } t)
         {
             return;
         }
@@ -661,7 +673,7 @@ public static class TalismanSystem
     /// <summary>[sigil N: uses the Nth switched-on usable sigil.</summary>
     public static void UseSigilSlot(PlayerMobile pm, int slot)
     {
-        if (pm.Talisman is not AscendantTalisman t)
+        if (GetWorn(pm) is not { } t)
         {
             pm.SendMessage("You aren't wearing an Ascendant talisman.");
             return;
@@ -852,7 +864,7 @@ public static class TalismanSystem
 
         if (top != null && bc.Corpse is { Deleted: false } corpse)
         {
-            var prefer = (top.Talisman as AscendantTalisman)?.Kind;
+            var prefer = GetWorn(top)?.Kind;
             if (IsBossLike(bc) && bc.Fame >= 20000 && Utility.Random(1000) < BrightChancePerThousand)
             {
                 corpse.DropItem(SigilStone.CreateRandom(SigilQuality.Bright, prefer));

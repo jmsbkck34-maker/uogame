@@ -93,8 +93,21 @@ public partial class SigilStone : Item
                 return;
             }
 
-            if (targeted is not AscendantTalisman talisman ||
-                !(talisman.IsChildOf(from.Backpack) || talisman.Parent == from))
+            // Targeting a codex picks the talisman in it that this sigil belongs to.
+            if (targeted is TalismanCodex codex && codex.IsOwnedBy(from))
+            {
+                var kind = TalismanDefs.Get(_stone.Sigil).Talisman;
+                targeted = codex.Active is { } a && a.Kind == kind
+                    ? a
+                    : codex.FindKind(kind);
+                if (targeted == null)
+                {
+                    from.SendMessage($"Your codex holds no {TalismanDefs.Get(kind).Name} for that sigil.");
+                    return;
+                }
+            }
+
+            if (targeted is not AscendantTalisman talisman || !talisman.IsOwnedBy(from))
             {
                 from.SendMessage("Target one of your own talismans (worn or in your backpack).");
                 return;

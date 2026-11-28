@@ -1,0 +1,23 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Talismans.TalismanCodex",
+  "properties": [
+    {
+      "name": "Talismans",
+      "type": "System.Collections.Generic.List\u003CServer.Custom.Talismans.AscendantTalisman\u003E",
+      "rule": "ListMigrationRule",
+      "ruleArguments": [
+        "Server.Custom.Talismans.AscendantTalisman",
+        "SerializableInterfaceMigrationRule"
+      ]
+    },
+    {
+      "name": "ActiveIndex",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

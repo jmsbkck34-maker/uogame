@@ -71,7 +71,18 @@ public partial class AscendantTalisman : Item
     public IReadOnlyList<SigilState> Sigils => GetSigils();
 
     /// <summary>True once the attunement wait after putting it on (or after PvP) has passed.</summary>
-    public bool IsAttuned => Parent is Mobile && Core.Now >= _attunedAt;
+    public bool IsAttuned => Wearer != null && Core.Now >= _attunedAt;
+
+    /// <summary>The codex holding this talisman (not saved: the codex sets it when loaded).</summary>
+    public TalismanCodex HeldIn { get; internal set; }
+
+    /// <summary>Who this talisman is working for: worn directly, or the active talisman of a worn codex.</summary>
+    public Mobile Wearer =>
+        Parent as Mobile ?? (HeldIn is { Deleted: false, Parent: Mobile m } c && c.Active == this ? m : null);
+
+    /// <summary>Worn, in the backpack, or held in a codex the player has.</summary>
+    public bool IsOwnedBy(Mobile m) =>
+        IsChildOf(m.Backpack) || Parent == m || HeldIn is { Deleted: false } c && c.IsOwnedBy(m);
 
     public TimeSpan AttuneRemaining => _attunedAt > Core.Now ? _attunedAt - Core.Now : TimeSpan.Zero;
 
@@ -325,7 +336,7 @@ public partial class AscendantTalisman : Item
 
     public override void OnDoubleClick(Mobile from)
     {
-        if (from is PlayerMobile pm && (IsChildOf(pm.Backpack) || Parent == pm || pm.AccessLevel >= AccessLevel.GameMaster))
+        if (from is PlayerMobile pm && (IsOwnedBy(pm) || pm.AccessLevel >= AccessLevel.GameMaster))
         {
             pm.SendGump(new TalismanGump(pm, this));
         }
