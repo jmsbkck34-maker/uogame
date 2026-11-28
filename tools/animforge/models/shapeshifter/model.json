@@ -1,0 +1,9 @@
+{
+  "name": "Shapeshifter",
+  "body": 1002,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

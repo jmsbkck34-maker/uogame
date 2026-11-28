@@ -1,0 +1,9 @@
+{
+  "name": "Lantern Summoner",
+  "body": 1001,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

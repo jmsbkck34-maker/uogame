@@ -64,5 +64,11 @@
 # Ignore everything under tools/ except the operator scripts checked in below.
 /tools/*
 !/tools/Export-IpBlocklist.ps1
+# Art and map tools (and the shard's own model art) are tracked. Never commit EA exports.
+!/tools/animforge/
+!/tools/mapforge/
+/tools/animforge/templates/
+/tools/**/__pycache__/
 /Distribution/ClientData/
 /Distribution/MapData-next/
+*.blend1

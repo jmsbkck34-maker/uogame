@@ -1,0 +1,9 @@
+{
+  "name": "Beastmaster",
+  "body": 1005,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
