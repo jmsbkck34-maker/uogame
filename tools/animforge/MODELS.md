@@ -48,7 +48,7 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1075 | bulwark-player | people | Bulwark player body (class look, male) |
 | 1088 | warlord-player | people | Warlord player body (class look, male) |
 | 1089 | hunter-player | people | Hunter player body (class look, female) |
-| 1090 | assassin-player | people | Assassin player body (class look) |
+| 1090 | assassin-player | people | Assassin player body (class look, male) |
 | 1076–1078 | blacksmith-a, -b, -c | monster | Blacksmith vendors and guildmasters, 3 colour variants (live) |
 | 1079–1081 | mage-a, -b, -c | monster | Mage vendors and guildmasters, 3 colour variants (live) |
 | 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, shared by Weaver, 3 colour variants (live) |

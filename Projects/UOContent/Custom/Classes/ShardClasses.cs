@@ -95,7 +95,7 @@ public static class ShardClasses
     {
         TalismanKind.Summoner => "female",
         TalismanKind.Hunter   => "female",
-        _                     => "male" // Archmage, Bulwark, Warlord and the pre-class body
+        _                     => "male" // Archmage, Bulwark, Warlord, Assassin and the pre-class body
     };
 
     /// <summary>For the class choice: what a character of this class will look like.</summary>
