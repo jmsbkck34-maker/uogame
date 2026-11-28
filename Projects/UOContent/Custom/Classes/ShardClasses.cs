@@ -82,10 +82,26 @@ public static class ShardClasses
         TalismanKind.Bulwark  => 1075,
         TalismanKind.Warlord  => 1088,
         TalismanKind.Hunter   => 1089,
-        _                     => 1090 // Assassin
+        TalismanKind.Assassin => 1090,
+        TalismanKind.Summoner => 1073, // lantern-summoner-people
+        _                     => 0     // no player model planned yet
     };
 
-    public static bool ClassBodyAvailable(TalismanKind kind) => new Body(ClassBody(kind)).Type == BodyType.Human;
+    public static bool ClassBodyAvailable(TalismanKind kind) =>
+        ClassBody(kind) > 0 && new Body(ClassBody(kind)).Type == BodyType.Human;
+
+    /// <summary>Which gender each class's player model shows (one per class for now).</summary>
+    private static string ModelGender(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Summoner => "female",
+        _                     => "male" // Archmage, Bulwark and the pre-class body are all male
+    };
+
+    /// <summary>For the class choice: what a character of this class will look like.</summary>
+    public static string LookLabel(TalismanKind kind) =>
+        ClassBodyAvailable(kind)
+            ? $"Class look: {ModelGender(kind)} model"
+            : "Class look: your own (no model yet)";
 
     private static bool IsShardPlayerBody(Body body)
     {

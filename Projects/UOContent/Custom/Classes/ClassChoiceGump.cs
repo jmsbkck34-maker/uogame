@@ -70,7 +70,7 @@ public class ClassChoiceGump : DynamicGump
     {
         var classes = TalismanDefs.Talismans;
         var rows = (classes.Length + 1) / 2;
-        var height = 140 + rows * 56;
+        var height = 140 + rows * 62;
         Frame(ref b, 720, height, "Choose Your Class");
         b.AddHtml(30, 55, 660, 60,
             "<BASEFONT COLOR=#FFFFFF>Your class is a sliver of Mondain's shattered Gem, bound to you. It grows as you fight " +
@@ -81,11 +81,12 @@ public class ClassChoiceGump : DynamicGump
         {
             var t = classes[i];
             var x = 30 + i % 2 * 340;
-            var y = 110 + i / 2 * 56;
+            var y = 110 + i / 2 * 62;
             b.AddItem(x, y + 4, t.ItemId, t.Hue);
             b.AddHtml(x + 48, y, 220, 22,
                 $"<BASEFONT COLOR=#FFD700><BIG>{ShardClasses.ClassName(t.Kind)}</BIG></BASEFONT>");
             b.AddHtml(x + 48, y + 22, 220, 20, $"<BASEFONT COLOR=#AAAAAA>{t.Style}</BASEFONT>");
+            b.AddHtml(x + 48, y + 38, 220, 18, $"<BASEFONT COLOR=#88AAFF>{ShardClasses.LookLabel(t.Kind)}</BASEFONT>");
             b.AddButton(x + 260, y + 8, 4005, 4007, 100 + i);
             b.AddHtml(x + 295, y + 10, 50, 20, "<BASEFONT COLOR=#FFFFFF>Look</BASEFONT>");
         }
@@ -103,12 +104,14 @@ public class ClassChoiceGump : DynamicGump
             }
         }
 
-        var height = 230 + sigils.Count * 22 + ShardClasses.SkillSlots * 26 + 90;
+        var height = 240 + sigils.Count * 22 + ShardClasses.SkillSlots * 26 + 90;
         Frame(ref b, 720, height, $"The {ShardClasses.ClassName(_kind)}");
         b.AddItem(30, 55, info.ItemId, info.Hue);
         b.AddHtml(80, 55, 610, 44, $"<BASEFONT COLOR=#FFFFFF>{info.Style}. {info.Bonus}</BASEFONT>");
+        b.AddHtml(80, 95, 610, 18,
+            $"<BASEFONT COLOR=#88AAFF>{ShardClasses.LookLabel(_kind)}. [classlook switches to your normal body, which shows your gear.</BASEFONT>");
 
-        var y = 110;
+        var y = 120;
         b.AddHtml(30, y, 660, 22, "<BASEFONT COLOR=#FFD700>Sigil abilities you can unlock:</BASEFONT>");
         y += 24;
         foreach (var s in sigils)
