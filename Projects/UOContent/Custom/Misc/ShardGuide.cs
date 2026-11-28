@@ -74,7 +74,7 @@ public static class ShardGuide
         new("West Britain Bank hub",
             "A row of vendors stands outside the West Britain Bank, next to a <B>supply shelf</B>: double-click it " +
             "for free kits (reagents, healing, arrows, tools, food) every few hours, and its <B>Catalog</B> for any " +
-            "weapon, armor piece or crafting resource. Skills don't gain inside the bank."),
+            "Vanquishing weapon, Invulnerability armor piece or crafting resource. Skills don't gain inside the bank."),
         new("Boosts",
             "Boost scrolls drop from bosses, invasions and adventures: Skill Gain, Wealth, Bountiful Harvest, " +
             "Pet XP, Animal Affinity, Craftsmanship and Plentiful Bounty. Double-click to start one. Timers keep " +
@@ -91,7 +91,8 @@ public static class ShardGuide
         new("PvP, factions and murderers",
             "Felucca is open PvP. <B>Factions</B> are active: join at a faction stronghold.<BR><BR>" +
             "<B>UOR rules in PvP:</B> while you are fighting a player or a player's pet, skills above 100 (power scrolls) " +
-            "count as 100, and talismans and sigils do nothing.<BR><BR>" +
+            "count as 100, stats count as a 225 total (stat cap scrolls do nothing), leveled pets fight at their " +
+            "unleveled strength, and talismans and sigils do nothing.<BR><BR>" +
             "Murderers suffer timed stat and skill loss (<B>[statloss</B>). Victims can post bounties, and a " +
             "murderer's carved head can be turned in to the guards. A beheaded murderer has 4 minutes to buy the " +
             "head back.<BR><BR>House rules: up to 3 accounts per household, and only one character per household " +

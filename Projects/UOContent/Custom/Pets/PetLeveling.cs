@@ -19,6 +19,11 @@ public class PetLeveling : GenericPersistence
     {
         public int Level = 1;
         public int Experience;
+
+        // What leveling has added to the pet so far (taken back off while it fights players).
+        public int StrBonus;
+        public int HitsBonus;
+        public int DamageBonus;
     }
 
     private static readonly Dictionary<BaseCreature, PetData> _pets = new();
@@ -122,14 +127,81 @@ public class PetLeveling : GenericPersistence
 
     private static void ApplyLevelUp(BaseCreature pet, int newLevel)
     {
+        var data = _pets[pet];
+
         pet.RawStr += StrPerLevel;
+        data.StrBonus += StrPerLevel;
 
         var seed = pet.HitsMaxSeed > 0 ? pet.HitsMaxSeed : pet.HitsMax;
         pet.HitsMaxSeed = seed + HitsPerLevel;
+        data.HitsBonus += HitsPerLevel;
 
         if (newLevel % LevelsPerDamage == 0)
         {
             pet.SetDamage(pet.DamageMin + 1, pet.DamageMax + 1);
+            data.DamageBonus++;
+        }
+    }
+
+    // ------------------------------------------------------------------ UOR PvP: pets fight at their base strength
+
+    private static PetData GetPvpData(BaseCreature pet)
+    {
+        if (!Misc.ShardRules.PvpBasePets || !pet.Controlled || !_pets.TryGetValue(pet, out var data) || data.Level <= 1)
+        {
+            return null;
+        }
+
+        if (!Misc.ShardRules.InPvpCombat(pet))
+        {
+            return null;
+        }
+
+        Misc.ShardRules.MarkLowered(pet);
+        return data;
+    }
+
+    /// <summary>Strength leveling added, taken off while the pet fights a player or a player's pet.</summary>
+    public static int GetPvpStrReduction(BaseCreature pet) => GetPvpData(pet)?.StrBonus ?? 0;
+
+    /// <summary>Hit points leveling added, taken off while the pet fights a player or a player's pet.</summary>
+    public static int GetPvpHitsReduction(BaseCreature pet) => GetPvpData(pet)?.HitsBonus ?? 0;
+
+    /// <summary>Scales a leveled pet's melee hit on a player or a player's pet back to its unleveled damage.</summary>
+    public static int ScalePvpMeleeDamage(Mobile attacker, Mobile defender, int damage)
+    {
+        if (attacker is not BaseCreature pet || damage <= 0 || Misc.ShardRules.GetPlayerOwner(defender) == null)
+        {
+            return damage;
+        }
+
+        var bonus = GetPvpData(pet)?.DamageBonus ?? 0;
+        if (bonus <= 0)
+        {
+            return damage;
+        }
+
+        var avg = (pet.DamageMin + pet.DamageMax) / 2.0;
+        if (avg <= bonus)
+        {
+            return damage;
+        }
+
+        return Math.Max(1, (int)Math.Round(damage * (avg - bonus) / avg));
+    }
+
+    /// <summary>For pets saved before bonuses were recorded: rebuild them from the level and current settings.</summary>
+    private static void EstimateBonuses(PetData data)
+    {
+        data.StrBonus = (data.Level - 1) * StrPerLevel;
+        data.HitsBonus = (data.Level - 1) * HitsPerLevel;
+        data.DamageBonus = 0;
+        for (var l = 2; l <= data.Level; l++)
+        {
+            if (l % LevelsPerDamage == 0)
+            {
+                data.DamageBonus++;
+            }
         }
     }
 
@@ -161,7 +233,7 @@ public class PetLeveling : GenericPersistence
 
     public override void Serialize(IGenericWriter writer)
     {
-        writer.WriteEncodedInt(0); // version
+        writer.WriteEncodedInt(1); // version
 
         var live = new List<(BaseCreature, PetData)>();
         foreach (var (pet, data) in _pets)
@@ -178,21 +250,34 @@ public class PetLeveling : GenericPersistence
             writer.Write(pet);
             writer.WriteEncodedInt(data.Level);
             writer.WriteEncodedInt(data.Experience);
+            writer.WriteEncodedInt(data.StrBonus);
+            writer.WriteEncodedInt(data.HitsBonus);
+            writer.WriteEncodedInt(data.DamageBonus);
         }
     }
 
     public override void Deserialize(IGenericReader reader)
     {
-        reader.ReadEncodedInt(); // version
+        var version = reader.ReadEncodedInt();
         var count = reader.ReadEncodedInt();
         for (var i = 0; i < count; i++)
         {
             var pet = reader.ReadEntity<BaseCreature>();
-            var level = reader.ReadEncodedInt();
-            var xp = reader.ReadEncodedInt();
+            var data = new PetData { Level = reader.ReadEncodedInt(), Experience = reader.ReadEncodedInt() };
+            if (version >= 1)
+            {
+                data.StrBonus = reader.ReadEncodedInt();
+                data.HitsBonus = reader.ReadEncodedInt();
+                data.DamageBonus = reader.ReadEncodedInt();
+            }
+            else
+            {
+                EstimateBonuses(data);
+            }
+
             if (pet != null)
             {
-                _pets[pet] = new PetData { Level = level, Experience = xp };
+                _pets[pet] = data;
             }
         }
     }

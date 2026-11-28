@@ -1041,7 +1041,16 @@ namespace Server.Mobiles
 
         [CommandProperty(AccessLevel.GameMaster)]
         public override int HitsMax =>
-            HitsMaxSeed <= 0 ? Str : Math.Clamp(HitsMaxSeed + GetStatOffset(StatType.Str), 1, 65000);
+            (HitsMaxSeed <= 0 ? Str : Math.Clamp(HitsMaxSeed + GetStatOffset(StatType.Str), 1, 65000))
+            - Server.Custom.Pets.PetLeveling.GetPvpHitsReduction(this); // Shard custom: UOR PvP base pets
+
+        // Shard custom: UOR PvP, leveled pets fight players at their unleveled strength.
+        [CommandProperty(AccessLevel.GameMaster)]
+        public override int Str
+        {
+            get => Math.Max(1, base.Str - Server.Custom.Pets.PetLeveling.GetPvpStrReduction(this));
+            set => base.Str = value;
+        }
 
         [CommandProperty(AccessLevel.GameMaster)]
         public override int StamMax =>

@@ -290,7 +290,7 @@ public class SupplyShelfGump : DynamicGump
         }
 
         builder.AddButton(25, y + 4, 4011, 4013, CatalogButton);
-        builder.AddHtml(60, y + 6, 340, 20, "<BASEFONT COLOR=#FFD700>Catalog: every weapon, armor piece and crafting resource</BASEFONT>");
+        builder.AddHtml(60, y + 6, 340, 20, "<BASEFONT COLOR=#FFD700>Catalog: Vanquishing weapons, Invulnerability armor, crafting resources</BASEFONT>");
     }
 
     private const int CatalogButton = 500;

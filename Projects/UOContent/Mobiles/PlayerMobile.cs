@@ -563,7 +563,8 @@ namespace Server.Mobiles
                 }
                 else
                 {
-                    strBase = RawStr;
+                    // Shard custom: UOR PvP stat cap
+                    strBase = RawStr - Server.Custom.Misc.ShardRules.GetPvpStatReduction(this, StatType.Str);
                 }
 
                 return strBase / 2 + 50 + strOffs;
@@ -582,12 +583,15 @@ namespace Server.Mobiles
         {
             get
             {
+                // Shard custom: UOR PvP stat cap (stats count as a 225 total while fighting players)
+                var value = Math.Max(1, base.Str - Server.Custom.Misc.ShardRules.GetPvpStatReduction(this, StatType.Str));
+
                 if (Core.ML && AccessLevel == AccessLevel.Player)
                 {
-                    return Math.Min(base.Str, 150);
+                    return Math.Min(value, 150);
                 }
 
-                return base.Str;
+                return value;
             }
             set => base.Str = value;
         }
@@ -597,12 +601,15 @@ namespace Server.Mobiles
         {
             get
             {
+                // Shard custom: UOR PvP stat cap (stats count as a 225 total while fighting players)
+                var value = Math.Max(1, base.Int - Server.Custom.Misc.ShardRules.GetPvpStatReduction(this, StatType.Int));
+
                 if (Core.ML && AccessLevel == AccessLevel.Player)
                 {
-                    return Math.Min(base.Int, 150);
+                    return Math.Min(value, 150);
                 }
 
-                return base.Int;
+                return value;
             }
             set => base.Int = value;
         }
@@ -612,12 +619,15 @@ namespace Server.Mobiles
         {
             get
             {
+                // Shard custom: UOR PvP stat cap (stats count as a 225 total while fighting players)
+                var value = Math.Max(1, base.Dex - Server.Custom.Misc.ShardRules.GetPvpStatReduction(this, StatType.Dex));
+
                 if (Core.ML && AccessLevel == AccessLevel.Player)
                 {
-                    return Math.Min(base.Dex, 150);
+                    return Math.Min(value, 150);
                 }
 
-                return base.Dex;
+                return value;
             }
             set => base.Dex = value;
         }

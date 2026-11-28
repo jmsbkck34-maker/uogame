@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Server.Mobiles;
 using Server.Network;
@@ -13,6 +14,15 @@ public static class ShardRules
 {
     public static bool OnePvPCharacterPerIP { get; private set; }
 
+    /// <summary>UOR-style PvP: a player's stats count as if their total were this while fighting players (0 = off).</summary>
+    public static int PvpStatCap { get; private set; }
+
+    /// <summary>UOR-style PvP: leveled pets fight players and their pets without their level bonuses.</summary>
+    public static bool PvpBasePets { get; private set; }
+
+    // Mobiles whose stats are currently lowered for PvP; swept so regen and the status bar recover afterwards.
+    private static readonly HashSet<Mobile> _pvpLowered = new();
+
     public static void Configure()
     {
         OnePvPCharacterPerIP = ServerConfiguration.GetOrUpdateSetting("shard.rules.onePvPCharacterPerIP", true);
@@ -21,6 +31,102 @@ public static class ShardRules
         var cap = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpSkillCap", 100.0);
         Skill.PvpSkillCap = cap;
         Skill.PvpCapCheck = cap > 0 ? m => m is PlayerMobile pm && InPvpCombat(pm) : null;
+
+        PvpStatCap = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpStatCap", 225);
+        PvpBasePets = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpBasePets", true);
+    }
+
+    public static void Initialize()
+    {
+        Timer.StartTimer(TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(2), SweepLowered);
+    }
+
+    /// <summary>
+    /// How much of a stat to take away while this player fights players: stats are scaled down
+    /// proportionally so the raw total counts as <see cref="PvpStatCap"/> (stat cap scrolls do nothing in PvP).
+    /// </summary>
+    public static int GetPvpStatReduction(PlayerMobile pm, StatType stat)
+    {
+        if (PvpStatCap <= 0 || pm.AccessLevel > AccessLevel.Player)
+        {
+            return 0;
+        }
+
+        var total = pm.RawStr + pm.RawDex + pm.RawInt;
+        if (total <= PvpStatCap || !InPvpCombat(pm))
+        {
+            return 0;
+        }
+
+        var raw = stat switch
+        {
+            StatType.Str => pm.RawStr,
+            StatType.Dex => pm.RawDex,
+            _ => pm.RawInt
+        };
+
+        MarkLowered(pm);
+        return raw - raw * PvpStatCap / total;
+    }
+
+    /// <summary>Remembers a mobile whose maximums just dropped for PvP and refreshes it once, outside the getter.</summary>
+    public static void MarkLowered(Mobile m)
+    {
+        if (_pvpLowered.Add(m))
+        {
+            Timer.StartTimer(() => Refresh(m));
+        }
+    }
+
+    private static void Refresh(Mobile m)
+    {
+        if (m.Deleted)
+        {
+            return;
+        }
+
+        m.CheckStatTimers(); // clamps hits/stam/mana to the new maximums, or restarts regen
+        m.Delta(MobileDelta.Stat | MobileDelta.Hits | MobileDelta.Stam | MobileDelta.Mana);
+    }
+
+    private static void SweepLowered()
+    {
+        if (_pvpLowered.Count == 0)
+        {
+            return;
+        }
+
+        List<Mobile> done = null;
+        foreach (var m in _pvpLowered)
+        {
+            if (m.Deleted || !InPvpCombat(m))
+            {
+                (done ??= new List<Mobile>()).Add(m);
+            }
+        }
+
+        if (done == null)
+        {
+            return;
+        }
+
+        foreach (var m in done)
+        {
+            _pvpLowered.Remove(m);
+            Refresh(m);
+        }
+    }
+
+    /// <summary>The player who owns this mobile: itself for a player, the master for a pet or summon.</summary>
+    public static PlayerMobile GetPlayerOwner(Mobile m) =>
+        m as PlayerMobile ?? (m is BaseCreature bc ? bc.GetMaster() as PlayerMobile : null);
+
+    /// <summary>True while a player, or a player's pet, is fighting another player or another player's pet.</summary>
+    public static bool InPvpCombat(Mobile m)
+    {
+        var owner = GetPlayerOwner(m);
+        return owner != null &&
+               (HasPlayerSide(owner, m.Aggressors, true) || HasPlayerSide(owner, m.Aggressed, false));
     }
 
     /// <summary>Returns false (and explains why) if this harmful action breaks the multi-client PvP rule.</summary>
@@ -53,10 +159,6 @@ public static class ShardRules
 
         return true;
     }
-
-    /// <summary>True while a player is in combat (2 minute aggression) with another player or a player's pet or summon.</summary>
-    public static bool InPvpCombat(PlayerMobile pm) =>
-        HasPlayerSide(pm, pm.Aggressors, true) || HasPlayerSide(pm, pm.Aggressed, false);
 
     private static bool HasPlayerSide(PlayerMobile pm, List<AggressorInfo> list, bool attacker)
     {

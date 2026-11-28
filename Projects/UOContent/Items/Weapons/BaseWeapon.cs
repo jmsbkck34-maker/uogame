@@ -1879,6 +1879,9 @@ public abstract partial class BaseWeapon
         bcAtt?.AlterMeleeDamageTo(defender, ref damage);
         bcDef?.AlterMeleeDamageFrom(attacker, ref damage);
 
+        // Shard custom: UOR PvP, a leveled pet hits players and their pets at its unleveled damage.
+        damage = Server.Custom.Pets.PetLeveling.ScalePvpMeleeDamage(attacker, defender, damage);
+
         damage = AbsorbDamage(attacker, defender, damage);
 
         if (!Core.AOS && damage < 1)

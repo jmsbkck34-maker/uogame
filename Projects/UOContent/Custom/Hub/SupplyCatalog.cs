@@ -191,6 +191,33 @@ public static class SupplyCatalog
         };
     }
 
+    /// <summary>
+    /// Shard custom: catalog weapons come out Vanquishing, Supremely Accurate, Indestructible;
+    /// armor and shields come out Invulnerability, Indestructible (shard.supply.invulGear).
+    /// </summary>
+    private static void MakeMagic(Item item)
+    {
+        if (!ServerConfiguration.GetSetting("shard.supply.invulGear", true))
+        {
+            return;
+        }
+
+        switch (item)
+        {
+            case BaseWeapon w:
+                w.DamageLevel = WeaponDamageLevel.Vanq;
+                w.AccuracyLevel = WeaponAccuracyLevel.Supremely;
+                w.DurabilityLevel = WeaponDurabilityLevel.Indestructible;
+                w.Identified = true;
+                break;
+            case BaseArmor a:
+                a.ProtectionLevel = ArmorProtectionLevel.Invulnerability;
+                a.Durability = ArmorDurabilityLevel.Indestructible;
+                a.Identified = true;
+                break;
+        }
+    }
+
     private static void Add(SortedDictionary<string, List<Entry>> dict, string key, Entry e)
     {
         if (!dict.TryGetValue(key, out var list))
@@ -223,7 +250,9 @@ public static class SupplyCatalog
         }
 
         times.Enqueue(Core.Now);
-        m.AddToBackpack(entry.Make());
+        var item = entry.Make();
+        MakeMagic(item);
+        m.AddToBackpack(item);
         m.SendMessage(0x3F, $"You take: {entry.Name}.");
         return true;
     }
