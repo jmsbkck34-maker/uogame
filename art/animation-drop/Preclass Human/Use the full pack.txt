@@ -1,0 +1,3 @@
+﻿Use preclass-human-full-animforge.zip for body 1040. The earlier ZIP is the four-action draft and uses the same body ID. Include only one in an AnimForge build.
+
+The full pack has 995 PNG frames, 35 people actions, five facings, and zero action fallbacks. AnimForge check and build passed. The rider sprites draw separately from the mount and need an in-client saddle alignment check. Armed actions show generic props drawn into the frames. Item-driven equipment overlays and pre-class character assignment are outside this pack.

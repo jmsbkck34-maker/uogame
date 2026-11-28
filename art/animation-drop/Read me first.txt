@@ -1,0 +1,7 @@
+﻿Shardwalker animation handoff
+
+Mentors - monster contains six fixed-outfit mentor models, bodies 1001 through 1006.
+Town vendors contains Blacksmith, Mage, Tailor and Alchemist, each with two clothing palettes, bodies 1030 through 1037.
+People prototype contains the Lantern Summoner people-type test with mounted idle, trot and gallop. It uses body 1001 and replaces the monster-type Summoner for testing. Include only one body 1001 in any AnimForge build.
+The armor-family image is concept art for leather, plate, bone and chainmail. Animated armor layers and equipment switching are pending.
+AnimForge packing passed. NPC assignments, saddle alignment and in-game playback still need testing.
