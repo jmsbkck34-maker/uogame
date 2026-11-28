@@ -35,7 +35,7 @@ public partial class TalismanShrine : Item
         EventSink.ServerStarted += PlaceIfMissing;
     }
 
-    /// <summary>Puts a shrine next to the West Britain Bank supply shelf the first time the server starts.</summary>
+    /// <summary>Puts a shrine beside the West Britain Bank the first time the server starts.</summary>
     private static void PlaceIfMissing()
     {
         foreach (var item in World.Items.Values)

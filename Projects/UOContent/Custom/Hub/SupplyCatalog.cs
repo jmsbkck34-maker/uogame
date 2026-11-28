@@ -337,7 +337,7 @@ public class SupplyCatalogGump : DynamicGump
 
     public override void OnResponse(NetState state, in RelayInfo info)
     {
-        if (info.ButtonID == 0 || _shelf.Deleted || !_pm.InRange(_shelf.GetWorldLocation(), 3))
+        if (info.ButtonID == 0 || !SupplyShelfGump.CanUse(_pm, _shelf))
         {
             return;
         }

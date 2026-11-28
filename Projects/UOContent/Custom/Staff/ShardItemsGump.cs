@@ -70,7 +70,7 @@ public class ShardItemsGump : DynamicGump
         y += 24;
 
         builder.AddButton(25, y, 4005, 4007, BtnHub);
-        builder.AddHtml(60, y + 2, 260, 20, "<BASEFONT COLOR=#FFFFFF>Rebuild West Britain Bank hub (vendors, shelf)</BASEFONT>");
+        builder.AddHtml(60, y + 2, 260, 20, "<BASEFONT COLOR=#FFFFFF>Remove West Britain Bank hub (vendors, shelf)</BASEFONT>");
         y += 24;
 
         builder.AddButton(25, y, 4014, 4016, BtnBack);
@@ -94,7 +94,7 @@ public class ShardItemsGump : DynamicGump
                 _pm.SendMessage("Norton the informant has been placed.");
                 break;
             case BtnHub:
-                Hub.BankHub.Build(_pm);
+                _pm.SendMessage(0x3F, $"Bank hub removed ({Hub.BankHub.Clear()} vendors and shelves). Use [supply for the shelf.");
                 break;
             case BtnDungeons:
                 Dungeons.ShardDungeons.Build(_pm);

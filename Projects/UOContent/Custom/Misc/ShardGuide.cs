@@ -39,7 +39,7 @@ public static class ShardGuide
             "Welcome! This shard plays by <B>Publish 16</B> rules in <B>Felucca</B>, with factions, champion " +
             "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
             "New characters get a <B>starter kit</B> (gold, reagents, leather armor). Visit the " +
-            "<B>West Britain Bank</B>: vendors and a free supply shelf stand outside.<BR><BR>" +
+            "<B>West Britain Bank</B>: Kaelin, the class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside.<BR><BR>" +
             "Useful commands: <B>[guide</B> (this book), <B>[shop</B> (buy shard items with bank gold), <B>[cmdbar</B> (one-click command buttons), " +
             "<B>[rifts</B>, <B>[rda</B>, <B>[invasions</B>, <B>[boosts</B>, <B>[achievements</B>. " +
             "See <I>Player commands</I> for the full list."),
@@ -89,10 +89,9 @@ public static class ShardGuide
             "<B>Paragons</B> are golden, tougher versions of monsters with better loot; they appear in Felucca " +
             "dungeons.<BR><BR><B>Monster contracts</B> drop rarely from monsters: slay the number of creatures " +
             "on the contract, then double-click it to collect the gold."),
-        new("West Britain Bank hub",
-            "A row of vendors stands outside the West Britain Bank, next to a <B>supply shelf</B>: double-click it " +
-            "for free kits (reagents, healing, arrows, tools, food) every few hours, and its <B>Catalog</B> for any " +
-            "Vanquishing weapon, Invulnerability armor piece or crafting resource. Skills don't gain inside the bank."),
+        new("West Britain Bank",
+            "Kaelin's camp, the five class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside the " +
+            "West Britain Bank. Buy supplies from the town's shops or the <B>[shop</B>. Skills don't gain inside the bank."),
         new("Boosts",
             "Boost scrolls drop from bosses, invasions and adventures: Skill Gain, Wealth, Bountiful Harvest, " +
             "Pet XP, Animal Affinity, Craftsmanship and Plentiful Bounty. Double-click to start one. Timers keep " +

@@ -10,8 +10,8 @@ using Server.Regions;
 namespace Server.Custom.Prologue;
 
 /// <summary>
-/// Shard custom: the prologue, "The Stranger's Echo". New characters arrive at Kaelin's camp beside
-/// the West Britain Bank and work through it:
+/// Shard custom: the prologue, "The Stranger's Echo". New characters arrive beside Kaelin at the
+/// West Britain Bank and work through it (Tobias and the mentors are at Britain's shops):
 ///   1. Talk to Kaelin the scholar. She gives you a letter.
 ///   2. Hand the letter to the Guild Artisan (who takes commissions).
 ///   3. Slay 10 creatures anywhere.
@@ -112,9 +112,9 @@ public class StarterQuest : GenericPersistence
         return s.Step switch
         {
             PrologueStep.Arrive  => "Speak with Kaelin the scholar beside the West Britain Bank.",
-            PrologueStep.Letter  => "Give Kaelin's letter to the Guild Artisan (drop it on him).",
+            PrologueStep.Letter  => "Give Kaelin's letter to Tobias at the Britain blacksmith (drop it on him; see your world map).",
             PrologueStep.Hunt    => $"Slay creatures in the wilds: {s.Kills}/{HuntKills}.",
-            PrologueStep.Mentors => $"Speak with each of the five class mentors near the bank ({MentorCount(s)}/5).",
+            PrologueStep.Mentors => $"Speak with the five class mentors at Britain's shops ({MentorCount(s)}/5; see your world map).",
             PrologueStep.Trial   => "Away from town, use the shard of Mondain's Gem and slay the Gem-Twisted Chieftain.",
             PrologueStep.Choose  => ShardClasses.GetClass(pm) == null
                 ? "Choose your class at the Talisman Shrine, then return to Kaelin."

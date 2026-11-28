@@ -10,29 +10,52 @@ using Server.Network;
 
 namespace Server.Custom.Prologue;
 
-// ====================================================================== camp placement
+// ====================================================================== placement and map pins
 
 /// <summary>
-/// Places Kaelin, the five class mentors and the Guild Artisan beside the West Britain Bank the first
-/// time the server starts (and any that go missing). [BuildPrologue rebuilds them.
+/// Places the prologue NPCs where they belong: Kaelin beside the West Britain Bank (where new
+/// characters arrive), Tobias at the Britain blacksmith, and each class mentor at the matching Britain
+/// shop. Missing NPCs are put back and misplaced ones are moved when the server starts.
+/// [BuildPrologue deletes and re-places them all.
+/// It also writes ClientData/shard-markers.csv (world map pins for ClassicUO), which the client
+/// package copies to ClassicUO/Data/Client.
 /// </summary>
 public static class PrologueCamp
 {
-    private static readonly Point3D _kaelin = new(1438, 1703, 0);
-    private static readonly Point3D _artisan = new(1446, 1700, 0);
-    private static readonly Point3D _mentorRowStart = new(1424, 1704, 0);
+    public record Spot(Point3D Location, string Place);
+
+    public static readonly Spot Kaelin = new(new Point3D(1438, 1703, 0), "West Britain Bank");
+    public static readonly Spot Artisan = new(new Point3D(1419, 1547, 30), "Britain Blacksmith");
+
+    public static Spot Mentor(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Archmage => new Spot(new Point3D(1486, 1550, 30), "Britain Mage guild"),
+        TalismanKind.Bulwark  => new Spot(new Point3D(1448, 1647, 10), "Britain Armorer"),
+        TalismanKind.Warlord  => new Spot(new Point3D(1482, 1584, 20), "Britain Weaponsmith"),
+        TalismanKind.Hunter   => new Spot(new Point3D(1471, 1578, 20), "Britain Bowyer"),
+        _                     => new Spot(new Point3D(1499, 1659, 27), "Britain Alchemist")
+    };
+
+    public static string MarkerFile => System.IO.Path.Combine(Core.BaseDirectory, "ClientData", "shard-markers.csv");
 
     public static void Initialize()
     {
-        EventSink.ServerStarted += () => Place(false);
+        EventSink.ServerStarted += () =>
+        {
+            Place(false);
+            Timer.DelayCall(TimeSpan.FromSeconds(5), WriteMarkers); // after the shrine has placed itself
+        };
+
         CommandSystem.Register("BuildPrologue", AccessLevel.Developer, e =>
         {
             Place(true);
-            e.Mobile.SendMessage(0x3F, "Prologue camp rebuilt: Kaelin, the five mentors and the Guild Artisan.");
+            WriteMarkers();
+            e.Mobile.SendMessage(0x3F, "Prologue NPCs re-placed: Kaelin at the bank, Tobias at the blacksmith, mentors at their shops.");
         });
     }
 
-    public static Point3D ArrivalSpot() => FindSpot(Map.Felucca, new Point3D(_kaelin.X, _kaelin.Y + 2, 0), 4);
+    public static Point3D ArrivalSpot() =>
+        FindSpot(Map.Felucca, new Point3D(Kaelin.Location.X, Kaelin.Location.Y + 2, Kaelin.Location.Z), 4);
 
     private static void Place(bool rebuild)
     {
@@ -56,35 +79,32 @@ public static class PrologueCamp
             existing.Clear();
         }
 
-        if (!existing.Exists(m => m is KaelinScholar))
-        {
-            Put(new KaelinScholar(), _kaelin, map);
-        }
-
-        if (!existing.Exists(m => m is GuildArtisan))
-        {
-            Put(new GuildArtisan(), _artisan, map);
-        }
-
+        Ensure(existing.Find(m => m is KaelinScholar), () => new KaelinScholar(), Kaelin.Location, map);
+        Ensure(existing.Find(m => m is GuildArtisan), () => new GuildArtisan(), Artisan.Location, map);
         foreach (var info in TalismanDefs.Talismans)
         {
-            if (!existing.Exists(m => m is ClassMentor cm && cm.Kind == info.Kind))
-            {
-                var p = new Point3D(_mentorRowStart.X + (int)info.Kind * 2, _mentorRowStart.Y, 0);
-                Put(new ClassMentor(info.Kind), p, map);
-            }
+            var kind = info.Kind;
+            Ensure(existing.Find(m => m is ClassMentor cm && cm.Kind == kind), () => new ClassMentor(kind), Mentor(kind).Location, map);
         }
     }
 
-    private static void Put(BaseCreature npc, Point3D p, Map map)
+    /// <summary>Creates the NPC if missing, or moves it if it stands somewhere else.</summary>
+    private static void Ensure(Mobile npc, Func<BaseCreature> create, Point3D p, Map map)
     {
+        if (npc != null && npc.Map == map && npc.InRange(p, 3))
+        {
+            return;
+        }
+
         var spot = FindSpot(map, p, 3);
-        npc.Home = spot;
-        npc.RangeHome = 0;
-        npc.Direction = Direction.South;
-        npc.MoveToWorld(spot, map);
+        var bc = npc as BaseCreature ?? create();
+        bc.Home = spot;
+        bc.RangeHome = 0;
+        bc.Direction = Direction.South;
+        bc.MoveToWorld(spot, map);
     }
 
+    /// <summary>A free tile near p: first at p's own height (floors inside buildings), then at ground level.</summary>
     public static Point3D FindSpot(Map map, Point3D p, int range)
     {
         for (var r = 0; r <= range; r++)
@@ -95,6 +115,11 @@ public static class PrologueCamp
                 {
                     var x = p.X + dx;
                     var y = p.Y + dy;
+                    if (map.CanSpawnMobile(x, y, p.Z))
+                    {
+                        return new Point3D(x, y, p.Z);
+                    }
+
                     var z = map.GetAverageZ(x, y);
                     if (map.CanSpawnMobile(x, y, z))
                     {
@@ -104,7 +129,57 @@ public static class PrologueCamp
             }
         }
 
-        return new Point3D(p.X, p.Y, map.GetAverageZ(p.X, p.Y));
+        return p;
+    }
+
+    /// <summary>
+    /// World map pins in ClassicUO's marker format (x,y,map,name,icon,color,zoom), at the spots where
+    /// the NPCs actually stand.
+    /// </summary>
+    public static void WriteMarkers()
+    {
+        var lines = new List<string> { "# Shard quest locations. Written by the server (PrologueCamp); do not edit." };
+
+        void Pin(Point3D p, string name, string color) => lines.Add($"{p.X},{p.Y},0,{name},,{color},3");
+
+        foreach (var m in World.Mobiles.Values)
+        {
+            if (m.Map != Map.Felucca)
+            {
+                continue;
+            }
+
+            switch (m)
+            {
+                case KaelinScholar:
+                    Pin(m.Location, "Kaelin (start here)", "green");
+                    break;
+                case GuildArtisan:
+                    Pin(m.Location, "Tobias - Guild Artisan (commissions)", "yellow");
+                    break;
+                case ClassMentor cm:
+                    Pin(m.Location, $"{cm.Name} - {cm.Kind} mentor", "purple");
+                    break;
+            }
+        }
+
+        foreach (var item in World.Items.Values)
+        {
+            if (item is TalismanShrine && item.Map == Map.Felucca)
+            {
+                Pin(item.Location, "Talisman Shrine (choose your class)", "blue");
+            }
+        }
+
+        try
+        {
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(MarkerFile)!);
+            System.IO.File.WriteAllLines(MarkerFile, lines);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Shard: could not write {MarkerFile}: {ex.Message}");
+        }
     }
 }
 
@@ -188,13 +263,15 @@ public class KaelinGump : DynamicGump
                        "He'll make your gear, so you never need to swing a smith's hammer unless you want to.";
             case PrologueStep.Letter:
                 button = "Lost the letter?";
-                return "Take my letter to the Guild Artisan just east of here. Drop it on him.";
+                return "Take my letter to Tobias, the Guild Artisan, at the Britain blacksmith in the north of the city. Drop it on him. " +
+                       "He's pinned on your world map.";
             case PrologueStep.Hunt:
                 return "Good. Now show me you can survive out there. Slay creatures in the wilds outside town: " +
-                       $"{StarterQuest.Objective(_pm)}<BR><BR>Your [shop, the supply shelf and the bank vendors are all close by if you need anything.";
+                       $"{StarterQuest.Objective(_pm)}<BR><BR>Britain's shops and your [shop have anything you need.";
             case PrologueStep.Mentors:
-                return "You've done well. Five mentors have come to the bank, each a keeper of a sliver of the Gem: " +
-                       "Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), Shamino (Hunter) and Raven (Assassin). " +
+                return "You've done well. Five mentors have come to Britain, each a keeper of a sliver of the Gem: " +
+                       "Mariah at the Mage guild (Archmage), Dupre at the Armorer (Bulwark), Geoffrey at the Weaponsmith (Warlord), " +
+                       "Shamino at the Bowyer (Hunter) and Raven at the Alchemist (Assassin), all here in Britain and pinned on your world map. " +
                        "Speak with each of them. They'll each lend you a sliver to try for a few minutes. " +
                        "Choose with care: the sliver you finally bind will be yours forever.";
             case PrologueStep.Trial:
@@ -245,7 +322,7 @@ public class KaelinGump : DynamicGump
         {
             case PrologueStep.Arrive:
                 StarterQuest.Begin(_pm);
-                _kaelin.SayTo(_pm, "The Guild Artisan is just east of here.");
+                _kaelin.SayTo(_pm, "Tobias works at the Britain blacksmith, north of here. Check your world map.");
                 break;
             case PrologueStep.Letter:
                 StarterQuest.ReplaceLetter(_pm);

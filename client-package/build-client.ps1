@@ -85,6 +85,16 @@ if (Test-Path $mapData) {
     Write-Warning "No Distribution\MapData folder: the client will not see custom dungeons."
 }
 
+# World map pins for quest NPCs (written by the server on start: Distribution\ClientData).
+$markers = Join-Path (Split-Path $root -Parent) "Distribution\ClientData\shard-markers.csv"
+if (Test-Path $markers) {
+    $markerDir = Join-Path $cuoDir "Data\Client"
+    New-Item -ItemType Directory -Force $markerDir | Out-Null
+    Copy-Item $markers $markerDir
+} else {
+    Write-Warning "No Distribution\ClientData\shard-markers.csv yet: start the server once to write the map pins."
+}
+
 # Shard models (custom creature art), if any have been built.
 $clientArt = Join-Path (Split-Path $root -Parent) "Distribution\ClientArt"
 if (Test-Path (Join-Path $clientArt "anim7.mul")) {

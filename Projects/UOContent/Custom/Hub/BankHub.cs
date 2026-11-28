@@ -34,9 +34,72 @@ public static class BankHub
 
     private static readonly Point3D _shelfSpot = new(1443, 1695, 0);
 
+    /// <summary>The vendor row and supply shelf are off by default (single-player start). [supply opens the shelf for staff.</summary>
+    public static bool Enabled => ServerConfiguration.GetSetting("shard.hub.enabled", false);
+
     public static void Initialize()
     {
         CommandSystem.Register("BuildHub", AccessLevel.Developer, e => Build(e.Mobile));
+        CommandSystem.Register("ClearHub", AccessLevel.Developer, e =>
+        {
+            var n = Clear();
+            e.Mobile.SendMessage(0x3F, $"West Britain Bank hub removed ({n} vendors and shelves).");
+        });
+
+        // Staff: the supply shelf's kits and catalog, from anywhere.
+        CommandSystem.Register("Supply", AccessLevel.GameMaster, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                pm.SendGump(new SupplyShelfGump(pm, null));
+            }
+        });
+
+        // With the hub off, remove any vendor row or shelf left from an earlier build.
+        EventSink.ServerStarted += () =>
+        {
+            if (!Enabled)
+            {
+                var n = Clear();
+                if (n > 0)
+                {
+                    Server.Logging.LogFactory.GetLogger(typeof(BankHub)).Information("Shard: removed the bank hub ({Count} vendors and shelves).", n);
+                }
+            }
+        };
+    }
+
+    /// <summary>Deletes every supply shelf and the stationary hub vendors. Returns how many.</summary>
+    public static int Clear()
+    {
+        var old = new List<IEntity>();
+        foreach (var item in World.Items.Values)
+        {
+            if (item is SupplyShelf || item.Name?.StartsWith(Tag, StringComparison.Ordinal) == true)
+            {
+                old.Add(item);
+            }
+        }
+
+        foreach (var m in Map.Felucca.GetMobilesInBounds(_hubArea))
+        {
+            if (m is BaseVendor { CantWalk: true })
+            {
+                old.Add(m);
+            }
+        }
+
+        foreach (var e in old)
+        {
+            if (e is BaseSpawner spawner)
+            {
+                spawner.RemoveSpawns();
+            }
+
+            e.Delete();
+        }
+
+        return old.Count;
     }
 
     public static void Build(Mobile from)
@@ -256,6 +319,10 @@ public class SupplyShelfGump : DynamicGump
         _shelf = shelf;
     }
 
+    /// <summary>At a shelf: in range of it. Without one ([supply): staff only.</summary>
+    public static bool CanUse(PlayerMobile pm, SupplyShelf shelf) =>
+        shelf == null ? pm.AccessLevel >= AccessLevel.GameMaster : !shelf.Deleted && pm.InRange(shelf.GetWorldLocation(), 3);
+
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
         var height = 120 + SupplyShelf.Kits.Length * 40;
@@ -297,14 +364,14 @@ public class SupplyShelfGump : DynamicGump
 
     public override void OnResponse(NetState state, in RelayInfo info)
     {
-        if (info.ButtonID == CatalogButton && !_shelf.Deleted && _pm.InRange(_shelf.GetWorldLocation(), 3))
+        if (info.ButtonID == CatalogButton && CanUse(_pm, _shelf))
         {
             _pm.SendGump(new SupplyCatalogGump(_pm, _shelf));
             return;
         }
 
         var index = info.ButtonID - 1;
-        if (index < 0 || index >= SupplyShelf.Kits.Length || _shelf.Deleted || !_pm.InRange(_shelf.GetWorldLocation(), 3))
+        if (index < 0 || index >= SupplyShelf.Kits.Length || !CanUse(_pm, _shelf))
         {
             return;
         }
