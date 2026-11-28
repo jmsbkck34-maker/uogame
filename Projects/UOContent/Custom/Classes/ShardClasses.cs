@@ -94,7 +94,11 @@ public static class ShardClasses
         TalismanKind.Hunter   => 1089,
         TalismanKind.Assassin => 1090,
         TalismanKind.Summoner => 1073, // lantern-summoner-people
-        _                     => 0     // no player model planned yet
+        TalismanKind.Cleric   => 1091,
+        TalismanKind.Bard     => 1092,
+        TalismanKind.Beastmaster => 1093,
+        TalismanKind.Shapeshifter => 1094,
+        _                     => 0     // no player model (Crafter is a profession)
     };
 
     public static bool ClassBodyAvailable(TalismanKind kind) =>
@@ -103,9 +107,8 @@ public static class ShardClasses
     /// <summary>Which gender each class's player model shows (one per class for now).</summary>
     private static string ModelGender(TalismanKind kind) => kind switch
     {
-        TalismanKind.Summoner => "female",
-        TalismanKind.Hunter   => "female",
-        _                     => "male" // Archmage, Bulwark, Warlord, Assassin and the pre-class body
+        TalismanKind.Summoner or TalismanKind.Hunter or TalismanKind.Cleric or TalismanKind.Shapeshifter => "female",
+        _ => "male" // Archmage, Bulwark, Warlord, Assassin, Bard, Beastmaster and the pre-class body
     };
 
     /// <summary>For the class choice: what a character of this class will look like.</summary>
