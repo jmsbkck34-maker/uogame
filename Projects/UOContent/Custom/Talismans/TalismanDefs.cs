@@ -12,7 +12,10 @@ public enum TalismanKind
     Assassin, // one-handed weapons and poison (was "Shadow"; same saved value)
     Cleric,   // healers
     Bard,     // provocation, peacemaking and discordance
-    Beastmaster // tamers and their pets
+    Beastmaster, // tamers and their pets
+    Summoner,    // summoned creatures
+    Crafter,     // crafting and gathering
+    Shapeshifter // beast forms
 }
 
 /// <summary>Shard custom: every sigil (ability) a talisman can hold. Values are saved: append only.</summary>
@@ -72,7 +75,28 @@ public enum SigilKind
     MendBeast,
     FeralCommand,
     Kinship,
-    CallOfTheWild
+    CallOfTheWild,
+
+    // Summoner
+    SoulLantern,
+    BoundSpirits,
+    SpiritLink,
+    SoulSiphon,
+    GraveCall,
+
+    // Crafter
+    Masterwork,
+    Salvage,
+    BountifulHarvest,
+    GemSense,
+    TinkersInsight,
+
+    // Shapeshifter
+    WolfForm,
+    BearForm,
+    DrakeForm,
+    FeralRegeneration,
+    PackHowl
 }
 
 public enum SigilQuality
@@ -109,7 +133,13 @@ public static class TalismanDefs
         new(TalismanKind.Bard, "Bard's Talisman", 0x2F5B, 0x2B, "Bards",
             "Provocation, peacemaking and discordance are easier (-2.5 difficulty per level). Experience from successful songs and from creatures you provoke."),
         new(TalismanKind.Beastmaster, "Beastmaster's Talisman", 0x2F5A, 0x1BB, "Tamers",
-            "Your pets deal +2% damage and have +2% hit points per level. Experience from your pets' damage.")
+            "Your pets deal +2% damage and have +2% hit points per level. Experience from your pets' damage."),
+        new(TalismanKind.Summoner, "Summoner's Talisman", 0x2F58, 0x497, "Summoners",
+            "Your summoned creatures deal +3% damage and have +3% hit points per level. Experience from your summons' damage."),
+        new(TalismanKind.Crafter, "Crafter's Talisman", 0x2F5B, 0x973, "Crafters and gatherers",
+            "+2% chance to craft exceptional items per level. Experience from crafting and gathering."),
+        new(TalismanKind.Shapeshifter, "Shapeshifter's Talisman", 0x2F5A, 0x48F, "Shapeshifters",
+            "In a beast form, +3% melee damage per level. Experience from melee damage.")
     };
 
     public static readonly SigilInfo[] Sigils =
@@ -200,7 +230,40 @@ public static class TalismanDefs
         new(SigilKind.Kinship, TalismanKind.Beastmaster, "Kinship", false,
             "Your pets take less damage from creatures' attacks."),
         new(SigilKind.CallOfTheWild, TalismanKind.Beastmaster, "Call of the Wild", true,
-            "Use: a dire wolf answers your call and fights for you for a while.")
+            "Use: a dire wolf answers your call and fights for you for a while."),
+
+        new(SigilKind.SoulLantern, TalismanKind.Summoner, "Soul Lantern", true,
+            "Use: a gloom wisp answers your lantern and fights for you."),
+        new(SigilKind.BoundSpirits, TalismanKind.Summoner, "Bound Spirits", false,
+            "One more follower slot (two at sigil level 10)."),
+        new(SigilKind.SpiritLink, TalismanKind.Summoner, "Spirit Link", false,
+            "A summon of yours nearby takes part of the creature damage meant for you."),
+        new(SigilKind.SoulSiphon, TalismanKind.Summoner, "Soul Siphon", false,
+            "Your summons' hits restore some of your mana."),
+        new(SigilKind.GraveCall, TalismanKind.Summoner, "Grave Call", true,
+            "Use: raise the dead to fight for you: a skeleton, then a bone knight, then a skeletal knight as the sigil grows."),
+
+        new(SigilKind.Masterwork, TalismanKind.Crafter, "Masterwork", false,
+            "Exceptional weapons and armor you craft can come out magic (Ruin to Power, Defense to Fortification)."),
+        new(SigilKind.Salvage, TalismanKind.Crafter, "Salvage", false,
+            "Creatures you kill can leave ingots or leather behind."),
+        new(SigilKind.BountifulHarvest, TalismanKind.Crafter, "Bountiful Harvest", false,
+            "Mining, lumberjacking and fishing can yield double."),
+        new(SigilKind.GemSense, TalismanKind.Crafter, "Gem Sense", false,
+            "Gathering can turn up a gem."),
+        new(SigilKind.TinkersInsight, TalismanKind.Crafter, "Tinker's Insight", true,
+            "Use: repairs everything you're wearing to full."),
+
+        new(SigilKind.WolfForm, TalismanKind.Shapeshifter, "Wolf Form", true,
+            "Use: become a wolf, quick and agile (more dexterity). Use again to change back."),
+        new(SigilKind.BearForm, TalismanKind.Shapeshifter, "Bear Form", true,
+            "Use: become a bear, strong and tough (more strength). Use again to change back."),
+        new(SigilKind.DrakeForm, TalismanKind.Shapeshifter, "Drake Form", true,
+            "Use: become a drake (more strength and intelligence). Use again to change back."),
+        new(SigilKind.FeralRegeneration, TalismanKind.Shapeshifter, "Feral Regeneration", false,
+            "While in a beast form you slowly heal."),
+        new(SigilKind.PackHowl, TalismanKind.Shapeshifter, "Pack Howl", true,
+            "Use: two wolves answer your howl and fight for you.")
     };
 
     public static TalismanInfo Get(TalismanKind kind) => Talismans[(int)kind];

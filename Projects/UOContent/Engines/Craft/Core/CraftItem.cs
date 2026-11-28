@@ -818,6 +818,7 @@ namespace Server.Engines.Craft
 
             // Shard custom: Craftsmanship boost
             bonus += Server.Custom.Boosts.ShardBoosts.GetCraftExceptionalBonus(from);
+            bonus += Server.Custom.Talismans.TalismanSystem.CraftExceptionalBonus(from); // Shard: Crafter
 
             chance = system.ECA switch
             {
@@ -1514,6 +1515,7 @@ namespace Server.Engines.Craft
 
                     // Shard custom: legendary crafting at 120 skill
                     Server.Custom.Crafting.LegendaryCrafting.OnCrafted(from, craftSystem, item, endquality);
+                    Server.Custom.Talismans.TalismanSystem.OnCrafted(from, item, endquality); // Shard: Crafter
 
                     from.AddToBackpack(item);
 

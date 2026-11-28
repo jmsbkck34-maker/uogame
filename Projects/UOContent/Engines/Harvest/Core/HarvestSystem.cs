@@ -200,6 +200,7 @@ namespace Server.Engines.Harvest
                         if (item.Stackable)
                         {
                             item.Amount = Server.Custom.Boosts.ShardBoosts.ApplyHarvest(from, item.Amount);
+                            item.Amount = Server.Custom.Talismans.TalismanSystem.ApplyHarvest(from, item.Amount); // Shard: Crafter
                         }
 
                         var harvestedAmount = item.Amount;

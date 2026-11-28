@@ -181,6 +181,7 @@ public static partial class TalismanSystem
         TalismanKind.Warlord or TalismanKind.Bulwark => w is not BaseRanged,
         TalismanKind.Hunter                          => w is BaseRanged,
         TalismanKind.Assassin                        => IsOneHandedMelee(w),
+        TalismanKind.Shapeshifter                    => w is not BaseRanged,
         _                                            => false
     };
 
@@ -307,6 +308,7 @@ public static partial class TalismanSystem
             TalismanKind.Warlord => 4 * t.TalismanLevel,
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Assassin => 2 * t.TalismanLevel,
+            TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel : 0,
             _                    => 0
         };
 
@@ -604,7 +606,7 @@ public static partial class TalismanSystem
             return Math.Min(sanctuary, 0.6);
         }
 
-        var reduction = sanctuary;
+        var reduction = sanctuary + SpiritLink(pm, t, from, amount);
         int lvl;
 
         if (t.Kind == TalismanKind.Bulwark)
@@ -909,6 +911,11 @@ public static partial class TalismanSystem
         }
 
         TalismanShrine.CountTrialKill(bc, rights);
+
+        if (top != null)
+        {
+            Salvage(top, bc); // Crafter
+        }
 
         if (top != null && bc.Corpse is { Deleted: false } corpse)
         {

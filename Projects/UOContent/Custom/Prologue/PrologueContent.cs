@@ -36,6 +36,9 @@ public static class PrologueCamp
         TalismanKind.Cleric   => new Spot(new Point3D(1472, 1611, 20), "Britain Healer"),
         TalismanKind.Bard     => new Spot(new Point3D(1456, 1557, 30), "Britain Bard guild"),
         TalismanKind.Beastmaster => new Spot(new Point3D(1511, 1543, 25), "Britain stables"),
+        TalismanKind.Summoner => new Spot(new Point3D(1591, 1654, 10), "east Britain mage shop"),
+        TalismanKind.Crafter  => new Spot(new Point3D(1423, 1654, 10), "Britain Tinker guild"),
+        TalismanKind.Shapeshifter => new Spot(new Point3D(1389, 1655, 30), "west Britain stables"),
         _                     => new Spot(new Point3D(1499, 1659, 27), "Britain Alchemist")
     };
 
@@ -280,7 +283,8 @@ public class KaelinGump : DynamicGump
                 return "You've done well. The class mentors have come to Britain, each a keeper of a sliver of the Gem: " +
                        "Mariah at the Mage guild (Archmage), Dupre at the Armorer (Bulwark), Geoffrey at the Weaponsmith (Warlord), " +
                        "Shamino at the Bowyer (Hunter), Raven at the Alchemist (Assassin), Sister Ellara at the Healer (Cleric), " +
-                       "Iolo at the Bard guild (Bard) and Wyll at the stables (Beastmaster). They're all pinned on your world map. " +
+                       "Iolo at the Bard guild (Bard), Wyll at the north stables (Beastmaster), Morwen at the east mage shop (Summoner), " +
+                       "Hilde at the Tinker guild (Crafter) and Thessaly at the west stables (Shapeshifter). They're all pinned on your world map. " +
                        "Speak with each of them. They'll each lend you a sliver to try for a few minutes. " +
                        "Choose with care: the sliver you finally bind will be yours forever.";
             case PrologueStep.Trial:
@@ -381,6 +385,9 @@ public partial class ClassMentor : PrologueNpc
         TalismanKind.Cleric   => "Sister Ellara",
         TalismanKind.Bard     => "Iolo",
         TalismanKind.Beastmaster => "Wyll",
+        TalismanKind.Summoner => "Morwen",
+        TalismanKind.Crafter  => "Hilde",
+        TalismanKind.Shapeshifter => "Thessaly",
         _                     => "Raven"
     };
 
@@ -390,6 +397,9 @@ public partial class ClassMentor : PrologueNpc
         TalismanKind.Cleric      => 1006, // cleric
         TalismanKind.Bard        => 1003, // bard
         TalismanKind.Beastmaster => 1005, // beastmaster
+        TalismanKind.Summoner    => 1001, // lantern-summoner
+        TalismanKind.Crafter     => 1004, // crafter
+        TalismanKind.Shapeshifter => 1002, // shapeshifter
         TalismanKind.Archmage or TalismanKind.Assassin => 0x191,
         _ => 0x190
     };
@@ -434,7 +444,8 @@ public partial class ClassMentor : PrologueNpc
                 AddItem(new Boots());
                 AddItem(new Bow());
                 break;
-            case TalismanKind.Cleric or TalismanKind.Bard or TalismanKind.Beastmaster:
+            case TalismanKind.Cleric or TalismanKind.Bard or TalismanKind.Beastmaster or TalismanKind.Summoner
+                or TalismanKind.Crafter or TalismanKind.Shapeshifter:
                 Hue = 0; // drawn model: a skin hue would tint all of it
                 break;
             default:
@@ -487,6 +498,15 @@ public class MentorGump : DynamicGump
         TalismanKind.Bard =>
             "A song can end a fight before it starts, or start one between your enemies. A Bard's music grows surer " +
             "with every level: lullabies, discord that echoes through a crowd, and hymns that make your friends bolder.",
+        TalismanKind.Summoner =>
+            "The dead don't rest easily in a broken world, and the lantern knows how to call them. A Summoner's " +
+            "summons hit harder and last longer with every level. Wisps, bones and spirits: let them stand between you and harm.",
+        TalismanKind.Crafter =>
+            "Swords break and armor dents, but a good crafter never runs short. Your hammer finds exceptional work more " +
+            "often, the ground gives up more ore and gems, and now and then your best work comes out with real magic in it.",
+        TalismanKind.Shapeshifter =>
+            "Why wear the skin you were born in? Take the wolf's speed, the bear's strength or the drake's fire-blood. " +
+            "A Shapeshifter fights hardest in beast form, heals there, and can call the pack to howl beside them.",
         TalismanKind.Beastmaster =>
             "I don't fight alone, and neither will you. A Beastmaster's pets grow stronger and tougher as the sliver " +
             "grows, follow you in larger packs, and answer the call of the wild when you need them most.",

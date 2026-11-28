@@ -155,6 +155,7 @@ public static partial class TalismanSystem
                 }
             }
 
+            mult += SummonDamageBonus(bc, damage); // Summoner
             mult += SharedDamageBonus(attacker, defender) / 100.0;
         }
 
@@ -174,9 +175,9 @@ public static partial class TalismanSystem
 
     /// <summary>Beastmaster: extra hit points for the wearer's pets (BaseCreature.HitsMax).</summary>
     public static int PetHitsBonus(BaseCreature bc, int baseHits) =>
-        bc.Controlled && bc.ControlMaster is PlayerMobile m && GetActive(m) is { Kind: TalismanKind.Beastmaster } t
+        (bc.Controlled && bc.ControlMaster is PlayerMobile m && GetActive(m) is { Kind: TalismanKind.Beastmaster } t
             ? baseHits * 2 * t.TalismanLevel / 100
-            : 0;
+            : 0) + SummonHitsBonus(bc, baseHits);
 
     /// <summary>Beastmaster Pack Leader: +1 follower slot (+2 at sigil level 10). The bonus is remembered across restarts.</summary>
     private static void SyncPackLeader()
@@ -188,8 +189,18 @@ public static partial class TalismanSystem
                 continue;
             }
 
+            FormTick(pm);
+
             var want = 0;
-            if (GetActive(pm) is { Kind: TalismanKind.Beastmaster } t && t.ActiveSigil(SigilKind.PackLeader) is { } s)
+            var t = GetActive(pm);
+            var s = t?.Kind switch
+            {
+                TalismanKind.Beastmaster => t.ActiveSigil(SigilKind.PackLeader),
+                TalismanKind.Summoner    => t.ActiveSigil(SigilKind.BoundSpirits),
+                _                        => null
+            };
+
+            if (s != null)
             {
                 want = s.Level >= 10 ? 2 : 1;
                 CountPassiveUse(pm, t, s);
@@ -222,7 +233,7 @@ public static partial class TalismanSystem
         SigilKind.MendBeast, SigilKind.FeralCommand, SigilKind.CallOfTheWild
     };
 
-    private static bool IsClassActive(SigilKind k) => Array.IndexOf(_classActiveKinds, k) >= 0;
+    private static bool IsClassActive(SigilKind k) => Array.IndexOf(_classActiveKinds, k) >= 0 || IsClassActive2(k);
 
     /// <summary>Uses a Cleric, Bard or Beastmaster sigil. Returns false if it did nothing (no cooldown then).</summary>
     private static bool UseClassSigil(PlayerMobile pm, SigilState s, out double cooldown)
@@ -390,7 +401,7 @@ public static partial class TalismanSystem
                 return true;
             }
             default:
-                return false;
+                return UseClassSigil2(pm, s, out cooldown);
         }
     }
 }

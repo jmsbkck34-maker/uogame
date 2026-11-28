@@ -22,7 +22,8 @@ public static class ShardGuide
             "1. Talk to Kaelin and take her letter to <B>Tobias, the Guild Artisan</B>.<BR>" +
             "2. Slay 10 creatures in the wilds.<BR>" +
             "3. Speak with the <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
-            "Shamino (Hunter), Raven (Assassin), Sister Ellara (Cleric), Iolo (Bard) and Wyll (Beastmaster). " +
+            "Shamino (Hunter), Raven (Assassin), Sister Ellara (Cleric), Iolo (Bard), Wyll (Beastmaster), " +
+            "Morwen (Summoner), Hilde (Crafter) and Thessaly (Shapeshifter). " +
             "Each lends a try-out talisman for 10 minutes.<BR>" +
             "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
             "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +

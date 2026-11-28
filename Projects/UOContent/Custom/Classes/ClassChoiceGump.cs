@@ -69,23 +69,25 @@ public class ClassChoiceGump : DynamicGump
     private void BuildList(ref DynamicGumpBuilder b)
     {
         var classes = TalismanDefs.Talismans;
-        var height = 150 + classes.Length * 70;
+        var rows = (classes.Length + 1) / 2;
+        var height = 140 + rows * 56;
         Frame(ref b, 720, height, "Choose Your Class");
         b.AddHtml(30, 55, 660, 60,
             "<BASEFONT COLOR=#FFFFFF>Your class is a sliver of Mondain's shattered Gem, bound to you. It grows as you fight " +
             "and unlocks sigil abilities. <B>The choice is permanent.</B> Look at each class before you decide.</BASEFONT>");
 
-        var y = 115;
+        // Two columns: name and style here; the bonus and sigils are on each class's page.
         for (var i = 0; i < classes.Length; i++)
         {
             var t = classes[i];
-            b.AddItem(30, y + 5, t.ItemId, t.Hue);
-            b.AddHtml(80, y, 450, 22,
-                $"<BASEFONT COLOR=#FFD700><BIG>{ShardClasses.ClassName(t.Kind)}</BIG></BASEFONT> <BASEFONT COLOR=#AAAAAA>({t.Style})</BASEFONT>");
-            b.AddHtml(80, y + 24, 450, 40, $"<BASEFONT COLOR=#FFFFFF>{t.Bonus}</BASEFONT>");
-            b.AddButton(560, y + 10, 4005, 4007, 100 + i);
-            b.AddHtml(595, y + 12, 100, 20, "<BASEFONT COLOR=#FFFFFF>Look</BASEFONT>");
-            y += 70;
+            var x = 30 + i % 2 * 340;
+            var y = 110 + i / 2 * 56;
+            b.AddItem(x, y + 4, t.ItemId, t.Hue);
+            b.AddHtml(x + 48, y, 220, 22,
+                $"<BASEFONT COLOR=#FFD700><BIG>{ShardClasses.ClassName(t.Kind)}</BIG></BASEFONT>");
+            b.AddHtml(x + 48, y + 22, 220, 20, $"<BASEFONT COLOR=#AAAAAA>{t.Style}</BASEFONT>");
+            b.AddButton(x + 260, y + 8, 4005, 4007, 100 + i);
+            b.AddHtml(x + 295, y + 10, 50, 20, "<BASEFONT COLOR=#FFFFFF>Look</BASEFONT>");
         }
     }
 
