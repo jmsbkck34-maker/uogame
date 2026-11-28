@@ -117,7 +117,7 @@ public static class ShardClasses
             ? $"Class look: {ModelGender(kind)} model"
             : "Class look: your own (no model yet)";
 
-    private static bool IsShardPlayerBody(Body body)
+    public static bool IsShardPlayerBody(Body body)
     {
         if (body == PreclassBody || body == OldPreclassBody)
         {

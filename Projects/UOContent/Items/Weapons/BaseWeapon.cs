@@ -2795,22 +2795,24 @@ public abstract partial class BaseWeapon
                     if (!from.Mounted)
                     {
                         action = (int)Animation;
-                        if (from.Player && (int)from.Body == global::Server.Custom.Classes.ShardClasses.PreclassBody &&
-                            Animation is WeaponAnimation.Slash1H or WeaponAnimation.Pierce1H or WeaponAnimation.Bash1H)
+
+                        // Shard: the shard's own player bodies have three swings drawn for one-handed weapons
+                        // (actions 9-11) and three for two-handed (12-14). Pick one, never the same twice in a row.
+                        var first = Animation switch
+                        {
+                            WeaponAnimation.Slash1H or WeaponAnimation.Pierce1H or WeaponAnimation.Bash1H => 9,
+                            WeaponAnimation.Bash2H or WeaponAnimation.Slash2H or WeaponAnimation.Pierce2H => 12,
+                            _ => 0
+                        };
+
+                        if (first > 0 && global::Server.Custom.Classes.ShardClasses.IsShardPlayerBody(from.Body))
                         {
                             var swings = PreclassSwings.GetValue(from, static _ => new PreclassSwingState());
-                            int last = swings.LastAction;
-                            if (last < 0)
+                            var last = swings.LastAction - first; // previous swing in this group, or out of range
+                            action = first + Utility.Random(last is >= 0 and <= 2 ? 2 : 3);
+                            if (last is >= 0 and <= 2 && action - first >= last)
                             {
-                                action = 9 + Utility.Random(3);
-                            }
-                            else
-                            {
-                                action = 9 + Utility.Random(2);
-                                if (action >= last)
-                                {
-                                    action++;
-                                }
+                                action++;
                             }
 
                             swings.LastAction = action;
