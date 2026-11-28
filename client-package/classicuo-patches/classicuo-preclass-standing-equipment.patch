@@ -1,0 +1,45 @@
+--- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
+@@ -16,6 +16,15 @@
+     internal partial class Mobile
+     {
+         private const int SIT_OFFSET_Y = 4;
++        private const ushort ShardPreclassBody = 1072;
++
++        // Hand equipment uses standard player frames. Scope the trial to the
++        // custom standing pose, which has no held item baked into its body frame.
++        private bool DrawShardHandEquipment(byte animationGroup) =>
++            Graphic == ShardPreclassBody && !IsDead &&
++            animationGroup == (byte)PeopleAnimationGroup.Stand;
++
++        private static bool IsHandEquipmentLayer(Layer layer) => (byte)layer is 1 or 2;
+         private static EquipConvData? _equipConvData;
+         private static int _characterFrameStartY;
+         private static int _startCharacterWaistY;
+@@ -370,7 +379,7 @@
+                         continue;
+                     }
+ 
+-                    if (isHuman)
++                    if (isHuman || (DrawShardHandEquipment(animGroup) && IsHandEquipmentLayer(layer)))
+                     {
+                         if (IsCovered(this, layer))
+                         {
+@@ -1095,7 +1104,8 @@
+                 }
+             }
+ 
+-            if (!IsEmpty && isHuman)
++            bool drawShardHandEquipment = DrawShardHandEquipment(animGroupBackup);
++            if (!IsEmpty && (isHuman || drawShardHandEquipment))
+             {
+                 for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
+                 {
+@@ -1103,6 +1113,7 @@
+ 
+                     if (
+                         item == null
++                        || (!isHuman && !IsHandEquipmentLayer(layer))
+                         || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
+                         || IsCovered(this, layer)
+                     )

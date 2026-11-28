@@ -1,0 +1,26 @@
+# ClassicUO patches (shard client build)
+
+The shard can ship its own build of ClassicUO's `cuo.dll` with these patches. ClassicUO is BSD 2-Clause:
+keep its LICENSE.md with any client we distribute.
+
+| Patch | What it does | Status |
+|---|---|---|
+| `classicuo-preclass-standing-equipment.patch` | Draws the equipped one- and two-handed items (weapon, shield) on the pre-class body 1072 while it stands. Walking, running, combat and mounted frames are unchanged (they have weapons drawn in). | Test build only, not shipped |
+
+## Rebuild
+
+ClassicUO source revision: `ee79d7ebc1cc0e53ff84fe6cae17d389e2737f93` (the version in the client package, 1.1.0.347).
+Needs the .NET 10 SDK and Visual Studio with the C++ tools.
+
+```powershell
+git clone --recursive https://github.com/ClassicUO/ClassicUO.git classicuo-src
+cd classicuo-src
+git checkout ee79d7ebc1cc0e53ff84fe6cae17d389e2737f93
+git submodule update --init --recursive
+git apply ..\uo-shard\client-package\classicuo-patches\*.patch
+$env:PATH = "C:\Program Files (x86)\Microsoft Visual Studio\Installer;" + $env:PATH   # NativeAOT needs vswhere
+dotnet publish src/ClassicUO.Client -c Release -p:NativeLib=Shared -p:OutputType=Library -r win-x64 -o ..\classicuo-build
+```
+
+Replace `ClassicUO\cuo.dll` in a client with `classicuo-build\cuo.dll`. The local test copy is
+`uo-shard-client\My Shard Equipment Test`.
