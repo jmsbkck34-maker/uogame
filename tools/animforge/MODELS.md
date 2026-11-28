@@ -39,7 +39,9 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1004 | crafter | monster | Tobias, the Guild Artisan |
 | 1005 | beastmaster | monster | Future Beastmaster mentor |
 | 1006 | cleric | monster | Future Cleric mentor |
-| 1010–1012 | (planned) | animal | Shapeshifter forms: moss wolf, bark bear, thorn drake |
+| 1010 | moss-wolf | animal | Moss Wolf shapeshift form |
+| 1011 | bark-bear | animal | Bark Bear shapeshift form |
+| 1012 | thorn-drake | animal | Thorn Drake shapeshift form |
 | 1020–1024 | (planned) | monster | Mentors for Archmage, Bulwark, Warlord, Hunter, Assassin |
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
