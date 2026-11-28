@@ -40,7 +40,7 @@ The art rules (view, sizes, colours, transparency, actions for each kind) are in
 | 1010–1012 | (planned) | animal | Shapeshifter forms: moss wolf, bark bear, thorn drake |
 | 1020–1024 | (planned) | monster | Mentors for Archmage, Bulwark, Warlord, Hunter, Assassin |
 | 1030–1037 | (retired: the old vendor "alternate" models) | | Don't reuse |
-| 1040 | (planned: preclass-human) | people | Player body before choosing a class |
+| 1040 | preclass-human | people | Player body before choosing a class (live) |
 | 1041 | (planned: lantern-summoner-people) | people | Summoner player body |
 | 1050–1052 | (planned: blacksmith-a, -b, -c) | monster | Britain blacksmith vendors, 3 colour variants |
 | 1053–1055 | (planned: mage-a, -b, -c) | monster | Britain mage vendors, 3 colour variants |

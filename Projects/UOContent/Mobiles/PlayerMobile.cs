@@ -2428,6 +2428,9 @@ namespace Server.Mobiles
 
             base.Resurrect();
 
+            // Shard: players without a class come back in the pre-class body.
+            Server.Custom.Classes.ShardClasses.ApplyLook(this);
+
             if (Alive && !wasAlive)
             {
                 var deathRobe = new DeathRobe();

@@ -24,6 +24,36 @@ public static class ShardClasses
 
     public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 25.0);
 
+    /// <summary>Players without a class wear the pre-class body (tools/animforge/models/preclass-human).</summary>
+    public const int PreclassBody = 1040;
+
+    public static bool PreclassLook => ServerConfiguration.GetSetting("shard.classes.preclassBody", true);
+
+    /// <summary>
+    /// Sets the player's body: the pre-class body until a class is chosen, the normal human body after.
+    /// Staff and dead players are left alone. Called on login, class changes and resurrection.
+    /// </summary>
+    public static void ApplyLook(PlayerMobile pm)
+    {
+        if (!pm.Alive)
+        {
+            return;
+        }
+
+        var usePreclass = Enabled && PreclassLook && pm.AccessLevel < AccessLevel.GameMaster && GetClass(pm) == null;
+        if (usePreclass)
+        {
+            if (pm.Body != PreclassBody)
+            {
+                pm.Body = PreclassBody;
+            }
+        }
+        else if (pm.Body == PreclassBody)
+        {
+            pm.Body = pm.Race.AliveBody(pm);
+        }
+    }
+
     /// <summary>The suggested skills for each class, in the order shown.</summary>
     public static SkillName[] Suggested(TalismanKind kind) => kind switch
     {
@@ -213,6 +243,7 @@ public static class ShardClasses
 
         pm.SendMessage(0x8A5,
             $"Your {TalismanDefs.Get(kind).Name} is in your backpack. Wear it in your talisman slot; it grows with you.");
+        ApplyLook(pm);
         pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
         pm.PlaySound(0x1F7);
         Prologue.QuestTracker.Refresh(pm);
@@ -266,6 +297,7 @@ public static class ShardClasses
     {
         if (!Enabled || pm.AccessLevel >= AccessLevel.GameMaster || GetClass(pm) != null)
         {
+            ApplyLook(pm);
             return;
         }
 
@@ -279,11 +311,14 @@ public static class ShardClasses
         if (worn != null && (worn.BoundTo == null || worn.BoundTo == pm))
         {
             SetClassFlag(pm, worn.Kind);
+            ApplyLook(pm);
             pm.SendMessage(0x8A5,
                 $"Talismans are now classes. You were using the {worn.Info.Name}, so you are now a {ClassName(worn.Kind)}. " +
                 "Only talismans of your class work for you.");
             return;
         }
+
+        ApplyLook(pm);
 
         if (!Prologue.StarterQuest.ReadyToChoose(pm))
         {
@@ -330,6 +365,7 @@ public static class ShardClasses
             }
 
             SetClassFlag(pm, _kind);
+            ApplyLook(pm);
             from.SendMessage(0x3F, _kind == null ? $"{pm.Name} has no class now." : $"{pm.Name} is now a {_kind}.");
         }
     }
