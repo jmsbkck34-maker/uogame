@@ -59,5 +59,9 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1121–1123 | fisherman-a, fisherman-b, fisherman-c | monster | Fisherman, 3 colour variants |
 | 1124–1126 | butcher-a, butcher-b, butcher-c | monster | Butcher, 3 colour variants |
 | 1127–1129 | healer-a, healer-b, healer-c | monster | Healer, Healer Guildmaster, and Wandering Healer, 3 colour variants |
-| 1130–1238 | free | | Block for the remaining town vendors (3 colour variants each, in order: -a, -b, -c) |
+| 1130–1132 | tavernkeeper-a, tavernkeeper-b, tavernkeeper-c | monster | Tavern Keeper and Barkeeper, 3 colour variants |
+| 1133–1135 | waiter-a, waiter-b, waiter-c | monster | Waiter, 3 colour variants |
+| 1136–1138 | cook-a, cook-b, cook-c | monster | Cook, 3 colour variants |
+| 1139–1141 | baker-a, baker-b, baker-c | monster | Baker, 3 colour variants |
+| 1142–1238 | free | | Block for the remaining town vendors (3 colour variants each, in order: -a, -b, -c) |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |
