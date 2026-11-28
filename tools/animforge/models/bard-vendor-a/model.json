@@ -1,0 +1,9 @@
+{
+  "name": "Bard Vendor A",
+  "body": 1181,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

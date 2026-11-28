@@ -1,0 +1,9 @@
+{
+  "name": "Shipwright B",
+  "body": 1146,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

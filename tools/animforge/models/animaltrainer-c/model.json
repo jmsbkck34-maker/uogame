@@ -1,0 +1,9 @@
+{
+  "name": "Animaltrainer C",
+  "body": 1144,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

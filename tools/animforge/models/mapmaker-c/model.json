@@ -1,0 +1,9 @@
+{
+  "name": "Mapmaker C",
+  "body": 1159,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
