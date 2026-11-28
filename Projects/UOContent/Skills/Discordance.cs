@@ -165,8 +165,10 @@ namespace Server.SkillHandlers
                             m_Instrument.PlayInstrumentBadly(from);
                             m_Instrument.ConsumeUse(from);
                         }
-                        else if (from.CheckTargetSkill(SkillName.Discordance, targ, diff - 25.0, diff + 25.0))
+                        else if (from.CheckTargetSkill(SkillName.Discordance, targ,
+                                     diff - Server.Custom.Talismans.TalismanSystem.BardDifficultyBonus(from) - 25.0, diff - Server.Custom.Talismans.TalismanSystem.BardDifficultyBonus(from) + 25.0))
                         {
+                            Server.Custom.Talismans.TalismanSystem.OnBardSuccess(from); // Shard: Bard talisman
                             from.SendLocalizedMessage(1049539); // You play the song surpressing your targets strength
                             m_Instrument.PlayInstrumentWell(from);
                             m_Instrument.ConsumeUse(from);

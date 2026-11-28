@@ -15,7 +15,7 @@ namespace Server.Custom.Prologue;
 ///   1. Talk to Kaelin the scholar. She gives you a letter.
 ///   2. Hand the letter to the Guild Artisan (who takes commissions).
 ///   3. Slay 10 creatures anywhere.
-///   4. Speak with all five class mentors (each lends a 10-minute try-out talisman).
+///   4. Speak with every class mentor (each lends a 10-minute try-out talisman).
 ///   5. Use the shard of Mondain's Gem away from town to call out the Gem-Twisted Chieftain, and slay it.
 ///   6. Choose your class at the Talisman Shrine (permanent), then return to Kaelin for her reward.
 /// Settings: shard.prologue.enabled, shard.prologue.huntKills (10), shard.prologue.rewardGold (5000),
@@ -115,7 +115,7 @@ public class StarterQuest : GenericPersistence
             PrologueStep.Arrive  => "Speak with Kaelin the scholar in his Sanctum (the red gate beside the West Britain Bank).",
             PrologueStep.Letter  => "Give Kaelin's letter to Tobias at the Britain blacksmith (drop it on him; see your world map).",
             PrologueStep.Hunt    => $"Slay creatures in the wilds: {s.Kills}/{HuntKills}.",
-            PrologueStep.Mentors => $"Speak with the five class mentors at Britain's shops ({MentorCount(s)}/5; see your world map).",
+            PrologueStep.Mentors => $"Speak with the class mentors around Britain ({MentorCount(s)}/{TalismanDefs.Talismans.Length}; see your world map).",
             PrologueStep.Trial   => "Away from town, use the shard of Mondain's Gem and slay the Gem-Twisted Chieftain.",
             PrologueStep.Choose  => ShardClasses.GetClass(pm) == null
                 ? "Choose your class at the Talisman Shrine (the red crystal beside Kaelin), then speak with Kaelin."
@@ -144,7 +144,7 @@ public class StarterQuest : GenericPersistence
         s.Step = step;
         s.Kills = 0;
 
-        // Mentors visited early count, so skip ahead if all five are done.
+        // Mentors visited early count, so skip ahead if all of them are done.
         if (step == PrologueStep.Mentors && s.Mentors == AllMentors)
         {
             s.Step = PrologueStep.Trial;
@@ -243,7 +243,7 @@ public class StarterQuest : GenericPersistence
             }
             else
             {
-                pm.SendMessage(0x8A5, $"The Stranger's Echo: {MentorCount(s)}/5 mentors met.");
+                pm.SendMessage(0x8A5, $"The Stranger's Echo: {MentorCount(s)}/{TalismanDefs.Talismans.Length} mentors met.");
                 QuestTracker.Refresh(pm);
             }
         }

@@ -168,6 +168,8 @@ namespace Server.SkillHandlers
                                 diff -= (music - 100.0) * 0.5;
                             }
 
+                            diff -= Server.Custom.Talismans.TalismanSystem.BardDifficultyBonus(from); // Shard: Bard talisman
+
                             if (!from.CheckTargetSkill(SkillName.Peacemaking, targ, diff - 25.0, diff + 25.0))
                             {
                                 from.SendLocalizedMessage(1049531); // You attempt to calm your target, but fail.
@@ -182,6 +184,7 @@ namespace Server.SkillHandlers
                                 from.NextSkillTime = Core.TickCount + 5000;
                                 targ.Combatant = null;
                                 targ.Warmode = false;
+                                Server.Custom.Talismans.TalismanSystem.OnBardSuccess(from);
 
                                 from.SendLocalizedMessage(1049532); // You play hypnotic music, calming your target.
                                 if (bc != null)

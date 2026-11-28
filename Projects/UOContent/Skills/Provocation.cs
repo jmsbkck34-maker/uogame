@@ -137,6 +137,8 @@ namespace Server.SkillHandlers
                             diff -= (music - 100.0) * 0.5;
                         }
 
+                        diff -= Server.Custom.Talismans.TalismanSystem.BardDifficultyBonus(from); // Shard: Bard talisman
+
                         if (from.CanBeHarmful(m_Creature, true) && from.CanBeHarmful(creature, true))
                         {
                             if (!BaseInstrument.CheckMusicianship(from))
@@ -164,6 +166,7 @@ namespace Server.SkillHandlers
                                     m_Instrument.PlayInstrumentWell(from);
                                     m_Instrument.ConsumeUse(from);
                                     m_Creature.Provoke(from, creature, true);
+                                    Server.Custom.Talismans.TalismanSystem.OnBardSuccess(from);
                                 }
                             }
                         }

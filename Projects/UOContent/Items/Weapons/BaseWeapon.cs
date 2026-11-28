@@ -1881,6 +1881,7 @@ public abstract partial class BaseWeapon
 
         // Shard custom: UOR PvP, a leveled pet hits players and their pets at its unleveled damage.
         damage = Server.Custom.Pets.PetLeveling.ScalePvpMeleeDamage(attacker, defender, damage);
+        damage = Server.Custom.Talismans.TalismanSystem.ScaleCreatureMeleeDamage(attacker, defender, damage); // Shard: Beastmaster, Bard, Cleric
 
         damage = AbsorbDamage(attacker, defender, damage);
 

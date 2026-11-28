@@ -415,6 +415,8 @@ public class BandageContext : Timer
                     healerNumber = 500968; // You apply the bandages, but they barely help.
                 }
 
+                // Shard: Cleric talisman healing bonus.
+                toHeal = Server.Custom.Talismans.TalismanSystem.ModifyHealing(Healer, Patient, (int)toHeal);
                 Patient.Heal((int)toHeal, Healer, false);
             }
             else

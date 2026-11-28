@@ -21,8 +21,9 @@ public static class ShardGuide
             "<B>Shardwalker</B>. Your story starts with <B>Kaelin the scholar</B> beside the West Britain Bank:<BR><BR>" +
             "1. Talk to Kaelin and take her letter to <B>Tobias, the Guild Artisan</B>.<BR>" +
             "2. Slay 10 creatures in the wilds.<BR>" +
-            "3. Speak with the five <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
-            "Shamino (Hunter) and Raven (Assassin). Each lends a try-out talisman for 10 minutes.<BR>" +
+            "3. Speak with the <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
+            "Shamino (Hunter), Raven (Assassin), Sister Ellara (Cleric), Iolo (Bard) and Wyll (Beastmaster). " +
+            "Each lends a try-out talisman for 10 minutes.<BR>" +
             "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
             "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
             "The <B>quest tracker</B> panel shows your objective; its <B>Point the way</B> button puts an arrow on the next NPC. " +
@@ -92,7 +93,7 @@ public static class ShardGuide
             "dungeons.<BR><BR><B>Monster contracts</B> drop rarely from monsters: slay the number of creatures " +
             "on the contract, then double-click it to collect the gold."),
         new("West Britain Bank",
-            "Kaelin's camp, the five class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside the " +
+            "Kaelin's camp, the class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside the " +
             "West Britain Bank. Buy supplies from the town's shops or the <B>[shop</B>. Skills don't gain inside the bank."),
         new("Boosts",
             "Boost scrolls drop from bosses, invasions and adventures: Skill Gain, Wealth, Bountiful Harvest, " +

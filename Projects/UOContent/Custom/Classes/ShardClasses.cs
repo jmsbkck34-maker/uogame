@@ -167,6 +167,21 @@ public static class ShardClasses
             SkillName.Archery, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
             SkillName.MagicResist, SkillName.Hiding, SkillName.Tracking
         },
+        TalismanKind.Cleric => new[]
+        {
+            SkillName.Healing, SkillName.Anatomy, SkillName.Magery, SkillName.Meditation,
+            SkillName.MagicResist, SkillName.Macing, SkillName.Tactics
+        },
+        TalismanKind.Bard => new[]
+        {
+            SkillName.Musicianship, SkillName.Provocation, SkillName.Peacemaking, SkillName.Discordance,
+            SkillName.Magery, SkillName.MagicResist, SkillName.Archery
+        },
+        TalismanKind.Beastmaster => new[]
+        {
+            SkillName.AnimalTaming, SkillName.AnimalLore, SkillName.Veterinary, SkillName.MagicResist,
+            SkillName.Magery, SkillName.Meditation, SkillName.Wrestling
+        },
         _ => new[]
         {
             SkillName.Fencing, SkillName.Tactics, SkillName.Anatomy, SkillName.Poisoning,

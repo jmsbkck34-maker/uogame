@@ -17,7 +17,7 @@ namespace Server.Custom.Talismans;
 /// Fighting another player puts the talisman back to sleep for the attunement time.
 /// Settings are shard.talismans.* keys.
 /// </summary>
-public static class TalismanSystem
+public static partial class TalismanSystem
 {
     public static bool Enabled => ServerConfiguration.GetSetting("shard.talismans.enabled", true);
 
@@ -57,6 +57,8 @@ public static class TalismanSystem
 
     public static void Initialize()
     {
+        InitializeClasses();
+
         CommandSystem.Register("Talisman", AccessLevel.Player, e =>
         {
             if (e.Mobile is PlayerMobile cpm && cpm.Talisman is TalismanCodex codex)
@@ -282,14 +284,25 @@ public static class TalismanSystem
     public static int WeaponDamageBonus(Mobile attacker, Mobile defender, BaseWeapon weapon)
     {
         CheckPvp(attacker, defender);
-        var t = GetActive(attacker);
-        if (t == null || !IsHostileCreature(defender) || !MatchesStyle(t.Kind, weapon))
+        if (!IsHostileCreature(defender))
         {
             return 0;
         }
 
+        var shared = SharedDamageBonus(attacker, defender);
+        var t = GetActive(attacker);
+        if (t == null)
+        {
+            return shared;
+        }
+
         var pm = (PlayerMobile)attacker;
-        var bonus = t.Kind switch
+        if (!MatchesStyle(t.Kind, weapon))
+        {
+            return shared + SmiteBonus(pm, t, defender);
+        }
+
+        var bonus = shared + t.Kind switch
         {
             TalismanKind.Warlord => 4 * t.TalismanLevel,
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
@@ -458,7 +471,17 @@ public static class TalismanSystem
         }
 
         CheckPvp(caster, target);
+        if (IsHostileCreature(target) && damage > 0)
+        {
+            damage *= 1 + SharedDamageBonus(caster, target) / 100.0;
+        }
+
         var t = GetActive(caster);
+        if (t is { Kind: TalismanKind.Cleric } && IsHostileCreature(target) && damage > 0)
+        {
+            damage *= 1 + SmiteBonus((PlayerMobile)caster, t, target) / 100.0;
+        }
+
         if (t == null || t.Kind != TalismanKind.Archmage || !IsHostileCreature(target) || damage <= 0)
         {
             return damage;
@@ -574,13 +597,14 @@ public static class TalismanSystem
         }
 
         CheckPvp(from, pm);
+        var sanctuary = IsHostileCreature(from) && amount > 0 ? Timed(_sanctuary, pm) / 100.0 : 0;
         var t = GetActive(pm);
         if (t == null || !IsHostileCreature(from) || amount <= 0)
         {
-            return 0;
+            return Math.Min(sanctuary, 0.6);
         }
 
-        var reduction = 0.0;
+        var reduction = sanctuary;
         int lvl;
 
         if (t.Kind == TalismanKind.Bulwark)
@@ -712,7 +736,7 @@ public static class TalismanSystem
 
     public static void UseSigil(PlayerMobile pm, AscendantTalisman t, SigilState s)
     {
-        if (Array.IndexOf(_activeKinds, s.Kind) < 0 || !s.Active)
+        if (Array.IndexOf(_activeKinds, s.Kind) < 0 && !IsClassActive(s.Kind) || !s.Active)
         {
             return;
         }
@@ -780,7 +804,12 @@ public static class TalismanSystem
                 cooldown = Math.Max(20, 60 - 2 * lvl);
                 break;
             default:
-                return;
+                if (!UseClassSigil(pm, s, out cooldown))
+                {
+                    return;
+                }
+
+                break;
         }
 
         SetCooldown(pm, s.Kind, cooldown);

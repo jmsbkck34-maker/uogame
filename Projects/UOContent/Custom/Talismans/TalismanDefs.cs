@@ -9,7 +9,10 @@ public enum TalismanKind
     Bulwark,  // tanks (melee, takes less damage)
     Warlord,  // melee damage
     Hunter,   // archery
-    Assassin  // one-handed weapons and poison (was "Shadow"; same saved value)
+    Assassin, // one-handed weapons and poison (was "Shadow"; same saved value)
+    Cleric,   // healers
+    Bard,     // provocation, peacemaking and discordance
+    Beastmaster // tamers and their pets
 }
 
 /// <summary>Shard custom: every sigil (ability) a talisman can hold. Values are saved: append only.</summary>
@@ -48,7 +51,28 @@ public enum SigilKind
     VenomEdge,
     GuttingStrike,
     SmokeVeil,
-    Evasion
+    Evasion,
+
+    // Cleric
+    Sanctuary,
+    MassMend,
+    Purify,
+    Grace,
+    SmiteUndead,
+
+    // Bard
+    BattleHymn,
+    RallyingSong,
+    Lullaby,
+    EchoingDiscord,
+    Dirge,
+
+    // Beastmaster
+    PackLeader,
+    MendBeast,
+    FeralCommand,
+    Kinship,
+    CallOfTheWild
 }
 
 public enum SigilQuality
@@ -79,7 +103,13 @@ public static class TalismanDefs
         new(TalismanKind.Hunter, "Hunter's Talisman", 0x2F5B, 0x59B, "Archers",
             "+2% bow and crossbow damage and +2% hit chance per level. Experience from archery damage."),
         new(TalismanKind.Assassin, "Assassin's Talisman", 0x2F58, 0x455, "One-handed weapons and poisoners",
-            "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to refill all poison charges, per level. Experience from one-handed weapon damage.")
+            "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to refill all poison charges, per level. Experience from one-handed weapon damage."),
+        new(TalismanKind.Cleric, "Cleric's Talisman", 0x2F59, 0x47E, "Healers",
+            "+3% healing from bandages and healing spells per level. Experience from the hit points you heal."),
+        new(TalismanKind.Bard, "Bard's Talisman", 0x2F5B, 0x2B, "Bards",
+            "Provocation, peacemaking and discordance are easier (-2.5 difficulty per level). Experience from successful songs and from creatures you provoke."),
+        new(TalismanKind.Beastmaster, "Beastmaster's Talisman", 0x2F5A, 0x1BB, "Tamers",
+            "Your pets deal +2% damage and have +2% hit points per level. Experience from your pets' damage.")
     };
 
     public static readonly SigilInfo[] Sigils =
@@ -137,7 +167,40 @@ public static class TalismanDefs
         new(SigilKind.SmokeVeil, TalismanKind.Assassin, "Smoke Veil", true,
             "Use: vanish into hiding at once."),
         new(SigilKind.Evasion, TalismanKind.Assassin, "Evasion", false,
-            "Creature hits can glance off you for less damage.")
+            "Creature hits can glance off you for less damage."),
+
+        new(SigilKind.Sanctuary, TalismanKind.Cleric, "Sanctuary", true,
+            "Use: you and nearby allies take less damage from creatures for a short time."),
+        new(SigilKind.MassMend, TalismanKind.Cleric, "Mass Mend", true,
+            "Use: heals you, nearby allies and their pets."),
+        new(SigilKind.Purify, TalismanKind.Cleric, "Purify", true,
+            "Use: cures poison, curses and paralysis on you and nearby allies."),
+        new(SigilKind.Grace, TalismanKind.Cleric, "Grace", false,
+            "Healing someone else also heals you for part of it."),
+        new(SigilKind.SmiteUndead, TalismanKind.Cleric, "Smite Undead", false,
+            "Your weapons and spells deal more damage to the undead."),
+
+        new(SigilKind.BattleHymn, TalismanKind.Bard, "Battle Hymn", true,
+            "Use: you and nearby allies deal more weapon and spell damage for 20 seconds."),
+        new(SigilKind.RallyingSong, TalismanKind.Bard, "Rallying Song", true,
+            "Use: you and nearby allies recover hit points over 10 seconds."),
+        new(SigilKind.Lullaby, TalismanKind.Bard, "Lullaby", true,
+            "Use: creatures around you stop fighting for a few seconds (not bosses)."),
+        new(SigilKind.EchoingDiscord, TalismanKind.Bard, "Echoing Discord", true,
+            "Use: creatures around your target take more damage from everyone for 15 seconds."),
+        new(SigilKind.Dirge, TalismanKind.Bard, "Dirge", false,
+            "Creatures you provoke deal more damage."),
+
+        new(SigilKind.PackLeader, TalismanKind.Beastmaster, "Pack Leader", false,
+            "One more follower slot (two at sigil level 10)."),
+        new(SigilKind.MendBeast, TalismanKind.Beastmaster, "Mend Beast", true,
+            "Use: heals and cures every pet of yours nearby."),
+        new(SigilKind.FeralCommand, TalismanKind.Beastmaster, "Feral Command", true,
+            "Use: your pets deal much more damage for 15 seconds."),
+        new(SigilKind.Kinship, TalismanKind.Beastmaster, "Kinship", false,
+            "Your pets take less damage from creatures' attacks."),
+        new(SigilKind.CallOfTheWild, TalismanKind.Beastmaster, "Call of the Wild", true,
+            "Use: a dire wolf answers your call and fights for you for a while.")
     };
 
     public static TalismanInfo Get(TalismanKind kind) => Talismans[(int)kind];

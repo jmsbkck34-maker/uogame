@@ -1050,6 +1050,7 @@ namespace Server.Spells
         public static void Heal(int amount, Mobile target, Mobile from, bool message = true)
         {
             // TODO: All Healing *spells* go through ArcaneEmpowerment
+            amount = Server.Custom.Talismans.TalismanSystem.ModifyHealing(from, target, amount); // Shard: Cleric
             target.Heal(amount, from, message);
         }
 

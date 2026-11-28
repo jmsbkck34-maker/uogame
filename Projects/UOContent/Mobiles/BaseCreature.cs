@@ -1040,9 +1040,16 @@ namespace Server.Mobiles
         public virtual bool AlwaysAttackable => false;
 
         [CommandProperty(AccessLevel.GameMaster)]
-        public override int HitsMax =>
-            (HitsMaxSeed <= 0 ? Str : Math.Clamp(HitsMaxSeed + GetStatOffset(StatType.Str), 1, 65000))
-            - Server.Custom.Pets.PetLeveling.GetPvpHitsReduction(this); // Shard custom: UOR PvP base pets
+        public override int HitsMax
+        {
+            get
+            {
+                var hits = HitsMaxSeed <= 0 ? Str : Math.Clamp(HitsMaxSeed + GetStatOffset(StatType.Str), 1, 65000);
+                return hits
+                       - Server.Custom.Pets.PetLeveling.GetPvpHitsReduction(this) // Shard custom: UOR PvP base pets
+                       + Server.Custom.Talismans.TalismanSystem.PetHitsBonus(this, hits); // Shard: Beastmaster
+            }
+        }
 
         // Shard custom: UOR PvP, leveled pets fight players at their unleveled strength.
         [CommandProperty(AccessLevel.GameMaster)]

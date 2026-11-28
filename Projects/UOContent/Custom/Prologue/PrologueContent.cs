@@ -33,6 +33,9 @@ public static class PrologueCamp
         TalismanKind.Bulwark  => new Spot(new Point3D(1448, 1647, 10), "Britain Armorer"),
         TalismanKind.Warlord  => new Spot(new Point3D(1482, 1584, 20), "Britain Weaponsmith"),
         TalismanKind.Hunter   => new Spot(new Point3D(1471, 1578, 20), "Britain Bowyer"),
+        TalismanKind.Cleric   => new Spot(new Point3D(1472, 1611, 20), "Britain Healer"),
+        TalismanKind.Bard     => new Spot(new Point3D(1456, 1557, 30), "Britain Bard guild"),
+        TalismanKind.Beastmaster => new Spot(new Point3D(1511, 1543, 25), "Britain stables"),
         _                     => new Spot(new Point3D(1499, 1659, 27), "Britain Alchemist")
     };
 
@@ -274,9 +277,10 @@ public class KaelinGump : DynamicGump
                 return "Good. Now show me you can survive out there. Slay creatures in the wilds outside town: " +
                        $"{StarterQuest.Objective(_pm)}<BR><BR>Britain's shops and your [shop have anything you need.";
             case PrologueStep.Mentors:
-                return "You've done well. Five mentors have come to Britain, each a keeper of a sliver of the Gem: " +
+                return "You've done well. The class mentors have come to Britain, each a keeper of a sliver of the Gem: " +
                        "Mariah at the Mage guild (Archmage), Dupre at the Armorer (Bulwark), Geoffrey at the Weaponsmith (Warlord), " +
-                       "Shamino at the Bowyer (Hunter) and Raven at the Alchemist (Assassin), all here in Britain and pinned on your world map. " +
+                       "Shamino at the Bowyer (Hunter), Raven at the Alchemist (Assassin), Sister Ellara at the Healer (Cleric), " +
+                       "Iolo at the Bard guild (Bard) and Wyll at the stables (Beastmaster). They're all pinned on your world map. " +
                        "Speak with each of them. They'll each lend you a sliver to try for a few minutes. " +
                        "Choose with care: the sliver you finally bind will be yours forever.";
             case PrologueStep.Trial:
@@ -371,11 +375,31 @@ public partial class ClassMentor : PrologueNpc
         TalismanKind.Bulwark  => "Dupre",
         TalismanKind.Warlord  => "Geoffrey",
         TalismanKind.Hunter   => "Shamino",
+        TalismanKind.Cleric   => "Sister Ellara",
+        TalismanKind.Bard     => "Iolo",
+        TalismanKind.Beastmaster => "Wyll",
         _                     => "Raven"
     };
 
-    private static int MentorBody(TalismanKind kind) =>
-        kind is TalismanKind.Archmage or TalismanKind.Assassin ? 0x191 : 0x190;
+    // Mentors of the newer classes wear the shard's own models (tools/animforge/models).
+    private static int MentorBody(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Cleric      => 1006, // cleric
+        TalismanKind.Bard        => 1003, // bard
+        TalismanKind.Beastmaster => 1005, // beastmaster
+        TalismanKind.Archmage or TalismanKind.Assassin => 0x191,
+        _ => 0x190
+    };
+
+    [AfterDeserialization]
+    private void AfterDeserialization()
+    {
+        if (MentorBody(_kind) >= 1000)
+        {
+            Body = MentorBody(_kind);
+            Hue = 0;
+        }
+    }
 
     private void Dress(TalismanKind kind)
     {
@@ -406,6 +430,9 @@ public partial class ClassMentor : PrologueNpc
                 AddItem(new Cloak(0x59B));
                 AddItem(new Boots());
                 AddItem(new Bow());
+                break;
+            case TalismanKind.Cleric or TalismanKind.Bard or TalismanKind.Beastmaster:
+                Hue = 0; // drawn model: a skin hue would tint all of it
                 break;
             default:
                 AddItem(new StuddedChest());
@@ -451,6 +478,15 @@ public class MentorGump : DynamicGump
         TalismanKind.Hunter =>
             "I've walked the Lands of Danger and Despair with only a bow. A Hunter shoots truer and harder, pins prey in place " +
             "and rains arrows on packs. Keep your distance and nothing reaches you.",
+        TalismanKind.Cleric =>
+            "Every sliver of the Gem wounds something. Ours heals. A Cleric's bandages and prayers mend more with every " +
+            "level, and their sigils shield, cleanse and restore whole groups. The undead fear us most of all.",
+        TalismanKind.Bard =>
+            "A song can end a fight before it starts, or start one between your enemies. A Bard's music grows surer " +
+            "with every level: lullabies, discord that echoes through a crowd, and hymns that make your friends bolder.",
+        TalismanKind.Beastmaster =>
+            "I don't fight alone, and neither will you. A Beastmaster's pets grow stronger and tougher as the sliver " +
+            "grows, follow you in larger packs, and answer the call of the wild when you need them most.",
         _ =>
             "Not every fight is fair, so don't fight fair. An Assassin strikes from shadow with a light blade and poison " +
             "that never runs dry. Exploit weakness, gut your mark, vanish in smoke."
