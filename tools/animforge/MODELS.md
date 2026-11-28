@@ -44,7 +44,7 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
 | 1073 | lantern-summoner-people | people | Summoner player body (installed, not used yet) |
-| 1074 | (planned: archmage-player) | people | Archmage player body (class look) |
+| 1074 | archmage-player | people | Archmage player body (class look) |
 | 1075 | (planned: bulwark-player) | people | Bulwark player body (class look) |
 | 1088 | (planned: warlord-player) | people | Warlord player body (class look) |
 | 1089 | (planned: hunter-player) | people | Hunter player body (class look) |
