@@ -43,18 +43,105 @@ public static class ShardClasses
             return;
         }
 
-        var usePreclass = Enabled && PreclassLook && pm.AccessLevel < AccessLevel.GameMaster && GetClass(pm) == null;
-        if (usePreclass)
+        var player = Enabled && pm.AccessLevel < AccessLevel.GameMaster;
+        var cls = GetClass(pm);
+        int wanted;
+
+        if (player && cls == null && PreclassLook)
         {
-            if (pm.Body != PreclassBody)
+            wanted = PreclassBody;
+        }
+        else if (player && cls != null && WantsClassLook(pm) && ClassBodyAvailable(cls.Value))
+        {
+            wanted = ClassBody(cls.Value);
+        }
+        else if (IsShardPlayerBody(pm.Body))
+        {
+            wanted = pm.Race.AliveBody(pm); // back to the normal human body, which shows worn gear
+        }
+        else
+        {
+            return; // already a normal body (or a staff disguise): leave it
+        }
+
+        if (pm.Body != wanted)
+        {
+            pm.Body = wanted;
+        }
+    }
+
+    // ------------------------------------------------------------------ class looks
+
+    /// <summary>
+    /// Each class's player model (tools/animforge/models, kind "people"). A class only switches to its
+    /// model once the art is built: the server's body table then lists the body as Human.
+    /// </summary>
+    public static int ClassBody(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Archmage => 1074,
+        TalismanKind.Bulwark  => 1075,
+        TalismanKind.Warlord  => 1088,
+        TalismanKind.Hunter   => 1089,
+        _                     => 1090 // Assassin
+    };
+
+    public static bool ClassBodyAvailable(TalismanKind kind) => new Body(ClassBody(kind)).Type == BodyType.Human;
+
+    private static bool IsShardPlayerBody(Body body)
+    {
+        if (body == PreclassBody || body == OldPreclassBody)
+        {
+            return true;
+        }
+
+        foreach (TalismanKind k in Enum.GetValues(typeof(TalismanKind)))
+        {
+            if (body == ClassBody(k))
             {
-                pm.Body = PreclassBody;
+                return true;
             }
         }
-        else if (pm.Body == PreclassBody || pm.Body == OldPreclassBody)
+
+        return false;
+    }
+
+    private const string GearLookFlag = "classlook:gear";
+
+    /// <summary>On by default; [classlook switches between the class model and the gear-showing human body.</summary>
+    public static bool WantsClassLook(PlayerMobile pm) => !ShardData.HasFlag(pm, GearLookFlag);
+
+    private static void ToggleClassLook(PlayerMobile pm)
+    {
+        var cls = GetClass(pm);
+        if (cls == null)
         {
-            pm.Body = pm.Race.AliveBody(pm);
+            pm.SendMessage("You don't have a class yet. Choose one at the Talisman Shrine first.");
+            return;
         }
+
+        if (!pm.Alive)
+        {
+            pm.SendMessage("You can't change your look while dead.");
+            return;
+        }
+
+        if (WantsClassLook(pm))
+        {
+            ShardData.SetFlag(pm, GearLookFlag);
+            ApplyLook(pm);
+            pm.SendMessage(0x8A5, "You now show your gear. Type [classlook to take your class's look again.");
+        }
+        else
+        {
+            ShardData.TakeFlagsWithPrefix(pm, GearLookFlag);
+            ApplyLook(pm);
+            pm.SendMessage(0x8A5, ClassBodyAvailable(cls.Value)
+                ? $"You take the look of the {cls.Value}. Worn gear isn't shown in this look. Type [classlook to show your gear again."
+                : $"The {cls.Value} look isn't ready yet; you'll take it as soon as it is. Type [classlook to switch back.");
+        }
+
+        pm.FixedParticles(0x376A, 9, 20, 5030, EffectLayer.Waist);
+        pm.PlaySound(0x1F7);
     }
 
     /// <summary>The suggested skills for each class, in the order shown.</summary>
@@ -333,6 +420,14 @@ public static class ShardClasses
 
     public static void Configure()
     {
+        CommandSystem.Register("ClassLook", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                ToggleClassLook(pm);
+            }
+        });
+
         CommandSystem.Register("SetClass", AccessLevel.GameMaster, e =>
         {
             TalismanKind? kind = null;

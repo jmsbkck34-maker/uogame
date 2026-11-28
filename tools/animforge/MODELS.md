@@ -44,11 +44,16 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
 | 1073 | lantern-summoner-people | people | Summoner player body (installed, not used yet) |
+| 1074 | (planned: archmage-player) | people | Archmage player body (class look) |
+| 1075 | (planned: bulwark-player) | people | Bulwark player body (class look) |
+| 1088 | (planned: warlord-player) | people | Warlord player body (class look) |
+| 1089 | (planned: hunter-player) | people | Hunter player body (class look) |
+| 1090 | (planned: assassin-player) | people | Assassin player body (class look) |
 | 1076–1078 | blacksmith-a, -b, -c | monster | Blacksmith vendors and guildmasters, 3 colour variants (live) |
 | 1079–1081 | mage-a, -b, -c | monster | Mage vendors and guildmasters, 3 colour variants (live) |
 | 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, shared by Weaver, 3 colour variants (live) |
 | 1085–1087 | alchemist-a, -b, -c | monster | Alchemist vendors, 3 colour variants (live) |
-| Free | 1007–1009, 1013–1019, 1025, 1074–1075, 1088–1099 | | Use these for new models |
+| Free | 1007–1009, 1013–1019, 1025, 1091–1099, 1193–1238 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |
