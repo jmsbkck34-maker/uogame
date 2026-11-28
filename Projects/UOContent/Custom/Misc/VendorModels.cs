@@ -35,7 +35,12 @@ public static class VendorModels
         [typeof(Butcher)] = new[] { 1124, 1125, 1126 },
         [typeof(Healer)] = new[] { 1127, 1128, 1129 },
         [typeof(HealerGuildmaster)] = new[] { 1127, 1128, 1129 },
-        [typeof(WanderingHealer)] = new[] { 1127, 1128, 1129 }
+        [typeof(WanderingHealer)] = new[] { 1127, 1128, 1129 },
+        [typeof(TavernKeeper)] = new[] { 1130, 1131, 1132 },
+        [typeof(Barkeeper)] = new[] { 1130, 1131, 1132 }, // shares the Tavern Keeper look
+        [typeof(Waiter)] = new[] { 1133, 1134, 1135 },
+        [typeof(Cook)] = new[] { 1136, 1137, 1138 },
+        [typeof(Baker)] = new[] { 1139, 1140, 1141 }
     };
 
     private static readonly HashSet<int> _allBodies = new();

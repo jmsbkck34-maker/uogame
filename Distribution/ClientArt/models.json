@@ -1657,6 +1657,390 @@
         "land": "stand",
         "dieinflight": "die1"
       }
+    },
+    {
+      "name": "Tavernkeeper A",
+      "body": 1130,
+      "kind": "monster",
+      "slot": 49,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Tavernkeeper B",
+      "body": 1131,
+      "kind": "monster",
+      "slot": 50,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Tavernkeeper C",
+      "body": 1132,
+      "kind": "monster",
+      "slot": 51,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Waiter A",
+      "body": 1133,
+      "kind": "monster",
+      "slot": 52,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Waiter B",
+      "body": 1134,
+      "kind": "monster",
+      "slot": 53,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Waiter C",
+      "body": 1135,
+      "kind": "monster",
+      "slot": 54,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Cook A",
+      "body": 1136,
+      "kind": "monster",
+      "slot": 55,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Cook B",
+      "body": 1137,
+      "kind": "monster",
+      "slot": 56,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Cook C",
+      "body": 1138,
+      "kind": "monster",
+      "slot": 57,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Baker A",
+      "body": 1139,
+      "kind": "monster",
+      "slot": 58,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Baker B",
+      "body": 1140,
+      "kind": "monster",
+      "slot": 59,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Baker C",
+      "body": 1141,
+      "kind": "monster",
+      "slot": 60,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
     }
   ]
 }
