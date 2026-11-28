@@ -123,7 +123,10 @@ public static class SkillCheck
             }
             else if (AllowGain(from, skill, amObj))
             {
-                var gc = (double)(from.Skills.Cap - from.Skills.Total) / from.Skills.Cap;
+                // Shard: trades don't count toward the total cap.
+                var gc = Server.Custom.Classes.Trades.IsTrade(skill)
+                    ? 1.0 - Server.Custom.Classes.Trades.TradeTotal(from.Skills) / (Server.Custom.Classes.Trades.All.Length * 1000.0)
+                    : (double)(from.Skills.Cap - Server.Custom.Classes.Trades.CountedTotal(from.Skills)) / from.Skills.Cap;
                 gc += (skill.Cap - skill.Base) / skill.Cap;
                 gc /= 2;
 
@@ -260,13 +263,18 @@ public static class SkillCheck
 
             var skills = from.Skills;
 
-            if (from.Player && skills.Total / (double)skills.Cap >= Utility.RandomDouble())
+            // Shard: trades never push another skill down, and only non-trade skills are lowered to make room.
+            var isTrade = Server.Custom.Classes.Trades.IsTrade(skill);
+            var counted = Server.Custom.Classes.Trades.CountedTotal(skills);
+
+            if (from.Player && !isTrade && counted / (double)skills.Cap >= Utility.RandomDouble())
             {
                 for (var i = 0; i < skills.Length; ++i)
                 {
                     var toLower = skills[i];
 
-                    if (toLower != skill && toLower.Lock == SkillLock.Down && toLower.BaseFixedPoint >= toGain)
+                    if (toLower != skill && toLower.Lock == SkillLock.Down && toLower.BaseFixedPoint >= toGain &&
+                        !Server.Custom.Classes.Trades.IsTrade(toLower))
                     {
                         toLower.BaseFixedPoint = Math.Max(toLower.BaseFixedPoint - toGain, 0);
                         break;
@@ -279,7 +287,7 @@ public static class SkillCheck
                 toGain *= Utility.RandomMinMax(2, 5);
             }
 
-            if (!from.Player || skills.Total < skills.Cap)
+            if (!from.Player || isTrade || Server.Custom.Classes.Trades.CountedTotal(skills) < skills.Cap)
             {
                 skill.BaseFixedPoint = Math.Min(skill.BaseFixedPoint + toGain, skill.CapFixedPoint);
             }

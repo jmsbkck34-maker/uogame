@@ -163,6 +163,11 @@ public partial class AscendantTalisman : Item
     /// <summary>Applies a sigil stone. Returns an error message, or null on success.</summary>
     public string ApplySigil(SigilKind kind, SigilQuality quality)
     {
+        if (this is Server.Custom.Prologue.TrialTalisman)
+        {
+            return "That sliver is only borrowed. Use sigil stones on your own class talisman.";
+        }
+
         if (TalismanDefs.Get(kind).Talisman != _kind)
         {
             return $"That sigil belongs to the {TalismanDefs.Get(TalismanDefs.Get(kind).Talisman).Name}.";
@@ -320,6 +325,12 @@ public partial class AscendantTalisman : Item
             return false;
         }
 
+        if (!Server.Custom.Classes.ShardClasses.CanUse(m, this, out var reason))
+        {
+            m.SendMessage(0x22, reason);
+            return false;
+        }
+
         return base.CanEquip(m);
     }
 
@@ -327,7 +338,7 @@ public partial class AscendantTalisman : Item
     {
         base.OnAdded(parent);
 
-        if (parent is PlayerMobile pm)
+        if (parent is PlayerMobile pm && this is not Server.Custom.Prologue.TrialTalisman)
         {
             BoundTo ??= pm;
             StartAttunement(TalismanSystem.AttuneTime);

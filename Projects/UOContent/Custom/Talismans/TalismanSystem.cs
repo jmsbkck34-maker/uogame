@@ -90,12 +90,18 @@ public static class TalismanSystem
         Enabled && m is PlayerMobile { Alive: true } pm && GetWorn(pm) is { IsAttuned: true } t ? t : null;
 
     /// <summary>The talisman a player is using: worn directly, or the active one in a worn codex.</summary>
-    public static AscendantTalisman GetWorn(Mobile m) => m?.Talisman switch
+    public static AscendantTalisman GetWorn(Mobile m)
     {
-        AscendantTalisman t => t,
-        TalismanCodex c     => c.Active,
-        _                   => null
-    };
+        var t = m?.Talisman switch
+        {
+            AscendantTalisman a => a,
+            TalismanCodex c     => c.Active,
+            _                   => null
+        };
+
+        // Classes: a talisman of another class does nothing for you.
+        return t != null && Server.Custom.Classes.ShardClasses.CanUse(m, t, out _) ? t : null;
+    }
 
     /// <summary>Players and everything they control (pets, summons).</summary>
     public static bool IsPlayerSide(Mobile m) =>

@@ -86,6 +86,11 @@ public partial class TalismanCodex : Item
             return $"The codex holds at most {MaxTalismans} talismans.";
         }
 
+        if (!Server.Custom.Classes.ShardClasses.CanUse(pm, t, out var classReason))
+        {
+            return classReason;
+        }
+
         t.Internalize();
         t.HeldIn = this;
         _talismans.Add(t);
@@ -140,6 +145,12 @@ public partial class TalismanCodex : Item
         }
 
         var t = _talismans[index];
+        if (!Server.Custom.Classes.ShardClasses.CanUse(pm, t, out var reason))
+        {
+            pm.SendMessage(0x22, reason);
+            return;
+        }
+
         ActiveIndex = index;
         t.BoundTo ??= pm;
         t.StartAttunement(TalismanSystem.AttuneTime);
@@ -241,7 +252,8 @@ public partial class TalismanCodex : Item
     [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
     public static void OnLogin(PlayerMobile pm)
     {
-        if (TalismanSystem.Enabled && ShardData.SetFlag(pm, "talismancodex"))
+        // With classes on, a character only ever uses one talisman, so the codex isn't handed out.
+        if (TalismanSystem.Enabled && !Server.Custom.Classes.ShardClasses.Enabled && ShardData.SetFlag(pm, "talismancodex"))
         {
             pm.AddToBackpack(new TalismanCodex());
             pm.SendMessage(0x8A5,

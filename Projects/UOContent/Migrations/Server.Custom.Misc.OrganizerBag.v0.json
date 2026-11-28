@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Misc.OrganizerBag",
+  "properties": [
+    {
+      "name": "Category",
+      "type": "string",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

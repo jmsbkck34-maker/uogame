@@ -29,6 +29,9 @@ public static class ShardShop
         Func<List<Variant>> Variants = null)
     {
         public int Price => _prices.TryGetValue(Id, out var p) ? p : DefaultPrice;
+
+        // With classes on, talismans come from the class choice and the shrine, not the shop.
+        public bool ForSale => Price > 0 && !(Server.Custom.Classes.ShardClasses.Enabled && Id is "talisman" or "talismanCodex");
         public int ItemId { get; set; }
         public int Hue { get; set; }
     }
@@ -79,7 +82,7 @@ public static class ShardShop
                 _categories = new List<string>();
                 foreach (var p in Products)
                 {
-                    if (p.Price > 0 && !_categories.Contains(p.Category))
+                    if (p.ForSale && !_categories.Contains(p.Category))
                     {
                         _categories.Add(p.Category);
                     }
@@ -327,7 +330,7 @@ public static class ShardShop
     public static void Buy(PlayerMobile pm, Product product, Variant variant)
     {
         var price = product.Price;
-        if (price <= 0)
+        if (!product.ForSale)
         {
             pm.SendMessage("That is not for sale.");
             return;
@@ -451,7 +454,7 @@ public class ShardShopGump : DynamicGump
         var list = new List<ShardShop.Product>();
         foreach (var p in ShardShop.Products)
         {
-            if (p.Category == _category && p.Price > 0)
+            if (p.Category == _category && p.ForSale)
             {
                 list.Add(p);
             }

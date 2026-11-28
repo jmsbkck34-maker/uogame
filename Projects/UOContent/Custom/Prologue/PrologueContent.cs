@@ -1,0 +1,677 @@
+using System;
+using System.Collections.Generic;
+using ModernUO.Serialization;
+using Server.Custom.Classes;
+using Server.Custom.Talismans;
+using Server.Gumps;
+using Server.Items;
+using Server.Mobiles;
+using Server.Network;
+
+namespace Server.Custom.Prologue;
+
+// ====================================================================== camp placement
+
+/// <summary>
+/// Places Kaelin, the five class mentors and the Guild Artisan beside the West Britain Bank the first
+/// time the server starts (and any that go missing). [BuildPrologue rebuilds them.
+/// </summary>
+public static class PrologueCamp
+{
+    private static readonly Point3D _kaelin = new(1438, 1703, 0);
+    private static readonly Point3D _artisan = new(1446, 1700, 0);
+    private static readonly Point3D _mentorRowStart = new(1424, 1704, 0);
+
+    public static void Initialize()
+    {
+        EventSink.ServerStarted += () => Place(false);
+        CommandSystem.Register("BuildPrologue", AccessLevel.Developer, e =>
+        {
+            Place(true);
+            e.Mobile.SendMessage(0x3F, "Prologue camp rebuilt: Kaelin, the five mentors and the Guild Artisan.");
+        });
+    }
+
+    public static Point3D ArrivalSpot() => FindSpot(Map.Felucca, new Point3D(_kaelin.X, _kaelin.Y + 2, 0), 4);
+
+    private static void Place(bool rebuild)
+    {
+        var map = Map.Felucca;
+        var existing = new List<Mobile>();
+        foreach (var m in World.Mobiles.Values)
+        {
+            if (m is KaelinScholar or ClassMentor or GuildArtisan)
+            {
+                existing.Add(m);
+            }
+        }
+
+        if (rebuild)
+        {
+            foreach (var m in existing)
+            {
+                m.Delete();
+            }
+
+            existing.Clear();
+        }
+
+        if (!existing.Exists(m => m is KaelinScholar))
+        {
+            Put(new KaelinScholar(), _kaelin, map);
+        }
+
+        if (!existing.Exists(m => m is GuildArtisan))
+        {
+            Put(new GuildArtisan(), _artisan, map);
+        }
+
+        foreach (var info in TalismanDefs.Talismans)
+        {
+            if (!existing.Exists(m => m is ClassMentor cm && cm.Kind == info.Kind))
+            {
+                var p = new Point3D(_mentorRowStart.X + (int)info.Kind * 2, _mentorRowStart.Y, 0);
+                Put(new ClassMentor(info.Kind), p, map);
+            }
+        }
+    }
+
+    private static void Put(BaseCreature npc, Point3D p, Map map)
+    {
+        var spot = FindSpot(map, p, 3);
+        npc.Home = spot;
+        npc.RangeHome = 0;
+        npc.Direction = Direction.South;
+        npc.MoveToWorld(spot, map);
+    }
+
+    public static Point3D FindSpot(Map map, Point3D p, int range)
+    {
+        for (var r = 0; r <= range; r++)
+        {
+            for (var dx = -r; dx <= r; dx++)
+            {
+                for (var dy = -r; dy <= r; dy++)
+                {
+                    var x = p.X + dx;
+                    var y = p.Y + dy;
+                    var z = map.GetAverageZ(x, y);
+                    if (map.CanSpawnMobile(x, y, z))
+                    {
+                        return new Point3D(x, y, z);
+                    }
+                }
+            }
+        }
+
+        return new Point3D(p.X, p.Y, map.GetAverageZ(p.X, p.Y));
+    }
+}
+
+// ====================================================================== NPC base
+
+/// <summary>A friendly, invulnerable NPC who stands in one place.</summary>
+[SerializationGenerator(0, false)]
+public abstract partial class PrologueNpc : BaseCreature
+{
+    protected PrologueNpc(string name, string title, int body = 0x191) : base(AIType.AI_Animal, FightMode.None)
+    {
+        InitStats(80, 80, 80);
+        Body = body;
+        Female = body == 0x191;
+        Name = name;
+        Title = title;
+        Hue = Race.Human.RandomSkinHue();
+        Blessed = true;
+        CantWalk = true;
+        Utility.AssignRandomHair(this);
+    }
+
+    public override bool ClickTitle => true;
+    public override bool CanTeach => false;
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (from is PlayerMobile pm && pm.InRange(this, 4))
+        {
+            Talk(pm);
+        }
+    }
+
+    protected abstract void Talk(PlayerMobile pm);
+}
+
+// ====================================================================== Kaelin
+
+/// <summary>Kaelin, the Lycaeum scholar who guides new Shardwalkers through the prologue.</summary>
+[SerializationGenerator(0, false)]
+public partial class KaelinScholar : PrologueNpc
+{
+    [Constructible(AccessLevel.Developer)]
+    public KaelinScholar() : base("Kaelin", "the Lycaeum scholar")
+    {
+        AddItem(new Robe(0x4F2));
+        AddItem(new Sandals());
+        AddItem(new Spellbook());
+    }
+
+    protected override void Talk(PlayerMobile pm) => pm.SendGump(new KaelinGump(pm, this));
+}
+
+public class KaelinGump : DynamicGump
+{
+    private readonly PlayerMobile _pm;
+    private readonly KaelinScholar _kaelin;
+
+    public override bool Singleton => true;
+
+    public KaelinGump(PlayerMobile pm, KaelinScholar kaelin) : base(80, 60)
+    {
+        _pm = pm;
+        _kaelin = kaelin;
+    }
+
+    private string Text(out string button)
+    {
+        button = null;
+        var step = StarterQuest.StepOf(_pm);
+        switch (step)
+        {
+            case PrologueStep.Arrive:
+                button = "I'll help";
+                return "You came through the red moongate, didn't you? I saw it flicker.<BR><BR>" +
+                       "Listen. Mondain is dead. The Stranger shattered his Gem of Immortality, and when it broke, " +
+                       "the world broke with it into countless shards. This is one of them. Most folk never notice. " +
+                       "But you crossed between shards and kept your mind. That makes you a <B>Shardwalker</B>.<BR><BR>" +
+                       "Shards of the Gem are still loose in this world, and Mondain's creatures are still twisted by them. " +
+                       "I need someone who can walk between worlds. First, take this letter to the Guild Artisan by the bank. " +
+                       "He'll make your gear, so you never need to swing a smith's hammer unless you want to.";
+            case PrologueStep.Letter:
+                button = "Lost the letter?";
+                return "Take my letter to the Guild Artisan just east of here. Drop it on him.";
+            case PrologueStep.Hunt:
+                return "Good. Now show me you can survive out there. Slay creatures in the wilds outside town: " +
+                       $"{StarterQuest.Objective(_pm)}<BR><BR>Your [shop, the supply shelf and the bank vendors are all close by if you need anything.";
+            case PrologueStep.Mentors:
+                return "You've done well. Five mentors have come to the bank, each a keeper of a sliver of the Gem: " +
+                       "Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), Shamino (Hunter) and Raven (Assassin). " +
+                       "Speak with each of them. They'll each lend you a sliver to try for a few minutes. " +
+                       "Choose with care: the sliver you finally bind will be yours forever.";
+            case PrologueStep.Trial:
+                button = "Give me the shard";
+                return "One last test. This is a raw shard of Mondain's Gem. Out in the wilds, away from the town guards, " +
+                       "use it. Its call will draw out the <B>Gem-Twisted Chieftain</B>, a lizardman Mondain bent to his will " +
+                       "long ago, still drunk on the Gem's power. Slay it, and the shard's corruption breaks.";
+            case PrologueStep.Choose when ShardClasses.GetClass(_pm) == null:
+                return "You've done it. Now go to the <B>Talisman Shrine</B> beside the bank and choose your class. " +
+                       "Take your time. Once the sliver binds to you, it never lets go.";
+            case PrologueStep.Choose:
+                button = "Claim your reward";
+                return $"So you walk the path of the {ShardClasses.GetClass(_pm)}. It suits you.<BR><BR>" +
+                       "Here is something for your trouble. And Shardwalker... the chieftain wasn't alone. Mondain's old " +
+                       "followers are gathering pieces of his ruby, the stone his Gem was made from. If they find enough, " +
+                       "they may try to call him back through the shards. When you're ready, I'll need you again.";
+            default:
+                return "Mondain's followers are still hunting his ruby. When the trail is clear, I'll send for you. " +
+                       "Until then, grow strong, Shardwalker.";
+        }
+    }
+
+    protected override void BuildLayout(ref DynamicGumpBuilder builder)
+    {
+        var text = Text(out var button);
+        builder.AddPage();
+        builder.AddBackground(0, 0, 520, 380, 9270);
+        builder.AddAlphaRegion(10, 10, 500, 360);
+        builder.AddHtml(20, 20, 480, 26, "<BASEFONT COLOR=#FFD700><CENTER><BIG><B>Kaelin, the Lycaeum Scholar</B></BIG></CENTER></BASEFONT>");
+        builder.AddHtml(30, 55, 460, 250, $"<BASEFONT COLOR=#FFFFFF>{text}</BASEFONT>", scrollbar: true);
+        builder.AddHtml(30, 310, 460, 22, $"<BASEFONT COLOR=#AAAAAA>Objective: {StarterQuest.Objective(_pm)}</BASEFONT>");
+
+        if (button != null)
+        {
+            builder.AddButton(30, 338, 4005, 4007, 1);
+            builder.AddHtml(65, 340, 300, 22, $"<BASEFONT COLOR=#00FF00>{button}</BASEFONT>");
+        }
+    }
+
+    public override void OnResponse(NetState state, in RelayInfo info)
+    {
+        if (info.ButtonID != 1 || _kaelin.Deleted || !_pm.InRange(_kaelin, 5))
+        {
+            return;
+        }
+
+        switch (StarterQuest.StepOf(_pm))
+        {
+            case PrologueStep.Arrive:
+                StarterQuest.Begin(_pm);
+                _kaelin.SayTo(_pm, "The Guild Artisan is just east of here.");
+                break;
+            case PrologueStep.Letter:
+                StarterQuest.ReplaceLetter(_pm);
+                break;
+            case PrologueStep.Trial:
+                StarterQuest.GiveTrialShard(_pm);
+                _kaelin.SayTo(_pm, "Careful. It hums when it's hungry.");
+                break;
+            case PrologueStep.Choose:
+                if (StarterQuest.Finish(_pm))
+                {
+                    _kaelin.SayTo(_pm, "Go well, Shardwalker.");
+                }
+                break;
+        }
+
+        _pm.SendGump(new KaelinGump(_pm, _kaelin));
+    }
+}
+
+// ====================================================================== class mentors
+
+/// <summary>One mentor per class. Explains the class and lends a 10-minute try-out talisman.</summary>
+[SerializationGenerator(0, false)]
+public partial class ClassMentor : PrologueNpc
+{
+    [SerializableField(0)]
+    [SerializedCommandProperty(AccessLevel.GameMaster)]
+    private TalismanKind _kind;
+
+    [Constructible(AccessLevel.Developer)]
+    public ClassMentor(TalismanKind kind = TalismanKind.Archmage) : base(MentorName(kind), $"mentor of the {kind}", MentorBody(kind))
+    {
+        _kind = kind;
+        Dress(kind);
+    }
+
+    private static string MentorName(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Archmage => "Mariah",
+        TalismanKind.Bulwark  => "Dupre",
+        TalismanKind.Warlord  => "Geoffrey",
+        TalismanKind.Hunter   => "Shamino",
+        _                     => "Raven"
+    };
+
+    private static int MentorBody(TalismanKind kind) =>
+        kind is TalismanKind.Archmage or TalismanKind.Assassin ? 0x191 : 0x190;
+
+    private void Dress(TalismanKind kind)
+    {
+        switch (kind)
+        {
+            case TalismanKind.Archmage:
+                AddItem(new Robe(0x4F2));
+                AddItem(new WizardsHat(0x4F2));
+                AddItem(new Sandals());
+                break;
+            case TalismanKind.Bulwark:
+                AddItem(new PlateChest());
+                AddItem(new PlateLegs());
+                AddItem(new PlateArms());
+                AddItem(new HeaterShield());
+                AddItem(new Broadsword());
+                break;
+            case TalismanKind.Warlord:
+                AddItem(new ChainChest());
+                AddItem(new ChainLegs());
+                AddItem(new RingmailArms());
+                AddItem(new Boots());
+                AddItem(new Halberd());
+                break;
+            case TalismanKind.Hunter:
+                AddItem(new LeatherChest());
+                AddItem(new LeatherLegs());
+                AddItem(new Cloak(0x59B));
+                AddItem(new Boots());
+                AddItem(new Bow());
+                break;
+            default:
+                AddItem(new StuddedChest());
+                AddItem(new LeatherLegs());
+                AddItem(new Cloak(0x455));
+                AddItem(new Bandana(0x455));
+                AddItem(new Kryss());
+                break;
+        }
+    }
+
+    protected override void Talk(PlayerMobile pm)
+    {
+        StarterQuest.VisitMentor(pm, _kind);
+        pm.SendGump(new MentorGump(pm, this));
+    }
+}
+
+public class MentorGump : DynamicGump
+{
+    private readonly PlayerMobile _pm;
+    private readonly ClassMentor _mentor;
+
+    public override bool Singleton => true;
+
+    public MentorGump(PlayerMobile pm, ClassMentor mentor) : base(80, 60)
+    {
+        _pm = pm;
+        _mentor = mentor;
+    }
+
+    private static string Pitch(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Archmage =>
+            "The Gem was made by magic, and magic is how you master it. An Archmage's spells hit harder and cost less, " +
+            "and their sigils call lightning, drain life and shield the caster with mana. Keep your armor light.",
+        TalismanKind.Bulwark =>
+            "Someone has to stand in front. A Bulwark takes less from every creature, no single blow can fell them, " +
+            "and a good parry turns into a strike. If you want to outlast anything, walk this path with me.",
+        TalismanKind.Warlord =>
+            "Why block when you can end the fight? A Warlord hits harder every level, at the price of taking a bit more. " +
+            "Flurries, cleaves and battle cries. Simple, and glorious.",
+        TalismanKind.Hunter =>
+            "I've walked the Lands of Danger and Despair with only a bow. A Hunter shoots truer and harder, pins prey in place " +
+            "and rains arrows on packs. Keep your distance and nothing reaches you.",
+        _ =>
+            "Not every fight is fair, so don't fight fair. An Assassin strikes from shadow with a light blade and poison " +
+            "that never runs dry. Exploit weakness, gut your mark, vanish in smoke."
+    };
+
+    protected override void BuildLayout(ref DynamicGumpBuilder builder)
+    {
+        var kind = _mentor.Kind;
+        var info = TalismanDefs.Get(kind);
+        var hasClass = ShardClasses.GetClass(_pm) != null;
+
+        builder.AddPage();
+        builder.AddBackground(0, 0, 520, 360, 9270);
+        builder.AddAlphaRegion(10, 10, 500, 340);
+        builder.AddItem(25, 20, info.ItemId, info.Hue);
+        builder.AddHtml(70, 20, 430, 26,
+            $"<BASEFONT COLOR=#FFD700><BIG><B>{_mentor.Name}, Mentor of the {kind}</B></BIG></BASEFONT>");
+        builder.AddHtml(70, 46, 430, 22, $"<BASEFONT COLOR=#AAAAAA>{info.Style}</BASEFONT>");
+        builder.AddHtml(30, 80, 460, 110, $"<BASEFONT COLOR=#FFFFFF>{Pitch(kind)}</BASEFONT>");
+        builder.AddHtml(30, 190, 460, 44, $"<BASEFONT COLOR=#FFD700>{info.Bonus}</BASEFONT>");
+
+        var skills = new List<string>();
+        foreach (var s in ShardClasses.Suggested(kind))
+        {
+            skills.Add(ShardClasses.SkillLabel(s));
+        }
+
+        builder.AddHtml(30, 240, 460, 44,
+            $"<BASEFONT COLOR=#AAAAAA>Suggested skills: {string.Join(", ", skills)}. You can swap any of them when you choose.</BASEFONT>");
+
+        if (!hasClass)
+        {
+            builder.AddButton(30, 310, 4005, 4007, 1);
+            builder.AddHtml(65, 312, 420, 22,
+                $"<BASEFONT COLOR=#00FF00>Borrow a try-out sliver ({TrialTalisman.Minutes} minutes)</BASEFONT>");
+        }
+    }
+
+    public override void OnResponse(NetState state, in RelayInfo info)
+    {
+        if (info.ButtonID != 1 || _mentor.Deleted || !_pm.InRange(_mentor, 5) || ShardClasses.GetClass(_pm) != null)
+        {
+            return;
+        }
+
+        TrialTalisman.Lend(_pm, _mentor.Kind);
+        _mentor.SayTo(_pm, "Wear it in your talisman slot and go find something to fight.");
+    }
+}
+
+// ====================================================================== items
+
+/// <summary>A borrowed class talisman: level 3 with two sigils, gone after a few minutes.</summary>
+[SerializationGenerator(0, false)]
+public partial class TrialTalisman : AscendantTalisman
+{
+    public static int Minutes => ServerConfiguration.GetSetting("shard.prologue.tryoutMinutes", 10);
+
+    private Timer _expire;
+
+    public TrialTalisman(TalismanKind kind) : base(kind)
+    {
+        TalismanLevel = 3;
+        var slots = TalismanDefs.OpenSlots(3);
+        foreach (SigilKind s in Enum.GetValues(typeof(SigilKind)))
+        {
+            if (slots > 0 && TalismanDefs.Get(s).Talisman == kind)
+            {
+                AddSigilState(new SigilState { Kind = s, Level = 5, Cap = 5, Active = true });
+                slots--;
+            }
+        }
+
+        SaveSigils();
+        _expire = Timer.DelayCall(TimeSpan.FromMinutes(Minutes), Expire);
+    }
+
+    public override string DefaultName => $"borrowed {Info.Name}";
+
+    public static void Lend(PlayerMobile pm, TalismanKind kind)
+    {
+        // One try-out at a time: return any other borrowed sliver first.
+        foreach (var old in FindAll(pm))
+        {
+            old.Delete();
+        }
+
+        pm.AddToBackpack(new TrialTalisman(kind));
+        pm.SendMessage(0x8A5, $"You borrow a {TalismanDefs.Get(kind).Name} for {Minutes} minutes. It works the moment you wear it.");
+    }
+
+    public static List<TrialTalisman> FindAll(PlayerMobile pm)
+    {
+        var list = new List<TrialTalisman>();
+        if (pm.Talisman is TrialTalisman worn)
+        {
+            list.Add(worn);
+        }
+
+        if (pm.Backpack != null)
+        {
+            foreach (var t in pm.Backpack.FindItemsByType<TrialTalisman>())
+            {
+                list.Add(t);
+            }
+        }
+
+        return list;
+    }
+
+    private void Expire()
+    {
+        if (RootParent is Mobile m)
+        {
+            m.SendMessage(0x8A5, "The borrowed sliver fades back to its mentor.");
+        }
+
+        Delete();
+    }
+
+    public override void OnAdded(IEntity parent)
+    {
+        base.OnAdded(parent);
+        if (parent is PlayerMobile)
+        {
+            BoundTo = null; // never binds
+            AttuneNow();    // and needs no attunement wait
+        }
+    }
+
+    public override void OnDelete()
+    {
+        _expire?.Stop();
+        base.OnDelete();
+    }
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Timer.DelayCall(TimeSpan.Zero, Delete); // try-outs don't survive a restart
+}
+
+/// <summary>Kaelin's letter of introduction, for the Guild Artisan.</summary>
+[SerializationGenerator(0, false)]
+public partial class KaelinsLetter : Item
+{
+    [Constructible]
+    public KaelinsLetter() : base(0x14ED)
+    {
+        Hue = 0x4F2;
+        LootType = LootType.Blessed;
+        Weight = 0.1;
+    }
+
+    public override string DefaultName => "Kaelin's letter to the Guild Artisan";
+
+    public override void OnDoubleClick(Mobile from) =>
+        from.SendMessage("The letter is sealed. Drop it on the Guild Artisan beside the West Britain Bank.");
+}
+
+/// <summary>The raw gem shard used to call out the trial boss.</summary>
+[SerializationGenerator(0, false)]
+public partial class MondainsGemShard : Item
+{
+    private DateTime _nextUse;
+
+    [Constructible]
+    public MondainsGemShard() : base(0x1F1C)
+    {
+        Hue = 0x21;
+        LootType = LootType.Blessed;
+        Weight = 1.0;
+    }
+
+    public override string DefaultName => "a shard of Mondain's Gem";
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (from is not PlayerMobile pm || !IsChildOf(pm.Backpack))
+        {
+            from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
+            return;
+        }
+
+        if (StarterQuest.StepOf(pm) != PrologueStep.Trial)
+        {
+            pm.SendMessage("The shard is quiet.");
+            return;
+        }
+
+        if (!StarterQuest.CanSummonHere(pm))
+        {
+            pm.SendMessage(0x22, "The shard won't answer here. Go out into the wilds, away from the town guards.");
+            return;
+        }
+
+        if (GemTwistedChieftain.HasActive(pm))
+        {
+            pm.SendMessage(0x22, "The chieftain is already hunting you.");
+            return;
+        }
+
+        if (Core.Now < _nextUse)
+        {
+            pm.SendMessage("The shard is still dim. Try again in a moment.");
+            return;
+        }
+
+        _nextUse = Core.Now + TimeSpan.FromSeconds(30);
+        var spot = PrologueCamp.FindSpot(pm.Map, new Point3D(pm.X + 3, pm.Y + 3, pm.Z), 4);
+        var boss = new GemTwistedChieftain(pm);
+        boss.MoveToWorld(spot, pm.Map);
+        Effects.SendLocationParticles(EffectItem.Create(spot, pm.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0x21, 0, 2023, 0);
+        pm.PlaySound(0x217);
+        pm.SendMessage(0x22, "The shard flares red. Something answers its call!");
+        boss.Combatant = pm;
+    }
+}
+
+// ====================================================================== trial boss
+
+/// <summary>The prologue's trial: a lizardman chieftain twisted by the Gem. Beatable by a new character.</summary>
+[SerializationGenerator(0, false)]
+public partial class GemTwistedChieftain : BaseCreature
+{
+    private static readonly Dictionary<PlayerMobile, GemTwistedChieftain> _active = new();
+
+    [SerializableField(0)]
+    private PlayerMobile _owner;
+
+    private Timer _despawn;
+
+    [Constructible(AccessLevel.GameMaster)]
+    public GemTwistedChieftain() : this(null)
+    {
+    }
+
+    public GemTwistedChieftain(PlayerMobile owner) : base(AIType.AI_Melee)
+    {
+        _owner = owner;
+        Name = "the Gem-Twisted Chieftain";
+        Body = 0x21; // lizardman
+        BaseSoundID = 417;
+        Hue = 0x21;
+
+        SetStr(160, 180);
+        SetDex(70, 80);
+        SetInt(40, 50);
+        SetHits(180, 200);
+        SetDamage(5, 10);
+
+        SetSkill(SkillName.MagicResist, 40.0);
+        SetSkill(SkillName.Tactics, 55.0);
+        SetSkill(SkillName.Wrestling, 55.0);
+
+        Fame = 2500;
+        Karma = -2500;
+        VirtualArmor = 20;
+
+        if (owner != null)
+        {
+            _active[owner] = this;
+            _despawn = Timer.DelayCall(TimeSpan.FromMinutes(15), Fade);
+        }
+    }
+
+    public override string CorpseName => "a gem-twisted chieftain corpse";
+
+    public static bool HasActive(PlayerMobile pm) => _active.TryGetValue(pm, out var c) && !c.Deleted && c.Alive;
+
+    public override void GenerateLoot()
+    {
+        AddLoot(LootPack.Average);
+    }
+
+    private void Fade()
+    {
+        if (!Deleted && Alive)
+        {
+            _owner?.SendMessage(0x8A5, "The chieftain's form flickers and fades. Use the shard again when you're ready.");
+            Delete();
+        }
+    }
+
+    public override void OnDeath(Container c)
+    {
+        base.OnDeath(c);
+        c.DropItem(new Gold(500));
+        if (_owner is { Deleted: false } owner && owner.Map == Map && owner.InRange(Location, 24))
+        {
+            StarterQuest.OnChieftainSlain(owner);
+        }
+    }
+
+    public override void OnDelete()
+    {
+        _despawn?.Stop();
+        if (_owner != null && _active.TryGetValue(_owner, out var c) && c == this)
+        {
+            _active.Remove(_owner);
+        }
+
+        base.OnDelete();
+    }
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Timer.DelayCall(TimeSpan.Zero, Delete); // summoned per player; not kept over a restart
+}

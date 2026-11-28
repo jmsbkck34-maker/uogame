@@ -4787,14 +4787,14 @@ namespace Server.Mobiles
                 return TeachResult.SkillNotRaisable;
             }
 
-            var freePoints = Math.Max(m.Skills.Cap - m.Skills.Total, 0);
+            var freePoints = Server.Custom.Classes.Trades.FreePoints(m, theirSkill); // Shard: trades are exempt
             var freeablePoints = 0;
 
             for (var i = 0; freePoints + freeablePoints < pointsToLearn && i < m.Skills.Length; ++i)
             {
                 var sk = m.Skills[i];
 
-                if (sk == theirSkill || sk.Lock != SkillLock.Down)
+                if (sk == theirSkill || sk.Lock != SkillLock.Down || Server.Custom.Classes.Trades.IsTrade(sk))
                 {
                     continue;
                 }
@@ -4821,7 +4821,7 @@ namespace Server.Mobiles
                 {
                     var sk = m.Skills[i];
 
-                    if (sk == theirSkill || sk.Lock != SkillLock.Down)
+                    if (sk == theirSkill || sk.Lock != SkillLock.Down || Server.Custom.Classes.Trades.IsTrade(sk))
                     {
                         continue;
                     }
@@ -4839,7 +4839,8 @@ namespace Server.Mobiles
                 }
 
                 if (baseToSet > theirSkill.CapFixedPoint ||
-                    m.Skills.Total - theirSkill.BaseFixedPoint + baseToSet > m.Skills.Cap)
+                    !Server.Custom.Classes.Trades.IsTrade(theirSkill) &&
+                    Server.Custom.Classes.Trades.CountedTotal(m.Skills) - theirSkill.BaseFixedPoint + baseToSet > m.Skills.Cap)
                 {
                     return TeachResult.NotEnoughFreePoints;
                 }

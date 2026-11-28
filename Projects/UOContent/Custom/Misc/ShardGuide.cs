@@ -16,6 +16,25 @@ public static class ShardGuide
 
     public static readonly Topic[] Topics =
     {
+        new("The Stranger's Echo (start here)",
+            "Mondain is dead and his Gem of Immortality lies shattered. Each world is one shard of it, and you are a " +
+            "<B>Shardwalker</B>. Your story starts with <B>Kaelin the scholar</B> beside the West Britain Bank:<BR><BR>" +
+            "1. Talk to Kaelin and take her letter to <B>Tobias, the Guild Artisan</B>.<BR>" +
+            "2. Slay 10 creatures in the wilds.<BR>" +
+            "3. Speak with the five <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
+            "Shamino (Hunter) and Raven (Assassin). Each lends a try-out talisman for 10 minutes.<BR>" +
+            "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
+            "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
+            "Type <B>[prologue</B> any time to see your current objective."),
+        new("Classes and skills",
+            "Your class is <B>permanent</B>. You choose it at the Talisman Shrine after Kaelin's trial, and you " +
+            "receive that class's talisman, bound to you. Only talismans of your class work for you.<BR><BR>" +
+            "Each class suggests seven starting skills. Swap any of them before you confirm. They start at 25 and you " +
+            "train them from there.<BR><BR>" +
+            "<B>Trades:</B> Alchemy, Blacksmithy, Bowcraft, Carpentry, Cooking, Inscription, Tailoring, Tinkering and " +
+            "Cartography don't count toward your 700 skill cap. You never need them: <B>Tobias, the Guild Artisan</B> " +
+            "makes any weapon, armor, shield or clothing a master crafter could, exceptional, in the material you pick, " +
+            "in about a minute. He also repairs gear."),
         new("Getting started",
             "Welcome! This shard plays by <B>Publish 16</B> rules in <B>Felucca</B>, with factions, champion " +
             "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
@@ -38,8 +57,9 @@ public static class ShardGuide
             "champion, and its killers can win <B>power scrolls</B> (110 to 120). Event dungeon masters also " +
             "drop power scrolls, stat cap scrolls and the shard-only <B>Ascendant</B> 125 scroll."),
         new("Ascendant talismans",
-            "Visit the <B>Talisman Shrine</B> at the West Britain Bank. Complete the <B>Trial of Might</B> (slay 150 " +
-            "creatures with 400+ hit points) to claim a talisman for free, or buy one. Five kinds: <B>Archmage</B> " +
+            "Your talisman is your <B>class</B> (see <I>Classes and skills</I>). Lost it? The <B>Talisman Shrine</B> at the " +
+            "West Britain Bank grants a new one of your class after the <B>Trial of Might</B> (slay 150 creatures with " +
+            "400+ hit points), or sells one. Five classes: <B>Archmage</B> " +
             "(spells), <B>Bulwark</B> (tank), <B>Warlord</B> (melee), <B>Hunter</B> (archery) and <B>Assassin</B> " +
             "(one-handed weapons and poison).<BR><BR>" +
             "Wear it in your talisman slot. After 10 minutes of attuning (or a 5,000 gold tribute) it gives its bonus " +
@@ -54,9 +74,7 @@ public static class ShardGuide
             "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
             "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +
             "the cap to 5, bright to 10, radiant to 15. Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
-            "<B>Talisman Codex:</B> every character gets one. Wear it in your talisman slot; it holds up to 5 talismans and " +
-            "runs one at a time. Drop a talisman on it (or use its Add button), then pick which one to use. Switching starts a " +
-            "new attunement. Target the codex with a sigil stone to apply it to the right talisman inside.<BR><BR>" +
+            "<B>Talisman Codex:</B> characters from before classes may still have one. It only runs talismans of your class.<BR><BR>" +
             "<B>[talisman</B> opens your codex or talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
             "Razor hotkeys). Talismans never work against players, and fighting a player makes them attune again."),
         new("Bosses and adventures",
@@ -114,7 +132,7 @@ public static class ShardGuide
             "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
             "stay at your keyboard while a looping script runs."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[guide</B> this guide<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
             "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +

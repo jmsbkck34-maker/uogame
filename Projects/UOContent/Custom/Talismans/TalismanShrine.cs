@@ -120,6 +120,12 @@ public partial class TalismanShrine : Item
 
     public static void Give(PlayerMobile pm, TalismanKind kind, bool paid)
     {
+        if (!Server.Custom.Classes.ShardClasses.CanUse(pm, kind, out var reason))
+        {
+            pm.SendMessage(0x22, reason);
+            return;
+        }
+
         if (paid)
         {
             if (!Banker.Withdraw(pm, BuyPrice))
@@ -164,33 +170,69 @@ public class TalismanShrineGump : DynamicGump
 
     protected override void BuildLayout(ref DynamicGumpBuilder builder)
     {
+        var classes = Server.Custom.Classes.ShardClasses.Enabled;
+        var cls = Server.Custom.Classes.ShardClasses.GetClass(_pm);
+        var staff = _pm.AccessLevel >= AccessLevel.GameMaster;
         var kills = TalismanTrials.Get(_pm);
         var need = TalismanShrine.TrialKills;
         var done = kills >= need;
-        var talismans = TalismanDefs.Talismans;
-        var height = 190 + talismans.Length * 70;
+
+        // Rows offered: every talisman without classes (or for staff), else just your own class.
+        var rows = new List<TalismanInfo>();
+        foreach (var t in TalismanDefs.Talismans)
+        {
+            if (!classes || staff || cls == t.Kind)
+            {
+                rows.Add(t);
+            }
+        }
+
+        var choosing = classes && cls == null && !staff;
+        var height = choosing ? 260 : 190 + rows.Count * 70;
 
         builder.AddPage();
         builder.AddBackground(0, 0, 720, height, 9270);
         builder.AddAlphaRegion(10, 10, 700, height - 20);
         builder.AddHtml(20, 20, 680, 30,
             "<BASEFONT COLOR=#FFD700><CENTER><BIG><B>The Talisman Shrine</B></BIG></CENTER></BASEFONT>");
-        builder.AddHtml(30, 55, 660, 60,
-            "<BASEFONT COLOR=#FFFFFF>Ascendant talismans grow stronger as you fight creatures and hold up to four " +
-            "sigils (abilities) that drop from paragons, bosses and event dungeon masters. They never work against " +
-            "players. Choose the talisman that suits your fighting style.</BASEFONT>");
+
+        if (choosing)
+        {
+            var may = Server.Custom.Classes.ShardClasses.MayChoose(_pm, out var reason);
+            builder.AddHtml(30, 60, 660, 80,
+                "<BASEFONT COLOR=#FFFFFF>Here a Shardwalker binds a sliver of Mondain's Gem and takes up a class: " +
+                "Archmage, Bulwark, Warlord, Hunter or Assassin. <B>The choice is permanent.</B></BASEFONT>");
+            if (may)
+            {
+                builder.AddButton(30, 160, 4023, 4025, 50);
+                builder.AddHtml(65, 162, 400, 22, "<BASEFONT COLOR=#00FF00><BIG>Choose your class</BIG></BASEFONT>");
+            }
+            else
+            {
+                builder.AddHtml(30, 160, 660, 60, $"<BASEFONT COLOR=#FF8800>{reason}</BASEFONT>");
+            }
+
+            return;
+        }
+
+        var intro = classes && cls != null
+            ? $"You are a <B>{cls.Value}</B>. If you lose your class talisman, the shrine can grant you a new one " +
+              "(it starts again at level 1)."
+            : "Ascendant talismans grow stronger as you fight creatures and hold up to four sigils (abilities) " +
+              "that drop from paragons, bosses and event dungeon masters. They never work against players.";
+        builder.AddHtml(30, 55, 660, 60, $"<BASEFONT COLOR=#FFFFFF>{intro}</BASEFONT>");
 
         var trial = done
-            ? "<BASEFONT COLOR=#00FF00>Trial of Might complete: choose a talisman for free.</BASEFONT>"
+            ? "<BASEFONT COLOR=#00FF00>Trial of Might complete: claim a talisman for free.</BASEFONT>"
             : $"<BASEFONT COLOR=#FFD700>Trial of Might: {kills}/{need} creatures with {TalismanShrine.TrialMinHits}+ hit points slain.</BASEFONT>";
         builder.AddHtml(30, 120, 660, 22, trial);
         builder.AddHtml(30, 142, 660, 22,
             $"<BASEFONT COLOR=#AAAAAA>Or buy one now for {TalismanShrine.BuyPrice:N0} gold from your bank.</BASEFONT>");
 
         var y = 175;
-        for (var i = 0; i < talismans.Length; i++)
+        foreach (var t in rows)
         {
-            var t = talismans[i];
+            var i = (int)t.Kind;
             builder.AddItem(30, y + 5, t.ItemId, t.Hue);
             builder.AddHtml(80, y, 430, 22, $"<BASEFONT COLOR=#FFD700><BIG>{t.Name}</BIG></BASEFONT> <BASEFONT COLOR=#AAAAAA>({t.Style})</BASEFONT>");
             builder.AddHtml(80, y + 24, 430, 40, $"<BASEFONT COLOR=#FFFFFF>{t.Bonus}</BASEFONT>");
@@ -218,7 +260,18 @@ public class TalismanShrineGump : DynamicGump
         }
 
         var id = info.ButtonID;
-        if (id >= 1 && id <= TalismanDefs.Talismans.Length)
+        if (id == 50)
+        {
+            if (Server.Custom.Classes.ShardClasses.MayChoose(_pm, out var reason))
+            {
+                _pm.SendGump(new Server.Custom.Classes.ClassChoiceGump(_pm, _shrine));
+            }
+            else
+            {
+                _pm.SendMessage(0x22, reason);
+            }
+        }
+        else if (id >= 1 && id <= TalismanDefs.Talismans.Length)
         {
             TalismanShrine.Give(_pm, (TalismanKind)(id - 1), false);
         }

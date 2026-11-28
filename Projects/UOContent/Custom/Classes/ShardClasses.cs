@@ -1,0 +1,335 @@
+using System;
+using System.Collections.Generic;
+using ModernUO.CodeGeneratedEvents;
+using Server.Custom.Talismans;
+using Server.Mobiles;
+using Server.Targeting;
+
+namespace Server.Custom.Classes;
+
+/// <summary>
+/// Shard custom: character classes. Each class is one of the Ascendant talisman kinds. A character
+/// picks a class once, permanently (at the Talisman Shrine for now; at the end of the starter quest
+/// later), receives that class's bound talisman, and starts a suggested set of skills (the player can
+/// swap any of them) at shard.classes.startSkill (25). Only talismans of your own class work for you.
+/// Staff are not limited. Turn off with shard.classes.enabled = false.
+/// </summary>
+public static class ShardClasses
+{
+    private const string FlagPrefix = "class:";
+
+    public const int SkillSlots = 7;
+
+    public static bool Enabled => ServerConfiguration.GetSetting("shard.classes.enabled", true);
+
+    public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 25.0);
+
+    /// <summary>The suggested skills for each class, in the order shown.</summary>
+    public static SkillName[] Suggested(TalismanKind kind) => kind switch
+    {
+        TalismanKind.Archmage => new[]
+        {
+            SkillName.Magery, SkillName.EvalInt, SkillName.Meditation, SkillName.MagicResist,
+            SkillName.Wrestling, SkillName.Poisoning, SkillName.Hiding
+        },
+        TalismanKind.Bulwark => new[]
+        {
+            SkillName.Swords, SkillName.Tactics, SkillName.Parry, SkillName.Anatomy,
+            SkillName.Healing, SkillName.MagicResist, SkillName.ArmsLore
+        },
+        TalismanKind.Warlord => new[]
+        {
+            SkillName.Swords, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
+            SkillName.MagicResist, SkillName.Lumberjacking, SkillName.ArmsLore
+        },
+        TalismanKind.Hunter => new[]
+        {
+            SkillName.Archery, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
+            SkillName.MagicResist, SkillName.Hiding, SkillName.Tracking
+        },
+        _ => new[]
+        {
+            SkillName.Fencing, SkillName.Tactics, SkillName.Anatomy, SkillName.Poisoning,
+            SkillName.Hiding, SkillName.Stealth, SkillName.MagicResist
+        }
+    };
+
+    /// <summary>Skills a player may pick for a class slot: anything in this era except trades.</summary>
+    public static List<SkillName> Pickable()
+    {
+        var list = new List<SkillName>();
+        foreach (SkillName s in Enum.GetValues(typeof(SkillName)))
+        {
+            if (!Trades.IsTrade(s) && InEra(s))
+            {
+                list.Add(s);
+            }
+        }
+
+        list.Sort((a, b) => string.CompareOrdinal(SkillInfo.Table[(int)a].Name, SkillInfo.Table[(int)b].Name));
+        return list;
+    }
+
+    private static bool InEra(SkillName s) => s switch
+    {
+        SkillName.Necromancy or SkillName.Focus or SkillName.Chivalry => Core.AOS,
+        SkillName.Bushido or SkillName.Ninjitsu                         => Core.SE,
+        SkillName.Spellweaving                                          => Core.ML,
+        SkillName.Mysticism or SkillName.Imbuing or SkillName.Throwing  => Core.SA,
+        _                                                               => true
+    };
+
+    public static string SkillLabel(SkillName s) => SkillInfo.Table[(int)s].Name;
+
+    // ------------------------------------------------------------------ class storage
+
+    public static TalismanKind? GetClass(PlayerMobile pm)
+    {
+        foreach (var flag in ShardData.PeekFlagsWithPrefix(pm, FlagPrefix))
+        {
+            if (Enum.TryParse<TalismanKind>(flag[FlagPrefix.Length..], out var kind))
+            {
+                return kind;
+            }
+        }
+
+        return null;
+    }
+
+    private static void SetClassFlag(PlayerMobile pm, TalismanKind? kind)
+    {
+        ShardData.TakeFlagsWithPrefix(pm, FlagPrefix);
+        if (kind != null)
+        {
+            ShardData.SetFlag(pm, FlagPrefix + kind.Value);
+        }
+    }
+
+    public static string ClassName(TalismanKind kind) => kind.ToString();
+
+    /// <summary>Whether this mobile may use a talisman of this kind. Gives the reason when not.</summary>
+    public static bool CanUse(Mobile m, TalismanKind kind, out string reason)
+    {
+        reason = null;
+        if (!Enabled || m is not PlayerMobile pm || pm.AccessLevel >= AccessLevel.GameMaster)
+        {
+            return true;
+        }
+
+        var cls = GetClass(pm);
+        if (cls == null)
+        {
+            reason = "You have no class yet. Choose one at the Talisman Shrine.";
+            return false;
+        }
+
+        if (cls.Value != kind)
+        {
+            reason = $"That talisman belongs to the {ClassName(kind)} class. You are a {ClassName(cls.Value)}.";
+            return false;
+        }
+
+        return true;
+    }
+
+    public static bool CanUse(Mobile m, TalismanKind kind) => CanUse(m, kind, out _);
+
+    /// <summary>A mentor's borrowed try-out talisman works for anyone without a class yet.</summary>
+    public static bool CanUse(Mobile m, AscendantTalisman t, out string reason)
+    {
+        if (t is Prologue.TrialTalisman && m is PlayerMobile pm && GetClass(pm) == null)
+        {
+            reason = null;
+            return true;
+        }
+
+        return CanUse(m, t.Kind, out reason);
+    }
+
+    /// <summary>Whether the starter quest is done far enough to choose (when the quest is required).</summary>
+    public static bool RequireQuest => ServerConfiguration.GetSetting("shard.classes.requireQuest", true);
+
+    public static bool MayChoose(PlayerMobile pm, out string reason)
+    {
+        reason = null;
+        if (GetClass(pm) != null)
+        {
+            reason = "You have already chosen your class.";
+            return false;
+        }
+
+        if (RequireQuest && pm.AccessLevel < AccessLevel.GameMaster && !Prologue.StarterQuest.ReadyToChoose(pm))
+        {
+            reason = "Finish Kaelin's trial before you choose your class. Speak with Kaelin the scholar near the West Britain Bank.";
+            return false;
+        }
+
+        return true;
+    }
+
+    // ------------------------------------------------------------------ choosing
+
+    /// <summary>Makes the class permanent, raises the chosen skills and hands out the class talisman.</summary>
+    public static bool Choose(PlayerMobile pm, TalismanKind kind, SkillName[] skills)
+    {
+        if (GetClass(pm) != null)
+        {
+            pm.SendMessage(0x22, "You have already chosen your class. It can't be changed.");
+            return false;
+        }
+
+        SetClassFlag(pm, kind);
+
+        foreach (var borrowed in Prologue.TrialTalisman.FindAll(pm))
+        {
+            borrowed.Delete();
+        }
+
+        var target = (int)Math.Round(StartSkill * 10);
+        var raised = new List<string>();
+        foreach (var name in skills)
+        {
+            var skill = pm.Skills[name];
+            var gain = Math.Min(target, skill.CapFixedPoint) - skill.BaseFixedPoint;
+            gain = Math.Min(gain, Trades.FreePoints(pm, skill));
+            if (gain > 0)
+            {
+                skill.BaseFixedPoint += gain;
+                raised.Add(SkillLabel(name));
+            }
+        }
+
+        if (!OwnsTalisman(pm, kind))
+        {
+            var t = new AscendantTalisman(kind) { BoundTo = pm };
+            pm.AddToBackpack(t);
+        }
+
+        pm.SendMessage(0x8A5, $"You are now a {ClassName(kind)}. This choice is permanent.");
+        if (raised.Count > 0)
+        {
+            pm.SendMessage(0x8A5, $"Your training begins: {string.Join(", ", raised)} start at {StartSkill:0}.");
+        }
+
+        pm.SendMessage(0x8A5,
+            $"Your {TalismanDefs.Get(kind).Name} is in your backpack. Wear it in your talisman slot; it grows with you.");
+        pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
+        pm.PlaySound(0x1F7);
+        return true;
+    }
+
+    public static bool OwnsTalisman(PlayerMobile pm, TalismanKind kind)
+    {
+        if (pm.Talisman is AscendantTalisman worn && worn.Kind == kind)
+        {
+            return true;
+        }
+
+        if (pm.Talisman is TalismanCodex wornCodex && wornCodex.FindKind(kind) != null)
+        {
+            return true;
+        }
+
+        if (pm.Backpack == null)
+        {
+            return false;
+        }
+
+        foreach (var t in pm.Backpack.FindItemsByType<AscendantTalisman>())
+        {
+            if (t.Kind == kind)
+            {
+                return true;
+            }
+        }
+
+        foreach (var c in pm.Backpack.FindItemsByType<TalismanCodex>())
+        {
+            if (c.FindKind(kind) != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // ------------------------------------------------------------------ login and staff command
+
+    /// <summary>
+    /// Characters from before classes existed: a character already using a talisman becomes that class.
+    /// Everyone else is reminded to choose.
+    /// </summary>
+    [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
+    public static void OnLogin(PlayerMobile pm)
+    {
+        if (!Enabled || pm.AccessLevel >= AccessLevel.GameMaster || GetClass(pm) != null)
+        {
+            return;
+        }
+
+        var worn = pm.Talisman switch
+        {
+            AscendantTalisman t => t,
+            TalismanCodex c     => c.Active,
+            _                   => null
+        };
+
+        if (worn != null && (worn.BoundTo == null || worn.BoundTo == pm))
+        {
+            SetClassFlag(pm, worn.Kind);
+            pm.SendMessage(0x8A5,
+                $"Talismans are now classes. You were using the {worn.Info.Name}, so you are now a {ClassName(worn.Kind)}. " +
+                "Only talismans of your class work for you.");
+            return;
+        }
+
+        if (!Prologue.StarterQuest.ReadyToChoose(pm))
+        {
+            return; // the starter quest greets them instead
+        }
+
+        pm.SendMessage(0x8A5, "You haven't chosen a class yet. Visit the Talisman Shrine at the West Britain Bank.");
+    }
+
+    public static void Configure()
+    {
+        CommandSystem.Register("SetClass", AccessLevel.GameMaster, e =>
+        {
+            TalismanKind? kind = null;
+            var arg = e.Length > 0 ? e.GetString(0) : "";
+            if (!arg.Equals("none", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!Enum.TryParse<TalismanKind>(arg, true, out var k))
+                {
+                    e.Mobile.SendMessage($"Usage: [SetClass <{string.Join("|", Enum.GetNames(typeof(TalismanKind)))}|none>");
+                    return;
+                }
+
+                kind = k;
+            }
+
+            e.Mobile.SendMessage("Target the player.");
+            e.Mobile.Target = new SetClassTarget(kind);
+        });
+    }
+
+    private class SetClassTarget : Target
+    {
+        private readonly TalismanKind? _kind;
+
+        public SetClassTarget(TalismanKind? kind) : base(-1, false, TargetFlags.None) => _kind = kind;
+
+        protected override void OnTarget(Mobile from, object targeted)
+        {
+            if (targeted is not PlayerMobile pm)
+            {
+                from.SendMessage("That is not a player.");
+                return;
+            }
+
+            SetClassFlag(pm, _kind);
+            from.SendMessage(0x3F, _kind == null ? $"{pm.Name} has no class now." : $"{pm.Name} is now a {_kind}.");
+        }
+    }
+}

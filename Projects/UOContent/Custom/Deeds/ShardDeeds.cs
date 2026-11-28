@@ -71,7 +71,7 @@ public partial class ShardSkillScroll : Item
             return;
         }
 
-        if (from.Skills.Total + 10 > from.Skills.Cap)
+        if (Server.Custom.Classes.Trades.FreePoints(from, skill) < 10)
         {
             from.SendMessage("You have reached your total skill cap. Lower another skill first.");
             return;
