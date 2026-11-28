@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Prologue.ClassMentor",
+  "properties": [
+    {
+      "name": "Kind",
+      "type": "Server.Custom.Talismans.TalismanKind",
+      "rule": "EnumMigrationRule"
+    }
+  ]
+}
