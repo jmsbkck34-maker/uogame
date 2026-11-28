@@ -280,7 +280,7 @@ public class KaelinGump : DynamicGump
                        "use it. Its call will draw out the <B>Gem-Twisted Chieftain</B>, a lizardman Mondain bent to his will " +
                        "long ago, still drunk on the Gem's power. Slay it, and the shard's corruption breaks.";
             case PrologueStep.Choose when ShardClasses.GetClass(_pm) == null:
-                return "You've done it. Now go to the <B>Talisman Shrine</B> beside the bank and choose your class. " +
+                return "You've done it. Now touch the <B>Talisman Shrine</B>, the red crystal beside me, and choose your class. " +
                        "Take your time. Once the sliver binds to you, it never lets go.";
             case PrologueStep.Choose:
                 button = "Claim your reward";

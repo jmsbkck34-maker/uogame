@@ -19,13 +19,18 @@ public partial class TalismanShrine : Item
     public static int TrialMinHits => ServerConfiguration.GetSetting("shard.talismans.trialMinHits", 400);
     public static int BuyPrice => ServerConfiguration.GetSetting("shard.talismans.buyPrice", 500000);
 
-    private static readonly Point3D _spot = new(1440, 1695, 0);
+    // Beside Kaelin at the West Britain Bank (PrologueCamp.Kaelin is at 1438, 1703).
+    private static readonly Point3D _spot = new(1440, 1703, 0);
+
+    // A tall ruby crystal: a piece of Mondain's Gem.
+    public const int ShrineItemId = 0x2FE6;
+    public const int ShrineHue = 0x21;
 
     [Constructible(AccessLevel.GameMaster)]
-    public TalismanShrine() : base(0x1224)
+    public TalismanShrine() : base(ShrineItemId)
     {
         Movable = false;
-        Hue = 0x8A5;
+        Hue = ShrineHue;
     }
 
     public override string DefaultName => "the Talisman Shrine";
@@ -35,12 +40,27 @@ public partial class TalismanShrine : Item
         EventSink.ServerStarted += PlaceIfMissing;
     }
 
-    /// <summary>Puts a shrine beside the West Britain Bank the first time the server starts.</summary>
+    /// <summary>
+    /// Puts a shrine beside Kaelin the first time the server starts. An existing shrine gets the current
+    /// look and is moved there if it stands somewhere else.
+    /// </summary>
     private static void PlaceIfMissing()
     {
+        TalismanShrine existing = null;
         foreach (var item in World.Items.Values)
         {
-            if (item is TalismanShrine)
+            if (item is TalismanShrine shrine)
+            {
+                existing = shrine;
+                break;
+            }
+        }
+
+        if (existing != null)
+        {
+            existing.ItemID = ShrineItemId;
+            existing.Hue = ShrineHue;
+            if (existing.Map == Map.Felucca && Utility.InRange(existing.GetWorldLocation(), _spot, 2))
             {
                 return;
             }
@@ -72,7 +92,7 @@ public partial class TalismanShrine : Item
             }
         }
 
-        new TalismanShrine().MoveToWorld(spot, map);
+        (existing ?? new TalismanShrine()).MoveToWorld(spot, map);
         Server.Logging.LogFactory.GetLogger(typeof(TalismanShrine)).Information("Shard: placed the Talisman Shrine at {Spot}.", spot);
     }
 

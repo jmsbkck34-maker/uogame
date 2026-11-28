@@ -97,11 +97,7 @@ public static class QuestTracker
             case PrologueStep.Trial:
                 return pm.Backpack?.FindItemByType<MondainsGemShard>() == null ? Find<KaelinScholar>(pm, _ => true) : null;
             case PrologueStep.Choose:
-                if (ShardClasses.GetClass(pm) == null)
-                {
-                    return null; // the shrine is an item; the objective text and map pin cover it
-                }
-
+                // The shrine stands beside Kaelin, so she marks the way either way.
                 return Find<KaelinScholar>(pm, _ => true);
             default:
                 return null;

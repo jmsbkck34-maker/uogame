@@ -118,7 +118,7 @@ public class StarterQuest : GenericPersistence
             PrologueStep.Mentors => $"Speak with the five class mentors at Britain's shops ({MentorCount(s)}/5; see your world map).",
             PrologueStep.Trial   => "Away from town, use the shard of Mondain's Gem and slay the Gem-Twisted Chieftain.",
             PrologueStep.Choose  => ShardClasses.GetClass(pm) == null
-                ? "Choose your class at the Talisman Shrine, then return to Kaelin."
+                ? "Choose your class at the Talisman Shrine (the red crystal beside Kaelin), then speak with Kaelin."
                 : "Return to Kaelin.",
             _                    => "Complete. Kaelin will have more for you soon."
         };
