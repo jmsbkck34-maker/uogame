@@ -32,6 +32,38 @@
         "land": "stand",
         "dieinflight": "die1"
       }
+    },
+    {
+      "name": "Lantern Summoner",
+      "body": 1001,
+      "kind": "monster",
+      "slot": 1,
+      "drawn": [
+        "die1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
     }
   ]
 }
