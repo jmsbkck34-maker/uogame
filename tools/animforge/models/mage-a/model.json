@@ -1,0 +1,9 @@
+{
+    "name":  "Mage A",
+    "body":  1079,
+    "kind":  "monster",
+    "anchor":  [
+                   72,
+                   82
+               ]
+}

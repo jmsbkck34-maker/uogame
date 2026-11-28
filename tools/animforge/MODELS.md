@@ -43,10 +43,18 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1020–1024 | (planned) | monster | Mentors for Archmage, Bulwark, Warlord, Hunter, Assassin |
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
-| 1073 | (planned: lantern-summoner-people) | people | Summoner player body |
-| 1076–1078 | (planned: blacksmith-a, -b, -c) | monster | Britain blacksmith vendors, 3 colour variants |
-| 1079–1081 | (planned: mage-a, -b, -c) | monster | Britain mage vendors, 3 colour variants |
-| 1082–1084 | (planned: tailor-a, -b, -c) | monster | Britain tailor vendors, 3 colour variants |
-| 1085–1087 | (planned: alchemist-a, -b, -c) | monster | Britain alchemist vendors, 3 colour variants |
+| 1073 | lantern-summoner-people | people | Summoner player body prototype |
+| 1076 | blacksmith-a | monster | Britain blacksmith vendor palette |
+| 1077 | blacksmith-b | monster | Britain blacksmith vendor palette |
+| 1078 | blacksmith-c | monster | Britain blacksmith vendor palette |
+| 1079 | mage-a | monster | Britain mage vendor palette |
+| 1080 | mage-b | monster | Britain mage vendor palette |
+| 1081 | mage-c | monster | Britain mage vendor palette |
+| 1082 | tailor-a | monster | Britain tailor vendor palette |
+| 1083 | tailor-b | monster | Britain tailor vendor palette |
+| 1084 | tailor-c | monster | Britain tailor vendor palette |
+| 1085 | alchemist-a | monster | Britain alchemist vendor palette |
+| 1086 | alchemist-b | monster | Britain alchemist vendor palette |
+| 1087 | alchemist-c | monster | Britain alchemist vendor palette |
 | Free | 1007–1009, 1013–1019, 1025, 1074–1075, 1088–1099 | | Use these for new models |
 | up to 1099 | | | Highest allowed body number |
