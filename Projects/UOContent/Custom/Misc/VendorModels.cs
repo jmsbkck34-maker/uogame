@@ -22,7 +22,20 @@ public static class VendorModels
         [typeof(MageGuildmaster)] = new[] { 1079, 1080, 1081 },
         [typeof(Tailor)] = new[] { 1082, 1083, 1084 },
         [typeof(TailorGuildmaster)] = new[] { 1082, 1083, 1084 },
-        [typeof(Alchemist)] = new[] { 1085, 1086, 1087 }
+        [typeof(Alchemist)] = new[] { 1085, 1086, 1087 },
+        [typeof(Weaver)] = new[] { 1082, 1083, 1084 }, // shares the Tailor look
+        [typeof(InnKeeper)] = new[] { 1100, 1101, 1102 },
+        [typeof(Armorer)] = new[] { 1103, 1104, 1105 },
+        [typeof(Weaponsmith)] = new[] { 1106, 1107, 1108 },
+        [typeof(Banker)] = new[] { 1109, 1110, 1111 },
+        [typeof(Minter)] = new[] { 1112, 1113, 1114 },
+        [typeof(Provisioner)] = new[] { 1115, 1116, 1117 },
+        [typeof(Cobbler)] = new[] { 1118, 1119, 1120 },
+        [typeof(Fisherman)] = new[] { 1121, 1122, 1123 },
+        [typeof(Butcher)] = new[] { 1124, 1125, 1126 },
+        [typeof(Healer)] = new[] { 1127, 1128, 1129 },
+        [typeof(HealerGuildmaster)] = new[] { 1127, 1128, 1129 },
+        [typeof(WanderingHealer)] = new[] { 1127, 1128, 1129 }
     };
 
     private static readonly HashSet<int> _allBodies = new();
