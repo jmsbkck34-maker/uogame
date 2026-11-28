@@ -47,7 +47,17 @@ public static class ShardClasses
         var cls = GetClass(pm);
         int wanted;
 
-        if (player && cls == null && PreclassLook)
+        // The client draws no mount under custom bodies, so riders show their normal body (with their gear).
+        if (pm.Mounted)
+        {
+            if (!IsShardPlayerBody(pm.Body))
+            {
+                return;
+            }
+
+            wanted = pm.Race.AliveBody(pm);
+        }
+        else if (player && cls == null && PreclassLook)
         {
             wanted = PreclassBody;
         }

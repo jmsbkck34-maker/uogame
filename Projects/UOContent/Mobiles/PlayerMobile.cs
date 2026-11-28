@@ -1723,6 +1723,12 @@ namespace Server.Mobiles
         {
             base.OnItemAdded(item);
 
+            // Shard: the client draws no horse under the shard's own player bodies; riders use the normal body.
+            if (item.Layer == Layer.Mount)
+            {
+                Timer.DelayCall(TimeSpan.Zero, () => Server.Custom.Classes.ShardClasses.ApplyLook(this));
+            }
+
             if (item is BaseArmor or BaseWeapon)
             {
                 CheckStatTimers();
@@ -1737,6 +1743,11 @@ namespace Server.Mobiles
         public override void OnItemRemoved(Item item)
         {
             base.OnItemRemoved(item);
+
+            if (item.Layer == Layer.Mount)
+            {
+                Timer.DelayCall(TimeSpan.Zero, () => Server.Custom.Classes.ShardClasses.ApplyLook(this));
+            }
 
             if (item is BaseArmor or BaseWeapon)
             {
