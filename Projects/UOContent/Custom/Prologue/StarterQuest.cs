@@ -314,6 +314,12 @@ public class StarterQuest : GenericPersistence
 
         KaelinSanctum.GiveRunebook(pm);
 
+        if (StepOf(pm) == PrologueStep.Done && StoryQuests.HasActive(pm))
+        {
+            pm.SendMessage(0x8A5, $"{StoryQuests.CurrentAct(pm).Title}: {StoryQuests.Objective(pm)} (type [quest any time)");
+            Timer.DelayCall(TimeSpan.FromSeconds(2), () => QuestTracker.Refresh(pm));
+        }
+
         if (StepOf(pm) != PrologueStep.Done)
         {
             pm.SendMessage(0x8A5, $"The Stranger's Echo: {Objective(pm)} (type [tracker to show or hide the quest tracker)");

@@ -52,7 +52,7 @@ public static class QuestTracker
             return;
         }
 
-        var done = StarterQuest.StepOf(pm) == PrologueStep.Done;
+        var done = StarterQuest.StepOf(pm) == PrologueStep.Done && !StoryQuests.HasActive(pm);
         var target = done ? null : Target(pm);
 
         // A tracker arrow already showing follows the quest to its next NPC.
@@ -87,6 +87,11 @@ public static class QuestTracker
     /// <summary>Who the current objective sends you to, or null when it's out in the wilds.</summary>
     public static Mobile Target(PlayerMobile pm)
     {
+        if (StarterQuest.StepOf(pm) == PrologueStep.Done)
+        {
+            return StoryQuests.HasActive(pm) && StoryQuests.NeedsKaelin(pm) ? Find<KaelinScholar>(pm, _ => true) : null;
+        }
+
         switch (StarterQuest.StepOf(pm))
         {
             case PrologueStep.Arrive:
@@ -163,13 +168,19 @@ public class QuestTrackerGump : DynamicGump
     {
         var step = StarterQuest.StepOf(_pm);
         var hasTarget = QuestTracker.Target(_pm) != null;
+        var story = step == PrologueStep.Done && StoryQuests.HasActive(_pm);
+        var title = story ? StoryQuests.CurrentAct(_pm).Title : "The Stranger's Echo";
+        var progress = story
+            ? $"Step {StoryQuests.StepNumber(_pm)} of {StoryQuests.StepTotal(_pm)}"
+            : $"Step {StepNumber(step)} of 6";
+        var objective = story ? StoryQuests.Objective(_pm) : StarterQuest.Objective(_pm);
 
         builder.AddPage();
         builder.AddBackground(0, 0, 270, 150, 9270);
         builder.AddAlphaRegion(8, 8, 254, 134);
-        builder.AddHtml(16, 14, 240, 20, "<BASEFONT COLOR=#FFD700><B>The Stranger's Echo</B></BASEFONT>");
-        builder.AddHtml(16, 32, 240, 18, $"<BASEFONT COLOR=#AAAAAA>Step {StepNumber(step)} of 6</BASEFONT>");
-        builder.AddHtml(16, 52, 240, 60, $"<BASEFONT COLOR=#FFFFFF>{StarterQuest.Objective(_pm)}</BASEFONT>");
+        builder.AddHtml(16, 14, 240, 20, $"<BASEFONT COLOR=#FFD700><B>{title}</B></BASEFONT>");
+        builder.AddHtml(16, 32, 240, 18, $"<BASEFONT COLOR=#AAAAAA>{progress}</BASEFONT>");
+        builder.AddHtml(16, 52, 240, 60, $"<BASEFONT COLOR=#FFFFFF>{objective}</BASEFONT>");
 
         if (hasTarget)
         {

@@ -28,6 +28,13 @@ public static class ShardGuide
             "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
             "The <B>quest tracker</B> panel shows your objective; its <B>Point the way</B> button puts an arrow on the next NPC. " +
             "Type <B>[tracker</B> to show or hide it, or <B>[prologue</B> to see the objective in chat."),
+        new("The story: three acts",
+            "After the prologue, <B>Kaelin</B> carries the story on. <B>Act I: Mondain's Remnant</B> (Covetous and Shame), " +
+            "<B>Act II: Minax and the Time Doors</B> (Deceit, Destard and Hythloth) and <B>Act III: Exodus</B> (Fire and Ice).<BR><BR>" +
+            "Each act: Kaelin's briefing, enemies that ambush you in the wilds, two dungeon hunts (your quarry finds you " +
+            "inside), and a boss you call with a key item from Kaelin. Bring friends: everyone who helps gets the credit, " +
+            "and bosses grow with the group. Rewards: gold and a sigil stone for your class.<BR><BR>" +
+            "The quest tracker and <B>[quest</B> show your objective."),
         new("Classes and skills",
             "Your class is <B>permanent</B>. You choose it at the Talisman Shrine after Kaelin's trial, and you " +
             "receive that class's talisman, bound to you. Only talismans of your class work for you.<BR><BR>" +

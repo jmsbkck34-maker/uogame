@@ -298,8 +298,7 @@ public class KaelinGump : DynamicGump
                        "followers are gathering pieces of his ruby, the stone his Gem was made from. If they find enough, " +
                        "they may try to call him back through the shards. When you're ready, I'll need you again.";
             default:
-                return "Mondain's followers are still hunting his ruby. When the trail is clear, I'll send for you. " +
-                       "Until then, grow strong, Shardwalker.";
+                return StoryQuests.KaelinText(_pm, out button);
         }
     }
 
@@ -311,7 +310,8 @@ public class KaelinGump : DynamicGump
         builder.AddAlphaRegion(10, 10, 500, 360);
         builder.AddHtml(20, 20, 480, 26, "<BASEFONT COLOR=#FFD700><CENTER><BIG><B>Kaelin, the Lycaeum Scholar</B></BIG></CENTER></BASEFONT>");
         builder.AddHtml(30, 55, 460, 250, $"<BASEFONT COLOR=#FFFFFF>{text}</BASEFONT>", scrollbar: true);
-        builder.AddHtml(30, 310, 460, 22, $"<BASEFONT COLOR=#AAAAAA>Objective: {StarterQuest.Objective(_pm)}</BASEFONT>");
+        var objective = StarterQuest.StepOf(_pm) == PrologueStep.Done ? StoryQuests.Objective(_pm) : StarterQuest.Objective(_pm);
+        builder.AddHtml(30, 310, 460, 22, $"<BASEFONT COLOR=#AAAAAA>Objective: {objective}</BASEFONT>");
 
         if (button != null)
         {
@@ -345,6 +345,9 @@ public class KaelinGump : DynamicGump
                 {
                     _kaelin.SayTo(_pm, "Go well, Shardwalker.");
                 }
+                break;
+            case PrologueStep.Done:
+                StoryQuests.KaelinButton(_pm, _kaelin);
                 break;
         }
 

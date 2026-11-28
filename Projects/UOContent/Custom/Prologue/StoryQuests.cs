@@ -1,0 +1,819 @@
+using System;
+using System.Collections.Generic;
+using ModernUO.CodeGeneratedEvents;
+using ModernUO.Serialization;
+using Server.Custom.Classes;
+using Server.Custom.Talismans;
+using Server.Items;
+using Server.Mobiles;
+using Server.Network;
+using Server.Regions;
+
+namespace Server.Custom.Prologue;
+
+/// <summary>
+/// Shard custom: the main story after the prologue, told by Kaelin in three acts:
+///   Act I   "Mondain's Remnant"            (Covetous, Shame)
+///   Act II  "Minax and the Time Doors"     (Deceit, Destard, Hythloth)
+///   Act III "Exodus"                       (Fire, Ice)
+/// Each act: Kaelin's briefing, an ambush step in the wilds, two dungeon hunts, a boss called with a key
+/// item inside a dungeon, and a return to Kaelin for the reward. Quest enemies spawn for the player who
+/// needs them (personal, despawn after 15 minutes, gone on a restart); anyone who helps kill one gets the
+/// credit too. Settings: shard.story.enabled, shard.story.ambushChancePercent (35).
+/// </summary>
+public enum StoryStepKind
+{
+    Briefing,   // talk to Kaelin to start the act
+    Ambush,     // kill creatures in the wilds; quest enemies ambush you
+    DungeonHunt, // enter a dungeon; quest enemies appear near you
+    DungeonBoss, // Kaelin gives a key; use it inside a dungeon to call the boss
+    Return      // back to Kaelin for the reward
+}
+
+public enum FoeProfile
+{
+    Cultist, CultCaptain, GemElemental, Herald,
+    TimeLost, DoorKeeper, TimeDrake, EchoOfMinax,
+    Construct, Overseer, PowerCore, Exodus
+}
+
+public record StoryStep(
+    StoryStepKind Kind, string Objective, string Kaelin, int Count = 1, string Region = null,
+    FoeProfile Foe = FoeProfile.Cultist, int Batch = 1, string KeyName = null
+);
+
+public record StoryAct(string Title, StoryStep[] Steps, int RewardGold, SigilQuality RewardSigil, string Epilogue);
+
+public class StoryQuests : GenericPersistence
+{
+    // ------------------------------------------------------------------ the story
+
+    public static readonly StoryAct[] Acts =
+    {
+        new("Act I: Mondain's Remnant", new StoryStep[]
+        {
+            new(StoryStepKind.Briefing, "Speak with Kaelin in his Sanctum.",
+                "The chieftain was a warning. Mondain's old followers call themselves the Cult of the Ruby. Mondain made his " +
+                "Gem from a great ruby, and when the Gem shattered, slivers of that ruby fell into every shard. The cult " +
+                "gathers them. With enough, they believe they can call Mondain back through the shards.<BR><BR>" +
+                "Cultists have been seen on the roads, and they hunt anyone carrying a sliver of the Gem. That means you. " +
+                "Let them find you, and take their fragments."),
+            new(StoryStepKind.Ambush, "Take ruby fragments from the cultists who ambush you in the wilds ({0}/{1}).",
+                "Hunt in the wilds, away from town. The cultists will come to you. Bring me five fragments.",
+                Count: 5, Foe: FoeProfile.Cultist),
+            new(StoryStepKind.DungeonHunt, "Go to Covetous and slay Varrek, captain of the cult.",
+                "Five fragments, all cut the same way. These came from one workshop. The cult has a captain, Varrek, who " +
+                "keeps his band in Covetous. Go there. He'll come for you once you're inside.",
+                Region: "Covetous", Foe: FoeProfile.CultCaptain),
+            new(StoryStepKind.DungeonHunt, "In Shame, destroy the gem-bound elementals guarding the ritual ({0}/{1}).",
+                "Varrek's orders name a place: Shame. The cult has bound elementals there with ruby slivers to guard a " +
+                "ritual. Break the guard first.",
+                Count: 3, Region: "Shame", Foe: FoeProfile.GemElemental, Batch: 3),
+            new(StoryStepKind.DungeonBoss, "In Shame, use the Stranger's Ward to break the ritual and face the Herald of Mondain.",
+                "The guard is broken, and the ritual is nearly complete. Take this ward. The Stranger carried one like it " +
+                "into Mondain's own hall. Use it inside Shame and it will drag the ritual's master into the open.",
+                Region: "Shame", Foe: FoeProfile.Herald, KeyName: "the Stranger's Ward"),
+            new(StoryStepKind.Return, "Return to Kaelin.",
+                "The Herald is gone, and the ritual with it. Mondain stays dead, in this shard at least.")
+        }, 15000, SigilQuality.Bright,
+            "Something else stirred while you fought. Doors are opening in the air, doors to other times. Only one person " +
+            "ever walked through time like that: Minax, Mondain's apprentice. When you're ready, come back to me."),
+
+        new("Act II: Minax and the Time Doors", new StoryStep[]
+        {
+            new(StoryStepKind.Briefing, "Speak with Kaelin in his Sanctum.",
+                "Minax learned her master's arts and made them her own. When the Stranger defeated her, her fortress, " +
+                "Shadowguard, fell out of time entirely. Now its doors are opening into our shard, and soldiers from " +
+                "other ages are stepping through, lost and furious. Stop them before the doors open wide."),
+            new(StoryStepKind.Ambush, "Slay the time-lost soldiers that come through the doors in the wilds ({0}/{1}).",
+                "The soldiers follow the sliver you carry, as the cultists did. Hunt in the wilds and they'll find you.",
+                Count: 6, Foe: FoeProfile.TimeLost),
+            new(StoryStepKind.DungeonHunt, "Go to Deceit and slay the Keeper of the Time Door.",
+                "Each soldier wore the same brand: a door within a door. Something keeps these doors, and it hides in " +
+                "Deceit. Find it.",
+                Region: "Deceit", Foe: FoeProfile.DoorKeeper),
+            new(StoryStepKind.DungeonHunt, "In Destard, slay the time-twisted drakes ({0}/{1}).",
+                "With the Keeper gone, the doors are wild. Drakes from some other age have come through in Destard, " +
+                "twisted by the passage. Put them down.",
+                Count: 3, Region: "Destard", Foe: FoeProfile.TimeDrake, Batch: 3),
+            new(StoryStepKind.DungeonBoss, "In Hythloth, use the Chrono Key to open Minax's door and face the Echo of Minax.",
+                "One door is still open, deep in Hythloth. Minax herself is lost, but an echo of her holds that door. " +
+                "This key was cut from the Keeper's own heart. Use it inside Hythloth.",
+                Region: "Hythloth", Foe: FoeProfile.EchoOfMinax, KeyName: "a Chrono Key"),
+            new(StoryStepKind.Return, "Return to Kaelin.",
+                "The last door is shut. Minax's echo is gone.")
+        }, 25000, SigilQuality.Radiant,
+            "Before it faded, the echo laughed and spoke a name: Exodus. Mondain and Minax had a child, part spell, part " +
+            "machine. It's waking on the Isle of Fire. This is the last of them. Come back when you're ready."),
+
+        new("Act III: Exodus", new StoryStep[]
+        {
+            new(StoryStepKind.Briefing, "Speak with Kaelin in his Sanctum.",
+                "Exodus was never born. It was built, from Mondain's magic and Minax's hatred, and it thinks like a " +
+                "machine. Its constructs are already walking our roads. Destroy them, and we'll follow them home."),
+            new(StoryStepKind.Ambush, "Destroy the Exodus constructs that hunt you in the wilds ({0}/{1}).",
+                "The constructs track the Gem's slivers too. Hunt in the wilds and they'll come.",
+                Count: 6, Foe: FoeProfile.Construct),
+            new(StoryStepKind.DungeonHunt, "Go to the Fire dungeon and destroy the Exodus Overseer.",
+                "The constructs' cores all hum toward the Fire dungeon. Something there directs them, an Overseer. " +
+                "Break it.",
+                Region: "Fire", Foe: FoeProfile.Overseer),
+            new(StoryStepKind.DungeonHunt, "In the Ice dungeon, shatter Exodus's power cores ({0}/{1}).",
+                "The Overseer drew its power from cores buried in ice, where they can't overheat. Shatter them, and " +
+                "Exodus will have to come out itself.",
+                Count: 3, Region: "Ice", Foe: FoeProfile.PowerCore, Batch: 3),
+            new(StoryStepKind.DungeonBoss, "In the Fire dungeon, use the Stranger's Lens to draw out Exodus.",
+                "This lens is the last thing the Stranger left. Through it, Exodus can't hide. Use it inside the Fire " +
+                "dungeon. Bring friends if you can.",
+                Region: "Fire", Foe: FoeProfile.Exodus, KeyName: "the Stranger's Lens"),
+            new(StoryStepKind.Return, "Return to Kaelin.",
+                "Exodus is broken. Mondain, Minax, Exodus: all three, ended in your shard.")
+        }, 50000, SigilQuality.Radiant,
+            "Your shard is free of them, Shardwalker. The Gem's slivers are quiet. There are other shards, though, and " +
+            "other stories. Rest a while. I'll call if I need you.")
+    };
+
+    // ------------------------------------------------------------------ state
+
+    private class State
+    {
+        public int Act;
+        public int Step;
+        public int Count;
+    }
+
+    private static readonly Dictionary<PlayerMobile, State> _states = new();
+    private static readonly Dictionary<PlayerMobile, DateTime> _nextSpawn = new();
+    private static StoryQuests _persistence;
+
+    public StoryQuests() : base("StoryQuests", 10)
+    {
+    }
+
+    public static bool Enabled => ServerConfiguration.GetSetting("shard.story.enabled", true);
+    private static int AmbushChance => ServerConfiguration.GetSetting("shard.story.ambushChancePercent", 35);
+
+    public static void Configure()
+    {
+        _persistence = new StoryQuests();
+
+        CommandSystem.Register("Quest", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                pm.SendMessage(0x8A5, StarterQuest.StepOf(pm) != PrologueStep.Done
+                    ? $"The Stranger's Echo: {StarterQuest.Objective(pm)}"
+                    : HasActive(pm) ? $"{CurrentAct(pm).Title}: {Objective(pm)}" : "You've finished every story quest. Well done, Shardwalker.");
+            }
+        });
+
+        CommandSystem.Register("SetStory", AccessLevel.GameMaster, e =>
+        {
+            if (e.Length < 2)
+            {
+                e.Mobile.SendMessage("Usage: [SetStory <act 1-3, or 4 = all done> <step 1-6>, then target a player.");
+                return;
+            }
+
+            var act = Math.Clamp(e.GetInt32(0), 1, Acts.Length + 1) - 1;
+            var step = Math.Max(0, e.GetInt32(1) - 1);
+            e.Mobile.SendMessage("Target the player.");
+            e.Mobile.BeginTarget(-1, false, Targeting.TargetFlags.None, (from, targeted) =>
+            {
+                if (targeted is PlayerMobile pm)
+                {
+                    var s = Get(pm);
+                    s.Act = act;
+                    s.Step = act < Acts.Length ? Math.Min(step, Acts[act].Steps.Length - 1) : 0;
+                    s.Count = 0;
+                    QuestTracker.Refresh(pm);
+                    from.SendMessage(0x3F, $"{pm.Name}: {(HasActive(pm) ? $"{CurrentAct(pm).Title}, step {s.Step + 1}" : "all acts done")}.");
+                }
+            });
+        });
+    }
+
+    public static void Initialize()
+    {
+        Timer.StartTimer(TimeSpan.FromSeconds(4), TimeSpan.FromSeconds(4), DungeonTick);
+    }
+
+    private static State Get(PlayerMobile pm)
+    {
+        if (!_states.TryGetValue(pm, out var s))
+        {
+            _states[pm] = s = new State();
+        }
+
+        return s;
+    }
+
+    /// <summary>A story act is under way (the prologue is done and not every act is finished).</summary>
+    public static bool HasActive(PlayerMobile pm) =>
+        Enabled && StarterQuest.StepOf(pm) == PrologueStep.Done && Get(pm).Act < Acts.Length;
+
+    public static StoryAct CurrentAct(PlayerMobile pm) => Acts[Get(pm).Act];
+
+    private static StoryStep CurrentStep(PlayerMobile pm, out State s)
+    {
+        s = Get(pm);
+        return HasActive(pm) ? Acts[s.Act].Steps[s.Step] : null;
+    }
+
+    public static int StepNumber(PlayerMobile pm) => Get(pm).Step + 1;
+
+    public static int StepTotal(PlayerMobile pm) => CurrentAct(pm).Steps.Length;
+
+    public static string Objective(PlayerMobile pm)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step == null)
+        {
+            return "Every story quest is complete.";
+        }
+
+        var text = string.Format(step.Objective, s.Count, step.Count);
+        if (step.Kind == StoryStepKind.DungeonBoss && FindKey(pm) == null)
+        {
+            text = $"Get {step.KeyName} from Kaelin, then: " + text;
+        }
+
+        return text;
+    }
+
+    /// <summary>Who the tracker arrow points at: Kaelin when the next step is to talk to him.</summary>
+    public static bool NeedsKaelin(PlayerMobile pm)
+    {
+        var step = CurrentStep(pm, out _);
+        return step != null && (step.Kind is StoryStepKind.Briefing or StoryStepKind.Return ||
+                                step.Kind == StoryStepKind.DungeonBoss && FindKey(pm) == null);
+    }
+
+    private static void Advance(PlayerMobile pm)
+    {
+        var s = Get(pm);
+        s.Step++;
+        s.Count = 0;
+        pm.PlaySound(0x5B6);
+        if (HasActive(pm))
+        {
+            pm.SendMessage(0x8A5, $"{CurrentAct(pm).Title}: {Objective(pm)}");
+        }
+
+        QuestTracker.Refresh(pm);
+    }
+
+    // ------------------------------------------------------------------ Kaelin
+
+    public static string KaelinText(PlayerMobile pm, out string button)
+    {
+        button = null;
+        var step = CurrentStep(pm, out var s);
+        if (step == null)
+        {
+            return Acts[^1].Epilogue;
+        }
+
+        switch (step.Kind)
+        {
+            case StoryStepKind.Briefing:
+                button = $"Begin {Acts[s.Act].Title}";
+                return step.Kaelin;
+            case StoryStepKind.DungeonBoss when FindKey(pm) == null:
+                button = $"Take {step.KeyName}";
+                return step.Kaelin;
+            case StoryStepKind.Return:
+                button = "Claim your reward";
+                return step.Kaelin;
+            default:
+                return step.Kaelin + $"<BR><BR><I>{Objective(pm)}</I>";
+        }
+    }
+
+    public static void KaelinButton(PlayerMobile pm, Mobile kaelin)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step == null)
+        {
+            return;
+        }
+
+        switch (step.Kind)
+        {
+            case StoryStepKind.Briefing:
+                kaelin.SayTo(pm, "Go carefully, Shardwalker.");
+                Advance(pm);
+                break;
+            case StoryStepKind.DungeonBoss when FindKey(pm) == null:
+                pm.AddToBackpack(new StoryKey(s.Act, s.Step, step.KeyName));
+                kaelin.SayTo(pm, $"Here: {step.KeyName}. Use it inside {step.Region}.");
+                QuestTracker.Refresh(pm);
+                break;
+            case StoryStepKind.Return:
+                Reward(pm, Acts[s.Act]);
+                s.Act++;
+                s.Step = 0;
+                s.Count = 0;
+                QuestTracker.Refresh(pm);
+                break;
+        }
+    }
+
+    private static void Reward(PlayerMobile pm, StoryAct act)
+    {
+        Banker.Deposit(pm, act.RewardGold);
+        pm.SendMessage(0x8A5, $"{act.Title} is complete! {act.RewardGold:N0} gold has been placed in your bank.");
+
+        // A sigil stone for your own class.
+        if (ShardClasses.GetClass(pm) is { } cls)
+        {
+            var options = new List<SigilKind>();
+            foreach (var info in TalismanDefs.Sigils)
+            {
+                if (info.Talisman == cls)
+                {
+                    options.Add(info.Kind);
+                }
+            }
+
+            if (options.Count > 0)
+            {
+                pm.AddToBackpack(new SigilStone(options.RandomElement(), act.RewardSigil));
+                pm.SendMessage(0x8A5, $"Kaelin gives you a {TalismanDefs.QualityName(act.RewardSigil)} sigil stone for your class.");
+            }
+        }
+
+        pm.SendMessage(0x8A5, act.Epilogue);
+        pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
+        pm.PlaySound(0x5B5);
+    }
+
+    // ------------------------------------------------------------------ keys and bosses
+
+    private static StoryKey FindKey(PlayerMobile pm)
+    {
+        var s = Get(pm);
+        if (pm.Backpack == null)
+        {
+            return null;
+        }
+
+        foreach (var key in pm.Backpack.FindItemsByType<StoryKey>())
+        {
+            if (key.Act == s.Act && key.Step == s.Step)
+            {
+                return key;
+            }
+        }
+
+        return null;
+    }
+
+    public static void UseKey(PlayerMobile pm, StoryKey key)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step == null || step.Kind != StoryStepKind.DungeonBoss || key.Act != s.Act || key.Step != s.Step)
+        {
+            pm.SendMessage("It's quiet. This isn't the time for it.");
+            return;
+        }
+
+        if (!pm.Region.IsPartOf(step.Region))
+        {
+            pm.SendMessage(0x22, $"Nothing answers here. Use it inside {step.Region}.");
+            return;
+        }
+
+        if (StoryFoe.ActiveFor(pm) > 0)
+        {
+            pm.SendMessage(0x22, "Your foe is already here!");
+            return;
+        }
+
+        Spawn(pm, step.Foe, s, 1);
+        pm.SendMessage(0x22, $"{key.Name} flares, and something answers!");
+    }
+
+    // ------------------------------------------------------------------ spawning foes
+
+    /// <summary>Ambush steps: killing creatures in the wilds can draw the act's enemies to you.</summary>
+    public static void OnCreatureDeath(BaseCreature bc, List<DamageStore> rights)
+    {
+        if (!Enabled || bc is StoryFoe)
+        {
+            return;
+        }
+
+        foreach (var ds in rights)
+        {
+            if (!ds.m_HasRight || ds.m_Mobile is not PlayerMobile pm || !pm.Alive)
+            {
+                continue;
+            }
+
+            var step = CurrentStep(pm, out var s);
+            if (step?.Kind != StoryStepKind.Ambush || pm.Region.IsPartOf<GuardedRegion>() || pm.Region.IsPartOf<HouseRegion>() ||
+                StoryFoe.ActiveFor(pm) > 0 || _nextSpawn.TryGetValue(pm, out var next) && Core.Now < next ||
+                Utility.Random(100) >= AmbushChance)
+            {
+                continue;
+            }
+
+            Spawn(pm, step.Foe, s, Math.Min(2, step.Count - s.Count));
+            pm.SendMessage(0x22, "You're being hunted! Enemies close in on the sliver you carry.");
+        }
+    }
+
+    /// <summary>Dungeon hunt steps: quest enemies appear near you once you're inside the dungeon.</summary>
+    private static void DungeonTick()
+    {
+        if (!Enabled)
+        {
+            return;
+        }
+
+        foreach (var ns in NetState.Instances)
+        {
+            if (ns.Mobile is not PlayerMobile { Alive: true } pm)
+            {
+                continue;
+            }
+
+            var step = CurrentStep(pm, out var s);
+            if (step?.Kind != StoryStepKind.DungeonHunt || !pm.Region.IsPartOf(step.Region) || StoryFoe.ActiveFor(pm) > 0 ||
+                _nextSpawn.TryGetValue(pm, out var next) && Core.Now < next)
+            {
+                continue;
+            }
+
+            Spawn(pm, step.Foe, s, Math.Min(step.Batch, step.Count - s.Count));
+            pm.SendMessage(0x22, step.Count == 1 ? "You've been found. Your quarry comes for you!" : "Your quarry stirs around you!");
+        }
+    }
+
+    private static void Spawn(PlayerMobile pm, FoeProfile profile, State s, int count)
+    {
+        _nextSpawn[pm] = Core.Now + TimeSpan.FromSeconds(30);
+
+        // Bosses grow with the number of players around.
+        var players = 0;
+        foreach (var m in pm.GetMobilesInRange(15))
+        {
+            if (m is PlayerMobile { Alive: true })
+            {
+                players++;
+            }
+        }
+
+        for (var i = 0; i < Math.Max(1, count); i++)
+        {
+            var foe = new StoryFoe(profile, pm, s.Act, s.Step, Math.Max(1, players));
+            var spot = PrologueCamp.FindSpot(pm.Map, new Point3D(pm.X + Utility.RandomMinMax(-4, 4), pm.Y + Utility.RandomMinMax(-4, 4), pm.Z), 4);
+            foe.MoveToWorld(spot, pm.Map);
+            Effects.SendLocationParticles(EffectItem.Create(spot, pm.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0x21, 0, 2023, 0);
+            foe.Combatant = pm;
+        }
+
+        pm.PlaySound(0x217);
+    }
+
+    /// <summary>A quest enemy died: credit the players at that step who helped (and its owner if nearby).</summary>
+    public static void OnFoeSlain(StoryFoe foe, PlayerMobile owner, Map map, Point3D loc, List<DamageStore> rights)
+    {
+        var credited = new HashSet<PlayerMobile>();
+        if (owner is { Deleted: false } && owner.Map == map && owner.InRange(loc, 24))
+        {
+            credited.Add(owner);
+        }
+
+        foreach (var ds in rights)
+        {
+            if (ds.m_HasRight && ds.m_Mobile is PlayerMobile pm)
+            {
+                credited.Add(pm);
+            }
+        }
+
+        foreach (var pm in credited)
+        {
+            var step = CurrentStep(pm, out var s);
+            if (step == null || s.Act != foe.Act || s.Step != foe.Step || step.Foe != foe.Profile)
+            {
+                continue;
+            }
+
+            if (step.Kind == StoryStepKind.DungeonBoss)
+            {
+                FindKey(pm)?.Delete();
+                pm.SendMessage(0x8A5, "Your foe is destroyed!");
+                Advance(pm);
+                continue;
+            }
+
+            s.Count++;
+            if (s.Count >= step.Count)
+            {
+                Advance(pm);
+            }
+            else
+            {
+                pm.SendMessage(0x8A5, $"{Acts[s.Act].Title}: {Objective(pm)}");
+                QuestTracker.Refresh(pm);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ save
+
+    [OnEvent(nameof(PlayerMobile.PlayerDeletedEvent))]
+    public static void OnPlayerDeleted(Mobile m)
+    {
+        if (m is PlayerMobile pm)
+        {
+            _states.Remove(pm);
+        }
+    }
+
+    public override void Serialize(IGenericWriter writer)
+    {
+        writer.WriteEncodedInt(0);
+        writer.WriteEncodedInt(_states.Count);
+        foreach (var (pm, s) in _states)
+        {
+            writer.Write(pm);
+            writer.WriteEncodedInt(s.Act);
+            writer.WriteEncodedInt(s.Step);
+            writer.WriteEncodedInt(s.Count);
+        }
+    }
+
+    public override void Deserialize(IGenericReader reader)
+    {
+        reader.ReadEncodedInt();
+        var count = reader.ReadEncodedInt();
+        for (var i = 0; i < count; i++)
+        {
+            var pm = reader.ReadEntity<PlayerMobile>();
+            var s = new State { Act = reader.ReadEncodedInt(), Step = reader.ReadEncodedInt(), Count = reader.ReadEncodedInt() };
+            if (pm != null)
+            {
+                _states[pm] = s;
+            }
+        }
+    }
+}
+
+// ====================================================================== key items
+
+/// <summary>The item Kaelin gives for a boss step; use it inside the right dungeon.</summary>
+[SerializationGenerator(0, false)]
+public partial class StoryKey : Item
+{
+    [SerializableField(0)]
+    private int _act;
+
+    [SerializableField(1)]
+    private int _step;
+
+    [Constructible(AccessLevel.GameMaster)]
+    public StoryKey() : this(0, 4, "the Stranger's Ward")
+    {
+    }
+
+    // Act I: a pale gem (the ward). Act II: a gold key. Act III: a crystal lens.
+    public StoryKey(int act, int step, string name) : base(act switch { 0 => 0x1F1C, 1 => 0x100F, _ => 0x0E2D })
+    {
+        _act = act;
+        _step = step;
+        Name = name;
+        Hue = act switch { 0 => 0x47E, 1 => 0x4F2, _ => 0x8A5 };
+        LootType = LootType.Blessed;
+        Weight = 1.0;
+    }
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (from is PlayerMobile pm && IsChildOf(pm.Backpack))
+        {
+            StoryQuests.UseKey(pm, this);
+        }
+        else
+        {
+            from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
+        }
+    }
+}
+
+// ====================================================================== quest enemies
+
+/// <summary>One class for every story enemy; its look and stats come from its profile. Not kept over a restart.</summary>
+[SerializationGenerator(0, false)]
+public partial class StoryFoe : BaseCreature
+{
+    private static readonly Dictionary<PlayerMobile, HashSet<StoryFoe>> _active = new();
+
+    public FoeProfile Profile { get; private set; }
+    public int Act { get; private set; }
+    public int Step { get; private set; }
+
+    private PlayerMobile _owner;
+    private Timer _despawn;
+    private long _nextSpecial;
+
+    [Constructible(AccessLevel.GameMaster)]
+    public StoryFoe() : this(FoeProfile.Cultist, null, 0, 1, 1)
+    {
+    }
+
+    public StoryFoe(FoeProfile profile, PlayerMobile owner, int act, int step, int players)
+        : base(profile is FoeProfile.Cultist or FoeProfile.Herald or FoeProfile.DoorKeeper or FoeProfile.EchoOfMinax
+            ? AIType.AI_Mage
+            : AIType.AI_Melee)
+    {
+        Profile = profile;
+        Act = act;
+        Step = step;
+        _owner = owner;
+        Setup(profile, Math.Max(1, players));
+
+        if (owner != null)
+        {
+            if (!_active.TryGetValue(owner, out var set))
+            {
+                _active[owner] = set = new HashSet<StoryFoe>();
+            }
+
+            set.Add(this);
+            _despawn = Timer.DelayCall(TimeSpan.FromMinutes(15), () =>
+            {
+                if (!Deleted && Alive)
+                {
+                    Delete();
+                }
+            });
+        }
+    }
+
+    public static int ActiveFor(PlayerMobile pm)
+    {
+        if (!_active.TryGetValue(pm, out var set))
+        {
+            return 0;
+        }
+
+        set.RemoveWhere(f => f.Deleted || !f.Alive);
+        return set.Count;
+    }
+
+    private bool IsBoss => Profile is FoeProfile.Herald or FoeProfile.EchoOfMinax or FoeProfile.Exodus;
+
+    private void Setup(FoeProfile p, int players)
+    {
+        // name, body, hue, str/dex/int, hits, damage, skill, fame
+        (string name, int body, int hue, int hits, int dmgMin, int dmgMax, double skill, int fame) d = p switch
+        {
+            FoeProfile.Cultist      => ("a cultist of Mondain", Utility.RandomBool() ? 0x190 : 0x191, 0, 125, 6, 10, 60, 2000),
+            FoeProfile.CultCaptain  => ("Varrek, captain of the cult", 0x190, 0, 450, 12, 18, 85, 6000),
+            FoeProfile.GemElemental => ("a gem-bound elemental", 14, 0x21, 230, 10, 16, 75, 4000),
+            FoeProfile.Herald       => ("the Herald of Mondain", 1001, 0, 900, 12, 18, 95, 15000),
+            FoeProfile.TimeLost     => ("a time-lost soldier", 147, 0x4F2, 190, 10, 15, 80, 4000),
+            FoeProfile.DoorKeeper   => ("the Keeper of the Time Door", 9, 0x4F2, 650, 14, 20, 95, 10000),
+            FoeProfile.TimeDrake    => ("a time-twisted drake", 60, 0x4F2, 340, 12, 18, 90, 7000),
+            FoeProfile.EchoOfMinax  => ("the Echo of Minax", 0x191, 0, 1400, 14, 22, 110, 20000),
+            FoeProfile.Construct    => ("an Exodus construct", 752, 0, 230, 12, 16, 85, 5000),
+            FoeProfile.Overseer     => ("the Exodus Overseer", 752, 0x8A5, 850, 16, 24, 100, 15000),
+            FoeProfile.PowerCore    => ("a power core of Exodus", 0xDC, 0x21, 280, 12, 18, 90, 7000),
+            _                       => ("Exodus", 752, 0x455, 2600, 22, 32, 115, 25000)
+        };
+
+        Name = d.name;
+        Body = d.body;
+        Hue = d.hue != 0 ? d.hue : d.body is 0x190 or 0x191 ? Race.Human.RandomSkinHue() : 0;
+        Female = d.body == 0x191;
+
+        var hits = IsBoss ? (int)(d.hits * (1 + 0.5 * (players - 1))) : d.hits;
+        SetStr(150, 200);
+        SetDex(80, 100);
+        SetInt(p is FoeProfile.Cultist or FoeProfile.Herald or FoeProfile.DoorKeeper or FoeProfile.EchoOfMinax ? 300 : 60);
+        SetHits(hits);
+        SetDamage(d.dmgMin, d.dmgMax);
+        SetSkill(SkillName.Wrestling, d.skill);
+        SetSkill(SkillName.Tactics, d.skill);
+        SetSkill(SkillName.MagicResist, d.skill * 0.8);
+        SetSkill(SkillName.Magery, d.skill);
+        SetSkill(SkillName.EvalInt, d.skill * 0.8);
+        SetSkill(SkillName.Meditation, 80);
+        Fame = d.fame;
+        Karma = -d.fame;
+        VirtualArmor = 20 + (int)(d.skill / 4);
+        BaseSoundID = d.body switch { 14 => 268, 9 => 357, 60 => 362, 147 => 451, 752 => 541, 0xDC => 0x211, 1001 => 0x48D, _ => -1 };
+
+        if (p == FoeProfile.PowerCore)
+        {
+            CantWalk = true; // a core doesn't move
+        }
+
+        if (d.body is 0x190 or 0x191)
+        {
+            Utility.AssignRandomHair(this);
+            switch (p)
+            {
+                case FoeProfile.Cultist:
+                    AddItem(new Robe(0x21));
+                    AddItem(new Sandals(0x455));
+                    break;
+                case FoeProfile.CultCaptain:
+                    AddItem(new PlateChest { Hue = 0x21, Movable = false });
+                    AddItem(new PlateLegs { Hue = 0x21, Movable = false });
+                    AddItem(new Cloak(0x21));
+                    AddItem(new Broadsword { Movable = false });
+                    break;
+                default:
+                    AddItem(new Robe(0x455));
+                    AddItem(new WizardsHat(0x455));
+                    break;
+            }
+        }
+    }
+
+    public override bool AlwaysMurderer => true;
+
+    public override void OnThink()
+    {
+        base.OnThink();
+        if (Combatant is not Mobile target || !Alive || Core.TickCount < _nextSpecial)
+        {
+            return;
+        }
+
+        switch (Profile)
+        {
+            case FoeProfile.Herald:
+                // The lantern calls skeletons (two at most at once).
+                _nextSpecial = Core.TickCount + Utility.RandomMinMax(15000, 22000);
+                var skeleton = new Skeleton { Team = Team };
+                skeleton.MoveToWorld(Location, Map);
+                skeleton.Combatant = target;
+                Say("*the lantern flares violet*");
+                Timer.DelayCall(TimeSpan.FromMinutes(2), () => skeleton.Delete());
+                break;
+            case FoeProfile.EchoOfMinax when InRange(target, 12):
+                // She steps through time to her target.
+                _nextSpecial = Core.TickCount + Utility.RandomMinMax(12000, 18000);
+                Effects.SendLocationParticles(EffectItem.Create(Location, Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0, 0, 2023, 0);
+                MoveToWorld(target.Location, target.Map);
+                Effects.SendLocationParticles(EffectItem.Create(Location, Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0, 0, 5023, 0);
+                PlaySound(0x1FE);
+                Say("*steps out of another moment*");
+                break;
+            case FoeProfile.Exodus:
+                // A pulse of energy hits everyone close by.
+                _nextSpecial = Core.TickCount + Utility.RandomMinMax(12000, 16000);
+                Say("*Exodus discharges its core*");
+                FixedParticles(0x3709, 10, 30, 5052, EffectLayer.LeftFoot);
+                PlaySound(0x208);
+                foreach (var m in GetMobilesInRange(4))
+                {
+                    if (m != this && m.Alive && (m.Player || m is BaseCreature { Controlled: true }) && CanBeHarmful(m))
+                    {
+                        DoHarmful(m);
+                        m.Damage(Utility.RandomMinMax(20, 35), this);
+                    }
+                }
+
+                break;
+        }
+    }
+
+    public override void OnDeath(Container c)
+    {
+        // Read everything first: the creature is deleted during base.OnDeath.
+        var map = Map;
+        var loc = Location;
+        var rights = GetLootingRights(DamageEntries, HitsMax);
+
+        base.OnDeath(c);
+
+        c.DropItem(new Gold(IsBoss ? Utility.RandomMinMax(2500, 4000) : Utility.RandomMinMax(150, 450)));
+        if (IsBoss || Utility.RandomDouble() < 0.25)
+        {
+            c.DropItem(Loot.RandomGem());
+        }
+
+        StoryQuests.OnFoeSlain(this, _owner, map, loc, rights);
+    }
+
+    public override void OnDelete()
+    {
+        _despawn?.Stop();
+        if (_owner != null && _active.TryGetValue(_owner, out var set))
+        {
+            set.Remove(this);
+        }
+
+        base.OnDelete();
+    }
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Timer.DelayCall(TimeSpan.Zero, Delete); // personal foes aren't kept over a restart
+}
