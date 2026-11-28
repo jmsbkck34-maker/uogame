@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Prologue.StoryKey",
+  "properties": [
+    {
+      "name": "Act",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "Step",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}
