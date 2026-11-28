@@ -21,7 +21,7 @@ public static class ShardGuide
             "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
             "New characters get a <B>starter kit</B> (gold, reagents, leather armor). Visit the " +
             "<B>West Britain Bank</B>: vendors and a free supply shelf stand outside.<BR><BR>" +
-            "Useful commands: <B>[guide</B> (this book), <B>[cmdbar</B> (one-click command buttons), " +
+            "Useful commands: <B>[guide</B> (this book), <B>[shop</B> (buy shard items with bank gold), <B>[cmdbar</B> (one-click command buttons), " +
             "<B>[rifts</B>, <B>[rda</B>, <B>[invasions</B>, <B>[boosts</B>, <B>[achievements</B>. " +
             "See <I>Player commands</I> for the full list."),
         new("Event dungeons (rifts)",
@@ -114,7 +114,7 @@ public static class ShardGuide
             "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
             "stay at your keyboard while a looping script runs."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[guide</B> this guide<BR><B>[shop</B> the Shard Shop<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
             "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +
