@@ -44,10 +44,10 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
 | 1073 | lantern-summoner-people | people | Summoner player body (class look, female) |
-| 1074 | archmage-player | people | Archmage player body (class look) |
-| 1075 | bulwark-player | people | Bulwark player body (class look) |
-| 1088 | warlord-player | people | Warlord player body (class look) |
-| 1089 | hunter-player | people | Hunter player body (class look) |
+| 1074 | archmage-player | people | Archmage player body (class look, male) |
+| 1075 | bulwark-player | people | Bulwark player body (class look, male) |
+| 1088 | warlord-player | people | Warlord player body (class look, male) |
+| 1089 | hunter-player | people | Hunter player body (class look, female) |
 | 1090 | (planned: assassin-player) | people | Assassin player body (class look) |
 | 1076–1078 | blacksmith-a, -b, -c | monster | Blacksmith vendors and guildmasters, 3 colour variants (live) |
 | 1079–1081 | mage-a, -b, -c | monster | Mage vendors and guildmasters, 3 colour variants (live) |

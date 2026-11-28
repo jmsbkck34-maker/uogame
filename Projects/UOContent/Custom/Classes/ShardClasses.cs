@@ -94,7 +94,8 @@ public static class ShardClasses
     private static string ModelGender(TalismanKind kind) => kind switch
     {
         TalismanKind.Summoner => "female",
-        _                     => "male" // Archmage, Bulwark and the pre-class body are all male
+        TalismanKind.Hunter   => "female",
+        _                     => "male" // Archmage, Bulwark, Warlord and the pre-class body
     };
 
     /// <summary>For the class choice: what a character of this class will look like.</summary>
