@@ -19,8 +19,8 @@ public partial class TalismanShrine : Item
     public static int TrialMinHits => ServerConfiguration.GetSetting("shard.talismans.trialMinHits", 400);
     public static int BuyPrice => ServerConfiguration.GetSetting("shard.talismans.buyPrice", 500000);
 
-    // Beside Kaelin at the West Britain Bank (PrologueCamp.Kaelin is at 1438, 1703).
-    private static readonly Point3D _spot = new(1440, 1703, 0);
+    // Beside Kaelin in his Sanctum.
+    private static readonly Point3D _spot = Server.Custom.Prologue.KaelinSanctum.ShrineSpot;
 
     // A tall ruby crystal: a piece of Mondain's Gem.
     public const int ShrineItemId = 0x2FE6;

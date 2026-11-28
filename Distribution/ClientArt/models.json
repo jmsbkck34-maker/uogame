@@ -39,7 +39,40 @@
       "kind": "monster",
       "slot": 1,
       "drawn": [
+        "attack1",
+        "cast",
         "die1",
+        "fidget1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Shapeshifter",
+      "body": 1002,
+      "kind": "monster",
+      "slot": 2,
+      "drawn": [
+        "die1",
+        "fidget1",
         "stand",
         "walk"
       ],
@@ -58,8 +91,135 @@
         "misc4": "stand",
         "gethit2": "stand",
         "gethit3": "stand",
-        "fidget1": "stand",
-        "fidget2": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Bard",
+      "body": 1003,
+      "kind": "monster",
+      "slot": 3,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Crafter",
+      "body": 1004,
+      "kind": "monster",
+      "slot": 4,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Beastmaster",
+      "body": 1005,
+      "kind": "monster",
+      "slot": 5,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Cleric",
+      "body": 1006,
+      "kind": "monster",
+      "slot": 6,
+      "drawn": [
+        "die1",
+        "fidget1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack1": "walk",
+        "attack2": "walk",
+        "attack3": "walk",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "stand",
+        "slapground": "walk",
+        "cast": "walk",
+        "gethit1": "stand",
+        "misc4": "stand",
+        "gethit2": "stand",
+        "gethit3": "stand",
+        "fidget2": "fidget1",
         "fly": "walk",
         "land": "stand",
         "dieinflight": "die1"

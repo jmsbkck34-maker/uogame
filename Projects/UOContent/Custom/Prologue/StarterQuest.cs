@@ -112,7 +112,7 @@ public class StarterQuest : GenericPersistence
         var s = Get(pm);
         return s.Step switch
         {
-            PrologueStep.Arrive  => "Speak with Kaelin the scholar beside the West Britain Bank.",
+            PrologueStep.Arrive  => "Speak with Kaelin the scholar in his Sanctum (the red gate beside the West Britain Bank).",
             PrologueStep.Letter  => "Give Kaelin's letter to Tobias at the Britain blacksmith (drop it on him; see your world map).",
             PrologueStep.Hunt    => $"Slay creatures in the wilds: {s.Kills}/{HuntKills}.",
             PrologueStep.Mentors => $"Speak with the five class mentors at Britain's shops ({MentorCount(s)}/5; see your world map).",
@@ -166,6 +166,7 @@ public class StarterQuest : GenericPersistence
         }
 
         pm.AddToBackpack(new KaelinsLetter());
+        KaelinSanctum.GiveRunebook(pm);
         Advance(pm, PrologueStep.Letter);
     }
 
@@ -310,6 +311,8 @@ public class StarterQuest : GenericPersistence
             Effects.SendLocationEffect(spot, Map.Felucca, 0x1AF3, 30, 10, 0x21);
             pm.PlaySound(0x20E);
         }
+
+        KaelinSanctum.GiveRunebook(pm);
 
         if (StepOf(pm) != PrologueStep.Done)
         {

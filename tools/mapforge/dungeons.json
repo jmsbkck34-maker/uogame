@@ -276,5 +276,14 @@
       },
       "decor": "young"
     }
+  ],
+  "sanctums": [
+    {
+      "name": "Kaelin's Sanctum",
+      "cx": 7022,
+      "cy": 3772,
+      "radius": 10,
+      "seed": 4040
+    }
   ]
 }

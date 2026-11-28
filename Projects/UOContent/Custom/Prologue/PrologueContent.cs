@@ -24,7 +24,7 @@ public static class PrologueCamp
 {
     public record Spot(Point3D Location, string Place);
 
-    public static readonly Spot Kaelin = new(new Point3D(1438, 1703, 0), "West Britain Bank");
+    public static readonly Spot Kaelin = new(KaelinSanctum.KaelinSpot, "Kaelin's Sanctum");
     public static readonly Spot Artisan = new(new Point3D(1419, 1547, 30), "Britain Blacksmith");
 
     public static Spot Mentor(TalismanKind kind) => kind switch
@@ -54,8 +54,7 @@ public static class PrologueCamp
         });
     }
 
-    public static Point3D ArrivalSpot() =>
-        FindSpot(Map.Felucca, new Point3D(Kaelin.Location.X, Kaelin.Location.Y + 2, Kaelin.Location.Z), 4);
+    public static Point3D ArrivalSpot() => FindSpot(Map.Felucca, KaelinSanctum.ArrivalSpot, 3);
 
     private static void Place(bool rebuild)
     {
@@ -151,9 +150,6 @@ public static class PrologueCamp
 
             switch (m)
             {
-                case KaelinScholar:
-                    Pin(m.Location, "Kaelin (start here)", "green");
-                    break;
                 case GuildArtisan:
                     Pin(m.Location, "Tobias - Guild Artisan (commissions)", "yellow");
                     break;
@@ -163,11 +159,12 @@ public static class PrologueCamp
             }
         }
 
+        // Kaelin and the shrine are in the Sanctum (off the map); pin the gate that leads there.
         foreach (var item in World.Items.Values)
         {
-            if (item is TalismanShrine && item.Map == Map.Felucca)
+            if (item is Dungeons.ShardPortal { Label: KaelinSanctum.GateLabel } gate && gate.Map == Map.Felucca)
             {
-                Pin(item.Location, "Talisman Shrine (choose your class)", "blue");
+                Pin(gate.Location, "Gate to Kaelin's Sanctum (Kaelin, Talisman Shrine)", "green");
             }
         }
 
@@ -223,11 +220,18 @@ public abstract partial class PrologueNpc : BaseCreature
 public partial class KaelinScholar : PrologueNpc
 {
     [Constructible(AccessLevel.Developer)]
-    public KaelinScholar() : base("Kaelin", "the Lycaeum scholar")
+    public KaelinScholar() : base("Kaelin", "the Lycaeum scholar", 0x190)
     {
         AddItem(new Robe(0x4F2));
         AddItem(new Sandals());
         AddItem(new Spellbook());
+    }
+
+    [AfterDeserialization]
+    private void AfterDeserialization()
+    {
+        Body = 0x190;
+        Female = false;
     }
 
     protected override void Talk(PlayerMobile pm) => pm.SendGump(new KaelinGump(pm, this));
@@ -259,7 +263,8 @@ public class KaelinGump : DynamicGump
                        "the world broke with it into countless shards. This is one of them. Most folk never notice. " +
                        "But you crossed between shards and kept your mind. That makes you a <B>Shardwalker</B>.<BR><BR>" +
                        "Shards of the Gem are still loose in this world, and Mondain's creatures are still twisted by them. " +
-                       "I need someone who can walk between worlds. First, take this letter to the Guild Artisan by the bank. " +
+                       "I need someone who can walk between worlds. First, take this letter to Tobias, the Guild Artisan, at the " +
+                       "Britain blacksmith. The red gate here leads to Britain, and the runebook I'll give you leads back. " +
                        "He'll make your gear, so you never need to swing a smith's hammer unless you want to.";
             case PrologueStep.Letter:
                 button = "Lost the letter?";

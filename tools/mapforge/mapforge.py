@@ -143,6 +143,83 @@ def generate_layout(rng, x0, y0, size, room_count, min_room, max_room, corridor_
     return rooms, floor, room_tiles, edges, entrance, boss
 
 
+def build_sanctum(s, land, statics):
+    """A single hand-dressed cavern (e.g. Kaelin's sanctum). Returns its layout entry.
+
+    Config: {"name", "cx", "cy", "radius", "seed"}. Decorations are placed at fixed offsets from the
+    centre; the server places the NPCs, shrine and portals itself."""
+    rng = random.Random(s.get("seed", 1))
+    cx, cy, radius = s["cx"], s["cy"], s.get("radius", 10)
+    x0, y0, x1, y1 = cx - radius * 2, cy - radius * 2, cx + radius * 2, cy + radius * 2
+
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            if land.get(x, y)[0] not in VOID_LAND:
+                sys.exit(f"{s['name']}: area at {x},{y} is not empty void; pick another location")
+    for bx in range(x0 // 8, x1 // 8 + 1):
+        for by in range(y0 // 8, y1 // 8 + 1):
+            if statics.block_entries(bx, by):
+                sys.exit(f"{s['name']}: area has existing statics near block {bx},{by}")
+
+    # Cavern: an irregular blob around a guaranteed round chamber.
+    floor = set()
+    carve_blob(rng, cx, cy, radius - 2, floor)
+    for x in range(cx - radius, cx + radius + 1):
+        for y in range(cy - radius, cy + radius + 1):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= (radius - 2) ** 2:
+                floor.add((x, y))
+    floor = {(x, y) for (x, y) in floor if x0 < x < x1 and y0 < y < y1}
+
+    for (x, y) in floor:
+        land.set(x, y, rng.choice(themes.CAVE), 0)
+    # Flagstone study floor in the middle.
+    for (x, y) in floor:
+        if (x - cx) ** 2 + (y - cy) ** 2 <= 16:
+            land.set(x, y, rng.choice(themes.FLAGSTONE), 0)
+
+    blocks = {}
+
+    def add(dx, dy, tile, z=0, hue=0):
+        x, y = cx + dx, cy + dy
+        if (x, y) in floor:
+            blocks.setdefault((x // 8, y // 8), []).append((tile, x % 8, y % 8, z, hue))
+
+    # North wall of bookcases, with candelabras at the ends.
+    for i, dx in enumerate(range(-3, 4)):
+        add(dx, -6, [0xA97, 0xA98, 0xA99, 0xA9A, 0xA9B, 0xA9C][i % 6])
+    add(-4, -6, 0xB1D)
+    add(4, -6, 0xB1D)
+    # Reading table with a globe and a crystal ball nearby.
+    add(4, -2, 0xB34)
+    add(4, -1, 0xB35)
+    add(5, -2, 0x1047)
+    add(5, 0, 0xE2D)
+    # Braziers for light.
+    for dx, dy in ((-6, -1), (6, 1), (-3, 5), (3, 5)):
+        add(dx, dy, 0xE31)
+    # Shards of Mondain's Gem growing from the cave floor.
+    for dx, dy in ((-6, -5), (6, -5), (-7, 3), (7, 4)):
+        add(dx, dy, 0x2FE6, 0, 0x21)
+    # Glowing runes in a ring around the study.
+    for dx, dy in ((0, -4), (3, -3), (4, 2), (2, 4), (-2, 4), (-4, 2), (-3, -3)):
+        add(dx, dy, rng.choice(themes.GLOW_RUNE))
+    # Scattered rubble and mushrooms at the cave edges.
+    for (x, y) in sorted(floor):
+        d2 = (x - cx) ** 2 + (y - cy) ** 2
+        if d2 > (radius - 3) ** 2 and rng.random() < 0.05:
+            add(x - cx, y - cy, rng.choice(themes.MUSHROOMS + themes.DEBRIS))
+
+    for (bx, by), entries in blocks.items():
+        statics.set_block(bx, by, statics.block_entries(bx, by) + entries)
+
+    print(f"  {s['name']}: {len(floor)} floor tiles, {sum(len(v) for v in blocks.values())} decorations")
+    return {
+        "name": s["name"],
+        "center": {"x": cx, "y": cy, "z": 0},
+        "area": {"x1": x0, "y1": y0, "x2": x1, "y2": y1}
+    }
+
+
 def check_walkable_floor(tiledata_path):
     """Stops if any floor tile is flagged impassable in tiledata (land flags: 0x40 = Impassable)."""
     import struct
@@ -223,6 +300,8 @@ def main():
             "rooms": [r.to_json() for r in rooms]
         })
         print(f"  {d['name']}: {len(rooms)} rooms, {len(floor)} floor tiles, entrance {ex},{ey}")
+
+    layout["sanctums"] = [build_sanctum(s, land, statics) for s in cfg.get("sanctums", [])]
 
     os.makedirs(args.out, exist_ok=True)
     open(os.path.join(args.out, "map0LegacyMUL.uop"), "wb").write(land.data)

@@ -80,7 +80,8 @@ public static class QuestTracker
         }
 
         pm.QuestArrow = new TrackerArrow(pm, target);
-        pm.SendMessage(0x8A5, $"The arrow points to {target.Name}. Right-click the arrow to clear it.");
+        var via = target is KaelinScholar && !KaelinSanctum.IsInside(pm) ? " (through the red gate by the West Britain Bank)" : "";
+        pm.SendMessage(0x8A5, $"The arrow points to {target.Name}{via}. Right-click the arrow to clear it.");
     }
 
     /// <summary>Who the current objective sends you to, or null when it's out in the wilds.</summary>
@@ -125,9 +126,13 @@ public static class QuestTracker
         return best;
     }
 
+    /// <summary>Where the arrow should point: Kaelin is in the Sanctum, so from outside it points at the gate.</summary>
+    private static Point3D ArrowSpot(PlayerMobile pm, Mobile t) =>
+        t is KaelinScholar && !KaelinSanctum.IsInside(pm) ? KaelinSanctum.BankGateSpot : t.Location;
+
     private class TrackerArrow : QuestArrow
     {
-        public TrackerArrow(PlayerMobile m, Mobile t) : base(m, t, t.X, t.Y)
+        public TrackerArrow(PlayerMobile m, Mobile t) : base(m, t, ArrowSpot(m, t).X, ArrowSpot(m, t).Y)
         {
         }
 

@@ -23,15 +23,21 @@ namespace Server.Custom.Prologue;
 [SerializationGenerator(0, false)]
 public partial class GuildArtisan : PrologueNpc
 {
+    public const int ModelBody = 1004; // the Crafter model (tools/animforge/models/crafter)
+
     [Constructible(AccessLevel.Developer)]
     public GuildArtisan() : base("Tobias", "the Guild Artisan", 0x190)
     {
+        Body = ModelBody;
         AddItem(new FullApron(0x455));
         AddItem(new Shirt(0x3B2));
         AddItem(new LongPants(0x1BB));
         AddItem(new Boots());
         AddItem(new SmithHammer());
     }
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Body = ModelBody;
 
     protected override void Talk(PlayerMobile pm) => pm.SendGump(new CommissionGump(pm, this));
 
