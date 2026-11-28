@@ -25,7 +25,8 @@ public static class ShardGuide
             "Shamino (Hunter) and Raven (Assassin). Each lends a try-out talisman for 10 minutes.<BR>" +
             "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
             "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
-            "Type <B>[prologue</B> any time to see your current objective."),
+            "The <B>quest tracker</B> panel shows your objective; its <B>Point the way</B> button puts an arrow on the next NPC. " +
+            "Type <B>[tracker</B> to show or hide it, or <B>[prologue</B> to see the objective in chat."),
         new("Classes and skills",
             "Your class is <B>permanent</B>. You choose it at the Talisman Shrine after Kaelin's trial, and you " +
             "receive that class's talisman, bound to you. Only talismans of your class work for you.<BR><BR>" +
@@ -131,7 +132,7 @@ public static class ShardGuide
             "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
             "stay at your keyboard while a looping script runs."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[guide</B> this guide<BR><B>[tracker</B> show or hide the quest tracker<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
             "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +

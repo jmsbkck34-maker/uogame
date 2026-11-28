@@ -215,6 +215,7 @@ public static class ShardClasses
             $"Your {TalismanDefs.Get(kind).Name} is in your backpack. Wear it in your talisman slot; it grows with you.");
         pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
         pm.PlaySound(0x1F7);
+        Prologue.QuestTracker.Refresh(pm);
         return true;
     }
 

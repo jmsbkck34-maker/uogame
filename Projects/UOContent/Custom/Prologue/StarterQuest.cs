@@ -83,6 +83,7 @@ public class StarterQuest : GenericPersistence
                     var s = Get(pm);
                     s.Step = step;
                     s.Kills = 0;
+                    QuestTracker.Refresh(pm);
                     from.SendMessage(0x3F, $"{pm.Name}'s prologue is now at {step}.");
                 }
             });
@@ -151,6 +152,7 @@ public class StarterQuest : GenericPersistence
 
         pm.SendMessage(0x8A5, $"The Stranger's Echo: {Objective(pm)}");
         pm.PlaySound(0x5B6);
+        QuestTracker.Refresh(pm);
     }
 
     // ------------------------------------------------------------------ step actions
@@ -209,9 +211,14 @@ public class StarterQuest : GenericPersistence
                 pm.SendMessage(0x8A5, "You've proven you can hold your own. Kaelin wants you to meet the mentors.");
                 Advance(pm, PrologueStep.Mentors);
             }
-            else if (s.Kills % 2 == 0)
+            else
             {
-                pm.SendMessage(0x8A5, $"The Stranger's Echo: {s.Kills}/{HuntKills} creatures slain.");
+                if (s.Kills % 2 == 0)
+                {
+                    pm.SendMessage(0x8A5, $"The Stranger's Echo: {s.Kills}/{HuntKills} creatures slain.");
+                }
+
+                QuestTracker.Refresh(pm);
             }
         }
     }
@@ -236,6 +243,7 @@ public class StarterQuest : GenericPersistence
             else
             {
                 pm.SendMessage(0x8A5, $"The Stranger's Echo: {MentorCount(s)}/5 mentors met.");
+                QuestTracker.Refresh(pm);
             }
         }
     }
@@ -246,6 +254,7 @@ public class StarterQuest : GenericPersistence
         if (StepOf(pm) == PrologueStep.Trial && pm.Backpack?.FindItemByType<MondainsGemShard>() == null)
         {
             pm.AddToBackpack(new MondainsGemShard());
+            QuestTracker.Refresh(pm);
         }
     }
 
@@ -277,6 +286,7 @@ public class StarterQuest : GenericPersistence
         }
 
         pm.SendMessage(0x8A5, "The Stranger's Echo is complete.");
+        QuestTracker.Refresh(pm);
         pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
         pm.PlaySound(0x5B5);
         return true;
@@ -303,7 +313,8 @@ public class StarterQuest : GenericPersistence
 
         if (StepOf(pm) != PrologueStep.Done)
         {
-            pm.SendMessage(0x8A5, $"The Stranger's Echo: {Objective(pm)} (type [prologue any time to see this)");
+            pm.SendMessage(0x8A5, $"The Stranger's Echo: {Objective(pm)} (type [tracker to show or hide the quest tracker)");
+            Timer.DelayCall(TimeSpan.FromSeconds(2), () => QuestTracker.Refresh(pm));
         }
     }
 
