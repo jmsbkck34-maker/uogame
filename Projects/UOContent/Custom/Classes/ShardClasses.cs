@@ -25,7 +25,10 @@ public static class ShardClasses
     public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 25.0);
 
     /// <summary>Players without a class wear the pre-class body (tools/animforge/models/preclass-human).</summary>
-    public const int PreclassBody = 1040;
+    public const int PreclassBody = 1072;
+
+    // The first pre-class body number clashed with an official gargoyle weapon animation.
+    private const int OldPreclassBody = 1040;
 
     public static bool PreclassLook => ServerConfiguration.GetSetting("shard.classes.preclassBody", true);
 
@@ -48,7 +51,7 @@ public static class ShardClasses
                 pm.Body = PreclassBody;
             }
         }
-        else if (pm.Body == PreclassBody)
+        else if (pm.Body == PreclassBody || pm.Body == OldPreclassBody)
         {
             pm.Body = pm.Race.AliveBody(pm);
         }

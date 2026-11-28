@@ -28,6 +28,8 @@ The art rules (view, sizes, colours, transparency, actions for each kind) are in
 
 ## Body numbers
 
+Only use numbers this table lists as free or reserved for your model. `animforge.py check` refuses the numbers the official client already uses.
+
 | Body | Model folder | Kind | Used for |
 |---|---|---|---|
 | 1000 | gloom-wisp | monster | Test creature (`[add GloomWisp`) |
@@ -39,12 +41,12 @@ The art rules (view, sizes, colours, transparency, actions for each kind) are in
 | 1006 | cleric | monster | Future Cleric mentor |
 | 1010–1012 | (planned) | animal | Shapeshifter forms: moss wolf, bark bear, thorn drake |
 | 1020–1024 | (planned) | monster | Mentors for Archmage, Bulwark, Warlord, Hunter, Assassin |
-| 1030–1037 | (retired: the old vendor "alternate" models) | | Don't reuse |
-| 1040 | preclass-human | people | Player body before choosing a class (live) |
-| 1041 | (planned: lantern-summoner-people) | people | Summoner player body |
-| 1050–1052 | (planned: blacksmith-a, -b, -c) | monster | Britain blacksmith vendors, 3 colour variants |
-| 1053–1055 | (planned: mage-a, -b, -c) | monster | Britain mage vendors, 3 colour variants |
-| 1056–1058 | (planned: tailor-a, -b, -c) | monster | Britain tailor vendors, 3 colour variants |
-| 1059–1061 | (planned: alchemist-a, -b, -c) | monster | Britain alchemist vendors, 3 colour variants |
-| 1062+ | free | | Next free number |
+| 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
+| 1072 | preclass-human | people | Player body before choosing a class (live) |
+| 1073 | (planned: lantern-summoner-people) | people | Summoner player body |
+| 1076–1078 | (planned: blacksmith-a, -b, -c) | monster | Britain blacksmith vendors, 3 colour variants |
+| 1079–1081 | (planned: mage-a, -b, -c) | monster | Britain mage vendors, 3 colour variants |
+| 1082–1084 | (planned: tailor-a, -b, -c) | monster | Britain tailor vendors, 3 colour variants |
+| 1085–1087 | (planned: alchemist-a, -b, -c) | monster | Britain alchemist vendors, 3 colour variants |
+| Free | 1007–1009, 1013–1019, 1025, 1074–1075, 1088–1099 | | Use these for new models |
 | up to 1099 | | | Highest allowed body number |
