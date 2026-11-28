@@ -20,7 +20,7 @@ WHAT'S IN THE PACK
  Healing    Bandage Self (loop), Bandage Pets (loop), Bandage Timer (loop),
             Mage Heal Self (loop)
  Potions    Smart Potion, Drink Heal/Cure/Refresh/Agility/Strength/Night Sight,
-            Buff Up, Throw Explosion Potion
+            Buff Up, Throw Explosion Potion, Potion Maker (loop, window)
  Magic      Recall Home, Gate Home, Forget Home Rune, Wand Last Target, Wand Self,
             Identify With Wand
  Targeting  Attack Nearest Enemy, Pets Kill Nearest Enemy, Pets Guard Me, Set Last Target
