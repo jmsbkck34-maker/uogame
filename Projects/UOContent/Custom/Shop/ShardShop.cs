@@ -247,6 +247,11 @@ public static class ShardShop
         {
             var kind = k;
             var info = TalismanDefs.Get(kind);
+            if (!Server.Custom.Classes.ShardClasses.IsSelectable(info.Talisman))
+            {
+                continue; // Crafter is a profession now
+            }
+
             v.Add(new Variant($"{info.Name} ({TalismanDefs.Get(info.Talisman).Name})", () => new SigilStone(kind, quality)));
         }
 

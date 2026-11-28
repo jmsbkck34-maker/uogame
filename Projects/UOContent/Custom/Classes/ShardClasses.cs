@@ -177,7 +177,7 @@ public static class ShardClasses
         TalismanKind.Warlord => new[]
         {
             SkillName.Swords, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
-            SkillName.MagicResist, SkillName.Lumberjacking, SkillName.ArmsLore
+            SkillName.MagicResist, SkillName.Wrestling, SkillName.ArmsLore
         },
         TalismanKind.Hunter => new[]
         {
@@ -274,6 +274,23 @@ public static class ShardClasses
 
     public static string ClassName(TalismanKind kind) => kind.ToString();
 
+    /// <summary>Crafter became the crafting profession (CraftingProfession); it can't be chosen as a class.</summary>
+    public static bool IsSelectable(TalismanKind kind) => kind != TalismanKind.Crafter;
+
+    public static int SelectableCount
+    {
+        get
+        {
+            var n = 0;
+            foreach (var t in TalismanDefs.Talismans)
+            {
+                n += IsSelectable(t.Kind) ? 1 : 0;
+            }
+
+            return n;
+        }
+    }
+
     /// <summary>Whether this mobile may use a talisman of this kind. Gives the reason when not.</summary>
     public static bool CanUse(Mobile m, TalismanKind kind, out string reason)
     {
@@ -342,6 +359,12 @@ public static class ShardClasses
         if (GetClass(pm) != null)
         {
             pm.SendMessage(0x22, "You have already chosen your class. It can't be changed.");
+            return false;
+        }
+
+        if (!IsSelectable(kind))
+        {
+            pm.SendMessage(0x22, "That isn't a class you can choose.");
             return false;
         }
 
@@ -432,6 +455,15 @@ public static class ShardClasses
     [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
     public static void OnLogin(PlayerMobile pm)
     {
+        // Crafter is now a profession: characters who chose it pick a class again.
+        if (GetClass(pm) is { } old && !IsSelectable(old))
+        {
+            SetClassFlag(pm, null);
+            pm.SendMessage(0x8A5,
+                "Crafting is now a profession every character has (type [profession). Your Crafter class has been " +
+                "cleared: choose a new class at the Talisman Shrine in Kaelin's Sanctum.");
+        }
+
         if (!Enabled || pm.AccessLevel >= AccessLevel.GameMaster || GetClass(pm) != null)
         {
             ApplyLook(pm);

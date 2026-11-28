@@ -68,7 +68,7 @@ public class ClassChoiceGump : DynamicGump
 
     private void BuildList(ref DynamicGumpBuilder b)
     {
-        var classes = TalismanDefs.Talismans;
+        var classes = Array.FindAll(TalismanDefs.Talismans, c => ShardClasses.IsSelectable(c.Kind));
         var rows = (classes.Length + 1) / 2;
         var height = 140 + rows * 62;
         Frame(ref b, 720, height, "Choose Your Class");
@@ -87,7 +87,7 @@ public class ClassChoiceGump : DynamicGump
                 $"<BASEFONT COLOR=#FFD700><BIG>{ShardClasses.ClassName(t.Kind)}</BIG></BASEFONT>");
             b.AddHtml(x + 48, y + 22, 220, 20, $"<BASEFONT COLOR=#AAAAAA>{t.Style}</BASEFONT>");
             b.AddHtml(x + 48, y + 38, 220, 18, $"<BASEFONT COLOR=#88AAFF>{ShardClasses.LookLabel(t.Kind)}</BASEFONT>");
-            b.AddButton(x + 260, y + 8, 4005, 4007, 100 + i);
+            b.AddButton(x + 260, y + 8, 4005, 4007, 100 + (int)t.Kind);
             b.AddHtml(x + 295, y + 10, 50, 20, "<BASEFONT COLOR=#FFFFFF>Look</BASEFONT>");
         }
     }
@@ -218,7 +218,7 @@ public class ClassChoiceGump : DynamicGump
         switch (_page)
         {
             case Page.List:
-                if (id >= 100 && id < 100 + TalismanDefs.Talismans.Length)
+                if (id >= 100 && id < 100 + TalismanDefs.Talismans.Length && ShardClasses.IsSelectable((TalismanKind)(id - 100)))
                 {
                     var kind = (TalismanKind)(id - 100);
                     _pm.SendGump(With(Page.Detail, kind, ShardClasses.Suggested(kind)));

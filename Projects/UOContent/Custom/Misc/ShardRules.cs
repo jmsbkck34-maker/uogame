@@ -12,6 +12,9 @@ namespace Server.Custom.Misc;
 /// </summary>
 public static class ShardRules
 {
+    /// <summary>The shard is Felucca-only, so Young players may recall and gate (stock rules forbid Felucca travel while Young).</summary>
+    public static bool YoungMayTravel => ServerConfiguration.GetSetting("shard.rules.youngMayTravel", true);
+
     public static bool OnePvPCharacterPerIP { get; private set; }
 
     /// <summary>UOR-style PvP: a player's stats count as if their total were this while fighting players (0 = off).</summary>

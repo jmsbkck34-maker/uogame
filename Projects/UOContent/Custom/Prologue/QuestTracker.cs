@@ -99,7 +99,7 @@ public static class QuestTracker
             case PrologueStep.Letter:
                 return Find<GuildArtisan>(pm, _ => true);
             case PrologueStep.Mentors:
-                return Find<ClassMentor>(pm, m => !StarterQuest.MentorVisited(pm, m.Kind));
+                return Find<ClassMentor>(pm, m => ShardClasses.IsSelectable(m.Kind) && !StarterQuest.MentorVisited(pm, m.Kind));
             case PrologueStep.Trial:
                 return pm.Backpack?.FindItemByType<MondainsGemShard>() == null ? Find<KaelinScholar>(pm, _ => true) : null;
             case PrologueStep.Choose:

@@ -53,7 +53,22 @@ public class StarterQuest : GenericPersistence
     public static int RewardGold => ServerConfiguration.GetSetting("shard.prologue.rewardGold", 5000);
     public static bool StartAtCamp => ServerConfiguration.GetSetting("shard.prologue.startAtCamp", true);
 
-    public static int AllMentors => (1 << TalismanDefs.Talismans.Length) - 1;
+    public static int AllMentors
+    {
+        get
+        {
+            var bits = 0;
+            foreach (var t in TalismanDefs.Talismans)
+            {
+                if (ShardClasses.IsSelectable(t.Kind))
+                {
+                    bits |= 1 << (int)t.Kind;
+                }
+            }
+
+            return bits;
+        }
+    }
 
     public static void Configure()
     {
@@ -115,7 +130,7 @@ public class StarterQuest : GenericPersistence
             PrologueStep.Arrive  => "Speak with Kaelin the scholar in his Sanctum (the red gate beside the West Britain Bank).",
             PrologueStep.Letter  => "Give Kaelin's letter to Tobias at the Britain blacksmith (drop it on him; see your world map).",
             PrologueStep.Hunt    => $"Slay creatures in the wilds: {s.Kills}/{HuntKills}.",
-            PrologueStep.Mentors => $"Speak with the class mentors around Britain ({MentorCount(s)}/{TalismanDefs.Talismans.Length}; see your world map).",
+            PrologueStep.Mentors => $"Speak with the class mentors around Britain ({MentorCount(s)}/{ShardClasses.SelectableCount}; see your world map).",
             PrologueStep.Trial   => "Away from town, use the shard of Mondain's Gem and slay the Gem-Twisted Chieftain.",
             PrologueStep.Choose  => ShardClasses.GetClass(pm) == null
                 ? "Choose your class at the Talisman Shrine (the red crystal beside Kaelin), then speak with Kaelin."
@@ -129,7 +144,7 @@ public class StarterQuest : GenericPersistence
         var n = 0;
         for (var i = 0; i < TalismanDefs.Talismans.Length; i++)
         {
-            if ((s.Mentors & (1 << i)) != 0)
+            if ((s.Mentors & AllMentors & (1 << i)) != 0)
             {
                 n++;
             }
@@ -145,7 +160,7 @@ public class StarterQuest : GenericPersistence
         s.Kills = 0;
 
         // Mentors visited early count, so skip ahead if all of them are done.
-        if (step == PrologueStep.Mentors && s.Mentors == AllMentors)
+        if (step == PrologueStep.Mentors && (s.Mentors & AllMentors) == AllMentors)
         {
             s.Step = PrologueStep.Trial;
         }
@@ -226,6 +241,11 @@ public class StarterQuest : GenericPersistence
 
     public static void VisitMentor(PlayerMobile pm, TalismanKind kind)
     {
+        if (!ShardClasses.IsSelectable(kind))
+        {
+            return;
+        }
+
         var s = Get(pm);
         var bit = 1 << (int)kind;
         if ((s.Mentors & bit) != 0)
@@ -236,14 +256,14 @@ public class StarterQuest : GenericPersistence
         s.Mentors |= bit;
         if (s.Step == PrologueStep.Mentors)
         {
-            if (s.Mentors == AllMentors)
+            if ((s.Mentors & AllMentors) == AllMentors)
             {
                 pm.SendMessage(0x8A5, "You've met every mentor. Return to Kaelin.");
                 Advance(pm, PrologueStep.Trial);
             }
             else
             {
-                pm.SendMessage(0x8A5, $"The Stranger's Echo: {MentorCount(s)}/{TalismanDefs.Talismans.Length} mentors met.");
+                pm.SendMessage(0x8A5, $"The Stranger's Echo: {MentorCount(s)}/{ShardClasses.SelectableCount} mentors met.");
                 QuestTracker.Refresh(pm);
             }
         }

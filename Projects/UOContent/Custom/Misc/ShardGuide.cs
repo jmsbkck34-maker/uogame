@@ -23,7 +23,7 @@ public static class ShardGuide
             "2. Slay 10 creatures in the wilds.<BR>" +
             "3. Speak with the <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
             "Shamino (Hunter), Raven (Assassin), Sister Ellara (Cleric), Iolo (Bard), Wyll (Beastmaster), " +
-            "Morwen (Summoner), Hilde (Crafter) and Thessaly (Shapeshifter). " +
+            "Morwen (Summoner) and Thessaly (Shapeshifter). Hilde at the Tinker guild teaches the crafting profession. " +
             "Each lends a try-out talisman for 10 minutes.<BR>" +
             "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
             "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
@@ -41,10 +41,11 @@ public static class ShardGuide
             "receive that class's talisman, bound to you. Only talismans of your class work for you.<BR><BR>" +
             "Each class suggests seven starting skills. Swap any of them before you confirm. They start at 25 and you " +
             "train them from there.<BR><BR>" +
-            "<B>Trades:</B> Alchemy, Blacksmithy, Bowcraft, Carpentry, Cooking, Inscription, Tailoring, Tinkering and " +
-            "Cartography don't count toward your 700 skill cap. You never need them: <B>Tobias, the Guild Artisan</B> " +
-            "makes any weapon, armor, shield or clothing a master crafter could, exceptional, in the material you pick, " +
-            "in about a minute. He also repairs gear."),
+            "<B>Skills:</B> combat skills share the 700 cap; crafting and gathering skills (the 9 trades plus Mining, " +
+            "Lumberjacking and Fishing) have their own 300 cap. Type <B>[myskills</B> for the shard's skill window.<BR><BR>" +
+            "<B>Crafting profession:</B> everyone has it, whatever their class. It levels from crafting and gathering and " +
+            "unlocks perks (<B>[profession</B>). You never need it: <B>Tobias, the Guild Artisan</B> makes any weapon, armor, " +
+            "shield or clothing a master crafter could, exceptional, in about a minute. He also repairs gear."),
         new("Getting started",
             "Welcome! This shard plays by <B>Publish 16</B> rules in <B>Felucca</B>, with factions, champion " +
             "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
@@ -142,7 +143,7 @@ public static class ShardGuide
             "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
             "stay at your keyboard while a looping script runs."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[tracker</B> show or hide the quest tracker<BR><B>[classlook</B> switch between your class look and showing your gear<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[guide</B> this guide<BR><B>[tracker</B> show or hide the quest tracker<BR><B>[myskills</B> combat and profession skills<BR><B>[profession</B> your crafting profession<BR><B>[quest</B> your quest objective<BR><B>[classlook</B> switch between your class look and showing your gear<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
             "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +

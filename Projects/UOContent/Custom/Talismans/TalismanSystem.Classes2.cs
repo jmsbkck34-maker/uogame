@@ -69,84 +69,19 @@ public static partial class TalismanSystem
         return 0;
     }
 
-    // ------------------------------------------------------------------ Crafter
+    // ------------------------------------------------------------------ crafting (now a profession, not a class)
 
-    /// <summary>Extra exceptional chance (CraftItem).</summary>
-    public static double CraftExceptionalBonus(Mobile from) =>
-        GetActive(from) is { Kind: TalismanKind.Crafter } t ? 0.02 * t.TalismanLevel : 0;
+    /// <summary>Extra exceptional chance (CraftItem): the crafting profession.</summary>
+    public static double CraftExceptionalBonus(Mobile from) => Classes.CraftingProfession.ExceptionalBonus(from);
 
-    /// <summary>After an item is crafted (CraftItem.CompleteCraft): experience and Masterwork.</summary>
-    public static void OnCrafted(Mobile from, Item item, int quality)
-    {
-        if (from is not PlayerMobile pm || GetActive(pm) is not { Kind: TalismanKind.Crafter } t || item == null)
-        {
-            return;
-        }
+    /// <summary>After an item is crafted (CraftItem.CompleteCraft): the crafting profession.</summary>
+    public static void OnCrafted(Mobile from, Item item, int quality) => Classes.CraftingProfession.OnCrafted(from, item, quality);
 
-        GiveExperience(pm, t, quality >= 2 ? 120 : 60);
+    /// <summary>Harvested resources (HarvestSystem): the crafting profession.</summary>
+    public static int ApplyHarvest(Mobile from, int amount) => Classes.CraftingProfession.ApplyHarvest(from, amount);
 
-        if (quality < 2 || t.ActiveSigil(SigilKind.Masterwork) is not { } mw || Utility.Random(100) >= 10 + 2 * mw.Level)
-        {
-            return;
-        }
-
-        var tier = 1 + mw.Level / 5; // 1 at levels 1-4, 4 at level 15
-        switch (item)
-        {
-            case BaseWeapon w:
-                w.DamageLevel = (WeaponDamageLevel)Math.Min(4, tier); // Ruin .. Power
-                w.Identified = true;
-                break;
-            case BaseArmor a:
-                a.ProtectionLevel = (ArmorProtectionLevel)Math.Min(4, tier); // Defense .. Fortification
-                a.Identified = true;
-                break;
-            default:
-                return;
-        }
-
-        t.AddSigilUse(pm, mw);
-        pm.SendMessage(0x973, "Masterwork! Your craft comes out touched with magic.");
-        pm.PlaySound(0x1F5);
-    }
-
-    /// <summary>Harvested resources (HarvestSystem): experience, Bountiful Harvest and Gem Sense.</summary>
-    public static int ApplyHarvest(Mobile from, int amount)
-    {
-        if (from is not PlayerMobile pm || GetActive(pm) is not { Kind: TalismanKind.Crafter } t)
-        {
-            return amount;
-        }
-
-        GiveExperience(pm, t, 30);
-
-        if (t.ActiveSigil(SigilKind.GemSense) is { } gs && Proc(pm, t, SigilKind.GemSense, 4 + gs.Level / 2, 2, out _))
-        {
-            pm.AddToBackpack(Loot.RandomGem());
-            pm.SendMessage(0x973, "You spot a gem among the rubble.");
-        }
-
-        if (t.ActiveSigil(SigilKind.BountifulHarvest) is { } bh && Proc(pm, t, SigilKind.BountifulHarvest, 15 + bh.Level, 1, out _))
-        {
-            pm.SendMessage(0x973, "A bountiful harvest!");
-            return amount * 2;
-        }
-
-        return amount;
-    }
-
-    /// <summary>Salvage: a Crafter's kills can leave ingots or leather (TalismanSystem.OnCreatureDeath).</summary>
-    private static void Salvage(PlayerMobile top, BaseCreature bc)
-    {
-        if (GetActive(top) is not { Kind: TalismanKind.Crafter } t || bc.Corpse is not { Deleted: false } corpse ||
-            t.ActiveSigil(SigilKind.Salvage) is not { } s || !Proc(top, t, SigilKind.Salvage, 15 + 2 * s.Level, 0, out var lvl))
-        {
-            return;
-        }
-
-        var amount = Utility.RandomMinMax(2, 4) + lvl / 3;
-        corpse.DropItem(Utility.RandomBool() ? new IronIngot(amount) : new Leather(amount));
-    }
+    /// <summary>Salvage (TalismanSystem.OnCreatureDeath): the crafting profession.</summary>
+    private static void Salvage(PlayerMobile top, BaseCreature bc) => Classes.CraftingProfession.OnCreatureDeath(bc, top);
 
     // ------------------------------------------------------------------ Shapeshifter
 

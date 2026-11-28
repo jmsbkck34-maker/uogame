@@ -48,7 +48,7 @@ public class GateTravelSpell : MagerySpell, IRecallSpell
         {
             failureMessage.SendMessageTo(Caster);
         }
-        else if (map == Map.Felucca && Caster is PlayerMobile mobile && mobile.Young)
+        else if (map == Map.Felucca && !Server.Custom.Misc.ShardRules.YoungMayTravel && Caster is PlayerMobile mobile && mobile.Young)
         {
             mobile.SendLocalizedMessage(1049543); // You decide against traveling to Felucca while you are still young.
         }

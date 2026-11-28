@@ -4794,14 +4794,14 @@ namespace Server.Mobiles
                 return TeachResult.SkillNotRaisable;
             }
 
-            var freePoints = Server.Custom.Classes.Trades.FreePoints(m, theirSkill); // Shard: trades are exempt
+            var freePoints = Server.Custom.Classes.Trades.FreePoints(m, theirSkill); // Shard: per-pool cap (combat / profession)
             var freeablePoints = 0;
 
             for (var i = 0; freePoints + freeablePoints < pointsToLearn && i < m.Skills.Length; ++i)
             {
                 var sk = m.Skills[i];
 
-                if (sk == theirSkill || sk.Lock != SkillLock.Down || Server.Custom.Classes.Trades.IsTrade(sk))
+                if (sk == theirSkill || sk.Lock != SkillLock.Down || !Server.Custom.Classes.Trades.SamePool(sk, theirSkill))
                 {
                     continue;
                 }
@@ -4828,7 +4828,7 @@ namespace Server.Mobiles
                 {
                     var sk = m.Skills[i];
 
-                    if (sk == theirSkill || sk.Lock != SkillLock.Down || Server.Custom.Classes.Trades.IsTrade(sk))
+                    if (sk == theirSkill || sk.Lock != SkillLock.Down || !Server.Custom.Classes.Trades.SamePool(sk, theirSkill))
                     {
                         continue;
                     }
@@ -4846,8 +4846,7 @@ namespace Server.Mobiles
                 }
 
                 if (baseToSet > theirSkill.CapFixedPoint ||
-                    !Server.Custom.Classes.Trades.IsTrade(theirSkill) &&
-                    Server.Custom.Classes.Trades.CountedTotal(m.Skills) - theirSkill.BaseFixedPoint + baseToSet > m.Skills.Cap)
+                    Server.Custom.Classes.Trades.FreePoints(m, theirSkill) + theirSkill.BaseFixedPoint < baseToSet)
                 {
                     return TeachResult.NotEnoughFreePoints;
                 }

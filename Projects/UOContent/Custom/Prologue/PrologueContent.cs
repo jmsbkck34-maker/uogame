@@ -159,6 +159,9 @@ public static class PrologueCamp
                 case GuildArtisan:
                     Pin(m.Location, "Tobias - Guild Artisan (commissions)", "yellow");
                     break;
+                case ClassMentor { Kind: TalismanKind.Crafter } cm:
+                    Pin(m.Location, $"{cm.Name} - crafting profession", "yellow");
+                    break;
                 case ClassMentor cm:
                     Pin(m.Location, $"{cm.Name} - {cm.Kind} mentor", "purple");
                     break;
@@ -283,8 +286,9 @@ public class KaelinGump : DynamicGump
                 return "You've done well. The class mentors have come to Britain, each a keeper of a sliver of the Gem: " +
                        "Mariah at the Mage guild (Archmage), Dupre at the Armorer (Bulwark), Geoffrey at the Weaponsmith (Warlord), " +
                        "Shamino at the Bowyer (Hunter), Raven at the Alchemist (Assassin), Sister Ellara at the Healer (Cleric), " +
-                       "Iolo at the Bard guild (Bard), Wyll at the north stables (Beastmaster), Morwen at the east mage shop (Summoner), " +
-                       "Hilde at the Tinker guild (Crafter) and Thessaly at the west stables (Shapeshifter). They're all pinned on your world map. " +
+                       "Iolo at the Bard guild (Bard), Wyll at the north stables (Beastmaster), Morwen at the east mage shop (Summoner) " +
+                       "and Thessaly at the west stables (Shapeshifter). They're all pinned on your world map. " +
+                       "(Hilde at the Tinker guild teaches the crafting profession, which everyone has whatever their class.) " +
                        "Speak with each of them. They'll each lend you a sliver to try for a few minutes. " +
                        "Choose with care: the sliver you finally bind will be yours forever.";
             case PrologueStep.Trial:
@@ -460,6 +464,13 @@ public partial class ClassMentor : PrologueNpc
 
     protected override void Talk(PlayerMobile pm)
     {
+        if (!ShardClasses.IsSelectable(_kind))
+        {
+            SayTo(pm, "Every Shardwalker can learn a craft. Here's how far you've come.");
+            pm.SendGump(new ProfessionGump(pm));
+            return;
+        }
+
         StarterQuest.VisitMentor(pm, _kind);
         pm.SendGump(new MentorGump(pm, this));
     }

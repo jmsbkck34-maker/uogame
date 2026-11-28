@@ -50,7 +50,11 @@ public partial class SigilStone : Item
         }
         else
         {
-            kind = TalismanDefs.Sigils.RandomElement().Kind;
+            do
+            {
+                kind = TalismanDefs.Sigils.RandomElement().Kind;
+            }
+            while (!Server.Custom.Classes.ShardClasses.IsSelectable(TalismanDefs.Get(kind).Talisman));
         }
 
         return new SigilStone(kind, quality);
