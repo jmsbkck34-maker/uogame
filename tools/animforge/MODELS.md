@@ -64,7 +64,12 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1097 | summoner-player-male | people | Male Summoner player body |
 | 1098 | bulwark-player-female | people | Female Bulwark player body |
 | 1099 | warlord-player-female | people | Female Warlord player body |
-| Free | 1007–1009, 1013–1019, 1025, 1193–1238 | | Use these for new models |
+| 1193 | hunter-player-male | people | Male Hunter player body |
+| 1194 | assassin-player-female | people | Female Assassin player body |
+| 1195 | bard-player-female | people | Female Bard player body |
+| 1196 | beastmaster-player-female | people | Female Beastmaster player body |
+| 1197 | shapeshifter-player-male | people | Male Shapeshifter player body |
+| Free | 1007–1009, 1013–1019, 1025, 1198–1238 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |
@@ -96,5 +101,5 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1184–1186 | warriorguildmaster-a, warriorguildmaster-b, warriorguildmaster-c | monster | Warrior Guildmaster, 3 colour variants |
 | 1187–1189 | minerguildmaster-a, minerguildmaster-b, minerguildmaster-c | monster | Miner Guildmaster, 3 colour variants |
 | 1190–1192 | thiefguildmaster-a, thiefguildmaster-b, thiefguildmaster-c | monster | Thief Guildmaster, 3 colour variants |
-| 1193–1238 | free | | Available for future art |
+| 1198–1238 | free | | Available for future art |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |
