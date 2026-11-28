@@ -705,6 +705,9 @@ namespace Server.Mobiles
             }
 
             CheckTokuno();
+
+            // Shard: town vendors in the shard's own art.
+            Server.Custom.Misc.VendorModels.Apply(this);
         }
 
         public virtual bool CheckTokuno()
