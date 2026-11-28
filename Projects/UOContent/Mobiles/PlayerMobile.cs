@@ -2754,7 +2754,12 @@ namespace Server.Mobiles
                 damageBonus -= Server.Custom.Talismans.TalismanSystem.IncomingDamageReduction(this, from, amount);
             }
 
-            base.Damage((int)(amount * damageBonus), from, informMount);
+            var finalDamage = (int)(amount * damageBonus);
+
+            // Shard custom: Bulwark talisman caps one creature hit (weapons, breath, spells, specials) at a share of max hits.
+            finalDamage = Server.Custom.Talismans.TalismanSystem.CapIncomingHit(this, from, finalDamage);
+
+            base.Damage(finalDamage, from, informMount);
 
             // Shard custom: Ascendant talisman defensive sigils
             Server.Custom.Talismans.TalismanSystem.OnPlayerDamaged(this, from, amount);

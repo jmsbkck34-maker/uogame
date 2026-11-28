@@ -66,6 +66,9 @@ public partial class BaseShield : BaseArmor
 
             owner.FixedEffect(0x37B9, 10, 16);
 
+            // Shard custom: Bulwark talisman riposte.
+            Server.Custom.Talismans.TalismanSystem.OnParry(owner, weapon.Parent as Mobile);
+
             if (Utility.Random(100) < 25) // 25% chance to lower durability
             {
                 TryLowerDurability(Utility.Random(2));

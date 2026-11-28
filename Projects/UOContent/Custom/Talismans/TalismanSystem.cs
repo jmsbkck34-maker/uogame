@@ -34,6 +34,26 @@ public static class TalismanSystem
     private static readonly Dictionary<Mobile, Dictionary<SigilKind, DateTime>> _buffs = new();
     private static readonly Dictionary<Mobile, (Mobile Hunter, DateTime Until)> _marked = new();
     private static readonly Dictionary<Mobile, PlayerMobile> _shotBy = new();
+    private static readonly Dictionary<Mobile, DateTime> _riposte = new();
+
+    private const int RipostePercentPerLevel = 1;
+    private static readonly TimeSpan RiposteWindow = TimeSpan.FromSeconds(6);
+
+    /// <summary>
+    /// Called when a player parries a weapon blow (BaseShield.OnHit / BaseWeapon.AbsorbDamageAOS).
+    /// A Bulwark wearer's next melee hit within a few seconds deals extra damage.
+    /// </summary>
+    public static void OnParry(Mobile defender, Mobile attacker)
+    {
+        var t = GetActive(defender);
+        attacker ??= defender.Combatant as Mobile;
+        if (t == null || t.Kind != TalismanKind.Bulwark || !IsHostileCreature(attacker))
+        {
+            return;
+        }
+
+        _riposte[defender] = Core.Now + RiposteWindow;
+    }
 
     public static void Initialize()
     {
@@ -186,6 +206,18 @@ public static class TalismanSystem
 
     // ------------------------------------------------------------------ weapons
 
+    /// <summary>Hunter: relative hit chance bonus with bows and crossbows, +2% per level (+20% at level 10).</summary>
+    public static double HitChanceBonus(Mobile attacker, Mobile defender, BaseWeapon weapon)
+    {
+        var t = GetActive(attacker);
+        if (t == null || t.Kind != TalismanKind.Hunter || !IsHostileCreature(defender) || !MatchesStyle(t.Kind, weapon))
+        {
+            return 0;
+        }
+
+        return 0.02 * t.TalismanLevel;
+    }
+
     /// <summary>Extra damage percent for a weapon hit (BaseWeapon.OnHit).</summary>
     public static int WeaponDamageBonus(Mobile attacker, Mobile defender, BaseWeapon weapon)
     {
@@ -200,10 +232,17 @@ public static class TalismanSystem
         var bonus = t.Kind switch
         {
             TalismanKind.Warlord => 4 * t.TalismanLevel,
-            TalismanKind.Hunter  => 4 * t.TalismanLevel,
+            TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Shadow  => 5 * t.TalismanLevel,
             _                    => 0
         };
+
+        // Bulwark riposte: the next melee hit after a parry deals +1% per talisman level (+10% at level 10).
+        if (t.Kind == TalismanKind.Bulwark && _riposte.Remove(pm, out var until) && Core.Now < until)
+        {
+            bonus += RipostePercentPerLevel * t.TalismanLevel;
+            defender.FixedEffect(0x37B9, 10, 8, 0x8A5, 0);
+        }
 
         if (t.Kind == TalismanKind.Hunter && t.ActiveSigil(SigilKind.MarkedPrey) is { } mark &&
             _marked.TryGetValue(defender, out var m) && m.Hunter == pm && Core.Now < m.Until)
@@ -366,7 +405,7 @@ public static class TalismanSystem
         }
 
         var pm = (PlayerMobile)caster;
-        damage *= 1 + 0.04 * t.TalismanLevel;
+        damage *= 1 + 0.02 * t.TalismanLevel;
 
         var over = t.ActiveSigil(SigilKind.Overcharge);
         if (over != null && Proc(pm, t, SigilKind.Overcharge, 100, Math.Max(8, 35 - 1.5 * over.Level), out var lvl))
@@ -439,6 +478,33 @@ public static class TalismanSystem
 
     // ------------------------------------------------------------------ damage taken
 
+    /// <summary>
+    /// Bulwark: no single creature hit (weapon, breath, spell or special ability) can take more than a
+    /// share of the wearer's max hits. The share falls 7% per talisman level: 93% at level 1, 30% at level 10.
+    /// </summary>
+    public static int CapIncomingHit(PlayerMobile pm, Mobile from, int damage)
+    {
+        if (damage <= 0 || from == null || from == pm)
+        {
+            return damage;
+        }
+
+        var t = GetActive(pm);
+        if (t == null || t.Kind != TalismanKind.Bulwark || !IsHostileCreature(from))
+        {
+            return damage;
+        }
+
+        var cap = Math.Max(1, pm.HitsMax * (100 - 7 * t.TalismanLevel) / 100);
+        if (damage > cap)
+        {
+            pm.FixedEffect(0x37C4, 10, 12, 0x8A5, 0);
+            return cap;
+        }
+
+        return damage;
+    }
+
     /// <summary>Fraction of incoming damage removed (PlayerMobile.Damage).</summary>
     public static double IncomingDamageReduction(PlayerMobile pm, Mobile from, int amount)
     {
@@ -460,6 +526,11 @@ public static class TalismanSystem
         if (t.Kind == TalismanKind.Bulwark)
         {
             reduction += 0.03 * t.TalismanLevel;
+        }
+        else if (t.Kind == TalismanKind.Warlord)
+        {
+            // Trade-off for its damage: +1% damage taken from creatures per level (+10% at level 10).
+            reduction -= 0.01 * t.TalismanLevel;
         }
         else if (t.Kind == TalismanKind.Shadow && Proc(pm, t, SigilKind.Evasion, 20, 8, out lvl))
         {

@@ -1332,6 +1332,9 @@ public abstract partial class BaseWeapon
 
         chance = ModifyHitChance(attacker, defender, chance);
 
+        // Shard custom: Ascendant talisman accuracy (Hunter)
+        chance *= 1.0 + Server.Custom.Talismans.TalismanSystem.HitChanceBonus(attacker, defender, this);
+
         if (Core.AOS && chance < 0.02)
         {
             chance = 0.02;
@@ -1585,6 +1588,9 @@ public abstract partial class BaseWeapon
             {
                 defender.FixedEffect(0x37B9, 10, 16);
                 damage = 0;
+
+                // Shard custom: Bulwark talisman riposte.
+                Server.Custom.Talismans.TalismanSystem.OnParry(defender, attacker);
 
                 // Successful block removes the Honorable Execution penalty.
                 HonorableExecution.RemovePenalty(defender);
