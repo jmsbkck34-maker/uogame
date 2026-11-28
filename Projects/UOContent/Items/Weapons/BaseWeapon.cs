@@ -2749,6 +2749,13 @@ public abstract partial class BaseWeapon
         from.Animate(action, frames, 1, true, false, 0);
     }
 
+    private sealed class PreclassSwingState
+    {
+        public int LastAction = -1;
+    }
+
+    private static readonly ConditionalWeakTable<Mobile, PreclassSwingState> PreclassSwings = new();
+
     public virtual void PlaySwingAnimation(Mobile from)
     {
         int action;
@@ -2787,6 +2794,26 @@ public abstract partial class BaseWeapon
                     if (!from.Mounted)
                     {
                         action = (int)Animation;
+                        if (from.Player && (int)from.Body == global::Server.Custom.Classes.ShardClasses.PreclassBody &&
+                            Animation is WeaponAnimation.Slash1H or WeaponAnimation.Pierce1H or WeaponAnimation.Bash1H)
+                        {
+                            var swings = PreclassSwings.GetValue(from, static _ => new PreclassSwingState());
+                            int last = swings.LastAction;
+                            if (last < 0)
+                            {
+                                action = 9 + Utility.Random(3);
+                            }
+                            else
+                            {
+                                action = 9 + Utility.Random(2);
+                                if (action >= last)
+                                {
+                                    action++;
+                                }
+                            }
+
+                            swings.LastAction = action;
+                        }
                     }
                     else
                     {

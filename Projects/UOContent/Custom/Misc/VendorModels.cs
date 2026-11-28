@@ -27,6 +27,13 @@ public static class VendorModels
 
     private static readonly HashSet<int> _allBodies = new();
 
+    // Blacksmiths hammer now and then while idle (monster action 7, "misc1", 8 frames).
+    private static readonly int[] _hammerBodies = { 1076, 1077, 1078 };
+    private const int HammerAction = 7;
+    private const int HammerFrames = 8;
+    private static readonly HashSet<BaseVendor> _smiths = new();
+    private static Timer _idleTimer;
+
     static VendorModels()
     {
         foreach (var bodies in _bodies.Values)
@@ -56,10 +63,34 @@ public static class VendorModels
 
         if (Array.IndexOf(bodies, (int)vendor.Body) >= 0)
         {
+            Track(vendor);
             return; // already has its variant
         }
 
         vendor.Body = bodies[Utility.Random(bodies.Length)];
         vendor.Hue = 0; // a hue would tint the whole drawn model, skin and clothes alike
+        Track(vendor);
+    }
+
+    /// <summary>Starts the idle animations (called from BaseVendor.CheckMorph via Apply).</summary>
+    private static void Track(BaseVendor vendor)
+    {
+        if (Array.IndexOf(_hammerBodies, (int)vendor.Body) >= 0)
+        {
+            _smiths.Add(vendor);
+            _idleTimer ??= Timer.DelayCall(TimeSpan.FromSeconds(4), TimeSpan.FromSeconds(4), IdleTick);
+        }
+    }
+
+    private static void IdleTick()
+    {
+        _smiths.RemoveWhere(v => v.Deleted || Array.IndexOf(_hammerBodies, (int)v.Body) < 0);
+        foreach (var v in _smiths)
+        {
+            if (v.Alive && v.Combatant == null && v.Map != null && v.Map != Map.Internal && Utility.RandomDouble() < 0.4)
+            {
+                v.Animate(HammerAction, HammerFrames, 1, true, false, 0);
+            }
+        }
     }
 }
