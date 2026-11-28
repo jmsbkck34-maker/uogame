@@ -49,4 +49,5 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, 3 colour variants (live) |
 | 1085–1087 | alchemist-a, -b, -c | monster | Alchemist vendors, 3 colour variants (live) |
 | Free | 1007–1009, 1013–1019, 1025, 1074–1075, 1088–1099 | | Use these for new models |
-| up to 1099 | | | Highest allowed body number |
+| 1100–1238 | free | | Block for the remaining town vendors (3 colour variants each, in order: -a, -b, -c) |
+| up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |

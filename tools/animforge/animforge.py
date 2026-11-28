@@ -36,7 +36,7 @@ from PIL import Image
 import animmul as am
 
 FIRST_SHARD_BODY = 1000
-LAST_SHARD_BODY = 1099  # the client caches bodies below 2048
+LAST_SHARD_BODY = 1238  # 1100-1238 is the next free block in the client tables; the client caches bodies below 2048
 # Bodies in this range that the official client already uses (mobtypes.txt / Bodyconv.def: gargoyle
 # weapons, armor and wings). A shard model on one of these draws as the wrong art.
 TAKEN_BODIES = {1026, 1027, 1028, 1029, 1030} | set(range(1032, 1052)) | set(range(1053, 1059)) | set(range(1062, 1072))
