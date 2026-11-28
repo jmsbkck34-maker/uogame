@@ -133,6 +133,9 @@ public partial class AscendantTalisman : Item
 
     public SigilState FindSigil(SigilKind kind) => GetSigils().Find(s => s.Kind == kind);
 
+    /// <summary>Adds a sigil directly (staff tools). Call <see cref="SaveSigils"/> afterwards.</summary>
+    public void AddSigilState(SigilState s) => GetSigils().Add(s);
+
     /// <summary>The active sigil of a kind, or null.</summary>
     public SigilState ActiveSigil(SigilKind kind)
     {
