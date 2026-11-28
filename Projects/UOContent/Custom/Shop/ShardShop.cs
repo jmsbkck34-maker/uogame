@@ -124,11 +124,11 @@ public static class ShardShop
                 () => new AscendantTalisman(), TalismanVariants),
             new("talismanCodex", "Talismans", "Talisman Codex", "Holds up to 5 talismans in the talisman slot", 100_000,
                 () => new TalismanCodex()),
-            new("sigilFaint", "Talismans", "Faint sigil stone", "Unlocks a sigil, or raises its cap by 1 (to 5)", 100_000,
+            new("sigilFaint", "Talismans", "Faint sigil stone", "Unlocks a sigil (it levels to 15 with use), or +1 level to one you have", 100_000,
                 () => new SigilStone(), () => SigilVariants(SigilQuality.Faint)),
-            new("sigilBright", "Talismans", "Bright sigil stone", "Raises a sigil's cap by 2 (to 10)", 500_000,
+            new("sigilBright", "Talismans", "Bright sigil stone", "Unlocks a sigil, or +2 levels to one you have", 500_000,
                 () => new SigilStone(), () => SigilVariants(SigilQuality.Bright)),
-            new("sigilRadiant", "Talismans", "Radiant sigil stone", "Raises a capped sigil from 10 up to 15", 2_000_000,
+            new("sigilRadiant", "Talismans", "Radiant sigil stone", "Unlocks a sigil, or +3 levels to one you have", 2_000_000,
                 () => new SigilStone(), () => SigilVariants(SigilQuality.Radiant)),
         };
 

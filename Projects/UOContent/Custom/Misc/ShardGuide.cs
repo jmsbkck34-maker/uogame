@@ -73,8 +73,9 @@ public static class ShardGuide
             "per hit to refill all of your weapon's poison charges.<BR><BR>" +
             "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event " +
             "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
-            "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +
-            "the cap to 5, bright to 10, radiant to 15. Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
+            "(slots open at levels 1, 3, 6 and 9). One stone unlocks a sigil for good; it then levels as it triggers, all the " +
+            "way to level 15. A stone for a sigil you already have adds levels at once: faint +1, bright +2, radiant +3. " +
+            "Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
             "<B>Talisman Codex:</B> characters from before classes may still have one. It only runs talismans of your class.<BR><BR>" +
             "<B>[talisman</B> opens your codex or talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
             "Razor hotkeys). Talismans never work against players, and fighting a player makes them attune again."),

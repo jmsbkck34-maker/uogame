@@ -80,13 +80,13 @@ public class TalismanGump : DynamicGump
             var s = sigils[i];
             var color = s.Active ? "#00FF00" : "#888888";
             var progress = s.Level >= s.Cap
-                ? (s.Cap >= TalismanDefs.MaxSigilLevel ? "max" : "capped: apply another sigil to raise the cap")
+                ? "max"
                 : $"{s.Uses}/{TalismanDefs.SigilUsesToNext(s.Level)} uses";
 
             builder.AddButton(25, y, s.Active ? 2154 : 2151, s.Active ? 2151 : 2154, 100 + i);
             builder.AddHtml(60, y, 420, 22,
                 $"<BASEFONT COLOR={color}><BIG>{s.Info.Name}</BIG></BASEFONT>" +
-                $"<BASEFONT COLOR=#FFFFFF>  level {s.Level} / cap {s.Cap}  ({progress})</BASEFONT>");
+                $"<BASEFONT COLOR=#FFFFFF>  level {s.Level} / {TalismanDefs.MaxSigilLevel}  ({progress})</BASEFONT>");
             builder.AddHtml(60, y + 24, 520, 22, $"<BASEFONT COLOR=#CCCCCC>{s.Info.Description}</BASEFONT>");
 
             if (s.Info.Active && s.Active)

@@ -122,8 +122,8 @@ public partial class SigilStone : Item
 
             var state = talisman.FindSigil(_stone.Sigil);
             from.SendMessage(0x8A5,
-                $"The sigil sinks into your talisman. {state.Info.Name}: level {state.Level}, cap {state.Cap}" +
-                (state.Active ? "." : " (inactive: turn it on in the talisman's window)."));
+                $"The sigil sinks into your talisman. {state.Info.Name}: level {state.Level} of {TalismanDefs.MaxSigilLevel}" +
+                (state.Active ? ". It grows stronger each time it triggers." : " (inactive: turn it on in the talisman's window)."));
             from.PlaySound(0x1F5);
             _stone.Delete();
         }

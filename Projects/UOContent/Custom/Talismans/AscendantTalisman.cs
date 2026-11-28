@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using ModernUO.Serialization;
@@ -110,7 +110,7 @@ public partial class AscendantTalisman : Item
                     Kind = (SigilKind)kind,
                     Level = int.Parse(p[1]),
                     Uses = int.Parse(p[2]),
-                    Cap = int.Parse(p[3]),
+                    Cap = TalismanDefs.MaxSigilLevel, // caps were removed: every unlocked sigil can reach the top
                     Active = p[4] == "1"
                 });
             }
@@ -160,7 +160,11 @@ public partial class AscendantTalisman : Item
         }
     }
 
-    /// <summary>Applies a sigil stone. Returns an error message, or null on success.</summary>
+    /// <summary>
+    /// Applies a sigil stone. One stone of any quality unlocks a sigil, which then levels from use all the
+    /// way to the top level. A stone for a sigil already unlocked adds levels at once: faint +1, bright +2,
+    /// radiant +3. Returns an error message, or null on success.
+    /// </summary>
     public string ApplySigil(SigilKind kind, SigilQuality quality)
     {
         if (this is Server.Custom.Prologue.TrialTalisman)
@@ -174,54 +178,30 @@ public partial class AscendantTalisman : Item
         }
 
         var s = FindSigil(kind);
-        var cap = s?.Cap ?? 0;
-        int newCap;
-
-        switch (quality)
-        {
-            case SigilQuality.Faint:
-                if (cap >= 5)
-                {
-                    return "A faint sigil can't raise this sigil past level 5. Use a bright sigil.";
-                }
-
-                newCap = cap + 1;
-                break;
-            case SigilQuality.Bright:
-                if (cap >= 10)
-                {
-                    return "A bright sigil can't raise this sigil past level 10. Use a radiant sigil.";
-                }
-
-                newCap = Math.Min(10, cap + 2);
-                break;
-            default:
-                if (cap < 10)
-                {
-                    return "A radiant sigil only works on a sigil already capped at level 10 or more.";
-                }
-
-                if (cap >= TalismanDefs.MaxSigilLevel)
-                {
-                    return "That sigil is already at its highest cap.";
-                }
-
-                newCap = cap + 1;
-                break;
-        }
-
         if (s == null)
         {
-            s = new SigilState { Kind = kind, Level = 1, Cap = newCap };
+            s = new SigilState { Kind = kind, Level = 1, Cap = TalismanDefs.MaxSigilLevel };
             s.Active = ActiveCount < TalismanDefs.OpenSlots(_talismanLevel);
             GetSigils().Add(s);
-        }
-        else
-        {
-            s.Cap = newCap;
-            TryLevelSigil(s);
+            SaveSigils();
+            return null;
         }
 
+        if (s.Level >= TalismanDefs.MaxSigilLevel)
+        {
+            return "That sigil is already at its highest level.";
+        }
+
+        var levels = quality switch
+        {
+            SigilQuality.Faint  => 1,
+            SigilQuality.Bright => 2,
+            _                   => 3
+        };
+
+        s.Cap = TalismanDefs.MaxSigilLevel;
+        s.Level = Math.Min(TalismanDefs.MaxSigilLevel, s.Level + levels);
+        s.Uses = 0;
         SaveSigils();
         return null;
     }
