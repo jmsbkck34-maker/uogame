@@ -273,7 +273,7 @@ public static class StaminaSystem
         return true;
     }
 
-    public static void FatigueOnDamage(Mobile m, int damage)
+    public static void FatigueOnDamage(Mobile m, int damage, double scale = 1.0)
     {
         var fatigue = DFA switch
         {
@@ -281,6 +281,8 @@ public static class StaminaSystem
             DFAlgorithm.PainSpike => damage * (100.0 / m.Hits + (50.0 + m.Stam) / 100 - 1.0) - 5.0,
             _                     => 0.0
         };
+
+        fatigue *= scale; // Shard custom: less stamina loss from monster hits
 
         if (fatigue > 0)
         {

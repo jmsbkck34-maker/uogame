@@ -219,7 +219,8 @@ public static class TalismanSystem
     // ------------------------------------------------------------------ poison (Assassin)
 
     /// <summary>
-    /// Assassin: chance a poisoned one-handed weapon keeps its poison charge on a hit, 2% per level (20% at level 10).
+    /// Assassin: chance a poisoned one-handed weapon refills all its poison charges on a hit, 2% per level (20% at level 10).
+    /// A full coat is what the Poisoning skill gives: 18 - 2 x poison level charges. Returning true also skips the use of a charge.
     /// Called from BaseSword, BaseKnife and BaseSpear before a charge is used.
     /// </summary>
     public static bool KeepPoisonCharge(Mobile attacker, Mobile defender, BaseWeapon weapon)
@@ -230,7 +231,19 @@ public static class TalismanSystem
             return false;
         }
 
-        return Utility.Random(100) < 2 * t.TalismanLevel;
+        if (Utility.Random(100) >= 2 * t.TalismanLevel || weapon.Poison == null)
+        {
+            return false;
+        }
+
+        var full = 18 - weapon.Poison.Level * 2;
+        if (weapon.PoisonCharges < full)
+        {
+            weapon.PoisonCharges = full;
+            attacker.SendMessage(0x44, "Your talisman renews the poison on your blade.");
+        }
+
+        return true;
     }
 
     /// <summary>Assassin: poison ticks the wearer caused deal +2% damage per level (+20% at level 10). Called from Poison.cs.</summary>

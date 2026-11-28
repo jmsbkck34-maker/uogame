@@ -20,6 +20,13 @@ public static class ShardRules
     /// <summary>UOR-style PvP: leveled pets fight players and their pets without their level bonuses.</summary>
     public static bool PvpBasePets { get; private set; }
 
+    /// <summary>Percent of the normal stamina loss a player takes when a monster hits them (100 = normal).</summary>
+    public static int MobStaminaLossPercent { get; private set; }
+
+    /// <summary>Stamina-loss multiplier for a hit from <paramref name="from"/>: reduced for monsters, normal for players and their pets.</summary>
+    public static double StaminaLossScale(Mobile from) =>
+        from is BaseCreature && GetPlayerOwner(from) == null ? MobStaminaLossPercent / 100.0 : 1.0;
+
     // Mobiles whose stats are currently lowered for PvP; swept so regen and the status bar recover afterwards.
     private static readonly HashSet<Mobile> _pvpLowered = new();
 
@@ -34,6 +41,7 @@ public static class ShardRules
 
         PvpStatCap = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpStatCap", 225);
         PvpBasePets = ServerConfiguration.GetOrUpdateSetting("shard.rules.pvpBasePets", true);
+        MobStaminaLossPercent = ServerConfiguration.GetOrUpdateSetting("shard.rules.mobStaminaLossPercent", 50);
     }
 
     public static void Initialize()

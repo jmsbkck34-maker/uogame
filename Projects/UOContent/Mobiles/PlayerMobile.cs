@@ -2413,7 +2413,8 @@ namespace Server.Mobiles
 
             Confidence.StopRegenerating(this);
 
-            StaminaSystem.FatigueOnDamage(this, amount);
+            // Shard custom: stamina lost to monster hits is scaled (shard.rules.mobStaminaLossPercent)
+            StaminaSystem.FatigueOnDamage(this, amount, Server.Custom.Misc.ShardRules.StaminaLossScale(from));
 
             ReceivedHonorContext?.OnTargetDamaged(from, amount);
             SentHonorContext?.OnSourceDamaged(from, amount);

@@ -49,7 +49,7 @@ public static class ShardGuide
             "+10% damage. <B>Warlord</B> hits harder but takes up to 10% more damage from creatures. <B>Hunter</B> gives " +
             "up to +20% archery damage and +20% hit chance. <B>Archmage</B> gives up to +20% spell damage and 20% " +
             "cheaper spells. <B>Assassin</B> gives up to +20% one-handed weapon damage, +20% poison damage and a 20% chance " +
-            "per hit to keep your weapon's poison charge.<BR><BR>" +
+            "per hit to refill all of your weapon's poison charges.<BR><BR>" +
             "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event " +
             "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
             "(slots open at levels 1, 3, 6 and 9). Each sigil levels as it triggers, up to its cap: faint stones raise " +
@@ -114,7 +114,7 @@ public static class ShardGuide
             "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
             "stay at your keyboard while a looping script runs."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[shop</B> the Shard Shop<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
+            "<B>[guide</B> this guide<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
             "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
             "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
             "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +

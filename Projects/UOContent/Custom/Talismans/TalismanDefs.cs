@@ -79,7 +79,7 @@ public static class TalismanDefs
         new(TalismanKind.Hunter, "Hunter's Talisman", 0x2F5B, 0x59B, "Archers",
             "+2% bow and crossbow damage and +2% hit chance per level. Experience from archery damage."),
         new(TalismanKind.Assassin, "Assassin's Talisman", 0x2F58, 0x455, "One-handed weapons and poisoners",
-            "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to keep a poison charge, per level. Experience from one-handed weapon damage.")
+            "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to refill all poison charges, per level. Experience from one-handed weapon damage.")
     };
 
     public static readonly SigilInfo[] Sigils =
