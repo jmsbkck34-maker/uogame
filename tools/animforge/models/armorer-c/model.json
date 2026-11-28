@@ -1,0 +1,9 @@
+{
+  "name": "Armorer C",
+  "body": 1105,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

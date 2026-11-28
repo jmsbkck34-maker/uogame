@@ -1,0 +1,9 @@
+{
+  "name": "Provisioner A",
+  "body": 1115,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

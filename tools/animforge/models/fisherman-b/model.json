@@ -1,0 +1,9 @@
+{
+  "name": "Fisherman B",
+  "body": 1122,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

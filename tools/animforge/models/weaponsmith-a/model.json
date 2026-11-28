@@ -1,0 +1,9 @@
+{
+  "name": "Weaponsmith A",
+  "body": 1106,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -46,8 +46,18 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1073 | lantern-summoner-people | people | Summoner player body (installed, not used yet) |
 | 1076–1078 | blacksmith-a, -b, -c | monster | Blacksmith vendors and guildmasters, 3 colour variants (live) |
 | 1079–1081 | mage-a, -b, -c | monster | Mage vendors and guildmasters, 3 colour variants (live) |
-| 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, 3 colour variants (live) |
+| 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, shared by Weaver, 3 colour variants (live) |
 | 1085–1087 | alchemist-a, -b, -c | monster | Alchemist vendors, 3 colour variants (live) |
 | Free | 1007–1009, 1013–1019, 1025, 1074–1075, 1088–1099 | | Use these for new models |
-| 1100–1238 | free | | Block for the remaining town vendors (3 colour variants each, in order: -a, -b, -c) |
+| 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
+| 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
+| 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |
+| 1109–1111 | banker-a, banker-b, banker-c | monster | Banker, 3 colour variants |
+| 1112–1114 | minter-a, minter-b, minter-c | monster | Minter, 3 colour variants |
+| 1115–1117 | provisioner-a, provisioner-b, provisioner-c | monster | Provisioner, 3 colour variants |
+| 1118–1120 | cobbler-a, cobbler-b, cobbler-c | monster | Cobbler, 3 colour variants |
+| 1121–1123 | fisherman-a, fisherman-b, fisherman-c | monster | Fisherman, 3 colour variants |
+| 1124–1126 | butcher-a, butcher-b, butcher-c | monster | Butcher, 3 colour variants |
+| 1127–1129 | healer-a, healer-b, healer-c | monster | Healer, Healer Guildmaster, and Wandering Healer, 3 colour variants |
+| 1130–1238 | free | | Block for the remaining town vendors (3 colour variants each, in order: -a, -b, -c) |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |
