@@ -735,11 +735,26 @@ public partial class GemTwistedChieftain : BaseCreature
 
     public override void OnDeath(Container c)
     {
+        // Read everything first: the creature is deleted (and loses its map and location) during base.OnDeath.
+        var map = Map;
+        var loc = Location;
+        var rights = GetLootingRights(DamageEntries, HitsMax);
+
         base.OnDeath(c);
         c.DropItem(new Gold(500));
-        if (_owner is { Deleted: false } owner && owner.Map == Map && owner.InRange(Location, 24))
+
+        // The player who called it gets credit if they were nearby; anyone who helped kill it does too.
+        if (_owner is { Deleted: false } owner && owner.Map == map && owner.InRange(loc, 24))
         {
             StarterQuest.OnChieftainSlain(owner);
+        }
+
+        foreach (var ds in rights)
+        {
+            if (ds.m_HasRight && ds.m_Mobile is PlayerMobile pm && pm != _owner)
+            {
+                StarterQuest.OnChieftainSlain(pm);
+            }
         }
     }
 
