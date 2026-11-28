@@ -226,6 +226,75 @@
       }
     },
     {
+      "name": "Moss Wolf",
+      "body": 1010,
+      "kind": "animal",
+      "slot": 200,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bark Bear",
+      "body": 1011,
+      "kind": "animal",
+      "slot": 201,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Thorn Drake",
+      "body": 1012,
+      "kind": "animal",
+      "slot": 202,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
       "name": "Preclass Human",
       "body": 1072,
       "kind": "people",
