@@ -39,7 +39,12 @@ The art rules (view, sizes, colours, transparency, actions for each kind) are in
 | 1006 | cleric | monster | Future Cleric mentor |
 | 1010–1012 | (planned) | animal | Shapeshifter forms: moss wolf, bark bear, thorn drake |
 | 1020–1024 | (planned) | monster | Mentors for Archmage, Bulwark, Warlord, Hunter, Assassin |
-| 1030–1037 | (planned: blacksmith, mage, tailor, alchemist + alternates) | monster | Britain town vendors |
+| 1030–1037 | (retired: the old vendor "alternate" models) | | Don't reuse |
 | 1040 | (planned: preclass-human) | people | Player body before choosing a class |
-| 1041+ | free | | Next free number: use 1041 for a people-kind Summoner, not 1001 |
+| 1041 | (planned: lantern-summoner-people) | people | Summoner player body |
+| 1050–1052 | (planned: blacksmith-a, -b, -c) | monster | Britain blacksmith vendors, 3 colour variants |
+| 1053–1055 | (planned: mage-a, -b, -c) | monster | Britain mage vendors, 3 colour variants |
+| 1056–1058 | (planned: tailor-a, -b, -c) | monster | Britain tailor vendors, 3 colour variants |
+| 1059–1061 | (planned: alchemist-a, -b, -c) | monster | Britain alchemist vendors, 3 colour variants |
+| 1062+ | free | | Next free number |
 | up to 1099 | | | Highest allowed body number |
