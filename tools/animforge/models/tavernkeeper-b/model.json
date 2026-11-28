@@ -1,0 +1,9 @@
+{
+  "name": "Tavernkeeper B",
+  "body": 1131,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
