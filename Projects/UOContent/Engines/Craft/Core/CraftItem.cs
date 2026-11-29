@@ -909,6 +909,14 @@ namespace Server.Engines.Craft
 
         public void Craft(Mobile from, CraftSystem craftSystem, Type typeRes, BaseTool tool)
         {
+            // Shard: potions brew the best tier you can (still gaining skill below GM).
+            var tier = Server.Custom.Crafting.PotionTiers.Pick(from, this, craftSystem, typeRes);
+            if (tier != this)
+            {
+                tier.Craft(from, craftSystem, typeRes, tool);
+                return;
+            }
+
             if (!from.BeginAction<CraftSystem>())
             {
                 from.SendLocalizedMessage(500119); // You must wait to perform another action
@@ -1014,6 +1022,14 @@ namespace Server.Engines.Craft
         /// </summary>
         public void Craft(Mobile from, CraftSystem craftSystem, Type typeRes, BaseTool tool, int resHue)
         {
+            // Shard: potions brew the best tier you can (still gaining skill below GM).
+            var tier = Server.Custom.Crafting.PotionTiers.Pick(from, this, craftSystem, typeRes);
+            if (tier != this)
+            {
+                tier.Craft(from, craftSystem, typeRes, tool, resHue);
+                return;
+            }
+
             if (!from.BeginAction<CraftSystem>())
             {
                 from.SendLocalizedMessage(500119); // You must wait to perform another action
