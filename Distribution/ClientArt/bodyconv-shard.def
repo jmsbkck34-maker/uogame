@@ -202,3 +202,105 @@
 1333	-1	-1	-1	-1	-1	40	# White Wolf
 1334	-1	-1	-1	-1	-1	228	# Polar Bear
 1335	-1	-1	-1	-1	-1	229	# Walrus
+1336	-1	-1	-1	-1	-1	41	# Titan
+1337	-1	-1	-1	-1	-1	42	# Whipping Vine
+1338	-1	-1	-1	-1	-1	43	# Bog Thing
+1339	-1	-1	-1	-1	-1	44	# Orcish Lord
+1340	-1	-1	-1	-1	-1	45	# Ratman Archer
+1341	-1	-1	-1	-1	-1	46	# Snow Leopard
+1342	-1	-1	-1	-1	-1	47	# Strong Mongbat
+1343	-1	-1	-1	-1	-1	48	# Daemon
+1344	-1	-1	-1	-1	-1	49	# Ice Snake
+1345	-1	-1	-1	-1	-1	50	# Tropical Bird
+1346	-1	-1	-1	-1	-1	51	# Corrosive Slime
+1347	-1	-1	-1	-1	-1	52	# Fire Elemental
+1348	-1	-1	-1	-1	-1	53	# Lich
+1350	-1	-1	-1	-1	-1	230	# Forest Ostard
+1351	-1	-1	-1	-1	-1	54	# Ice Serpent
+1353	-1	-1	-1	-1	-1	55	# Hell Hound
+1354	-1	-1	-1	-1	-1	56	# Poison Elemental
+1355	-1	-1	-1	-1	-1	231	# Giant Rat
+1356	-1	-1	-1	-1	-1	57	# Doppleganger
+1357	-1	-1	-1	-1	-1	232	# Changeling
+1360	-1	-1	-1	-1	-1	58	# Drake
+1361	-1	-1	-1	-1	-1	59	# Snow Elemental
+1364	-1	-1	-1	-1	-1	60	# Wyvern
+1365	-1	-1	-1	-1	-1	61	# Ratman Mage
+1366	-1	-1	-1	-1	-1	62	# Bull Frog
+1367	-1	-1	-1	-1	-1	63	# Wraith
+1368	-1	-1	-1	-1	-1	64	# Cyclops
+1369	-1	-1	-1	-1	-1	65	# Balron
+1370	-1	-1	-1	-1	-1	66	# Ophidian Warrior
+1371	-1	-1	-1	-1	-1	67	# Frost Troll
+1372	-1	-1	-1	-1	-1	68	# Black Solen Worker
+1373	-1	-1	-1	-1	-1	69	# Succubus
+1374	-1	-1	-1	-1	-1	70	# Giant Toad
+1375	-1	-1	-1	-1	-1	71	# Shade
+1376	-1	-1	-1	-1	-1	72	# Lava Snake
+1377	-1	-1	-1	-1	-1	73	# Ice Elemental
+1378	-1	-1	-1	-1	-1	74	# Ophidian Knight
+1379	-1	-1	-1	-1	-1	75	# Evil Mage
+1380	-1	-1	-1	-1	-1	76	# Juka Warrior
+1381	-1	-1	-1	-1	-1	77	# Dragon
+1382	-1	-1	-1	-1	-1	78	# Plague Beast Lord
+1383	-1	-1	-1	-1	-1	79	# Szavetra
+1384	-1	-1	-1	-1	-1	80	# Ophidian Mage
+1385	-1	-1	-1	-1	-1	81	# Terathan Drone
+1386	-1	-1	-1	-1	-1	82	# Terathan Warrior
+1389	-1	-1	-1	-1	-1	83	# Mummy
+1390	-1	-1	-1	-1	-1	233	# Lava Lizard
+1391	-1	-1	-1	-1	-1	84	# Ophidian Matriarch
+1392	-1	-1	-1	-1	-1	85	# Ophidian Archmage
+1393	-1	-1	-1	-1	-1	86	# Crystal Wisp
+1394	-1	-1	-1	-1	-1	87	# Dread Spider
+1395	-1	-1	-1	-1	-1	88	# Bone Knight
+1396	-1	-1	-1	-1	-1	89	# Ogre Lord
+1397	-1	-1	-1	-1	-1	234	# Hell Cat
+1398	-1	-1	-1	-1	-1	90	# Evil Mage Lord
+1399	-1	-1	-1	-1	-1	91	# Orc Captain
+1653	-1	-1	-1	-1	-1	92	# Black Solen Warrior
+1654	-1	-1	-1	-1	-1	93	# Skeletal Knight
+1655	-1	-1	-1	-1	-1	94	# Dull Copper Elemental
+1657	-1	-1	-1	-1	-1	95	# Shadow Fiend
+1659	-1	-1	-1	-1	-1	96	# Gazer Larva
+1660	-1	-1	-1	-1	-1	97	# Bone Magi
+1661	-1	-1	-1	-1	-1	235	# Desert Ostard
+1662	-1	-1	-1	-1	-1	98	# Terathan Avenger
+1663	-1	-1	-1	-1	-1	99	# Orc Bomber
+1664	-1	-1	-1	-1	-1	100	# Stone Harpy
+1665	-1	-1	-1	-1	-1	101	# Swamp Dragon
+1666	-1	-1	-1	-1	-1	102	# Terathan Matriarch
+1667	-1	-1	-1	-1	-1	103	# Lava Serpent
+1668	-1	-1	-1	-1	-1	104	# Stone Gargoyle
+1671	-1	-1	-1	-1	-1	105	# Blood Elemental
+1744	-1	-1	-1	-1	-1	106	# Nightmare
+1747	-1	-1	-1	-1	-1	107	# Lich Lord
+1749	-1	-1	-1	-1	-1	108	# Gargoyle Enforcer
+1750	-1	-1	-1	-1	-1	109	# Gargoyle Destroyer
+1752	-1	-1	-1	-1	-1	110	# Efreet
+1753	-1	-1	-1	-1	-1	236	# Frenzied Ostard
+1754	-1	-1	-1	-1	-1	111	# Orc Brute
+1757	-1	-1	-1	-1	-1	112	# Skeletal Mage
+1763	-1	-1	-1	-1	-1	113	# Chaos Daemon
+1764	-1	-1	-1	-1	-1	114	# Moloch
+1765	-1	-1	-1	-1	-1	115	# Crystal Vortex
+1767	-1	-1	-1	-1	-1	116	# Juka Lord
+1768	-1	-1	-1	-1	-1	117	# Juka Mage
+1769	-1	-1	-1	-1	-1	118	# Elder Gazer
+1771	-1	-1	-1	-1	-1	119	# Frost Ooze
+1772	-1	-1	-1	-1	-1	120	# Frost Spider
+1773	-1	-1	-1	-1	-1	121	# Shadow Wisp
+1774	-1	-1	-1	-1	-1	122	# Red Solen Infiltrator Warrior
+1788	-1	-1	-1	-1	-1	123	# Fire Gargoyle
+1800	-1	-1	-1	-1	-1	124	# Crystal Daemon
+1801	-1	-1	-1	-1	-1	125	# Red Solen Infiltrator Queen
+1802	-1	-1	-1	-1	-1	126	# Rotting Corpse
+1803	-1	-1	-1	-1	-1	127	# Shadow Wyrm
+1804	-1	-1	-1	-1	-1	128	# Ice Fiend
+1805	-1	-1	-1	-1	-1	129	# Arctic Ogre Lord
+1806	-1	-1	-1	-1	-1	130	# Ancient Lich
+1808	-1	-1	-1	-1	-1	131	# Unfrozen Mummy
+1810	-1	-1	-1	-1	-1	132	# Crystal Sea Serpent
+1811	-1	-1	-1	-1	-1	133	# Black Solen Queen
+1813	-1	-1	-1	-1	-1	134	# Ancient Wyrm
+1814	-1	-1	-1	-1	-1	135	# White Wyrm
