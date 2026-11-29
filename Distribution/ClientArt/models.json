@@ -6007,6 +6007,1623 @@
         "walk_warmode"
       ],
       "borrowed": {}
+    },
+    {
+      "name": "Orc",
+      "body": 1198,
+      "kind": "monster",
+      "slot": 2,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Ettin",
+      "body": 1199,
+      "kind": "monster",
+      "slot": 3,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Troll",
+      "body": 1200,
+      "kind": "monster",
+      "slot": 4,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Ogre",
+      "body": 1201,
+      "kind": "monster",
+      "slot": 5,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Lizardman",
+      "body": 1202,
+      "kind": "monster",
+      "slot": 6,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Ratman",
+      "body": 1203,
+      "kind": "monster",
+      "slot": 7,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Headless One",
+      "body": 1204,
+      "kind": "monster",
+      "slot": 8,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Skeleton",
+      "body": 1205,
+      "kind": "monster",
+      "slot": 9,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Zombie",
+      "body": 1206,
+      "kind": "monster",
+      "slot": 10,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Ghoul",
+      "body": 1207,
+      "kind": "monster",
+      "slot": 11,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Harpy",
+      "body": 1208,
+      "kind": "monster",
+      "slot": 12,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Giant Spider",
+      "body": 1209,
+      "kind": "monster",
+      "slot": 13,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Gazer",
+      "body": 1210,
+      "kind": "monster",
+      "slot": 14,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Gargoyle",
+      "body": 1211,
+      "kind": "monster",
+      "slot": 15,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Corpser",
+      "body": 1212,
+      "kind": "monster",
+      "slot": 16,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Reaper",
+      "body": 1213,
+      "kind": "monster",
+      "slot": 17,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Water Elemental",
+      "body": 1214,
+      "kind": "monster",
+      "slot": 18,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Wolf Grey",
+      "body": 1215,
+      "kind": "animal",
+      "slot": 203,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Wolf Brown",
+      "body": 1216,
+      "kind": "animal",
+      "slot": 204,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bear Light",
+      "body": 1217,
+      "kind": "animal",
+      "slot": 205,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bear Dark",
+      "body": 1218,
+      "kind": "animal",
+      "slot": 206,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bear Black",
+      "body": 1219,
+      "kind": "animal",
+      "slot": 207,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Cougar",
+      "body": 1220,
+      "kind": "animal",
+      "slot": 208,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Panther",
+      "body": 1221,
+      "kind": "animal",
+      "slot": 209,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Hind",
+      "body": 1222,
+      "kind": "animal",
+      "slot": 210,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Great Hart",
+      "body": 1223,
+      "kind": "animal",
+      "slot": 211,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Boar",
+      "body": 1224,
+      "kind": "animal",
+      "slot": 212,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Wolf Reddish",
+      "body": 1225,
+      "kind": "animal",
+      "slot": 213,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Kraken",
+      "body": 1226,
+      "kind": "monster",
+      "slot": 19,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Sea Serpent",
+      "body": 1227,
+      "kind": "monster",
+      "slot": 20,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Sheep",
+      "body": 1228,
+      "kind": "animal",
+      "slot": 214,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Horse",
+      "body": 1229,
+      "kind": "animal",
+      "slot": 215,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Pig",
+      "body": 1230,
+      "kind": "animal",
+      "slot": 216,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Goat",
+      "body": 1231,
+      "kind": "animal",
+      "slot": 217,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bird",
+      "body": 1232,
+      "kind": "monster",
+      "slot": 21,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Cow",
+      "body": 1233,
+      "kind": "animal",
+      "slot": 218,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bull",
+      "body": 1234,
+      "kind": "animal",
+      "slot": 219,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Rat",
+      "body": 1235,
+      "kind": "animal",
+      "slot": 220,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Eagle",
+      "body": 1236,
+      "kind": "monster",
+      "slot": 22,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Giant Serpent",
+      "body": 1237,
+      "kind": "monster",
+      "slot": 23,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Dog",
+      "body": 1238,
+      "kind": "animal",
+      "slot": 221,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Alligator",
+      "body": 1310,
+      "kind": "animal",
+      "slot": 222,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Cat",
+      "body": 1311,
+      "kind": "animal",
+      "slot": 223,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Snake",
+      "body": 1312,
+      "kind": "monster",
+      "slot": 24,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Mongbat",
+      "body": 1313,
+      "kind": "monster",
+      "slot": 25,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Air Elemental",
+      "body": 1314,
+      "kind": "monster",
+      "slot": 26,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Rabbit",
+      "body": 1315,
+      "kind": "animal",
+      "slot": 224,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Orcish Mage",
+      "body": 1316,
+      "kind": "monster",
+      "slot": 27,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Chicken",
+      "body": 1317,
+      "kind": "animal",
+      "slot": 225,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Wisp",
+      "body": 1318,
+      "kind": "monster",
+      "slot": 28,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Plague Spawn",
+      "body": 1319,
+      "kind": "monster",
+      "slot": 29,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Plague Beast",
+      "body": 1320,
+      "kind": "monster",
+      "slot": 30,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Silver Serpent",
+      "body": 1321,
+      "kind": "monster",
+      "slot": 31,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Slime",
+      "body": 1322,
+      "kind": "monster",
+      "slot": 32,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Bogling",
+      "body": 1323,
+      "kind": "monster",
+      "slot": 33,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Spectre",
+      "body": 1324,
+      "kind": "monster",
+      "slot": 34,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Earth Elemental",
+      "body": 1326,
+      "kind": "monster",
+      "slot": 35,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
     }
   ]
 }
