@@ -120,8 +120,11 @@ class Pack:
 # The client shows it in place of the human doll for that body. Made from the model's own standing,
 # front-facing frame, scaled up by a whole number so the pixel art stays crisp.
 PORTRAIT_BASE = 0xE000
-PORTRAIT_SIZE = (190, 240)   # the human doll's area in the paperdoll
-PORTRAIT_FIGURE = 232        # target figure height (whole-number scale up to this)
+# The doll area between the paperdoll's slot columns (left ends ~x14, right starts ~x154) and above the
+# bottom slot row (~y219), in the doll's own coordinates.
+PORTRAIT_SIZE = (170, 216)
+PORTRAIT_CENTER_X = 84
+PORTRAIT_MAX = (130, 196)     # largest figure (width, height); whole-number scale up to this
 
 
 def portraits():
@@ -149,13 +152,13 @@ def portraits():
         if not box:
             continue
         fig = frame.crop(box)
-        scale = max(1, PORTRAIT_FIGURE // fig.height)
-        while scale > 1 and fig.width * scale > PORTRAIT_SIZE[0]:
+        scale = max(1, PORTRAIT_MAX[1] // fig.height)
+        while scale > 1 and fig.width * scale > PORTRAIT_MAX[0]:
             scale -= 1
         fig = fig.resize((fig.width * scale, fig.height * scale), Image.NEAREST)
         canvas = Image.new("RGBA", PORTRAIT_SIZE, (0, 0, 0, 0))
-        x = (PORTRAIT_SIZE[0] - fig.width) // 2
-        y = PORTRAIT_SIZE[1] - fig.height - 6
+        x = PORTRAIT_CENTER_X - fig.width // 2
+        y = PORTRAIT_SIZE[1] - fig.height - 4
         canvas.alpha_composite(fig, (x, max(0, y)))
         yield cfg["body"], canvas
 

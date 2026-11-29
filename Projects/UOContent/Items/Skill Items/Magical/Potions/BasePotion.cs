@@ -176,13 +176,38 @@ public abstract partial class BasePotion : Item, ICraftable, ICommodity
             return false;
         }
 
-        if (RequireFreeHand && !HasFreeHand(from))
+        if (RequireFreeHand && !HasFreeHand(from) && !ShardFreeHand(from))
         {
             from.SendLocalizedMessage(502172); // You must have a free hand to drink a potion.
             return false;
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Shard: with both hands full, a player's off-hand item (shield, or a two-handed weapon) goes to the pack
+    /// for the drink and comes back right after (shard.potions.autoFreeHand).
+    /// </summary>
+    private static bool ShardFreeHand(Mobile from)
+    {
+        if (!from.Player || from.Backpack == null || !ServerConfiguration.GetSetting("shard.potions.autoFreeHand", true) ||
+            from.FindItemOnLayer(Layer.TwoHanded) is not { } offHand)
+        {
+            return false;
+        }
+
+        from.Backpack.DropItem(offHand);
+        Timer.StartTimer(TimeSpan.FromMilliseconds(500), () =>
+        {
+            if (!offHand.Deleted && from.Alive && offHand.RootParent == from && offHand.Parent != from &&
+                from.FindItemOnLayer(Layer.TwoHanded) == null)
+            {
+                from.EquipItem(offHand);
+            }
+        });
+
+        return HasFreeHand(from);
     }
 
     public abstract void Drink(Mobile from);
