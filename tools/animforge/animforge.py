@@ -40,6 +40,9 @@ LAST_SHARD_BODY = 1238  # 1100-1238 is the next free block in the client tables;
 # Bodies in this range that the official client already uses (mobtypes.txt / Bodyconv.def: gargoyle
 # weapons, armor and wings). A shard model on one of these draws as the wrong art.
 TAKEN_BODIES = {1026, 1027, 1028, 1029, 1030} | set(range(1032, 1052)) | set(range(1053, 1059)) | set(range(1062, 1072))
+# Further blocks the official client doesn't use (checked against mobtypes.txt and Bodyconv.def).
+EXTRA_BODY_BLOCKS = [(1310, 1324), (1326, 1348), (1350, 1399), (1652, 1671), (1744, 1758), (1763, 1899),
+                     (1930, 1970), (1974, 2047)]
 
 # action -> actions to borrow from, first drawn one wins.
 FALLBACKS = {
@@ -141,8 +144,9 @@ def load_model(folder):
     if kind not in am.GROUPS:
         sys.exit(f"{folder}: kind must be monster, animal or people")
     body = int(cfg["body"])
-    if not FIRST_SHARD_BODY <= body <= LAST_SHARD_BODY:
-        sys.exit(f"{folder}: body must be between {FIRST_SHARD_BODY} and {LAST_SHARD_BODY}")
+    if not (FIRST_SHARD_BODY <= body <= LAST_SHARD_BODY or any(lo <= body <= hi for lo, hi in EXTRA_BODY_BLOCKS)):
+        sys.exit(f"{folder}: body {body} isn't in a shard range ({FIRST_SHARD_BODY}-{LAST_SHARD_BODY} or "
+                 f"{', '.join(f'{lo}-{hi}' for lo, hi in EXTRA_BODY_BLOCKS)})")
     if body in TAKEN_BODIES:
         sys.exit(f"{folder}: body {body} is already used by the official client; pick one from MODELS.md")
 

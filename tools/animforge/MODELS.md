@@ -87,17 +87,18 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1212 | (planned: corpser) | monster | Reskin batch 1: Corpser |
 | 1213 | (planned: reaper) | monster | Reskin batch 1: Reaper (needs cast) |
 | 1214 | (planned: water-elemental) | monster | Reskin batch 1: Water Elemental (needs cast) |
-| 1215 | (planned: grey-wolf) | animal | Reskin batch 1: Grey Wolf |
-| 1216 | (planned: timber-wolf) | animal | Reskin batch 1: Timber Wolf |
-| 1217 | (planned: brown-bear) | animal | Reskin batch 1: Brown Bear |
-| 1218 | (planned: black-bear) | animal | Reskin batch 1: Black Bear |
-| 1219 | (planned: grizzly-bear) | animal | Reskin batch 1: Grizzly Bear |
+| 1215 | (planned: wolf-grey) | animal | Reskin batch 1: wolf, grey (Timber and Grey Wolves) |
+| 1216 | (planned: wolf-brown) | animal | Reskin batch 1: wolf, brown (Timber and Grey Wolves) |
+| 1217 | (planned: bear-light) | animal | Reskin batch 1: bear, light brown |
+| 1218 | (planned: bear-dark) | animal | Reskin batch 1: bear, dark brown |
+| 1219 | (planned: bear-black) | animal | Reskin batch 1: bear, black |
+| 1225 | (planned: wolf-reddish) | animal | Reskin batch 1: wolf, reddish (Dire Wolf) |
 | 1220 | (planned: cougar) | animal | Reskin batch 1: Cougar |
 | 1221 | (planned: panther) | animal | Reskin batch 1: Panther |
 | 1222 | (planned: hind) | animal | Reskin batch 1: Hind |
 | 1223 | (planned: great-hart) | animal | Reskin batch 1: Great Hart |
 | 1224 | (planned: boar) | animal | Reskin batch 1: Boar |
-| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, 1225–1238 | | Use these for new models |
+| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, 1226–1238, and the blocks 1310–1324, 1326–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |

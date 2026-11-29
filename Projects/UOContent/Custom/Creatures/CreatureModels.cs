@@ -16,36 +16,39 @@ public static class CreatureModels
     public static bool Enabled => ServerConfiguration.GetSetting("shard.creatures.reskins", true);
 
     // Reskin batch 1 (see "Monster Reskins.md"): monsters 1198-1214, wildlife 1215-1224.
-    private static readonly Dictionary<Type, int> _bodies = new()
+    private static readonly Dictionary<Type, int[]> _bodies = new()
     {
-        [typeof(Orc)] = 1198,
-        [typeof(Ettin)] = 1199,
-        [typeof(Troll)] = 1200,
-        [typeof(Ogre)] = 1201,
-        [typeof(Lizardman)] = 1202,
-        [typeof(Ratman)] = 1203,
-        [typeof(HeadlessOne)] = 1204,
-        [typeof(Skeleton)] = 1205,
-        [typeof(Zombie)] = 1206,
-        [typeof(Ghoul)] = 1207,
-        [typeof(Harpy)] = 1208,
-        [typeof(GiantSpider)] = 1209,
-        [typeof(Gazer)] = 1210,
-        [typeof(Gargoyle)] = 1211,
-        [typeof(Corpser)] = 1212,
-        [typeof(Reaper)] = 1213,
-        [typeof(WaterElemental)] = 1214,
+        [typeof(Orc)] = new[] { 1198 },
+        [typeof(Ettin)] = new[] { 1199 },
+        [typeof(Troll)] = new[] { 1200 },
+        [typeof(Ogre)] = new[] { 1201 },
+        [typeof(Lizardman)] = new[] { 1202 },
+        [typeof(Ratman)] = new[] { 1203 },
+        [typeof(HeadlessOne)] = new[] { 1204 },
+        [typeof(Skeleton)] = new[] { 1205 },
+        [typeof(Zombie)] = new[] { 1206 },
+        [typeof(Ghoul)] = new[] { 1207 },
+        [typeof(Harpy)] = new[] { 1208 },
+        [typeof(GiantSpider)] = new[] { 1209 },
+        [typeof(Gazer)] = new[] { 1210 },
+        [typeof(Gargoyle)] = new[] { 1211 },
+        [typeof(Corpser)] = new[] { 1212 },
+        [typeof(Reaper)] = new[] { 1213 },
+        [typeof(WaterElemental)] = new[] { 1214 },
 
-        [typeof(GreyWolf)] = 1215,
-        [typeof(TimberWolf)] = 1216,
-        [typeof(BrownBear)] = 1217,
-        [typeof(BlackBear)] = 1218,
-        [typeof(GrizzlyBear)] = 1219,
-        [typeof(Cougar)] = 1220,
-        [typeof(Panther)] = 1221,
-        [typeof(Hind)] = 1222,
-        [typeof(GreatHart)] = 1223,
-        [typeof(Boar)] = 1224
+        // Wolves: one design in brown and grey; the Dire Wolf is always the reddish one.
+        [typeof(GreyWolf)] = new[] { 1215, 1216 },
+        [typeof(TimberWolf)] = new[] { 1215, 1216 },
+        [typeof(DireWolf)] = new[] { 1225 },
+        // Bears: one design in light brown, dark brown and black.
+        [typeof(BrownBear)] = new[] { 1217, 1218, 1219 },
+        [typeof(BlackBear)] = new[] { 1217, 1218, 1219 },
+        [typeof(GrizzlyBear)] = new[] { 1217, 1218, 1219 },
+        [typeof(Cougar)] = new[] { 1220 },
+        [typeof(Panther)] = new[] { 1221 },
+        [typeof(Hind)] = new[] { 1222 },
+        [typeof(GreatHart)] = new[] { 1223 },
+        [typeof(Boar)] = new[] { 1224 }
     };
 
     public static void Initialize()
@@ -73,13 +76,19 @@ public static class CreatureModels
     /// <summary>Gives the creature its shard model if one is built. Returns true if it changed.</summary>
     public static bool Apply(BaseCreature bc)
     {
-        if (!Enabled || bc.Deleted || bc.IsDeadPet || !_bodies.TryGetValue(bc.GetType(), out var body) || bc.Body == body ||
-            !Built(body))
+        if (!Enabled || bc.Deleted || bc.IsDeadPet || !_bodies.TryGetValue(bc.GetType(), out var bodies) ||
+            Array.IndexOf(bodies, (int)bc.Body) >= 0)
         {
             return false;
         }
 
-        bc.Body = body;
+        var built = Array.FindAll(bodies, Built);
+        if (built.Length == 0)
+        {
+            return false;
+        }
+
+        bc.Body = built[Utility.Random(built.Length)];
         bc.Hue = 0; // a drawn model: a hue would tint all of it
         return true;
     }
