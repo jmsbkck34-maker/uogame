@@ -325,7 +325,8 @@ public static class CreatureModels
         }
 
         bc.Body = built[Utility.Random(built.Length)];
-        bc.Hue = 0; // a drawn model: a hue would tint all of it
+        // A drawn model: a hue would tint all of it. Cats and dogs keep a coat colour on purpose (PetCoats).
+        bc.Hue = bc is Mobiles.Cat ? PetCoats.CatHue() : bc is Mobiles.Dog ? PetCoats.DogHue() : 0;
         return true;
     }
 }

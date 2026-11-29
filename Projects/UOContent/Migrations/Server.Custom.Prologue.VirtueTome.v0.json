@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Prologue.VirtueTome",
+  "properties": [
+    {
+      "name": "Virtue",
+      "type": "string",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    },
+    {
+      "name": "Points",
+      "type": "double",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

@@ -28,8 +28,8 @@ public static class PetCoats
         var n = 0;
         foreach (var m in World.Mobiles.Values)
         {
-            // Only untouched ones (stock animal hue range 2301-2318), never a player's tamed pet.
-            if (m is BaseCreature { Controlled: false } bc && bc.Hue is >= 2301 and <= 2318)
+            // Wild ones with the stock animal hues (2301-2318) or none (the model swap cleared it); never a tamed pet.
+            if (m is BaseCreature { Controlled: false } bc && (bc.Hue is >= 2301 and <= 2318 || bc.Hue == 0))
             {
                 if (bc is Cat)
                 {
