@@ -95,7 +95,8 @@ public class Companions : GenericPersistence
             d.Level = level;
             d.Experience = 0;
             Apply(pet, level);
-            if (level < CompanionEvolution.EvolveAtLevel && pet.Body == CompanionEvolution.EvolvedBody(pet))
+            if (level < CompanionEvolution.EvolveAtLevel &&
+                (pet.Body == CompanionEvolution.PlainBody(pet) || pet.Body == CompanionEvolution.SaddledBody(pet)))
             {
                 var coat = pet.Hue;
                 pet.Body = pet is Cat ? 0xC9 : 0xD9; // back to a plain cat or dog; the reskin picks its model
@@ -103,6 +104,7 @@ public class Companions : GenericPersistence
                 pet.Hue = coat;
             }
 
+            CompanionEvolution.Sync(pet);
             CompanionEvolution.OnLevel(pet, pm, before, level);
             CompanionSize.Broadcast(pet);
             pm.SendMessage($"{pet.Name} is now level {level}.");
@@ -173,7 +175,7 @@ public class Companions : GenericPersistence
     public static CompanionTrait TraitOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Trait : CompanionTrait.None;
 
     /// <summary>Experience from level to level + 1. Slow but steady: about 670k in all to reach 100.</summary>
-    public static int ExperienceToNext(int level) => 10 + 2 * level * level;
+    public static int ExperienceToNext(int level) => (10 + 2 * level * level) * 6 / 5; // 20% slower than at first
 
     private static Data DataOf(BaseCreature c)
     {
@@ -622,6 +624,16 @@ public class Companions : GenericPersistence
                 pet = c;
                 break;
             }
+        }
+
+        if (pet != null && CompanionRide.IsRidden(pet))
+        {
+            if (!auto)
+            {
+                pm.SendMessage($"You're riding {pet.Name}.");
+            }
+
+            return;
         }
 
         if (pet == null)

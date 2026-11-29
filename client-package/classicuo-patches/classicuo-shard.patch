@@ -341,6 +341,27 @@ index 4ab2ecd26..1dcc18374 100644
          [MethodImpl(MethodImplOptions.AggressiveInlining)]
          public Vector2 GetScreenPosition()
          {
+diff --git a/src/ClassicUO.Client/Game/GameObjects/Item.cs b/src/ClassicUO.Client/Game/GameObjects/Item.cs
+index 57468912c..9e1e7e9d1 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/Item.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/Item.cs
+@@ -378,6 +378,16 @@ namespace ClassicUO.Game.GameObjects
+ 
+             if (Layer == Layer.Mount)
+             {
++                // Shard: ridden companions (Warcat 0x3EF0, Warhound 0x3EF1): the saddled model, or the plain form
++                // until the saddled art is in.
++                if (graphic == 0x3EF0 || graphic == 0x3EF1)
++                {
++                    var anims = Client.Game.UO.Animations;
++                    ushort saddled = graphic == 0x3EF0 ? (ushort)1359 : (ushort)1362;
++                    ushort plain = graphic == 0x3EF0 ? (ushort)1352 : (ushort)1358;
++                    return saddled < anims.MaxAnimationCount && anims.AnimationExists(saddled, 0) ? saddled : plain;
++                }
++
+                 // ethereal unicorn
+                 if (graphic == 0x3E9B || graphic == 0x3E9D)
+                 {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 index 3fe3530f7..705dd554e 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs

@@ -17,6 +17,11 @@ public static class CompanionEvolution
     public const int WarcatBody = 1352;
     public const int WarhoundBody = 1358;
 
+    // From level 50 it wears a saddle and can be ridden (CompanionRide).
+    public const int RideLevel = 50;
+    public const int WarcatSaddledBody = 1359;
+    public const int WarhoundSaddledBody = 1362;
+
     public static void Initialize()
     {
         // Companions that evolved before (or whose art arrived since): give them their form.
@@ -39,7 +44,15 @@ public static class CompanionEvolution
     public static bool IsEvolved(BaseCreature c) =>
         c is { Controlled: true } && Companions.IsCompanion(c) && Companions.LevelOf(c) >= EvolveAtLevel;
 
-    public static int EvolvedBody(BaseCreature c) => c is Cat ? WarcatBody : WarhoundBody;
+    public static int PlainBody(BaseCreature c) => c is Cat ? WarcatBody : WarhoundBody;
+
+    public static int SaddledBody(BaseCreature c) => c is Cat ? WarcatSaddledBody : WarhoundSaddledBody;
+
+    private static bool Built(int body) => new Body(body).Type != BodyType.Empty;
+
+    /// <summary>The model it should show now: saddled from level 50 (once that art exists), else the plain form.</summary>
+    public static int EvolvedBody(BaseCreature c) =>
+        Companions.LevelOf(c) >= RideLevel && Built(SaddledBody(c)) ? SaddledBody(c) : PlainBody(c);
 
     public static string FormName(BaseCreature c) =>
         !Companions.IsCompanion(c) ? null :
@@ -47,10 +60,11 @@ public static class CompanionEvolution
         c is Cat ? "Cat" : "Dog";
 
     /// <summary>The evolved model is built into the client art.</summary>
-    public static bool HasForm(BaseCreature c) => new Body(EvolvedBody(c)).Type != BodyType.Empty;
+    public static bool HasForm(BaseCreature c) => Built(EvolvedBody(c));
 
     /// <summary>True while it shows its evolved model (the growth scaling then stops).</summary>
-    public static bool ShowsForm(BaseCreature c) => IsEvolved(c) && c.Body == EvolvedBody(c);
+    public static bool ShowsForm(BaseCreature c) =>
+        IsEvolved(c) && (c.Body == PlainBody(c) || c.Body == SaddledBody(c));
 
     /// <summary>Puts the evolved model on if it's due and built. Returns true if it changed.</summary>
     public static bool Sync(BaseCreature c)
@@ -67,6 +81,16 @@ public static class CompanionEvolution
     /// <summary>Called after a level up.</summary>
     public static void OnLevel(BaseCreature pet, Mobile owner, int before, int now)
     {
+        if (before < RideLevel && now >= RideLevel && before >= EvolveAtLevel)
+        {
+            Sync(pet); // the saddled model, if it's in
+            pet.PublicOverheadMessage(MessageType.Regular, 0x481, false, $"*{pet.Name} is ready to be ridden!*");
+            pet.FixedParticles(0x376A, 9, 32, 5030, 0x481, 0, EffectLayer.Waist);
+            pet.PlaySound(0x20F);
+            owner.SendMessage(0x481, $"{pet.Name} can now carry you into battle: double-click it to ride (or [ride).");
+            return;
+        }
+
         if (before >= EvolveAtLevel || now < EvolveAtLevel)
         {
             return;

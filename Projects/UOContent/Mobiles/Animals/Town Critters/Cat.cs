@@ -49,6 +49,15 @@ namespace Server.Mobiles
         // Shard: companions keep up with you: running pace, or a horse's pace while you ride.
         public override double FollowMoveSpeed => Server.Custom.Pets.Companions.FollowSpeed(this);
 
+        // Shard: from level 50 an evolved companion can be ridden by its owner.
+        public override void OnDoubleClick(Mobile from)
+        {
+            if (!Server.Custom.Pets.CompanionRide.TryRide(from, this))
+            {
+                base.OnDoubleClick(from);
+            }
+        }
+
         // Shard: companion traits (Hunter, Guardian, Nimble).
         public override void AlterMeleeDamageTo(Mobile to, ref int damage)
         {

@@ -205,7 +205,7 @@ public partial class HeroCompanion : BaseCreature
         _ => new(550, 220, 200, 60, 35, null)
     };
 
-    public static int ExperienceToNext(int level) => 10 + 2 * level * level;
+    public static int ExperienceToNext(int level) => (10 + 2 * level * level) * 6 / 5; // 20% slower than at first
 
     public void Apply()
     {

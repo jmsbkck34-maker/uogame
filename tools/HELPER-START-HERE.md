@@ -61,7 +61,28 @@ yawn). Five directions as always.
 { "name": "Warhound", "body": 1358, "kind": "animal", "anchor": [72, 82] }
 ```
 
-Both rows are already in `tools/animforge/MODELS.md` (reserved): leave them as they are. Check with
+**Then the riding versions (level 50).** From level 50 the player can **ride** their Warcat or Warhound, so each
+gets a second model: the same animal wearing a **war saddle** (seat, stirrups, girth strap, matching the helm and
+barding). It's shown walking beside the player from level 50, and it's what the player sits on when riding.
+
+| Folder | Body | Kind | What |
+|---|---|---|---|
+| `warcat-saddled` | 1359 | animal | The Warcat with its war saddle |
+| `warhound-saddled` | 1362 | animal | The Warhound with its war saddle |
+
+- Start from your finished Warcat / Warhound frames and add the saddle; same size, canvas and anchor.
+- **Saddle height:** the rider is drawn sitting where a horse's saddle is. Put the seat at the **same height above the
+  feet as on our horse** (`models/horse`, body 1229), in every frame and direction, so the rider sits on it and not
+  in the air or inside it. Compare a horse `walk` frame side by side with yours.
+- Leave the seat empty (no rider drawn): the game draws the player on top.
+- Actions: `walk`, `run`, `stand` matter most (those show while ridden), plus the usual `attack1`, `gethit`, `die1`.
+
+```json
+{ "name": "Warcat (saddled)", "body": 1359, "kind": "animal", "anchor": [72, 82] }
+{ "name": "Warhound (saddled)", "body": 1362, "kind": "animal", "anchor": [72, 82] }
+```
+
+All four rows are already in `tools/animforge/MODELS.md` (reserved): leave them as they are. Check with
 `animforge.py check --models models` and push as usual. Once deployed, a companion past level 25 switches to its
 new form at the next restart; the owner can test any level with the staff command `[setcomplevel 26`.
 
