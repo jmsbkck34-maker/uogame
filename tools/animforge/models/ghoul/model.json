@@ -1,0 +1,9 @@
+{
+  "name": "Ghoul",
+  "body": 1207,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

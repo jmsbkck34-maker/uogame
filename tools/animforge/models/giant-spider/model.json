@@ -1,0 +1,9 @@
+{
+  "name": "Giant Spider",
+  "body": 1209,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

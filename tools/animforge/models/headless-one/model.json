@@ -1,0 +1,9 @@
+{
+  "name": "Headless One",
+  "body": 1204,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

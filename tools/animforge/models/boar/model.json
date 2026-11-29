@@ -1,0 +1,9 @@
+{
+  "name": "Boar",
+  "body": 1224,
+  "kind": "animal",
+  "anchor": [
+    72,
+    82
+  ]
+}
