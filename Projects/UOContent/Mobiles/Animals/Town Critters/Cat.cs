@@ -10,7 +10,7 @@ namespace Server.Mobiles
         public Cat() : base(AIType.AI_Animal, FightMode.Aggressor)
         {
             Body = 0xC9;
-            Hue = Utility.RandomAnimalHue();
+            Hue = Server.Custom.Creatures.PetCoats.CatHue(); // shard: coat colours
             BaseSoundID = 0x69;
 
             SetStr(9);

@@ -9,7 +9,7 @@ namespace Server.Mobiles
         public Dog() : base(AIType.AI_Animal, FightMode.Aggressor)
         {
             Body = 0xD9;
-            Hue = Utility.RandomAnimalHue();
+            Hue = Server.Custom.Creatures.PetCoats.DogHue(); // shard: coat colours
             BaseSoundID = 0x85;
 
             SetStr(27, 37);
