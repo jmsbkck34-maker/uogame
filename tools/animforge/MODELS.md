@@ -276,3 +276,11 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1753 | frenzied-ostard | animal | forest-ostard |
 | 1767 | juka-lord | monster | juka-warrior |
 | 1768 | juka-mage | monster | evil-mage |
+| 1387 | chiikkaha | monster | ratman-mage |
+| 1670 | moug-guur | monster | ettin |
+| 1799 | putrefier | monster | balron |
+| 1797 | grobu | animal | bear-black |
+| 1745 | thrasher | animal | alligator |
+| 1756 | saliva | monster | harpy |
+| 1746 | coil | monster | silver-serpent |
+| 1807 | jwilson | monster | slime |
