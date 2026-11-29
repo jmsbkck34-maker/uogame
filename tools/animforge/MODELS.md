@@ -131,7 +131,12 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1328 | scorpion | monster | Reskin round 2: Scorpion |
 | 1329 | acid-elemental | monster | Reskin round 2: Acid Elemental |
 | 1330 | sewer-rat | animal | Reskin round 2: Sewer Rat |
-| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1331–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
+| 1331 | ridable-llama | animal | Reskin round 2: Ridable Llama |
+| 1332 | gorilla | monster | Reskin round 2: Gorilla |
+| 1333 | white-wolf | monster | Reskin round 2: White Wolf |
+| 1334 | polar-bear | animal | Reskin round 2: Polar Bear |
+| 1335 | walrus | animal | Reskin round 2: Walrus |
+| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |

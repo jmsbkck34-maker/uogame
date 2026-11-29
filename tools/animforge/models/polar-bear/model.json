@@ -1,0 +1,9 @@
+{
+  "name": "Polar Bear",
+  "body": 1334,
+  "kind": "animal",
+  "anchor": [
+    72,
+    82
+  ]
+}

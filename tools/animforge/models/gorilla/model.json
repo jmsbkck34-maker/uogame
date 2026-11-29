@@ -1,0 +1,9 @@
+{
+  "name": "Gorilla",
+  "body": 1332,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
