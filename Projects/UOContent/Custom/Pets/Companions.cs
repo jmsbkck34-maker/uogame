@@ -424,7 +424,7 @@ public class Companions : GenericPersistence
 
     private static void Guard(BaseCreature pet, PlayerMobile owner)
     {
-        if (pet.Combatant != null || !pet.InRange(owner, 10) || owner.Combatant is not Mobile foe || foe.Deleted || !foe.Alive ||
+        if (pet.Combatant != null || CompanionMovement.IsFleeing(pet) || !pet.InRange(owner, 10) || owner.Combatant is not Mobile foe || foe.Deleted || !foe.Alive ||
             foe == pet || !foe.InRange(owner, 10) || foe.Combatant != owner)
         {
             return;

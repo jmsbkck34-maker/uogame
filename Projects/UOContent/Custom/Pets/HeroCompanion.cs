@@ -373,7 +373,7 @@ public partial class HeroCompanion : BaseCreature
         }
 
         // Everyone but the healer joins your fight when idle.
-        if (_role != HeroRole.Healer && Combatant == null && ControlOrder is OrderType.Follow or OrderType.Guard &&
+        if (_role != HeroRole.Healer && Combatant == null && !CompanionMovement.IsFleeing(this) && ControlOrder is OrderType.Follow or OrderType.Guard &&
             _owner.Combatant is Mobile foe && foe.Alive && !foe.Deleted && foe.Map == Map && InRange(foe, 12) && foe != this)
         {
             IssueOrder(OrderType.Attack, null, foe);

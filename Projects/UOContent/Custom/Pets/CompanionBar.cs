@@ -200,6 +200,7 @@ public static class CompanionBar
     public static string Doing(BaseCreature pet) =>
         pet.IsDeadPet ? "Spirit" :
         pet.IsStabled ? "In the stable" :
+        CompanionMovement.IsFleeing(pet) ? "Fleeing!" :
         pet.Combatant != null ? "Fighting" :
         pet.ControlOrder switch
         {

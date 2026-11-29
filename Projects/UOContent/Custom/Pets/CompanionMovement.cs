@@ -1,0 +1,215 @@
+using System;
+using System.Collections.Generic;
+using Server.Mobiles;
+
+namespace Server.Custom.Pets;
+
+/// <summary>
+/// Where companions stand and when they run:
+/// - any companion (cat, dog, hero) runs off when badly hurt, and comes back once it has recovered;
+/// - healer and mage heroes keep behind you when following, and fight from range.
+/// Runs at the start of the pet's AI tick; returning true spends that tick.
+/// </summary>
+public static class CompanionMovement
+{
+    private const double FleeBelow = 0.25;   // start running under 25% hits
+    private const double SafeAbove = 0.60;   // come back at 60%
+    private const int FleeMaxMs = 25000;     // never run for more than this
+    private const int FleeCooldownMs = 15000; // after coming back, fight at least this long before running again
+    public const int CasterRange = 6;
+
+    private sealed class FleeState
+    {
+        public Mobile Threat;
+        public long Until;
+    }
+
+    private static readonly Dictionary<BaseCreature, FleeState> _fleeing = new();
+    private static readonly Dictionary<BaseCreature, long> _cooldown = new();
+    private static readonly Dictionary<BaseCreature, long> _nextKite = new();
+
+    private static readonly (int X, int Y)[] Offsets =
+        { (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1) };
+
+    public static bool Applies(BaseCreature c) =>
+        c is { Controlled: true, IsDeadPet: false, Deleted: false } && (Companions.IsCompanion(c) || c is HeroCompanion);
+
+    public static bool IsFleeing(BaseCreature c) => c != null && _fleeing.ContainsKey(c);
+
+    public static bool IsCaster(BaseCreature c) => c is HeroCompanion { Role: HeroRole.Healer or HeroRole.Mage };
+
+    /// <summary>Called by BaseAI.Obey before the pet's orders run.</summary>
+    public static bool Tick(BaseCreature c, BaseAI ai)
+    {
+        try
+        {
+            return TickInner(c, ai);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"CompanionMovement: {e}");
+            _fleeing.Remove(c);
+            return false;
+        }
+    }
+
+    private static bool TickInner(BaseCreature c, BaseAI ai)
+    {
+        if (!Applies(c) || c.Map == null || c.Map == Map.Internal || c.ControlMaster is not { } owner)
+        {
+            _fleeing.Remove(c);
+            _nextKite.Remove(c);
+            _cooldown.Remove(c);
+            return false;
+        }
+
+        var now = Core.TickCount;
+
+        if (_fleeing.TryGetValue(c, out var st))
+        {
+            if (c.Hits >= c.HitsMax * SafeAbove || now >= st.Until || c.ControlOrder == OrderType.Stay)
+            {
+                EndFlee(c, owner, now);
+                return false;
+            }
+
+            Flee(c, ai, owner, st);
+            return true;
+        }
+
+        if (ShouldStartFlee(c, now))
+        {
+            StartFlee(c, owner, now);
+            Flee(c, ai, owner, _fleeing[c]);
+            return true;
+        }
+
+        if (!IsCaster(c))
+        {
+            return false;
+        }
+
+        c.RangeFight = CasterRange;
+
+        // In a fight: back off when something gets close (the mage AI then casts from range).
+        if (c.Combatant is Mobile foe && !foe.Deleted && foe.Alive && foe.Map == c.Map)
+        {
+            if (c.InRange(foe, 2) && !c.Paralyzed && !c.Frozen && now >= _nextKite.GetValueOrDefault(c))
+            {
+                _nextKite[c] = now + 1200; // a step, then a chance to cast
+                return Step(c, ai, Opposite(c.GetDirectionTo(foe)), true);
+            }
+
+            return false;
+        }
+
+        // Following: stay a few steps behind you, not at your elbow.
+        if (c.ControlOrder is OrderType.Follow && c.ControlTarget == owner && c.InRange(owner, 12) && c.Map == owner.Map)
+        {
+            var back = c is HeroCompanion { Role: HeroRole.Healer } ? 2 : 3;
+            var (dx, dy) = Offsets[(int)Opposite(owner.Direction & Direction.Mask)];
+            var spot = new Point2D(owner.X + dx * back, owner.Y + dy * back);
+            var dist = Math.Max(Math.Abs(c.X - spot.X), Math.Abs(c.Y - spot.Y));
+            if (dist <= 0)
+            {
+                c.Direction = owner.Direction & Direction.Mask;
+                return true;
+            }
+
+            // Let the normal follow handle long distances; here we just settle into place.
+            if (!c.InRange(owner, 7))
+            {
+                return false;
+            }
+
+            var dir = c.GetDirectionTo(spot.X, spot.Y);
+            return Step(c, ai, dir, dist > 2 || owner.Direction.HasFlag(Direction.Running)) ||
+                   c.InRange(spot, 1); // blocked next to the spot: good enough, don't crowd you
+        }
+
+        return false;
+    }
+
+    private static bool ShouldStartFlee(BaseCreature c, long now)
+    {
+        if (c.Hits >= c.HitsMax * FleeBelow || c.ControlOrder == OrderType.Stay || now < _cooldown.GetValueOrDefault(c))
+        {
+            return false;
+        }
+
+        return c.Combatant != null || c.Aggressors.Count > 0;
+    }
+
+    private static void StartFlee(BaseCreature c, Mobile owner, long now)
+    {
+        var threat = c.Combatant as Mobile ?? c.FindMostRecentDamager(false);
+        _fleeing[c] = new FleeState { Threat = threat, Until = now + FleeMaxMs };
+
+        c.Combatant = null;
+        c.Warmode = false;
+        c.ControlOrder = OrderType.Follow;
+        c.ControlTarget = owner;
+
+        var line = c is HeroCompanion
+            ? Utility.RandomList("*falls back, badly hurt*", "I need a moment!", "Cover me!")
+            : $"*{c.Name} runs off, badly hurt*";
+        c.PublicOverheadMessage(MessageType.Emote, 0x22, false, line);
+        owner.SendMessage(0x22, $"{c.Name} is badly hurt and runs from the fight. Heal it, or it comes back once it recovers.");
+    }
+
+    private static void EndFlee(BaseCreature c, Mobile owner, long now)
+    {
+        _fleeing.Remove(c);
+        _cooldown[c] = now + FleeCooldownMs;
+        if (c.ControlOrder != OrderType.Stay)
+        {
+            c.ControlOrder = OrderType.Follow;
+            c.ControlTarget = owner;
+        }
+
+        if (c.Hits >= c.HitsMax * SafeAbove)
+        {
+            c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, $"*{c.Name} is ready again*");
+        }
+    }
+
+    private static void Flee(BaseCreature c, BaseAI ai, Mobile owner, FleeState st)
+    {
+        c.Combatant = null;
+        c.Warmode = false;
+
+        var threat = st.Threat;
+        if (threat is { Deleted: false, Alive: true } && threat.Map == c.Map && c.InRange(threat, 12))
+        {
+            // Away from the threat; if that's blocked, try the two sides.
+            var away = Opposite(c.GetDirectionTo(threat));
+            if (!Step(c, ai, away, true) && !Step(c, ai, Turn(away, 1), true))
+            {
+                Step(c, ai, Turn(away, -1), true);
+            }
+
+            return;
+        }
+
+        // Out of reach: go to you and wait there to be healed.
+        if (owner.Map == c.Map && !c.InRange(owner, 2))
+        {
+            Step(c, ai, c.GetDirectionTo(owner), true);
+        }
+    }
+
+    private static bool Step(BaseCreature c, BaseAI ai, Direction d, bool run)
+    {
+        var dir = d & Direction.Mask;
+        if (run)
+        {
+            dir |= Direction.Running;
+        }
+
+        return ai.DoMoveImpl(dir, true) is not MoveResult.Blocked;
+    }
+
+    private static Direction Opposite(Direction d) => (Direction)(((int)(d & Direction.Mask) + 4) & 7);
+
+    private static Direction Turn(Direction d, int by) => (Direction)(((int)(d & Direction.Mask) + by + 8) & 7);
+}

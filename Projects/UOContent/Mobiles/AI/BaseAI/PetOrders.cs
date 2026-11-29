@@ -557,6 +557,12 @@ public abstract partial class BaseAI
             return false;
         }
 
+        // Shard: companions run when badly hurt; caster heroes keep their distance.
+        if (Server.Custom.Pets.CompanionMovement.Tick(Mobile, this))
+        {
+            return true;
+        }
+
         switch (Mobile.ControlOrder)
         {
             case OrderType.None:
