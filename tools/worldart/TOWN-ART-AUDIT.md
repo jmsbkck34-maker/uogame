@@ -1,15 +1,15 @@
 # Felucca town art audit
 
-Map samples cover a 24×24 area around each configured landmark. Decoration counts cover matching repository configuration files. Counts are placements, including repeated uses of an ID. The check excludes named no-draw markers and static ID zero. An absent override may be intentional. Map samples can miss buildings outside the landmark areas.
+Map samples cover a 48×48 area around each configured landmark. Decoration counts cover matching repository configuration files. Counts are placements, including repeated uses of an ID. The check excludes named no-draw markers and static ID zero. An absent override may be intentional. Map samples can miss buildings outside the landmark areas.
 
 | Town | Ground outside pack | Visible map statics outside pack | Decoration placements outside pack | Most frequent map gaps |
 |---|---:|---:|---:|---|
-| Britain | 2 | 0 | 0 | None |
+| Britain | 12 | 0 | 0 | None |
 | Buccaneers Den | 10 | 0 | 0 | None |
 | Cove | 0 | 0 | 0 | None |
-| Jhelom | 0 | 0 | 0 | None |
+| Jhelom | 42 | 0 | 0 | None |
 | Magincia | 0 | 0 | 3 | None |
-| Minoc | 0 | 0 | 0 | None |
+| Minoc | 0 | 32 | 0 | unnamed 0x2F53 (6), unnamed 0x2F55 (6), unnamed 0x31B7 (4), unnamed 0x31B3 (3) |
 | Moonglow | 0 | 0 | 0 | None |
 | Nujel'm | 1 | 0 | 0 | None |
 | Ocllo | 0 | 0 | 0 | None |
@@ -26,6 +26,26 @@ Map samples cover a 24×24 area around each configured landmark. Decoration coun
 
 The open area and surviving columns are in the base map. The Britannia and Felucca Magincia decoration configurations supply additional furnishings and ruins. Dirt patches and grass bands are separate visual blending work, independent of missing static IDs.
 
-## Town art follow-up
+## Audit follow-up
 
-Round 9 covers 156 IDs from the audit. The only remaining static candidates in these samples are 0x1014 (transparent client sprite), 0x1018 (empty tile), and 0x4000 (wearable Gargish Robe, tracked separately from town art). Ground outside the pack is counted separately. Existing terrain can still need visual blending.
+The wider audit added 30 visible static overrides, bringing Round 9 to 186. Uncovered ground placements in these samples use 0x0002 (NODRAW). The remaining static IDs are excluded below.
+
+| Static ID | Reason |
+|---|---|
+| 0x4000 | Wearable, outside the town art scope |
+| 0x1014 | Source sprite is entirely transparent |
+| 0x1018 | Invisible marker |
+| 0x2F53 | Source sprite is entirely transparent |
+| 0x31B3 | Source sprite is entirely transparent |
+| 0x31B7 | Source sprite is entirely transparent |
+| 0x31B8 | Source sprite is entirely transparent |
+| 0x2F55 | Source sprite is entirely transparent |
+| 0x31B6 | Source sprite is entirely transparent |
+| 0x2F50 | Source sprite is entirely transparent |
+| 0x31B4 | Source sprite is entirely transparent |
+| 0x31B9 | Source sprite is entirely transparent |
+| 0x3B63 | Source sprite is entirely transparent |
+| 0x2F54 | Source sprite is entirely transparent |
+| 0x31B5 | Source sprite is entirely transparent |
+| 0x3B66 | Source sprite is entirely transparent |
+| 0x3B65 | Source sprite is entirely transparent |

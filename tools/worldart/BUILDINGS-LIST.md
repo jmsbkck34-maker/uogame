@@ -1001,7 +1001,7 @@ This round excludes 20 entries with no visible pixels, including the DarkSource 
 | mass dispel scrol | object | 1 | 1 | 0x1F62 |
 | crystalline blackroc | object | 3 | 0 | 0x5733-0x5735 |
 
-## Round 9: 156 town audit additions
+## Round 9: 186 town audit additions
 
 Shared kits found in Felucca landmark samples and town decoration configurations.
 
@@ -1047,3 +1047,15 @@ Shared kits found in Felucca landmark samples and town decoration configurations
 | chaos shield | object | 1 | 11 | 0x1BC3 |
 | sandstone column | object | 1 | 4 | 0x0194 |
 | poppies | object | 1 | 2 | 0x0CBE |
+| log roof | object | 6 | 65 | 0x05F0, 0x05F1, 0x05F2, 0x05FC, 0x05FD, 0x05FE |
+| log table | object | 1 | 1 | 0x11E1 |
+| spine | object | 2 | 3 | 0x1B1B, 0x1B1C |
+| unnamed | object | 4 | 10 | 0x229B, 0x22AB, 0x3EE9, 0x3EEC |
+| log post | object | 1 | 5 | 0x009D |
+| log wall | object | 2 | 70 | 0x0097, 0x00A5 |
+| teleporter | object | 8 | 8 | 0x17E1, 0x17E2, 0x17E3, 0x17E4, 0x17E6, 0x17E7, 0x17E8, 0x17E9 |
+| white poppies | object | 1 | 9 | 0x0C8D |
+| sandstone floor | object | 1 | 7 | 0x0528 |
+| sandstone wall | object | 2 | 79 | 0x0180, 0x0189 |
+| sandstone stairs | object | 1 | 2 | 0x0779 |
+| lilly pads | object | 1 | 9 | 0x0DBE |
