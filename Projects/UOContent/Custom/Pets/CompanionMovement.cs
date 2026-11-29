@@ -85,6 +85,12 @@ public static class CompanionMovement
             return true;
         }
 
+        // Cats and dogs: now and then, run off to play with a rat, a chicken... (CompanionPlay).
+        if (Companions.IsCompanion(c))
+        {
+            return CompanionPlay.Tick(c, owner, now, (d, run) => Step(c, ai, d, run));
+        }
+
         if (!IsCaster(c))
         {
             return false;
