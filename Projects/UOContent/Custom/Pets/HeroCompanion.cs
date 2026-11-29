@@ -421,8 +421,14 @@ public partial class HeroCompanion : BaseCreature
         {
             var horse = new Horse();
             Server.Custom.Creatures.CreatureModels.Apply(horse); // the shard's horse look
+            horse.Hue = 0x4001; // ethereal: see-through, like an ethereal mount
             horse.MoveToWorld(Location, Map);
             horse.Rider = this;
+            if (FindItemOnLayer(Layer.Mount) is { } ridden)
+            {
+                ridden.Hue = 0x4001;
+            }
+
             _summonedMount = horse;
             PlaySound(0xA8);
             Effects.SendLocationParticles(EffectItem.Create(Location, Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
