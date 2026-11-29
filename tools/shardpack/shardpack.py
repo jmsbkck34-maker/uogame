@@ -181,7 +181,7 @@ def coverage():
             rnd = int(m.group(1))
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if rnd >= 2 and len(cells) == 6 and cells[0].isdigit():
+        if rnd >= 2 and len(cells) == 6 and cells[0].isdigit() and "skip" not in cells[3]:
             rounds[rnd].add(cells[1])
     for r in (1, 2, 3):
         done = len(rounds[r] & built)
