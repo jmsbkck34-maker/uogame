@@ -67,6 +67,7 @@
 # Art and map tools (and the shard's own model art) are tracked. Never commit EA exports.
 !/tools/animforge/
 !/tools/mapforge/
+!/tools/worldart/
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/
