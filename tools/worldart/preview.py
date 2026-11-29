@@ -141,6 +141,34 @@ class Art:
         return img, False
 
 
+DECORATION = os.path.join(REPO, "Distribution", "Data", "Decoration")
+_INVISIBLE = {"Spawner", "Teleporter", "KeywordTeleporter", "SkillTeleporter", "Moongate", "PublicMoongate"}
+
+
+def decoration(x0, y0, size):
+    """Items the decoration files place on Felucca (Britannia + Felucca folders) inside the area."""
+    import glob
+    import re
+
+    out = []
+    for f in glob.glob(os.path.join(DECORATION, "Britannia", "*.cfg")) + glob.glob(os.path.join(DECORATION, "Felucca", "*.cfg")):
+        item = None
+        for line in open(f, encoding="utf-8", errors="ignore"):
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            m = re.match(r"([A-Za-z]\w*)\s+0x([0-9A-Fa-f]+)", s)
+            if m:
+                item = None if m.group(1) in _INVISIBLE else int(m.group(2), 16)
+                continue
+            m = re.match(r"(-?\d+)\s+(-?\d+)\s+(-?\d+)", s)
+            if m and item is not None:
+                x, y, z = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                if x0 <= x < x0 + size and y0 <= y < y0 + size:
+                    out.append((x, y, z, item))
+    return out
+
+
 def render(world, art, x0, y0, size, out):
     W, H = size * 44 + 88, size * 44 + 300
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -150,6 +178,9 @@ def render(world, art, x0, y0, size, out):
         for by in range(y0 >> 3, ((y0 + size) >> 3) + 1):
             for sx, sy, sz, sid in world.block_statics(bx, by):
                 stat.setdefault((sx, sy), []).append((sz, sid))
+    # Doors, signs, furniture and lamps are placed by the decoration files, not built into the map.
+    for x, y, z, item_id in decoration(x0, y0, size):
+        stat.setdefault((x, y), []).append((z, item_id))
     items = []
     for x in range(x0, x0 + size):
         for y in range(y0, y0 + size):
