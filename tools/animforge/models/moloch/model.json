@@ -1,0 +1,9 @@
+{
+  "name": "Moloch",
+  "body": 1764,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Chaos Daemon",
+  "body": 1763,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

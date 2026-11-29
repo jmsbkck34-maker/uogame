@@ -242,3 +242,10 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1747 | lich-lord | monster | Original undead caster rig |
 | 1757 | skeletal-mage | monster | Original undead caster rig |
 | 1806 | ancient-lich | monster | Original undead caster rig |
+| 1343 | daemon | monster | Winged daemon rig |
+| 1369 | balron | monster | Winged daemon rig |
+| 1373 | succubus | monster | Winged daemon rig |
+| 1763 | chaos-daemon | monster | Winged daemon rig |
+| 1764 | moloch | monster | Winged daemon rig |
+| 1800 | crystal-daemon | monster | Winged daemon rig |
+| 1804 | ice-fiend | monster | Winged daemon rig |
