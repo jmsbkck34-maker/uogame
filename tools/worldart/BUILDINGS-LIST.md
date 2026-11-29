@@ -1001,7 +1001,7 @@ This round excludes 20 entries with no visible pixels, including the DarkSource 
 | mass dispel scrol | object | 1 | 1 | 0x1F62 |
 | crystalline blackroc | object | 3 | 0 | 0x5733-0x5735 |
 
-## Round 9: 186 town audit additions
+## Round 9: 192 town audit additions
 
 Shared kits found in Felucca landmark samples and town decoration configurations.
 
@@ -1059,3 +1059,6 @@ Shared kits found in Felucca landmark samples and town decoration configurations
 | sandstone wall | object | 2 | 79 | 0x0180, 0x0189 |
 | sandstone stairs | object | 1 | 2 | 0x0779 |
 | lilly pads | object | 1 | 9 | 0x0DBE |
+| fertile dirt | object | 1 | 1 | 0x0F81 |
+| sandstone wall | object | 2 | 9 | 0x0187, 0x01B4 |
+| sandstone table | object | 3 | 4 | 0x1DBE, 0x1DBF, 0x1DC0 |
