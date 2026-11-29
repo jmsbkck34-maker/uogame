@@ -50,7 +50,7 @@ public abstract partial class BasePotion : Item, ICraftable, ICommodity
     {
         _potionEffect = effect;
 
-        Stackable = Core.ML;
+        Stackable = Core.ML || Server.Custom.Crafting.PotionTiers.PotionsStack; // Shard: potions stack
     }
 
     public override double DefaultWeight => 1.0;

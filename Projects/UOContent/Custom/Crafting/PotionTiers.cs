@@ -28,6 +28,29 @@ public static class PotionTiers
     };
 
     public static bool Enabled => ServerConfiguration.GetSetting("shard.alchemy.bestTier", true);
+
+    /// <summary>Potions stack (shard.potions.stack); stock rules only stack them from Mondain's Legacy on.</summary>
+    public static bool PotionsStack => ServerConfiguration.GetSetting("shard.potions.stack", true);
+
+    public static void Initialize()
+    {
+        // Potions made before this setting were saved as non-stacking: make them stack too.
+        EventSink.ServerStarted += () =>
+        {
+            if (!PotionsStack)
+            {
+                return;
+            }
+
+            foreach (var item in World.Items.Values)
+            {
+                if (item is BasePotion { Stackable: false } potion)
+                {
+                    potion.Stackable = true;
+                }
+            }
+        };
+    }
     private static double MinChance => ServerConfiguration.GetSetting("shard.alchemy.bestTierChancePercent", 50) / 100.0;
 
     /// <summary>The tier to brew instead of <paramref name="chosen"/> (or <paramref name="chosen"/> itself).</summary>

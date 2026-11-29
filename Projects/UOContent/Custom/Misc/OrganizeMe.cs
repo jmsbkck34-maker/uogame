@@ -139,6 +139,27 @@ public static class OrganizeMe
 
         var emptied = FlattenBags(pm, pack, out var leftInBags);
 
+        // Merge matching stacks (potions, reagents, ammo...) that are lying side by side.
+        var loose = new List<Item>(pack.Items);
+        for (var i = 0; i < loose.Count; i++)
+        {
+            var a = loose[i];
+            if (a.Deleted || !a.Stackable)
+            {
+                continue;
+            }
+
+            for (var j = i + 1; j < loose.Count; j++)
+            {
+                var b = loose[j];
+                if (!b.Deleted && b.Stackable && b.GetType() == a.GetType() && b.ItemID == a.ItemID && b.Hue == a.Hue &&
+                    a.StackWith(pm, b, false))
+                {
+                    // b was merged into a (and deleted)
+                }
+            }
+        }
+
         var items = new List<Item>(pack.Items);
         items.Sort((a, b) =>
         {
