@@ -291,19 +291,8 @@ namespace Server.Menus.Questions
 
                     var dest = m_Destination.Locations.RandomElement();
 
-                    Map destMap;
-                    if (m_Mobile.Map == Map.Trammel)
-                    {
-                        destMap = Map.Trammel;
-                    }
-                    else if (m_Mobile.Map == Map.Felucca)
-                    {
-                        destMap = Map.Felucca;
-                    }
-                    else
-                    {
-                        destMap = m_Mobile.Murderer ? Map.Felucca : Map.Trammel;
-                    }
+                    // Shard: Felucca-only world, so Help > Stuck always lands in Felucca (Trammel has no spawns).
+                    var destMap = Map.Felucca;
 
                     BaseCreature.TeleportPets(m_Mobile, dest, destMap);
                     m_Mobile.MoveToWorld(dest, destMap);
