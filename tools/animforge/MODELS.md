@@ -69,7 +69,34 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1195 | bard-player-female | people | Female Bard player body |
 | 1196 | beastmaster-player-female | people | Female Beastmaster player body |
 | 1197 | shapeshifter-player-male | people | Male Shapeshifter player body |
-| Free | 1007–1009, 1013–1019, 1025, 1198–1238 | | Use these for new models |
+| 1198 | (planned: orc) | monster | Reskin batch 1: Orc |
+| 1199 | (planned: ettin) | monster | Reskin batch 1: Ettin |
+| 1200 | (planned: troll) | monster | Reskin batch 1: Troll |
+| 1201 | (planned: ogre) | monster | Reskin batch 1: Ogre |
+| 1202 | (planned: lizardman) | monster | Reskin batch 1: Lizardman |
+| 1203 | (planned: ratman) | monster | Reskin batch 1: Ratman |
+| 1204 | (planned: headless-one) | monster | Reskin batch 1: Headless One |
+| 1205 | (planned: skeleton) | monster | Reskin batch 1: Skeleton |
+| 1206 | (planned: zombie) | monster | Reskin batch 1: Zombie |
+| 1207 | (planned: ghoul) | monster | Reskin batch 1: Ghoul |
+| 1208 | (planned: harpy) | monster | Reskin batch 1: Harpy |
+| 1209 | (planned: giant-spider) | monster | Reskin batch 1: Giant Spider |
+| 1210 | (planned: gazer) | monster | Reskin batch 1: Gazer (needs cast) |
+| 1211 | (planned: gargoyle) | monster | Reskin batch 1: Gargoyle |
+| 1212 | (planned: corpser) | monster | Reskin batch 1: Corpser |
+| 1213 | (planned: reaper) | monster | Reskin batch 1: Reaper (needs cast) |
+| 1214 | (planned: water-elemental) | monster | Reskin batch 1: Water Elemental (needs cast) |
+| 1215 | (planned: grey-wolf) | animal | Reskin batch 1: Grey Wolf |
+| 1216 | (planned: timber-wolf) | animal | Reskin batch 1: Timber Wolf |
+| 1217 | (planned: brown-bear) | animal | Reskin batch 1: Brown Bear |
+| 1218 | (planned: black-bear) | animal | Reskin batch 1: Black Bear |
+| 1219 | (planned: grizzly-bear) | animal | Reskin batch 1: Grizzly Bear |
+| 1220 | (planned: cougar) | animal | Reskin batch 1: Cougar |
+| 1221 | (planned: panther) | animal | Reskin batch 1: Panther |
+| 1222 | (planned: hind) | animal | Reskin batch 1: Hind |
+| 1223 | (planned: great-hart) | animal | Reskin batch 1: Great Hart |
+| 1224 | (planned: boar) | animal | Reskin batch 1: Boar |
+| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, 1225–1238 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |

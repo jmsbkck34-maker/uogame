@@ -3539,6 +3539,13 @@ namespace Server.Mobiles
             }
         }
 
+        // Shard: creature reskins (Custom/Creatures/CreatureModels.cs).
+        public override void OnAfterSpawn()
+        {
+            base.OnAfterSpawn();
+            Server.Custom.Creatures.CreatureModels.Apply(this);
+        }
+
         public override void OnDeath(Container c)
         {
             if (Spawner is BaseSpawner spawner)
