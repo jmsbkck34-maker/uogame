@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ModernUO.CodeGeneratedEvents;
 using ModernUO.Serialization;
 using Server.Items;
 using Server.Mobiles;
@@ -7,31 +8,19 @@ using Server.Mobiles;
 namespace Server.Custom.Misc;
 
 /// <summary>
-/// Shard custom: [organizeme. Sorts the loose items in the player's backpack into labeled, colored
-/// bags by kind (reagents, potions, gems, resources, weapons, armor ...). Stacks merge as they go in.
-/// Bags made by an earlier [organizeme are reused. Gold, checks, keys, other containers and items
-/// that can't be moved stay where they are.
+/// Shard custom: [organizeme, for the grid backpack. Empties every ordinary bag in the backpack (bags, plain
+/// pouches, backpacks, old organizer bags) into the backpack itself, merging stacks and removing the empty
+/// bags, then sorts everything into grid order by kind: gold, bandages, potions, reagents, scrolls, ammo,
+/// weapons, armor, clothing, jewelry, tools, resources, gems, food, books, shard items, the rest. Trapped
+/// pouches, keyrings and other special containers stay. Bags are also emptied at login.
+/// The grid backpack shows items in the order of their container position, so the order is saved.
 /// </summary>
 public static class OrganizeMe
 {
-    private record Category(string Name, int Hue);
-
-    private static readonly Category Reagents = new("Reagents", 0x48D);
-    private static readonly Category Potions = new("Potions", 0x21);
-    private static readonly Category Healing = new("Bandages", 0x3B2);
-    private static readonly Category Scrolls = new("Scrolls", 0x480);
-    private static readonly Category Gems = new("Gems", 0x489);
-    private static readonly Category Resources = new("Resources", 0x972);
-    private static readonly Category Ammo = new("Arrows and bolts", 0x59B);
-    private static readonly Category Weapons = new("Weapons", 0x455);
-    private static readonly Category Armor = new("Armor", 0x3E9);
-    private static readonly Category Clothing = new("Clothing", 0x4F2);
-    private static readonly Category Jewelry = new("Jewelry", 0x8A5);
-    private static readonly Category Tools = new("Tools", 0x96D);
-    private static readonly Category Food = new("Food", 0x2E);
-    private static readonly Category Books = new("Books and runes", 0x485);
-    private static readonly Category Shard = new("Shard items", 0x8A5);
-    private static readonly Category Misc = new("Miscellaneous", 0x3BF);
+    // Grid order: position (X, Y) in the backpack encodes the slot, read row by row by the client grid.
+    private const int GridX = 44;
+    private const int GridY = 65;
+    private const int PerRow = 100;
 
     private static readonly HashSet<Type> _gemTypes = new()
     {
@@ -52,28 +41,80 @@ public static class OrganizeMe
         });
     }
 
-    private static Category Classify(Item item) =>
+    [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
+    public static void OnLogin(PlayerMobile pm)
+    {
+        if (pm.Backpack != null)
+        {
+            var emptied = FlattenBags(pm, pm.Backpack, out _);
+            if (emptied > 0)
+            {
+                pm.SendMessage(0x3B2, $"Emptied {emptied} bag{(emptied == 1 ? "" : "s")} into your backpack (no bags in bags). [organizeme sorts it.");
+            }
+        }
+    }
+
+    // Lower sorts first.
+    private static int Order(Item item) =>
         item switch
         {
-            Gold or BankCheck or Key or KeyRing or Container => null, // stay loose
-            BaseReagent => Reagents,
-            BasePotion => Potions,
-            Bandage => Healing,
-            SpellScroll or BlankScroll => Scrolls,
-            Arrow or Bolt => Ammo,
-            BaseWeapon => Weapons,
-            BaseArmor => Armor,
-            BaseClothing => Clothing,
-            BaseJewel => Jewelry,
-            BaseTool or BaseHarvestTool => Tools,
-            Server.Items.Food => Food,
-            Spellbook or Runebook or RecallRune or BaseBook => Books,
+            Gold or BankCheck => 0,
+            Bandage => 1,
+            BasePotion => 2,
+            BaseReagent => 3,
+            SpellScroll or BlankScroll => 4,
+            Arrow or Bolt => 5,
+            BaseWeapon => 6,
+            BaseArmor => 7,
+            BaseClothing => 8,
+            BaseJewel => 9,
+            BaseTool or BaseHarvestTool => 10,
             BaseIngot or BaseOre or Log or Board or BaseHides or BaseLeather or BaseGranite or Cloth or BoltOfCloth
-                or UncutCloth or Feather or Shaft or Bone or Sand or Wool or Cotton or Flax => Resources,
-            _ when _gemTypes.Contains(item.GetType()) => Gems,
-            _ when item.GetType().Namespace?.StartsWith("Server.Custom", StringComparison.Ordinal) == true => Shard,
-            _ => Misc
+                or UncutCloth or Feather or Shaft or Bone or Sand or Wool or Cotton or Flax => 11,
+            _ when _gemTypes.Contains(item.GetType()) => 12,
+            Server.Items.Food => 13,
+            Spellbook or Runebook or RecallRune or BaseBook => 14,
+            Key or KeyRing => 15,
+            _ when item.GetType().Namespace?.StartsWith("Server.Custom", StringComparison.Ordinal) == true => 16,
+            Container => 18,
+            _ => 17
         };
+
+    /// <summary>An ordinary bag that gets emptied into the backpack (special containers stay).</summary>
+    private static bool IsPlainBag(Item item) =>
+        item is OrganizerBag or Bag or Backpack ||
+        item is Pouch { TrapType: TrapType.None };
+
+    /// <summary>Moves everything out of ordinary bags (and bags inside them) into the pack; removes the empty bags.</summary>
+    public static int FlattenBags(Mobile m, Container pack, out int leftInBags)
+    {
+        leftInBags = 0;
+        var emptied = 0;
+        foreach (var bag in new List<Item>(pack.Items))
+        {
+            if (bag is not Container c || !IsPlainBag(c) || !c.Movable)
+            {
+                continue;
+            }
+
+            FlattenBags(m, c, out _); // bags inside this bag first
+            foreach (var item in new List<Item>(c.Items))
+            {
+                if (!pack.TryDropItem(m, item, false, false))
+                {
+                    leftInBags++;
+                }
+            }
+
+            if (c.Items.Count == 0)
+            {
+                c.Delete();
+                emptied++;
+            }
+        }
+
+        return emptied;
+    }
 
     public static void Organize(PlayerMobile pm)
     {
@@ -82,7 +123,7 @@ public static class OrganizeMe
             return;
         }
 
-        if (_lastUse.TryGetValue(pm, out var last) && Core.Now - last < TimeSpan.FromSeconds(5))
+        if (_lastUse.TryGetValue(pm, out var last) && Core.Now - last < TimeSpan.FromSeconds(3))
         {
             pm.SendMessage("You just organized your backpack. Wait a few seconds.");
             return;
@@ -96,92 +137,36 @@ public static class OrganizeMe
             return;
         }
 
-        // Bags from an earlier [organizeme, by category name.
-        var bags = new Dictionary<string, List<OrganizerBag>>();
-        foreach (var item in pack.Items)
+        var emptied = FlattenBags(pm, pack, out var leftInBags);
+
+        var items = new List<Item>(pack.Items);
+        items.Sort((a, b) =>
         {
-            if (item is OrganizerBag bag && bag.Category != null)
+            var c = Order(a).CompareTo(Order(b));
+            if (c == 0)
             {
-                if (!bags.TryGetValue(bag.Category, out var list))
-                {
-                    bags[bag.Category] = list = new List<OrganizerBag>();
-                }
-
-                list.Add(bag);
+                c = string.CompareOrdinal(a.GetType().Name, b.GetType().Name);
             }
-        }
 
-        // Copy first: moving items changes pack.Items.
-        var loose = new List<Item>(pack.Items);
-        var moved = 0;
-        var newBags = 0;
-        var leftOver = 0;
+            if (c == 0)
+            {
+                c = a.Hue.CompareTo(b.Hue);
+            }
 
-        foreach (var item in loose)
+            return c != 0 ? c : a.Serial.CompareTo(b.Serial);
+        });
+
+        for (var i = 0; i < items.Count; i++)
         {
-            if (item.Deleted || item.Parent != pack || !item.Movable || item is OrganizerBag)
-            {
-                continue;
-            }
-
-            var category = Classify(item);
-            if (category == null)
-            {
-                continue;
-            }
-
-            if (!bags.TryGetValue(category.Name, out var list))
-            {
-                bags[category.Name] = list = new List<OrganizerBag>();
-            }
-
-            var placed = false;
-            foreach (var bag in list)
-            {
-                if (bag.TryDropItem(pm, item, false, false))
-                {
-                    placed = true;
-                    break;
-                }
-            }
-
-            if (!placed)
-            {
-                // Need a new bag. It goes into the pack first, so the pack must have room for it.
-                var bag = new OrganizerBag(category.Name, category.Hue);
-                if (!pack.TryDropItem(pm, bag, false, false))
-                {
-                    bag.Delete();
-                    leftOver++;
-                    continue;
-                }
-
-                list.Add(bag);
-                newBags++;
-
-                if (!bag.TryDropItem(pm, item, false, false))
-                {
-                    leftOver++;
-                    continue;
-                }
-            }
-
-            moved++;
+            items[i].Location = new Point3D(GridX + i % PerRow, GridY + i / PerRow, 0);
         }
 
         pm.PlaySound(0x48);
-
-        if (moved == 0)
+        var msg = $"Sorted {items.Count} item{(items.Count == 1 ? "" : "s")} into your backpack grid";
+        msg += emptied > 0 ? $" and emptied {emptied} bag{(emptied == 1 ? "" : "s")}." : ".";
+        if (leftInBags > 0)
         {
-            pm.SendMessage("Your backpack is already organized.");
-            return;
-        }
-
-        var msg = $"Organized {moved} item{(moved == 1 ? "" : "s")}";
-        msg += newBags > 0 ? $", with {newBags} new bag{(newBags == 1 ? "" : "s")}." : ".";
-        if (leftOver > 0)
-        {
-            msg += $" {leftOver} item{(leftOver == 1 ? "" : "s")} didn't fit and stayed loose.";
+            msg += $" {leftInBags} item{(leftInBags == 1 ? "" : "s")} didn't fit and stayed in a bag.";
         }
 
         pm.SendMessage(0x3F, msg);

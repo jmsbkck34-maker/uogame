@@ -253,15 +253,19 @@ index 0dfac5283..92686e081 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
-index e3f3b55d0..df5969311 100644
+index e3f3b55d0..7e6e41845 100644
 --- a/src/ClassicUO.Client/Configuration/Profile.cs
 +++ b/src/ClassicUO.Client/Configuration/Profile.cs
-@@ -249,6 +249,8 @@ namespace ClassicUO.Configuration
+@@ -249,6 +249,12 @@ namespace ClassicUO.Configuration
          public bool HideChatGradient { get; set; } = false;
  
          public bool StandardSkillsGump { get; set; } = true;
 +        // Shard: the Skills button and hotkey open the shard's own skill window ([myskills) instead.
 +        public bool ShardSkillWindow { get; set; } = true;
++        // Shard: the backpack opens as a resizable grid (GridContainerGump); its size and place are remembered.
++        public bool GridBackpack { get; set; } = true;
++        public Point GridBackpackSize { get; set; } = new Point(8 + 8 + 6 * 48, 26 + 8 + 5 * 48);
++        public Point GridBackpackPosition { get; set; } = new Point(600, 300);
  
          public bool ShowNewMobileNameIncoming { get; set; } = true;
          public bool ShowNewCorpseNameIncoming { get; set; } = true;
@@ -496,6 +500,455 @@ index 813d1ec8c..7482cf4ad 100644
          private static bool IsGargoyleBody(ushort graphic)
          {
              return graphic == 0x029A || graphic == 0x029B
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
+new file mode 100644
+index 000000000..78a6ee9db
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
+@@ -0,0 +1,443 @@
++﻿// SPDX-License-Identifier: BSD-2-Clause
++
++using System;
++using System.Collections.Generic;
++using ClassicUO.Configuration;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.GameObjects;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Input;
++using ClassicUO.Renderer;
++using Microsoft.Xna.Framework;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    /// <summary>
++    /// Shard: the backpack as a resizable grid of item slots. Drag the corner to resize; the mouse wheel
++    /// scrolls. Items show in the order of their position in the container (row by row), which the server's
++    /// [organizeme sets; dropping an item on a slot puts it there. Drop on a matching stack to merge, or on a
++    /// container to put it inside.
++    /// </summary>
++    internal sealed class GridContainerGump : ResizableGump
++    {
++        public const int Slot = 46;
++        public const int Gap = 2;
++        private const int Pad = 8;
++        private const int Top = 26;
++
++        // Container position that encodes a grid index (the server stores it).
++        public const int GridX = 44;
++        public const int GridY = 65;
++        public const int PerRow = 100;
++
++        private readonly AlphaBlendControl _background;
++        private readonly Label _title;
++        private readonly List<Control> _slots = new List<Control>();
++        private int _signature;
++        private int _scrollRow;
++        private uint _nextCheck;
++
++        public GridContainerGump(World world, uint serial) : base(
++            world,
++            Math.Max(MinWidth, ProfileManager.CurrentProfile?.GridBackpackSize.X ?? 0),
++            Math.Max(MinHeight, ProfileManager.CurrentProfile?.GridBackpackSize.Y ?? 0),
++            MinWidth,
++            MinHeight,
++            serial,
++            0
++        )
++        {
++            CanMove = true;
++            AcceptMouseInput = true;
++            CanCloseWithRightClick = true;
++
++            var pos = ProfileManager.CurrentProfile?.GridBackpackPosition ?? new Point(100, 100);
++            X = pos.X;
++            Y = pos.Y;
++
++            _background = new AlphaBlendControl(0.85f) { Width = Width, Height = Height };
++            Insert(0, _background);
++            _title = new Label("Backpack", true, 0x0035, 0, 1) { X = Pad, Y = 5 };
++            Add(_title);
++
++            ResizeCompleted += (sender, e) =>
++            {
++                if (ProfileManager.CurrentProfile != null)
++                {
++                    ProfileManager.CurrentProfile.GridBackpackSize = new Point(Width, Height);
++                }
++
++                Rebuild();
++            };
++
++            Rebuild();
++        }
++
++        private static int MinWidth => 2 * Pad + 4 * (Slot + Gap);
++        private static int MinHeight => Top + Pad + 2 * (Slot + Gap);
++
++        public override GumpType GumpType => GumpType.Container;
++
++        private int Columns => Math.Max(1, (Width - 2 * Pad + Gap) / (Slot + Gap));
++        private int Rows => Math.Max(1, (Height - Top - Pad + Gap) / (Slot + Gap));
++
++        /// <summary>Items in the container, in grid order (position row by row, then serial).</summary>
++        public List<Item> Contents()
++        {
++            var list = new List<Item>();
++            Entity container = World.Get(LocalSerial);
++
++            if (container == null)
++            {
++                return list;
++            }
++
++            for (LinkedObject i = container.Items; i != null; i = i.Next)
++            {
++                var item = (Item)i;
++
++                if (item.Amount > 0 && !item.IsDestroyed)
++                {
++                    list.Add(item);
++                }
++            }
++
++            list.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X != b.X ? a.X.CompareTo(b.X) : a.Serial.CompareTo(b.Serial));
++
++            return list;
++        }
++
++        private int Signature(List<Item> items)
++        {
++            var hash = items.Count;
++
++            foreach (var it in items)
++            {
++                hash = hash * 31 + (int)it.Serial;
++                hash = hash * 31 + it.Amount;
++                hash = hash * 31 + it.X * 1000 + it.Y;
++                hash = hash * 31 + it.DisplayedGraphic + it.Hue;
++            }
++
++            return hash;
++        }
++
++        public void Rebuild()
++        {
++            foreach (var c in _slots)
++            {
++                c.Dispose();
++            }
++
++            _slots.Clear();
++
++            var items = Contents();
++            _signature = Signature(items);
++
++            var cols = Columns;
++            var rows = Rows;
++            var totalRows = (items.Count + 1 + cols - 1) / cols; // always one free slot to drop into
++            _scrollRow = Math.Clamp(_scrollRow, 0, Math.Max(0, totalRows - rows));
++
++            var weight = 0;
++            foreach (var it in items)
++            {
++                weight += it.ItemData.Weight * Math.Max(1, (int)it.Amount);
++            }
++
++            _title.Text = totalRows > rows
++                ? $"Backpack ({items.Count} items, rows {_scrollRow + 1}-{Math.Min(totalRows, _scrollRow + rows)} of {totalRows})"
++                : $"Backpack ({items.Count} items)";
++
++            var first = _scrollRow * cols;
++            for (var r = 0; r < rows; r++)
++            {
++                for (var c = 0; c < cols; c++)
++                {
++                    var index = first + r * cols + c;
++                    var item = index < items.Count ? items[index] : null;
++                    var slot = new GridSlot(this, index, item?.Serial ?? 0)
++                    {
++                        X = Pad + c * (Slot + Gap),
++                        Y = Top + r * (Slot + Gap)
++                    };
++                    _slots.Add(slot);
++                    Add(slot);
++                }
++            }
++        }
++
++        public override void OnResize()
++        {
++            base.OnResize();
++
++            if (_background != null)
++            {
++                _background.Width = Width;
++                _background.Height = Height;
++            }
++        }
++
++        public override void Update()
++        {
++            base.Update();
++
++            if (IsDisposed)
++            {
++                return;
++            }
++
++            Item container = World.Items.Get(LocalSerial);
++
++            if (container == null || container.IsDestroyed)
++            {
++                Dispose();
++
++                return;
++            }
++
++            if (Time.Ticks >= _nextCheck)
++            {
++                _nextCheck = Time.Ticks + 200;
++
++                if (Signature(Contents()) != _signature)
++                {
++                    Rebuild();
++                }
++            }
++        }
++
++        protected override void OnMouseWheel(MouseEventType delta)
++        {
++            if (delta == MouseEventType.WheelScrollUp)
++            {
++                _scrollRow--;
++            }
++            else if (delta == MouseEventType.WheelScrollDown)
++            {
++                _scrollRow++;
++            }
++
++            Rebuild();
++        }
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            // Dropped on the window but not on a slot: put it at the end.
++            if (button == MouseButtonType.Left && Client.Game.UO.GameCursor.ItemHold.Enabled)
++            {
++                DropAt(Contents().Count, 0);
++                return;
++            }
++
++            base.OnMouseUp(x, y, button);
++        }
++
++        protected override void OnDragEnd(int x, int y)
++        {
++            base.OnDragEnd(x, y);
++
++            if (ProfileManager.CurrentProfile != null)
++            {
++                ProfileManager.CurrentProfile.GridBackpackPosition = new Point(X, Y);
++            }
++        }
++
++        /// <summary>Drops the held item on a slot: merges with a matching stack, goes into a container, or takes the slot.</summary>
++        public void DropAt(int index, uint target)
++        {
++            var hold = Client.Game.UO.GameCursor.ItemHold;
++
++            if (!hold.Enabled || hold.IsFixedPosition)
++            {
++                return;
++            }
++
++            Item onSlot = target != 0 ? World.Items.Get(target) : null;
++
++            if (onSlot != null && onSlot.Serial != hold.Serial)
++            {
++                var stacks = onSlot.ItemData.IsStackable && onSlot.Graphic == hold.Graphic && onSlot.Hue == hold.Hue;
++
++                if (stacks || onSlot.ItemData.IsContainer)
++                {
++                    GameActions.DropItem(hold.Serial, 0xFFFF, 0xFFFF, 0, onSlot.Serial);
++                    Mouse.CancelDoubleClick = true;
++
++                    return;
++                }
++            }
++
++            GameActions.DropItem(hold.Serial, GridX + index % PerRow, GridY + index / PerRow, 0, LocalSerial);
++            Mouse.CancelDoubleClick = true;
++        }
++
++        public override void Dispose()
++        {
++            if (ProfileManager.CurrentProfile != null)
++            {
++                ProfileManager.CurrentProfile.GridBackpackPosition = new Point(X, Y);
++            }
++
++            base.Dispose();
++        }
++
++        private sealed class GridSlot : Control
++        {
++            private readonly GridContainerGump _gump;
++            private readonly int _index;
++            private readonly uint _serial;
++
++            public GridSlot(GridContainerGump gump, int index, uint serial)
++            {
++                _gump = gump;
++                _index = index;
++                _serial = serial;
++                Width = Slot;
++                Height = Slot;
++                AcceptMouseInput = true;
++                CanMove = false;
++                WantUpdateSize = false;
++
++                Item item = serial != 0 ? gump.World.Items.Get(serial) : null;
++
++                if (item != null)
++                {
++                    if (gump.World.ClientFeatures.TooltipsEnabled)
++                    {
++                        SetTooltip(serial);
++                    }
++
++                    if (item.ItemData.IsStackable && item.Amount > 1)
++                    {
++                        var amount = new Label(item.Amount.ToString(), true, 0x0481, 0, 1)
++                        {
++                            X = 2,
++                            Y = Slot - 16
++                        };
++                        Add(amount);
++                    }
++                }
++            }
++
++            public override void Update()
++            {
++                base.Update();
++
++                if (IsDisposed || _serial == 0 || !_gump.World.InGame)
++                {
++                    return;
++                }
++
++                if (!Client.Game.UO.GameCursor.ItemHold.Enabled
++                    && Mouse.LButtonPressed
++                    && UIManager.LastControlMouseDown(MouseButtonType.Left) == this)
++                {
++                    Point offset = Mouse.LDragOffset;
++
++                    if (Math.Abs(offset.X) >= Constants.MIN_PICKUP_DRAG_DISTANCE_PIXELS
++                        || Math.Abs(offset.Y) >= Constants.MIN_PICKUP_DRAG_DISTANCE_PIXELS)
++                    {
++                        Item item = _gump.World.Items.Get(_serial);
++
++                        if (item != null)
++                        {
++                            ref readonly var art = ref Client.Game.UO.Arts.GetArt(item.DisplayedGraphic);
++                            GameActions.PickUp(_gump.World, _serial, art.UV.Width >> 1, art.UV.Height >> 1);
++                        }
++                    }
++                }
++                else if (MouseIsOver)
++                {
++                    SelectedObject.Object = _gump.World.Get(_serial);
++                }
++            }
++
++            protected override void OnMouseUp(int x, int y, MouseButtonType button)
++            {
++                if (button == MouseButtonType.Left && Client.Game.UO.GameCursor.ItemHold.Enabled)
++                {
++                    _gump.DropAt(_index, _serial);
++                    return;
++                }
++
++                if (button == MouseButtonType.Left && _serial != 0 && !_gump.World.DelayedObjectClickManager.IsEnabled)
++                {
++                    _gump.World.DelayedObjectClickManager.Set(
++                        _serial,
++                        Mouse.Position.X - _gump.ScreenCoordinateX,
++                        Mouse.Position.Y - _gump.ScreenCoordinateY,
++                        Time.Ticks + Mouse.MOUSE_DELAY_DOUBLE_CLICK
++                    );
++                }
++
++                base.OnMouseUp(x, y, button);
++            }
++
++            protected override bool OnMouseDoubleClick(int x, int y, MouseButtonType button)
++            {
++                if (button != MouseButtonType.Left || _serial == 0 || _gump.World.TargetManager.IsTargeting)
++                {
++                    return false;
++                }
++
++                _gump.World.DelayedObjectClickManager.Clear();
++                GameActions.DoubleClick(_gump.World, _serial);
++
++                return true;
++            }
++
++            public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
++            {
++                float layerDepth = layerDepthRef;
++                Vector3 plain = ShaderHueTranslator.GetHueVector(0);
++                var hover = MouseIsOver;
++
++                renderLists.AddGumpNoAtlas(batcher =>
++                {
++                    Vector3 bg = plain;
++                    bg.Z = 0.55f;
++                    batcher.Draw(SolidColorTextureCache.GetTexture(hover ? new Color(70, 64, 40) : new Color(28, 30, 26)),
++                        new Rectangle(x, y, Width, Height), bg, layerDepth);
++                    batcher.DrawRectangle(SolidColorTextureCache.GetTexture(new Color(120, 104, 64)), x, y, Width, Height, plain, layerDepth);
++
++                    return true;
++                });
++
++                Item item = _serial != 0 ? _gump.World.Items.Get(_serial) : null;
++
++                if (item != null)
++                {
++                    ref readonly var art = ref Client.Game.UO.Arts.GetArt(item.DisplayedGraphic);
++                    var bounds = Client.Game.UO.Arts.GetRealArtBounds(item.DisplayedGraphic);
++                    Vector3 hue = ShaderHueTranslator.GetHueVector(item.Hue, item.ItemData.IsPartialHue, 1f);
++
++                    // Fit the item's visible pixels into the slot, keeping its shape.
++                    var inner = Slot - 6;
++                    var scale = Math.Min(1f, Math.Min(inner / (float)Math.Max(1, bounds.Width), inner / (float)Math.Max(1, bounds.Height)));
++                    var w = (int)(bounds.Width * scale);
++                    var h = (int)(bounds.Height * scale);
++                    var dx = x + (Slot - w) / 2;
++                    var dy = y + (Slot - h) / 2;
++                    var texture = art.Texture;
++                    var uv = art.UV;
++
++                    if (texture != null)
++                    {
++                        renderLists.AddGumpWithAtlas(batcher =>
++                        {
++                            batcher.Draw(texture, new Rectangle(dx, dy, w, h),
++                                new Rectangle(uv.X + bounds.X, uv.Y + bounds.Y, bounds.Width, bounds.Height), hue, layerDepth);
++
++                            return true;
++                        });
++                    }
++                }
++
++                return base.AddToRenderLists(renderLists, x, y, ref layerDepthRef);
++            }
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
 index bb40bc8cb..bbe3e7fcb 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
@@ -583,6 +1036,35 @@ index a66807fad..f153d8df2 100644
                      var md5Ctx = new MD5Behaviour.MD5Context();
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
+diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
+index aa27630c8..f0a4602e2 100644
+--- a/src/ClassicUO.Client/Network/PacketHandlers.cs
++++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
+@@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
+                     );
+ 
+                     UIManager.RemovePosition(serial);
++
++                    // Shard: the player's backpack shows as a resizable grid instead.
++                    if (ProfileManager.CurrentProfile?.GridBackpack == true
++                        && world.Player != null
++                        && serial == world.Player.FindItemByLayer(Layer.Backpack)?.Serial)
++                    {
++                        UIManager.GetGump<ContainerGump>(serial)?.Dispose();
++                        var grid = UIManager.GetGump<GridContainerGump>(serial);
++
++                        if (grid == null)
++                        {
++                            UIManager.Add(new GridContainerGump(world, serial));
++                        }
++                        else
++                        {
++                            grid.BringOnTop();
++                        }
++                    }
+                 }
+                 else
+                 {
 diff --git a/src/ClassicUO.Client/Resources/ResGumps.resx b/src/ClassicUO.Client/Resources/ResGumps.resx
 index 0bbc0f550..18b37112a 100644
 --- a/src/ClassicUO.Client/Resources/ResGumps.resx
