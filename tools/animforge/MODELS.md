@@ -226,3 +226,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1814 | white-wyrm | monster | thorn-drake |
 | 1803 | shadow-wyrm | monster | thorn-drake |
 | 1813 | ancient-wyrm | monster | thorn-drake |
+| 1370 | ophidian-warrior | monster | Original Ophidian rig |
+| 1378 | ophidian-knight | monster | Original Ophidian rig |
+| 1384 | ophidian-mage | monster | Original Ophidian rig |
+| 1391 | ophidian-matriarch | monster | Original Ophidian rig |
+| 1392 | ophidian-archmage | monster | Original Ophidian rig |

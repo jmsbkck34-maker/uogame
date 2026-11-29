@@ -1,0 +1,9 @@
+{
+  "name": "Ophidian Mage",
+  "body": 1384,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

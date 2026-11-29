@@ -1,0 +1,9 @@
+{
+  "name": "Ophidian Knight",
+  "body": 1378,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
