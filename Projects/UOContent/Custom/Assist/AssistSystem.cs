@@ -41,9 +41,13 @@ public class AssistSettings
     public LootKind Loot = LootKind.Gold | LootKind.Gems | LootKind.Reagents;
     public SkillName TrainSkill = SkillName.Hiding;
     public bool OpenAtLogin;
+    public int LastTab;
     public readonly List<Item>[] Outfits = { new(), new() };
 
     // not saved
+    public readonly List<Item> Disarmed = new();
+    public BaseWeapon OtherWeapon;
+    public IMount LastMount;
     public long NextBandageTry, NextPotion, NextLoot, NextNoBandageWarning;
     public readonly HashSet<Serial> Looted = new();
 }
@@ -63,8 +67,32 @@ public class AssistSystem : GenericPersistence
     // Skills you can train by just using them, no target needed.
     public static readonly SkillName[] TrainableSkills =
     {
-        SkillName.Hiding, SkillName.Meditation, SkillName.SpiritSpeak, SkillName.Stealth
+        SkillName.Hiding, SkillName.Stealth, SkillName.Meditation, SkillName.SpiritSpeak, SkillName.Magery,
+        SkillName.Anatomy, SkillName.EvalInt, SkillName.ArmsLore, SkillName.ItemID, SkillName.TasteID,
+        SkillName.DetectHidden, SkillName.Peacemaking, SkillName.AnimalLore, SkillName.Poisoning
     };
+
+    // Hotkey names for the on/off switches: "[a autobandage" and so on.
+    public static readonly Dictionary<string, AssistToggle> ToggleKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["autobandage"] = AssistToggle.Bandage,
+        ["autopotions"] = AssistToggle.Potions,
+        ["autoloot"] = AssistToggle.Loot,
+        ["autogather"] = AssistToggle.Gather,
+        ["autocraft"] = AssistToggle.Craft,
+        ["train"] = AssistToggle.Train
+    };
+
+    public static bool ToggleByKey(PlayerMobile pm, string key)
+    {
+        if (!ToggleKeys.TryGetValue(key, out var t))
+        {
+            return false;
+        }
+
+        Toggle(pm, t);
+        return true;
+    }
 
     private static readonly Type[] _gemTypes =
     {
@@ -214,9 +242,10 @@ public class AssistSystem : GenericPersistence
                 LootNearby(pm, s);
             }
 
-            if ((s.On & AssistToggle.Train) != 0 && now >= pm.NextSkillTime && pm.Combatant == null && pm.Spell == null)
+            if ((s.On & AssistToggle.Train) != 0 && now >= pm.NextSkillTime && pm.Combatant == null && pm.Spell == null &&
+                pm.Target == null)
             {
-                Server.Skills.UseSkill(pm, s.TrainSkill);
+                AssistTraining.Step(pm, s.TrainSkill);
             }
         }
     }
@@ -224,7 +253,7 @@ public class AssistSystem : GenericPersistence
     // ------------------------------------------------------------------ bandages
 
     /// <summary>Bandages you (hurt, poisoned or bleeding), otherwise your most hurt pet in reach.</summary>
-    public static void BandageNow(PlayerMobile pm, bool auto)
+    public static void BandageNow(PlayerMobile pm, bool auto, bool petsOnly = false)
     {
         if (!pm.Alive)
         {
@@ -248,7 +277,7 @@ public class AssistSystem : GenericPersistence
 
         var s = Get(pm);
         var threshold = auto ? s.BandageAt : 100;
-        Mobile patient = NeedsBandage(pm, threshold) ? pm : null;
+        Mobile patient = !petsOnly && NeedsBandage(pm, threshold) ? pm : null;
 
         if (patient == null && (s.BandagePets || !auto))
         {
