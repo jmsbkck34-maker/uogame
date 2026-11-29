@@ -70,9 +70,9 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1195 | bard-player-female | people | Female Bard player body |
 | 1196 | beastmaster-player-female | people | Female Beastmaster player body |
 | 1197 | shapeshifter-player-male | people | Male Shapeshifter player body |
-| 1198 | (planned: orc) | monster | Reskin batch 1: Orc |
-| 1199 | (planned: ettin) | monster | Reskin batch 1: Ettin |
-| 1200 | (planned: troll) | monster | Reskin batch 1: Troll |
+| 1198 | orc | monster | Reskin batch 1: Orc |
+| 1199 | ettin | monster | Reskin batch 1: Ettin |
+| 1200 | troll | monster | Reskin batch 1: Troll |
 | 1201 | (planned: ogre) | monster | Reskin batch 1: Ogre |
 | 1202 | (planned: lizardman) | monster | Reskin batch 1: Lizardman |
 | 1203 | (planned: ratman) | monster | Reskin batch 1: Ratman |
