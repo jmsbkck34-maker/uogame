@@ -68,6 +68,7 @@
 !/tools/animforge/
 !/tools/mapforge/
 !/tools/worldart/
+!/tools/HELPER-START-HERE.md
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/
