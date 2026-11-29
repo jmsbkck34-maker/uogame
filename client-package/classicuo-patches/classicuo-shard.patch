@@ -184,6 +184,57 @@ index 0dfac5283..6d699f064 100644
          }
  
          public string GetUOFilePath(string file)
+diff --git a/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs b/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs
+index 24404b0dc..eab1bf600 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs
+@@ -78,7 +78,7 @@ namespace ClassicUO.Game.GameObjects
+             string dmgString = damage.ToString();
+ 
+             if (ProfileManager.CurrentProfile.ShowDPSWithDamageNumbers && Parent != null)
+-                dmgString += $" (DPS: {Parent.GetCurrentDPS()})";
++                dmgString += $" (Total: {Parent.GetDamageTotal()})";
+ 
+             text_obj.RenderedText = RenderedText.Create(
+                 dmgString,
+diff --git a/src/ClassicUO.Client/Game/GameObjects/GameObject.cs b/src/ClassicUO.Client/Game/GameObjects/GameObject.cs
+index 4ab2ecd26..1dcc18374 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/GameObject.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/GameObject.cs
+@@ -78,21 +78,24 @@ namespace ClassicUO.Game.GameObjects
+             Y;
+         public sbyte Z;
+ 
+-        public void AddDamage(int damage)
+-        {
+-            _averageOverTime ??= new AverageOverTime(TimeSpan.FromSeconds(15));
++        // Shard: a running total of the damage this target has taken in the current fight (it starts over after
++        // 15 seconds without a hit), shown next to damage numbers instead of DPS.
++        private int _damageTotal;
++        private uint _lastDamageTicks;
+ 
+-            _averageOverTime.AddValue(Time.Ticks, damage);
+-        }
+-        public double GetCurrentDPS()
++        public void AddDamage(int damage)
+         {
+-            if (_averageOverTime == null)
++            if (Time.Ticks - _lastDamageTicks > 15000)
+             {
+-                return 0;
++                _damageTotal = 0;
+             }
+-            return Math.Round(_averageOverTime.LastAveragePerSecond, 1);
++
++            _damageTotal += damage;
++            _lastDamageTicks = Time.Ticks;
+         }
+ 
++        public int GetDamageTotal() => _damageTotal;
++
+         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+         public Vector2 GetScreenPosition()
+         {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 index 3fe3530f7..08a634e9b 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
@@ -370,3 +421,16 @@ index dff3b7402..305b119fe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
+diff --git a/src/ClassicUO.Client/Resources/ResGumps.resx b/src/ClassicUO.Client/Resources/ResGumps.resx
+index 0bbc0f550..18b37112a 100644
+--- a/src/ClassicUO.Client/Resources/ResGumps.resx
++++ b/src/ClassicUO.Client/Resources/ResGumps.resx
+@@ -1610,7 +1610,7 @@ Client version: '{0}'</value>
+     <value>Select hostiles only</value>
+   </data>
+   <data name="ShowDPSWithDamage" xml:space="preserve">
+-    <value>Show DPS with damage numbers</value>
++    <value>Show total damage with damage numbers</value>
+   </data>
+   <data name="SetAsNewDefault" xml:space="preserve">
+     <value>Save current settings as defaults for new users</value>
