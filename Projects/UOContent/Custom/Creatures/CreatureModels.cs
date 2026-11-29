@@ -29,6 +29,15 @@ public static class CreatureModels
         1187, 1188, 1189 // tailor, butcher, carpenter, mapmaker, jeweler, farmer, miner
     };
 
+    // Other townsfolk the same way.
+    private static readonly int[] _wealthy = { 1109, 1110, 1111, 1112, 1113, 1114, 1163, 1164, 1165, 1100, 1101, 1102, 1169, 1170, 1171 }; // banker, minter, jeweler, innkeeper, hairstylist
+    private static readonly int[] _traders = { 1115, 1116, 1117, 1163, 1164, 1165 };                                                    // provisioner, jeweler
+    private static readonly int[] _commoners = { 1178, 1179, 1180, 1124, 1125, 1126, 1139, 1140, 1141, 1136, 1137, 1138 };              // farmer, butcher, baker, cook
+    private static readonly int[] _artists = { 1172, 1173, 1174, 1157, 1158, 1159, 1169, 1170, 1171 };                                  // scribe, mapmaker, hairstylist
+    private static readonly int[] _elves = { 1148, 1149, 1150, 1181, 1182, 1183, 1085, 1086, 1087 };                                    // herbalist, bard, alchemist
+    private static readonly int[] _outdoorsfolk = { 1166, 1167, 1168, 1142, 1143, 1144, 1148, 1149, 1150 };                             // tanner, animal trainer, herbalist
+    private static readonly int[] _adventurers = { 1175, 1176, 1177, 1184, 1185, 1186, 1106, 1107, 1108 };                              // bowyer, warrior GM, weaponsmith
+
     // Reskin batch 1 (see "Monster Reskins.md"): monsters 1198-1214, wildlife 1215-1224.
     private static readonly Dictionary<Type, int[]> _bodies = new()
     {
@@ -42,6 +51,38 @@ public static class CreatureModels
         [typeof(HireBardArcher)] = _bards,
         [typeof(HireSailor)] = _sailors,
         [typeof(HireBeggar)] = _craftsmen,
+
+        // Townsfolk
+        [typeof(OrderGuard)] = _fighters,
+        [typeof(ChaosGuard)] = _fighters,
+        [typeof(Protector)] = _fighters,
+        [typeof(KhaldunZealot)] = _fighters,
+        [typeof(GrimmochDrummel)] = _fighters,
+        [typeof(MorgBergen)] = _fighters,
+        [typeof(EscortableMage)] = _mages,
+        [typeof(KhaldunSummoner)] = _mages,
+        [typeof(GolemController)] = _mages,
+        [typeof(LysanderGathenwale)] = _mages,
+        [typeof(SeekerOfAdventure)] = _adventurers,
+        [typeof(TavaraSewel)] = _adventurers,
+        [typeof(Brigand)] = _thieves,
+        [typeof(Cursed)] = _thieves,
+        [typeof(Noble)] = _wealthy,
+        [typeof(BrideGroom)] = _wealthy,
+        [typeof(Merchant)] = _traders,
+        [typeof(Peasant)] = _commoners,
+        [typeof(Artist)] = _artists,
+        [typeof(HarborMaster)] = _sailors,
+        [typeof(Server.Engines.MLQuests.Definitions.Alelle)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Daelas)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Olaeni)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Bolaevin)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Aluniol)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Rebinil)] = _elves,
+        [typeof(Server.Engines.MLQuests.Definitions.Tyeelor)] = _elves,
+        [typeof(Savage)] = _outdoorsfolk,
+        [typeof(SavageRider)] = _outdoorsfolk,
+        [typeof(SavageShaman)] = _outdoorsfolk,
 
         [typeof(Orc)] = new[] { 1198 },
         [typeof(Ettin)] = new[] { 1199 },
