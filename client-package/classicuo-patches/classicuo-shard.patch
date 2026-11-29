@@ -184,6 +184,38 @@ index 0dfac5283..6d699f064 100644
          }
  
          public string GetUOFilePath(string file)
+diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
+index e3f3b55d0..df5969311 100644
+--- a/src/ClassicUO.Client/Configuration/Profile.cs
++++ b/src/ClassicUO.Client/Configuration/Profile.cs
+@@ -249,6 +249,8 @@ namespace ClassicUO.Configuration
+         public bool HideChatGradient { get; set; } = false;
+ 
+         public bool StandardSkillsGump { get; set; } = true;
++        // Shard: the Skills button and hotkey open the shard's own skill window ([myskills) instead.
++        public bool ShardSkillWindow { get; set; } = true;
+ 
+         public bool ShowNewMobileNameIncoming { get; set; } = true;
+         public bool ShowNewCorpseNameIncoming { get; set; } = true;
+diff --git a/src/ClassicUO.Client/Game/GameActions.cs b/src/ClassicUO.Client/Game/GameActions.cs
+index 988fc4a27..4fe8f956c 100644
+--- a/src/ClassicUO.Client/Game/GameActions.cs
++++ b/src/ClassicUO.Client/Game/GameActions.cs
+@@ -133,6 +133,14 @@ namespace ClassicUO.Game
+ 
+         public static void OpenSkills(World world)
+         {
++            // Shard: open the shard's skill window (combat / profession pools, tracking) instead.
++            if (ProfileManager.CurrentProfile?.ShardSkillWindow == true)
++            {
++                Say("[myskills");
++
++                return;
++            }
++
+             StandardSkillsGump skillsGump = UIManager.GetGump<StandardSkillsGump>();
+ 
+             if (skillsGump != null && skillsGump.IsMinimized)
 diff --git a/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs b/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs
 index 24404b0dc..eab1bf600 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/EntityTextContainer.cs
@@ -396,6 +428,53 @@ index 813d1ec8c..7482cf4ad 100644
          private static bool IsGargoyleBody(ushort graphic)
          {
              return graphic == 0x029A || graphic == 0x029B
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
+index bb40bc8cb..bbe3e7fcb 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
+@@ -151,6 +151,7 @@ namespace ClassicUO.Game.UI.Gumps
+ 
+         private Checkbox _use_tooltip;
+         private Checkbox _useStandardSkillsGump, _showMobileNameIncoming, _showCorpseNameIncoming;
++        private Checkbox _useShardSkillWindow; // Shard
+         private Checkbox _showStatsMessage, _showSkillsMessage;
+         private HSliderBar _showSkillsMessageDelta;
+ 
+@@ -954,6 +955,18 @@ namespace ClassicUO.Game.UI.Gumps
+                 )
+             );
+ 
++            section3.Add
++            (
++                _useShardSkillWindow = AddCheckBox
++                (
++                    null,
++                    "Skills button opens the shard skill window",
++                    _currentProfile.ShardSkillWindow,
++                    0,
++                    0
++                )
++            );
++
+             section3.Add
+             (
+                 _useStandardSkillsGump = AddCheckBox
+@@ -3654,6 +3667,7 @@ namespace ClassicUO.Game.UI.Gumps
+                     _healtbarType.SelectedIndex = 0;
+                     _fieldsType.SelectedIndex = 0;
+                     _useStandardSkillsGump.IsChecked = true;
++                    _useShardSkillWindow.IsChecked = true;
+                     _showCorpseNameIncoming.IsChecked = true;
+                     _showMobileNameIncoming.IsChecked = true;
+                     _gridLoot.SelectedIndex = 0;
+@@ -3927,6 +3941,7 @@ namespace ClassicUO.Game.UI.Gumps
+             _currentProfile.CircleOfTransparencyRadius = _circleOfTranspRadius.Value;
+             _currentProfile.CircleOfTransparencyType = _cotType.SelectedIndex;
+             _currentProfile.StandardSkillsGump = _useStandardSkillsGump.IsChecked;
++            _currentProfile.ShardSkillWindow = _useShardSkillWindow.IsChecked;
+ 
+             if (_useStandardSkillsGump.IsChecked)
+             {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 index dff3b7402..305b119fe 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs

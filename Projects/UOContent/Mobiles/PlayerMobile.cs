@@ -3893,6 +3893,9 @@ namespace Server.Mobiles
             {
                 MLQuestSystem.HandleSkillGain(this, skill);
             }
+
+            // Shard: live skill tracker.
+            Server.Custom.Classes.SkillTracker.OnSkillChange(this, skill);
         }
 
         public override void OnAccessLevelChanged(AccessLevel oldLevel)
