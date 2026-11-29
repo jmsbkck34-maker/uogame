@@ -66,6 +66,14 @@ public class Companions : GenericPersistence
 
     public static void Initialize()
     {
+        CommandSystem.Register("CallCompanion", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                Call(pm, false);
+            }
+        });
+
         // Wild ones already in the world get level 1 companion stats.
         var n = 0;
         foreach (var m in World.Mobiles.Values)
@@ -398,8 +406,13 @@ public class Companions : GenericPersistence
             return;
         }
 
-        pet.ControlTarget = foe;
-        pet.ControlOrder = OrderType.Attack;
+        // Only on Follow or Guard (never pulls a pet off Stay); after the fight it goes back to that order.
+        if (pet.ControlOrder is not (OrderType.Follow or OrderType.Guard))
+        {
+            return;
+        }
+
+        pet.IssueOrder(OrderType.Attack, null, foe);
         pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*growls*" : "*hisses*");
     }
 
@@ -448,6 +461,89 @@ public class Companions : GenericPersistence
         {
             pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*barks at something*" : "*hisses at something*");
         }
+    }
+
+    // ------------------------------------------------------------------ calling a lost companion
+
+    private static readonly HashSet<PlayerMobile> _pendingCall = new();
+
+    /// <summary>
+    /// PlayerMobile calls this when it moves: a jump (recall, gate, moongate, dungeon teleporter, stairs) or a map
+    /// change brings the companion along a moment later. Plain walking doesn't.
+    /// </summary>
+    public static void OnOwnerMoved(PlayerMobile pm, Point3D oldLocation, bool mapChanged)
+    {
+        if (!mapChanged && Utility.InRange(oldLocation, pm.Location, 5) || pm.Map == null || pm.Map == Map.Internal ||
+            !_pendingCall.Add(pm))
+        {
+            return;
+        }
+
+        Timer.DelayCall(TimeSpan.FromSeconds(1), () =>
+        {
+            _pendingCall.Remove(pm);
+            Call(pm, true);
+        });
+    }
+
+    [ModernUO.CodeGeneratedEvents.OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
+    public static void OnLogin(PlayerMobile pm) => Timer.DelayCall(TimeSpan.FromSeconds(2), () => Call(pm, true));
+
+    /// <summary>Bring the companion to its owner. Auto calls skip one told to Stay, or one already close by.</summary>
+    public static void Call(PlayerMobile pm, bool auto)
+    {
+        if (pm.Deleted || pm.NetState == null || pm.Map == null || pm.Map == Map.Internal)
+        {
+            return;
+        }
+
+        BaseCreature pet = null;
+        foreach (var c in OwnedBy(pm))
+        {
+            if (!c.IsStabled)
+            {
+                pet = c;
+                break;
+            }
+        }
+
+        if (pet == null)
+        {
+            if (!auto)
+            {
+                var stabled = OwnedBy(pm);
+                pm.SendMessage(0x22, stabled.Count > 0
+                    ? $"{stabled[0].Name} is in the stable: claim it from a stable master."
+                    : "You have no companion. Tame a cat or a dog: anyone can, no skill needed.");
+            }
+
+            return;
+        }
+
+        if (auto && (pet.ControlOrder == OrderType.Stay || !pm.Alive ||
+                     pet.Map == pm.Map && pet.InRange(pm, 12) && pet.InLOS(pm)))
+        {
+            return;
+        }
+
+        if (!auto && pet.Map == pm.Map && pet.InRange(pm, 2))
+        {
+            pm.SendMessage($"{pet.Name} is right here.");
+            return;
+        }
+
+        pet.Combatant = null;
+        pet.Warmode = false;
+        pet.MoveToWorld(pm.Location, pm.Map);
+        // Keep your order (guard, follow); a called pet that was told to Stay or was mid-attack follows you.
+        if (pet.ControlOrder is not (OrderType.Follow or OrderType.Guard))
+        {
+            pet.ControlTarget = pm;
+            pet.ControlOrder = OrderType.Follow;
+        }
+        Effects.SendLocationParticles(Server.Items.EffectItem.Create(pet.Location, pet.Map, Server.Items.EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+        pet.PlaySound(pet is Dog ? 0x85 : 0x69);
+        pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, $"*{pet.Name} suddenly appears*");
     }
 
     // ------------------------------------------------------------------ window
@@ -561,6 +657,8 @@ public class CompanionGump : DynamicGump
         }
 
         b.AddTextEntryLimited(14, y, 190, 20, 0x35, 0, _pet.Name ?? "", 16);
+        b.AddButton(width - 80, 12, 0xFA8, 0xFAA, 3);
+        b.AddHtml(width - 48, 13, 40, 20, "<BASEFONT COLOR=#FFFFFF>Call</BASEFONT>");
         b.AddButton(208, y, 0xFAB, 0xFAD, 2);
         b.AddHtml(240, y + 1, 50, 20, "<BASEFONT COLOR=#AAAAAA>Rename</BASEFONT>");
         y += 24;
@@ -639,6 +737,10 @@ public class CompanionGump : DynamicGump
             {
                 _pm.SendMessage(0x22, "That name won't do: letters and spaces, up to 16.");
             }
+        }
+        else if (id == 3)
+        {
+            Companions.Call(_pm, false);
         }
         else if (id >= 10 && id < 10 + _list.Count)
         {

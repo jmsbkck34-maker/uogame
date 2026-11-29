@@ -2310,6 +2310,8 @@ namespace Server.Mobiles
 
         protected override void OnLocationChange(Point3D oldLocation)
         {
+            Server.Custom.Pets.Companions.OnOwnerMoved(this, oldLocation, false); // shard: companion follows jumps
+
             CheckLightLevels(false);
 
             DuelContext?.OnLocationChanged(this);
@@ -2365,6 +2367,8 @@ namespace Server.Mobiles
 
         protected override void OnMapChange(Map oldMap)
         {
+            Server.Custom.Pets.Companions.OnOwnerMoved(this, Location, true); // shard: companion follows map changes
+
             if (Map != Faction.Facet && oldMap == Faction.Facet || Map == Faction.Facet && oldMap != Faction.Facet)
             {
                 InvalidateProperties();
