@@ -96,3 +96,7 @@ Round 9 covers 204 visible IDs from the town audit. The town-region sweep added 
 | 0x3B95 | Source sprite is entirely transparent |
 | 0x3B94 | Source sprite is entirely transparent |
 | 0x3B93 | Source sprite is entirely transparent |
+
+## Ground coverage follow-up
+
+Six road shoulder IDs in Britain, Nujel'm and Yew received original paving-to-soil transitions. Their client slope textures contained a placeholder and they had no flat sprite. The NODRAW marker 0x0002 remains excluded.
