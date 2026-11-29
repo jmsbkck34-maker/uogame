@@ -128,5 +128,4 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1184–1186 | warriorguildmaster-a, warriorguildmaster-b, warriorguildmaster-c | monster | Warrior Guildmaster, 3 colour variants |
 | 1187–1189 | minerguildmaster-a, minerguildmaster-b, minerguildmaster-c | monster | Miner Guildmaster, 3 colour variants |
 | 1190–1192 | thiefguildmaster-a, thiefguildmaster-b, thiefguildmaster-c | monster | Thief Guildmaster, 3 colour variants |
-| 1198–1238 | free | | Available for future art |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |
