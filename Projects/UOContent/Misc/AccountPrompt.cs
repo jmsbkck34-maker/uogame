@@ -9,7 +9,8 @@ public static class AccountPrompt
 
     public static void Initialize()
     {
-        if (Accounts.Count == 0)
+        // Shard: no question when the game launcher runs the server (accounts are made at first login).
+        if (Accounts.Count == 0 && !Core.Headless && ServerConfiguration.GetSetting("shard.ownerAccountPrompt", true))
         {
             logger.Warning("This server has no accounts.");
             logger.Information("Do you want to create the owner account now? (y/n):");
