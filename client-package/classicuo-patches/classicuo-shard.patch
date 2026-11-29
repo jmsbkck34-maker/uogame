@@ -253,10 +253,10 @@ index 0dfac5283..92686e081 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
-index e3f3b55d0..7e6e41845 100644
+index e3f3b55d0..c5e4552c4 100644
 --- a/src/ClassicUO.Client/Configuration/Profile.cs
 +++ b/src/ClassicUO.Client/Configuration/Profile.cs
-@@ -249,6 +249,12 @@ namespace ClassicUO.Configuration
+@@ -249,6 +249,14 @@ namespace ClassicUO.Configuration
          public bool HideChatGradient { get; set; } = false;
  
          public bool StandardSkillsGump { get; set; } = true;
@@ -266,6 +266,8 @@ index e3f3b55d0..7e6e41845 100644
 +        public bool GridBackpack { get; set; } = true;
 +        public Point GridBackpackSize { get; set; } = new Point(8 + 8 + 6 * 48, 26 + 8 + 5 * 48);
 +        public Point GridBackpackPosition { get; set; } = new Point(600, 300);
++        // Shard: where each server window (by gump type id, hex) was last dragged, as "x,y". Reopened windows go back there.
++        public Dictionary<string, string> ShardGumpPositions { get; set; } = new Dictionary<string, string>();
  
          public bool ShowNewMobileNameIncoming { get; set; } = true;
          public bool ShowNewCorpseNameIncoming { get; set; } = true;
@@ -456,6 +458,47 @@ index 3fe3530f7..08a634e9b 100644
                          || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
                          || IsCovered(this, layer)
                      )
+diff --git a/src/ClassicUO.Client/Game/Managers/UIManager.cs b/src/ClassicUO.Client/Game/Managers/UIManager.cs
+index 6cc60a9d8..f72d9a6f3 100644
+--- a/src/ClassicUO.Client/Game/Managers/UIManager.cs
++++ b/src/ClassicUO.Client/Game/Managers/UIManager.cs
+@@ -255,6 +255,36 @@ namespace ClassicUO.Game.Managers
+             return _gumpPositionCache.Remove(serverSerial);
+         }
+ 
++        // Shard: server windows remember the last place they were dragged to, across sessions (profile).
++        public static void SaveShardGumpPosition(uint gumpID, Point point)
++        {
++            _gumpPositionCache[gumpID] = point;
++            var profile = ProfileManager.CurrentProfile;
++            if (profile != null)
++            {
++                profile.ShardGumpPositions[gumpID.ToString("X8")] = $"{point.X},{point.Y}";
++            }
++        }
++
++        public static bool GetShardGumpPosition(uint gumpID, out Point pos)
++        {
++            pos = Point.Zero;
++            var profile = ProfileManager.CurrentProfile;
++            if (profile?.ShardGumpPositions == null || !profile.ShardGumpPositions.TryGetValue(gumpID.ToString("X8"), out var text))
++            {
++                return false;
++            }
++
++            var parts = text.Split(',');
++            if (parts.Length != 2 || !int.TryParse(parts[0], out var x) || !int.TryParse(parts[1], out var y))
++            {
++                return false;
++            }
++
++            pos = new Point(x, y);
++            return true;
++        }
++
+         public static bool GetGumpCachePosition(uint id, out Point pos)
+         {
+             return _gumpPositionCache.TryGetValue(id, out pos);
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 index 813d1ec8c..7482cf4ad 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
@@ -957,6 +1000,23 @@ index 000000000..a291bbb0d
 +        }
 +    }
 +}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Gump.cs b/src/ClassicUO.Client/Game/UI/Gumps/Gump.cs
+index b1fbc5caa..1e56960f4 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/Gump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/Gump.cs
+@@ -126,6 +126,12 @@ namespace ClassicUO.Game.UI.Gumps
+             }
+ 
+             Location = position;
++
++            // Shard: a server window remembers where it was dragged (next time it opens there).
++            if (GetType() == typeof(Gump) && ServerSerial != 0 && CanMove)
++            {
++                UIManager.SaveShardGumpPosition(ServerSerial, position);
++            }
+         }
+ 
+         public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
 index bb40bc8cb..bbe3e7fcb 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
@@ -1045,7 +1105,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..f0a4602e2 100644
+index aa27630c8..64cf86f92 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
@@ -1073,6 +1133,21 @@ index aa27630c8..f0a4602e2 100644
                  }
                  else
                  {
+@@ -6539,7 +6557,13 @@ namespace ClassicUO.Network
+             Gump gump = null;
+             bool mustBeAdded = true;
+ 
+-            if (UIManager.GetGumpCachePosition(gumpID, out Point pos))
++            // Shard: fall back to the spot saved in the profile from an earlier session.
++            if (!UIManager.GetGumpCachePosition(gumpID, out Point pos) && UIManager.GetShardGumpPosition(gumpID, out pos))
++            {
++                UIManager.SavePosition(gumpID, pos);
++            }
++
++            if (UIManager.GetGumpCachePosition(gumpID, out pos))
+             {
+                 x = pos.X;
+                 y = pos.Y;
 diff --git a/src/ClassicUO.Client/Resources/ResGumps.resx b/src/ClassicUO.Client/Resources/ResGumps.resx
 index 0bbc0f550..18b37112a 100644
 --- a/src/ClassicUO.Client/Resources/ResGumps.resx
