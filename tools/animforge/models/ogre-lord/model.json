@@ -1,0 +1,9 @@
+{
+  "name": "Ogre Lord",
+  "body": 1396,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

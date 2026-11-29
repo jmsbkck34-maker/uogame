@@ -1,0 +1,9 @@
+{
+  "name": "Stone Harpy",
+  "body": 1664,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

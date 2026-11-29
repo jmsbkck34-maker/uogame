@@ -1,0 +1,9 @@
+{
+  "name": "Frost Ooze",
+  "body": 1771,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

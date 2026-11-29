@@ -1,0 +1,9 @@
+{
+  "name": "Crystal Wisp",
+  "body": 1393,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

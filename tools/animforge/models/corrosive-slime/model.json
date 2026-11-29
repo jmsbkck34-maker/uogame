@@ -1,0 +1,9 @@
+{
+  "name": "Corrosive Slime",
+  "body": 1346,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

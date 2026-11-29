@@ -1,0 +1,9 @@
+{
+  "name": "Frost Troll",
+  "body": 1371,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

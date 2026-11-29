@@ -1,0 +1,9 @@
+{
+  "name": "Dull Copper Elemental",
+  "body": 1655,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Gargoyle Destroyer",
+  "body": 1750,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

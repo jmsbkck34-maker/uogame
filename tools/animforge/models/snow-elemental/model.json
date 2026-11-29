@@ -1,0 +1,9 @@
+{
+  "name": "Snow Elemental",
+  "body": 1361,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

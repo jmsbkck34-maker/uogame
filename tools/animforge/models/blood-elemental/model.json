@@ -1,0 +1,9 @@
+{
+  "name": "Blood Elemental",
+  "body": 1671,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

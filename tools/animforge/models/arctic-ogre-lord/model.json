@@ -1,0 +1,9 @@
+{
+  "name": "Arctic Ogre Lord",
+  "body": 1805,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

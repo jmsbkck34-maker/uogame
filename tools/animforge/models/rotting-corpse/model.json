@@ -1,0 +1,9 @@
+{
+  "name": "Rotting Corpse",
+  "body": 1802,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

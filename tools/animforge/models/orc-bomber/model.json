@@ -1,0 +1,9 @@
+{
+  "name": "Orc Bomber",
+  "body": 1663,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

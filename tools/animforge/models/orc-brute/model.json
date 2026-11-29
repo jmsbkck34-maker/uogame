@@ -1,0 +1,9 @@
+{
+  "name": "Orc Brute",
+  "body": 1754,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

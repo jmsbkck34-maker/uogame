@@ -1,0 +1,9 @@
+{
+  "name": "Plague Beast Lord",
+  "body": 1382,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

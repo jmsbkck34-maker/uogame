@@ -1,0 +1,9 @@
+{
+  "name": "Stone Gargoyle",
+  "body": 1668,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

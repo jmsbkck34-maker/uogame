@@ -1,0 +1,9 @@
+{
+  "name": "Crystal Sea Serpent",
+  "body": 1810,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

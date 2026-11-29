@@ -1,0 +1,9 @@
+{
+  "name": "Wraith",
+  "body": 1367,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

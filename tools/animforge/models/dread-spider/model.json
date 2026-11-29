@@ -1,0 +1,9 @@
+{
+  "name": "Dread Spider",
+  "body": 1394,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

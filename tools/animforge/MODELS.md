@@ -169,3 +169,46 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1187–1189 | minerguildmaster-a, minerguildmaster-b, minerguildmaster-c | people | Miner Guildmaster, 3 colour variants |
 | 1190–1192 | thiefguildmaster-a, thiefguildmaster-b, thiefguildmaster-c | people | Thief Guildmaster, 3 colour variants |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |
+
+## Pending reskin rollout
+
+| Body | Folder | Kind | Variant source |
+|---|---|---|---|
+| 1339 | orcish-lord | monster | orc |
+| 1399 | orc-captain | monster | orc |
+| 1663 | orc-bomber | monster | orc |
+| 1754 | orc-brute | monster | orc |
+| 1342 | strong-mongbat | monster | mongbat |
+| 1346 | corrosive-slime | monster | slime |
+| 1344 | ice-snake | monster | snake |
+| 1376 | lava-snake | monster | snake |
+| 1351 | ice-serpent | monster | giant-serpent |
+| 1667 | lava-serpent | monster | giant-serpent |
+| 1810 | crystal-sea-serpent | monster | sea-serpent |
+| 1397 | hell-cat | animal | cougar |
+| 1355 | giant-rat | animal | rat |
+| 1371 | frost-troll | monster | troll |
+| 1772 | frost-spider | monster | giant-spider |
+| 1394 | dread-spider | monster | giant-spider |
+| 1668 | stone-gargoyle | monster | gargoyle |
+| 1788 | fire-gargoyle | monster | gargoyle |
+| 1749 | gargoyle-enforcer | monster | gargoyle |
+| 1750 | gargoyle-destroyer | monster | gargoyle |
+| 1664 | stone-harpy | monster | harpy |
+| 1396 | ogre-lord | monster | ogre |
+| 1805 | arctic-ogre-lord | monster | ogre |
+| 1769 | elder-gazer | monster | gazer |
+| 1659 | gazer-larva | monster | gazer |
+| 1773 | shadow-wisp | monster | wisp |
+| 1393 | crystal-wisp | monster | wisp |
+| 1375 | shade | monster | spectre |
+| 1367 | wraith | monster | spectre |
+| 1771 | frost-ooze | monster | slime |
+| 1382 | plague-beast-lord | monster | plague-beast |
+| 1802 | rotting-corpse | monster | zombie |
+| 1390 | lava-lizard | animal | alligator |
+| 1655 | dull-copper-elemental | monster | earth-elemental |
+| 1377 | ice-elemental | monster | water-elemental |
+| 1361 | snow-elemental | monster | water-elemental |
+| 1671 | blood-elemental | monster | water-elemental |
+| 1354 | poison-elemental | monster | acid-elemental |

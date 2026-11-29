@@ -1,0 +1,9 @@
+{
+  "name": "Lava Serpent",
+  "body": 1667,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Ice Serpent",
+  "body": 1351,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

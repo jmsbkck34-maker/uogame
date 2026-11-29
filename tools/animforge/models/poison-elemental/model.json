@@ -1,0 +1,9 @@
+{
+  "name": "Poison Elemental",
+  "body": 1354,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
