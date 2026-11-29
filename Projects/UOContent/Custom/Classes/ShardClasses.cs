@@ -61,9 +61,9 @@ public static class ShardClasses
         {
             wanted = PreclassBody;
         }
-        else if (player && cls != null && WantsClassLook(pm) && ClassBodyAvailable(cls.Value))
+        else if (player && cls != null && WantsClassLook(pm) && BodyAvailable(ClassBodyFor(cls.Value, pm.Female)))
         {
-            wanted = ClassBody(cls.Value);
+            wanted = ClassBodyFor(cls.Value, pm.Female);
         }
         else if (IsShardPlayerBody(pm.Body))
         {
@@ -113,9 +113,28 @@ public static class ShardClasses
 
     /// <summary>For the class choice: what a character of this class will look like.</summary>
     public static string LookLabel(TalismanKind kind) =>
-        ClassBodyAvailable(kind)
-            ? $"Class look: {ModelGender(kind)} model"
-            : "Class look: your own (no model yet)";
+        !ClassBodyAvailable(kind) ? "Class look: your own (no model yet)"
+        : HasBothGenders(kind) ? "Class look: male and female models"
+        : $"Class look: {ModelGender(kind)} model";
+
+    /// <summary>
+    /// Second-gender models (tools/animforge/models/*-female, *-male): a character of that gender gets this
+    /// body; otherwise the class's main model is used whatever the character's gender.
+    /// </summary>
+    private static readonly Dictionary<(TalismanKind Kind, bool Female), int> _genderBodies = new()
+    {
+        [(TalismanKind.Archmage, true)] = 1095, // archmage-player-female
+        [(TalismanKind.Cleric, false)]  = 1096  // cleric-player-male
+    };
+
+    private static bool BodyAvailable(int body) => body > 0 && new Body(body).Type == BodyType.Human;
+
+    /// <summary>The class body for a character of this gender: their own gender's model if drawn, else the main one.</summary>
+    public static int ClassBodyFor(TalismanKind kind, bool female) =>
+        _genderBodies.TryGetValue((kind, female), out var b) && BodyAvailable(b) ? b : ClassBody(kind);
+
+    private static bool HasBothGenders(TalismanKind kind) =>
+        _genderBodies.TryGetValue((kind, ModelGender(kind) != "female"), out var b) && BodyAvailable(b);
 
     public static bool IsShardPlayerBody(Body body)
     {
@@ -127,6 +146,14 @@ public static class ShardClasses
         foreach (TalismanKind k in Enum.GetValues(typeof(TalismanKind)))
         {
             if (body == ClassBody(k))
+            {
+                return true;
+            }
+        }
+
+        foreach (var b in _genderBodies.Values)
+        {
+            if (body == b)
             {
                 return true;
             }
