@@ -20,6 +20,7 @@ public class ShardCommandBar : DynamicGump
     {
         new("Character", "My skills", "MySkills", AccessLevel.Player),
         new("Character", "Skill tracker", "Tracker", AccessLevel.Player),
+        new("Character", "Gear condition", "Gear", AccessLevel.Player),
         new("Character", "Profession", "Profession", AccessLevel.Player),
         new("Character", "Class look", "ClassLook", AccessLevel.Player),
         new("Character", "Choose title", "Title", AccessLevel.Player),
