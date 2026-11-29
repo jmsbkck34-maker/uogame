@@ -55,6 +55,7 @@ public static class PrologueCamp
         CommandSystem.Register("BuildPrologue", AccessLevel.Developer, e =>
         {
             Place(true);
+            ArtisanPlacement.Place();
             WriteMarkers();
             e.Mobile.SendMessage(0x3F, "Prologue NPCs re-placed: Kaelin at the bank, Tobias at the blacksmith, mentors at their shops.");
         });
@@ -68,7 +69,7 @@ public static class PrologueCamp
         var existing = new List<Mobile>();
         foreach (var m in World.Mobiles.Values)
         {
-            if (m is KaelinScholar or ClassMentor or GuildArtisan)
+            if (m is KaelinScholar or ClassMentor || m.GetType() == typeof(GuildArtisan) && m.Name == "Tobias")
             {
                 existing.Add(m);
             }
@@ -85,7 +86,8 @@ public static class PrologueCamp
         }
 
         Ensure(existing.Find(m => m is KaelinScholar), () => new KaelinScholar(), Kaelin.Location, map);
-        Ensure(existing.Find(m => m is GuildArtisan), () => new GuildArtisan(), Artisan.Location, map);
+        // Tobias, the Britain smith (the other artisans are placed by ArtisanPlacement).
+        Ensure(existing.Find(m => m.GetType() == typeof(GuildArtisan) && m.Name == "Tobias"), () => new GuildArtisan(), Artisan.Location, map);
         foreach (var info in TalismanDefs.Talismans)
         {
             var kind = info.Kind;
@@ -156,8 +158,8 @@ public static class PrologueCamp
 
             switch (m)
             {
-                case GuildArtisan:
-                    Pin(m.Location, "Tobias - Guild Artisan (commissions)", "yellow");
+                case GuildArtisan ga:
+                    Pin(m.Location, $"{ga.Name} - {ga.Title} (commissions)", "yellow");
                     break;
                 case ClassMentor { Kind: TalismanKind.Crafter } cm:
                     Pin(m.Location, $"{cm.Name} - crafting profession", "yellow");
