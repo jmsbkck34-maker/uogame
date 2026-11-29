@@ -123,8 +123,16 @@ public static class ShardClasses
     /// </summary>
     private static readonly Dictionary<(TalismanKind Kind, bool Female), int> _genderBodies = new()
     {
-        [(TalismanKind.Archmage, true)] = 1095, // archmage-player-female
-        [(TalismanKind.Cleric, false)]  = 1096  // cleric-player-male
+        [(TalismanKind.Archmage, true)]      = 1095, // archmage-player-female
+        [(TalismanKind.Cleric, false)]       = 1096, // cleric-player-male
+        [(TalismanKind.Summoner, false)]     = 1097, // summoner-player-male
+        [(TalismanKind.Bulwark, true)]       = 1098, // bulwark-player-female
+        [(TalismanKind.Warlord, true)]       = 1099, // warlord-player-female
+        [(TalismanKind.Hunter, false)]       = 1193, // hunter-player-male
+        [(TalismanKind.Assassin, true)]      = 1194, // assassin-player-female
+        [(TalismanKind.Bard, true)]          = 1195, // bard-player-female
+        [(TalismanKind.Beastmaster, true)]   = 1196, // beastmaster-player-female
+        [(TalismanKind.Shapeshifter, false)] = 1197  // shapeshifter-player-male
     };
 
     private static bool BodyAvailable(int body) => body > 0 && new Body(body).Type == BodyType.Human;
