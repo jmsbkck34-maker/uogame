@@ -24,24 +24,33 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(HERE, "WORLD-ART-LIST.md")
+# Every art list that feeds land/ and static/: the world (rounds 1-4), then buildings and furniture (5-8).
+LISTS = [LIST, os.path.join(HERE, "BUILDINGS-LIST.md")]
 NAME = re.compile(r"^0x([0-9A-Fa-f]{4})\.png$")
 
 
 def load_list():
-    """{(kind, id): (round, group)} from WORLD-ART-LIST.md."""
-    wanted, rnd = {}, 0
-    for line in open(LIST, encoding="utf-8"):
-        m = re.match(r"## Round (\d)", line)
-        if m:
-            rnd = int(m.group(1))
+    """{(kind, id): (round, group)} from every art list."""
+    wanted = {}
+    for path in LISTS:
+        if not os.path.exists(path):
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if rnd and len(cells) == 5 and cells[1] in ("ground", "object"):
-            kind = "land" if cells[1] == "ground" else "static"
-            for part in cells[4].split(","):
-                a, _, b = part.strip().partition("-")
-                for i in range(int(a, 16), int(b or a, 16) + 1):
-                    wanted[(kind, i)] = (rnd, cells[0])
+        rnd = 0
+        for line in open(path, encoding="utf-8"):
+            m = re.match(r"## Round (\d+)", line)
+            if m:
+                rnd = int(m.group(1))
+                continue
+            if line.startswith("## "):
+                rnd = 0  # fix lists and notes are not rounds
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if rnd and len(cells) == 5 and cells[1] in ("ground", "object"):
+                kind = "land" if cells[1] == "ground" else "static"
+                for part in cells[4].split(","):
+                    a, _, b = part.strip().partition("-")
+                    for i in range(int(a, 16), int(b or a, 16) + 1):
+                        wanted.setdefault((kind, i), (rnd, cells[0]))
     return wanted
 
 

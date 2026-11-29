@@ -1,0 +1,189 @@
+"""Renders a piece of the shard's Felucca map with the shard pack's art, to check art in place: wall
+corners, roof joins, tree slices, furniture on floors.
+
+    python preview.py 1430 1690 24 out.png               # x, y, size in tiles, output file
+    python preview.py 1430 1690 24 out.png --uo "C:\\Program Files (x86)\\Electronic Arts\\Ultima Online Classic"
+
+Without --uo, pieces that aren't ours yet are left out (you see gaps). With --uo, they're filled from your
+own UO install, dimmed, so you can see your new pieces next to the old ones. That picture is for you only:
+never commit or share it (it contains official art).
+
+Run `shardpack.py build` first so the pack has your latest pieces. Hills are drawn flat (a quick preview,
+not the game's renderer), so mountains show gaps between tiles.
+"""
+import argparse
+import os
+import struct
+import sys
+from functools import lru_cache
+
+from PIL import Image, ImageEnhance
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from worldart import uop_hash  # noqa: E402
+
+REPO = os.path.dirname(os.path.dirname(HERE))
+MAPDATA = os.path.join(REPO, "Distribution", "MapData")
+PACK = os.path.join(REPO, "Distribution", "ClientArt", "ShardPack")
+
+
+def uop_table(data):
+    table = {}
+    nxt = struct.unpack_from("<q", data, 12)[0]
+    while nxt:
+        cnt, n2 = struct.unpack_from("<iq", data, nxt)
+        p = nxt + 12
+        for _ in range(cnt):
+            off, hl, cl, dl, h = struct.unpack_from("<qiiiQ", data, p)
+            p += 34
+            if off:
+                table[h] = (off + hl, cl)
+        nxt = n2
+    return table
+
+
+class World:
+    def __init__(self, mapdata):
+        self.map = open(os.path.join(mapdata, "map0LegacyMUL.uop"), "rb").read()
+        chunks = uop_table(self.map)
+        self.chunk = {i: chunks.get(uop_hash(f"build/map0legacymul/{i:08d}.dat"), (None,))[0] for i in range(200)}
+        self.staidx = open(os.path.join(mapdata, "staidx0.mul"), "rb").read()
+        self.statics = open(os.path.join(mapdata, "statics0.mul"), "rb").read()
+
+    def land(self, x, y):
+        b = (x >> 3) * 512 + (y >> 3)
+        base = self.chunk[b // 4096] + (b % 4096) * 196
+        return struct.unpack_from("<Hb", self.map, base + 4 + ((y & 7) * 8 + (x & 7)) * 3)
+
+    def block_statics(self, bx, by):
+        off, ln, _ = struct.unpack_from("<iii", self.staidx, (bx * 512 + by) * 12)
+        if off < 0 or ln <= 0:
+            return []
+        out = []
+        for i in range(ln // 7):
+            sid, sx, sy, sz, _ = struct.unpack_from("<HBBbH", self.statics, off + i * 7)
+            out.append((bx * 8 + sx, by * 8 + sy, sz, sid))
+        return out
+
+
+def col(v):
+    return ((v >> 10) & 31) * 255 // 31, ((v >> 5) & 31) * 255 // 31, (v & 31) * 255 // 31, 255
+
+
+def decode_land(raw):
+    img = Image.new("RGBA", (44, 44))
+    a = 0
+    for i in range(22):
+        for j in range(21 - i, 21 - i + (i + 1) * 2):
+            img.putpixel((j, i), col(struct.unpack_from("<H", raw, a)[0]))
+            a += 2
+    for i in range(22):
+        for j in range(i, i + (22 - i) * 2):
+            img.putpixel((j, i + 22), col(struct.unpack_from("<H", raw, a)[0]))
+            a += 2
+    return img
+
+
+def decode_static(data, off, length):
+    _, w, h = struct.unpack_from("<IHH", data, off)
+    buf = data[off + 8:off + 8 + length]
+    look = struct.unpack_from(f"<{h}H", buf, 0)
+    img = Image.new("RGBA", (w, h))
+    px = img.load()
+    for y in range(h):
+        p = h * 2 + look[y] * 2
+        x = 0
+        while True:
+            xo, run = struct.unpack_from("<HH", buf, p)
+            p += 4
+            if xo + run == 0:
+                break
+            x += xo
+            for _ in range(run):
+                v = struct.unpack_from("<H", buf, p)[0]
+                p += 2
+                if v and x < w:
+                    px[x, y] = col(v)
+                x += 1
+    return img
+
+
+class Art:
+    def __init__(self, uo=None):
+        self.idx = open(os.path.join(PACK, "art.idx"), "rb").read()
+        self.mul = open(os.path.join(PACK, "art.mul"), "rb").read()
+        self.uo = self.uo_table = None
+        if uo:
+            self.uo = open(os.path.join(uo, "artLegacyMUL.uop"), "rb").read()
+            self.uo_table = uop_table(self.uo)
+
+    def ours(self, index):
+        if index * 12 + 12 > len(self.idx):
+            return None
+        off, ln, _ = struct.unpack_from("<Iii", self.idx, index * 12)
+        return (off, ln) if ln > 0 else None
+
+    @lru_cache(None)
+    def get(self, index):
+        """(image, is_ours) for art index (land < 0x4000, statics 0x4000+)."""
+        e = self.ours(index)
+        if e:
+            img = decode_land(self.mul[e[0]:e[0] + 2024]) if index < 0x4000 else decode_static(self.mul, e[0], e[1])
+            return img, True
+        if self.uo_table is None:
+            return None, False
+        u = self.uo_table.get(uop_hash(f"build/artlegacymul/{index:08d}.tga"))
+        if not u:
+            return None, False
+        img = decode_land(self.uo[u[0]:u[0] + 2024]) if index < 0x4000 else decode_static(self.uo, u[0], u[1])
+        img = ImageEnhance.Brightness(img).enhance(0.55)  # dim: not ours yet
+        return img, False
+
+
+def render(world, art, x0, y0, size, out):
+    W, H = size * 44 + 88, size * 44 + 300
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ox, oy = size * 22 + 22, 200
+    stat = {}
+    for bx in range(x0 >> 3, ((x0 + size) >> 3) + 1):
+        for by in range(y0 >> 3, ((y0 + size) >> 3) + 1):
+            for sx, sy, sz, sid in world.block_statics(bx, by):
+                stat.setdefault((sx, sy), []).append((sz, sid))
+    items = []
+    for x in range(x0, x0 + size):
+        for y in range(y0, y0 + size):
+            tid, z = world.land(x, y)
+            items.append((x + y, z, 0, x, y, tid, z))
+            for sz, sid in stat.get((x, y), []):
+                items.append((x + y, sz, 1, x, y, 0x4000 + sid, sz))
+    items.sort()
+    ours = theirs = 0
+    for _, _, _, x, y, index, z in items:
+        img, mine = art.get(index)
+        if img is None:
+            continue
+        ours += mine
+        theirs += not mine
+        sx = (x - x0 - (y - y0)) * 22 + ox
+        sy = (x - x0 + y - y0) * 22 - z * 4 + oy
+        if index < 0x4000:
+            canvas.alpha_composite(img, (sx - 22, sy))
+        else:
+            px, py = sx - img.width // 2, sy + 44 - img.height
+            if px >= 0 and py >= 0 and px + img.width <= W and py + img.height <= H:
+                canvas.alpha_composite(img, (px, py))
+    canvas.resize((W * 2 // 2, H * 2 // 2), Image.NEAREST).save(out)
+    print(f"{out}: {ours} shard pieces drawn, {theirs} old pieces (dimmed)")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("x", type=int)
+    ap.add_argument("y", type=int)
+    ap.add_argument("size", type=int)
+    ap.add_argument("out")
+    ap.add_argument("--uo", help="your UO install: fill pieces that aren't ours yet (dimmed; local only)")
+    ap.add_argument("--map", default=MAPDATA, help="map folder (default Distribution/MapData)")
+    a = ap.parse_args()
+    render(World(a.map), Art(a.uo), a.x, a.y, a.size, a.out)

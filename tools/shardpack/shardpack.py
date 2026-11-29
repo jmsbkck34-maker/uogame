@@ -268,8 +268,8 @@ def coverage():
     wanted = worldart.load_list()
     have = {("land", i) for i, _ in pngs(os.path.join(WORLD, "land"))} | \
            {("static", i) for i, _ in pngs(os.path.join(WORLD, "static"))}
-    print("World art (ground and nature)")
-    for r in (1, 2, 3):
+    print("World, buildings and furniture art (rounds 1-4 world, 5-8 buildings)")
+    for r in sorted({v[0] for v in wanted.values()}):
         total = [k for k, v in wanted.items() if v[0] == r]
         done = sum(1 for k in total if k in have)
         print(f"  round {r}: {done}/{len(total)} ({100 * done // max(1, len(total))}%)")
