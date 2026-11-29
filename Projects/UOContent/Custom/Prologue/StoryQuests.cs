@@ -27,7 +27,8 @@ public enum StoryStepKind
     Ambush,     // kill creatures in the wilds; quest enemies ambush you
     DungeonHunt, // enter a dungeon; quest enemies appear near you
     DungeonBoss, // Kaelin gives a key; use it inside a dungeon to call the boss
-    Return      // back to Kaelin for the reward
+    Return,     // back to Kaelin for the reward
+    TimeDoors   // Act II: time doors open near you in the wilds; beat back what comes through, then seal the door
 }
 
 public enum FoeProfile
@@ -91,9 +92,12 @@ public class StoryQuests : GenericPersistence
                 "Minax learned her master's arts and made them her own. When the Stranger defeated her, her fortress, " +
                 "Shadowguard, fell out of time entirely. Now its doors are opening into our shard, and soldiers from " +
                 "other ages are stepping through, lost and furious. Stop them before the doors open wide."),
-            new(StoryStepKind.Ambush, "Slay the time-lost soldiers that come through the doors in the wilds ({0}/{1}).",
-                "The soldiers follow the sliver you carry, as the cultists did. Hunt in the wilds and they'll find you.",
-                Count: 6, Foe: FoeProfile.TimeLost),
+            new(StoryStepKind.TimeDoors,
+                "Close the time doors that open near you in the wilds ({0}/{1}): beat back what comes through, then double-click the door to seal it.",
+                "The soldiers aren't the real danger. The doors are. They open wherever the sliver you carry goes, out in " +
+                "the wilds, and every moment one stays open more soldiers come through. Fight off what comes out, then " +
+                "push the door shut with your own hands. Close three, and we'll learn who keeps them.",
+                Count: 3, Foe: FoeProfile.TimeLost),
             new(StoryStepKind.DungeonHunt, "Go to Deceit and slay the Keeper of the Time Door.",
                 "Each soldier wore the same brand: a door within a door. Something keeps these doors, and it hides in " +
                 "Deceit. Find it.",
@@ -576,6 +580,12 @@ public class StoryQuests : GenericPersistence
             }
 
             var step = CurrentStep(pm, out var s);
+            if (step?.Kind == StoryStepKind.TimeDoors)
+            {
+                DoorTick(pm, s);
+                continue;
+            }
+
             if (step?.Kind == StoryStepKind.DungeonHunt && StoryFoe.ActiveFor(pm) > 0)
             {
                 QuestTracker.Follow(pm); // keep the arrow on the quarry as it moves
@@ -606,6 +616,95 @@ public class StoryQuests : GenericPersistence
                 Spawn(pm, step.Foe, s, count);
                 pm.SendMessage(0x22, step.Count == 1 ? "You've been found. Your quarry comes for you!" : "Your quarry stirs around you!");
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ Act II: time doors
+
+    private static readonly Dictionary<PlayerMobile, TimeDoor> _doors = new();
+    private static readonly Dictionary<PlayerMobile, DateTime> _nextDoor = new();
+
+    private static bool InWilds(PlayerMobile pm) =>
+        pm.Map == Map.Felucca && !pm.Region.IsPartOf<GuardedRegion>() && !pm.Region.IsPartOf<HouseRegion>() &&
+        !pm.Region.IsPartOf<DungeonRegion>();
+
+    private static void DoorTick(PlayerMobile pm, State s)
+    {
+        if (_doors.TryGetValue(pm, out var door) && !door.Deleted)
+        {
+            door.Tick();
+            return;
+        }
+
+        _doors.Remove(pm);
+        if (!InWilds(pm) || _nextDoor.TryGetValue(pm, out var next) && Core.Now < next || Utility.Random(100) >= 25)
+        {
+            return;
+        }
+
+        // Somewhere 5-8 tiles away that you can stand on.
+        Point3D? spot = null;
+        for (var tries = 0; tries < 10 && spot == null; tries++)
+        {
+            var angle = Utility.RandomDouble() * Math.PI * 2;
+            var dist = Utility.RandomMinMax(5, 8);
+            var p = new Point3D(pm.X + (int)(Math.Cos(angle) * dist), pm.Y + (int)(Math.Sin(angle) * dist), pm.Z);
+            var z = pm.Map.GetAverageZ(p.X, p.Y);
+            if (pm.Map.CanSpawnMobile(p.X, p.Y, z))
+            {
+                spot = new Point3D(p.X, p.Y, z);
+            }
+        }
+
+        if (spot == null)
+        {
+            return;
+        }
+
+        door = new TimeDoor(pm, s.Act, s.Step);
+        door.MoveToWorld(spot.Value, pm.Map);
+        _doors[pm] = door;
+        _nextDoor[pm] = Core.Now + TimeSpan.FromSeconds(Utility.RandomMinMax(60, 120));
+        Effects.PlaySound(spot.Value, pm.Map, 0x20E);
+        pm.SendMessage(0x22, "The air tears open nearby: a time door! Soldiers pour through.");
+        Spawn(pm, FoeProfile.TimeLost, s, 2, spot.Value, true);
+    }
+
+    /// <summary>The door asks for another soldier while it stays open (capped by the door).</summary>
+    internal static void DoorReinforce(PlayerMobile pm, TimeDoor door)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step?.Kind != StoryStepKind.TimeDoors || s.Act != door.Act || s.Step != door.Step)
+        {
+            door.Delete();
+            return;
+        }
+
+        Spawn(pm, FoeProfile.TimeLost, s, 1, door.Location, true);
+        door.PublicOverheadMessage(MessageType.Regular, 0x4F2, false, "*another soldier steps through*");
+    }
+
+    /// <summary>The player sealed their door.</summary>
+    internal static void DoorSealed(PlayerMobile pm, TimeDoor door)
+    {
+        _doors.Remove(pm);
+        var step = CurrentStep(pm, out var s);
+        if (step?.Kind != StoryStepKind.TimeDoors || s.Act != door.Act || s.Step != door.Step)
+        {
+            return;
+        }
+
+        s.Count++;
+        _nextDoor[pm] = Core.Now + TimeSpan.FromSeconds(Utility.RandomMinMax(45, 90));
+        if (s.Count >= step.Count)
+        {
+            pm.SendMessage(0x8A5, "The last door slams shut. The air is still again.");
+            Advance(pm);
+        }
+        else
+        {
+            pm.SendMessage(0x8A5, $"{Acts[s.Act].Title}: {Objective(pm)}");
+            QuestTracker.Refresh(pm);
         }
     }
 
@@ -644,7 +743,7 @@ public class StoryQuests : GenericPersistence
         return far.Count == 0 ? null : PrologueCamp.FindSpot(pm.Map, far[Utility.Random(far.Count)], 4);
     }
 
-    private static void Spawn(PlayerMobile pm, FoeProfile profile, State s, int count, Point3D? at = null)
+    private static void Spawn(PlayerMobile pm, FoeProfile profile, State s, int count, Point3D? at = null, bool attack = false)
     {
         _nextSpawn[pm] = Core.Now + TimeSpan.FromSeconds(30);
 
@@ -665,9 +764,9 @@ public class StoryQuests : GenericPersistence
             var spot = PrologueCamp.FindSpot(pm.Map, new Point3D(near.X + Utility.RandomMinMax(-3, 3), near.Y + Utility.RandomMinMax(-3, 3), near.Z), 4);
             foe.MoveToWorld(spot, pm.Map);
             Effects.SendLocationParticles(EffectItem.Create(spot, pm.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0x21, 0, 2023, 0);
-            if (at == null)
+            if (at == null || attack)
             {
-                foe.Combatant = pm; // spawned beside you: it attacks; deep ones wait to be found
+                foe.Combatant = pm; // spawned beside you (or out of a time door): it attacks; deep ones wait to be found
             }
         }
 
@@ -696,6 +795,16 @@ public class StoryQuests : GenericPersistence
             var step = CurrentStep(pm, out var s);
             if (step == null || s.Act != foe.Act || s.Step != foe.Step || step.Foe != foe.Profile)
             {
+                continue;
+            }
+
+            if (step.Kind == StoryStepKind.TimeDoors)
+            {
+                if (StoryFoe.ActiveFor(pm) == 0 && _doors.TryGetValue(pm, out var door) && !door.Deleted)
+                {
+                    pm.SendMessage(0x8A5, "Nothing is coming through right now: double-click the time door to seal it!");
+                }
+
                 continue;
             }
 
@@ -799,6 +908,112 @@ public partial class StoryKey : Item
             from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
         }
     }
+}
+
+/// <summary>
+/// Act II: a time door in the wilds. Soldiers come through it (two at once, then one every 20 seconds, six at most);
+/// once none are alive, its owner double-clicks it and holds it shut for 3 seconds. Gone after 10 minutes or a restart.
+/// </summary>
+[SerializationGenerator(0, false)]
+public partial class TimeDoor : Item
+{
+    private const int MaxSoldiers = 6;
+
+    private PlayerMobile _owner;
+    private int _soldiers = 2;
+    private long _nextSoldier;
+    private bool _sealing;
+    private readonly long _expires;
+
+    public int Act { get; private set; }
+    public int Step { get; private set; }
+
+    public TimeDoor() : base(0x0F6C)
+    {
+        Movable = false;
+    }
+
+    public TimeDoor(PlayerMobile owner, int act, int step) : base(0x0F6C)
+    {
+        _owner = owner;
+        Act = act;
+        Step = step;
+        Name = "a time door";
+        Hue = 0x4F2;
+        Movable = false;
+        Light = LightType.Circle300;
+        _nextSoldier = Core.TickCount + 20000;
+        _expires = Core.TickCount + 10 * 60 * 1000;
+        Timer.DelayCall(TimeSpan.FromMinutes(10), () => { if (!Deleted) { Delete(); } }); // even if its owner logs out
+    }
+
+    /// <summary>Called every few seconds by the story timer while the owner is on the doors step.</summary>
+    public void Tick()
+    {
+        if (_owner == null || _owner.Deleted || Core.TickCount > _expires || _owner.Map != Map || !_owner.InRange(this, 40))
+        {
+            _owner?.SendMessage(0x22, "The time door closes on its own, somewhere behind you.");
+            Delete();
+            return;
+        }
+
+        if (!_sealing && _soldiers < MaxSoldiers && Core.TickCount >= _nextSoldier && StoryFoe.ActiveFor(_owner) < 3)
+        {
+            _soldiers++;
+            _nextSoldier = Core.TickCount + 20000;
+            StoryQuests.DoorReinforce(_owner, this);
+        }
+    }
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (from != _owner)
+        {
+            from.SendMessage("The door pulls at you, but it isn't yours to close.");
+            return;
+        }
+
+        if (!from.InRange(this, 2))
+        {
+            from.SendMessage("Get closer to push the door shut.");
+            return;
+        }
+
+        if (StoryFoe.ActiveFor(_owner) > 0)
+        {
+            from.SendMessage(0x22, "Soldiers are still coming through! Beat them back first.");
+            return;
+        }
+
+        if (_sealing)
+        {
+            return;
+        }
+
+        _sealing = true;
+        var hits = from.Hits;
+        from.SendMessage(0x59, "You throw your weight against the door...");
+        from.PublicOverheadMessage(MessageType.Emote, 0x59, false, "*pushes the time door shut*");
+        Timer.DelayCall(TimeSpan.FromSeconds(3), () =>
+        {
+            _sealing = false;
+            if (Deleted || !from.Alive || !from.InRange(this, 2) || from.Hits < hits || StoryFoe.ActiveFor(_owner) > 0)
+            {
+                from.SendMessage(0x22, "The door shoves back open! Try again.");
+                return;
+            }
+
+            Effects.SendLocationParticles(Server.Items.EffectItem.Create(Location, Map, Server.Items.EffectItem.DefaultDuration),
+                0x3728, 10, 10, 0x4F2, 0, 2023, 0);
+            Effects.PlaySound(Location, Map, 0x1FE);
+            var owner = _owner;
+            Delete();
+            StoryQuests.DoorSealed(owner, this);
+        });
+    }
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Timer.DelayCall(TimeSpan.Zero, Delete); // not kept over a restart
 }
 
 /// <summary>A piece of a boss key, dropped by creatures in a dungeon; double-click to put the key together.</summary>
