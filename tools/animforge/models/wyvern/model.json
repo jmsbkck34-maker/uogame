@@ -1,0 +1,9 @@
+{
+  "name": "Wyvern",
+  "body": 1364,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

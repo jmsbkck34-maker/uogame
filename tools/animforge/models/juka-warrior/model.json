@@ -1,0 +1,9 @@
+{
+  "name": "Juka Warrior",
+  "body": 1380,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

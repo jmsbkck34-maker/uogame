@@ -258,3 +258,13 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1774 | red-solen-infiltrator-warrior | monster | Articulated ant rig |
 | 1801 | red-solen-infiltrator-queen | monster | Articulated ant rig |
 | 1811 | black-solen-queen | monster | Articulated ant rig |
+| 1379 | evil-mage | monster | Robed caster rig |
+| 1380 | juka-warrior | monster | Armored polearm rig |
+| 1356 | doppleganger | monster | Mimic silhouette rig |
+| 1383 | szavetra | monster | Winged caster rig |
+| 1357 | changeling | animal | Winged fey base form |
+| 1364 | wyvern | monster | Adapted reptile rig |
+| 1368 | cyclops | monster | Adapted giant rig with single eye |
+| 1350 | forest-ostard | animal | Articulated bipedal mount silhouette |
+| 1366 | bull-frog | monster | Articulated amphibian |
+| 1374 | giant-toad | monster | Articulated amphibian |

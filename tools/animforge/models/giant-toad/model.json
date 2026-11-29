@@ -1,0 +1,9 @@
+{
+  "name": "Giant Toad",
+  "body": 1374,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Cyclops",
+  "body": 1368,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Bull Frog",
+  "body": 1366,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
