@@ -116,6 +116,78 @@ class Pack:
         return len(self.entries)
 
 
+# Paperdoll portraits: gump 0xE000 + (body - 1000) for every people-type model (bodies 1000-2047).
+# The client shows it in place of the human doll for that body. Made from the model's own standing,
+# front-facing frame, scaled up by a whole number so the pixel art stays crisp.
+PORTRAIT_BASE = 0xE000
+PORTRAIT_SIZE = (190, 240)   # the human doll's area in the paperdoll
+PORTRAIT_FIGURE = 232        # target figure height (whole-number scale up to this)
+
+
+def portraits():
+    import json
+    models = os.path.join(TOOLS, "animforge", "models")
+    if not os.path.isdir(models):
+        return
+    for name in sorted(os.listdir(models)):
+        cfg_path = os.path.join(models, name, "model.json")
+        if not os.path.isfile(cfg_path):
+            continue
+        cfg = json.load(open(cfg_path, encoding="utf-8"))
+        if cfg.get("kind") != "people" or not 1000 <= cfg.get("body", 0) <= 2047:
+            continue
+        frame = None
+        for action in ("stand", "stand_onehanded", "walk_unarmed"):
+            folder = os.path.join(models, name, action, "down")
+            files = sorted(f for f in os.listdir(folder) if f.endswith(".png")) if os.path.isdir(folder) else []
+            if files:
+                frame = Image.open(os.path.join(folder, files[0])).convert("RGBA")
+                break
+        if frame is None:
+            continue
+        box = frame.split()[3].point(lambda v: 255 if v >= 128 else 0).getbbox()
+        if not box:
+            continue
+        fig = frame.crop(box)
+        scale = max(1, PORTRAIT_FIGURE // fig.height)
+        while scale > 1 and fig.width * scale > PORTRAIT_SIZE[0]:
+            scale -= 1
+        fig = fig.resize((fig.width * scale, fig.height * scale), Image.NEAREST)
+        canvas = Image.new("RGBA", PORTRAIT_SIZE, (0, 0, 0, 0))
+        x = (PORTRAIT_SIZE[0] - fig.width) // 2
+        y = PORTRAIT_SIZE[1] - fig.height - 6
+        canvas.alpha_composite(fig, (x, max(0, y)))
+        yield cfg["body"], canvas
+
+
+def gump(img):
+    """RGBA image -> gump data: one 32-bit row offset per row, then (colour, run) pairs covering each row."""
+    img = img.convert("RGBA")
+    w, h = img.size
+    px = img.load()
+    rows = []
+    for y in range(h):
+        pairs, x = [], 0
+        while x < w:
+            r, g, b, a = px[x, y]
+            v = c16(r, g, b) if a >= 128 else 0
+            run = 1
+            while x + run < w:
+                r2, g2, b2, a2 = px[x + run, y]
+                if (c16(r2, g2, b2) if a2 >= 128 else 0) != v:
+                    break
+                run += 1
+            pairs.append((v, run))
+            x += run
+        rows.append(pairs)
+    lookup, pos = [], h
+    for p in rows:
+        lookup.append(pos)
+        pos += len(p)
+    data = struct.pack(f"<{h}i", *lookup) + b"".join(struct.pack("<HH", v, n) for p in rows for v, n in p)
+    return w, h, data
+
+
 def land_texture_ids(uo):
     """Ground tile -> hill-texture number, from tiledata.mul (new format)."""
     t = open(os.path.join(uo, "tiledata.mul"), "rb").read()
@@ -146,9 +218,14 @@ def build(out, uo=None):
             tex.add(t, texmap(img))
     for i, path in pngs(os.path.join(WORLD, "static")):
         art.add(STATIC_BASE + i, static_art(Image.open(path)))
+    gumps = Pack()
+    for body, img in portraits():
+        w, h, data = gump(img)
+        gumps.add(PORTRAIT_BASE + body - 1000, data, (w << 16) | h)
     n_art = art.write(out, "art")
     n_tex = tex.write(out, "texmaps")
-    print(f"ShardPack: {n_art} art, {n_tex} ground textures -> {out}")
+    n_gump = gumps.write(out, "gumpart")
+    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} paperdoll portraits -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")
 

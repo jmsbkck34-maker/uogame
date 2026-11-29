@@ -255,3 +255,72 @@ index 3fe3530f7..9e92fb3fd 100644
                          || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
                          || IsCovered(this, layer)
                      )
+diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
+index 813d1ec8c..7482cf4ad 100644
+--- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
++++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
+@@ -111,6 +111,17 @@ namespace ClassicUO.Game.UI.Controls
+                 body = 0x000C;
+             }
+ 
++            // Shard: class and NPC models (bodies 1000-2047) show their own portrait from the shard pack,
++            // like the in-world model; their gear is listed in the side slots instead of drawn on the doll.
++            ushort portrait = ShardPortrait(mobile.Graphic);
++
++            if (portrait != 0)
++            {
++                Add(new GumpPic(0, 0, portrait, 0));
++
++                return;
++            }
++
+             // body
+             Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
+ 
+@@ -310,6 +321,21 @@ namespace ClassicUO.Game.UI.Controls
+             _updateUI = true;
+         }
+ 
++        public const ushort SHARD_PORTRAIT_BASE = 0xE000;
++
++        /// <summary>Shard: the portrait gump for a shard model body, or 0 when there isn't one.</summary>
++        public static ushort ShardPortrait(ushort graphic)
++        {
++            if (graphic < 1000 || graphic > 2047)
++            {
++                return 0;
++            }
++
++            ushort id = (ushort)(SHARD_PORTRAIT_BASE + graphic - 1000);
++
++            return Client.Game.UO.Gumps.GetGump(id).Texture != null ? id : (ushort)0;
++        }
++
+         private static bool IsGargoyleBody(ushort graphic)
+         {
+             return graphic == 0x029A || graphic == 0x029B
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
+index dff3b7402..305b119fe 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
+@@ -282,6 +282,20 @@ namespace ClassicUO.Game.UI.Gumps
+             _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 4, Layer.Cloak, this));
+             _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 5, Layer.Shoes, this));
+ 
++            // Shard: a portrait body has no gear drawn on the doll, so the remaining worn layers get slots
++            // too (a row along the bottom of the doll), keeping every piece visible and removable.
++            Mobile portraitMobile = World.Mobiles.Get(LocalSerial);
++
++            if (portraitMobile != null && PaperDollInteractable.ShardPortrait(portraitMobile.Graphic) != 0)
++            {
++                Layer[] extra = { Layer.Shirt, Layer.Torso, Layer.Waist, Layer.Legs, Layer.Skirt };
++
++                for (int i = 0; i < extra.Length; i++)
++                {
++                    _slots.Add(new EquipmentSlot(0, 30 + 22 * i, 238, extra[i], this));
++                }
++            }
++
+             foreach (var slot in _slots)
+                 Add(slot);
+ 
