@@ -1,0 +1,9 @@
+{
+  "name": "Acid Elemental",
+  "body": 1329,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Sewer Rat",
+  "body": 1330,
+  "kind": "animal",
+  "anchor": [
+    72,
+    82
+  ]
+}
