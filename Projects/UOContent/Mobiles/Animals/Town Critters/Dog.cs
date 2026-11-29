@@ -45,6 +45,19 @@ namespace Server.Mobiles
         public override string DefaultName => "a dog";
 
         public override int Meat => 1;
+        // Shard: companion traits (Hunter, Guardian, Nimble).
+        public override void AlterMeleeDamageTo(Mobile to, ref int damage)
+        {
+            base.AlterMeleeDamageTo(to, ref damage);
+            Server.Custom.Pets.Companions.AlterDamageTo(this, ref damage);
+        }
+
+        public override void AlterMeleeDamageFrom(Mobile from, ref int damage)
+        {
+            base.AlterMeleeDamageFrom(from, ref damage);
+            Server.Custom.Pets.Companions.AlterDamageFrom(this, ref damage);
+        }
+
         public override FoodType FavoriteFood => FoodType.Meat;
         public override PackInstinct PackInstinct => PackInstinct.Canine;
     }

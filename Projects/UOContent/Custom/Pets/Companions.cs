@@ -1,39 +1,85 @@
+using System;
+using System.Collections.Generic;
+using Server.Collections;
+using Server.Gumps;
 using Server.Mobiles;
+using Server.Network;
 
 namespace Server.Custom.Pets;
 
-/// <summary>
-/// Shard custom: companions (cats and dogs). Anyone can tame one, every time, with no Animal Taming or
-/// Animal Lore needed, and anyone can lore one. They start at 25 hits, 25 str, 25 dex, 15 int.
-/// Wild ones already in the world are brought to those stats at start; tamed ones are left alone.
-/// </summary>
-public static class Companions
+public enum CompanionTrait
 {
-    public const int StartHits = 25;
-    public const int StartStr = 25;
-    public const int StartDex = 25;
-    public const int StartInt = 15;
+    None,
+    Guardian, // goes after anything that attacks you; takes 10% less melee damage
+    Hunter,   // 15% more melee damage
+    Nimble,   // 15% chance to dodge a melee hit
+    Mender,   // licks wounds: heals itself and you (when close) out of combat
+    Tracker   // sniffs out hidden things near you
+}
 
-    public static bool IsCompanion(BaseCreature c) => c is Cat or Dog;
+/// <summary>
+/// Shard custom: companions (cats and dogs). Anyone can tame one, every time, with no Animal Taming or Animal Lore
+/// needed. They start at level 1 (25 hits, 25 str, 25 dex, 15 int) and level to 100, ending near a tamed dragon:
+/// dogs tanky, cats quick. Experience comes from kills they help with, plus half of what you kill near them.
+/// They bond on reaching level 2, pick one trait when tamed, and have a [companion window.
+/// Companions use this system instead of the general PetLeveling one.
+/// </summary>
+public class Companions : GenericPersistence
+{
+    public const int MaxLevel = 100;
+    private const int OwnerShareRange = 12;
 
-    public static void ApplyStartStats(BaseCreature c)
+    private class Data
     {
-        c.SetStr(StartStr);
-        c.SetDex(StartDex);
-        c.SetInt(StartInt);
-        c.SetHits(StartHits);
-        c.MinTameSkill = 0.0;
+        public int Level = 1;
+        public int Experience;
+        public CompanionTrait Trait;
+    }
+
+    // Level 1 and level 100 values; everything in between is a straight line.
+    private record Growth(
+        int Hits, int Str, int Dex, int Int, int DamageMin, int DamageMax, int Armor,
+        double Wrestling, double Tactics, double Resist, double Anatomy);
+
+    private static readonly Growth _start = new(25, 25, 25, 15, 3, 6, 8, 25, 25, 20, 0);
+    private static readonly Growth _dogEnd = new(550, 550, 110, 60, 16, 22, 60, 100, 100, 95, 80);
+    private static readonly Growth _catEnd = new(400, 350, 250, 80, 14, 20, 45, 115, 100, 90, 90);
+
+    private static readonly Dictionary<BaseCreature, Data> _data = new();
+    private static Companions _persistence;
+
+    public Companions() : base("ShardCompanions", 10)
+    {
+    }
+
+    public static void Configure()
+    {
+        _persistence = new Companions();
+        CommandSystem.Register("Companion", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                Open(pm, null);
+            }
+        });
     }
 
     public static void Initialize()
     {
+        // Wild ones already in the world get level 1 companion stats.
         var n = 0;
         foreach (var m in World.Mobiles.Values)
         {
-            if (m is BaseCreature { Controlled: false, IsDeadPet: false } bc && IsCompanion(bc) &&
-                (bc.RawStr != StartStr || bc.HitsMaxSeed != StartHits || bc.MinTameSkill != 0.0))
+            if (m is BaseCreature { Controlled: false, IsDeadPet: false } bc && IsCompanion(bc) && !_data.ContainsKey(bc) &&
+                (bc.RawStr != _start.Str || bc.HitsMaxSeed != _start.Hits || bc.MinTameSkill != 0.0))
             {
                 ApplyStartStats(bc);
+                n++;
+            }
+            else if (m is BaseCreature { Controlled: true } owned && IsCompanion(owned) && !_data.ContainsKey(owned))
+            {
+                // Cats and dogs tamed before companions existed join at level 1.
+                Apply(owned, DataOf(owned).Level);
                 n++;
             }
         }
@@ -41,7 +87,569 @@ public static class Companions
         if (n > 0)
         {
             Server.Logging.LogFactory.GetLogger(typeof(Companions))
-                .Information("Companions: {Count} wild cats and dogs set to starting stats", n);
+                .Information("Companions: {Count} cats and dogs set to companion stats", n);
         }
+
+        Timer.DelayCall(TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(4), Tick);
+    }
+
+    public static bool IsCompanion(BaseCreature c) => c is Cat or Dog;
+
+    public static void ApplyStartStats(BaseCreature c)
+    {
+        Apply(c, 1);
+        c.MinTameSkill = 0.0;
+    }
+
+    public static int LevelOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Level : 1;
+
+    public static int ExperienceOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Experience : 0;
+
+    /// <summary>One companion per player (stabled ones count).</summary>
+    public static bool CanTame(Mobile tamer, BaseCreature c)
+    {
+        if (!IsCompanion(c) || tamer is not PlayerMobile pm || pm.AccessLevel > AccessLevel.Player)
+        {
+            return true;
+        }
+
+        foreach (var other in OwnedBy(pm))
+        {
+            if (other != c)
+            {
+                pm.SendMessage(0x22, $"You already have a companion ({other.Name}). Only one at a time: release it first.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static CompanionTrait TraitOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Trait : CompanionTrait.None;
+
+    /// <summary>Experience from level to level + 1. Slow but steady: about 670k in all to reach 100.</summary>
+    public static int ExperienceToNext(int level) => 10 + 2 * level * level;
+
+    private static Data DataOf(BaseCreature c)
+    {
+        if (!_data.TryGetValue(c, out var d))
+        {
+            _data[c] = d = new Data();
+        }
+
+        return d;
+    }
+
+    // ------------------------------------------------------------------ stats per level
+
+    private static void Apply(BaseCreature c, int level)
+    {
+        var end = c is Cat ? _catEnd : _dogEnd;
+        var t = (Math.Clamp(level, 1, MaxLevel) - 1) / (double)(MaxLevel - 1);
+
+        int I(int a, int b) => (int)Math.Round(a + (b - a) * t);
+        double D(double a, double b) => Math.Round(a + (b - a) * t, 1);
+
+        var wasFull = c.Hits >= c.HitsMax;
+        c.RawStr = I(_start.Str, end.Str);
+        c.RawDex = I(_start.Dex, end.Dex);
+        c.RawInt = I(_start.Int, end.Int);
+        c.HitsMaxSeed = I(_start.Hits, end.Hits);
+        c.StamMaxSeed = c.RawDex;
+        c.ManaMaxSeed = 0;
+        c.SetDamage(I(_start.DamageMin, end.DamageMin), I(_start.DamageMax, end.DamageMax));
+        c.VirtualArmor = I(_start.Armor, end.Armor);
+
+        void Skill(SkillName s, double a, double b)
+        {
+            var v = D(a, b);
+            c.Skills[s].Cap = Math.Max(100.0, b);
+            c.Skills[s].Base = v;
+        }
+
+        Skill(SkillName.Wrestling, _start.Wrestling, end.Wrestling);
+        Skill(SkillName.Tactics, _start.Tactics, end.Tactics);
+        Skill(SkillName.MagicResist, _start.Resist, end.Resist);
+        Skill(SkillName.Anatomy, _start.Anatomy, end.Anatomy);
+
+        if (wasFull || c.Hits > c.HitsMax)
+        {
+            c.Hits = c.HitsMax;
+        }
+
+        c.Stam = Math.Min(c.StamMax, Math.Max(c.Stam, c.StamMax / 2));
+    }
+
+    // ------------------------------------------------------------------ taming and experience
+
+    /// <summary>Called by AnimalTaming once a companion accepts its master.</summary>
+    public static void OnTamed(Mobile tamer, BaseCreature c)
+    {
+        if (!IsCompanion(c) || tamer is not PlayerMobile pm)
+        {
+            return;
+        }
+
+        var d = DataOf(c);
+        Apply(c, d.Level); // undo the taming skill scaling
+        pm.SendMessage(0x3F, $"{c.Name} is your companion now. It bonds with you when it reaches level 2.");
+        Open(pm, c);
+    }
+
+    /// <summary>Called by ShardDeathEvents for every creature that dies.</summary>
+    public static void OnCreatureDeath(BaseCreature victim)
+    {
+        if (victim.Controlled)
+        {
+            return;
+        }
+
+        var baseXp = Math.Max(1, victim.HitsMax / 10 + victim.Fame / 100);
+        var given = new HashSet<BaseCreature>();
+
+        // Companions that hurt it get the full amount.
+        foreach (var de in victim.DamageEntries.ByDescending())
+        {
+            if (de.Damager is BaseCreature { Controlled: true, Deleted: false, ControlMaster: PlayerMobile owner } pet &&
+                IsCompanion(pet) && de.DamageGiven > 0 && given.Add(pet))
+            {
+                AddExperience(pet, owner, baseXp);
+            }
+        }
+
+        // Owners who hurt it share half with their companions close by.
+        foreach (var de in victim.DamageEntries.ByDescending())
+        {
+            if (de.Damager is not PlayerMobile owner || de.DamageGiven <= 0)
+            {
+                continue;
+            }
+
+            foreach (var pet in OwnedBy(owner))
+            {
+                if (!pet.IsDeadPet && pet.Map == owner.Map && pet.InRange(owner, OwnerShareRange) && given.Add(pet))
+                {
+                    AddExperience(pet, owner, Math.Max(1, baseXp / 2));
+                }
+            }
+        }
+    }
+
+    public static void AddExperience(BaseCreature pet, PlayerMobile owner, int xp)
+    {
+        var d = DataOf(pet);
+        if (d.Level >= MaxLevel)
+        {
+            return;
+        }
+
+        if (Boosts.ShardBoosts.IsActive(owner, Boosts.BoostType.PetXP))
+        {
+            xp += xp * Boosts.ShardBoosts.PetXPPercent / 100;
+        }
+
+        d.Experience += xp;
+        var leveled = false;
+        while (d.Level < MaxLevel && d.Experience >= ExperienceToNext(d.Level))
+        {
+            d.Experience -= ExperienceToNext(d.Level);
+            d.Level++;
+            leveled = true;
+            Achievements.ShardAchievements.OnPetLevel(owner, d.Level);
+        }
+
+        if (!leveled)
+        {
+            return;
+        }
+
+        if (d.Level >= MaxLevel)
+        {
+            d.Experience = 0;
+        }
+
+        Apply(pet, d.Level);
+        pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, $"*{pet.Name} reached level {d.Level}!*");
+        pet.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
+        pet.PlaySound(0x1F2);
+        owner.SendMessage(0x3F, $"{pet.Name} is now level {d.Level}.");
+
+        if (!pet.IsBonded && d.Level >= 2)
+        {
+            pet.IsBonded = true;
+            owner.SendMessage(0x3F, $"{pet.Name} has bonded with you: if it dies, its spirit stays and it can be brought back.");
+        }
+
+        if (owner.HasGump<CompanionGump>())
+        {
+            Open(owner, pet);
+        }
+    }
+
+    public static List<BaseCreature> OwnedBy(PlayerMobile pm)
+    {
+        var list = new List<BaseCreature>();
+        foreach (var m in pm.AllFollowers)
+        {
+            if (m is BaseCreature bc && IsCompanion(bc) && !bc.Deleted)
+            {
+                list.Add(bc);
+            }
+        }
+
+        if (pm.Stabled != null)
+        {
+            foreach (var m in pm.Stabled)
+            {
+                if (m is BaseCreature bc && IsCompanion(bc) && !bc.Deleted && !list.Contains(bc))
+                {
+                    list.Add(bc);
+                }
+            }
+        }
+
+        return list;
+    }
+
+    // ------------------------------------------------------------------ traits
+
+    public static string TraitText(CompanionTrait t) => t switch
+    {
+        CompanionTrait.Guardian => "Goes after anything that attacks you, and takes 10% less melee damage.",
+        CompanionTrait.Hunter   => "Bites harder: 15% more melee damage.",
+        CompanionTrait.Nimble   => "Hard to hit: dodges 15% of melee blows.",
+        CompanionTrait.Mender   => "Licks wounds: heals itself, and you when close, while out of combat.",
+        CompanionTrait.Tracker  => "Sniffs out hidden people and creatures near you.",
+        _                       => "No trait picked yet."
+    };
+
+    public static void SetTrait(PlayerMobile pm, BaseCreature pet, CompanionTrait trait)
+    {
+        var d = DataOf(pet);
+        if (d.Trait != CompanionTrait.None)
+        {
+            pm.SendMessage(0x22, $"{pet.Name} already has its trait.");
+            return;
+        }
+
+        d.Trait = trait;
+        pm.SendMessage(0x3F, $"{pet.Name} is a {trait}: {TraitText(trait)}");
+    }
+
+    /// <summary>Melee damage the companion deals (Hunter).</summary>
+    public static void AlterDamageTo(BaseCreature pet, ref int damage)
+    {
+        if (pet.Controlled && TraitOf(pet) == CompanionTrait.Hunter)
+        {
+            damage += Math.Max(1, damage * 15 / 100);
+        }
+    }
+
+    /// <summary>Melee damage the companion takes (Guardian, Nimble).</summary>
+    public static void AlterDamageFrom(BaseCreature pet, ref int damage)
+    {
+        if (!pet.Controlled)
+        {
+            return;
+        }
+
+        switch (TraitOf(pet))
+        {
+            case CompanionTrait.Guardian:
+                damage -= damage / 10;
+                break;
+            case CompanionTrait.Nimble when Utility.Random(100) < 15:
+                damage = 0;
+                pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, "*dodges*");
+                break;
+        }
+    }
+
+    private static void Tick()
+    {
+        foreach (var (pet, d) in _data)
+        {
+            if (pet.Deleted || !pet.Controlled || pet.IsDeadPet || pet.IsStabled || pet.Map == null || pet.Map == Map.Internal ||
+                pet.ControlMaster is not PlayerMobile owner || owner.Map != pet.Map)
+            {
+                continue;
+            }
+
+            switch (d.Trait)
+            {
+                case CompanionTrait.Guardian:
+                    Guard(pet, owner);
+                    break;
+                case CompanionTrait.Mender:
+                    Mend(pet, owner, d.Level);
+                    break;
+                case CompanionTrait.Tracker:
+                    Track(pet, owner);
+                    break;
+            }
+        }
+    }
+
+    private static void Guard(BaseCreature pet, PlayerMobile owner)
+    {
+        if (pet.Combatant != null || !pet.InRange(owner, 10) || owner.Combatant is not Mobile foe || foe.Deleted || !foe.Alive ||
+            foe == pet || !foe.InRange(owner, 10) || foe.Combatant != owner)
+        {
+            return;
+        }
+
+        pet.ControlTarget = foe;
+        pet.ControlOrder = OrderType.Attack;
+        pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*growls*" : "*hisses*");
+    }
+
+    private static void Mend(BaseCreature pet, PlayerMobile owner, int level)
+    {
+        if (pet.Combatant != null || owner.Combatant != null)
+        {
+            return;
+        }
+
+        var amount = 2 + level / 5;
+        if (pet.Hits < pet.HitsMax)
+        {
+            pet.Hits = Math.Min(pet.HitsMax, pet.Hits + amount);
+        }
+
+        if (owner.Alive && owner.Hits < owner.HitsMax && pet.InRange(owner, 2))
+        {
+            owner.Heal(amount, pet, false);
+            if (Utility.Random(4) == 0)
+            {
+                pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, "*licks your wounds*");
+            }
+        }
+    }
+
+    private static void Track(BaseCreature pet, PlayerMobile owner)
+    {
+        if (!pet.InRange(owner, 10))
+        {
+            return;
+        }
+
+        var found = 0;
+        foreach (var m in owner.GetMobilesInRange(8))
+        {
+            if (m.Hidden && m != owner && m.AccessLevel == AccessLevel.Player && m.ControlMasterOf() != owner)
+            {
+                m.RevealingAction();
+                m.SendMessage(0x22, $"{pet.Name} sniffs you out!");
+                found++;
+            }
+        }
+
+        if (found > 0)
+        {
+            pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*barks at something*" : "*hisses at something*");
+        }
+    }
+
+    // ------------------------------------------------------------------ window
+
+    public static void Open(PlayerMobile pm, BaseCreature selected)
+    {
+        var list = OwnedBy(pm);
+        if (list.Count == 0)
+        {
+            pm.SendMessage("You have no companion. Tame a cat or a dog: anyone can, no skill needed.");
+            return;
+        }
+
+        if (selected == null || !list.Contains(selected))
+        {
+            selected = list[0];
+        }
+
+        pm.SendGump(new CompanionGump(pm, list, selected));
+    }
+
+    // ------------------------------------------------------------------ saving
+
+    public override void Serialize(IGenericWriter writer)
+    {
+        writer.WriteEncodedInt(0);
+        var live = new List<(BaseCreature, Data)>();
+        foreach (var (pet, d) in _data)
+        {
+            if (!pet.Deleted)
+            {
+                live.Add((pet, d));
+            }
+        }
+
+        writer.WriteEncodedInt(live.Count);
+        foreach (var (pet, d) in live)
+        {
+            writer.Write(pet);
+            writer.WriteEncodedInt(d.Level);
+            writer.WriteEncodedInt(d.Experience);
+            writer.WriteEncodedInt((int)d.Trait);
+        }
+    }
+
+    public override void Deserialize(IGenericReader reader)
+    {
+        reader.ReadEncodedInt();
+        var count = reader.ReadEncodedInt();
+        for (var i = 0; i < count; i++)
+        {
+            var pet = reader.ReadEntity<BaseCreature>();
+            var d = new Data
+            {
+                Level = reader.ReadEncodedInt(),
+                Experience = reader.ReadEncodedInt(),
+                Trait = (CompanionTrait)reader.ReadEncodedInt()
+            };
+            if (pet != null)
+            {
+                _data[pet] = d;
+            }
+        }
+    }
+}
+
+internal static class CompanionMobileExtensions
+{
+    public static Mobile ControlMasterOf(this Mobile m) => m is BaseCreature { Controlled: true } bc ? bc.ControlMaster : null;
+}
+
+/// <summary>[companion: level, experience, stats, trait (pick one), bonded, rename; a tab per companion.</summary>
+public class CompanionGump : DynamicGump
+{
+    private readonly PlayerMobile _pm;
+    private readonly List<BaseCreature> _list;
+    private readonly BaseCreature _pet;
+
+    public override bool Singleton => true;
+
+    public CompanionGump(PlayerMobile pm, List<BaseCreature> list, BaseCreature pet) : base(120, 80)
+    {
+        _pm = pm;
+        _list = list;
+        _pet = pet;
+    }
+
+    protected override void BuildLayout(ref DynamicGumpBuilder b)
+    {
+        const int width = 300;
+        var level = Companions.LevelOf(_pet);
+        var trait = Companions.TraitOf(_pet);
+        var picking = trait == CompanionTrait.None;
+        var tabs = Math.Min(_list.Count, 6);
+        var height = 232 + (tabs > 1 ? 24 : 0) + (picking ? 5 * 38 + 22 : 40);
+
+        b.AddPage();
+        b.AddBackground(0, 0, width, height, 9270);
+        b.AddAlphaRegion(8, 8, width - 16, height - 16);
+
+        var y = 12;
+        if (tabs > 1)
+        {
+            for (var i = 0; i < tabs; i++)
+            {
+                var on = _list[i] == _pet;
+                b.AddButton(14 + i * 46, y, on ? 0xFA7 : 0xFA5, 0xFA7, 10 + i);
+            }
+
+            y += 24;
+        }
+
+        b.AddTextEntryLimited(14, y, 190, 20, 0x35, 0, _pet.Name ?? "", 16);
+        b.AddButton(208, y, 0xFAB, 0xFAD, 2);
+        b.AddHtml(240, y + 1, 50, 20, "<BASEFONT COLOR=#AAAAAA>Rename</BASEFONT>");
+        y += 24;
+
+        var kind = _pet is Cat ? "Cat (quick)" : "Dog (tough)";
+        var state = _pet.IsDeadPet ? " · <BASEFONT COLOR=#FF6666>spirit</BASEFONT>" : _pet.IsStabled ? " · stabled" : "";
+        b.AddHtml(14, y, width - 28, 20,
+            $"<BASEFONT COLOR=#FFD700><B>Level {level}</B></BASEFONT><BASEFONT COLOR=#AAAAAA> · {kind}{state}</BASEFONT>");
+        y += 22;
+
+        // Experience bar.
+        var need = Companions.ExperienceToNext(level);
+        var xp = Companions.ExperienceOf(_pet);
+        var fill = level >= Companions.MaxLevel ? 1.0 : Math.Clamp(xp / (double)need, 0, 1);
+        b.AddImageTiled(14, y + 4, width - 28, 8, 0x2440);
+        if (fill > 0)
+        {
+            b.AddImageTiled(14, y + 4, Math.Max(1, (int)((width - 28) * fill)), 8, 0x2442);
+        }
+
+        y += 14;
+        b.AddHtml(14, y, width - 28, 18, level >= Companions.MaxLevel
+            ? "<BASEFONT COLOR=#AAAAAA>Maximum level</BASEFONT>"
+            : $"<BASEFONT COLOR=#AAAAAA>{xp:N0} / {need:N0} experience</BASEFONT>");
+        y += 24;
+
+        Row(ref b, ref y, "Hits", $"{_pet.Hits}/{_pet.HitsMax}", "Damage", $"{_pet.DamageMin}-{_pet.DamageMax}");
+        Row(ref b, ref y, "Str", $"{_pet.Str}", "Armor", $"{_pet.VirtualArmor}");
+        Row(ref b, ref y, "Dex", $"{_pet.Dex}", "Wrestling", $"{_pet.Skills.Wrestling.Value:F1}");
+        Row(ref b, ref y, "Int", $"{_pet.Int}", "Tactics", $"{_pet.Skills.Tactics.Value:F1}");
+        Row(ref b, ref y, "Bonded", _pet.IsBonded ? "yes" : "at level 2", "Resist", $"{_pet.Skills.MagicResist.Value:F1}");
+        y += 6;
+
+        if (!picking)
+        {
+            b.AddHtml(14, y, width - 28, 38,
+                $"<BASEFONT COLOR=#66CCFF><B>{trait}</B></BASEFONT><BASEFONT COLOR=#BBBBBB>: {Companions.TraitText(trait)}</BASEFONT>");
+            return;
+        }
+
+        b.AddHtml(14, y, width - 28, 20, "<BASEFONT COLOR=#66CCFF><B>Pick a trait</B> (once, for life):</BASEFONT>");
+        y += 22;
+        for (var t = CompanionTrait.Guardian; t <= CompanionTrait.Tracker; t++)
+        {
+            b.AddButton(14, y, 0xFA5, 0xFA7, 100 + (int)t);
+            b.AddHtml(46, y, width - 60, 36,
+                $"<BASEFONT COLOR=#FFFFFF><B>{t}</B></BASEFONT><BASEFONT COLOR=#AAAAAA>: {Companions.TraitText(t)}</BASEFONT>");
+            y += 38;
+        }
+    }
+
+    private static void Row(ref DynamicGumpBuilder b, ref int y, string l1, string v1, string l2, string v2)
+    {
+        b.AddHtml(14, y, 130, 18, $"<BASEFONT COLOR=#BBBBBB>{l1}</BASEFONT> <BASEFONT COLOR=#FFFFFF>{v1}</BASEFONT>");
+        b.AddHtml(150, y, 140, 18, $"<BASEFONT COLOR=#BBBBBB>{l2}</BASEFONT> <BASEFONT COLOR=#FFFFFF>{v2}</BASEFONT>");
+        y += 19;
+    }
+
+    public override void OnResponse(NetState state, in RelayInfo info)
+    {
+        var id = info.ButtonID;
+        if (id == 0 || _pet.Deleted || _pet.ControlMaster != _pm && _pm.Stabled?.Contains(_pet) != true)
+        {
+            return;
+        }
+
+        if (id == 2)
+        {
+            var name = info.GetTextEntry(0)?.Trim();
+            if (!string.IsNullOrEmpty(name) && System.Text.RegularExpressions.Regex.IsMatch(name, @"^[A-Za-z][A-Za-z \-']{0,15}$"))
+            {
+                _pet.Name = name;
+                _pm.SendMessage(0x3F, $"Your companion is now called {name}.");
+            }
+            else
+            {
+                _pm.SendMessage(0x22, "That name won't do: letters and spaces, up to 16.");
+            }
+        }
+        else if (id >= 10 && id < 10 + _list.Count)
+        {
+            Companions.Open(_pm, _list[id - 10]);
+            return;
+        }
+        else if (id > 100 && id <= 100 + (int)CompanionTrait.Tracker)
+        {
+            Companions.SetTrait(_pm, _pet, (CompanionTrait)(id - 100));
+        }
+
+        Companions.Open(_pm, _pet);
     }
 }

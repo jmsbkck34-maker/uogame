@@ -78,7 +78,7 @@ public class PetLeveling : GenericPersistence
         foreach (var de in victim.DamageEntries.ByDescending())
         {
             if (de.Damager is BaseCreature { Controlled: true, Deleted: false, ControlMaster: PlayerMobile owner } pet &&
-                de.DamageGiven > 0)
+                de.DamageGiven > 0 && !Companions.IsCompanion(pet)) // companions level with their own system
             {
                 var xp = baseXp;
                 if (ShardBoosts.IsActive(owner, BoostType.PetXP))

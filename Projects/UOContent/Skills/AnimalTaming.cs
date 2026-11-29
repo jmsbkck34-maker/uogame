@@ -174,6 +174,11 @@ namespace Server.SkillHandlers
                     return;
                 }
 
+                if (!Server.Custom.Pets.Companions.CanTame(from, creature))
+                {
+                    return; // shard: one companion per player
+                }
+
                 if (MustBeSubdued(creature))
                 {
                     // You must subdue this creature before you can tame it!
@@ -446,6 +451,7 @@ namespace Server.SkillHandlers
                             m_Creature.IsBonded = false;
                             m_Creature.ControlTarget = m_Tamer;
                             m_Creature.ControlOrder = OrderType.Follow;
+                            Server.Custom.Pets.Companions.OnTamed(m_Tamer, m_Creature); // shard
                         }
                         else
                         {

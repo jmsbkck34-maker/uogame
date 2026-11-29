@@ -71,6 +71,7 @@ public static class ShardDeathEvents
         }
 
         Pets.PetLeveling.OnCreatureDeath(bc);
+        Pets.Companions.OnCreatureDeath(bc);
         KillTotem.OnCreatureDeath(bc);
         BossAltar.OnCreatureDeath(bc, rights);
         Invasions.Invasions.OnCreatureDeath(bc, rights);
