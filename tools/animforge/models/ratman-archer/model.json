@@ -1,0 +1,9 @@
+{
+  "name": "Ratman Archer",
+  "body": 1340,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

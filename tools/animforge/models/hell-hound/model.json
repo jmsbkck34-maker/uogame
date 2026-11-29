@@ -1,0 +1,9 @@
+{
+  "name": "Hell Hound",
+  "body": 1353,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

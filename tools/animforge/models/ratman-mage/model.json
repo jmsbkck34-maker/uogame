@@ -1,0 +1,9 @@
+{
+  "name": "Ratman Mage",
+  "body": 1365,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
