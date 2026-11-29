@@ -68,6 +68,7 @@
 !/tools/animforge/
 !/tools/mapforge/
 !/tools/worldart/
+!/tools/shardpack/
 !/tools/HELPER-START-HERE.md
 /tools/animforge/templates/
 /tools/**/__pycache__/
@@ -78,6 +79,7 @@
 # Built by AnimForge from tools/animforge/models at deploy time (too large to keep in git history).
 /Distribution/ClientArt/anim7.idx
 /Distribution/ClientArt/anim7.mul
+/Distribution/ClientArt/ShardPack/
 
 # Our ClassicUO build (rebuilt from client-package/classicuo-patches; see README there)
 /client-package/classicuo/cuo.dll

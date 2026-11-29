@@ -37,6 +37,10 @@ if exist "%HERE%ClientArt\anim7.mul" (
   ) >> "%OVR%"
 )
 
+rem Shard content pack: our own art (and later UI, sounds) used in place of the official pieces.
+rem Anything not in the pack still comes from the player's UO install.
+if exist "%HERE%ClientArt\ShardPack\art.mul" echo shardpack=%HERE%ClientArt\ShardPack>> "%OVR%"
+
 rem Assistant: razorenhanced (default), razor or none. Set by the installer in assistant.txt.
 set "ASSIST=razorenhanced"
 if exist "%HERE%assistant.txt" set /p ASSIST=<"%HERE%assistant.txt"

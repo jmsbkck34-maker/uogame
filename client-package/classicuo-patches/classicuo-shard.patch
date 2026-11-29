@@ -1,4 +1,190 @@
-﻿diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
+diff --git a/src/ClassicUO.Assets/ArtLoader.cs b/src/ClassicUO.Assets/ArtLoader.cs
+index ffd27b793..38aeae448 100644
+--- a/src/ClassicUO.Assets/ArtLoader.cs
++++ b/src/ClassicUO.Assets/ArtLoader.cs
+@@ -60,6 +60,7 @@ namespace ClassicUO.Assets
+             }
+ 
+             _file.FillEntries();
++            FileManager.ApplyShardPack(_file, "art"); // Shard: our own art first
+ 
+             LoadOurs();
+         }
+diff --git a/src/ClassicUO.Assets/GumpsLoader.cs b/src/ClassicUO.Assets/GumpsLoader.cs
+index 2fe926774..3eea67d2c 100644
+--- a/src/ClassicUO.Assets/GumpsLoader.cs
++++ b/src/ClassicUO.Assets/GumpsLoader.cs
+@@ -65,6 +65,7 @@ namespace ClassicUO.Assets
+             }
+ 
+             _file.FillEntries();
++            FileManager.ApplyShardPack(_file, "gumpart"); // Shard: our own UI art first
+ 
+             LoadOurs();
+ 
+diff --git a/src/ClassicUO.Assets/LightsLoader.cs b/src/ClassicUO.Assets/LightsLoader.cs
+index ac20ad557..182499765 100644
+--- a/src/ClassicUO.Assets/LightsLoader.cs
++++ b/src/ClassicUO.Assets/LightsLoader.cs
+@@ -27,6 +27,7 @@ namespace ClassicUO.Assets
+ 
+             _file = new UOFileMul(path, pathidx);
+             _file.FillEntries();
++            FileManager.ApplyShardPack(_file, "light"); // Shard: our own lights first
+         }
+ 
+         public LightInfo GetLight(uint idx)
+@@ -38,7 +39,8 @@ namespace ClassicUO.Assets
+                 return default;
+             }
+ 
+-            _file.Seek(entry.Offset, System.IO.SeekOrigin.Begin);
++            var file = entry.File ?? _file; // Shard: pack entries live in their own file
++            file.Seek(entry.Offset, System.IO.SeekOrigin.Begin);
+             var buffer = new uint[entry.Width * entry.Height];
+ 
+             for (int i = 0; i < entry.Height; i++)
+@@ -47,7 +49,7 @@ namespace ClassicUO.Assets
+ 
+                 for (int j = 0; j < entry.Width; j++)
+                 {
+-                    ushort val = _file.ReadUInt8();
++                    ushort val = file.ReadUInt8();
+                     // Light can be from -31 to 31. When they are below 0 they are bit inverted
+                     if (val > 0x1F)
+                     {
+diff --git a/src/ClassicUO.Assets/SoundsLoader.cs b/src/ClassicUO.Assets/SoundsLoader.cs
+index 3b3401408..7064eeba5 100644
+--- a/src/ClassicUO.Assets/SoundsLoader.cs
++++ b/src/ClassicUO.Assets/SoundsLoader.cs
+@@ -65,6 +65,7 @@ namespace ClassicUO.Assets
+             }
+ 
+             _file.FillEntries();
++            FileManager.ApplyShardPack(_file, "sound"); // Shard: our own sounds first
+ 
+             LoadOurs();
+ 
+@@ -344,14 +345,15 @@ namespace ClassicUO.Assets
+             if (entry.Length <= 0)
+                 return false;
+ 
+-            _file.Seek(entry.Offset, SeekOrigin.Begin);
++            var file = entry.File ?? _file; // Shard: pack entries live in their own file
++            file.Seek(entry.Offset, SeekOrigin.Begin);
+ 
+             Span<byte> buf = stackalloc byte[40];
+-            _file.Read(buf);
++            file.Read(buf);
+ 
+             name = Encoding.UTF8.GetString(buf);
+             data = new byte[entry.Length - 40];
+-            _file.Read(data);
++            file.Read(data);
+ 
+             return true;
+         }
+diff --git a/src/ClassicUO.Assets/TexmapsLoader.cs b/src/ClassicUO.Assets/TexmapsLoader.cs
+index 3e05739e9..11071a752 100644
+--- a/src/ClassicUO.Assets/TexmapsLoader.cs
++++ b/src/ClassicUO.Assets/TexmapsLoader.cs
+@@ -28,6 +28,7 @@ namespace ClassicUO.Assets
+ 
+             _file = new UOFileMul(path, pathidx);
+             _file.FillEntries();
++            FileManager.ApplyShardPack(_file, "texmaps"); // Shard: our own ground textures first
+             string pathdef = FileManager.GetUOFilePath("TexTerr.def");
+ 
+             if (System.IO.File.Exists(pathdef))
+@@ -75,7 +76,8 @@ namespace ClassicUO.Assets
+                 return default;
+             }
+ 
+-            _file.Seek(entry.Offset, SeekOrigin.Begin);
++            var file = entry.File ?? _file; // Shard: pack entries live in their own file
++            file.Seek(entry.Offset, SeekOrigin.Begin);
+             var size = entry.Length == 0x2000 ? 64 : 128;
+             var data = new uint[size * size];
+ 
+@@ -85,7 +87,7 @@ namespace ClassicUO.Assets
+ 
+                 for (int j = 0; j < size; ++j)
+                 {
+-                    data[pos + j] = HuesHelper.Color16To32(_file.ReadUInt16()) | 0xFF_00_00_00;
++                    data[pos + j] = HuesHelper.Color16To32(file.ReadUInt16()) | 0xFF_00_00_00;
+                 }
+             }
+ 
+diff --git a/src/ClassicUO.Assets/UOFileManager.cs b/src/ClassicUO.Assets/UOFileManager.cs
+index 0dfac5283..6d699f064 100644
+--- a/src/ClassicUO.Assets/UOFileManager.cs
++++ b/src/ClassicUO.Assets/UOFileManager.cs
+@@ -5,6 +5,7 @@ using ClassicUO.Utility;
+ using ClassicUO.Utility.Logging;
+ using ClassicUO.Utility.Platforms;
+ using System;
++using System.Collections.Generic;
+ using System.Diagnostics;
+ using System.IO;
+ using System.Runtime.InteropServices;
+@@ -99,6 +100,56 @@ namespace ClassicUO.Assets
+             Professions.Dispose();
+             TileArt.Dispose();
+             StringDictionary.Dispose();
++
++            foreach (var f in _shardPackFiles)
++            {
++                f.Dispose();
++            }
++        }
++
++        // Shard: our own content pack. The override file's "shardpack=<folder>" line points at it; for each kind of
++        // file the pack holds <name>.mul + <name>.idx (official MUL layout, only our entries filled in). Every entry
++        // found there replaces the official one, and everything else still comes from the UO install.
++        private readonly List<UOFile> _shardPackFiles = new List<UOFile>();
++
++        public int ApplyShardPack(UOFile target, string name)
++        {
++            if (target?.Entries == null || !_overrideMap.TryGetValue("shardpack", out string dir))
++            {
++                return 0;
++            }
++
++            string mul = Path.Combine(dir, name + ".mul");
++            string idx = Path.Combine(dir, name + ".idx");
++
++            if (!File.Exists(mul) || !File.Exists(idx) || new FileInfo(mul).Length == 0 || new FileInfo(idx).Length == 0)
++            {
++                return 0;
++            }
++
++            var pack = new UOFileMul(mul, idx);
++            pack.FillEntries();
++            _shardPackFiles.Add(pack);
++
++            if (pack.Entries.Length > target.Entries.Length)
++            {
++                Array.Resize(ref target.Entries, pack.Entries.Length);
++            }
++
++            int count = 0;
++
++            for (int i = 0; i < pack.Entries.Length; i++)
++            {
++                if (pack.Entries[i].Length > 0)
++                {
++                    target.Entries[i] = pack.Entries[i];
++                    count++;
++                }
++            }
++
++            Log.Info($"Shard pack: {count} {name} entries");
++
++            return count;
+         }
+ 
+         public string GetUOFilePath(string file)
+diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 index 3fe3530f7..9e92fb3fd 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs

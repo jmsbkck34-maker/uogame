@@ -114,6 +114,13 @@ if (Test-Path (Join-Path $clientArt "anim7.mul")) {
     }
 }
 
+# Shard content pack (our own art replacing official pieces), if built.
+$pack = Join-Path $clientArt "ShardPack"
+if (Test-Path (Join-Path $pack "art.mul")) {
+    New-Item -ItemType Directory -Force (Join-Path $staging "ClientArt") | Out-Null
+    Copy-Item $pack (Join-Path $staging "ClientArt") -Recurse
+}
+
 Expand-Template "Play.cmd"
 Expand-Template "README.txt"
 
