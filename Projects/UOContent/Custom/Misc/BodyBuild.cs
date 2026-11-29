@@ -47,7 +47,7 @@ public class BodyBuild : GenericPersistence
             }
         });
 
-        OutgoingMobilePackets.MobileIncomingHook = (ns, beheld) =>
+        OutgoingMobilePackets.MobileIncomingHook += (ns, beheld) =>
         {
             if (beheld is PlayerMobile && _builds.TryGetValue(beheld, out var b) && (int)Math.Round(b) != (int)Average)
             {

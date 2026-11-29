@@ -342,7 +342,7 @@ index 4ab2ecd26..1dcc18374 100644
          public Vector2 GetScreenPosition()
          {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..6c8a1890c 100644
+index 3fe3530f7..705dd554e 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -423,17 +423,20 @@ index 3fe3530f7..6c8a1890c 100644
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -699,6 +734,9 @@ namespace ClassicUO.Game.GameObjects
+@@ -699,6 +734,12 @@ namespace ClassicUO.Game.GameObjects
  
              ref var spriteInfo = ref frames[frameIndex % frames.Length];
  
 +            // Shard: thin / heavy builds draw the body (and what it wears, not the mount) narrower or wider.
 +            float buildScale = isMount || charIsSitting ? 1f : ShardBuilds.WidthScale(owner.Serial);
++            // Shard: overall size (companions grow with level); scaled from the feet so they stay on the ground.
++            float sizeScale = isMount || charIsSitting ? 1f : ShardBuilds.SizeScale(owner.Serial);
++            buildScale *= sizeScale;
 +
              if (spriteInfo.Texture == null)
              {
                  if (!(charIsSitting && entity == null && !hasShadow))
-@@ -711,11 +749,11 @@ namespace ClassicUO.Game.GameObjects
+@@ -711,14 +752,14 @@ namespace ClassicUO.Game.GameObjects
  
              if (mirror)
              {
@@ -446,17 +449,27 @@ index 3fe3530f7..6c8a1890c 100644
 +                x -= (int)(spriteInfo.Center.X * buildScale);
              }
  
-             y -= spriteInfo.UV.Height + spriteInfo.Center.Y;
-@@ -803,7 +841,7 @@ namespace ClassicUO.Game.GameObjects
+-            y -= spriteInfo.UV.Height + spriteInfo.Center.Y;
++            y -= (int)((spriteInfo.UV.Height + spriteInfo.Center.Y) * sizeScale);
+ 
+             SKIP:
+ 
+@@ -803,12 +844,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
 -                                1f,
-+                                new Vector2(buildScale, 1f),
++                                new Vector2(buildScale, sizeScale),
                                  mirror ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                                  depth + 1f + (i * tiles)
                              );
-@@ -1009,12 +1047,12 @@ namespace ClassicUO.Game.GameObjects
+ 
+-                            pos.Y += rect.Height;
++                            pos.Y += rect.Height * sizeScale;
+                             rect.Y += rect.Height;
+                             rect.Height = remains;
+                             remains -= rect.Height;
+@@ -1009,12 +1050,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -471,7 +484,7 @@ index 3fe3530f7..6c8a1890c 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1097,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1100,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -480,7 +493,7 @@ index 3fe3530f7..6c8a1890c 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1133,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1136,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -490,7 +503,7 @@ index 3fe3530f7..6c8a1890c 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1142,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1145,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
@@ -500,10 +513,10 @@ index 3fe3530f7..6c8a1890c 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 new file mode 100644
-index 000000000..ca8392d0e
+index 000000000..3d98b5e16
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,52 @@
 +// Shard: body build per mobile (0 thin, 50 average, 100 heavy), sent by the server (0xBF sub 0x5EB0).
 +// MobileView draws the body and what it wears narrower or wider from it.
 +
@@ -537,6 +550,23 @@ index 000000000..ca8392d0e
 +        }
 +
 +        public static float WidthScale(uint serial) => _scales.TryGetValue(serial, out float s) ? s : 1f;
++
++        // Shard: overall size per mobile (companions grow with level), sent as a percent (0xBF sub 0x5EB1).
++        private static readonly Dictionary<uint, float> _sizes = new Dictionary<uint, float>();
++
++        public static void SetSize(uint serial, byte percent)
++        {
++            if (percent == 100 || percent == 0)
++            {
++                _sizes.Remove(serial);
++            }
++            else
++            {
++                _sizes[serial] = System.Math.Clamp(percent, (byte)50, (byte)200) / 100f;
++            }
++        }
++
++        public static float SizeScale(uint serial) => _sizes.TryGetValue(serial, out float s) ? s : 1f;
 +    }
 +}
 diff --git a/src/ClassicUO.Client/Game/Managers/UIManager.cs b/src/ClassicUO.Client/Game/Managers/UIManager.cs
@@ -1186,7 +1216,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..3ecd2b482 100644
+index aa27630c8..aad1164c5 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
@@ -1214,7 +1244,7 @@ index aa27630c8..3ecd2b482 100644
                  }
                  else
                  {
-@@ -4721,6 +4739,14 @@ namespace ClassicUO.Network
+@@ -4721,6 +4739,22 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -1226,10 +1256,18 @@ index aa27630c8..3ecd2b482 100644
 +
 +                    break;
 +
++                case 0x5EB1: // Shard: overall size (serial, percent)
++                    {
++                        uint sizeSerial = p.ReadUInt32BE();
++                        ShardBuilds.SetSize(sizeSerial, p.ReadUInt8());
++                    }
++
++                    break;
++
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6565,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6573,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  

@@ -281,6 +281,7 @@ public class Companions : GenericPersistence
         }
 
         Apply(pet, d.Level);
+        CompanionSize.Broadcast(pet); // grows 1% a level, to level 25
         pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, $"*{pet.Name} reached level {d.Level}!*");
         pet.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
         pet.PlaySound(0x1F2);
