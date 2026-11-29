@@ -90,7 +90,7 @@ It shows progress per round and lists any problems: wrong size, soft edges, an I
 
 ## 3. Buildings and furniture (rounds 5-8)
 
-**Plan:** `tools/worldart/BUILDINGS-PLAN.md` (kits, style, technical rules). **List:** `tools/worldart/BUILDINGS-LIST.md` (5,140 pieces with art IDs, by round).
+**Plan:** `tools/worldart/BUILDINGS-PLAN.md` (kits, style, technical rules). **List:** `tools/worldart/BUILDINGS-LIST.md` (5,171 pieces with art IDs, by round).
 Same folders as the world art (`tools/worldart/static/`, floors in `tools/worldart/land/`); `worldart.py check` covers both lists.
 Draw each **kit** (all pieces with the same name, e.g. every `stone wall`) together so corners and joins match.
 
