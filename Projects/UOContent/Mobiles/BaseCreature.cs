@@ -3543,6 +3543,7 @@ namespace Server.Mobiles
         public override void OnAfterSpawn()
         {
             base.OnAfterSpawn();
+            Server.Custom.Creatures.Bestiary.OnSpawn(this); // merged creatures: averaged stats
             Server.Custom.Creatures.CreatureModels.Apply(this);
         }
 
