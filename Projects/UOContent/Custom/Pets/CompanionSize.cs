@@ -26,9 +26,9 @@ public static class CompanionSize
     }
 
     public static int PercentOf(BaseCreature c) =>
-        c is { Controlled: true } && Companions.IsCompanion(c)
+        c is { Controlled: true } && Companions.IsCompanion(c) && !CompanionEvolution.ShowsForm(c)
             ? 100 + Math.Clamp(Companions.LevelOf(c), 0, GrowUntilLevel)
-            : 100;
+            : 100; // the evolved model is drawn bigger itself
 
     /// <summary>Tell everyone nearby its new size (after a level up).</summary>
     public static void Broadcast(BaseCreature c)

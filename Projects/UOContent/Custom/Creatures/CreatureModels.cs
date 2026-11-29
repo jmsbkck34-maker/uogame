@@ -312,7 +312,8 @@ public static class CreatureModels
     /// <summary>Gives the creature its shard model if one is built. Returns true if it changed.</summary>
     public static bool Apply(BaseCreature bc)
     {
-        if (!Enabled || bc.Deleted || bc.IsDeadPet || !_bodies.TryGetValue(bc.GetType(), out var bodies) ||
+        if (!Enabled || bc.Deleted || bc.IsDeadPet || Pets.CompanionEvolution.ShowsForm(bc) ||
+            !_bodies.TryGetValue(bc.GetType(), out var bodies) ||
             Array.IndexOf(bodies, (int)bc.Body) >= 0)
         {
             return false;

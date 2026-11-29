@@ -74,6 +74,40 @@ public class Companions : GenericPersistence
             }
         });
 
+        // Staff testing: [setcomplevel 26 sets your cat or dog's level (size, stats and evolution follow).
+        CommandSystem.Register("SetCompLevel", AccessLevel.GameMaster, e =>
+        {
+            if (e.Mobile is not PlayerMobile pm || OwnedBy(pm) is not { Count: > 0 } list)
+            {
+                e.Mobile.SendMessage("You have no cat or dog companion.");
+                return;
+            }
+
+            if (e.Length < 1 || !int.TryParse(e.GetString(0), out var level) || level < 1 || level > MaxLevel)
+            {
+                e.Mobile.SendMessage($"Usage: [setcomplevel 1-{MaxLevel}");
+                return;
+            }
+
+            var pet = list[0];
+            var d = DataOf(pet);
+            var before = d.Level;
+            d.Level = level;
+            d.Experience = 0;
+            Apply(pet, level);
+            if (level < CompanionEvolution.EvolveAtLevel && pet.Body == CompanionEvolution.EvolvedBody(pet))
+            {
+                var coat = pet.Hue;
+                pet.Body = pet is Cat ? 0xC9 : 0xD9; // back to a plain cat or dog; the reskin picks its model
+                Creatures.CreatureModels.Apply(pet);
+                pet.Hue = coat;
+            }
+
+            CompanionEvolution.OnLevel(pet, pm, before, level);
+            CompanionSize.Broadcast(pet);
+            pm.SendMessage($"{pet.Name} is now level {level}.");
+        });
+
         // Wild ones already in the world get level 1 companion stats.
         var n = 0;
         foreach (var m in World.Mobiles.Values)
@@ -262,6 +296,7 @@ public class Companions : GenericPersistence
 
         d.Experience += xp;
         var leveled = false;
+        var levelBefore = d.Level;
         while (d.Level < MaxLevel && d.Experience >= ExperienceToNext(d.Level))
         {
             d.Experience -= ExperienceToNext(d.Level);
@@ -282,6 +317,7 @@ public class Companions : GenericPersistence
 
         Apply(pet, d.Level);
         CompanionSize.Broadcast(pet); // grows 1% a level, to level 25
+        CompanionEvolution.OnLevel(pet, owner, levelBefore, d.Level); // after 25: a new form
         pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, $"*{pet.Name} reached level {d.Level}!*");
         pet.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
         pet.PlaySound(0x1F2);
@@ -746,7 +782,7 @@ public class CompanionGump : DynamicGump
         b.AddHtml(240, y + 1, 50, 20, "<BASEFONT COLOR=#AAAAAA>Rename</BASEFONT>");
         y += 24;
 
-        var kind = _pet is Cat ? "Cat (quick)" : "Dog (tough)";
+        var kind = $"{CompanionEvolution.FormName(_pet)} ({(_pet is Cat ? "quick" : "tough")})";
         var state = _pet.IsDeadPet ? " · <BASEFONT COLOR=#FF6666>spirit</BASEFONT>" : _pet.IsStabled ? " · stabled" : "";
         b.AddHtml(14, y, width - 28, 20,
             $"<BASEFONT COLOR=#FFD700><B>Level {level}</B></BASEFONT><BASEFONT COLOR=#AAAAAA> · {kind}{state}</BASEFONT>");
