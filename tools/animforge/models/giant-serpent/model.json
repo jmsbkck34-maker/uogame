@@ -1,0 +1,9 @@
+{
+  "name": "Giant Serpent",
+  "body": 1237,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Air Elemental",
+  "body": 1314,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Orcish Mage",
+  "body": 1316,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
