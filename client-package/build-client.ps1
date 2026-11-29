@@ -1,5 +1,6 @@
 <#
-  Builds the player download: ClassicUO + Razor Enhanced, preconfigured for this shard.
+  Builds the player download: our ClassicUO build, preconfigured for this shard.
+  The built-in assistant ([assist in game) replaces Razor; -WithRazor still bundles Razor Enhanced/Razor CE.
   The official Ultima Online game files are NOT included (they can't be redistributed);
   players install them free from uo.com and Play.cmd finds them.
 
@@ -12,7 +13,8 @@ param(
     [string]$ServerHost = "SERVER.ADDRESS.HERE",
     [int]$ServerPort = 2593,
     [string]$ShardName = "My Shard",
-    [string]$ClientVersion = "7.0.108.0"
+    [string]$ClientVersion = "7.0.108.0",
+    [switch]$WithRazor
 )
 
 $ErrorActionPreference = "Stop"
@@ -27,7 +29,8 @@ $dist      = Join-Path $root "dist"
 
 $cuoZip = Get-ChildItem $downloads -Filter "ClassicUO-win-x64*.zip" | Select-Object -First 1
 $reZip  = Get-ChildItem $downloads -Filter "RazorEnhanced-*.zip" | Sort-Object Name -Descending | Select-Object -First 1
-if (-not $cuoZip -or -not $reZip) { throw "Put ClassicUO-win-x64-release.zip and RazorEnhanced-*.zip in $downloads" }
+if (-not $cuoZip) { throw "Put ClassicUO-win-x64-release.zip in $downloads" }
+if ($WithRazor -and -not $reZip) { throw "-WithRazor: put RazorEnhanced-*.zip in $downloads" }
 
 if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 New-Item -ItemType Directory -Force $staging, $dist | Out-Null
@@ -44,6 +47,7 @@ if (Test-Path $shardCuo) {
 } else {
     Write-Warning "No client-package\classicuo\cuo.dll: packaging the stock ClassicUO (riders in class looks will float)."
 }
+if ($WithRazor) {
 [IO.Compression.ZipFile]::ExtractToDirectory($reZip.FullName, (Join-Path $cuoDir "RazorEnhanced"))
 
 # The shard's own Razor Enhanced script pack (written for this shard, ours to share).
@@ -59,8 +63,9 @@ if ($razorZip) {
 } else {
     Write-Warning "No RazorCE-x64-*.zip in downloads: only Razor Enhanced will be included."
 }
+}
 # Which assistant Play.cmd loads: razorenhanced, razor or none (the installer asks the player).
-[IO.File]::WriteAllText((Join-Path $staging "assistant.txt"), "razorenhanced", (New-Object System.Text.ASCIIEncoding))
+[IO.File]::WriteAllText((Join-Path $staging "assistant.txt"), $(if ($WithRazor) { "razorenhanced" } else { "none" }), (New-Object System.Text.ASCIIEncoding))
 
 # Default settings so ClassicUO is also correct when started directly.
 # Play.cmd passes the same values (plus the player's UO folder) on every launch.
@@ -74,7 +79,7 @@ $settings = [ordered]@{
     last_server_name      = $ShardName
     saveaccount           = $true
     login_music           = $true
-    plugins               = @("./RazorEnhanced/RazorEnhanced.exe")
+    plugins               = $(if ($WithRazor) { @("./RazorEnhanced/RazorEnhanced.exe") } else { @() })
 }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $cuoDir "settings.json"), ($settings | ConvertTo-Json), $utf8)

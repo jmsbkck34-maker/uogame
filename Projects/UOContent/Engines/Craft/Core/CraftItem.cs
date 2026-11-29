@@ -2005,6 +2005,9 @@ namespace Server.Engines.Craft
                     {
                         m_CraftItem.CompleteCraft(quality, makersMark, m_From, m_CraftSystem, m_TypeRes, m_Tool, null);
                     }
+
+                    // Shard: auto-craft makes the same item again until materials or the tool run out.
+                    Server.Custom.Assist.AssistSystem.OnCraftFinished(m_From, m_CraftItem, m_CraftSystem, m_TypeRes, m_Tool, m_ResHue);
                 }
             }
         }

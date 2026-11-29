@@ -79,6 +79,9 @@ namespace Server.Engines.Harvest
         {
             from.EndAction(locked);
 
+            // Shard: auto-gather starts the next harvest on the same spot (StartHarvesting re-checks everything).
+            Server.Custom.Assist.AssistSystem.OnHarvestFinished(from, tool, this, toHarvest);
+
             if (!CheckHarvest(from, tool))
             {
                 return;

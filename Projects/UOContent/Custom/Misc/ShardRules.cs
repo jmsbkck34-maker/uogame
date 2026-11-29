@@ -20,6 +20,22 @@ public static class ShardRules
     /// <summary>UOR-style PvP: a player's stats count as if their total were this while fighting players (0 = off).</summary>
     public static int PvpStatCap { get; private set; }
 
+    /// <summary>
+    /// For now only horses can be ridden (shard.mounts.horsesOnly): other mounts still need full-size riding
+    /// art for the class models. Staff can ride anything.
+    /// </summary>
+    public static bool MountAllowed(object mount, Mobile from)
+    {
+        if (from.AccessLevel > AccessLevel.Player || !ServerConfiguration.GetSetting("shard.mounts.horsesOnly", true) ||
+            mount is Horse or Server.Mobiles.EtherealHorse)
+        {
+            return true;
+        }
+
+        from.SendMessage(0x22, "Only horses can be ridden for now.");
+        return false;
+    }
+
     /// <summary>UOR-style PvP: leveled pets fight players and their pets without their level bonuses.</summary>
     public static bool PvpBasePets { get; private set; }
 

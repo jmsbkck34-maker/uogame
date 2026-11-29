@@ -55,22 +55,35 @@ Type: files; Name: "{app}\assistant.txt"
 FinishedLabel=Setup has installed [name] on your computer. Start it with the "Play [name]" shortcut.
 
 [Code]
+const
+#if FileExists(SourceDir + "\ClassicUO\RazorEnhanced\RazorEnhanced.exe")
+  RazorBundled = True;
+#else
+  RazorBundled = False;
+#endif
+
 var
   AssistantPage: TInputOptionWizardPage;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (PageID = AssistantPage.ID) and not RazorBundled;
+end;
 
 procedure InitializeWizard;
 var
   Current: AnsiString;
 begin
+  // Shard: the built-in assistant replaces Razor; the page only shows when Razor is bundled.
   AssistantPage := CreateInputOptionPage(wpSelectTasks,
     'Choose your assistant', 'Which helper program should start with the game?',
     'An assistant adds macros, hotkeys, counters and other helpers. Both are free and allowed on this shard. ' +
     'You can change your choice later by running this installer again.',
     True, False);
-  AssistantPage.Add('Razor Enhanced (recommended): everything Razor does, plus Python scripting');
+  AssistantPage.Add('Razor Enhanced: everything Razor does, plus Python scripting');
   AssistantPage.Add('Razor: the classic assistant, simple and familiar');
-  AssistantPage.Add('None');
-  AssistantPage.SelectedValueIndex := 0;
+  AssistantPage.Add('None (recommended): the game has its own assistant, type [assist');
+  AssistantPage.SelectedValueIndex := 2;
   // On an upgrade, keep what the player picked before.
   if LoadStringFromFile(ExpandConstant('{autopf}\{#ShardName}\assistant.txt'), Current) then
   begin
@@ -89,11 +102,13 @@ begin
   if CurStep = ssPostInstall then
   begin
     case AssistantPage.SelectedValueIndex of
+      0: Choice := 'razorenhanced';
       1: Choice := 'razor';
-      2: Choice := 'none';
     else
-      Choice := 'razorenhanced';
+      Choice := 'none';
     end;
+    if not RazorBundled then
+      Choice := 'none';
     SaveStringToFile(ExpandConstant('{app}\assistant.txt'), Choice, False);
   end;
 end;

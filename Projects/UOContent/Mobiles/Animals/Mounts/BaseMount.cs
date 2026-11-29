@@ -194,6 +194,12 @@ public abstract partial class BaseMount : BaseCreature, IMount
             return;
         }
 
+        // Shard: only horses for now.
+        if (!Server.Custom.Misc.ShardRules.MountAllowed(this, from))
+        {
+            return;
+        }
+
         if (from.IsBodyMod && !from.Body.IsHuman)
         {
             if (Core.AOS) // You cannot ride a mount in your current form.

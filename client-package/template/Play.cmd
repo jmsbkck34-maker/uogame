@@ -41,8 +41,8 @@ rem Shard content pack: our own art (and later UI, sounds) used in place of the 
 rem Anything not in the pack still comes from the player's UO install.
 if exist "%HERE%ClientArt\ShardPack\art.mul" echo shardpack=%HERE%ClientArt\ShardPack>> "%OVR%"
 
-rem Assistant: razorenhanced (default), razor or none. Set by the installer in assistant.txt.
-set "ASSIST=razorenhanced"
+rem Assistant: none (default: the game has its own, [assist in game), razorenhanced or razor (assistant.txt).
+set "ASSIST=none"
 if exist "%HERE%assistant.txt" set /p ASSIST=<"%HERE%assistant.txt"
 rem Full paths: ClassicUO resolves relative plugin paths against its Data\Plugins folder.
 set "PLUGIN=%HERE%ClassicUO\RazorEnhanced\RazorEnhanced.exe"

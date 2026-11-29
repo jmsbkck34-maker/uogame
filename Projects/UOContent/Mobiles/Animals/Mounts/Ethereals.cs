@@ -209,7 +209,8 @@ namespace Server.Mobiles
 
         public override void OnDoubleClick(Mobile from)
         {
-            if (Validate(from))
+            // Shard: only horses for now.
+            if (Validate(from) && Server.Custom.Misc.ShardRules.MountAllowed(this, from))
             {
                 new EtherealSpell(this, from).Cast();
             }
