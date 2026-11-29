@@ -2372,6 +2372,9 @@ namespace Server.Mobiles
 
             DuelContext?.OnMapChanged(this);
 
+            // Shard: Felucca only; players who land on another facet are sent back.
+            Server.Custom.Misc.FeluccaOnly.CheckPlayer(this);
+
             var context = DesignContext;
 
             if (context == null || m_NoRecursion)
