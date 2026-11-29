@@ -348,7 +348,8 @@ public class MoongateGump : DynamicGump
         else
         {
             var flags = mobile.NetState?.Flags ?? ClientFlags.None;
-            var young = mobile is PlayerMobile { Young: true };
+            // Shard: Felucca-only, so Young players get the full list (stock rules keep them out of Felucca).
+            var young = mobile is PlayerMobile { Young: true } && !Server.Custom.Misc.ShardRules.YoungMayTravel;
 
             checkLists = Core.Expansion switch
             {
