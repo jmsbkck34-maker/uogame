@@ -22,6 +22,7 @@ import os
 import re
 import struct
 import sys
+import zlib
 
 from PIL import Image
 
@@ -84,26 +85,63 @@ def original_sizes(uo):
     return sizes
 
 
+def bwt_gump_header(payload):
+    """Read the eight-byte dimension prefix of a zlib+BWT gump."""
+    symbols = list(range(256))
+    decoded = bytearray()
+    for index in payload[4:-1]:
+        value = symbols.pop(index)
+        symbols.insert(0, value)
+        decoded.append(value)
+
+    counts = struct.unpack_from("<256I", decoded)
+    if not 8 <= sum(counts) <= len(decoded) - 1024:
+        raise ValueError("Invalid BWT gump length")
+    order = sorted((i for i, count in enumerate(counts) if count), key=lambda i: -counts[i])
+    active = [0] * len(order)
+    cursors = {}
+    offset = 1024
+    for value in order:
+        active[decoded[offset]] = value
+        cursors[value] = [offset + 1, offset + counts[value]]
+        offset += counts[value]
+
+    prefix = bytearray()
+    while len(prefix) < 8:
+        value = active[0]
+        prefix.append(value)
+        cursor, end = cursors[value]
+        if cursor == end:
+            active.pop(0)
+        else:
+            index = decoded[cursor]
+            active.insert(index, active.pop(0))
+            cursors[value][0] += 1
+    return prefix
+
+
 def original_gump_sizes(uo, ids):
     """Interface sprite sizes from the player's own gumpartLegacyMUL.uop."""
     data = open(os.path.join(uo, "gumpartLegacyMUL.uop"), "rb").read()
-    table = {}
+    wanted = {uop_hash(f"build/gumpartlegacymul/{i:08d}.tga"): i for i in ids}
+    sizes = {}
     nxt = struct.unpack_from("<q", data, 12)[0]
     while nxt:
         count, nxt2 = struct.unpack_from("<iq", data, nxt)
         p = nxt + 12
         for _ in range(count):
-            off, hl, cl, dl, h = struct.unpack_from("<qiiiQ", data, p)
+            off, hl, cl, _, key, _, compression = struct.unpack_from("<qiiiQIH", data, p)
             p += 34
-            if off:
-                table[h] = off + hl
+            if not off or key not in wanted:
+                continue
+            payload = off + hl
+            if compression == 3:
+                header = bwt_gump_header(zlib.decompress(data[payload:payload + cl]))
+                size = struct.unpack("<ii", header)
+            else:
+                size = struct.unpack_from("<ii", data, payload)
+            sizes[wanted[key]] = size
         nxt = nxt2
-    sizes = {}
-    for i in ids:
-        off = table.get(uop_hash(f"build/gumpartlegacymul/{i:08d}.tga"))
-        if off is not None:
-            w, h = struct.unpack_from("<ii", data, off)
-            sizes[i] = (w, h)
     return sizes
 
 
