@@ -502,10 +502,10 @@ index 813d1ec8c..7482cf4ad 100644
              return graphic == 0x029A || graphic == 0x029B
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
-index 000000000..78a6ee9db
+index 000000000..a291bbb0d
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
-@@ -0,0 +1,443 @@
+@@ -0,0 +1,451 @@
 +﻿// SPDX-License-Identifier: BSD-2-Clause
 +
 +using System;
@@ -868,6 +868,14 @@ index 000000000..78a6ee9db
 +                if (button == MouseButtonType.Left && Client.Game.UO.GameCursor.ItemHold.Enabled)
 +                {
 +                    _gump.DropAt(_index, _serial);
++                    return;
++                }
++
++                // A target cursor is up (bandage, spell, tool...): target this item, or the backpack itself.
++                if (button == MouseButtonType.Left && _gump.World.TargetManager.IsTargeting)
++                {
++                    _gump.World.TargetManager.Target(_serial != 0 ? _serial : _gump.LocalSerial);
++                    Mouse.CancelDoubleClick = true;
 +                    return;
 +                }
 +
