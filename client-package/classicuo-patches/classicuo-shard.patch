@@ -1,0 +1,71 @@
+﻿diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
+index 3fe3530f7..9e92fb3fd 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
+@@ -16,6 +16,21 @@ namespace ClassicUO.Game.GameObjects
+     internal partial class Mobile
+     {
+         private const int SIT_OFFSET_Y = 4;
++        private const ushort ShardPreclassBody = 1072;
++
++        // Hand equipment uses standard player frames. Scope the trial to the
++        // custom standing pose, which has no held item baked into its body frame.
++        private bool DrawShardHandEquipment(byte animationGroup) =>
++            Graphic == ShardPreclassBody && !IsDead &&
++            animationGroup == (byte)PeopleAnimationGroup.Stand;
++
++        private static bool IsHandEquipmentLayer(Layer layer) => (byte)layer is 1 or 2;
++
++        // Shard player bodies (people-type models in the shard's own art, bodies 1000-1238) ride mounts
++        // like humans: draw the mount under them.
++        private bool IsShardPeopleBody =>
++            Graphic >= 1000 && Graphic <= 1238 &&
++            Client.Game.UO.Animations.GetAnimType(Graphic) == AnimationGroupsType.Human;
+         private static EquipConvData? _equipConvData;
+         private static int _characterFrameStartY;
+         private static int _startCharacterWaistY;
+@@ -160,7 +175,7 @@ namespace ClassicUO.Game.GameObjects
+             Item mount = FindItemByLayer(Layer.Mount);
+             sbyte mountOffsetY = 0;
+ 
+-            if (isHuman && mount != null && mount.Graphic != 0x3E96)
++            if ((isHuman || IsShardPeopleBody) && mount != null && mount.Graphic != 0x3E96)
+             {
+                 ushort mountGraphic = mount.GetGraphicForAnimation();
+                 byte animGroupMount = 0;
+@@ -370,7 +385,7 @@ namespace ClassicUO.Game.GameObjects
+                         continue;
+                     }
+ 
+-                    if (isHuman)
++                    if (isHuman || (DrawShardHandEquipment(animGroup) && IsHandEquipmentLayer(layer)))
+                     {
+                         if (IsCovered(this, layer))
+                         {
+@@ -1009,7 +1024,7 @@ namespace ClassicUO.Game.GameObjects
+             SpriteInfo spriteInfo;
+             bool isUop;
+ 
+-            if (isHuman)
++            if (isHuman || IsShardPeopleBody)
+             {
+                 Item mount = FindItemByLayer(Layer.Mount);
+                 if (mount != null)
+@@ -1095,7 +1110,8 @@ namespace ClassicUO.Game.GameObjects
+                 }
+             }
+ 
+-            if (!IsEmpty && isHuman)
++            bool drawShardHandEquipment = DrawShardHandEquipment(animGroupBackup);
++            if (!IsEmpty && (isHuman || drawShardHandEquipment))
+             {
+                 for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
+                 {
+@@ -1103,6 +1119,7 @@ namespace ClassicUO.Game.GameObjects
+ 
+                     if (
+                         item == null
++                        || (!isHuman && !IsHandEquipmentLayer(layer))
+                         || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
+                         || IsCovered(this, layer)
+                     )

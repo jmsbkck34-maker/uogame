@@ -32,6 +32,9 @@ public static class ShardClasses
 
     public static bool PreclassLook => ServerConfiguration.GetSetting("shard.classes.preclassBody", true);
 
+    /// <summary>Riders switch to their normal body (needed with the stock ClassicUO, which draws no mount under custom bodies).</summary>
+    public static bool MountSwap => ServerConfiguration.GetSetting("shard.classes.mountSwap", true);
+
     /// <summary>
     /// Sets the player's body: the pre-class body until a class is chosen, the normal human body after.
     /// Staff and dead players are left alone. Called on login, class changes and resurrection.
@@ -47,8 +50,9 @@ public static class ShardClasses
         var cls = GetClass(pm);
         int wanted;
 
-        // The client draws no mount under custom bodies, so riders show their normal body (with their gear).
-        if (pm.Mounted)
+        // The stock client draws no mount under custom bodies, so riders show their normal body (with their
+        // gear). The shard's own client build draws the mount: then turn this off with [mountswap off.
+        if (pm.Mounted && MountSwap)
         {
             if (!IsShardPlayerBody(pm.Body))
             {
@@ -547,6 +551,29 @@ public static class ShardClasses
 
     public static void Configure()
     {
+        CommandSystem.Register("MountSwap", AccessLevel.Administrator, e =>
+        {
+            var arg = e.Length > 0 ? e.GetString(0).ToLowerInvariant() : "";
+            if (arg is not ("on" or "off"))
+            {
+                e.Mobile.SendMessage($"Mount swap is {(MountSwap ? "on" : "off")}. Usage: [mountswap on|off");
+                return;
+            }
+
+            ServerConfiguration.SetSetting("shard.classes.mountSwap", arg == "on" ? "True" : "False");
+            foreach (var ns in Server.Network.NetState.Instances)
+            {
+                if (ns.Mobile is PlayerMobile p)
+                {
+                    ApplyLook(p);
+                }
+            }
+
+            e.Mobile.SendMessage(0x3F, arg == "on"
+                ? "Mount swap on: riders show their normal body (for the stock client)."
+                : "Mount swap off: riders keep their class look (needs the shard's own client build).");
+        });
+
         CommandSystem.Register("ClassLook", AccessLevel.Player, e =>
         {
             if (e.Mobile is PlayerMobile pm)
