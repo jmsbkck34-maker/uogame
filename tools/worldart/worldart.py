@@ -149,7 +149,7 @@ def check(uo=None):
                     problems.append(f"{where}: original is {w}x{h}, this is {img.size[0]}x{img.size[1]}")
             done.add((kind, art_id))
 
-    for r in (1, 2, 3):
+    for r in sorted({v[0] for v in wanted.values()}):
         total = [k for k, v in wanted.items() if v[0] == r]
         have = [k for k in total if k in done]
         print(f"Round {r}: {len(have)} of {len(total)} pieces")
