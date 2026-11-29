@@ -89,6 +89,11 @@ public static class QuestTracker
     {
         if (StarterQuest.StepOf(pm) == PrologueStep.Done)
         {
+            if (StoryQuests.OnHunt(pm))
+            {
+                return StoryFoe.Nearest(pm); // dungeon hunt: point at the quarry once it has appeared
+            }
+
             return StoryQuests.HasActive(pm) && StoryQuests.NeedsKaelin(pm) ? Find<KaelinScholar>(pm, _ => true) : null;
         }
 
@@ -132,6 +137,34 @@ public static class QuestTracker
     }
 
     /// <summary>Where the arrow should point: Kaelin is in the Sanctum, so from outside it points at the gate.</summary>
+    /// <summary>
+    /// Keeps a tracker arrow on a moving target (the dungeon quarry). With start, shows the arrow even if
+    /// there wasn't one (right-clicking it still clears it until the next quarry appears).
+    /// </summary>
+    public static void Follow(PlayerMobile pm, bool start = false)
+    {
+        var target = Target(pm);
+        if (target == null)
+        {
+            return;
+        }
+
+        if (pm.QuestArrow is TrackerArrow arrow && arrow.Running && arrow.Target == target)
+        {
+            var spot = ArrowSpot(pm, target);
+            arrow.Update(spot.X, spot.Y);
+        }
+        else if (start || pm.QuestArrow is TrackerArrow { Running: true })
+        {
+            pm.QuestArrow = new TrackerArrow(pm, target);
+        }
+
+        if (start)
+        {
+            Refresh(pm);
+        }
+    }
+
     private static Point3D ArrowSpot(PlayerMobile pm, Mobile t) =>
         t is KaelinScholar && !KaelinSanctum.IsInside(pm) ? KaelinSanctum.BankGateSpot : t.Location;
 

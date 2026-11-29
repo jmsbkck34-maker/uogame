@@ -220,6 +220,9 @@ public class StoryQuests : GenericPersistence
         return HasActive(pm) ? Acts[s.Act].Steps[s.Step] : null;
     }
 
+    /// <summary>True while the current step is a dungeon hunt (the tracker points at the quarry).</summary>
+    public static bool OnHunt(PlayerMobile pm) => CurrentStep(pm, out _)?.Kind == StoryStepKind.DungeonHunt;
+
     public static int StepNumber(PlayerMobile pm) => Get(pm).Step + 1;
 
     public static int StepTotal(PlayerMobile pm) => CurrentAct(pm).Steps.Length;
@@ -440,18 +443,68 @@ public class StoryQuests : GenericPersistence
             }
 
             var step = CurrentStep(pm, out var s);
-            if (step?.Kind != StoryStepKind.DungeonHunt || !pm.Region.IsPartOf(step.Region) || StoryFoe.ActiveFor(pm) > 0 ||
+            if (step?.Kind == StoryStepKind.DungeonHunt && StoryFoe.ActiveFor(pm) > 0)
+            {
+                QuestTracker.Follow(pm); // keep the arrow on the quarry as it moves
+                continue;
+            }
+
+            if (step?.Kind != StoryStepKind.DungeonHunt || !pm.Region.IsPartOf(step.Region) ||
                 _nextSpawn.TryGetValue(pm, out var next) && Core.Now < next)
             {
                 continue;
             }
 
-            Spawn(pm, step.Foe, s, Math.Min(step.Batch, step.Count - s.Count));
-            pm.SendMessage(0x22, step.Count == 1 ? "You've been found. Your quarry comes for you!" : "Your quarry stirs around you!");
+            // The quarry waits somewhere deep in the dungeon (at one of its creature spawn points, well away
+            // from you, on any level); the tracker's arrow shows the way.
+            var count = Math.Min(step.Batch, step.Count - s.Count);
+            if (DeepSpot(pm, step.Region) is { } deep)
+            {
+                Spawn(pm, step.Foe, s, count, deep);
+                QuestTracker.Follow(pm, true);
+                pm.SendMessage(0x22, step.Count == 1
+                    ? "You sense your quarry somewhere deeper in the dungeon. Follow the arrow."
+                    : "You sense your quarry gathering deeper in the dungeon. Follow the arrow.");
+            }
+            else
+            {
+                Spawn(pm, step.Foe, s, count);
+                pm.SendMessage(0x22, step.Count == 1 ? "You've been found. Your quarry comes for you!" : "Your quarry stirs around you!");
+            }
         }
     }
 
-    private static void Spawn(PlayerMobile pm, FoeProfile profile, State s, int count)
+    // Creature spawn points per dungeon region: always reachable spots, on every level.
+    private static readonly Dictionary<string, List<Point3D>> _spawnPoints = new();
+
+    private static Point3D? DeepSpot(PlayerMobile pm, string region)
+    {
+        var key = $"{pm.Map}/{region}";
+        if (!_spawnPoints.TryGetValue(key, out var points))
+        {
+            points = new List<Point3D>();
+            foreach (var item in World.Items.Values)
+            {
+                if (item is Server.Engines.Spawners.BaseSpawner && item.Map == pm.Map && item.Parent == null &&
+                    Region.Find(item.Location, item.Map).IsPartOf(region))
+                {
+                    points.Add(item.Location);
+                }
+            }
+
+            _spawnPoints[key] = points;
+        }
+
+        var far = points.FindAll(p => pm.GetDistanceToSqrt(p) >= 30);
+        if (far.Count == 0)
+        {
+            far = points.FindAll(p => pm.GetDistanceToSqrt(p) >= 15);
+        }
+
+        return far.Count == 0 ? null : PrologueCamp.FindSpot(pm.Map, far[Utility.Random(far.Count)], 4);
+    }
+
+    private static void Spawn(PlayerMobile pm, FoeProfile profile, State s, int count, Point3D? at = null)
     {
         _nextSpawn[pm] = Core.Now + TimeSpan.FromSeconds(30);
 
@@ -468,10 +521,14 @@ public class StoryQuests : GenericPersistence
         for (var i = 0; i < Math.Max(1, count); i++)
         {
             var foe = new StoryFoe(profile, pm, s.Act, s.Step, Math.Max(1, players));
-            var spot = PrologueCamp.FindSpot(pm.Map, new Point3D(pm.X + Utility.RandomMinMax(-4, 4), pm.Y + Utility.RandomMinMax(-4, 4), pm.Z), 4);
+            var near = at ?? pm.Location;
+            var spot = PrologueCamp.FindSpot(pm.Map, new Point3D(near.X + Utility.RandomMinMax(-3, 3), near.Y + Utility.RandomMinMax(-3, 3), near.Z), 4);
             foe.MoveToWorld(spot, pm.Map);
             Effects.SendLocationParticles(EffectItem.Create(spot, pm.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 0x21, 0, 2023, 0);
-            foe.Combatant = pm;
+            if (at == null)
+            {
+                foe.Combatant = pm; // spawned beside you: it attacks; deep ones wait to be found
+            }
         }
 
         pm.PlaySound(0x217);
@@ -652,6 +709,34 @@ public partial class StoryFoe : BaseCreature
                 }
             });
         }
+    }
+
+    /// <summary>The player's nearest living quest enemy, or null.</summary>
+    public static StoryFoe Nearest(PlayerMobile pm)
+    {
+        if (!_active.TryGetValue(pm, out var set))
+        {
+            return null;
+        }
+
+        StoryFoe best = null;
+        var bestDist = double.MaxValue;
+        foreach (var f in set)
+        {
+            if (f.Deleted || !f.Alive || f.Map != pm.Map)
+            {
+                continue;
+            }
+
+            var d = pm.GetDistanceToSqrt(f);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = f;
+            }
+        }
+
+        return best;
     }
 
     public static int ActiveFor(PlayerMobile pm)
