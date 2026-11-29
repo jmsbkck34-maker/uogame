@@ -14,10 +14,11 @@ public class AssistBarGump : DynamicGump
     private static readonly AssistToggle[] _toggles =
     {
         AssistToggle.Bandage, AssistToggle.Potions, AssistToggle.Loot, AssistToggle.Gather, AssistToggle.Craft,
-        AssistToggle.Train
+        AssistToggle.Train, AssistToggle.Attack
     };
 
-    private static readonly string[] _toggleKeys = { "autobandage", "autopotions", "autoloot", "autogather", "autocraft", "train" };
+    private static readonly string[] _toggleKeys =
+        { "autobandage", "autopotions", "autoloot", "autogather", "autocraft", "train", "autoattack" };
 
     private readonly PlayerMobile _pm;
     private readonly int _tab;
@@ -85,7 +86,7 @@ public class AssistBarGump : DynamicGump
             case "Train":
                 {
                     var on = (s.On & AssistToggle.Train) != 0;
-                    b.AddButton(15, row, on ? 0x2C88 : 0x2C92, 0x2C89, 6);
+                    b.AddButton(15, row, on ? 0x2C88 : 0x2C92, 0x2C89, 1 + Array.IndexOf(_toggles, AssistToggle.Train));
                     b.AddHtml(42, row + 1, 270, 20,
                         $"<BASEFONT COLOR={(on ? "#66FF66" : "#BBBBBB")}>Training {SkillInfo.Table[(int)s.TrainSkill].Name} " +
                         $"({_pm.Skills[s.TrainSkill].Base:0.0})  <BASEFONT COLOR=#777777>[a train</BASEFONT></BASEFONT>");
@@ -192,7 +193,7 @@ public class AssistSettingsGump : DynamicGump
     {
         var s = AssistSystem.Get(_pm);
         const int width = 320;
-        const int height = 330;
+        const int height = 356;
 
         b.AddPage();
         b.AddBackground(0, 0, width, height, 9270);
@@ -202,6 +203,7 @@ public class AssistSettingsGump : DynamicGump
         var y = 42;
         Row(ref b, ref y, 1, $"Bandage below {s.BandageAt}% hit points");
         Row(ref b, ref y, 2, $"Bandage pets too: {(s.BandagePets ? "yes" : "no")}");
+        Row(ref b, ref y, 5, $"Bandage countdown over my head: {(s.BandageTimer ? "on" : "off")}");
         Row(ref b, ref y, 3, $"Heal potion below {s.HealPotionAt}% (cure when poisoned, refresh when tired)");
         y += 6;
         b.AddHtml(15, y, width - 30, 20, "<BASEFONT COLOR=#FFD700>Auto-loot takes</BASEFONT>");
@@ -238,6 +240,7 @@ public class AssistSettingsGump : DynamicGump
             case 0: return;
             case 1: s.BandageAt = Next(AssistSystem.BandageSteps, s.BandageAt); break;
             case 2: s.BandagePets = !s.BandagePets; break;
+            case 5: s.BandageTimer = !s.BandageTimer; break;
             case 3: s.HealPotionAt = Next(AssistSystem.PotionSteps, s.HealPotionAt); break;
             case 4:
                 {

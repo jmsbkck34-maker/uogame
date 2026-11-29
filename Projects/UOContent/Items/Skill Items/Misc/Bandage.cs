@@ -536,6 +536,9 @@ public class BandageContext : Timer
             _table[healer] = context;
             context.Start();
 
+            // Shard: bandage countdown over the healer's head.
+            Server.Custom.Assist.AssistSystem.OnBandageStarted(healer, context, seconds / 1000.0);
+
             if (!onSelf)
             {
                 patient.SendLocalizedMessage(1008078, false, healer.Name); // : Attempting to heal you.

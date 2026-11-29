@@ -18,7 +18,8 @@ public enum AssistToggle
     Loot = 0x04,
     Gather = 0x08,
     Craft = 0x10,
-    Train = 0x20
+    Train = 0x20,
+    Attack = 0x40
 }
 
 [Flags]
@@ -41,6 +42,7 @@ public class AssistSettings
     public LootKind Loot = LootKind.Gold | LootKind.Gems | LootKind.Reagents;
     public SkillName TrainSkill = SkillName.Hiding;
     public bool OpenAtLogin;
+    public bool BandageTimer = true;
     public int LastTab;
     public readonly List<Item>[] Outfits = { new(), new() };
 
@@ -48,7 +50,7 @@ public class AssistSettings
     public readonly List<Item> Disarmed = new();
     public BaseWeapon OtherWeapon;
     public IMount LastMount;
-    public long NextBandageTry, NextPotion, NextLoot, NextNoBandageWarning;
+    public long NextBandageTry, NextPotion, NextLoot, NextNoBandageWarning, NextAttack;
     public readonly HashSet<Serial> Looted = new();
 }
 
@@ -80,7 +82,8 @@ public class AssistSystem : GenericPersistence
         ["autoloot"] = AssistToggle.Loot,
         ["autogather"] = AssistToggle.Gather,
         ["autocraft"] = AssistToggle.Craft,
-        ["train"] = AssistToggle.Train
+        ["train"] = AssistToggle.Train,
+        ["autoattack"] = AssistToggle.Attack
     };
 
     public static bool ToggleByKey(PlayerMobile pm, string key)
@@ -203,6 +206,7 @@ public class AssistSystem : GenericPersistence
         AssistToggle.Gather  => "Auto-gather",
         AssistToggle.Craft   => "Auto-craft",
         AssistToggle.Train   => $"Train {SkillInfo.Table[(int)s.TrainSkill].Name}",
+        AssistToggle.Attack  => "Auto-attack nearest enemy",
         _                    => t.ToString()
     };
 
@@ -242,12 +246,79 @@ public class AssistSystem : GenericPersistence
                 LootNearby(pm, s);
             }
 
+            if ((s.On & AssistToggle.Attack) != 0 && now >= s.NextAttack)
+            {
+                s.NextAttack = now + 1000;
+                AutoAttack(pm);
+            }
+
             if ((s.On & AssistToggle.Train) != 0 && now >= pm.NextSkillTime && pm.Combatant == null && pm.Spell == null &&
                 pm.Target == null)
             {
                 AssistTraining.Step(pm, s.TrainSkill);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ auto-attack
+
+    private static void AutoAttack(PlayerMobile pm)
+    {
+        var current = pm.Combatant;
+        if (current is { Deleted: false, Alive: true } && current.Map == pm.Map && pm.InRange(current, 12))
+        {
+            return;
+        }
+
+        var enemy = AssistActions.NearestEnemy(pm, 10);
+        if (enemy == null)
+        {
+            return;
+        }
+
+        pm.Warmode = true;
+        pm.Attack(enemy);
+        pm.SendMessage(0x59, $"Attacking {enemy.Name}.");
+    }
+
+    // ------------------------------------------------------------------ bandage timer
+
+    /// <summary>Called when any bandage starts: counts down over the healer's head, then says when it's done.</summary>
+    public static void OnBandageStarted(Mobile healer, BandageContext context, double seconds)
+    {
+        if (!Enabled || healer is not PlayerMobile pm || _settings.TryGetValue(pm, out var s) && !s.BandageTimer)
+        {
+            return;
+        }
+
+        var end = Core.TickCount + (long)(seconds * 1000);
+        Timer countdown = null;
+        countdown = Timer.DelayCall(TimeSpan.Zero, TimeSpan.FromSeconds(1), () =>
+        {
+            if (pm.Deleted || pm.NetState == null)
+            {
+                countdown?.Stop();
+                return;
+            }
+
+            var now = Core.TickCount;
+            if (BandageContext.GetContext(pm) != context)
+            {
+                if (now >= end - 300)
+                {
+                    pm.PrivateOverheadMessage(MessageType.Regular, 0x3F, false, "Bandage done!", pm.NetState);
+                }
+
+                countdown?.Stop();
+                return;
+            }
+
+            var left = (int)Math.Ceiling((end - now) / 1000.0);
+            if (left > 0)
+            {
+                pm.PrivateOverheadMessage(MessageType.Regular, 0x59, false, $"Bandage {left}", pm.NetState);
+            }
+        });
     }
 
     // ------------------------------------------------------------------ bandages
@@ -565,7 +636,7 @@ public class AssistSystem : GenericPersistence
 
     public override void Serialize(IGenericWriter writer)
     {
-        writer.WriteEncodedInt(0);
+        writer.WriteEncodedInt(1);
         writer.WriteEncodedInt(_settings.Count);
         foreach (var (pm, s) in _settings)
         {
@@ -577,6 +648,7 @@ public class AssistSystem : GenericPersistence
             writer.WriteEncodedInt((int)s.Loot);
             writer.WriteEncodedInt((int)s.TrainSkill);
             writer.Write(s.OpenAtLogin);
+            writer.Write(s.BandageTimer);
             for (var i = 0; i < s.Outfits.Length; i++)
             {
                 writer.WriteEncodedInt(s.Outfits[i].Count);
@@ -590,7 +662,7 @@ public class AssistSystem : GenericPersistence
 
     public override void Deserialize(IGenericReader reader)
     {
-        reader.ReadEncodedInt();
+        var version = reader.ReadEncodedInt();
         var count = reader.ReadEncodedInt();
         for (var i = 0; i < count; i++)
         {
@@ -605,6 +677,11 @@ public class AssistSystem : GenericPersistence
                 TrainSkill = (SkillName)reader.ReadEncodedInt(),
                 OpenAtLogin = reader.ReadBool()
             };
+            if (version >= 1)
+            {
+                s.BandageTimer = reader.ReadBool();
+            }
+
             for (var o = 0; o < s.Outfits.Length; o++)
             {
                 var n = reader.ReadEncodedInt();
@@ -620,7 +697,7 @@ public class AssistSystem : GenericPersistence
             if (pm != null)
             {
                 // Gathering and crafting loops start fresh each session.
-                s.On &= ~(AssistToggle.Gather | AssistToggle.Craft);
+                s.On &= ~(AssistToggle.Gather | AssistToggle.Craft | AssistToggle.Attack);
                 _settings[pm] = s;
             }
         }
