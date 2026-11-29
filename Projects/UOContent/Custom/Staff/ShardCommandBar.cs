@@ -19,7 +19,7 @@ public class ShardCommandBar : DynamicGump
     private static readonly Cmd[] _commands =
     {
         new("Character", "My skills", "MySkills", AccessLevel.Player),
-        new("Character", "Skill tracker", "Tracker", AccessLevel.Player),
+        new("Character", "Skill tracker", "SkillTracker", AccessLevel.Player),
         new("Character", "Gear condition", "Gear", AccessLevel.Player),
         new("Character", "Profession", "Profession", AccessLevel.Player),
         new("Character", "Class look", "ClassLook", AccessLevel.Player),
@@ -35,6 +35,7 @@ public class ShardCommandBar : DynamicGump
         new("Play", "My companion", "Companion", AccessLevel.Player),
         new("Play", "Call companion", "CallCompanion", AccessLevel.Player),
         new("Play", "Companion bar", "CompanionBar", AccessLevel.Player),
+        new("Adventure", "Your journey", "Journey", AccessLevel.Player),
         new("Adventure", "Virtue errands", "Errands", AccessLevel.Player),
         new("Adventure", "Class trials", "Trials", AccessLevel.Player),
         new("Play", "Organize pack", "OrganizeMe", AccessLevel.Player),

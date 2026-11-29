@@ -41,8 +41,26 @@ public class VirtueGump : DynamicGump
         _callbacks[gumpID] = callback;
     }
 
+    /// <summary>Shard: the classic virtue window, reached from the Virtue Errands.</summary>
+    public static void OpenClassic(PlayerMobile pm) => pm.SendGump(new VirtueGump(pm, pm));
+
     public static void RequestVirtueGump(PlayerMobile beholder, PlayerMobile beheld)
     {
+        // Shard: the paperdoll's virtue pentagram opens the Virtue Errands (your own), or shows another
+        // player's attained Virtues.
+        if (beholder == beheld)
+        {
+            beholder.SendGump(new Server.Custom.Prologue.VirtueErrandsGump(beholder));
+            return;
+        }
+
+        if (beholder.Map == beheld.Map && beholder.InRange(beheld, 12))
+        {
+            beholder.SendMessage(0x8A5,
+                $"{beheld.Name} has attained {Server.Custom.Prologue.VirtueErrands.AttainedCount(beheld)} of the Eight Virtues.");
+            return;
+        }
+
         if (beholder == beheld && beholder.Murderer)
         {
             beholder.SendLocalizedMessage(1049609); // Murderers cannot invoke this virtue.

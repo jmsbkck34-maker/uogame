@@ -16,141 +16,161 @@ public static class ShardGuide
 
     public static readonly Topic[] Topics =
     {
-        new("The Stranger's Echo (start here)",
+        new("Start here",
             "Mondain is dead and his Gem of Immortality lies shattered. Each world is one shard of it, and you are a " +
-            "<B>Shardwalker</B>. Your story starts with <B>Kaelin the scholar</B> beside the West Britain Bank:<BR><BR>" +
-            "1. Talk to Kaelin and take her letter to <B>Tobias, the Guild Artisan</B>.<BR>" +
+            "<B>Shardwalker</B>, carrying a sliver of the Gem. Your story starts with <B>Kaelin the scholar</B> in his " +
+            "<B>Sanctum</B>: take the red gate beside the <B>West Britain Bank</B> (your Shardwalker's Runebook is marked " +
+            "for both ends).<BR><BR>" +
+            "<B>The Stranger's Echo</B> (the prologue):<BR>" +
+            "1. Talk to Kaelin and take his letter to <B>Tobias, the Guild Artisan</B>.<BR>" +
             "2. Slay 10 creatures in the wilds.<BR>" +
-            "3. Speak with the <B>class mentors</B>: Mariah (Archmage), Dupre (Bulwark), Geoffrey (Warlord), " +
-            "Shamino (Hunter), Raven (Assassin), Sister Ellara (Cleric), Iolo (Bard), Wyll (Beastmaster), " +
-            "Morwen (Summoner) and Thessaly (Shapeshifter). Hilde at the Tinker guild teaches the crafting profession. " +
-            "Each lends a try-out talisman for 10 minutes.<BR>" +
-            "4. Away from town, use the <B>shard of Mondain's Gem</B> Kaelin gives you and slay the Gem-Twisted Chieftain.<BR>" +
-            "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin for her reward.<BR><BR>" +
-            "The <B>quest tracker</B> panel shows your objective; its <B>Point the way</B> button puts an arrow on the next NPC. " +
-            "Type <B>[tracker</B> to show or hide it, or <B>[prologue</B> to see the objective in chat."),
+            "3. Meet the <B>class mentors</B>; each lends a try-out talisman for 10 minutes.<BR>" +
+            "4. Away from town, use the <B>shard of Mondain's Gem</B> and slay the Gem-Twisted Chieftain.<BR>" +
+            "5. Choose your <B>class</B> at the Talisman Shrine, then return to Kaelin.<BR><BR>" +
+            "The <B>quest tracker</B> shows your objective, and <B>Point the way</B> puts an arrow on it ([tracker). " +
+            "The <B>Shard Hub</B> bar at the top of your screen opens everything else."),
+        new("The Shard Hub",
+            "The bar at the top of the screen is the <B>Shard Hub</B>: one place for everything this shard adds.<BR><BR>" +
+            "<B>Guide</B> this book · <B>Journey</B> your story, Virtues and Class Trials · <B>Companion</B> your cat or dog · " +
+            "<B>Skills</B> your skills · <B>Gear</B> gear condition · <B>Assist</B> the built-in assistant · " +
+            "<B>Scripts</B> your macros · <B>Shop</B> the Shard Shop · <B>Events</B> rifts, invasions and the dungeon " +
+            "adventure · <B>Commands</B> every command as buttons.<BR><BR>" +
+            "Drag it anywhere: windows reopen where you last left them. The small button on its left folds it to a tab. " +
+            "<B>[hub</B> hides or shows it, <B>[journey</B> opens your journey."),
         new("The story: three acts",
-            "After the prologue, <B>Kaelin</B> carries the story on. <B>Act I: Mondain's Remnant</B> (Covetous and Shame), " +
-            "<B>Act II: Minax and the Time Doors</B> (Deceit, Destard and Hythloth) and <B>Act III: Exodus</B> (Fire and Ice).<BR><BR>" +
-            "Each act: Kaelin's briefing, enemies that ambush you in the wilds, two dungeon hunts (your quarry finds you " +
-            "inside), and a boss you call with a key item from Kaelin. Bring friends: everyone who helps gets the credit, " +
-            "and bosses grow with the group. Rewards: gold and a sigil stone for your class.<BR><BR>" +
-            "The quest tracker and <B>[quest</B> show your objective."),
+            "After the prologue, Kaelin carries the story on: <B>Act I: Mondain's Remnant</B> (Covetous, Shame), " +
+            "<B>Act II: Minax and the Time Doors</B> (Deceit, Destard, Hythloth) and <B>Act III: Exodus</B> (Fire, Ice).<BR><BR>" +
+            "Each act has Kaelin's briefing, trouble in the wilds (Act I: cultist ambushes; Act II: <B>time doors</B> you must " +
+            "fight off and seal by hand; Act III: Exodus constructs), dungeon hunts where your quarry waits deep inside " +
+            "(the arrow shows the way, one at a time), and a boss. You <B>build the boss's summoning item</B> from pieces " +
+            "that monsters drop: four ruby shards in Shame; the bow, blade and teeth of the Chrono Key from Deceit, " +
+            "Destard and Hythloth; lens glass from Ice and its frame from Fire. Double-click a piece to put it together.<BR><BR>" +
+            "<B>To begin an act</B>, your class skills (the seven you picked with your class) must average " +
+            "<B>50</B> (Act I), <B>75</B> (Act II) or <B>85</B> (Act III), and Act III needs all <B>Eight Virtues</B>. " +
+            "If you're short, Kaelin will tell you to grow stronger.<BR><BR>" +
+            "Bring friends: everyone who helps gets the credit, and bosses grow with the group. Rewards: gold and a " +
+            "sigil stone for your class. <B>[quest</B> shows your objective and your skill average."),
+        new("The Eight Virtues",
+            "As the Stranger did before becoming the Avatar, you must walk the <B>Eight Virtues</B>. Each Virtue's town " +
+            "asks a favour, a <B>Virtue Errand</B>: Honesty (Moonglow), Compassion (Britain), Valor (Jhelom), Justice (Yew), " +
+            "Sacrifice (Minoc), Honor (Trinsic), Spirituality (Skara Brae) and Humility (Magincia).<BR><BR>" +
+            "Errands are hunts or gathering, and grow harder with your story act. Turn each in <B>inside its town</B> for " +
+            "gold, a skill gain scroll and a <B>Tome</B> of that Virtue (+1 to +2 to a class skill you choose). Up to three " +
+            "at a time; each can be done again after two hours. Finishing one the first time <B>attains</B> its Virtue, " +
+            "and all eight open Act III.<BR><BR>" +
+            "<B>[errands</B>, the Hub's Journey button, or the <B>virtue pentagram</B> on your paperdoll."),
         new("Classes and skills",
-            "Your class is <B>permanent</B>. You choose it at the Talisman Shrine after Kaelin's trial, and you " +
-            "receive that class's talisman, bound to you. Only talismans of your class work for you.<BR><BR>" +
-            "Each class suggests seven starting skills. Swap any of them before you confirm. They start at 25 and you " +
-            "train them from there.<BR><BR>" +
-            "<B>Skills:</B> combat skills share the 700 cap; crafting and gathering skills (the 9 trades plus Mining, " +
-            "Lumberjacking and Fishing) have their own 300 cap. Type <B>[myskills</B> for the shard's skill window.<BR><BR>" +
-            "<B>Crafting profession:</B> everyone has it, whatever their class. It levels from crafting and gathering and " +
-            "unlocks perks (<B>[profession</B>). You never need it: <B>Tobias, the Guild Artisan</B> makes any weapon, armor, " +
-            "shield or clothing a master crafter could, exceptional, in about a minute. He also repairs gear."),
-        new("Getting started",
-            "Welcome! This shard plays by <B>Publish 16</B> rules in <B>Felucca</B>, with factions, champion " +
-            "spawns and power scrolls, plus many shard features listed on the left.<BR><BR>" +
-            "New characters get a <B>starter kit</B> (gold, reagents, leather armor). Visit the " +
-            "<B>West Britain Bank</B>: Kaelin, the class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside.<BR><BR>" +
-            "Useful commands: <B>[guide</B> (this book), <B>[shop</B> (buy shard items with bank gold), <B>[cmdbar</B> (one-click command buttons), " +
-            "<B>[rifts</B>, <B>[rda</B>, <B>[invasions</B>, <B>[boosts</B>, <B>[achievements</B>. " +
-            "See <I>Player commands</I> for the full list."),
+            "Your class is <B>permanent</B>: Archmage, Bulwark, Warlord, Hunter, Assassin, Cleric, Bard, Beastmaster, " +
+            "Summoner, Crafter or Shapeshifter. Choose it at the Talisman Shrine; you receive its talisman, bound to you.<BR><BR>" +
+            "Each class suggests seven skills; swap any before you confirm. They start at 25. Combat skills share the " +
+            "700 cap; trades and gathering skills have their own 300 cap.<BR><BR>" +
+            "<B>[myskills</B> (also the Skills button) is the shard's skill window: tick <B>Track</B> on the skills you're " +
+            "working on and <B>[skilltracker</B> shows only those, with what you've gained this session.<BR><BR>" +
+            "<B>Crafting profession</B> ([profession): everyone has it, it levels from crafting and gathering and unlocks " +
+            "perks. <B>Tobias, the Guild Artisan</B> makes and repairs gear if you'd rather not craft."),
+        new("Talismans, sigils and Class Trials",
+            "Wear your class talisman in the talisman slot. After 10 minutes of attuning (or a 5,000 gold tribute) it gives " +
+            "its class bonus and gains experience from what you do with its style, up to level 10. Lost it? The Talisman " +
+            "Shrine grants a new one after the Trial of Might, or sells one.<BR><BR>" +
+            "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event dungeon " +
+            "masters. Double-click a stone and target your talisman. Up to four sigils at once (slots open at levels 1, 3, " +
+            "6 and 9); each levels to 15. Six identical stones fuse into a better one ([fusesigils). [sigil 1-4 use them.<BR><BR>" +
+            "<B>Class Trials</B> ([trials): your talisman remembers the heroes of its path and sets three trials: slay worthy, " +
+            "strong and then mighty foes with it worn. Rewards: a Faint, Bright and Radiant sigil stone for your class and " +
+            "talisman levels. The second opens after Act I, the third after Act II.<BR><BR>" +
+            "Talismans never work against players."),
+        new("Companions",
+            "Tame a <B>cat or a dog</B>: anyone can, every time, with no skill needed. One companion per player. They come " +
+            "in many coat colours.<BR><BR>" +
+            "Companions level from <B>1 to 100</B>, from kills they help with and half of what you kill near them, ending near " +
+            "a tamed dragon: dogs tough, cats quick. They <B>bond</B> at level 2. When tamed you pick one <B>trait</B> for " +
+            "life: Guardian, Hunter, Nimble, Mender or Tracker.<BR><BR>" +
+            "The <B>companion bar</B> shows its health and level, with Call, Follow, Guard, Stay, Attack and Info. Lost it? " +
+            "<B>Call</B> brings it; it also follows you through recalls, gates, moongates and dungeon stairs. All the " +
+            "usual pet commands work.<BR><BR>" +
+            "<B>Healing:</B> bandages use your Healing or Veterinary, whichever is better; companions heal slowly at rest; " +
+            "drop their favourite food on them (meat, or fish for cats) to heal a quarter, every 30 seconds.<BR><BR>" +
+            "<B>[companion</B>, <B>[companionbar</B>, <B>[callcompanion</B>."),
+        new("Other pets and mounts",
+            "Other tamed pets level up from kills, up to level 30 ([petlevel). Deeds can bond a pet or add a follower slot. " +
+            "For now only <B>horses</B> can be ridden."),
+        new("The built-in assistant",
+            "This shard has its own assistant, so you don't need Razor. <B>[assist</B> (the Hub's Assist button) opens the " +
+            "assist bar: toggles for auto <B>bandage</B>, <B>potions</B>, <B>loot</B>, <B>gather</B>, <B>craft</B>, " +
+            "<B>train</B> and auto-<B>attack</B> the nearest enemy, plus tabs of actions.<BR><BR>" +
+            "<B>Hotkeys:</B> every action has a command, <B>[a &lt;key&gt;</B>; put it on a key with a ClassicUO macro (Say). " +
+            "<B>[bandage</B> heals with a countdown timer over your head.<BR><BR>" +
+            "The damage numbers over enemies show your <B>total damage dealt</B> to them."),
+        new("Scripts and macros",
+            "<B>[scripts</B> opens your scripts: write your own in a simple language (say, cast, skill, bandage, target, use, " +
+            "wait, if / while / for and more; Help lists everything), or add the examples.<BR><BR>" +
+            "<B>Record</B> a script while you play ([record / [stoprecord): spells, skills, items you use, targets and " +
+            "pauses are written down for you.<BR><BR>" +
+            "<B>Import</B> Razor Enhanced <B>.py</B> scripts (or our .txt scripts): put them in the <B>Scripts</B> folder next " +
+            "to the game and press Import ([importscript). Lines it can't convert are kept as notes.<BR><BR>" +
+            "<B>Hotkey</B> a script with a ClassicUO macro: Say <B>[run name</B>. Press it again to turn it off; you'll see " +
+            "ON or OFF."),
+        new("Your character",
+            "<B>Backpack:</B> a resizable grid (drag its corner). Bags don't go inside bags. <B>[organizeme</B> sorts " +
+            "everything into the grid and merges stacks.<BR><BR>" +
+            "<B>Paperdoll:</B> shows your class look ([classlook to show your gear instead).<BR><BR>" +
+            "<B>Gear condition:</B> <B>[gear</B> is a small window of your equipment's durability, with warnings when " +
+            "something is about to break.<BR><BR>" +
+            "<B>Food:</B> eating heals a little and refreshes stamina. Your body follows your eating: stay stuffed and you " +
+            "fill out, go hungry and you slim down, slowly ([build).<BR><BR>" +
+            "<B>Potions</B> come in their classic colours, stack, and drinking one frees your off-hand for you."),
         new("Event dungeons (rifts)",
-            "Five custom dungeons are sealed until a rift opens. Slaying a powerful creature (dragons, daemons, " +
-            "liches, balrons and the like) has a small chance to tear a rift open where it died; the whole shard " +
-            "is told. Type <B>[rifts</B> to find open rifts.<BR><BR>" +
-            "Inside, every kill counts toward the dungeon's master. When enough creatures fall, the master rises. " +
-            "Its slayers win a legendary power scroll, gold, chances at power scrolls and stat cap scrolls, the " +
-            "dungeon's unique weapon or armor, and rarely an <B>Ascendant power scroll</B> that raises a skill to 125. " +
-            "The rift collapses 45 minutes after it opens (5 minutes after the master dies), and anyone left " +
-            "inside is sent to the West Britain Bank."),
+            "Five custom dungeons are sealed until a rift opens. Slaying a powerful creature (dragons, daemons, liches, " +
+            "balrons and the like) has a small chance to tear a rift open; everyone is told. <B>[rifts</B> finds them.<BR><BR>" +
+            "Inside, every kill counts toward the dungeon's master. Its slayers win a legendary power scroll, gold, power " +
+            "and stat cap scroll chances, the dungeon's unique weapon or armor, and rarely an <B>Ascendant power scroll</B> " +
+            "(a skill to 125). The rift closes 45 minutes after it opens."),
         new("Champions and power scrolls",
-            "Champion spawns work as on Publish 16 Felucca: clear the waves around the altar to raise the " +
-            "champion, and its killers can win <B>power scrolls</B> (110 to 120). Event dungeon masters also " +
-            "drop power scrolls, stat cap scrolls and the shard-only <B>Ascendant</B> 125 scroll."),
-        new("Ascendant talismans",
-            "Your talisman is your <B>class</B> (see <I>Classes and skills</I>). Lost it? The <B>Talisman Shrine</B> at the " +
-            "West Britain Bank grants a new one of your class after the <B>Trial of Might</B> (slay 150 creatures with " +
-            "400+ hit points), or sells one. Five classes: <B>Archmage</B> " +
-            "(spells), <B>Bulwark</B> (tank), <B>Warlord</B> (melee), <B>Hunter</B> (archery) and <B>Assassin</B> " +
-            "(one-handed weapons and poison).<BR><BR>" +
-            "Wear it in your talisman slot. After 10 minutes of attuning (or a 5,000 gold tribute) it gives its bonus " +
-            "and gains experience from the damage you deal with its style, up to level 10.<BR><BR>" +
-            "<B>Bulwark</B> cuts creature damage, stops any single creature hit (weapons, breath, spells, specials) " +
-            "from taking more than 30% of your max hits at level 10, and after you parry, your next melee hit deals up to " +
-            "+10% damage. <B>Warlord</B> hits harder but takes up to 10% more damage from creatures. <B>Hunter</B> gives " +
-            "up to +20% archery damage and +20% hit chance. <B>Archmage</B> gives up to +20% spell damage and 20% " +
-            "cheaper spells. <B>Assassin</B> gives up to +20% one-handed weapon damage, +20% poison damage and a 20% chance " +
-            "per hit to refill all of your weapon's poison charges.<BR><BR>" +
-            "<B>Sigils</B> are abilities: sigil stones drop from paragons, powerful creatures, bosses and event " +
-            "dungeon masters. Double-click a stone and target your talisman. Up to four sigils can be on at once " +
-            "(slots open at levels 1, 3, 6 and 9). One stone unlocks a sigil for good; it then levels as it triggers, all the " +
-            "way to level 15. A stone for a sigil you already have adds levels at once: faint +1, bright +2, radiant +3. " +
-            "Six identical stones fuse into a better one (<B>[fusesigils</B>).<BR><BR>" +
-            "<B>Talisman Codex:</B> characters from before classes may still have one. It only runs talismans of your class.<BR><BR>" +
-            "<B>[talisman</B> opens your codex or talisman. <B>[sigil 1</B> to <B>[sigil 4</B> use your usable sigils (good on " +
-            "Razor hotkeys). Talismans never work against players, and fighting a player makes them attune again."),
+            "Champion spawns work as on Publish 16: clear the waves around the altar to raise the champion; its killers can " +
+            "win <B>power scrolls</B> (110 to 120). Event dungeon masters also drop power scrolls, stat cap scrolls and the " +
+            "shard-only Ascendant 125 scroll."),
         new("Bosses and adventures",
-            "<B>Boss altars:</B> monsters in dungeons drop summoning crystals; offer enough at an altar to summon " +
-            "its boss.<BR><BR><B>Kill totems:</B> slay creatures near a totem and its boss appears after enough " +
-            "kills.<BR><BR><B>Dungeon adventures:</B> every 45 to 90 minutes a powerful boss appears in a random " +
-            "dungeon for an hour. Type <B>[rda</B> to find it. Top damage earns gold, boosts and a chance at a deed."),
+            "<B>Boss altars:</B> dungeon monsters drop summoning crystals; offer enough at an altar to summon its boss.<BR>" +
+            "<B>Kill totems:</B> slay creatures near a totem and its boss appears.<BR>" +
+            "<B>Dungeon adventures:</B> every 45 to 90 minutes a powerful boss appears in a random dungeon for an hour " +
+            "(<B>[rda</B>)."),
         new("Town invasions",
-            "Every 6 hours an army of orcs, undead, daemons or ratmen attacks a town in waves. Kill at least 5 " +
-            "invaders to earn gold and a boost when the town is saved. Type <B>[invasions</B> to see where."),
+            "Every 6 hours an army of orcs, undead, daemons or ratmen attacks a town in waves. Kill at least 5 invaders to " +
+            "earn gold and a boost when the town is saved (<B>[invasions</B>)."),
         new("Paragons and contracts",
-            "<B>Paragons</B> are golden, tougher versions of monsters with better loot; they appear in Felucca " +
-            "dungeons.<BR><BR><B>Monster contracts</B> drop rarely from monsters: slay the number of creatures " +
-            "on the contract, then double-click it to collect the gold."),
-        new("West Britain Bank",
-            "Kaelin's camp, the class mentors, Tobias the Guild Artisan and the Talisman Shrine stand outside the " +
-            "West Britain Bank. Buy supplies from the town's shops or the <B>[shop</B>. Skills don't gain inside the bank."),
-        new("Boosts",
-            "Boost scrolls drop from bosses, invasions and adventures: Skill Gain, Wealth, Bountiful Harvest, " +
-            "Pet XP, Animal Affinity, Craftsmanship and Plentiful Bounty. Double-click to start one. Timers keep " +
-            "running while you are offline and stack up to 4 hours. Type <B>[boosts</B> to see yours."),
-        new("Skills and gains",
-            "Skills gain 50% faster in dungeons and a little slower in houses; there is no gain inside the West " +
-            "Britain Bank. Rare <B>skill scrolls</B> (+1.0 to a skill) drop from tougher monsters."),
-        new("Pets",
-            "Pets level up from kills, up to level 30, growing stronger as they go (<B>[petlevel</B>). Deeds can " +
-            "bond a pet or add an extra follower slot (up to 6)."),
-        new("Achievements and titles",
-            "Kills, crafting, gathering and more count toward achievements with rewards. Type " +
-            "<B>[achievements</B> to see your progress and <B>[title</B> to wear a title you have earned."),
-        new("PvP, factions and murderers",
-            "Felucca is open PvP. <B>Factions</B> are active: join at a faction stronghold.<BR><BR>" +
-            "<B>UOR rules in PvP:</B> while you are fighting a player or a player's pet, skills above 100 (power scrolls) " +
-            "count as 100, stats count as a 225 total (stat cap scrolls do nothing), leveled pets fight at their " +
-            "unleveled strength, and talismans and sigils do nothing.<BR><BR>" +
-            "Murderers suffer timed stat and skill loss (<B>[statloss</B>). Victims can post bounties, and a " +
-            "murderer's carved head can be turned in to the guards. A beheaded murderer has 4 minutes to buy the " +
-            "head back.<BR><BR>House rules: up to 3 accounts per household, and only one character per household " +
-            "may fight other players at a time. Corpses can't be carved in Orc Cave or the Orc Fortress."),
-        new("Housing",
-            "Placing a house needs 1,200 skill points on your account and 24 hours played. Deeds add storage or " +
-            "make a house ageless. Norton the informant sells the location of houses about to collapse."),
+            "<B>Paragons</B> are golden, tougher monsters with better loot. <B>Monster contracts</B> drop rarely: slay the " +
+            "creatures on the contract, then double-click it to collect."),
+        new("Boosts and skill gains",
+            "Boost scrolls (Skill Gain, Wealth, Bountiful Harvest, Pet XP, Animal Affinity, Craftsmanship, Plentiful Bounty) " +
+            "drop from bosses, invasions, adventures and errands. Their timers run while you're offline and stack to 4 hours " +
+            "(<B>[boosts</B>).<BR><BR>" +
+            "Skills gain 50% faster in dungeons and a little slower in houses; there's no gain inside the West Britain Bank. " +
+            "Rare <B>skill scrolls</B> (+1.0) drop from tougher monsters."),
+        new("The world",
+            "The whole game is <B>Felucca</B>, in summer. Help's <I>stuck</I> option always keeps you in Felucca.<BR><BR>" +
+            "<B>Housing:</B> placing a house needs 1,200 skill points on your account and 24 hours played. Deeds add storage " +
+            "or make a house ageless. Norton the informant sells the location of houses about to collapse."),
+        new("PvP and murderers",
+            "Felucca is open PvP, with <B>factions</B>. While you fight a player or a player's pet, skills over 100 count as " +
+            "100, stats as a 225 total, leveled pets at their base strength, and talismans do nothing.<BR><BR>" +
+            "Murderers suffer timed stat and skill loss (<B>[statloss</B>). Victims can post bounties, and a murderer's " +
+            "head can be turned in to the guards."),
         new("Crafting",
-            "At 120 skill, crafters have a small chance to make a <B>legendary</B> weapon or armor piece. Swamp " +
-            "dragon barding can be crafted."),
+            "At 120 skill, crafters have a small chance to make a <B>legendary</B> weapon or armor piece. When you craft a " +
+            "potion, the menu makes the <B>best one you can</B> while you still gain skill. Swamp dragon barding can be crafted."),
         new("Fun and trade",
-            "Raffle stones, slot machines and the auction stone; <B>[mail</B> sends an item to a player's bank " +
-            "(100 gold postage); holiday gift boxes arrive at login during festivals."),
-        new("Razor Enhanced scripts",
-            "The shard's client comes with <B>Razor Enhanced</B> and a pack of scripts made for this shard, in " +
-            "<I>RazorEnhanced\\Scripts\\Shard</I>: healing and bandage loops, potions, recall home, targeting, " +
-            "weapon swap, trap pouches, skill trainers, lumberjacking, mining, fishing, sailing and more.<BR><BR>" +
-            "In Razor Enhanced open <B>Scripting</B>, click <B>Add</B>, pick a script and press Play. Put favorites " +
-            "on keys in the <B>Hot Keys</B> tab. Read <I>README.txt</I> in that folder for the full list. Please " +
-            "stay at your keyboard while a looping script runs."),
+            "Raffle stones, slot machines and the auction stone; <B>[mail</B> sends an item to a player's bank (100 gold " +
+            "postage); holiday gift boxes arrive at login during festivals; <B>[achievements</B> and <B>[title</B>."),
         new("Player commands",
-            "<B>[guide</B> this guide<BR><B>[tracker</B> show or hide the quest tracker<BR><B>[myskills</B> combat and profession skills<BR><B>[profession</B> your crafting profession<BR><B>[quest</B> your quest objective<BR><B>[classlook</B> switch between your class look and showing your gear<BR><B>[prologue</B> your starter quest objective<BR><B>[shop</B> the Shard Shop<BR><B>[organizeme</B> sort your backpack into bags<BR><B>[cmdbar</B> on-screen command buttons<BR>" +
-            "<B>[rifts</B> open event dungeon rifts<BR><B>[rda</B> current dungeon adventure boss<BR>" +
-            "<B>[invasions</B> current town invasion<BR><B>[boosts</B> your active boosts<BR>" +
-            "<B>[petlevel</B> a pet's level<BR><B>[achievements</B> your achievements<BR>" +
-            "<B>[title</B> choose a title<BR><B>[mail</B> send an item to a player's bank<BR>" +
-            "<B>[talisman</B> your talisman<BR><B>[sigil 1-4</B> use a talisman sigil<BR>" +
-            "<B>[fusesigils</B> fuse six identical sigils<BR>" +
-            "<B>[statloss</B> your murder penalty")
+            "<B>[hub</B> the Shard Hub · <B>[journey</B> your journey · <B>[guide</B> this guide · <B>[cmdbar</B> every " +
+            "command as buttons<BR><BR>" +
+            "<B>Story:</B> [quest · [tracker · [prologue · [errands · [trials<BR>" +
+            "<B>Character:</B> [myskills · [skilltracker · [profession · [classlook · [gear · [build · [organizeme · " +
+            "[talisman · [sigil 1-4 · [fusesigils<BR>" +
+            "<B>Companion:</B> [companion · [companionbar · [callcompanion · [petlevel<BR>" +
+            "<B>Assist and scripts:</B> [assist · [a &lt;key&gt; · [bandage · [scripts · [run name · [stopscript · [record · " +
+            "[stoprecord · [importscript<BR>" +
+            "<B>World:</B> [rifts · [rda · [invasions · [boosts · [shop · [mail · [achievements · [title · [statloss")
     };
 
     public static void Initialize()
@@ -167,7 +187,7 @@ public static class ShardGuide
             pm.SendMessage(0x8A5, "A Shard Guide book has been placed in your backpack. Double-click it any time.");
         }
 
-        pm.SendMessage(0x8A5, "Welcome! Type [guide to see this shard's features, and [rifts for open event dungeons.");
+        pm.SendMessage(0x8A5, "Welcome! The Shard Hub at the top of your screen opens everything; [guide explains it all.");
     }
 }
 

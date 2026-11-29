@@ -9,7 +9,7 @@ namespace Server.Custom.Classes;
 
 /// <summary>
 /// Shard custom: skill tracking. Tick "track" next to skills in [myskills and they show in a small tracker
-/// window ([tracker) that updates as you gain: value, cap, lock and what you've gained this session.
+/// window ([skilltracker) that updates as you gain: value, cap, lock and what you've gained this session.
 /// </summary>
 public class SkillTracker : GenericPersistence
 {
@@ -24,7 +24,7 @@ public class SkillTracker : GenericPersistence
     public static void Configure()
     {
         _persistence = new SkillTracker();
-        CommandSystem.Register("Tracker", AccessLevel.Player, e =>
+        CommandSystem.Register("SkillTracker", AccessLevel.Player, e =>
         {
             if (e.Mobile is PlayerMobile pm)
             {
@@ -179,7 +179,7 @@ public class SkillTracker : GenericPersistence
     }
 }
 
-/// <summary>Shard custom: the small skill tracker window ([tracker).</summary>
+/// <summary>Shard custom: the small skill tracker window ([skilltracker).</summary>
 public class SkillTrackerGump : DynamicGump
 {
     private readonly PlayerMobile _pm;

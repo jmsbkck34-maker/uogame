@@ -501,7 +501,7 @@ public class VirtueErrandsGump : DynamicGump
     {
         const int width = 520;
         var extra = _details >= 0 ? 110 : 0;
-        var height = 92 + VirtueErrands.All.Length * 40 + extra;
+        var height = 116 + VirtueErrands.All.Length * 40 + extra;
         var tier = VirtueErrands.TierFor(_pm);
 
         b.AddPage();
@@ -554,6 +554,9 @@ public class VirtueErrandsGump : DynamicGump
             y += 40;
         }
 
+        b.AddButton(width - 150, height - 30, 0xFAB, 0xFAD, 900);
+        b.AddHtml(width - 118, height - 29, 110, 20, "<BASEFONT COLOR=#AAAAAA>Classic virtues</BASEFONT>");
+
         if (_details >= 0)
         {
             var e = VirtueErrands.All[_details];
@@ -569,6 +572,12 @@ public class VirtueErrandsGump : DynamicGump
         var id = info.ButtonID;
         if (id == 0)
         {
+            return;
+        }
+
+        if (id == 900)
+        {
+            Server.Engines.Virtues.VirtueGump.OpenClassic(_pm);
             return;
         }
 
