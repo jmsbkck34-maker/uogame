@@ -82,12 +82,12 @@ The 27 models in "Monster Reskins.md": Orc, Ettin, Troll, Ogre, Lizardman, Ratma
 | 89 | giant-rat | 1355 | Giant Rat | animal | Fire; OrcCaves; PaintedCaves |
 | 90 | doppleganger | 1356 | Doppleganger | monster | Sanctuary |
 | 91 | changeling | 1357 | Changeling | animal | BlightedGrove; Sanctuary |
-| 92 | escortable-mage | 1358 | Escortable Mage | monster | TownsPeople; Vendors |
-| 93 | noble | 1359 | Noble | monster | OrcCaves |
+| 92 | ~~escortable-mage~~ | ~~1358~~ | ~~Escortable Mage~~ **skip: person (people list, later)** | - | TownsPeople; Vendors |
+| 93 | ~~noble~~ | ~~1359~~ | ~~Noble~~ **skip: person (people list, later)** | - | OrcCaves |
 | 94 | drake | 1360 | Drake | monster | Covetous; Destard; TerathanKeep |
 | 95 | snow-elemental | 1361 | Snow Elemental | monster | Ice |
-| 96 | seeker-of-adventure | 1362 | Seeker Of Adventure | monster | TownsPeople |
-| 97 | brigand | 1363 | Brigand | monster | Wrong |
+| 96 | ~~seeker-of-adventure~~ | ~~1362~~ | ~~Seeker Of Adventure~~ **skip: person (people list, later)** | - | TownsPeople |
+| 97 | ~~brigand~~ | ~~1363~~ | ~~Brigand~~ **skip: person (people list, later)** | - | Wrong |
 | 98 | wyvern | 1364 | Wyvern | monster | Destard |
 | 99 | ratman-mage | 1365 | Ratman Mage | monster | Ice; Sanctuary |
 | 100 | bull-frog | 1366 | Bull Frog | monster | BritainSewer |
@@ -122,7 +122,7 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | # | Folder | Body | Creature | Kind | Where it spawns |
 |---|---|---|---|---|---|
 | 121 | chiikkaha | 1387 | Chiikkaha | monster | Sanctuary |
-| 122 | savage | 1388 | Savage | monster | LostLands; Outdoors |
+| 122 | ~~savage~~ | ~~1388~~ | ~~Savage~~ **skip: person (people list, later)** | - | LostLands; Outdoors |
 | 123 | mummy | 1389 | Mummy | monster | Covetous; Deceit |
 | 124 | lava-lizard | 1390 | Lava Lizard | animal | Fire; TrinsicPassage |
 | 125 | ophidian-matriarch | 1391 | Ophidian Matriarch | monster | TerathanKeep |
@@ -151,14 +151,14 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 148 | terathan-matriarch | 1666 | Terathan Matriarch | monster | TerathanKeep |
 | 149 | lava-serpent | 1667 | Lava Serpent | monster | Fire |
 | 150 | stone-gargoyle | 1668 | Stone Gargoyle | monster | Hythloth |
-| 151 | cursed | 1669 | Cursed | monster | Khaldun |
+| 151 | ~~cursed~~ | ~~1669~~ | ~~Cursed~~ **skip: person (people list, later)** | - | Khaldun |
 | 152 | moug-guur | 1670 | Moug Guur | monster | Sanctuary |
 | 153 | blood-elemental | 1671 | Blood Elemental | monster | Shame |
 | 154 | nightmare | 1744 | Nightmare | monster | TerathanKeep |
 | 155 | thrasher | 1745 | Thrasher | animal | BlightedGrove |
 | 156 | coil | 1746 | Coil | monster | BlightedGrove |
 | 157 | lich-lord | 1747 | Lich Lord | monster | Deceit; Fire |
-| 158 | savage-rider | 1748 | Savage Rider | monster | LostLands; Outdoors |
+| 158 | ~~savage-rider~~ | ~~1748~~ | ~~Savage Rider~~ **skip: person (people list, later)** | - | LostLands; Outdoors |
 | 159 | gargoyle-enforcer | 1749 | Gargoyle Enforcer | monster | Sanctuary |
 | 160 | gargoyle-destroyer | 1750 | Gargoyle Destroyer | monster | Sanctuary |
 | 161 | tangle | 1751 | Tangle | monster | BlightedGrove |
@@ -168,7 +168,7 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 165 | crystal-lattice-seeker | 1755 | Crystal Lattice Seeker | monster | PrismOfLight |
 | 166 | saliva | 1756 | Saliva | monster | BlightedGrove |
 | 167 | skeletal-mage | 1757 | Skeletal Mage | monster | Fire; Khaldun |
-| 168 | savage-shaman | 1758 | Savage Shaman | monster | LostLands; Outdoors |
+| 168 | ~~savage-shaman~~ | ~~1758~~ | ~~Savage Shaman~~ **skip: person (people list, later)** | - | LostLands; Outdoors |
 | 169 | chaos-daemon | 1763 | Chaos Daemon | monster | PalaceOfParoxysmus |
 | 170 | moloch | 1764 | Moloch | monster | PalaceOfParoxysmus |
 | 171 | crystal-vortex | 1765 | Crystal Vortex | monster | PrismOfLight |
@@ -176,32 +176,32 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 173 | juka-lord | 1767 | Juka Lord | monster | Wrong |
 | 174 | juka-mage | 1768 | Juka Mage | monster | Wrong |
 | 175 | elder-gazer | 1769 | Elder Gazer | monster | Covetous; Hythloth; Shame |
-| 176 | protector | 1770 | Protector | monster | PrismOfLight |
+| 176 | ~~protector~~ | ~~1770~~ | ~~Protector~~ **skip: person (people list, later)** | - | PrismOfLight |
 | 177 | frost-ooze | 1771 | Frost Ooze | monster | Ice |
 | 178 | frost-spider | 1772 | Frost Spider | monster | Ice |
 | 179 | shadow-wisp | 1773 | Shadow Wisp | monster | PrismOfLight |
 | 180 | red-solen-infiltrator-warrior | 1774 | Red Solen Infiltrator Warrior | monster | SolenHive |
-| 181 | hire-bard | 1775 | Hire Bard | monster | TownsPeople |
-| 182 | hire-bard-archer | 1776 | Hire Bard Archer | monster | TownsPeople |
-| 183 | hire-beggar | 1777 | Hire Beggar | monster | TownsPeople |
-| 184 | hire-fighter | 1778 | Hire Fighter | monster | TownsPeople |
-| 185 | hire-mage | 1779 | Hire Mage | monster | TownsPeople |
-| 186 | hire-ranger | 1780 | Hire Ranger | monster | TownsPeople |
-| 187 | hire-ranger-archer | 1781 | Hire Ranger Archer | monster | TownsPeople |
-| 188 | hire-sailor | 1782 | Hire Sailor | monster | TownsPeople |
-| 189 | hire-thief | 1783 | Hire Thief | monster | TownsPeople |
-| 190 | hire-paladin | 1784 | Hire Paladin | monster | TownsPeople |
+| 181 | ~~hire-bard~~ | ~~1775~~ | ~~Hire Bard~~ **skip: person (people list, later)** | - | TownsPeople |
+| 182 | ~~hire-bard-archer~~ | ~~1776~~ | ~~Hire Bard Archer~~ **skip: person (people list, later)** | - | TownsPeople |
+| 183 | ~~hire-beggar~~ | ~~1777~~ | ~~Hire Beggar~~ **skip: person (people list, later)** | - | TownsPeople |
+| 184 | ~~hire-fighter~~ | ~~1778~~ | ~~Hire Fighter~~ **skip: person (people list, later)** | - | TownsPeople |
+| 185 | ~~hire-mage~~ | ~~1779~~ | ~~Hire Mage~~ **skip: person (people list, later)** | - | TownsPeople |
+| 186 | ~~hire-ranger~~ | ~~1780~~ | ~~Hire Ranger~~ **skip: person (people list, later)** | - | TownsPeople |
+| 187 | ~~hire-ranger-archer~~ | ~~1781~~ | ~~Hire Ranger Archer~~ **skip: person (people list, later)** | - | TownsPeople |
+| 188 | ~~hire-sailor~~ | ~~1782~~ | ~~Hire Sailor~~ **skip: person (people list, later)** | - | TownsPeople |
+| 189 | ~~hire-thief~~ | ~~1783~~ | ~~Hire Thief~~ **skip: person (people list, later)** | - | TownsPeople |
+| 190 | ~~hire-paladin~~ | ~~1784~~ | ~~Hire Paladin~~ **skip: person (people list, later)** | - | TownsPeople |
 | 191 | golem | 1785 | Golem | monster | Wrong |
 | 192 | abscess | 1786 | Abscess | animal | BlightedGrove |
 | 193 | hydra | 1787 | Hydra | animal | BlightedGrove |
 | 194 | fire-gargoyle | 1788 | Fire Gargoyle | monster | Hythloth |
 | 195 | beetle | 1789 | Beetle | monster | SolenHive |
-| 196 | order-guard | 1790 | Order Guard | monster | TownsPeople; Vendors |
-| 197 | golem-controller | 1791 | Golem Controller | monster | Wrong |
+| 196 | ~~order-guard~~ | ~~1790~~ | ~~Order Guard~~ **skip: person (people list, later)** | - | TownsPeople; Vendors |
+| 197 | ~~golem-controller~~ | ~~1791~~ | ~~Golem Controller~~ **skip: person (people list, later)** | - | Wrong |
 | 198 | insane-dryad | 1792 | Insane Dryad | animal | BlightedGrove |
 | 199 | spectral-armour | 1793 | Spectral Armour | monster | Khaldun |
-| 200 | khaldun-zealot | 1794 | Khaldun Zealot | monster | Khaldun |
-| 201 | khaldun-summoner | 1795 | Khaldun Summoner | monster | Khaldun |
+| 200 | ~~khaldun-zealot~~ | ~~1794~~ | ~~Khaldun Zealot~~ **skip: person (people list, later)** | - | Khaldun |
+| 201 | ~~khaldun-summoner~~ | ~~1795~~ | ~~Khaldun Summoner~~ **skip: person (people list, later)** | - | Khaldun |
 | 202 | troglodyte | 1796 | Troglodyte | animal | PaintedCaves |
 | 203 | grobu | 1797 | Grobu | animal | PaintedCaves |
 | 204 | lurg | 1798 | Lurg | animal | PaintedCaves |
@@ -218,26 +218,26 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 215 | ferret | 1809 | Ferret | animal | PrismOfLight |
 | 216 | crystal-sea-serpent | 1810 | Crystal Sea Serpent | monster | PrismOfLight |
 | 217 | black-solen-queen | 1811 | Black Solen Queen | monster | SolenHive |
-| 218 | chaos-guard | 1812 | Chaos Guard | monster | TownsPeople |
+| 218 | ~~chaos-guard~~ | ~~1812~~ | ~~Chaos Guard~~ **skip: person (people list, later)** | - | TownsPeople |
 | 219 | ancient-wyrm | 1813 | Ancient Wyrm | monster | Destard |
 | 220 | white-wyrm | 1814 | White Wyrm | monster | Ice |
 | 221 | harrower-tentacles | 1815 | Harrower Tentacles | monster | Khaldun |
-| 222 | tavara-sewel | 1816 | Tavara Sewel | monster | Khaldun |
-| 223 | grimmoch-drummel | 1817 | Grimmoch Drummel | monster | Khaldun |
-| 224 | lysander-gathenwale | 1818 | Lysander Gathenwale | monster | Khaldun |
-| 225 | morg-bergen | 1819 | Morg Bergen | monster | Khaldun |
-| 226 | alelle | 1820 | Alelle | monster | TownsPeople |
-| 227 | daelas | 1821 | Daelas | monster | TownsPeople |
-| 228 | olaeni | 1822 | Olaeni | monster | TownsPeople |
-| 229 | bolaevin | 1823 | Bolaevin | monster | TownsPeople |
-| 230 | aluniol | 1824 | Aluniol | monster | TownsPeople |
-| 231 | rebinil | 1825 | Rebinil | monster | TownsPeople |
-| 232 | tyeelor | 1826 | Tyeelor | monster | TownsPeople |
-| 233 | merchant | 1827 | Merchant | monster | Vendors |
-| 234 | peasant | 1828 | Peasant | monster | Vendors |
-| 235 | artist | 1829 | Artist | monster | Vendors |
-| 236 | bride-groom | 1830 | Bride Groom | monster | Vendors |
-| 237 | harbor-master | 1831 | Harbor Master | monster | Vendors |
+| 222 | ~~tavara-sewel~~ | ~~1816~~ | ~~Tavara Sewel~~ **skip: person (people list, later)** | - | Khaldun |
+| 223 | ~~grimmoch-drummel~~ | ~~1817~~ | ~~Grimmoch Drummel~~ **skip: person (people list, later)** | - | Khaldun |
+| 224 | ~~lysander-gathenwale~~ | ~~1818~~ | ~~Lysander Gathenwale~~ **skip: person (people list, later)** | - | Khaldun |
+| 225 | ~~morg-bergen~~ | ~~1819~~ | ~~Morg Bergen~~ **skip: person (people list, later)** | - | Khaldun |
+| 226 | ~~alelle~~ | ~~1820~~ | ~~Alelle~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 227 | ~~daelas~~ | ~~1821~~ | ~~Daelas~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 228 | ~~olaeni~~ | ~~1822~~ | ~~Olaeni~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 229 | ~~bolaevin~~ | ~~1823~~ | ~~Bolaevin~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 230 | ~~aluniol~~ | ~~1824~~ | ~~Aluniol~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 231 | ~~rebinil~~ | ~~1825~~ | ~~Rebinil~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 232 | ~~tyeelor~~ | ~~1826~~ | ~~Tyeelor~~ **skip: town NPC (people, later)** | - | TownsPeople |
+| 233 | ~~merchant~~ | ~~1827~~ | ~~Merchant~~ **skip: person (people list, later)** | - | Vendors |
+| 234 | ~~peasant~~ | ~~1828~~ | ~~Peasant~~ **skip: person (people list, later)** | - | Vendors |
+| 235 | ~~artist~~ | ~~1829~~ | ~~Artist~~ **skip: person (people list, later)** | - | Vendors |
+| 236 | ~~bride-groom~~ | ~~1830~~ | ~~Bride Groom~~ **skip: person (people list, later)** | - | Vendors |
+| 237 | ~~harbor-master~~ | ~~1831~~ | ~~Harbor Master~~ **skip: person (people list, later)** | - | Vendors |
 
 ## Notes
 
