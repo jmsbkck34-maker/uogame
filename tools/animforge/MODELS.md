@@ -249,3 +249,12 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1764 | moloch | monster | Winged daemon rig |
 | 1800 | crystal-daemon | monster | Winged daemon rig |
 | 1804 | ice-fiend | monster | Winged daemon rig |
+| 1385 | terathan-drone | monster | Articulated spider rig |
+| 1386 | terathan-warrior | monster | Articulated spider rig |
+| 1662 | terathan-avenger | monster | Articulated spider rig |
+| 1666 | terathan-matriarch | monster | Articulated spider rig |
+| 1372 | black-solen-worker | monster | Articulated ant rig |
+| 1653 | black-solen-warrior | monster | Articulated ant rig |
+| 1774 | red-solen-infiltrator-warrior | monster | Articulated ant rig |
+| 1801 | red-solen-infiltrator-queen | monster | Articulated ant rig |
+| 1811 | black-solen-queen | monster | Articulated ant rig |

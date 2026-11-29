@@ -1,0 +1,9 @@
+{
+  "name": "Black Solen Worker",
+  "body": 1372,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

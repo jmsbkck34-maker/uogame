@@ -1,0 +1,9 @@
+{
+  "name": "Terathan Warrior",
+  "body": 1386,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
