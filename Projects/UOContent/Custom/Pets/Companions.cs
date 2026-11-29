@@ -202,6 +202,7 @@ public class Companions : GenericPersistence
         Apply(c, d.Level); // undo the taming skill scaling
         pm.SendMessage(0x3F, $"{c.Name} is your companion now. It bonds with you when it reaches level 2.");
         Open(pm, c);
+        CompanionBar.Open(pm, true);
     }
 
     /// <summary>Called by ShardDeathEvents for every creature that dies.</summary>
@@ -699,6 +700,8 @@ public class CompanionGump : DynamicGump
         b.AddTextEntryLimited(14, y, 190, 20, 0x35, 0, _pet.Name ?? "", 16);
         b.AddButton(width - 80, 12, 0xFA8, 0xFAA, 3);
         b.AddHtml(width - 48, 13, 40, 20, "<BASEFONT COLOR=#FFFFFF>Call</BASEFONT>");
+        b.AddButton(width - 150, 12, 0xFA8, 0xFAA, 4);
+        b.AddHtml(width - 118, 13, 40, 20, "<BASEFONT COLOR=#FFFFFF>Bar</BASEFONT>");
         b.AddButton(208, y, 0xFAB, 0xFAD, 2);
         b.AddHtml(240, y + 1, 50, 20, "<BASEFONT COLOR=#AAAAAA>Rename</BASEFONT>");
         y += 24;
@@ -713,10 +716,10 @@ public class CompanionGump : DynamicGump
         var need = Companions.ExperienceToNext(level);
         var xp = Companions.ExperienceOf(_pet);
         var fill = level >= Companions.MaxLevel ? 1.0 : Math.Clamp(xp / (double)need, 0, 1);
-        b.AddImageTiled(14, y + 4, width - 28, 8, 0x2440);
+        b.AddImageTiled(14, y + 4, width - 28, 8, 0x805);
         if (fill > 0)
         {
-            b.AddImageTiled(14, y + 4, Math.Max(1, (int)((width - 28) * fill)), 8, 0x2442);
+            b.AddImageTiled(14, y + 4, Math.Max(1, (int)((width - 28) * fill)), 8, 0x806);
         }
 
         y += 14;
@@ -781,6 +784,10 @@ public class CompanionGump : DynamicGump
         else if (id == 3)
         {
             Companions.Call(_pm, false);
+        }
+        else if (id == 4)
+        {
+            CompanionBar.Open(_pm, true);
         }
         else if (id >= 10 && id < 10 + _list.Count)
         {
