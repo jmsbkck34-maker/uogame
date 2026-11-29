@@ -46,6 +46,10 @@ namespace Server.SkillHandlers
                 {
                     from.SendLocalizedMessage(500329); // That's not an animal!
                 }
+                else if (Server.Custom.Pets.Companions.IsCompanion(c))
+                {
+                    AnimalLoreGump.DisplayTo(from, c); // shard: anyone can lore a companion
+                }
                 else if (!c.Controlled && from.Skills.AnimalLore.Value < 100.0)
                 {
                     // At your skill level, you can only lore tamed creatures.

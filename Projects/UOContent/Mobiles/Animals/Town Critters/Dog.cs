@@ -29,6 +29,8 @@ namespace Server.Mobiles
             SetSkill(SkillName.Tactics, 19.2, 31.0);
             SetSkill(SkillName.Wrestling, 19.2, 31.0);
 
+            Server.Custom.Pets.Companions.ApplyStartStats(this); // shard: companion
+
             Fame = 0;
             Karma = 300;
 
@@ -36,7 +38,7 @@ namespace Server.Mobiles
 
             Tamable = true;
             ControlSlots = 1;
-            MinTameSkill = -15.3;
+            MinTameSkill = 0.0; // shard: companion
         }
 
         public override string CorpseName => "a dog corpse";
