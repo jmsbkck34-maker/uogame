@@ -8,8 +8,8 @@ Without --uo, pieces that aren't ours yet are left out (you see gaps). With --uo
 own UO install, dimmed, so you can see your new pieces next to the old ones. That picture is for you only:
 never commit or share it (it contains official art).
 
-Run `shardpack.py build` first so the pack has your latest pieces. Hills are drawn flat (a quick preview,
-not the game's renderer), so mountains show gaps between tiles.
+Run `shardpack.py build` first so the pack has your latest pieces. Terrain follows map vertex heights.
+The preview uses land art and approximates the game's slope rendering.
 """
 import argparse
 import os
@@ -169,6 +169,41 @@ def decoration(x0, y0, size):
     return out
 
 
+def slope_land(img, east, south, far):
+    # Split the diamond across its horizontal diagonal. The four heights
+    # are offsets from the tile's near vertex, measured in screen pixels.
+    left, right = 22 + south, 22 + east
+    bottom = 44 + far
+    top_y = min(0, left, right, bottom)
+    end_y = max(0, left, right, bottom)
+    tile = Image.new("RGBA", (44, end_y - top_y))
+    src = img.load()
+    dest = tile.load()
+    for x in range(44):
+        u = (x + 0.5) / 44
+        middle = left + (right - left) * u
+        if u < 0.5:
+            top = left * (1 - 2 * u)
+            base = left + (bottom - left) * 2 * u
+        else:
+            top = right * (2 * u - 1)
+            base = bottom + (right - bottom) * (2 * u - 1)
+        inset = abs(u - 0.5) * 44
+        first = 21 - min(x, 43 - x)
+        last = 43 - first
+        for y in range(top_y, end_y):
+            # Resolve pixel centers on a shared edge consistently.
+            center = y + 0.500001
+            if top <= center < middle:
+                v = inset + (22 - inset) * (center - top) / (middle - top)
+            elif middle <= center < base:
+                v = 22 + (22 - inset) * (center - middle) / (base - middle)
+            else:
+                continue
+            dest[x, y - top_y] = src[x, min(last, max(first, int(v)))]
+    return tile, top_y
+
+
 def render(world, art, x0, y0, size, out):
     W, H = size * 44 + 88, size * 44 + 300
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -189,6 +224,11 @@ def render(world, art, x0, y0, size, out):
             for sz, sid in stat.get((x, y), []):
                 items.append((x + y, sz, 1, x, y, 0x4000 + sid, sz))
     items.sort()
+
+    @lru_cache(maxsize=512)
+    def terrain(index, east, south, far):
+        return slope_land(art.get(index)[0], east, south, far)
+
     ours = theirs = 0
     for _, _, _, x, y, index, z in items:
         img, mine = art.get(index)
@@ -199,7 +239,14 @@ def render(world, art, x0, y0, size, out):
         sx = (x - x0 - (y - y0)) * 22 + ox
         sy = (x - x0 + y - y0) * 22 - z * 4 + oy
         if index < 0x4000:
-            canvas.alpha_composite(img, (sx - 22, sy))
+            east = min(x + 1, 7167)
+            south = min(y + 1, 4095)
+            offsets = tuple(
+                (z - world.land(vx, vy)[1]) * 4
+                for vx, vy in ((east, y), (x, south), (east, south))
+            )
+            img, offset = terrain(index, *offsets)
+            canvas.alpha_composite(img, (sx - 22, sy + offset))
         else:
             px, py = sx - img.width // 2, sy + 44 - img.height
             if px >= 0 and py >= 0 and px + img.width <= W and py + img.height <= H:
