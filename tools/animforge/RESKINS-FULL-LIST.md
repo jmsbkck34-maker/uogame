@@ -56,7 +56,7 @@ The 27 models in "Monster Reskins.md": Orc, Ettin, Troll, Ogre, Lizardman, Ratma
 | 63 | scorpion | 1328 | Scorpion | monster | Shame |
 | 64 | acid-elemental | 1329 | Acid Elemental | monster | Despise; PalaceOfParoxysmus; Shame |
 | 65 | sewer-rat | 1330 | Sewer Rat | animal | BritainSewer |
-| 66 | ridable-llama | 1331 | Ridable Llama | animal | LostLands |
+| 66 | ridable-llama | 1331 | Ridable Llama and Llama | animal | LostLands; Outdoors |
 | 67 | gorilla | 1332 | Gorilla | monster | LostLands; Outdoors |
 | 68 | white-wolf | 1333 | White Wolf | monster | LostLands; Outdoors |
 | 69 | polar-bear | 1334 | Polar Bear | animal | LostLands; Outdoors |
@@ -76,7 +76,7 @@ The 27 models in "Monster Reskins.md": Orc, Ettin, Troll, Ogre, Lizardman, Ratma
 | 83 | lich | 1348 | Lich | monster | Covetous; Deceit; Fire |
 | 84 | forest-ostard | 1350 | Forest Ostard | animal | LostLands |
 | 85 | ice-serpent | 1351 | Ice Serpent | monster | Ice |
-| 86 | llama | 1352 | Llama | animal | LostLands; Outdoors |
+| 86 | llama | 1352 | Llama (skip, shares ridable-llama body 1331) | animal | LostLands; Outdoors |
 | 87 | hell-hound | 1353 | Hell Hound | monster | Fire; Hythloth |
 | 88 | poison-elemental | 1354 | Poison Elemental | monster | Deceit; PalaceOfParoxysmus; Shame |
 | 89 | giant-rat | 1355 | Giant Rat | animal | Fire; OrcCaves; PaintedCaves |

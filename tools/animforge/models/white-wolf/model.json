@@ -1,0 +1,9 @@
+{
+  "name": "White Wolf",
+  "body": 1333,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
