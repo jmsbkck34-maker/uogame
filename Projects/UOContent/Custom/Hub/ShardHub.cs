@@ -23,7 +23,7 @@ public static class ShardHub
     {
         new("Guide", "Guide", "The shard guide: every feature explained"),
         new("Journey", null, "Your story, Virtues and Class Trials"),
-        new("Companion", "Companion", "Your cat or dog companion"),
+        new("Companion", "CompanionBar", "Your companions' nameplates: summon and give orders"),
         new("Hero", "Hero", "Your hero companion"),
         new("Skills", "MySkills", "Your skills"),
         new("Gear", "Gear", "Gear condition"),

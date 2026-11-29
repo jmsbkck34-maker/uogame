@@ -93,6 +93,7 @@ public partial class HeroCompanion : BaseCreature
             Utility.AssignRandomFacialHair(this, HairHue);
         }
 
+        PickLook();
         SetDamageType(ResistanceType.Physical, 100);
         Tamable = false;
         ControlSlots = 1;
@@ -105,6 +106,28 @@ public partial class HeroCompanion : BaseCreature
         {
             _byOwner[owner] = this;
         }
+    }
+
+    // The shard's townsfolk models that suit each role (warriors, healers, mages, rangers).
+    private static int[] LookPool(HeroRole r) => r switch
+    {
+        HeroRole.Fighter => new[] { 1184, 1185, 1186, 1106, 1107, 1108 },
+        HeroRole.Healer => new[] { 1127, 1128, 1129 },
+        HeroRole.Mage => new[] { 1079, 1080, 1081 },
+        _ => new[] { 1175, 1176, 1177 }
+    };
+
+    /// <summary>A drawn model for the role (gear still counts, but a drawn model doesn't show it).</summary>
+    private void PickLook()
+    {
+        var built = Array.FindAll(LookPool(_role), b => new Body(b).Type != BodyType.Empty);
+        if (built.Length == 0)
+        {
+            return; // models not installed: keep the plain human look
+        }
+
+        Body = built[Utility.Random(built.Length)];
+        Hue = 0; // a hue would tint the whole drawn model
     }
 
     public static string RoleTitle(HeroRole r) => r switch
@@ -804,6 +827,12 @@ public partial class HeroCompanion : BaseCreature
     [AfterDeserialization]
     private void AfterDeserialization()
     {
+        // Heroes made before the new models: give them one.
+        if (Body == 0x190 || Body == 0x191)
+        {
+            PickLook();
+        }
+
         // A horse from before the restart: let it go (a new one comes when you ride).
         if (Mount is BaseMount old)
         {
