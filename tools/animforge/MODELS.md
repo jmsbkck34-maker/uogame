@@ -284,3 +284,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1756 | saliva | monster | harpy |
 | 1746 | coil | monster | silver-serpent |
 | 1807 | jwilson | monster | slime |
+| 1766 | ant-lion | monster | Original articulated rig |
+| 1785 | golem | monster | Original articulated rig |
+| 1787 | hydra | animal | Original articulated rig |
+| 1789 | beetle | monster | Original articulated rig |
+| 1792 | insane-dryad | animal | Original articulated rig |

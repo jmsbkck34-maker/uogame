@@ -1,0 +1,9 @@
+{
+  "name": "Ant Lion",
+  "body": 1766,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
