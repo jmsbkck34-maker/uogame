@@ -1,0 +1,9 @@
+{
+  "name": "Lich Lord",
+  "body": 1747,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
