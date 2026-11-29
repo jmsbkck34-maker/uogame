@@ -12,8 +12,8 @@ The list with every art ID: `BUILDINGS-LIST.md` (rounds 5-8). Progress: `worldar
 | 5 | **Building shells:** floors (ground and object), stairs, banisters, walls, roofs, chimneys | 1,522 |
 | 6 | **Openings and furniture:** doors (open and closed), windows, fences, gates, tables, chairs, beds, chests, shelves, counters, lights and fires (every animation frame) | 893 |
 | 7 | **Details:** decor (rugs, banners, signs, statues, books), small items (tableware, food, gems, cloth), ships and docks, dungeon dressing (bones, webs, coffins, cages) | 1,430 |
-| 8 | **Everything else:** rarer pieces, mostly one-offs | 1,315 |
-| | **Total** | **5,160** |
+| 8 | **Everything else:** rarer pieces, mostly one-offs | 1,295 |
+| | **Total** | **5,140** |
 
 Counted from the real map: building pieces placed in the map itself, plus everything placed by the
 decoration files (doors, signs, bookcases, furniture). Floors are ~133,000 map cells; walls and roofs

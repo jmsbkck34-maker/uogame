@@ -555,11 +555,13 @@ Animated pieces (fires, braziers, lamps, wheels) list every frame: draw each one
 | bone legs | object | 1 | 1 | 0x1457 |
 | corpser frame | object | 1 | 1 | 0x20D2 |
 
-## Round 8: 1315 pieces (everything else (rarer pieces))
+## Round 8: 1295 pieces (everything else (rarer pieces))
+
+This round excludes 20 entries with no visible pixels, including the DarkSource light marker.
 
 | Group | Type | Pieces | Times on the map | Art IDs |
 |---|---|---|---|---|
-| (unnamed) | object | 60 | 11,831 | 0x0AD2-0x0AD8, 0x0ADA-0x0AE3, 0x0AE5-0x0AF8, 0x0AFA, 0x229D, 0x2F53-0x2F55, 0x31B0, 0x31B2-0x31BD, 0x31BF-0x31C0, 0x3609, 0x3B41, 0x3EEA |
+| (unnamed) | object | 41 | - | 0x0AD2-0x0AD8, 0x0ADA-0x0AE3, 0x0AE5-0x0AF8, 0x0AFA, 0x229D, 0x3609, 0x3EEA |
 | rub | object | 7 | 161 | 0x0F13-0x0F14, 0x0F1A, 0x0F1C-0x0F1D, 0x0F2A-0x0F2B |
 | carrots | object | 1 | 80 | 0x0C76 |
 | portrait | object | 6 | 80 | 0x0E9F, 0x0EA5-0x0EA8, 0x0EE7 |
@@ -939,7 +941,6 @@ Animated pieces (fires, braziers, lamps, wheels) list every frame: draw each one
 | reaper | object | 1 | 1 | 0x20FA |
 | scorp | object | 1 | 1 | 0x10E7 |
 | helmet | object | 1 | 1 | 0x140B |
-| dark source | object | 1 | 1 | 0x1646 |
 | bronze shield | object | 1 | 1 | 0x1B72 |
 | order shield | object | 1 | 1 | 0x1BC5 |
 | incense_south | object | 4 | 1 | 0x9EDB-0x9EDE |
