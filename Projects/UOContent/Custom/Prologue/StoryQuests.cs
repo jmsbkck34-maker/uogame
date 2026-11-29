@@ -176,6 +176,19 @@ public class StoryQuests : GenericPersistence
     }
 
     public static bool Enabled => ServerConfiguration.GetSetting("shard.story.enabled", true);
+
+    /// <summary>Class skill average needed to start each act and to call its boss (shard.story.actNSkillAverage).</summary>
+    public static double RequiredAverage(int act) =>
+        ServerConfiguration.GetSetting($"shard.story.act{act + 1}SkillAverage", act switch { 0 => 50.0, 1 => 75.0, _ => 85.0 });
+
+    private static bool MeetsSkill(PlayerMobile pm, int act, out string why)
+    {
+        var need = RequiredAverage(act);
+        var have = ShardClasses.ClassSkillAverage(pm);
+        why = $"{Acts[act].Title} needs your class skills to average {need:0} (yours: {have:0.0}). " +
+              $"Your class skills: {string.Join(", ", ShardClasses.ClassSkills(pm).ConvertAll(ShardClasses.SkillLabel))}.";
+        return have >= need || pm.AccessLevel > AccessLevel.Player;
+    }
     private static int AmbushChance => ServerConfiguration.GetSetting("shard.story.ambushChancePercent", 35);
 
     public static void Configure()
@@ -188,7 +201,10 @@ public class StoryQuests : GenericPersistence
             {
                 pm.SendMessage(0x8A5, StarterQuest.StepOf(pm) != PrologueStep.Done
                     ? $"The Stranger's Echo: {StarterQuest.Objective(pm)}"
-                    : HasActive(pm) ? $"{CurrentAct(pm).Title}: {Objective(pm)}" : "You've finished every story quest. Well done, Shardwalker.");
+                    : HasActive(pm)
+                        ? $"{CurrentAct(pm).Title}: {Objective(pm)} (Class skill average {ShardClasses.ClassSkillAverage(pm):0.0}, " +
+                          $"this act needs {RequiredAverage(Get(pm).Act):0}.)"
+                        : "You've finished every story quest. Well done, Shardwalker.");
             }
         });
 
@@ -307,6 +323,12 @@ public class StoryQuests : GenericPersistence
         switch (step.Kind)
         {
             case StoryStepKind.Briefing:
+                if (!MeetsSkill(pm, s.Act, out var why))
+                {
+                    return "You must grow stronger, Shardwalker. What waits in this act would end you as you are now. " +
+                           $"Train, and come back to me when you're ready.<BR><BR><I>{why}</I>";
+                }
+
                 button = $"Begin {Acts[s.Act].Title}";
                 return step.Kaelin;
             case StoryStepKind.DungeonBoss when step.Pieces == null && FindKey(pm) == null:
@@ -331,6 +353,13 @@ public class StoryQuests : GenericPersistence
         switch (step.Kind)
         {
             case StoryStepKind.Briefing:
+                if (!MeetsSkill(pm, s.Act, out var why))
+                {
+                    kaelin.SayTo(pm, "You must grow stronger, Shardwalker. Come back when you're ready.");
+                    pm.SendMessage(0x22, why);
+                    return;
+                }
+
                 kaelin.SayTo(pm, "Go carefully, Shardwalker.");
                 Advance(pm);
                 break;
@@ -411,6 +440,12 @@ public class StoryQuests : GenericPersistence
         if (!pm.Region.IsPartOf(step.Region))
         {
             pm.SendMessage(0x22, $"Nothing answers here. Use it inside {step.Region}.");
+            return;
+        }
+
+        if (!MeetsSkill(pm, s.Act, out var why))
+        {
+            pm.SendMessage(0x22, $"{key.Name} stays cold in your hand. {why}");
             return;
         }
 

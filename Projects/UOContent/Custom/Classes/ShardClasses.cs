@@ -213,6 +213,65 @@ public static class ShardClasses
         pm.PlaySound(0x1F7);
     }
 
+    private const string ClassSkillFlag = "classskill:";
+
+    /// <summary>
+    /// The skills this player picked for their class. Players who chose before this was recorded: their seven
+    /// highest non-trade skills (what they've actually trained).
+    /// </summary>
+    public static List<SkillName> ClassSkills(PlayerMobile pm)
+    {
+        var list = new List<SkillName>();
+        foreach (var flag in ShardData.PeekFlagsWithPrefix(pm, ClassSkillFlag))
+        {
+            if (Enum.TryParse<SkillName>(flag[ClassSkillFlag.Length..], out var s) && !list.Contains(s))
+            {
+                list.Add(s);
+            }
+        }
+
+        if (list.Count > 0)
+        {
+            return list;
+        }
+
+        var all = new List<Skill>();
+        for (var i = 0; i < pm.Skills.Length; i++)
+        {
+            var sk = pm.Skills[i];
+            if (sk != null && !Trades.IsTrade(sk.SkillName) && InEra(sk.SkillName))
+            {
+                all.Add(sk);
+            }
+        }
+
+        all.Sort((a, b) => b.BaseFixedPoint.CompareTo(a.BaseFixedPoint));
+        for (var i = 0; i < Math.Min(7, all.Count); i++)
+        {
+            list.Add(all[i].SkillName);
+        }
+
+        return list;
+    }
+
+    /// <summary>Average of the player's class skills (base values, so gear and buffs don't count).</summary>
+    public static double ClassSkillAverage(PlayerMobile pm)
+    {
+        var skills = ClassSkills(pm);
+        if (skills.Count == 0)
+        {
+            return 0;
+        }
+
+        var sum = 0.0;
+        foreach (var s in skills)
+        {
+            sum += pm.Skills[s].Base;
+        }
+
+        return sum / skills.Count;
+    }
+
     /// <summary>The suggested skills for each class, in the order shown.</summary>
     public static SkillName[] Suggested(TalismanKind kind) => kind switch
     {
@@ -421,6 +480,10 @@ public static class ShardClasses
         }
 
         SetClassFlag(pm, kind);
+        foreach (var name in skills)
+        {
+            ShardData.SetFlag(pm, ClassSkillFlag + name); // remembered for the story's skill checks
+        }
 
         foreach (var borrowed in Prologue.TrialTalisman.FindAll(pm))
         {
