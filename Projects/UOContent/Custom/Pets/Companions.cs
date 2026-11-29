@@ -103,6 +103,9 @@ public class Companions : GenericPersistence
 
     public static bool IsCompanion(BaseCreature c) => c is Cat or Dog;
 
+    /// <summary>Seconds per step while following you: running pace, a horse's pace when you ride.</summary>
+    public static double FollowSpeed(BaseCreature c) => c.ControlMaster is { Mounted: true } ? 0.05 : 0.1;
+
     public static void ApplyStartStats(BaseCreature c)
     {
         Apply(c, 1);
@@ -542,11 +545,16 @@ public class Companions : GenericPersistence
         {
             _pendingCall.Remove(pm);
             Call(pm, true);
+            HeroCompanion.Call(pm, true);
         });
     }
 
     [ModernUO.CodeGeneratedEvents.OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
-    public static void OnLogin(PlayerMobile pm) => Timer.DelayCall(TimeSpan.FromSeconds(2), () => Call(pm, true));
+    public static void OnLogin(PlayerMobile pm) => Timer.DelayCall(TimeSpan.FromSeconds(2), () =>
+    {
+        Call(pm, true);
+        HeroCompanion.Call(pm, true);
+    });
 
     /// <summary>Bring the companion to its owner. Auto calls skip one told to Stay, or one already close by.</summary>
     public static void Call(PlayerMobile pm, bool auto)

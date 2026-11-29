@@ -35,6 +35,8 @@ public class ShardCommandBar : DynamicGump
         new("Play", "My companion", "Companion", AccessLevel.Player),
         new("Play", "Call companion", "CallCompanion", AccessLevel.Player),
         new("Play", "Companion bar", "CompanionBar", AccessLevel.Player),
+        new("Play", "Hero companion", "Hero", AccessLevel.Player),
+        new("Play", "Call hero", "CallHero", AccessLevel.Player),
         new("Adventure", "Your journey", "Journey", AccessLevel.Player),
         new("Adventure", "Virtue errands", "Errands", AccessLevel.Player),
         new("Adventure", "Class trials", "Trials", AccessLevel.Player),

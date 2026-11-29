@@ -90,7 +90,12 @@ public static class ShardGuide
             "usual pet commands work.<BR><BR>" +
             "<B>Healing:</B> bandages use your Healing or Veterinary, whichever is better; companions heal slowly at rest; " +
             "drop their favourite food on them (meat, or fish for cats) to heal a quarter, every 30 seconds.<BR><BR>" +
-            "<B>[companion</B>, <B>[companionbar</B>, <B>[callcompanion</B>."),
+            "<B>[companion</B>, <B>[companionbar</B>, <B>[callcompanion</B>.<BR><BR>" +
+            "<B>Hero companion:</B> once the prologue is done, Kaelin sends a sworn warden of the Lycaeum with you. Pick " +
+            "its role: <B>Warden</B> (a tank that taunts what attacks you), <B>Lifekeeper</B> (heals and cures you), " +
+            "<B>Spellwright</B> (attack spells) or <B>Ranger</B> (arrows). Kaelin suggests the one your class lacks: a " +
+            "healer for tanks, a tank for mages. You can have a hero and a cat or dog. Heroes level to 100, pick a " +
+            "<B>talent</B> every 10 levels, wear any gear you drop on them, and chat as you travel. <B>[hero</B>, <B>[callhero</B>."),
         new("Other pets and mounts",
             "Other tamed pets level up from kills, up to level 30 ([petlevel). Deeds can bond a pet or add a follower slot. " +
             "For now only <B>horses</B> can be ridden."),

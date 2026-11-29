@@ -46,6 +46,9 @@ namespace Server.Mobiles
         public override string DefaultName => "a cat";
 
         public override int Meat => 1;
+        // Shard: companions keep up with you: running pace, or a horse's pace while you ride.
+        public override double FollowMoveSpeed => Server.Custom.Pets.Companions.FollowSpeed(this);
+
         // Shard: companion traits (Hunter, Guardian, Nimble).
         public override void AlterMeleeDamageTo(Mobile to, ref int damage)
         {

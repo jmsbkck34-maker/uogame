@@ -4,6 +4,7 @@ using ModernUO.CodeGeneratedEvents;
 using ModernUO.Serialization;
 using Server.Custom.Classes;
 using Server.Custom.Talismans;
+using Server.Gumps;
 using Server.Items;
 using Server.Mobiles;
 using Server.Network;
@@ -331,6 +332,12 @@ public class StoryQuests : GenericPersistence
     public static string KaelinText(PlayerMobile pm, out string button)
     {
         button = null;
+        if (Pets.HeroCompanion.CanOffer(pm))
+        {
+            button = "Choose a companion";
+            return Pets.HeroCompanion.OfferText(pm);
+        }
+
         var step = CurrentStep(pm, out var s);
         if (step == null)
         {
@@ -370,6 +377,12 @@ public class StoryQuests : GenericPersistence
 
     public static void KaelinButton(PlayerMobile pm, Mobile kaelin)
     {
+        if (Pets.HeroCompanion.CanOffer(pm))
+        {
+            pm.SendGump(new Pets.HeroRoleGump(pm));
+            return;
+        }
+
         var step = CurrentStep(pm, out var s);
         if (step == null)
         {
