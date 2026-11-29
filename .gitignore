@@ -83,3 +83,6 @@
 
 # Our ClassicUO build (rebuilt from client-package/classicuo-patches; see README there)
 /client-package/classicuo/cuo.dll
+
+# Players' own imported scripts
+/Scripts/

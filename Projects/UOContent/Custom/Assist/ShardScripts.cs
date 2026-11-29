@@ -97,6 +97,13 @@ public static class ShardScripts
             return;
         }
 
+        // Hotkeys say "[run name": pressing the same one again turns the script off.
+        if (string.Equals(RunningName(pm), s.Name, StringComparison.OrdinalIgnoreCase))
+        {
+            Stop(pm, $"Script '{s.Name}': OFF");
+            return;
+        }
+
         Run(pm, s);
     }
 
@@ -109,8 +116,14 @@ public static class ShardScripts
             return;
         }
 
+        var previous = RunningName(pm);
         _running[pm] = new ScriptRun(pm, s.Name, program);
-        pm.SendMessage(0x3F, $"Running '{s.Name}'. Stop it with [stopscript or the Stop button.");
+        if (previous != null && previous != s.Name)
+        {
+            pm.SendMessage(0x22, $"Script '{previous}': OFF");
+        }
+
+        pm.SendMessage(0x3F, $"Script '{s.Name}': ON (same hotkey again, or [stopscript, turns it off)");
     }
 
     public static void Stop(PlayerMobile pm, string why)

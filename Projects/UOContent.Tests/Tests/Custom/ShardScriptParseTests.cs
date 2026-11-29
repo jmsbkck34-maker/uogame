@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Server.Custom.Assist;
 using Xunit;
 
@@ -59,5 +59,32 @@ public class ShardScriptParseTests
         var p = Parse("// note", "", "# also a note", "msg hi");
         Assert.Empty(p.Errors);
         Assert.Single(p.Lines);
+    }
+    [Fact]
+    public void ConvertsRazorEnhancedPython()
+    {
+        var py = new[]
+        {
+            "import sys",
+            "# heal loop",
+            "while True:",
+            "    if Player.Hits < 50:",
+            "        Spells.CastMagery('Greater Heal')",
+            "        Target.WaitForTarget(3000, False)",
+            "        Target.Self()",
+            "    elif Player.Poisoned:",
+            "        Spells.CastMagery(\"Cure\")",
+            "    else:",
+            "        Player.UseSkill('Meditation')",
+            "    for i in range(3):",
+            "        Misc.Pause(500)",
+            "    Player.Fly()",
+        };
+        var lines = ScriptImport.Convert(py, out var skipped);
+        Assert.Equal(1, skipped);
+        var p = ShardScripts.Parse(lines);
+        Assert.True(p.Errors.Count == 0, string.Join("; ", p.Errors) + " | " + string.Join(" | ", lines));
+        Assert.Contains(lines, l => l.Trim() == "cast Greater Heal");
+        Assert.Contains(lines, l => l.Trim() == "endwhile");
     }
 }

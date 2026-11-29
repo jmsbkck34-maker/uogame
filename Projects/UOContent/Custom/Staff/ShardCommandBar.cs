@@ -31,6 +31,7 @@ public class ShardCommandBar : DynamicGump
         new("Play", "Bandage", "Bandage", AccessLevel.Player),
         new("Play", "My scripts", "Scripts", AccessLevel.Player),
         new("Play", "Stop script", "StopScript", AccessLevel.Player),
+        new("Play", "Import script", "ImportScript", AccessLevel.Player),
         new("Play", "Organize pack", "OrganizeMe", AccessLevel.Player),
         new("Play", "Mend gear", "MendGear", AccessLevel.Player),
         new("Play", "Shop", "Shop", AccessLevel.Player),

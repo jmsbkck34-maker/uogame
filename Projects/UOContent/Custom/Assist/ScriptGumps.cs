@@ -27,7 +27,7 @@ public class ScriptListGump : DynamicGump
         b.AddAlphaRegion(8, 8, width - 16, height - 16);
         b.AddHtml(15, 12, 300, 20, "<BASEFONT COLOR=#FFD700><B>Scripts</B></BASEFONT>");
         b.AddHtml(15, 34, width - 30, 36,
-            "<BASEFONT COLOR=#AAAAAA>Your own macros. Hotkey any of them with a ClassicUO macro: Say <B>[run name</B>.</BASEFONT>");
+            "<BASEFONT COLOR=#AAAAAA>Your own macros. Hotkey any of them with a ClassicUO macro: Say <B>[run name</B> (press again to stop).</BASEFONT>");
 
         var y = 74;
         if (list.Count == 0)
@@ -60,6 +60,8 @@ public class ScriptListGump : DynamicGump
         b.AddHtml(48, y - 25, 200, 20, ScriptRecorder.IsRecording(_pm)
             ? "<BASEFONT COLOR=#FF4444>Stop recording</BASEFONT>"
             : "<BASEFONT COLOR=#FFFFFF>Record a new script</BASEFONT>");
+        b.AddButton(250, y - 26, 0xFA8, 0xFAA, 5);
+        b.AddHtml(283, y - 25, 130, 20, "<BASEFONT COLOR=#FFFFFF>Import a file</BASEFONT>");
     }
 
     public override void OnResponse(NetState state, in RelayInfo info)
@@ -99,6 +101,9 @@ public class ScriptListGump : DynamicGump
                 }
 
                 ScriptRecorder.Start(_pm);
+                return;
+            case 5:
+                _pm.SendGump(new ScriptImportGump(_pm));
                 return;
             default:
                 {
