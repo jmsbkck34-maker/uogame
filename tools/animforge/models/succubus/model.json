@@ -1,0 +1,9 @@
+{
+  "name": "Succubus",
+  "body": 1373,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
