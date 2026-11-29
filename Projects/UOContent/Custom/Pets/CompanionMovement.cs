@@ -36,7 +36,8 @@ public static class CompanionMovement
 
     public static bool IsFleeing(BaseCreature c) => c != null && _fleeing.ContainsKey(c);
 
-    public static bool IsCaster(BaseCreature c) => c is HeroCompanion { Role: HeroRole.Healer or HeroRole.Mage };
+    // Heroes that fight from range: healer, mage and archer. They stay behind you and keep their distance.
+    public static bool IsCaster(BaseCreature c) => c is HeroCompanion { Role: HeroRole.Healer or HeroRole.Mage or HeroRole.Archer };
 
     /// <summary>Called by BaseAI.Obey before the pet's orders run.</summary>
     public static bool Tick(BaseCreature c, BaseAI ai)
