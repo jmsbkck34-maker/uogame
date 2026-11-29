@@ -32,8 +32,8 @@ public static class ShardClasses
 
     public static bool PreclassLook => ServerConfiguration.GetSetting("shard.classes.preclassBody", true);
 
-    /// <summary>Riders switch to their normal body (needed with the stock ClassicUO, which draws no mount under custom bodies).</summary>
-    public static bool MountSwap => ServerConfiguration.GetSetting("shard.classes.mountSwap", true);
+    /// <summary>Off by default: the shard ships its own ClassicUO build, which draws mounts under the shard's player bodies. Turn on for stock clients.</summary>
+    public static bool MountSwap => ServerConfiguration.GetSetting("shard.classes.mountSwap", false);
 
     /// <summary>
     /// Sets the player's body: the pre-class body until a class is chosen, the normal human body after.

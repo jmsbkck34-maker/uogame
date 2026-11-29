@@ -34,6 +34,16 @@ New-Item -ItemType Directory -Force $staging, $dist | Out-Null
 
 $cuoDir = Join-Path $staging "ClassicUO"
 [IO.Compression.ZipFile]::ExtractToDirectory($cuoZip.FullName, $cuoDir)
+
+# The shard's own ClassicUO build (classicuo-patches: held weapons on the pre-class body, mounts under
+# shard player bodies). ClassicUO is BSD 2-Clause: ship its license with our build.
+$shardCuo = Join-Path $root "classicuo\cuo.dll"
+if (Test-Path $shardCuo) {
+    Copy-Item $shardCuo (Join-Path $cuoDir "cuo.dll") -Force
+    Copy-Item (Join-Path $root "classicuo\ClassicUO-LICENSE.md") (Join-Path $cuoDir "ClassicUO-LICENSE.md") -Force
+} else {
+    Write-Warning "No client-package\classicuo\cuo.dll: packaging the stock ClassicUO (riders in class looks will float)."
+}
 [IO.Compression.ZipFile]::ExtractToDirectory($reZip.FullName, (Join-Path $cuoDir "RazorEnhanced"))
 
 # The shard's own Razor Enhanced script pack (written for this shard, ours to share).
