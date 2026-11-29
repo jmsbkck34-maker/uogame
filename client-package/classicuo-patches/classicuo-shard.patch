@@ -22,6 +22,71 @@ index 2fe926774..3eea67d2c 100644
  
              LoadOurs();
  
+diff --git a/src/ClassicUO.Assets/HuesLoader.cs b/src/ClassicUO.Assets/HuesLoader.cs
+index fba98280b..a689d0ebe 100644
+--- a/src/ClassicUO.Assets/HuesLoader.cs
++++ b/src/ClassicUO.Assets/HuesLoader.cs
+@@ -3,7 +3,10 @@
+ using ClassicUO.IO;
+ using ClassicUO.Utility;
+ using System;
++using System.Buffers.Binary;
++using System.IO;
+ using System.Runtime.CompilerServices;
++using System.Security.Cryptography;
+ using System.Runtime.InteropServices;
+ using System.Threading.Tasks;
+ 
+@@ -23,6 +26,9 @@ namespace ClassicUO.Assets
+ 
+         public ushort[] RadarCol { get; private set; }
+ 
++        // Shard: identifies the shard map palette, so the cached world map is rebuilt when it changes.
++        public string ShardRadarCacheKey { get; private set; } = string.Empty;
++
+         public override unsafe void Load()
+         {
+             var path = FileManager.GetUOFilePath("hues.mul");
+@@ -47,6 +53,39 @@ namespace ClassicUO.Assets
+             using var radarcol = new UOFileMul(path);
+             RadarCol = new ushort[radarcol.Length / sizeof(ushort)];
+             radarcol.Read(MemoryMarshal.AsBytes<ushort>(RadarCol.AsSpan()));
++            ApplyShardRadarPalette();
++        }
++
++        // Shard: map and minimap colours for the shard's own art, from the pack's radarcol.bin
++        // (records of tile id + colour, little-endian); every other id keeps the player's palette.
++        private void ApplyShardRadarPalette()
++        {
++            string dir = FileManager.ShardPackPath;
++            string path = dir == null ? null : Path.Combine(dir, "radarcol.bin");
++
++            if (path == null || !File.Exists(path))
++            {
++                return;
++            }
++
++            byte[] records = File.ReadAllBytes(path);
++
++            if (records.Length == 0 || records.Length % 4 != 0)
++            {
++                return;
++            }
++
++            for (int offset = 0; offset < records.Length; offset += 4)
++            {
++                ushort index = BinaryPrimitives.ReadUInt16LittleEndian(records.AsSpan(offset, 2));
++
++                if (index < RadarCol.Length)
++                {
++                    RadarCol[index] = BinaryPrimitives.ReadUInt16LittleEndian(records.AsSpan(offset + 2, 2));
++                }
++            }
++
++            ShardRadarCacheKey = Convert.ToHexString(SHA256.HashData(records));
+         }
+ 
+         public float[] CreateHuesPalette()
 diff --git a/src/ClassicUO.Assets/LightsLoader.cs b/src/ClassicUO.Assets/LightsLoader.cs
 index ac20ad557..182499765 100644
 --- a/src/ClassicUO.Assets/LightsLoader.cs
@@ -116,7 +181,7 @@ index 3e05739e9..11071a752 100644
              }
  
 diff --git a/src/ClassicUO.Assets/UOFileManager.cs b/src/ClassicUO.Assets/UOFileManager.cs
-index 0dfac5283..6d699f064 100644
+index 0dfac5283..92686e081 100644
 --- a/src/ClassicUO.Assets/UOFileManager.cs
 +++ b/src/ClassicUO.Assets/UOFileManager.cs
 @@ -5,6 +5,7 @@ using ClassicUO.Utility;
@@ -127,7 +192,7 @@ index 0dfac5283..6d699f064 100644
  using System.Diagnostics;
  using System.IO;
  using System.Runtime.InteropServices;
-@@ -99,6 +100,56 @@ namespace ClassicUO.Assets
+@@ -99,6 +100,59 @@ namespace ClassicUO.Assets
              Professions.Dispose();
              TileArt.Dispose();
              StringDictionary.Dispose();
@@ -142,6 +207,9 @@ index 0dfac5283..6d699f064 100644
 +        // file the pack holds <name>.mul + <name>.idx (official MUL layout, only our entries filled in). Every entry
 +        // found there replaces the official one, and everything else still comes from the UO install.
 +        private readonly List<UOFile> _shardPackFiles = new List<UOFile>();
++
++        /// <summary>Shard: the content pack folder, or null when none is configured.</summary>
++        public string ShardPackPath => _overrideMap.TryGetValue("shardpack", out string dir) ? dir : null;
 +
 +        public int ApplyShardPack(UOFile target, string name)
 +        {
@@ -500,6 +568,21 @@ index dff3b7402..305b119fe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
+index a66807fad..f153d8df2 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
+@@ -1141,7 +1141,9 @@ namespace ClassicUO.Game.UI.Gumps
+                         return strSb.ToString();
+                     }
+ 
+-                    var sum = calculateMd5(mapReader) + calculateMd5(staticsReader);
++                    // Shard: include the map palette so a new shard palette makes a new cached map.
++                    var sum = calculateMd5(mapReader) + calculateMd5(staticsReader)
++                        + Client.Game.UO.FileManager.Hues.ShardRadarCacheKey;
+                     var md5Ctx = new MD5Behaviour.MD5Context();
+                     MD5Behaviour.Initialize(ref md5Ctx);
+                     MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Resources/ResGumps.resx b/src/ClassicUO.Client/Resources/ResGumps.resx
 index 0bbc0f550..18b37112a 100644
 --- a/src/ClassicUO.Client/Resources/ResGumps.resx
@@ -513,74 +596,3 @@ index 0bbc0f550..18b37112a 100644
    </data>
    <data name="SetAsNewDefault" xml:space="preserve">
      <value>Save current settings as defaults for new users</value>
-
-diff --git a/src/ClassicUO.Assets/HuesLoader.cs b/src/ClassicUO.Assets/HuesLoader.cs
---- a/src/ClassicUO.Assets/HuesLoader.cs
-+++ b/src/ClassicUO.Assets/HuesLoader.cs
-@@ -3,6 +3,9 @@
- using ClassicUO.IO;
- using ClassicUO.Utility;
- using System;
-+using System.Buffers.Binary;
-+using System.IO;
-+using System.Security.Cryptography;
- using System.Runtime.CompilerServices;
- using System.Runtime.InteropServices;
- using System.Threading.Tasks;
-@@ -22,6 +25,8 @@
-         public FloatHues[] Palette { get; private set; }
-
-         public ushort[] RadarCol { get; private set; }
-+
-+        public string ShardRadarCacheKey { get; private set; } = string.Empty;
-
-         public override unsafe void Load()
-         {
-@@ -47,6 +52,33 @@
-             using var radarcol = new UOFileMul(path);
-             RadarCol = new ushort[radarcol.Length / sizeof(ushort)];
-             radarcol.Read(MemoryMarshal.AsBytes<ushort>(RadarCol.AsSpan()));
-+            ApplyShardRadarPalette();
-+        }
-+
-+        private void ApplyShardRadarPalette()
-+        {
-+            string path = Path.Combine(FileManager.GetUOFilePath("shardpack"), "radarcol.bin");
-+            if (!File.Exists(path))
-+            {
-+                return;
-+            }
-+
-+            byte[] records = File.ReadAllBytes(path);
-+            if (records.Length == 0 || records.Length % 4 != 0)
-+            {
-+                return;
-+            }
-+
-+            for (int offset = 0; offset < records.Length; offset += 4)
-+            {
-+                ushort index = BinaryPrimitives.ReadUInt16LittleEndian(records.AsSpan(offset, 2));
-+                if (index < RadarCol.Length)
-+                {
-+                    RadarCol[index] = BinaryPrimitives.ReadUInt16LittleEndian(records.AsSpan(offset + 2, 2));
-+                }
-+            }
-+
-+            ShardRadarCacheKey = Convert.ToHexString(SHA256.HashData(records));
-         }
-
-         public float[] CreateHuesPalette()
-
-diff --git a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
---- a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
-+++ b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
-@@ -1141,7 +1141,8 @@
-                         return strSb.ToString();
-                     }
-
--                    var sum = calculateMd5(mapReader) + calculateMd5(staticsReader);
-+                    var sum = calculateMd5(mapReader) + calculateMd5(staticsReader)
-+                        + Client.Game.UO.FileManager.Hues.ShardRadarCacheKey;
-                     var md5Ctx = new MD5Behaviour.MD5Context();
-                     MD5Behaviour.Initialize(ref md5Ctx);
-                     MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));

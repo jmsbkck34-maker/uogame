@@ -3,6 +3,8 @@
 Two art lists are open: monsters and world art. Everything you need is in this file and the two lists it points to.
 Branch: `shard/custom-features`. **Run `git pull` before you start and before every push.** Original art only, always.
 
+**Client or server code changes:** never edit `client-package/classicuo-patches/classicuo-shard.patch` (or any `.patch`) by hand. Describe the change in a new file in `client-package/classicuo-patches/requests/` instead; see `AGENTS.md`.
+
 ## Work order
 
 Alternate between the two lists:
