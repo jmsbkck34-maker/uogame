@@ -65,7 +65,9 @@ public partial class HeroCompanion : BaseCreature
     private long _nextTaunt;
     private long _nextBanter = Core.TickCount + 120000;
     private long _nextLifeline;
+    private long _nextMountCheck;
     private bool _warnedLow;
+    private BaseMount _summonedMount; // only while you ride; never saved, never a follower
 
     private static readonly Dictionary<PlayerMobile, HeroCompanion> _byOwner = new();
 
@@ -336,6 +338,12 @@ public partial class HeroCompanion : BaseCreature
 
         var now = Core.TickCount;
 
+        if (now >= _nextMountCheck)
+        {
+            _nextMountCheck = now + 1000;
+            CheckMount();
+        }
+
         // Everyone but the healer joins your fight when idle.
         if (_role != HeroRole.Healer && Combatant == null && ControlOrder is OrderType.Follow or OrderType.Guard &&
             _owner.Combatant is Mobile foe && foe.Alive && !foe.Deleted && foe.Map == Map && InRange(foe, 12) && foe != this)
@@ -378,6 +386,50 @@ public partial class HeroCompanion : BaseCreature
                 Say(line);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ riding with you
+
+    /// <summary>When you ride, the hero summons a horse and rides too; when you get off, the horse goes.</summary>
+    private void CheckMount()
+    {
+        var wantMount = _owner.Mounted && !IsDeadPet && ControlOrder != OrderType.Stay;
+        if (wantMount && Mount == null)
+        {
+            var horse = new Horse();
+            Server.Custom.Creatures.CreatureModels.Apply(horse); // the shard's horse look
+            horse.MoveToWorld(Location, Map);
+            horse.Rider = this;
+            _summonedMount = horse;
+            PlaySound(0xA8);
+            Effects.SendLocationParticles(EffectItem.Create(Location, Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+            if (_banter && Utility.Random(3) == 0)
+            {
+                Say(Utility.RandomList("*whistles for a horse*", "Riding? Wait for me!", "Good idea. My feet thank you."));
+            }
+        }
+        else if (!wantMount && _summonedMount != null)
+        {
+            Unsummon();
+        }
+    }
+
+    private void Unsummon()
+    {
+        var horse = _summonedMount;
+        _summonedMount = null;
+        if (horse == null || horse.Deleted)
+        {
+            return;
+        }
+
+        if (horse.Rider != null)
+        {
+            horse.Rider = null;
+        }
+
+        Effects.SendLocationParticles(EffectItem.Create(horse.Location, horse.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+        horse.Delete();
     }
 
     private void Taunt(long now)
@@ -712,6 +764,7 @@ public partial class HeroCompanion : BaseCreature
 
     public void Dismiss()
     {
+        Unsummon();
         ReturnGear();
         _owner?.SendMessage($"{Name} returns to the Lycaeum. Kaelin can send another.");
         Effects.SendLocationParticles(EffectItem.Create(Location, Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
@@ -730,8 +783,15 @@ public partial class HeroCompanion : BaseCreature
 
     public override bool ClickTitle => true;
 
+    public override bool OnBeforeDeath()
+    {
+        Unsummon(); // the summoned horse goes; it doesn't fall with them
+        return base.OnBeforeDeath();
+    }
+
     public override void OnDelete()
     {
+        Unsummon();
         if (_owner != null && _byOwner.TryGetValue(_owner, out var h) && h == this)
         {
             _byOwner.Remove(_owner);
@@ -743,6 +803,16 @@ public partial class HeroCompanion : BaseCreature
     [AfterDeserialization]
     private void AfterDeserialization()
     {
+        // A horse from before the restart: let it go (a new one comes when you ride).
+        if (Mount is BaseMount old)
+        {
+            Timer.DelayCall(TimeSpan.Zero, () =>
+            {
+                old.Rider = null;
+                old.Delete();
+            });
+        }
+
         if (_owner != null && !_owner.Deleted)
         {
             _byOwner[_owner] = this;
