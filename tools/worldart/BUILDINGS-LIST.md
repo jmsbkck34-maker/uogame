@@ -1001,7 +1001,7 @@ This round excludes 20 entries with no visible pixels, including the DarkSource 
 | mass dispel scrol | object | 1 | 1 | 0x1F62 |
 | crystalline blackroc | object | 3 | 0 | 0x5733-0x5735 |
 
-## Round 9: 75 town audit additions
+## Round 9: 156 town audit additions
 
 Shared kits found in Felucca landmark samples and town decoration configurations.
 
@@ -1015,3 +1015,35 @@ Shared kits found in Felucca landmark samples and town decoration configurations
 | log post | object | 1 | 8 | 0x0093 |
 | log table | object | 4 | 8 | 0x11DC, 0x11DD, 0x11DF, 0x11E0 |
 | water barrel | object | 1 | 220 | 0x154D |
+| tuscany pine | object | 1 | 1 | 0x1B7E |
+| pitcher of water | object | 3 | 9 | 0x0FF9, 0x1F9D, 0x1F9E |
+| glass of water | object | 2 | 3 | 0x1F91, 0x1F93 |
+| teleporter | object | 37 | 67 | 0x17D8, 0x17D9, 0x17DA, 0x17DB, 0x17DC, 0x17DD, 0x17DE, 0x17DF, 0x17E0, 0x17E5, 0x17EA, 0x17EB, 0x17EC, 0x17ED, 0x17EE, 0x17EF, 0x17F0, 0x17F1, 0x17F2, 0x17FC, 0x17FD, 0x17FE, 0x17FF, 0x1800, 0x1801, 0x1802, 0x1803, 0x1804, 0x1805, 0x1806, 0x1807, 0x1808, 0x1809, 0x180A, 0x180B, 0x180C, 0x180D |
+| unnamed | object | 6 | 15 | 0x229A, 0x229E, 0x22A0, 0x22A3, 0x22A4, 0x22AA |
+| boardbatten wallcorn | object | 1 | 1 | 0x77EC |
+| stone wall | object | 1 | 3 | 0x0067 |
+| brass sign | object | 1 | 1 | 0x0BD1 |
+| sandstone table | object | 3 | 12 | 0x1DBB, 0x1DBC, 0x1DBD |
+| ship | object | 1 | 1 | 0x3EB2 |
+| tile roof | object | 1 | 1 | 0x05BD |
+| upright loom | object | 1 | 2 | 0x105F |
+| mage | object | 1 | 1 | 0x0BAD |
+| tinker | object | 1 | 1 | 0x0BA8 |
+| inn | object | 1 | 1 | 0x0BB3 |
+| jeweler | object | 1 | 1 | 0x0BC1 |
+| tailor | object | 1 | 1 | 0x0BA5 |
+| tavern | object | 1 | 1 | 0x0BC3 |
+| shipwright | object | 1 | 1 | 0x0BB6 |
+| healer | object | 1 | 1 | 0x0BAC |
+| fishermens' guild | object | 1 | 1 | 0x0BF4 |
+| bakery | object | 1 | 2 | 0x0BA4 |
+| miners' guild | object | 1 | 1 | 0x0BED |
+| rock | object | 4 | 10 | 0x3426, 0x3429, 0x34AC, 0x34AE |
+| death vortex | object | 1 | 1 | 0x378A |
+| tiller man | object | 1 | 1 | 0x3E4E |
+| merchants' guild | object | 1 | 1 | 0x0C09 |
+| cannon ball | object | 1 | 1 | 0x0E73 |
+| red poppies | object | 1 | 23 | 0x0C86 |
+| chaos shield | object | 1 | 11 | 0x1BC3 |
+| sandstone column | object | 1 | 4 | 0x0194 |
+| poppies | object | 1 | 2 | 0x0CBE |
