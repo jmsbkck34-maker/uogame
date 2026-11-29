@@ -1,5 +1,18 @@
 # World art reskin: terrain and nature, 3 rounds
 
+## Work order (both lists)
+
+There are two lists: monsters (`tools/animforge/RESKINS-FULL-LIST.md`) and world art (`tools/worldart/WORLD-ART-LIST.md`). Alternate between them in this order:
+
+1. Monsters, round 1 (batch 1, 27 models)
+2. World art, round 1 (ground, water, grass, common trees: the biggest visual change)
+3. Monsters, round 2
+4. World art, round 2
+5. Monsters, round 3
+6. World art, round 3
+
+Push as you go. A partly finished round is fine.
+
 New art for the ground and the natural world on Felucca: water, grass, forest floor, dirt, sand, snow, cave, trees, rocks, plants, flowers, mushrooms, logs. **Buildings, walls, roofs, floors and furniture come later; leave them.**
 Only the look changes. Each piece replaces one art ID, so the map stays exactly as it is.
 Groups are ordered by how much of the world they cover (most first). Do the rounds in order; within a round, top to bottom.

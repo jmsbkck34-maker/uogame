@@ -1,5 +1,18 @@
 # Monster Reskins: full list, 3 rounds
 
+## Work order (both lists)
+
+There are two lists: monsters (`tools/animforge/RESKINS-FULL-LIST.md`) and world art (`tools/worldart/WORLD-ART-LIST.md`). Alternate between them in this order:
+
+1. Monsters, round 1 (batch 1, 27 models)
+2. World art, round 1 (ground, water, grass, common trees: the biggest visual change)
+3. Monsters, round 2
+4. World art, round 2
+5. Monsters, round 3
+6. World art, round 3
+
+Push as you go. A partly finished round is fine.
+
 Same rules as "Monster Reskins.md" (delivery, actions, original art only). Work top to bottom: rounds are in order, and inside each round the list runs most-spawned first. Push each model when it's done; the server picks it up on the next build.
 
 ## Round 1: batch 1 (already briefed)
