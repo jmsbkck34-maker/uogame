@@ -1,0 +1,9 @@
+{
+  "name": "Golem",
+  "body": 1785,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
