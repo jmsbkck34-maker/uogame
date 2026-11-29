@@ -143,8 +143,12 @@ public abstract class Target
         return true;
     }
 
+    /// <summary>Shard: called when a target is picked (the script recorder listens).</summary>
+    public static System.Action<Mobile, Target, object> InvokeHook;
+
     public void Invoke(Mobile from, object targeted)
     {
+        InvokeHook?.Invoke(from, this, targeted);
         CancelTimeout();
         from.ClearTarget();
 

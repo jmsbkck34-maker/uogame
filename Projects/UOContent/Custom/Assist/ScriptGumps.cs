@@ -20,7 +20,7 @@ public class ScriptListGump : DynamicGump
         var list = ShardScripts.Of(_pm);
         var running = ShardScripts.RunningName(_pm);
         const int width = 420;
-        var height = 130 + Math.Max(1, list.Count) * 24;
+        var height = 156 + Math.Max(1, list.Count) * 24;
 
         b.AddPage();
         b.AddBackground(0, 0, width, height, 9270);
@@ -56,6 +56,10 @@ public class ScriptListGump : DynamicGump
         b.AddHtml(143, y + 1, 100, 20, "<BASEFONT COLOR=#FFFFFF>Add examples</BASEFONT>");
         b.AddButton(250, y, 0xFB7, 0xFB9, 3);
         b.AddHtml(283, y + 1, 120, 20, "<BASEFONT COLOR=#FFFFFF>Help (commands)</BASEFONT>");
+        b.AddButton(15, y - 26, ScriptRecorder.IsRecording(_pm) ? 0xFB1 : 0xFA8, 0xFAA, 4);
+        b.AddHtml(48, y - 25, 200, 20, ScriptRecorder.IsRecording(_pm)
+            ? "<BASEFONT COLOR=#FF4444>Stop recording</BASEFONT>"
+            : "<BASEFONT COLOR=#FFFFFF>Record a new script</BASEFONT>");
     }
 
     public override void OnResponse(NetState state, in RelayInfo info)
@@ -87,6 +91,15 @@ public class ScriptListGump : DynamicGump
             case 3:
                 _pm.SendGump(new ScriptHelpGump());
                 break;
+            case 4:
+                if (ScriptRecorder.IsRecording(_pm))
+                {
+                    ScriptRecorder.Stop(_pm);
+                    return;
+                }
+
+                ScriptRecorder.Start(_pm);
+                return;
             default:
                 {
                     var i = id % 1000;

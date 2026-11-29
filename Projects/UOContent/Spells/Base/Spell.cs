@@ -462,6 +462,7 @@ namespace Server.Spells
 
         public bool Cast()
         {
+            Server.Custom.Assist.ScriptRecorder.OnCast(Caster, this); // Shard: script recorder
             StartCastTime = Core.TickCount;
 
             if (Core.AOS && Caster.Spell is Spell spell && spell.State == SpellState.Sequencing)

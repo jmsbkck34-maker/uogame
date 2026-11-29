@@ -782,8 +782,12 @@ public class Skills
 
     public static bool UseSkill(Mobile from, SkillName name) => UseSkill(from, (int)name);
 
+    /// <summary>Shard: called when a mobile tries to use a skill (the script recorder listens).</summary>
+    public static Action<Mobile, int> SkillUseHook;
+
     public static bool UseSkill(Mobile from, int skillID)
     {
+        SkillUseHook?.Invoke(from, skillID);
         if (!from.CheckAlive())
         {
             return false;

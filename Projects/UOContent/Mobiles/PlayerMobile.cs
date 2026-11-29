@@ -2682,8 +2682,16 @@ namespace Server.Mobiles
             return base.MutateSpeech(hears, ref text, ref context);
         }
 
+        // Shard: the script recorder notes items you double-click.
+        public override void Use(Item item)
+        {
+            Server.Custom.Assist.ScriptRecorder.OnUse(this, item);
+            base.Use(item);
+        }
+
         public override void DoSpeech(string text, int[] keywords, MessageType type, int hue)
         {
+            Server.Custom.Assist.ScriptRecorder.OnSpeech(this, text); // Shard: script recorder
             if (Guilds.Guild.NewGuildSystem && type is MessageType.Guild or MessageType.Alliance)
             {
                 if (Guild is not Guild g)

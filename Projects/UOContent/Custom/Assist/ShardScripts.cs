@@ -820,6 +820,8 @@ public static class ScriptActions
 
     private static readonly string[] _targetWords = { "self", "me", "last", "nearest", "enemy", "pet" };
 
+    // "target" accepts the words above or an item in your pack (recorded scripts write the item's type).
+
     private static (string Name, string Target) SplitTarget(string rest)
     {
         var words = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -837,7 +839,8 @@ public static class ScriptActions
         "last"               => pm.Combatant,
         "nearest" or "enemy" => AssistActions.NearestEnemy(pm),
         "pet"                => FirstPet(pm),
-        _                    => null
+        null                 => null,
+        _                    => FindItem(pm, target) // an item in your pack, by type name or 0x graphic
     };
 
     private static Mobile FirstPet(PlayerMobile pm)
