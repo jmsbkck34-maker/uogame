@@ -767,7 +767,7 @@ public class CompanionGump : DynamicGump
         var trait = Companions.TraitOf(_pet);
         var picking = trait == CompanionTrait.None;
         var tabs = Math.Min(_list.Count, 6);
-        var height = 232 + (tabs > 1 ? 24 : 0) + (picking ? 5 * 38 + 22 : 40);
+        var height = 252 + (tabs > 1 ? 24 : 0) + (picking ? 5 * 38 + 22 : 40);
 
         b.AddPage();
         b.AddBackground(0, 0, width, height, 9270);
@@ -798,6 +798,8 @@ public class CompanionGump : DynamicGump
         var state = _pet.IsDeadPet ? " · <BASEFONT COLOR=#FF6666>spirit</BASEFONT>" : _pet.IsStabled ? " · stabled" : "";
         b.AddHtml(14, y, width - 28, 20,
             $"<BASEFONT COLOR=#FFD700><B>Level {level}</B></BASEFONT><BASEFONT COLOR=#AAAAAA> · {kind}{state}</BASEFONT>");
+        y += 20;
+        b.AddHtml(14, y, width - 28, 18, $"<BASEFONT COLOR=#9F8FCF><I>{CompanionEvolution.Flavour(_pet, level)}</I></BASEFONT>");
         y += 22;
 
         // Experience bar.

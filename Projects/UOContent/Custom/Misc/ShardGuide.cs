@@ -96,9 +96,19 @@ public static class ShardGuide
             "<B>Spellwright</B> (attack spells) or <B>Ranger</B> (arrows). Kaelin suggests the one your class lacks: a " +
             "healer for tanks, a tank for mages. You can have a hero and a cat or dog. Heroes level to 100, pick a " +
             "<B>talent</B> every 10 levels, wear any gear you drop on them, and chat as you travel. <B>[hero</B>, <B>[callhero</B>."),
+        new("Warbeasts",
+            "<I>A Shardwalker carries a trace of the Gem's power. The animals that bond with one slowly drink it in: they grow " +
+            "with every battle shared, and at last the power wakes them into something older. The ranger orders of old " +
+            "Sosaria rode such beasts to war, armoured cats and hounds the size of ponies, and every one was thought lost when " +
+            "the Gem shattered. Kaelin has read of them. She did not expect to see one.</I><BR><BR>" +
+            "<B>Growing:</B> your cat or dog grows a little bigger with every level, up to level 25.<BR><BR>" +
+            "<B>Awakening (level 26):</B> the cat becomes a <B>Warcat</B>, the dog a <B>Warhound</B>: armoured war-beasts with " +
+            "the same name, coat, trait and strength.<BR><BR>" +
+            "<B>Riding (level 50):</B> the Warbeast takes a war saddle and can carry you. <B>Double-click it</B> (or " +
+            "<B>[ride</B>) to ride; double-click yourself to get off. Not in the middle of a fight. Your hero rides beside you."),
         new("Other pets and mounts",
             "Other tamed pets level up from kills, up to level 30 ([petlevel). Deeds can bond a pet or add a follower slot. " +
-            "For now only <B>horses</B> can be ridden."),
+            "Horses can be ridden, and Warbeasts from level 50 (see Warbeasts)."),
         new("The built-in assistant",
             "This shard has its own assistant, so you don't need Razor. <B>[assist</B> (the Hub's Assist button) opens the " +
             "assist bar: toggles for auto <B>bandage</B>, <B>potions</B>, <B>loot</B>, <B>gather</B>, <B>craft</B>, " +
