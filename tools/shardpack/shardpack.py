@@ -296,8 +296,8 @@ def coverage():
         done = len(rounds[r] & built)
         print(f"  round {r}: {done}/{len(rounds[r])} ({100 * done // max(1, len(rounds[r]))}%)")
 
-    print("Not started yet: buildings and items, player gear, interface (gumps), sounds and music, fonts, "
-          "game text, house and boat designs, the map, names and lore")
+    print("Not started yet: carried items and player gear, the rest of the interface, sounds and music, fonts, "
+          "game text, the map, names and lore")
 
 
 if __name__ == "__main__":
