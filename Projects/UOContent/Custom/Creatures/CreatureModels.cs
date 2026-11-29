@@ -15,9 +15,34 @@ public static class CreatureModels
 {
     public static bool Enabled => ServerConfiguration.GetSetting("shard.creatures.reskins", true);
 
+    // Hirelings look like out-of-work townsfolk who suit the job: a random pick from these vendor models
+    // (every colour variant). Fighters look like smiths and warriors, mages like mages and scribes, and so on.
+    private static readonly int[] _fighters = { 1184, 1185, 1186, 1103, 1104, 1105, 1106, 1107, 1108, 1076, 1077, 1078 }; // warrior GM, armorer, weaponsmith, blacksmith
+    private static readonly int[] _mages = { 1079, 1080, 1081, 1085, 1086, 1087, 1172, 1173, 1174 };                     // mage, alchemist, scribe
+    private static readonly int[] _rangers = { 1175, 1176, 1177, 1166, 1167, 1168, 1142, 1143, 1144 };                  // bowyer, tanner, animal trainer
+    private static readonly int[] _thieves = { 1190, 1191, 1192, 1118, 1119, 1120, 1160, 1161, 1162 };                  // thief GM, cobbler, tinker
+    private static readonly int[] _bards = { 1181, 1182, 1183, 1133, 1134, 1135 };                                       // bard, waiter
+    private static readonly int[] _sailors = { 1121, 1122, 1123, 1145, 1146, 1147 };                                     // fisherman, shipwright
+    private static readonly int[] _craftsmen =
+    {
+        1082, 1083, 1084, 1124, 1125, 1126, 1151, 1152, 1153, 1157, 1158, 1159, 1163, 1164, 1165, 1178, 1179, 1180,
+        1187, 1188, 1189 // tailor, butcher, carpenter, mapmaker, jeweler, farmer, miner
+    };
+
     // Reskin batch 1 (see "Monster Reskins.md"): monsters 1198-1214, wildlife 1215-1224.
     private static readonly Dictionary<Type, int[]> _bodies = new()
     {
+        [typeof(HireFighter)] = _fighters,
+        [typeof(HirePaladin)] = _fighters,
+        [typeof(HireMage)] = _mages,
+        [typeof(HireRanger)] = _rangers,
+        [typeof(HireRangerArcher)] = _rangers,
+        [typeof(HireThief)] = _thieves,
+        [typeof(HireBard)] = _bards,
+        [typeof(HireBardArcher)] = _bards,
+        [typeof(HireSailor)] = _sailors,
+        [typeof(HireBeggar)] = _craftsmen,
+
         [typeof(Orc)] = new[] { 1198 },
         [typeof(Ettin)] = new[] { 1199 },
         [typeof(Troll)] = new[] { 1200 },
