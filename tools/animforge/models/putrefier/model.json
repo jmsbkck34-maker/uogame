@@ -1,0 +1,9 @@
+{
+  "name": "Putrefier",
+  "body": 1799,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
