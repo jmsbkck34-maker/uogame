@@ -185,10 +185,9 @@ index 0dfac5283..6d699f064 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..9e92fb3fd 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-@@ -16,6 +16,21 @@ namespace ClassicUO.Game.GameObjects
+@@ -16,6 +16,38 @@
      internal partial class Mobile
      {
          private const int SIT_OFFSET_Y = 4;
@@ -207,19 +206,49 @@ index 3fe3530f7..9e92fb3fd 100644
 +        private bool IsShardPeopleBody =>
 +            Graphic >= 1000 && Graphic <= 1238 &&
 +            Client.Game.UO.Animations.GetAnimType(Graphic) == AnimationGroupsType.Human;
++        private const ushort ShardHorseBody = 1229;
++
++        private ushort GetMountAnimationGraphic(Item mount)
++        {
++            var animations = Client.Game.UO.Animations;
++            if (IsShardPeopleBody &&
++                mount.Graphic is (>= 0x3E9F and <= 0x3EA2) &&
++                ShardHorseBody < animations.MaxAnimationCount &&
++                animations.GetAnimType(ShardHorseBody) == AnimationGroupsType.Animal &&
++                animations.AnimationExists(ShardHorseBody, (byte)LowAnimationGroup.Stand))
++            {
++                return ShardHorseBody;
++            }
++
++            return mount.GetGraphicForAnimation();
++        }
++
          private static EquipConvData? _equipConvData;
          private static int _characterFrameStartY;
          private static int _startCharacterWaistY;
-@@ -160,7 +175,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -160,9 +192,9 @@
              Item mount = FindItemByLayer(Layer.Mount);
              sbyte mountOffsetY = 0;
  
 -            if (isHuman && mount != null && mount.Graphic != 0x3E96)
+-            {
+-                ushort mountGraphic = mount.GetGraphicForAnimation();
 +            if ((isHuman || IsShardPeopleBody) && mount != null && mount.Graphic != 0x3E96)
-             {
-                 ushort mountGraphic = mount.GetGraphicForAnimation();
++            {
++                ushort mountGraphic = GetMountAnimationGraphic(mount);
                  byte animGroupMount = 0;
-@@ -370,7 +385,7 @@ namespace ClassicUO.Game.GameObjects
+
+                 if (
+@@ -170,7 +202,7 @@
+                     && mountGraphic < Client.Game.UO.Animations.MaxAnimationCount
+                 )
+                 {
+-                    if (Mounts.TryGet(mount.Graphic, out var mountInfo))
++                    if (mountGraphic != ShardHorseBody && Mounts.TryGet(mount.Graphic, out var mountInfo))
+                     {
+                         mountOffsetY = mountInfo.OffsetY;
+                     }
+@@ -370,7 +402,7 @@
                          continue;
                      }
  
@@ -228,7 +257,7 @@ index 3fe3530f7..9e92fb3fd 100644
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -1009,7 +1024,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1041,12 @@
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -237,7 +266,13 @@ index 3fe3530f7..9e92fb3fd 100644
              {
                  Item mount = FindItemByLayer(Layer.Mount);
                  if (mount != null)
-@@ -1095,7 +1110,8 @@ namespace ClassicUO.Game.GameObjects
+                 {
+-                    var mountGraphic = mount.GetGraphicForAnimation();
++                    var mountGraphic = GetMountAnimationGraphic(mount);
+
+                     if (mountGraphic != 0xFFFF)
+                     {
+@@ -1095,7 +1127,8 @@
                  }
              }
  
@@ -247,7 +282,7 @@ index 3fe3530f7..9e92fb3fd 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1119,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1136,7 @@
  
                      if (
                          item == null
