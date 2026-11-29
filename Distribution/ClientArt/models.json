@@ -9291,10 +9291,42 @@
       }
     },
     {
+      "name": "Chiikkaha",
+      "body": 1387,
+      "kind": "monster",
+      "slot": 83,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Mummy",
       "body": 1389,
       "kind": "monster",
-      "slot": 83,
+      "slot": 84,
       "drawn": [
         "attack1",
         "die1",
@@ -9349,7 +9381,7 @@
       "name": "Ophidian Matriarch",
       "body": 1391,
       "kind": "monster",
-      "slot": 84,
+      "slot": 85,
       "drawn": [
         "attack1",
         "cast",
@@ -9381,7 +9413,7 @@
       "name": "Ophidian Archmage",
       "body": 1392,
       "kind": "monster",
-      "slot": 85,
+      "slot": 86,
       "drawn": [
         "attack1",
         "cast",
@@ -9413,7 +9445,7 @@
       "name": "Crystal Wisp",
       "body": 1393,
       "kind": "monster",
-      "slot": 86,
+      "slot": 87,
       "drawn": [
         "attack1",
         "cast",
@@ -9445,7 +9477,7 @@
       "name": "Dread Spider",
       "body": 1394,
       "kind": "monster",
-      "slot": 87,
+      "slot": 88,
       "drawn": [
         "attack1",
         "die1",
@@ -9477,7 +9509,7 @@
       "name": "Bone Knight",
       "body": 1395,
       "kind": "monster",
-      "slot": 88,
+      "slot": 89,
       "drawn": [
         "attack1",
         "die1",
@@ -9509,7 +9541,7 @@
       "name": "Ogre Lord",
       "body": 1396,
       "kind": "monster",
-      "slot": 89,
+      "slot": 90,
       "drawn": [
         "attack1",
         "die1",
@@ -9564,7 +9596,7 @@
       "name": "Evil Mage Lord",
       "body": 1398,
       "kind": "monster",
-      "slot": 90,
+      "slot": 91,
       "drawn": [
         "attack1",
         "cast",
@@ -9596,7 +9628,7 @@
       "name": "Orc Captain",
       "body": 1399,
       "kind": "monster",
-      "slot": 91,
+      "slot": 92,
       "drawn": [
         "attack1",
         "die1",
@@ -9628,7 +9660,7 @@
       "name": "Black Solen Warrior",
       "body": 1653,
       "kind": "monster",
-      "slot": 92,
+      "slot": 93,
       "drawn": [
         "attack1",
         "die1",
@@ -9660,7 +9692,7 @@
       "name": "Skeletal Knight",
       "body": 1654,
       "kind": "monster",
-      "slot": 93,
+      "slot": 94,
       "drawn": [
         "attack1",
         "die1",
@@ -9692,7 +9724,7 @@
       "name": "Dull Copper Elemental",
       "body": 1655,
       "kind": "monster",
-      "slot": 94,
+      "slot": 95,
       "drawn": [
         "attack1",
         "cast",
@@ -9724,7 +9756,7 @@
       "name": "Shadow Fiend",
       "body": 1657,
       "kind": "monster",
-      "slot": 95,
+      "slot": 96,
       "drawn": [
         "attack1",
         "cast",
@@ -9756,7 +9788,7 @@
       "name": "Gazer Larva",
       "body": 1659,
       "kind": "monster",
-      "slot": 96,
+      "slot": 97,
       "drawn": [
         "attack1",
         "cast",
@@ -9788,7 +9820,7 @@
       "name": "Bone Magi",
       "body": 1660,
       "kind": "monster",
-      "slot": 97,
+      "slot": 98,
       "drawn": [
         "attack1",
         "cast",
@@ -9843,7 +9875,7 @@
       "name": "Terathan Avenger",
       "body": 1662,
       "kind": "monster",
-      "slot": 98,
+      "slot": 99,
       "drawn": [
         "attack1",
         "cast",
@@ -9875,7 +9907,7 @@
       "name": "Orc Bomber",
       "body": 1663,
       "kind": "monster",
-      "slot": 99,
+      "slot": 100,
       "drawn": [
         "attack1",
         "die1",
@@ -9907,7 +9939,7 @@
       "name": "Stone Harpy",
       "body": 1664,
       "kind": "monster",
-      "slot": 100,
+      "slot": 101,
       "drawn": [
         "attack1",
         "die1",
@@ -9939,7 +9971,7 @@
       "name": "Swamp Dragon",
       "body": 1665,
       "kind": "monster",
-      "slot": 101,
+      "slot": 102,
       "drawn": [
         "attack1",
         "die1",
@@ -9971,7 +10003,7 @@
       "name": "Terathan Matriarch",
       "body": 1666,
       "kind": "monster",
-      "slot": 102,
+      "slot": 103,
       "drawn": [
         "attack1",
         "cast",
@@ -10003,7 +10035,7 @@
       "name": "Lava Serpent",
       "body": 1667,
       "kind": "monster",
-      "slot": 103,
+      "slot": 104,
       "drawn": [
         "attack1",
         "die1",
@@ -10035,7 +10067,39 @@
       "name": "Stone Gargoyle",
       "body": 1668,
       "kind": "monster",
-      "slot": 104,
+      "slot": 105,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Moug Guur",
+      "body": 1670,
+      "kind": "monster",
+      "slot": 106,
       "drawn": [
         "attack1",
         "die1",
@@ -10067,7 +10131,7 @@
       "name": "Blood Elemental",
       "body": 1671,
       "kind": "monster",
-      "slot": 105,
+      "slot": 107,
       "drawn": [
         "attack1",
         "cast",
@@ -10099,7 +10163,7 @@
       "name": "Nightmare",
       "body": 1744,
       "kind": "monster",
-      "slot": 106,
+      "slot": 108,
       "drawn": [
         "attack1",
         "attack2",
@@ -10128,10 +10192,65 @@
       }
     },
     {
+      "name": "Thrasher",
+      "body": 1745,
+      "kind": "animal",
+      "slot": 236,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Coil",
+      "body": 1746,
+      "kind": "monster",
+      "slot": 109,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Lich Lord",
       "body": 1747,
       "kind": "monster",
-      "slot": 107,
+      "slot": 110,
       "drawn": [
         "attack1",
         "cast",
@@ -10163,7 +10282,7 @@
       "name": "Gargoyle Enforcer",
       "body": 1749,
       "kind": "monster",
-      "slot": 108,
+      "slot": 111,
       "drawn": [
         "attack1",
         "die1",
@@ -10195,7 +10314,7 @@
       "name": "Gargoyle Destroyer",
       "body": 1750,
       "kind": "monster",
-      "slot": 109,
+      "slot": 112,
       "drawn": [
         "attack1",
         "die1",
@@ -10227,7 +10346,7 @@
       "name": "Efreet",
       "body": 1752,
       "kind": "monster",
-      "slot": 110,
+      "slot": 113,
       "drawn": [
         "attack1",
         "cast",
@@ -10259,7 +10378,7 @@
       "name": "Frenzied Ostard",
       "body": 1753,
       "kind": "animal",
-      "slot": 236,
+      "slot": 237,
       "drawn": [
         "attack1",
         "die1",
@@ -10282,7 +10401,39 @@
       "name": "Orc Brute",
       "body": 1754,
       "kind": "monster",
-      "slot": 111,
+      "slot": 114,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Saliva",
+      "body": 1756,
+      "kind": "monster",
+      "slot": 115,
       "drawn": [
         "attack1",
         "die1",
@@ -10314,7 +10465,7 @@
       "name": "Skeletal Mage",
       "body": 1757,
       "kind": "monster",
-      "slot": 112,
+      "slot": 116,
       "drawn": [
         "attack1",
         "cast",
@@ -10346,7 +10497,7 @@
       "name": "Chaos Daemon",
       "body": 1763,
       "kind": "monster",
-      "slot": 113,
+      "slot": 117,
       "drawn": [
         "attack1",
         "cast",
@@ -10378,7 +10529,7 @@
       "name": "Moloch",
       "body": 1764,
       "kind": "monster",
-      "slot": 114,
+      "slot": 118,
       "drawn": [
         "attack1",
         "cast",
@@ -10410,7 +10561,7 @@
       "name": "Crystal Vortex",
       "body": 1765,
       "kind": "monster",
-      "slot": 115,
+      "slot": 119,
       "drawn": [
         "attack1",
         "cast",
@@ -10439,10 +10590,42 @@
       }
     },
     {
+      "name": "Ant Lion",
+      "body": 1766,
+      "kind": "monster",
+      "slot": 120,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Juka Lord",
       "body": 1767,
       "kind": "monster",
-      "slot": 116,
+      "slot": 121,
       "drawn": [
         "attack1",
         "die1",
@@ -10474,7 +10657,7 @@
       "name": "Juka Mage",
       "body": 1768,
       "kind": "monster",
-      "slot": 117,
+      "slot": 122,
       "drawn": [
         "attack1",
         "cast",
@@ -10506,7 +10689,7 @@
       "name": "Elder Gazer",
       "body": 1769,
       "kind": "monster",
-      "slot": 118,
+      "slot": 123,
       "drawn": [
         "attack1",
         "cast",
@@ -10538,7 +10721,7 @@
       "name": "Frost Ooze",
       "body": 1771,
       "kind": "monster",
-      "slot": 119,
+      "slot": 124,
       "drawn": [
         "attack1",
         "die1",
@@ -10570,7 +10753,7 @@
       "name": "Frost Spider",
       "body": 1772,
       "kind": "monster",
-      "slot": 120,
+      "slot": 125,
       "drawn": [
         "attack1",
         "die1",
@@ -10602,7 +10785,7 @@
       "name": "Shadow Wisp",
       "body": 1773,
       "kind": "monster",
-      "slot": 121,
+      "slot": 126,
       "drawn": [
         "attack1",
         "cast",
@@ -10634,7 +10817,7 @@
       "name": "Red Solen Infiltrator Warrior",
       "body": 1774,
       "kind": "monster",
-      "slot": 122,
+      "slot": 127,
       "drawn": [
         "attack1",
         "die1",
@@ -10663,10 +10846,10 @@
       }
     },
     {
-      "name": "Fire Gargoyle",
-      "body": 1788,
+      "name": "Golem",
+      "body": 1785,
       "kind": "monster",
-      "slot": 123,
+      "slot": 128,
       "drawn": [
         "attack1",
         "die1",
@@ -10684,6 +10867,171 @@
         "stumble": "gethit1",
         "slapground": "attack1",
         "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Hydra",
+      "body": 1787,
+      "kind": "animal",
+      "slot": 238,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Fire Gargoyle",
+      "body": 1788,
+      "kind": "monster",
+      "slot": 129,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Beetle",
+      "body": 1789,
+      "kind": "monster",
+      "slot": 130,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Insane Dryad",
+      "body": 1792,
+      "kind": "animal",
+      "slot": 239,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Grobu",
+      "body": 1797,
+      "kind": "animal",
+      "slot": 240,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Putrefier",
+      "body": 1799,
+      "kind": "monster",
+      "slot": 131,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
         "misc4": "stand",
         "gethit2": "gethit1",
         "gethit3": "gethit1",
@@ -10698,7 +11046,7 @@
       "name": "Crystal Daemon",
       "body": 1800,
       "kind": "monster",
-      "slot": 124,
+      "slot": 132,
       "drawn": [
         "attack1",
         "cast",
@@ -10730,7 +11078,7 @@
       "name": "Red Solen Infiltrator Queen",
       "body": 1801,
       "kind": "monster",
-      "slot": 125,
+      "slot": 133,
       "drawn": [
         "attack1",
         "cast",
@@ -10762,7 +11110,7 @@
       "name": "Rotting Corpse",
       "body": 1802,
       "kind": "monster",
-      "slot": 126,
+      "slot": 134,
       "drawn": [
         "attack1",
         "die1",
@@ -10794,7 +11142,7 @@
       "name": "Shadow Wyrm",
       "body": 1803,
       "kind": "monster",
-      "slot": 127,
+      "slot": 135,
       "drawn": [
         "attack1",
         "die1",
@@ -10826,7 +11174,7 @@
       "name": "Ice Fiend",
       "body": 1804,
       "kind": "monster",
-      "slot": 128,
+      "slot": 136,
       "drawn": [
         "attack1",
         "cast",
@@ -10858,7 +11206,7 @@
       "name": "Arctic Ogre Lord",
       "body": 1805,
       "kind": "monster",
-      "slot": 129,
+      "slot": 137,
       "drawn": [
         "attack1",
         "die1",
@@ -10890,7 +11238,7 @@
       "name": "Ancient Lich",
       "body": 1806,
       "kind": "monster",
-      "slot": 130,
+      "slot": 138,
       "drawn": [
         "attack1",
         "cast",
@@ -10919,10 +11267,42 @@
       }
     },
     {
+      "name": "Jwilson",
+      "body": 1807,
+      "kind": "monster",
+      "slot": 139,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Unfrozen Mummy",
       "body": 1808,
       "kind": "monster",
-      "slot": 131,
+      "slot": 140,
       "drawn": [
         "attack1",
         "die1",
@@ -10954,7 +11334,7 @@
       "name": "Crystal Sea Serpent",
       "body": 1810,
       "kind": "monster",
-      "slot": 132,
+      "slot": 141,
       "drawn": [
         "attack1",
         "die1",
@@ -10986,7 +11366,7 @@
       "name": "Black Solen Queen",
       "body": 1811,
       "kind": "monster",
-      "slot": 133,
+      "slot": 142,
       "drawn": [
         "attack1",
         "cast",
@@ -11018,7 +11398,7 @@
       "name": "Ancient Wyrm",
       "body": 1813,
       "kind": "monster",
-      "slot": 134,
+      "slot": 143,
       "drawn": [
         "attack1",
         "die1",
@@ -11050,7 +11430,7 @@
       "name": "White Wyrm",
       "body": 1814,
       "kind": "monster",
-      "slot": 135,
+      "slot": 144,
       "drawn": [
         "attack1",
         "die1",
