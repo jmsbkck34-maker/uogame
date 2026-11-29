@@ -1,0 +1,9 @@
+{
+  "name": "Skeletal Mage",
+  "body": 1757,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

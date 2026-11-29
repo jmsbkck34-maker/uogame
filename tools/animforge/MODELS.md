@@ -237,3 +237,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1340 | ratman-archer | monster | ratman rig with new sprite details |
 | 1365 | ratman-mage | monster | ratman rig with new sprite details |
 | 1353 | hell-hound | monster | wolf-grey rig with new sprite details |
+| 1348 | lich | monster | Original undead caster rig |
+| 1660 | bone-magi | monster | Original undead caster rig |
+| 1747 | lich-lord | monster | Original undead caster rig |
+| 1757 | skeletal-mage | monster | Original undead caster rig |
+| 1806 | ancient-lich | monster | Original undead caster rig |
