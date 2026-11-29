@@ -4622,6 +4622,8 @@ namespace Server.Mobiles
 
             var amount = dropped.Amount;
 
+            Server.Custom.Pets.Companions.OnFed(this, from); // shard: a treat heals a companion
+
             if (amount > 0)
             {
                 var stamGain = dropped switch

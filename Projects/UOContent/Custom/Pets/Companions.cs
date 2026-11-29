@@ -383,6 +383,8 @@ public class Companions : GenericPersistence
                 continue;
             }
 
+            Rest(pet);
+
             switch (d.Trait)
             {
                 case CompanionTrait.Guardian:
@@ -460,6 +462,44 @@ public class Companions : GenericPersistence
         if (found > 0)
         {
             pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*barks at something*" : "*hisses at something*");
+        }
+    }
+
+    // ------------------------------------------------------------------ healing
+
+    private static readonly Dictionary<BaseCreature, long> _lastTreat = new();
+    private const int TreatCooldownMs = 30000;
+
+    /// <summary>Favourite food (meat for dogs, fish for cats) heals a quarter of its hits, once every 30 seconds.</summary>
+    public static void OnFed(BaseCreature pet, Mobile from)
+    {
+        if (!IsCompanion(pet) || pet.IsDeadPet)
+        {
+            return;
+        }
+
+        var now = Core.TickCount;
+        if (_lastTreat.TryGetValue(pet, out var last) && now - last < TreatCooldownMs)
+        {
+            from.SendMessage($"{pet.Name} happily eats, but isn't ready for another healing treat yet.");
+            return;
+        }
+
+        _lastTreat[pet] = now;
+        if (pet.Hits < pet.HitsMax)
+        {
+            pet.Hits = Math.Min(pet.HitsMax, pet.Hits + Math.Max(1, pet.HitsMax / 4));
+            pet.FixedParticles(0x376A, 9, 32, 5005, EffectLayer.Waist);
+            pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, "*looks much better*");
+        }
+    }
+
+    // Out of combat, every companion slowly heals itself (2% of its hits each tick of 4 seconds).
+    private static void Rest(BaseCreature pet)
+    {
+        if (pet.Hits < pet.HitsMax && pet.Combatant == null && !pet.Warmode && !pet.Poisoned)
+        {
+            pet.Hits = Math.Min(pet.HitsMax, pet.Hits + Math.Max(1, pet.HitsMax / 50));
         }
     }
 

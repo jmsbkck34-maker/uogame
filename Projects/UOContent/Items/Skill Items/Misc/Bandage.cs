@@ -204,6 +204,16 @@ public class BandageContext : Timer
         var primarySkill = GetPrimarySkill(Patient);
         var secondarySkill = GetSecondarySkill(Patient);
 
+        // Shard: on your own companion, bandages use your Healing and Anatomy when they beat Veterinary and Animal Lore.
+        if (Patient is BaseCreature companion && Server.Custom.Pets.Companions.IsCompanion(companion) &&
+            companion.ControlMaster == Healer &&
+            Healer.Skills.Healing.Value + Healer.Skills.Anatomy.Value >
+            Healer.Skills.Veterinary.Value + Healer.Skills.AnimalLore.Value)
+        {
+            primarySkill = SkillName.Healing;
+            secondarySkill = SkillName.Anatomy;
+        }
+
         var petPatient = Patient as BaseCreature;
 
         if (!Healer.Alive)

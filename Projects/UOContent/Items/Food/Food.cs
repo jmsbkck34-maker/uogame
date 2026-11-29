@@ -71,6 +71,13 @@ public abstract partial class Food : Item
             {
                 from.ApplyPoison(Poisoner, Poison);
             }
+            else if (from.Alive)
+            {
+                // Shard: a meal heals a little and refreshes stamina (more for more filling food).
+                var fill = System.Math.Max(1, FillFactor);
+                from.Heal(3 + 2 * fill, from, false);
+                from.Stam = System.Math.Min(from.StamMax, from.Stam + 10 + 5 * fill);
+            }
 
             Consume();
             return true;
