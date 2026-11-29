@@ -127,7 +127,11 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1323 | bogling | monster | Reskin round 2: Bogling |
 | 1324 | spectre | monster | Reskin round 2: Spectre |
 | 1326 | earth-elemental | monster | Reskin round 2: Earth Elemental |
-| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1327–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
+| 1327 | imp | monster | Reskin round 2: Imp |
+| 1328 | scorpion | monster | Reskin round 2: Scorpion |
+| 1329 | acid-elemental | monster | Reskin round 2: Acid Elemental |
+| 1330 | sewer-rat | animal | Reskin round 2: Sewer Rat |
+| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1331–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |
