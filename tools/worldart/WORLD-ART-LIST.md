@@ -268,11 +268,3 @@ Found by checking every tile on the Felucca map against the pack. These ground t
 Big trees are built from several narrow pieces that stand side by side (and trunk pieces stacked up). Pieces drawn as separate rectangles show hard straight vertical lines in game. For each tree, lay its pieces out the way the map places them, draw the canopy as one shape across all of them, then cut it back into the pieces, so leaves continue from one piece into the next and only the outer pieces have a rounded edge. Keep each piece's size the same, and keep one colour per tree (no orange slice inside a green tree).
 
 Only tree pieces are listed (arches, railings and waterfalls run to their edges on purpose). **These are candidates to check by eye, not all broken:** inner slices of a properly drawn tree are supposed to run to their image edges (the leaves carry on into the next slice). What's wrong is a join where the next slice doesn't continue the shape or colour. Render each tree with its pieces side by side and fix only the bad joins. Re-scanned after the first canopy pass: 247 pieces still have a flat edge: 0x0D42-0x0D53, 0x0D58-0x0D5A, 0x0D5C-0x0D69, 0x0D6F-0x0D71, 0x0D73-0x0D7F, 0x0D84-0x0D90, 0x0D97, 0x12B6-0x12BC, 0x12BF-0x12C7, 0x1B23-0x1B24, 0x1B26, 0x309C-0x309F, 0x30A1-0x30A5, 0x30BE, 0x30C4, 0x30C6, 0x30C8-0x30CF, 0x30D2-0x30D3, 0x39A9-0x39AC, 0x39B1-0x39BC, 0x39C3-0x39CA, 0x39CD-0x39D3, 0x39E9-0x39F0, 0x39F2, 0x39F5-0x39F8, 0x3A04-0x3A05, 0x3A09-0x3A1D, 0x3A33-0x3A3F, 0x3A41-0x3A44, 0x3A9D-0x3AA2, 0x3AA5-0x3AA7, 0x3AAB-0x3AAD, 0x3AAF-0x3AB8, 0x3ABC-0x3ABF, 0x3AC1-0x3AC2, 0x3AC4-0x3AC9, 0x3ACC-0x3AD5, 0x3ADF-0x3AE6, 0x3AE8-0x3AEB, 0x3AEE
-
-## Round 10 Spell effects
-
-Fireball uses these sixteen art frames through the existing client animation rooted at 0x36D4. Meteor Swarm and other effects that use the same graphic share this art.
-
-| Group | Kind | Pieces | Times on map | Art IDs |
-|---|---|---:|---:|---|
-| Fireball projectile | object | 16 | ? | 0x36D4-0x36E3 |
