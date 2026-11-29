@@ -204,7 +204,7 @@ public static class CreatureModels
         [typeof(TerathanWarrior)] = new[] { 1386 },
 
         // Reskin round 3 (tools/animforge/RESKINS-FULL-LIST.md)
-        [typeof(Chiikkaha)] = new[] { 1387 },
+        [typeof(Chiikkaha)] = new[] { 1203 }, // shares ratman (bestiary)
         [typeof(Mummy)] = new[] { 1389 },
         [typeof(LavaLizard)] = new[] { 1390 },
         [typeof(OphidianMatriarch)] = new[] { 1391 },
@@ -216,13 +216,13 @@ public static class CreatureModels
         [typeof(HellCat)] = new[] { 1397 },
         [typeof(EvilMageLord)] = new[] { 1398 },
         [typeof(OrcCaptain)] = new[] { 1399 },
-        [typeof(HordeMinion)] = new[] { 1652 },
+        [typeof(HordeMinion)] = new[] { 1327 }, // shares imp (bestiary)
         [typeof(BlackSolenWarrior)] = new[] { 1653 },
         [typeof(SkeletalKnight)] = new[] { 1654 },
         [typeof(DullCopperElemental)] = new[] { 1655 },
-        [typeof(SwampTentacle)] = new[] { 1656 },
+        [typeof(SwampTentacle)] = new[] { 1337 }, // shares whipping-vine (bestiary)
         [typeof(ShadowFiend)] = new[] { 1657 },
-        [typeof(InterredGrizzle)] = new[] { 1658 },
+        [typeof(InterredGrizzle)] = new[] { 1206 }, // shares zombie (bestiary)
         [typeof(GazerLarva)] = new[] { 1659 },
         [typeof(BoneMagi)] = new[] { 1660 },
         [typeof(DesertOstard)] = new[] { 1661 },
@@ -233,19 +233,19 @@ public static class CreatureModels
         [typeof(TerathanMatriarch)] = new[] { 1666 },
         [typeof(LavaSerpent)] = new[] { 1667 },
         [typeof(StoneGargoyle)] = new[] { 1668 },
-        [typeof(MougGuur)] = new[] { 1670 },
+        [typeof(MougGuur)] = new[] { 1199 }, // shares ettin (bestiary)
         [typeof(BloodElemental)] = new[] { 1671 },
         [typeof(Nightmare)] = new[] { 1744 },
-        [typeof(Thrasher)] = new[] { 1745 },
-        [typeof(Coil)] = new[] { 1746 },
+        [typeof(Thrasher)] = new[] { 1310 }, // shares alligator (bestiary)
+        [typeof(Coil)] = new[] { 1237 }, // shares giant-serpent (bestiary)
         [typeof(LichLord)] = new[] { 1747 },
         [typeof(GargoyleEnforcer)] = new[] { 1749 },
         [typeof(GargoyleDestroyer)] = new[] { 1750 },
-        [typeof(Tangle)] = new[] { 1751 },
+        [typeof(Tangle)] = new[] { 1337 }, // shares whipping-vine (bestiary)
         [typeof(Efreet)] = new[] { 1752 },
         [typeof(FrenziedOstard)] = new[] { 1753 },
         [typeof(OrcBrute)] = new[] { 1754 },
-        [typeof(CrystalLatticeSeeker)] = new[] { 1755 },
+        [typeof(CrystalLatticeSeeker)] = new[] { 1393 }, // shares crystal-wisp (bestiary)
         [typeof(Saliva)] = new[] { 1756 },
         [typeof(SkeletalMage)] = new[] { 1757 },
         [typeof(ChaosDaemon)] = new[] { 1763 },
@@ -260,16 +260,16 @@ public static class CreatureModels
         [typeof(ShadowWisp)] = new[] { 1773 },
         [typeof(RedSolenInfiltratorWarrior)] = new[] { 1774 },
         [typeof(Golem)] = new[] { 1785 },
-        [typeof(Abscess)] = new[] { 1786 },
+        [typeof(Abscess)] = new[] { 1320 }, // shares plague-beast (bestiary)
         [typeof(Hydra)] = new[] { 1787 },
         [typeof(FireGargoyle)] = new[] { 1788 },
         [typeof(Beetle)] = new[] { 1789 },
         [typeof(InsaneDryad)] = new[] { 1792 },
-        [typeof(SpectralArmour)] = new[] { 1793 },
-        [typeof(Troglodyte)] = new[] { 1796 },
-        [typeof(Grobu)] = new[] { 1797 },
-        [typeof(Lurg)] = new[] { 1798 },
-        [typeof(Putrefier)] = new[] { 1799 },
+        [typeof(SpectralArmour)] = new[] { 1395 }, // shares bone-knight (bestiary)
+        [typeof(Troglodyte)] = new[] { 1201 }, // shares ogre (bestiary)
+        [typeof(Grobu)] = new[] { 1219 }, // shares bear-black (bestiary)
+        [typeof(Lurg)] = new[] { 1200 }, // shares troll (bestiary)
+        [typeof(Putrefier)] = new[] { 1320 }, // shares plague-beast (bestiary)
         [typeof(CrystalDaemon)] = new[] { 1800 },
         [typeof(RedSolenInfiltratorQueen)] = new[] { 1801 },
         [typeof(RottingCorpse)] = new[] { 1802 },
@@ -277,14 +277,14 @@ public static class CreatureModels
         [typeof(IceFiend)] = new[] { 1804 },
         [typeof(ArcticOgreLord)] = new[] { 1805 },
         [typeof(AncientLich)] = new[] { 1806 },
-        [typeof(Jwilson)] = new[] { 1807 },
+        [typeof(Jwilson)] = new[] { 1315 }, // shares rabbit (bestiary)
         [typeof(UnfrozenMummy)] = new[] { 1808 },
-        [typeof(Ferret)] = new[] { 1809 },
+        [typeof(Ferret)] = new[] { 1315 }, // shares rabbit (bestiary)
         [typeof(CrystalSeaSerpent)] = new[] { 1810 },
         [typeof(BlackSolenQueen)] = new[] { 1811 },
         [typeof(AncientWyrm)] = new[] { 1813 },
         [typeof(WhiteWyrm)] = new[] { 1814 },
-        [typeof(HarrowerTentacles)] = new[] { 1815 }
+        [typeof(HarrowerTentacles)] = new[] { 1337 } // shares whipping-vine (bestiary)
     };
 
     public static void Initialize()

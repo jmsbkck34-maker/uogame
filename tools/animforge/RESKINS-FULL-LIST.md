@@ -121,7 +121,7 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 
 | # | Folder | Body | Creature | Kind | Where it spawns |
 |---|---|---|---|---|---|
-| 121 | chiikkaha | 1387 | Chiikkaha | monster | Sanctuary |
+| 121 | ~~chiikkaha~~ | ~~1387~~ | ~~Chiikkaha~~ **done: shares the ratman model (no art needed)** | - | Sanctuary |
 | 122 | ~~savage~~ | ~~1388~~ | ~~Savage~~ **done: random fitting townsfolk look (no art needed)** | - | LostLands; Outdoors |
 | 123 | mummy | 1389 | Mummy | monster | Covetous; Deceit |
 | 124 | lava-lizard | 1390 | Lava Lizard | animal | Fire; TrinsicPassage |
@@ -134,13 +134,13 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 131 | hell-cat | 1397 | Hell Cat | animal | Fire; TrinsicPassage |
 | 132 | evil-mage-lord | 1398 | Evil Mage Lord | monster | Fire; Shame |
 | 133 | orc-captain | 1399 | Orc Captain | monster | OrcCaves; Sanctuary |
-| 134 | horde-minion | 1652 | Horde Minion | monster | Outdoors |
+| 134 | ~~horde-minion~~ | ~~1652~~ | ~~Horde Minion~~ **done: shares the imp model (no art needed)** | - | Outdoors |
 | 135 | black-solen-warrior | 1653 | Black Solen Warrior | monster | SolenHive |
 | 136 | skeletal-knight | 1654 | Skeletal Knight | monster | Covetous; Deceit; Khaldun |
 | 137 | dull-copper-elemental | 1655 | Dull Copper Elemental | monster | Shame |
-| 138 | swamp-tentacle | 1656 | Swamp Tentacle | monster | BlightedGrove |
+| 138 | ~~swamp-tentacle~~ | ~~1656~~ | ~~Swamp Tentacle~~ **done: shares the whipping-vine model (no art needed)** | - | BlightedGrove |
 | 139 | shadow-fiend | 1657 | Shadow Fiend | monster | Khaldun |
-| 140 | interred-grizzle | 1658 | Interred Grizzle | animal | PalaceOfParoxysmus |
+| 140 | ~~interred-grizzle~~ | ~~1658~~ | ~~Interred Grizzle~~ **done: shares the zombie model (no art needed)** | - | PalaceOfParoxysmus |
 | 141 | gazer-larva | 1659 | Gazer Larva | monster | Covetous; Hythloth |
 | 142 | bone-magi | 1660 | Bone Magi | monster | Deceit; Fire; Khaldun |
 | 143 | desert-ostard | 1661 | Desert Ostard | animal | LostLands |
@@ -152,20 +152,20 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 149 | lava-serpent | 1667 | Lava Serpent | monster | Fire |
 | 150 | stone-gargoyle | 1668 | Stone Gargoyle | monster | Hythloth |
 | 151 | ~~cursed~~ | ~~1669~~ | ~~Cursed~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
-| 152 | moug-guur | 1670 | Moug Guur | monster | Sanctuary |
+| 152 | ~~moug-guur~~ | ~~1670~~ | ~~Moug Guur~~ **done: shares the ettin model (no art needed)** | - | Sanctuary |
 | 153 | blood-elemental | 1671 | Blood Elemental | monster | Shame |
 | 154 | nightmare | 1744 | Nightmare | monster | TerathanKeep |
-| 155 | thrasher | 1745 | Thrasher | animal | BlightedGrove |
-| 156 | coil | 1746 | Coil | monster | BlightedGrove |
+| 155 | ~~thrasher~~ | ~~1745~~ | ~~Thrasher~~ **done: shares the alligator model (no art needed)** | - | BlightedGrove |
+| 156 | ~~coil~~ | ~~1746~~ | ~~Coil~~ **done: shares the giant-serpent model (no art needed)** | - | BlightedGrove |
 | 157 | lich-lord | 1747 | Lich Lord | monster | Deceit; Fire |
 | 158 | ~~savage-rider~~ | ~~1748~~ | ~~Savage Rider~~ **done: random fitting townsfolk look (no art needed)** | - | LostLands; Outdoors |
 | 159 | gargoyle-enforcer | 1749 | Gargoyle Enforcer | monster | Sanctuary |
 | 160 | gargoyle-destroyer | 1750 | Gargoyle Destroyer | monster | Sanctuary |
-| 161 | tangle | 1751 | Tangle | monster | BlightedGrove |
+| 161 | ~~tangle~~ | ~~1751~~ | ~~Tangle~~ **done: shares the whipping-vine model (no art needed)** | - | BlightedGrove |
 | 162 | efreet | 1752 | Efreet | monster | Fire |
 | 163 | frenzied-ostard | 1753 | Frenzied Ostard | animal | LostLands |
 | 164 | orc-brute | 1754 | Orc Brute | monster | OrcCaves; Sanctuary |
-| 165 | crystal-lattice-seeker | 1755 | Crystal Lattice Seeker | monster | PrismOfLight |
+| 165 | ~~crystal-lattice-seeker~~ | ~~1755~~ | ~~Crystal Lattice Seeker~~ **done: shares the crystal-wisp model (no art needed)** | - | PrismOfLight |
 | 166 | saliva | 1756 | Saliva | monster | BlightedGrove |
 | 167 | skeletal-mage | 1757 | Skeletal Mage | monster | Fire; Khaldun |
 | 168 | ~~savage-shaman~~ | ~~1758~~ | ~~Savage Shaman~~ **done: random fitting townsfolk look (no art needed)** | - | LostLands; Outdoors |
@@ -192,20 +192,20 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 189 | ~~hire-thief~~ | ~~1783~~ | ~~Hire Thief~~ **done: random fitting townsfolk look (no art needed)** | - | TownsPeople |
 | 190 | ~~hire-paladin~~ | ~~1784~~ | ~~Hire Paladin~~ **done: random fitting townsfolk look (no art needed)** | - | TownsPeople |
 | 191 | golem | 1785 | Golem | monster | Wrong |
-| 192 | abscess | 1786 | Abscess | animal | BlightedGrove |
+| 192 | ~~abscess~~ | ~~1786~~ | ~~Abscess~~ **done: shares the plague-beast model (no art needed)** | - | BlightedGrove |
 | 193 | hydra | 1787 | Hydra | animal | BlightedGrove |
 | 194 | fire-gargoyle | 1788 | Fire Gargoyle | monster | Hythloth |
 | 195 | beetle | 1789 | Beetle | monster | SolenHive |
 | 196 | ~~order-guard~~ | ~~1790~~ | ~~Order Guard~~ **done: random fitting townsfolk look (no art needed)** | - | TownsPeople; Vendors |
 | 197 | ~~golem-controller~~ | ~~1791~~ | ~~Golem Controller~~ **done: random fitting townsfolk look (no art needed)** | - | Wrong |
 | 198 | insane-dryad | 1792 | Insane Dryad | animal | BlightedGrove |
-| 199 | spectral-armour | 1793 | Spectral Armour | monster | Khaldun |
+| 199 | ~~spectral-armour~~ | ~~1793~~ | ~~Spectral Armour~~ **done: shares the bone-knight model (no art needed)** | - | Khaldun |
 | 200 | ~~khaldun-zealot~~ | ~~1794~~ | ~~Khaldun Zealot~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
 | 201 | ~~khaldun-summoner~~ | ~~1795~~ | ~~Khaldun Summoner~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
-| 202 | troglodyte | 1796 | Troglodyte | animal | PaintedCaves |
-| 203 | grobu | 1797 | Grobu | animal | PaintedCaves |
-| 204 | lurg | 1798 | Lurg | animal | PaintedCaves |
-| 205 | putrefier | 1799 | Putrefier | monster | PalaceOfParoxysmus |
+| 202 | ~~troglodyte~~ | ~~1796~~ | ~~Troglodyte~~ **done: shares the ogre model (no art needed)** | - | PaintedCaves |
+| 203 | ~~grobu~~ | ~~1797~~ | ~~Grobu~~ **done: shares the bear-black model (no art needed)** | - | PaintedCaves |
+| 204 | ~~lurg~~ | ~~1798~~ | ~~Lurg~~ **done: shares the troll model (no art needed)** | - | PaintedCaves |
+| 205 | ~~putrefier~~ | ~~1799~~ | ~~Putrefier~~ **done: shares the plague-beast model (no art needed)** | - | PalaceOfParoxysmus |
 | 206 | crystal-daemon | 1800 | Crystal Daemon | monster | PrismOfLight |
 | 207 | red-solen-infiltrator-queen | 1801 | Red Solen Infiltrator Queen | monster | SolenHive |
 | 208 | rotting-corpse | 1802 | Rotting Corpse | monster | Covetous |
@@ -213,15 +213,15 @@ Not reviewed in detail yet: a few may still be merged or dropped, so the body nu
 | 210 | ice-fiend | 1804 | Ice Fiend | monster | Ice |
 | 211 | arctic-ogre-lord | 1805 | Arctic Ogre Lord | monster | Ice |
 | 212 | ancient-lich | 1806 | Ancient Lich | monster | Khaldun |
-| 213 | jwilson | 1807 | Jwilson | monster | Outdoors |
+| 213 | ~~jwilson~~ | ~~1807~~ | ~~Jwilson~~ **done: shares the rabbit model (no art needed)** | - | Outdoors |
 | 214 | unfrozen-mummy | 1808 | Unfrozen Mummy | monster | PrismOfLight |
-| 215 | ferret | 1809 | Ferret | animal | PrismOfLight |
+| 215 | ~~ferret~~ | ~~1809~~ | ~~Ferret~~ **done: shares the rabbit model (no art needed)** | - | PrismOfLight |
 | 216 | crystal-sea-serpent | 1810 | Crystal Sea Serpent | monster | PrismOfLight |
 | 217 | black-solen-queen | 1811 | Black Solen Queen | monster | SolenHive |
 | 218 | ~~chaos-guard~~ | ~~1812~~ | ~~Chaos Guard~~ **done: random fitting townsfolk look (no art needed)** | - | TownsPeople |
 | 219 | ancient-wyrm | 1813 | Ancient Wyrm | monster | Destard |
 | 220 | white-wyrm | 1814 | White Wyrm | monster | Ice |
-| 221 | harrower-tentacles | 1815 | Harrower Tentacles | monster | Khaldun |
+| 221 | ~~harrower-tentacles~~ | ~~1815~~ | ~~Harrower Tentacles~~ **done: shares the whipping-vine model (no art needed)** | - | Khaldun |
 | 222 | ~~tavara-sewel~~ | ~~1816~~ | ~~Tavara Sewel~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
 | 223 | ~~grimmoch-drummel~~ | ~~1817~~ | ~~Grimmoch Drummel~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
 | 224 | ~~lysander-gathenwale~~ | ~~1818~~ | ~~Lysander Gathenwale~~ **done: random fitting townsfolk look (no art needed)** | - | Khaldun |
