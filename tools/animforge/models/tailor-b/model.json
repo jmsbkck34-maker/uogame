@@ -1,9 +1,9 @@
 {
-    "name":  "Tailor B",
-    "body":  1083,
-    "kind":  "monster",
-    "anchor":  [
-                   72,
-                   82
-               ]
+  "name": "Tailor B",
+  "body": 1083,
+  "kind": "people",
+  "anchor": [
+    72,
+    82
+  ]
 }

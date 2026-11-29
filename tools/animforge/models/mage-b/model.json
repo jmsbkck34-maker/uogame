@@ -1,9 +1,9 @@
 {
-    "name":  "Mage B",
-    "body":  1080,
-    "kind":  "monster",
-    "anchor":  [
-                   72,
-                   82
-               ]
+  "name": "Mage B",
+  "body": 1080,
+  "kind": "people",
+  "anchor": [
+    72,
+    82
+  ]
 }

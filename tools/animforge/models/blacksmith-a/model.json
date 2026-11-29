@@ -1,9 +1,9 @@
 {
-    "name":  "Blacksmith A",
-    "body":  1076,
-    "kind":  "monster",
-    "anchor":  [
-                   72,
-                   82
-               ]
+  "name": "Blacksmith A",
+  "body": 1076,
+  "kind": "people",
+  "anchor": [
+    72,
+    82
+  ]
 }

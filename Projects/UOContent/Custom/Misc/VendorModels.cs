@@ -71,9 +71,9 @@ public static class VendorModels
 
     private static readonly HashSet<int> _allBodies = new();
 
-    // Blacksmiths hammer now and then while idle (monster action 7, "misc1", 8 frames).
+    // Blacksmiths hammer now and then while idle (people action 6, "fidget2", 8 frames; was monster misc1).
     private static readonly int[] _hammerBodies = { 1076, 1077, 1078 };
-    private const int HammerAction = 7;
+    private const int HammerAction = 6;
     private const int HammerFrames = 8;
     private static readonly HashSet<BaseVendor> _smiths = new();
     private static Timer _idleTimer;

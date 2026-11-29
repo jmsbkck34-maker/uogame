@@ -1,7 +1,7 @@
 {
   "name": "Cleric",
   "body": 1006,
-  "kind": "monster",
+  "kind": "people",
   "anchor": [
     72,
     82

@@ -25,6 +25,7 @@ The art rules (view, sizes, colours, transparency, actions for each kind) are in
   - **`monster`:** creatures and NPCs.
   - **`animal`:** creatures with run, eat and similar actions.
   - **`people`:** a full player body, 35 actions including mounted ones. Worn equipment doesn't show on custom bodies.
+  - **NPCs (vendors, artisans, mentors) are `people` too**, even with only `walk_unarmed`, `stand`, `fidget1` and `die1` drawn: AnimForge borrows the rest. This keeps the small monster section (200 models) free for creatures. Monster kind is for creatures that fight.
 
 ## Body numbers
 
@@ -34,11 +35,11 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 |---|---|---|---|
 | 1000 | gloom-wisp | monster | Test creature (`[add GloomWisp`) |
 | 1001 | lantern-summoner | monster | Lantern Summoner creature; future Summoner mentor |
-| 1002 | shapeshifter | monster | Future Shapeshifter mentor |
-| 1003 | bard | monster | Future Bard mentor |
-| 1004 | crafter | monster | Tobias, the Guild Artisan |
-| 1005 | beastmaster | monster | Future Beastmaster mentor |
-| 1006 | cleric | monster | Future Cleric mentor |
+| 1002 | shapeshifter | people | Future Shapeshifter mentor |
+| 1003 | bard | people | Future Bard mentor |
+| 1004 | crafter | people | Tobias, the Guild Artisan |
+| 1005 | beastmaster | people | Future Beastmaster mentor |
+| 1006 | cleric | people | Future Cleric mentor |
 | 1010 | moss-wolf | animal | Moss Wolf shapeshift form |
 | 1011 | bark-bear | animal | Bark Bear shapeshift form |
 | 1012 | thorn-drake | animal | Thorn Drake shapeshift form |
@@ -51,10 +52,10 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1088 | warlord-player | people | Warlord player body (class look, male) |
 | 1089 | hunter-player | people | Hunter player body (class look, female) |
 | 1090 | assassin-player | people | Assassin player body (class look, male) |
-| 1076–1078 | blacksmith-a, -b, -c | monster | Blacksmith vendors and guildmasters, 3 colour variants (live) |
-| 1079–1081 | mage-a, -b, -c | monster | Mage vendors and guildmasters, 3 colour variants (live) |
-| 1082–1084 | tailor-a, -b, -c | monster | Tailor vendors and guildmasters, shared by Weaver, 3 colour variants (live) |
-| 1085–1087 | alchemist-a, -b, -c | monster | Alchemist vendors, 3 colour variants (live) |
+| 1076–1078 | blacksmith-a, -b, -c | people | Blacksmith vendors and guildmasters, 3 colour variants (live) |
+| 1079–1081 | mage-a, -b, -c | people | Mage vendors and guildmasters, 3 colour variants (live) |
+| 1082–1084 | tailor-a, -b, -c | people | Tailor vendors and guildmasters, shared by Weaver, 3 colour variants (live) |
+| 1085–1087 | alchemist-a, -b, -c | people | Alchemist vendors, 3 colour variants (live) |
 | 1091 | cleric-player | people | Cleric player body (class look, female) |
 | 1092 | bard-player | people | Bard player body (class look, male) |
 | 1093 | beastmaster-player | people | Beastmaster player body (class look, male) |
@@ -97,35 +98,35 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1223 | (planned: great-hart) | animal | Reskin batch 1: Great Hart |
 | 1224 | (planned: boar) | animal | Reskin batch 1: Boar |
 | Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, 1225–1238 | | Use these for new models |
-| 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | monster | Innkeeper, 3 colour variants |
-| 1103–1105 | armorer-a, armorer-b, armorer-c | monster | Armorer, 3 colour variants |
-| 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | monster | Weaponsmith, 3 colour variants |
-| 1109–1111 | banker-a, banker-b, banker-c | monster | Banker, 3 colour variants |
-| 1112–1114 | minter-a, minter-b, minter-c | monster | Minter, 3 colour variants |
-| 1115–1117 | provisioner-a, provisioner-b, provisioner-c | monster | Provisioner and Merchant Guildmaster, 3 colour variants |
-| 1118–1120 | cobbler-a, cobbler-b, cobbler-c | monster | Cobbler, 3 colour variants |
-| 1121–1123 | fisherman-a, fisherman-b, fisherman-c | monster | Fisherman and Fisher Guildmaster, 3 colour variants |
-| 1124–1126 | butcher-a, butcher-b, butcher-c | monster | Butcher, 3 colour variants |
-| 1127–1129 | healer-a, healer-b, healer-c | monster | Healer, Healer Guildmaster, and Wandering Healer, 3 colour variants |
-| 1130–1132 | tavernkeeper-a, tavernkeeper-b, tavernkeeper-c | monster | Tavern Keeper and Barkeeper, 3 colour variants |
-| 1133–1135 | waiter-a, waiter-b, waiter-c | monster | Waiter, 3 colour variants |
-| 1136–1138 | cook-a, cook-b, cook-c | monster | Cook, 3 colour variants |
-| 1139–1141 | baker-a, baker-b, baker-c | monster | Baker, 3 colour variants |
-| 1142–1144 | animaltrainer-a, animaltrainer-b, animaltrainer-c | monster | Animal Trainer, 3 colour variants |
-| 1145–1147 | shipwright-a, shipwright-b, shipwright-c | monster | Shipwright, 3 colour variants |
-| 1148–1150 | herbalist-a, herbalist-b, herbalist-c | monster | Herbalist, 3 colour variants |
-| 1151–1153 | carpenter-a, carpenter-b, carpenter-c | monster | Carpenter, 3 colour variants |
-| 1154–1156 | architect-a, architect-b, architect-c | monster | Architect and Real Estate Broker, 3 colour variants |
-| 1157–1159 | mapmaker-a, mapmaker-b, mapmaker-c | monster | Mapmaker, 3 colour variants |
-| 1160–1162 | tinker-a, tinker-b, tinker-c | monster | Tinker and Tinker Guildmaster, 3 colour variants |
-| 1163–1165 | jeweler-a, jeweler-b, jeweler-c | monster | Jeweler, 3 colour variants |
-| 1166–1168 | tanner-a, tanner-b, tanner-c | monster | Tanner and Furtrader, 3 colour variants |
-| 1169–1171 | hairstylist-a, hairstylist-b, hairstylist-c | monster | Custom Hairstylist, 3 colour variants |
-| 1172–1174 | scribe-a, scribe-b, scribe-c | monster | Scribe, 3 colour variants |
-| 1175–1177 | bowyer-a, bowyer-b, bowyer-c | monster | Bowyer and Ranger Guildmaster, 3 colour variants |
-| 1178–1180 | farmer-a, farmer-b, farmer-c | monster | Farmer, Rancher, and Beekeeper, 3 colour variants |
-| 1181–1183 | bard-vendor-a, bard-vendor-b, bard-vendor-c | monster | Bard and Bard Guildmaster, 3 colour variants |
-| 1184–1186 | warriorguildmaster-a, warriorguildmaster-b, warriorguildmaster-c | monster | Warrior Guildmaster, 3 colour variants |
-| 1187–1189 | minerguildmaster-a, minerguildmaster-b, minerguildmaster-c | monster | Miner Guildmaster, 3 colour variants |
-| 1190–1192 | thiefguildmaster-a, thiefguildmaster-b, thiefguildmaster-c | monster | Thief Guildmaster, 3 colour variants |
+| 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
+| 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
+| 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |
+| 1109–1111 | banker-a, banker-b, banker-c | people | Banker, 3 colour variants |
+| 1112–1114 | minter-a, minter-b, minter-c | people | Minter, 3 colour variants |
+| 1115–1117 | provisioner-a, provisioner-b, provisioner-c | people | Provisioner and Merchant Guildmaster, 3 colour variants |
+| 1118–1120 | cobbler-a, cobbler-b, cobbler-c | people | Cobbler, 3 colour variants |
+| 1121–1123 | fisherman-a, fisherman-b, fisherman-c | people | Fisherman and Fisher Guildmaster, 3 colour variants |
+| 1124–1126 | butcher-a, butcher-b, butcher-c | people | Butcher, 3 colour variants |
+| 1127–1129 | healer-a, healer-b, healer-c | people | Healer, Healer Guildmaster, and Wandering Healer, 3 colour variants |
+| 1130–1132 | tavernkeeper-a, tavernkeeper-b, tavernkeeper-c | people | Tavern Keeper and Barkeeper, 3 colour variants |
+| 1133–1135 | waiter-a, waiter-b, waiter-c | people | Waiter, 3 colour variants |
+| 1136–1138 | cook-a, cook-b, cook-c | people | Cook, 3 colour variants |
+| 1139–1141 | baker-a, baker-b, baker-c | people | Baker, 3 colour variants |
+| 1142–1144 | animaltrainer-a, animaltrainer-b, animaltrainer-c | people | Animal Trainer, 3 colour variants |
+| 1145–1147 | shipwright-a, shipwright-b, shipwright-c | people | Shipwright, 3 colour variants |
+| 1148–1150 | herbalist-a, herbalist-b, herbalist-c | people | Herbalist, 3 colour variants |
+| 1151–1153 | carpenter-a, carpenter-b, carpenter-c | people | Carpenter, 3 colour variants |
+| 1154–1156 | architect-a, architect-b, architect-c | people | Architect and Real Estate Broker, 3 colour variants |
+| 1157–1159 | mapmaker-a, mapmaker-b, mapmaker-c | people | Mapmaker, 3 colour variants |
+| 1160–1162 | tinker-a, tinker-b, tinker-c | people | Tinker and Tinker Guildmaster, 3 colour variants |
+| 1163–1165 | jeweler-a, jeweler-b, jeweler-c | people | Jeweler, 3 colour variants |
+| 1166–1168 | tanner-a, tanner-b, tanner-c | people | Tanner and Furtrader, 3 colour variants |
+| 1169–1171 | hairstylist-a, hairstylist-b, hairstylist-c | people | Custom Hairstylist, 3 colour variants |
+| 1172–1174 | scribe-a, scribe-b, scribe-c | people | Scribe, 3 colour variants |
+| 1175–1177 | bowyer-a, bowyer-b, bowyer-c | people | Bowyer and Ranger Guildmaster, 3 colour variants |
+| 1178–1180 | farmer-a, farmer-b, farmer-c | people | Farmer, Rancher, and Beekeeper, 3 colour variants |
+| 1181–1183 | bard-vendor-a, bard-vendor-b, bard-vendor-c | people | Bard and Bard Guildmaster, 3 colour variants |
+| 1184–1186 | warriorguildmaster-a, warriorguildmaster-b, warriorguildmaster-c | people | Warrior Guildmaster, 3 colour variants |
+| 1187–1189 | minerguildmaster-a, minerguildmaster-b, minerguildmaster-c | people | Miner Guildmaster, 3 colour variants |
+| 1190–1192 | thiefguildmaster-a, thiefguildmaster-b, thiefguildmaster-c | people | Thief Guildmaster, 3 colour variants |
 | up to 1238 | | | Highest allowed body number (above it, the client's own tables start again) |

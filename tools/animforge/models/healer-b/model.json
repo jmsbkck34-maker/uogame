@@ -1,7 +1,7 @@
 {
   "name": "Healer B",
   "body": 1128,
-  "kind": "monster",
+  "kind": "people",
   "anchor": [
     72,
     82
