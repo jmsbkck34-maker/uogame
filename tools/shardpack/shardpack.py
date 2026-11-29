@@ -267,8 +267,9 @@ def coverage():
     import worldart  # noqa: E402
     wanted = worldart.load_list()
     have = {("land", i) for i, _ in pngs(os.path.join(WORLD, "land"))} | \
-           {("static", i) for i, _ in pngs(os.path.join(WORLD, "static"))}
-    print("World, buildings and furniture art (rounds 1-4 world, 5-8 buildings)")
+           {("static", i) for i, _ in pngs(os.path.join(WORLD, "static"))} | \
+           {("gump", i) for i, _ in pngs(os.path.join(HERE, "gumps"))}
+    print("World and game art (1-4 world, 5-9 buildings, 10-11 spell effects, 12-13 interface, 14-15 gear and items)")
     for r in sorted({v[0] for v in wanted.values()}):
         total = [k for k, v in wanted.items() if v[0] == r]
         done = sum(1 for k in total if k in have)
@@ -296,8 +297,7 @@ def coverage():
         done = len(rounds[r] & built)
         print(f"  round {r}: {done}/{len(rounds[r])} ({100 * done // max(1, len(rounds[r]))}%)")
 
-    print("Not started yet: carried items and player gear, the rest of the interface, sounds and music, fonts, "
-          "game text, the map, names and lore")
+    print("Not started yet: sounds and music, fonts, game text, the map, names and lore")
 
 
 if __name__ == "__main__":

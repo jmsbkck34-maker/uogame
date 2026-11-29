@@ -1,20 +1,23 @@
 # Art jobs: start here
 
-Two art lists are open: monsters and world art. Everything you need is in this file and the two lists it points to.
+The world, buildings and monster lists are **finished**. The open list now is **game art**: spell effects first,
+then the interface, then gear and items (section 4). Everything you need is in this file and the lists it points to.
 Branch: `shard/custom-features`. **Run `git pull` before you start and before every push.** Original art only, always.
 
 **Client or server code changes:** never edit `client-package/classicuo-patches/classicuo-shard.patch` (or any `.patch`) by hand. Describe the change in a new file in `client-package/classicuo-patches/requests/` instead; see `AGENTS.md`.
 
 ## Work order
 
-Alternate between the two lists:
+Done: monsters rounds 1-3, world rounds 1-4, buildings and furniture rounds 5-9.
 
-1. Monsters, round 1 (batch 1, 27 models)
-2. World art, round 1 (ground, water, grass, common trees: the biggest visual change)
-3. Monsters, round 2
-4. World art, round 2
-5. Monsters, round 3
-6. World art, round 3
+Now, in this order (section 4, `tools/worldart/GAME-ART-LIST.md`):
+
+1. **Round 10: spell effects** (Magery: fireball, explosion, magic arrow, energy bolt, smoke, the field walls, lightning)
+2. **Round 11: other effects** (monster breath and abilities, potions, traps, quest effects)
+3. **Round 12: the interface you always see** (status, paperdoll, menus, skills, login)
+4. **Round 13: the rest of the interface** (other client windows and every server window)
+5. **Round 14: gear** (weapons, armor, shields, clothing, jewelry, and their paperdoll pictures)
+6. **Round 15: everything else you carry** (resources, reagents, food, tools, bags, books)
 
 Push as you go. A partly finished round is fine; each piece shows up in game on its own.
 
@@ -105,11 +108,42 @@ It renders that spot of the real map with our art; pieces not done yet are fille
 
 ---
 
+## 4. Game art: spell effects, interface, gear and items (rounds 10-15)
+
+**List:** `tools/worldart/GAME-ART-LIST.md`. Same rows as the other lists (group, type, pieces, art IDs) and the same
+check: `python worldart.py check --uo "..."` shows rounds 10-15 too.
+
+**Spell effects (rounds 10-11)** are objects: `tools/worldart/static/0xNNNN.png`.
+- Every effect is an **animation**: the list gives every frame ID, in order. Draw the whole sequence so it plays smoothly
+  (a fireball flies, an explosion bursts and fades, smoke rises and thins).
+- Same size as the original frame (`--uo` checks it), transparent background, hard edges.
+- The originals are drawn on black and glow in game; make ours bright and readable over any ground, in the shard's palette.
+- The field walls (fire, poison, energy, paralyze) are rows of animated pieces: draw each wall's frames as one set.
+- The lightning bolt is **interface** art (type `interface`): `tools/shardpack/gumps/0xNNNN.png`.
+
+**Interface (rounds 12-13)**: `tools/shardpack/gumps/0xNNNN.png`.
+- Groups are named after the window that uses them (PaperdollGump, PopupMenuGump, RunebookGump...). Draw a window's pieces
+  together so it reads as one design.
+- Same size as the original (`--uo` checks it). Soft edges are fine here.
+- Backgrounds and frames come as **9 pieces** (four corners, four edges, the middle) in a row of IDs. The edges and middle
+  are tiled, so they must repeat seamlessly.
+- Buttons come in pairs or threes: normal, pressed (and sometimes hover). Keep them the same shape so they don't jump.
+
+**Gear and items (rounds 14-15)**:
+- The item as it lies on the ground or in a pack is an **object** (`tools/worldart/static/`).
+- Gear also has its **paperdoll picture** (interface, `tools/shardpack/gumps/`): male IDs start at 50000, female at 60000.
+  Draw an item and its paperdoll pictures together so they match.
+- Many items have a **flipped** version (the same item turned the other way): both are listed; draw both.
+
+**See it in game** after `shardpack.py build`: spell effects in a fight, the interface as soon as you log in.
+
+---
+
 ## Pushing
 
 ```
 git pull
-git add tools/animforge/models tools/animforge/MODELS.md tools/worldart/land tools/worldart/static
+git add tools/animforge/models tools/animforge/MODELS.md tools/worldart/land tools/worldart/static tools/shardpack/gumps
 git commit -m "Art: <what you added>"
 git push
 ```

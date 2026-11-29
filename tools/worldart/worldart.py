@@ -13,6 +13,9 @@ Rules checked:
   land/0xNNNN.png    64x64, fully solid (no transparency), ID is a ground piece on the list
   static/0xNNNN.png  ID is an object piece on the list, hard alpha (each pixel fully clear or fully solid),
                      not empty; with --uo, same width and height as the original
+  ../shardpack/gumps/0xNNNN.png  interface pieces (GAME-ART-LIST.md): not empty; with --uo, same size as the
+                     original. Soft edges are fine here. Interface files not on a list (portraits, earlier
+                     interface work) are left alone.
 """
 import argparse
 import os
@@ -24,8 +27,11 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(HERE, "WORLD-ART-LIST.md")
-# Every art list that feeds land/ and static/: the world (rounds 1-4), then buildings and furniture (5-8).
-LISTS = [LIST, os.path.join(HERE, "BUILDINGS-LIST.md")]
+# Every art list: the world (rounds 1-4), buildings and furniture (5-9), then game art (10-15: spell effects,
+# interface, gear and items).
+LISTS = [LIST, os.path.join(HERE, "BUILDINGS-LIST.md"), os.path.join(HERE, "GAME-ART-LIST.md")]
+GUMPS = os.path.join(HERE, "..", "shardpack", "gumps")
+KINDS = {"ground": "land", "object": "static", "interface": "gump"}
 NAME = re.compile(r"^0x([0-9A-Fa-f]{4})\.png$")
 
 
@@ -45,8 +51,8 @@ def load_list():
                 rnd = 0  # fix lists and notes are not rounds
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if rnd and len(cells) == 5 and cells[1] in ("ground", "object"):
-                kind = "land" if cells[1] == "ground" else "static"
+            if rnd and len(cells) == 5 and cells[1] in KINDS:
+                kind = KINDS[cells[1]]
                 for part in cells[4].split(","):
                     a, _, b = part.strip().partition("-")
                     for i in range(int(a, 16), int(b or a, 16) + 1):
@@ -75,6 +81,29 @@ def original_sizes(uo):
         if off is not None:
             w, h = struct.unpack_from("<HH", data, off + 4)
             sizes[sid] = (w, h)
+    return sizes
+
+
+def original_gump_sizes(uo, ids):
+    """Interface sprite sizes from the player's own gumpartLegacyMUL.uop."""
+    data = open(os.path.join(uo, "gumpartLegacyMUL.uop"), "rb").read()
+    table = {}
+    nxt = struct.unpack_from("<q", data, 12)[0]
+    while nxt:
+        count, nxt2 = struct.unpack_from("<iq", data, nxt)
+        p = nxt + 12
+        for _ in range(count):
+            off, hl, cl, dl, h = struct.unpack_from("<qiiiQ", data, p)
+            p += 34
+            if off:
+                table[h] = off + hl
+        nxt = nxt2
+    sizes = {}
+    for i in ids:
+        off = table.get(uop_hash(f"build/gumpartlegacymul/{i:08d}.tga"))
+        if off is not None:
+            w, h = struct.unpack_from("<ii", data, off)
+            sizes[i] = (w, h)
     return sizes
 
 
@@ -157,6 +186,24 @@ def check(uo=None):
                     w, h = sizes[art_id]
                     problems.append(f"{where}: original is {w}x{h}, this is {img.size[0]}x{img.size[1]}")
             done.add((kind, art_id))
+
+    # Interface pieces (only the ones on a list are checked).
+    listed = {i for (k, i) in wanted if k == "gump"}
+    gsizes = original_gump_sizes(uo, listed) if uo and listed else {}
+    if os.path.isdir(GUMPS):
+        for f in sorted(os.listdir(GUMPS)):
+            m = NAME.match(f)
+            if not m or int(m.group(1), 16) not in listed:
+                continue
+            gid = int(m.group(1), 16)
+            where = f"shardpack/gumps/{f}"
+            img = Image.open(os.path.join(GUMPS, f)).convert("RGBA")
+            if img.split()[3].getextrema()[1] == 0:
+                problems.append(f"{where}: image is empty")
+            if gid in gsizes and img.size != gsizes[gid]:
+                w, h = gsizes[gid]
+                problems.append(f"{where}: original is {w}x{h}, this is {img.size[0]}x{img.size[1]}")
+            done.add(("gump", gid))
 
     for r in sorted({v[0] for v in wanted.values()}):
         total = [k for k, v in wanted.items() if v[0] == r]
