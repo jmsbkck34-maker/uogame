@@ -2761,6 +2761,20 @@ public abstract partial class BaseWeapon
     {
         int action;
 
+        if (from is BaseCreature companion && global::Server.Custom.Pets.CompanionEvolution.ShowsForm(companion))
+        {
+            var swings = PreclassSwings.GetValue(from, static _ => new PreclassSwingState());
+            action = swings.LastAction switch
+            {
+                5 => 6,
+                6 => 5,
+                _ => Utility.Random(5, 2)
+            };
+            swings.LastAction = action;
+            from.Animate(action, action == 5 ? 6 : 8, 1, true, false, 0);
+            return;
+        }
+
         switch (from.Body.Type)
         {
             case BodyType.Sea:
