@@ -98,7 +98,36 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1222 | hind | animal | Reskin batch 1: Hind |
 | 1223 | great-hart | animal | Reskin batch 1: Great Hart |
 | 1224 | boar | animal | Reskin batch 1: Boar |
-| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, 1226–1238, and the blocks 1310–1324, 1326–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
+| 1226 | kraken | monster | Reskin round 2: Kraken |
+| 1227 | sea-serpent | monster | Reskin round 2: Sea Serpent |
+| 1228 | sheep | animal | Reskin round 2: Sheep |
+| 1229 | horse | animal | Reskin round 2: Horse |
+| 1230 | pig | animal | Reskin round 2: Pig |
+| 1231 | goat | animal | Reskin round 2: Goat |
+| 1232 | bird | monster | Reskin round 2: Bird |
+| 1233 | cow | animal | Reskin round 2: Cow |
+| 1234 | bull | animal | Reskin round 2: Bull |
+| 1235 | rat | animal | Reskin round 2: Rat |
+| 1236 | eagle | monster | Reskin round 2: Eagle |
+| 1237 | giant-serpent | monster | Reskin round 2: Giant Serpent |
+| 1238 | dog | animal | Reskin round 2: Dog |
+| 1310 | alligator | animal | Reskin round 2: Alligator |
+| 1311 | cat | animal | Reskin round 2: Cat |
+| 1312 | snake | monster | Reskin round 2: Snake |
+| 1313 | mongbat | monster | Reskin round 2: Mongbat |
+| 1314 | air-elemental | monster | Reskin round 2: Air Elemental |
+| 1315 | rabbit | animal | Reskin round 2: Rabbit |
+| 1316 | orcish-mage | monster | Reskin round 2: Orcish Mage |
+| 1317 | chicken | animal | Reskin round 2: Chicken |
+| 1318 | wisp | monster | Reskin round 2: Wisp |
+| 1319 | plague-spawn | monster | Reskin round 2: Plague Spawn |
+| 1320 | plague-beast | monster | Reskin round 2: Plague Beast |
+| 1321 | silver-serpent | monster | Reskin round 2: Silver Serpent |
+| 1322 | slime | monster | Reskin round 2: Slime |
+| 1323 | bogling | monster | Reskin round 2: Bogling |
+| 1324 | spectre | monster | Reskin round 2: Spectre |
+| 1326 | earth-elemental | monster | Reskin round 2: Earth Elemental |
+| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1327–1348, 1350–1399, 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |

@@ -1,0 +1,9 @@
+{
+  "name": "Silver Serpent",
+  "body": 1321,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

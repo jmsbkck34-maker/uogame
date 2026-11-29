@@ -1,0 +1,9 @@
+{
+  "name": "Bogling",
+  "body": 1323,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

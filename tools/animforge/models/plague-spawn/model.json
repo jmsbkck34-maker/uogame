@@ -1,0 +1,9 @@
+{
+  "name": "Plague Spawn",
+  "body": 1319,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

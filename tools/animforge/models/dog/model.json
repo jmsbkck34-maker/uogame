@@ -1,0 +1,9 @@
+{
+  "name": "Dog",
+  "body": 1238,
+  "kind": "animal",
+  "anchor": [
+    72,
+    82
+  ]
+}

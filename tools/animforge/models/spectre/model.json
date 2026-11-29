@@ -1,0 +1,9 @@
+{
+  "name": "Spectre",
+  "body": 1324,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
