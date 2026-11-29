@@ -88,6 +88,23 @@ It shows progress per round and lists any problems: wrong size, soft edges, an I
 
 ---
 
+## 3. Buildings and furniture (rounds 5-8)
+
+**Plan:** `tools/worldart/BUILDINGS-PLAN.md` (kits, style, technical rules). **List:** `tools/worldart/BUILDINGS-LIST.md` (5,160 pieces with art IDs, by round).
+Same folders as the world art (`tools/worldart/static/`, floors in `tools/worldart/land/`); `worldart.py check` covers both lists.
+Draw each **kit** (all pieces with the same name, e.g. every `stone wall`) together so corners and joins match.
+
+**See it in place:** after `shardpack.py build`, run
+
+```
+cd tools/worldart
+python preview.py 1420 1680 24 out.png --uo "C:\Program Files (x86)\Electronic Arts\Ultima Online Classic"
+```
+
+It renders that spot of the real map with our art; pieces not done yet are filled from your install, dimmed. For your eyes only: never commit that picture.
+
+---
+
 ## Pushing
 
 ```
