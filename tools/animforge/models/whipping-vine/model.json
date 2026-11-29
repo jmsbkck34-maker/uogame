@@ -1,0 +1,9 @@
+{
+  "name": "Whipping Vine",
+  "body": 1337,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

@@ -231,3 +231,6 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1384 | ophidian-mage | monster | Original Ophidian rig |
 | 1391 | ophidian-matriarch | monster | Original Ophidian rig |
 | 1392 | ophidian-archmage | monster | Original Ophidian rig |
+| 1336 | titan | monster | Scaled ogre rig with Titan palette |
+| 1337 | whipping-vine | monster | Original vine rig |
+| 1338 | bog-thing | monster | Original bog rig |
