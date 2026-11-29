@@ -760,6 +760,7 @@ public partial class HeroCompanion : BaseCreature
         h.Say(HeroBanter.Greeting(h));
         pm.SendMessage(0x3F, $"{h.Name} the {RoleTitle(role)} joins you. Type [hero for its window; hand it gear to wear.");
         pm.SendGump(new HeroGump(pm, h));
+        CompanionBar.Open(pm, true);
     }
 
     public void Dismiss()

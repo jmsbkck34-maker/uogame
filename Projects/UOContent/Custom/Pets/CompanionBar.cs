@@ -59,14 +59,16 @@ public static class CompanionBar
         return list.Count > 0 ? list[0] : null;
     }
 
+    public static bool HasAny(PlayerMobile pm) => PetOf(pm) != null || HeroCompanion.Of(pm) != null;
+
     /// <summary>Show the bar. Automatic opens (login, tame) respect a player who closed it.</summary>
     public static void Open(PlayerMobile pm, bool byPlayer)
     {
-        if (pm.NetState == null || PetOf(pm) == null)
+        if (pm.NetState == null || !HasAny(pm))
         {
             if (byPlayer)
             {
-                pm.SendMessage("You have no companion. Tame a cat or a dog: anyone can, no skill needed.");
+                pm.SendMessage("You have no companion. Tame a cat or a dog (anyone can), or ask Kaelin for a hero.");
             }
 
             return;
@@ -95,20 +97,30 @@ public static class CompanionBar
 
     private static void Show(PlayerMobile pm)
     {
-        var pet = PetOf(pm);
-        if (pet == null)
+        if (!HasAny(pm))
         {
             Close(pm, false);
             return;
         }
 
-        _shown[pm] = Snapshot(pet);
-        pm.SendGump(new CompanionBarGump(pm, pet));
+        _shown[pm] = Snapshot(pm);
+        pm.SendGump(new CompanionBarGump(pm));
     }
 
-    private static int Snapshot(BaseCreature pet) => HashCode.Combine(
-        HashCode.Combine(pet.Hits, pet.HitsMax, pet.Name, pet.IsDeadPet, pet.IsStabled),
-        HashCode.Combine(Companions.LevelOf(pet), Companions.ExperienceOf(pet), pet.ControlOrder, pet.Combatant != null, pet.Poisoned));
+    private static int One(BaseCreature c) => c == null ? 0 : HashCode.Combine(
+        HashCode.Combine(c.Hits, c.HitsMax, c.Name, c.IsDeadPet, c.IsStabled),
+        HashCode.Combine(LevelOf(c), XpOf(c), c.ControlOrder, c.Combatant != null, c.Poisoned, c.Mounted));
+
+    private static int Snapshot(PlayerMobile pm) => HashCode.Combine(One(PetOf(pm)), One(HeroCompanion.Of(pm)));
+
+    public static int LevelOf(BaseCreature c) => c is HeroCompanion h ? h.Level : Companions.LevelOf(c);
+
+    public static int XpOf(BaseCreature c) => c is HeroCompanion h ? h.Experience : Companions.ExperienceOf(c);
+
+    public static int XpToNext(BaseCreature c) =>
+        c is HeroCompanion h ? HeroCompanion.ExperienceToNext(h.Level) : Companions.ExperienceToNext(Companions.LevelOf(c));
+
+    public static int MaxLevelOf(BaseCreature c) => c is HeroCompanion ? HeroCompanion.MaxLevel : Companions.MaxLevel;
 
     private static void Tick()
     {
@@ -133,18 +145,17 @@ public static class CompanionBar
                 continue;
             }
 
-            var pet = PetOf(pm);
-            if (pet == null)
+            if (!HasAny(pm))
             {
                 (gone ??= new List<PlayerMobile>()).Add(pm);
                 continue;
             }
 
-            var now = Snapshot(pet);
+            var now = Snapshot(pm);
             if (!_shown.TryGetValue(pm, out var was) || was != now)
             {
                 _shown[pm] = now;
-                pm.SendGump(new CompanionBarGump(pm, pet));
+                pm.SendGump(new CompanionBarGump(pm));
             }
         }
 
@@ -184,7 +195,7 @@ public static class CompanionBar
 
         if (pet.Map != pm.Map || !pet.InRange(pm, 14))
         {
-            pm.SendMessage($"{pet.Name} is too far away to hear you: Call it first.");
+            pm.SendMessage($"{pet.Name} is too far away to hear you: Summon it first.");
             return;
         }
 
@@ -240,112 +251,148 @@ public static class CompanionBar
 public class CompanionBarGump : DynamicGump
 {
     private const int Width = 262;
+    private const int PlateHeight = 106;
     private readonly PlayerMobile _pm;
     private readonly BaseCreature _pet;
+    private readonly HeroCompanion _hero;
 
     public override bool Singleton => true;
 
-    public CompanionBarGump(PlayerMobile pm, BaseCreature pet) : base(20, 140)
+    public CompanionBarGump(PlayerMobile pm) : base(20, 140)
     {
         _pm = pm;
-        _pet = pet;
+        _pet = CompanionBar.PetOf(pm);
+        _hero = HeroCompanion.Of(pm);
     }
 
     protected override void BuildLayout(ref DynamicGumpBuilder b)
     {
-        var level = Companions.LevelOf(_pet);
-        var doing = CompanionBar.Doing(_pet);
+        var plates = (_pet != null ? 1 : 0) + (_hero != null ? 1 : 0);
+        var height = 6 + plates * PlateHeight;
 
         b.AddPage();
-        b.AddBackground(0, 0, Width, 112, 9270);
-        b.AddAlphaRegion(6, 6, Width - 12, 100);
+        b.AddBackground(0, 0, Width, height, 9270);
+        b.AddAlphaRegion(6, 6, Width - 12, height - 12);
 
-        var nameColour = _pet.IsDeadPet ? "#999999" : "#FFD700";
-        b.AddHtml(12, 9, 150, 18, $"<BASEFONT COLOR={nameColour}><B>{_pet.Name}</B></BASEFONT>");
-        b.AddHtml(150, 9, 100, 18, $"<DIV ALIGN=RIGHT><BASEFONT COLOR=#BBBBBB>Lv {level} · {doing}</BASEFONT></DIV>");
-
-        // Hit points.
-        var hpPct = _pet.HitsMax > 0 ? Math.Clamp(_pet.Hits * 100 / _pet.HitsMax, 0, 100) : 0;
-        const int barW = 180;
-        b.AddImageTiled(12, 33, barW, 9, 0x805);
-        if (hpPct > 0 && !_pet.IsDeadPet)
+        var y = 3;
+        if (_pet != null)
         {
-            b.AddImageTiled(12, 33, Math.Max(1, hpPct * barW / 100), 9, hpPct < 30 || _pet.Poisoned ? 0x808 : 0x806);
+            Plate(ref b, _pet, y, 0);
+            y += PlateHeight;
         }
 
-        b.AddHtml(196, 28, 60, 18, _pet.IsDeadPet
-            ? "<DIV ALIGN=RIGHT><BASEFONT COLOR=#999999>dead</BASEFONT></DIV>"
-            : $"<DIV ALIGN=RIGHT><BASEFONT COLOR=#FFFFFF>{_pet.Hits}/{_pet.HitsMax}</BASEFONT></DIV>");
-
-        // Experience.
-        var need = Companions.ExperienceToNext(level);
-        var xpW = level >= Companions.MaxLevel ? barW : (int)(barW * Math.Clamp(Companions.ExperienceOf(_pet) / (double)need, 0, 1));
-        b.AddImageTiled(12, 47, barW, 4, 0x805);
-        if (xpW > 0)
+        if (_hero != null)
         {
-            b.AddImageTiled(12, 47, xpW, 4, 0x806);
+            if (_pet != null)
+            {
+                b.AddImageTiled(10, y, Width - 20, 1, 0x2488);
+            }
+
+            Plate(ref b, _hero, y, 10);
         }
 
-        b.AddHtml(196, 42, 60, 16, "<DIV ALIGN=RIGHT><BASEFONT COLOR=#888888>xp</BASEFONT></DIV>");
-
-        // Buttons: two rows of three.
-        Button(ref b, 0, 0, 1, "Call");
-        Button(ref b, 1, 0, 2, "Follow");
-        Button(ref b, 2, 0, 3, "Guard");
-        Button(ref b, 0, 1, 4, "Stay");
-        Button(ref b, 1, 1, 5, "Attack");
-        Button(ref b, 2, 1, 6, "Info");
-
-        b.AddButton(Width - 22, 90, 0xFB1, 0xFB3, 9); // small close
+        b.AddButton(Width - 22, height - 24, 0xFB1, 0xFB3, 99); // small close
     }
 
-    private static void Button(ref DynamicGumpBuilder b, int col, int row, int id, string label)
+    private static void Plate(ref DynamicGumpBuilder b, BaseCreature c, int top, int idBase)
+    {
+        var level = CompanionBar.LevelOf(c);
+        var nameColour = c.IsDeadPet ? "#999999" : c is HeroCompanion ? "#66CCFF" : "#FFD700";
+        var label = c is HeroCompanion h ? $"{c.Name} the {HeroCompanion.RoleTitle(h.Role)}" : c.Name;
+        b.AddHtml(12, top + 6, 160, 18, $"<BASEFONT COLOR={nameColour}><B>{label}</B></BASEFONT>");
+        b.AddHtml(150, top + 6, 100, 18, $"<DIV ALIGN=RIGHT><BASEFONT COLOR=#BBBBBB>Lv {level} · {CompanionBar.Doing(c)}</BASEFONT></DIV>");
+
+        const int barW = 180;
+        var hpPct = c.HitsMax > 0 ? Math.Clamp(c.Hits * 100 / c.HitsMax, 0, 100) : 0;
+        b.AddImageTiled(12, top + 30, barW, 9, 0x805);
+        if (hpPct > 0 && !c.IsDeadPet)
+        {
+            b.AddImageTiled(12, top + 30, Math.Max(1, hpPct * barW / 100), 9, hpPct < 30 || c.Poisoned ? 0x808 : 0x806);
+        }
+
+        b.AddHtml(196, top + 25, 60, 18, c.IsDeadPet
+            ? "<DIV ALIGN=RIGHT><BASEFONT COLOR=#999999>dead</BASEFONT></DIV>"
+            : $"<DIV ALIGN=RIGHT><BASEFONT COLOR=#FFFFFF>{c.Hits}/{c.HitsMax}</BASEFONT></DIV>");
+
+        var need = CompanionBar.XpToNext(c);
+        var xpW = level >= CompanionBar.MaxLevelOf(c) ? barW : (int)(barW * Math.Clamp(CompanionBar.XpOf(c) / (double)Math.Max(1, need), 0, 1));
+        b.AddImageTiled(12, top + 44, barW, 4, 0x805);
+        if (xpW > 0)
+        {
+            b.AddImageTiled(12, top + 44, xpW, 4, 0x806);
+        }
+
+        b.AddHtml(196, top + 39, 60, 16, "<DIV ALIGN=RIGHT><BASEFONT COLOR=#888888>xp</BASEFONT></DIV>");
+
+        Button(ref b, 0, top, 0, idBase + 1, "Summon");
+        Button(ref b, 1, top, 0, idBase + 2, "Follow");
+        Button(ref b, 2, top, 0, idBase + 3, "Guard");
+        Button(ref b, 0, top, 1, idBase + 4, "Stay");
+        Button(ref b, 1, top, 1, idBase + 5, "Attack");
+        Button(ref b, 2, top, 1, idBase + 6, "Info");
+    }
+
+    private static void Button(ref DynamicGumpBuilder b, int col, int top, int row, int id, string label)
     {
         var x = 10 + col * 80;
-        var y = 60 + row * 24;
+        var y = top + 57 + row * 24;
         b.AddButton(x, y, 0xFA5, 0xFA7, id);
-        b.AddHtml(x + 33, y + 2, 46, 18, $"<BASEFONT COLOR=#FFFFFF>{label}</BASEFONT>");
+        b.AddHtml(x + 33, y + 2, 50, 18, $"<BASEFONT COLOR=#FFFFFF>{label}</BASEFONT>");
     }
 
     public override void OnResponse(NetState state, in RelayInfo info)
     {
         var id = info.ButtonID;
-        if (id == 0)
+        if (id is 0 or 99)
         {
-            // Right-click close.
             CompanionBar.Close(_pm, true);
             return;
         }
 
-        if (_pet.Deleted || _pet.ControlMaster != _pm && _pm.Stabled?.Contains(_pet) != true)
+        var c = id >= 10 ? (BaseCreature)_hero : _pet;
+        var action = id >= 10 ? id - 10 : id;
+        if (c == null || c.Deleted)
         {
-            CompanionBar.Close(_pm, false);
+            CompanionBar.Open(_pm, true);
             return;
         }
 
-        switch (id)
+        switch (action)
         {
             case 1:
-                Companions.Call(_pm, false);
+                if (c is HeroCompanion)
+                {
+                    HeroCompanion.Call(_pm, false);
+                }
+                else
+                {
+                    Companions.Call(_pm, false);
+                }
+
                 break;
             case 2:
-                CompanionBar.Order(_pm, _pet, OrderType.Follow);
+                CompanionBar.Order(_pm, c, OrderType.Follow);
                 break;
             case 3:
-                CompanionBar.Order(_pm, _pet, OrderType.Guard);
+                CompanionBar.Order(_pm, c, OrderType.Guard);
                 break;
             case 4:
-                CompanionBar.Order(_pm, _pet, OrderType.Stay);
+                CompanionBar.Order(_pm, c, OrderType.Stay);
                 break;
             case 5:
-                CompanionBar.Attack(_pm, _pet);
+                CompanionBar.Attack(_pm, c);
                 break;
             case 6:
-                Companions.Open(_pm, _pet);
+                if (c is HeroCompanion h)
+                {
+                    _pm.SendGump(new HeroGump(_pm, h));
+                }
+                else
+                {
+                    Companions.Open(_pm, c);
+                }
+
                 break;
-            case 9:
-                CompanionBar.Close(_pm, true);
-                return;
         }
 
         CompanionBar.Open(_pm, true); // keep the bar up (it closes when a button is pressed)
