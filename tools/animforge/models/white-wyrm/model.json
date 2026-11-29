@@ -1,0 +1,9 @@
+{
+  "name": "White Wyrm",
+  "body": 1814,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

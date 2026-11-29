@@ -1,0 +1,9 @@
+{
+  "name": "Skeletal Knight",
+  "body": 1654,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

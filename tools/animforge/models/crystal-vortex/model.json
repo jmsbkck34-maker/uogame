@@ -1,0 +1,9 @@
+{
+  "name": "Crystal Vortex",
+  "body": 1765,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

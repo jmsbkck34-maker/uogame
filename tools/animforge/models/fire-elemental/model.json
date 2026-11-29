@@ -1,0 +1,9 @@
+{
+  "name": "Fire Elemental",
+  "body": 1347,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

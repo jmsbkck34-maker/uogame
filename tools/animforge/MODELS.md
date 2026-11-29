@@ -212,3 +212,17 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1361 | snow-elemental | monster | water-elemental |
 | 1671 | blood-elemental | monster | water-elemental |
 | 1354 | poison-elemental | monster | acid-elemental |
+| 1345 | tropical-bird | monster | bird |
+| 1341 | snow-leopard | monster | cougar |
+| 1744 | nightmare | monster | horse |
+| 1347 | fire-elemental | monster | air-elemental |
+| 1765 | crystal-vortex | monster | air-elemental |
+| 1389 | mummy | monster | zombie |
+| 1808 | unfrozen-mummy | monster | zombie |
+| 1395 | bone-knight | monster | skeleton |
+| 1654 | skeletal-knight | monster | skeleton |
+| 1360 | drake | monster | thorn-drake |
+| 1381 | dragon | monster | thorn-drake |
+| 1814 | white-wyrm | monster | thorn-drake |
+| 1803 | shadow-wyrm | monster | thorn-drake |
+| 1813 | ancient-wyrm | monster | thorn-drake |

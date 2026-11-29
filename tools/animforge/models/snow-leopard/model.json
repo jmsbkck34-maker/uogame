@@ -1,0 +1,9 @@
+{
+  "name": "Snow Leopard",
+  "body": 1341,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

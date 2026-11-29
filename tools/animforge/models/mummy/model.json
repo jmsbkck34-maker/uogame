@@ -1,0 +1,9 @@
+{
+  "name": "Mummy",
+  "body": 1389,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
