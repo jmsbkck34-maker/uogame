@@ -34,7 +34,7 @@ Players tame a cat or a dog as their companion. It levels to 100; up to level 25
 | Folder | Body | Kind | Evolves from | Look |
 |---|---|---|---|---|
 | `warcat` | 1352 | animal | the cat (`models/cat`, body 1311) | The cat grown into a huge **armoured war tiger**, a heroic battle mount look: massive tiger build, bold stripes, big paws, a fierce snarl with long fangs. It wears **war gear**: a light battle helm over the brow and nose, and plate barding over the shoulders and chest, strapped on. Proud and powerful, it charges into fights. Original design: don't copy any existing cartoon or toy character (no green-and-yellow tiger with a red saddle and helmet); make the gear our own, in the shard's style. |
-| `direhound` | 1358 | animal | the dog (`models/dog`, body 1238) | The dog grown into a war hound: wolf-sized, broad chest, thick ruff at the neck, strong jaw, an old scar on the muzzle. Sturdy, a guardian. |
+| `warhound` | 1358 | animal | the dog (`models/dog`, body 1238) | The Warcat's partner: the dog grown into a huge **armoured war dog**: mastiff-like, broad chest, thick neck, heavy jaw, an old scar on the muzzle. It wears **war gear in the same style as the Warcat's** (they're a matching pair): a battle helm over the brow and nose, a spiked collar, and plate barding over the shoulders and chest. Sturdy and fearless, the guardian that stands between its owner and danger. Original design. |
 
 **It must read as the same animal, grown up.** Keep the cat's and the dog's own style: same view, same lighting,
 same palette and level of detail as `models/cat` and `models/dog`, and similar face markings, so a player
@@ -42,23 +42,23 @@ recognises their pet in it. Cats are the quick ones (sleek, low, springy); dogs 
 
 **Size:** at level 25 the old model is already drawn at 125%. The evolution has to be a clear step up from that:
 make the body about **1.6 times the cat's / the dog's size** in the frame (roughly a big tiger for the Warcat (it can be the biggest of the two),
-a dire wolf for the Direhound). Same canvas and anchor as your other animals (`"anchor": [72, 82]`), feet on the
+a war mastiff the size of a dire wolf for the Warhound). Same canvas and anchor as your other animals (`"anchor": [72, 82]`), feet on the
 anchor in every frame; use a bigger canvas only if it doesn't fit.
 
 **Coat colours:** players' pets have coat colours (black, white, grey, ginger, cream, and some bright ones). The game
 recolours the **whole** model by brightness for those, so: draw the natural look (a striped orange Warcat with
-steel-grey gear, a brown Direhound) with **strong light and dark contrast** (light belly, darker back, clear shading on the legs), so
+steel-grey gear, a brown Warhound with the same gear) with **strong light and dark contrast** (light belly, darker back, clear shading on the legs), so
 the shape still reads in any coat colour. Eyes, fangs and claws get recoloured too; contrast keeps them visible.
 
 **Actions** (kind `animal`): `walk`, `run`, `stand`, `attack1`, `gethit`, `die1` (required), plus `attack2` and
-`fidget1` if you have time (a roaring pounce for the Warcat, a bite-and-shake for the Direhound; a stretch, a scratch, a
+`fidget1` if you have time (a roaring pounce for the Warcat, a charging bite-and-shake for the Warhound; a stretch, a scratch, a
 yawn). Five directions as always.
 
 **model.json:**
 
 ```json
 { "name": "Warcat", "body": 1352, "kind": "animal", "anchor": [72, 82] }
-{ "name": "Direhound", "body": 1358, "kind": "animal", "anchor": [72, 82] }
+{ "name": "Warhound", "body": 1358, "kind": "animal", "anchor": [72, 82] }
 ```
 
 Both rows are already in `tools/animforge/MODELS.md` (reserved): leave them as they are. Check with

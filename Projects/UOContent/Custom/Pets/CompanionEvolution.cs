@@ -6,7 +6,7 @@ namespace Server.Custom.Pets;
 
 /// <summary>
 /// After level 25 a cat or dog companion evolves into a new form with its own model:
-/// the cat into a Warcat (body 1352), the dog into a Direhound (body 1358).
+/// the cat into a Warcat (body 1352), the dog into a Warhound (body 1358).
 /// It keeps its name, coat colour, stats and trait. Until the helper's art is built the
 /// companion keeps its old look; it takes the new form at the next restart once the model exists.
 /// The growth from CompanionSize stops at the evolution: the new model is drawn bigger itself.
@@ -15,7 +15,7 @@ public static class CompanionEvolution
 {
     public const int EvolveAtLevel = 26; // "after level 25"
     public const int WarcatBody = 1352;
-    public const int DirehoundBody = 1358;
+    public const int WarhoundBody = 1358;
 
     public static void Initialize()
     {
@@ -39,11 +39,11 @@ public static class CompanionEvolution
     public static bool IsEvolved(BaseCreature c) =>
         c is { Controlled: true } && Companions.IsCompanion(c) && Companions.LevelOf(c) >= EvolveAtLevel;
 
-    public static int EvolvedBody(BaseCreature c) => c is Cat ? WarcatBody : DirehoundBody;
+    public static int EvolvedBody(BaseCreature c) => c is Cat ? WarcatBody : WarhoundBody;
 
     public static string FormName(BaseCreature c) =>
         !Companions.IsCompanion(c) ? null :
-        IsEvolved(c) ? c is Cat ? "Warcat" : "Direhound" :
+        IsEvolved(c) ? c is Cat ? "Warcat" : "Warhound" :
         c is Cat ? "Cat" : "Dog";
 
     /// <summary>The evolved model is built into the client art.</summary>
