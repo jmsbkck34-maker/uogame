@@ -88,8 +88,9 @@ public static partial class TalismanSystem
 
     // ------------------------------------------------------------------ helpers
 
+    // Not while the world is loading: a pet can be read from the save before its owner's items exist.
     public static AscendantTalisman GetActive(Mobile m) =>
-        Enabled && m is PlayerMobile { Alive: true } pm && GetWorn(pm) is { IsAttuned: true } t ? t : null;
+        Enabled && !World.Loading && m is PlayerMobile { Alive: true } pm && GetWorn(pm) is { IsAttuned: true } t ? t : null;
 
     /// <summary>The talisman a player is using: worn directly, or the active one in a worn codex.</summary>
     public static AscendantTalisman GetWorn(Mobile m)
