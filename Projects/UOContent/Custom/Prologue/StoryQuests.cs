@@ -39,8 +39,11 @@ public enum FoeProfile
 
 public record StoryStep(
     StoryStepKind Kind, string Objective, string Kaelin, int Count = 1, string Region = null,
-    FoeProfile Foe = FoeProfile.Cultist, int Batch = 1, string KeyName = null
+    FoeProfile Foe = FoeProfile.Cultist, int Batch = 1, string KeyName = null, StoryPieceDef[] Pieces = null
 );
+
+/// <summary>A piece of a boss key: dropped by creatures in Region; Need of them; ItemId/Hue for its look.</summary>
+public record StoryPieceDef(string Name, string Plural, string Region, int Need, int ItemId, int Hue);
 
 public record StoryAct(string Title, StoryStep[] Steps, int RewardGold, SigilQuality RewardSigil, string Epilogue);
 
@@ -68,11 +71,14 @@ public class StoryQuests : GenericPersistence
             new(StoryStepKind.DungeonHunt, "In Shame, destroy the gem-bound elementals guarding the ritual ({0}/{1}).",
                 "Varrek's orders name a place: Shame. The cult has bound elementals there with ruby slivers to guard a " +
                 "ritual. Break the guard first.",
-                Count: 3, Region: "Shame", Foe: FoeProfile.GemElemental, Batch: 3),
+                Count: 3, Region: "Shame", Foe: FoeProfile.GemElemental),
             new(StoryStepKind.DungeonBoss, "In Shame, use the Stranger's Ward to break the ritual and face the Herald of Mondain.",
-                "The guard is broken, and the ritual is nearly complete. Take this ward. The Stranger carried one like it " +
-                "into Mondain's own hall. Use it inside Shame and it will drag the ritual's master into the open.",
-                Region: "Shame", Foe: FoeProfile.Herald, KeyName: "the Stranger's Ward"),
+                "The guard is broken, and the ritual is nearly complete. The Stranger once broke a ritual like this with a " +
+                "ward cut from the Gem itself. The creatures of Shame have been feeding on ruby slivers: kill them and take " +
+                "the shards from their remains. Four will do. Fit them together into a ward and use it inside Shame. It will " +
+                "drag the ritual's master into the open.",
+                Region: "Shame", Foe: FoeProfile.Herald, KeyName: "the Stranger's Ward",
+                Pieces: new StoryPieceDef[] { new("a ruby ward shard", "ruby ward shards", "Shame", 4, 0x0F13, 0x21) }),
             new(StoryStepKind.Return, "Return to Kaelin.",
                 "The Herald is gone, and the ritual with it. Mondain stays dead, in this shard at least.")
         }, 15000, SigilQuality.Bright,
@@ -95,11 +101,19 @@ public class StoryQuests : GenericPersistence
             new(StoryStepKind.DungeonHunt, "In Destard, slay the time-twisted drakes ({0}/{1}).",
                 "With the Keeper gone, the doors are wild. Drakes from some other age have come through in Destard, " +
                 "twisted by the passage. Put them down.",
-                Count: 3, Region: "Destard", Foe: FoeProfile.TimeDrake, Batch: 3),
+                Count: 3, Region: "Destard", Foe: FoeProfile.TimeDrake),
             new(StoryStepKind.DungeonBoss, "In Hythloth, use the Chrono Key to open Minax's door and face the Echo of Minax.",
-                "One door is still open, deep in Hythloth. Minax herself is lost, but an echo of her holds that door. " +
-                "This key was cut from the Keeper's own heart. Use it inside Hythloth.",
-                Region: "Hythloth", Foe: FoeProfile.EchoOfMinax, KeyName: "a Chrono Key"),
+                "One door is still open, deep in Hythloth. Minax herself is lost, but an echo of her holds that door. Only a " +
+                "Chrono Key opens it, and when the Keeper died his key broke in three. The bow fell in Deceit, the blade in " +
+                "Destard, the teeth in Hythloth, and the creatures there carry them off. Find all three, put the key back " +
+                "together, and use it inside Hythloth.",
+                Region: "Hythloth", Foe: FoeProfile.EchoOfMinax, KeyName: "a Chrono Key",
+                Pieces: new StoryPieceDef[]
+                {
+                    new("the bow of the Chrono Key", "bow of the Chrono Key", "Deceit", 1, 0x100E, 0x4F2),
+                    new("the blade of the Chrono Key", "blade of the Chrono Key", "Destard", 1, 0x1012, 0x4F2),
+                    new("the teeth of the Chrono Key", "teeth of the Chrono Key", "Hythloth", 1, 0x1013, 0x4F2)
+                }),
             new(StoryStepKind.Return, "Return to Kaelin.",
                 "The last door is shut. Minax's echo is gone.")
         }, 25000, SigilQuality.Radiant,
@@ -121,11 +135,18 @@ public class StoryQuests : GenericPersistence
             new(StoryStepKind.DungeonHunt, "In the Ice dungeon, shatter Exodus's power cores ({0}/{1}).",
                 "The Overseer drew its power from cores buried in ice, where they can't overheat. Shatter them, and " +
                 "Exodus will have to come out itself.",
-                Count: 3, Region: "Ice", Foe: FoeProfile.PowerCore, Batch: 3),
+                Count: 3, Region: "Ice", Foe: FoeProfile.PowerCore),
             new(StoryStepKind.DungeonBoss, "In the Fire dungeon, use the Stranger's Lens to draw out Exodus.",
-                "This lens is the last thing the Stranger left. Through it, Exodus can't hide. Use it inside the Fire " +
-                "dungeon. Bring friends if you can.",
-                Region: "Fire", Foe: FoeProfile.Exodus, KeyName: "the Stranger's Lens"),
+                "Exodus hides from every eye but one: the Stranger's Lens. It was broken long ago. Its glass lies frozen in " +
+                "the Ice dungeon, and its brass frame was carried into the Fire dungeon by what lives there. Bring two pieces " +
+                "of the glass and the frame, fit them together, and use the lens inside the Fire dungeon. Bring friends if " +
+                "you can.",
+                Region: "Fire", Foe: FoeProfile.Exodus, KeyName: "the Stranger's Lens",
+                Pieces: new StoryPieceDef[]
+                {
+                    new("a shard of lens glass", "shards of lens glass", "Ice", 2, 0x0F21, 0x480),
+                    new("the brass lens frame", "brass lens frame", "Fire", 1, 0x1053, 0x8A5)
+                }),
             new(StoryStepKind.Return, "Return to Kaelin.",
                 "Exodus is broken. Mondain, Minax, Exodus: all three, ended in your shard.")
         }, 50000, SigilQuality.Radiant,
@@ -238,7 +259,9 @@ public class StoryQuests : GenericPersistence
         var text = string.Format(step.Objective, s.Count, step.Count);
         if (step.Kind == StoryStepKind.DungeonBoss && FindKey(pm) == null)
         {
-            text = $"Get {step.KeyName} from Kaelin, then: " + text;
+            text = step.Pieces == null
+                ? $"Get {step.KeyName} from Kaelin, then: " + text
+                : $"Collect {PiecesText(pm, step)} from the creatures there, double-click a piece to make {step.KeyName}, then: " + text;
         }
 
         return text;
@@ -249,7 +272,7 @@ public class StoryQuests : GenericPersistence
     {
         var step = CurrentStep(pm, out _);
         return step != null && (step.Kind is StoryStepKind.Briefing or StoryStepKind.Return ||
-                                step.Kind == StoryStepKind.DungeonBoss && FindKey(pm) == null);
+                                step.Kind == StoryStepKind.DungeonBoss && step.Pieces == null && FindKey(pm) == null);
     }
 
     private static void Advance(PlayerMobile pm)
@@ -282,7 +305,7 @@ public class StoryQuests : GenericPersistence
             case StoryStepKind.Briefing:
                 button = $"Begin {Acts[s.Act].Title}";
                 return step.Kaelin;
-            case StoryStepKind.DungeonBoss when FindKey(pm) == null:
+            case StoryStepKind.DungeonBoss when step.Pieces == null && FindKey(pm) == null:
                 button = $"Take {step.KeyName}";
                 return step.Kaelin;
             case StoryStepKind.Return:
@@ -307,7 +330,7 @@ public class StoryQuests : GenericPersistence
                 kaelin.SayTo(pm, "Go carefully, Shardwalker.");
                 Advance(pm);
                 break;
-            case StoryStepKind.DungeonBoss when FindKey(pm) == null:
+            case StoryStepKind.DungeonBoss when step.Pieces == null && FindKey(pm) == null:
                 pm.AddToBackpack(new StoryKey(s.Act, s.Step, step.KeyName));
                 kaelin.SayTo(pm, $"Here: {step.KeyName}. Use it inside {step.Region}.");
                 QuestTracker.Refresh(pm);
@@ -397,6 +420,114 @@ public class StoryQuests : GenericPersistence
         pm.SendMessage(0x22, $"{key.Name} flares, and something answers!");
     }
 
+    // ------------------------------------------------------------------ boss key pieces
+
+    private static int PieceCount(PlayerMobile pm, State s, int index)
+    {
+        var n = 0;
+        if (pm.Backpack != null)
+        {
+            foreach (var piece in pm.Backpack.FindItemsByType<StoryPiece>())
+            {
+                if (piece.Act == s.Act && piece.Step == s.Step && piece.Index == index)
+                {
+                    n++;
+                }
+            }
+        }
+
+        return n;
+    }
+
+    private static string PiecesText(PlayerMobile pm, StoryStep step)
+    {
+        var s = Get(pm);
+        var parts = new List<string>();
+        for (var i = 0; i < step.Pieces.Length; i++)
+        {
+            var d = step.Pieces[i];
+            parts.Add($"{(d.Need > 1 ? d.Plural : d.Name)} {Math.Min(PieceCount(pm, s, i), d.Need)}/{d.Need} ({d.Region})");
+        }
+
+        return string.Join(", ", parts);
+    }
+
+    /// <summary>A creature died where a boss key piece can drop: a chance for each player who still needs one there.</summary>
+    private static void TryDropPiece(BaseCreature bc, PlayerMobile pm)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step?.Kind != StoryStepKind.DungeonBoss || step.Pieces == null || FindKey(pm) != null || bc.Controlled || bc.Summoned)
+        {
+            return;
+        }
+
+        var region = Region.Find(bc.Location, bc.Map);
+        for (var i = 0; i < step.Pieces.Length; i++)
+        {
+            var d = step.Pieces[i];
+            if (!region.IsPartOf(d.Region) || PieceCount(pm, s, i) >= d.Need)
+            {
+                continue;
+            }
+
+            // Tougher creatures are likelier to carry one.
+            var chance = Math.Clamp(15 + bc.Fame / 400, 15, 40);
+            if (Utility.Random(100) >= chance)
+            {
+                return;
+            }
+
+            pm.AddToBackpack(new StoryPiece(s.Act, s.Step, i, d.Name, d.ItemId, d.Hue));
+            pm.SendMessage(0x8A5, $"You find {d.Name}! {CurrentAct(pm).Title}: {Objective(pm)}");
+            pm.PlaySound(0x5B4);
+            QuestTracker.Refresh(pm);
+            return;
+        }
+    }
+
+    /// <summary>Double-clicking a piece: with every piece in your pack, they become the boss key.</summary>
+    public static void Assemble(PlayerMobile pm, StoryPiece clicked)
+    {
+        var step = CurrentStep(pm, out var s);
+        if (step?.Kind != StoryStepKind.DungeonBoss || step.Pieces == null || clicked.Act != s.Act || clicked.Step != s.Step)
+        {
+            pm.SendMessage("It doesn't fit with anything you're looking for now.");
+            return;
+        }
+
+        if (FindKey(pm) != null)
+        {
+            pm.SendMessage($"You already have {step.KeyName}.");
+            return;
+        }
+
+        for (var i = 0; i < step.Pieces.Length; i++)
+        {
+            if (PieceCount(pm, s, i) < step.Pieces[i].Need)
+            {
+                pm.SendMessage(0x22, $"You still need more: {PiecesText(pm, step)}.");
+                return;
+            }
+        }
+
+        var used = new int[step.Pieces.Length];
+        foreach (var piece in pm.Backpack.FindItemsByType<StoryPiece>())
+        {
+            if (piece.Act == s.Act && piece.Step == s.Step && piece.Index < used.Length &&
+                used[piece.Index] < step.Pieces[piece.Index].Need)
+            {
+                used[piece.Index]++;
+                piece.Delete();
+            }
+        }
+
+        pm.AddToBackpack(new StoryKey(s.Act, s.Step, step.KeyName));
+        pm.FixedParticles(0x376A, 9, 32, 5030, EffectLayer.Waist);
+        pm.PlaySound(0x5B5);
+        pm.SendMessage(0x8A5, $"The pieces fit together: you now hold {step.KeyName}. Use it inside {step.Region}.");
+        QuestTracker.Refresh(pm);
+    }
+
     // ------------------------------------------------------------------ spawning foes
 
     /// <summary>Ambush steps: killing creatures in the wilds can draw the act's enemies to you.</summary>
@@ -413,6 +544,8 @@ public class StoryQuests : GenericPersistence
             {
                 continue;
             }
+
+            TryDropPiece(bc, pm);
 
             var step = CurrentStep(pm, out var s);
             if (step?.Kind != StoryStepKind.Ambush || pm.Region.IsPartOf<GuardedRegion>() || pm.Region.IsPartOf<HouseRegion>() ||
@@ -464,7 +597,9 @@ public class StoryQuests : GenericPersistence
                 QuestTracker.Follow(pm, true);
                 pm.SendMessage(0x22, step.Count == 1
                     ? "You sense your quarry somewhere deeper in the dungeon. Follow the arrow."
-                    : "You sense your quarry gathering deeper in the dungeon. Follow the arrow.");
+                    : s.Count == 0
+                        ? "You sense one of them somewhere deeper in the dungeon. Follow the arrow."
+                        : "Another one stirs somewhere else in the dungeon. Follow the arrow.");
             }
             else
             {
@@ -499,6 +634,11 @@ public class StoryQuests : GenericPersistence
         if (far.Count == 0)
         {
             far = points.FindAll(p => pm.GetDistanceToSqrt(p) >= 15);
+        }
+
+        if (far.Count == 0)
+        {
+            far = points.FindAll(p => pm.GetDistanceToSqrt(p) >= 8); // small dungeon: anywhere not on top of you
         }
 
         return far.Count == 0 ? null : PrologueCamp.FindSpot(pm.Map, far[Utility.Random(far.Count)], 4);
@@ -653,6 +793,48 @@ public partial class StoryKey : Item
         if (from is PlayerMobile pm && IsChildOf(pm.Backpack))
         {
             StoryQuests.UseKey(pm, this);
+        }
+        else
+        {
+            from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
+        }
+    }
+}
+
+/// <summary>A piece of a boss key, dropped by creatures in a dungeon; double-click to put the key together.</summary>
+[SerializationGenerator(0, false)]
+public partial class StoryPiece : Item
+{
+    [SerializableField(0)]
+    private int _act;
+
+    [SerializableField(1)]
+    private int _step;
+
+    [SerializableField(2)]
+    private int _index;
+
+    [Constructible(AccessLevel.GameMaster)]
+    public StoryPiece() : this(0, 4, 0, "a ruby ward shard", 0x0F13, 0x21)
+    {
+    }
+
+    public StoryPiece(int act, int step, int index, string name, int itemId, int hue) : base(itemId)
+    {
+        _act = act;
+        _step = step;
+        _index = index;
+        Name = name;
+        Hue = hue;
+        LootType = LootType.Blessed;
+        Weight = 1.0;
+    }
+
+    public override void OnDoubleClick(Mobile from)
+    {
+        if (from is PlayerMobile pm && IsChildOf(pm.Backpack))
+        {
+            StoryQuests.Assemble(pm, this);
         }
         else
         {
