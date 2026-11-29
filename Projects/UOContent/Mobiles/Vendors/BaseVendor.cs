@@ -309,28 +309,28 @@ namespace Server.Mobiles
             var bought = buyer.AccessLevel >= AccessLevel.GameMaster;
 
             var cont = buyer.Backpack;
-            if (!bought && cont != null)
+            if (!bought && cont?.ConsumeTotal(typeof(Gold), totalCost) == true)
             {
-                if (cont.ConsumeTotal(typeof(Gold), totalCost))
-                {
-                    bought = true;
-                }
-                else if (totalCost < 2000)
-                {
-                    SayTo(buyer, 500192); // Begging thy pardon, but thou canst not afford that.
-                }
+                bought = true;
             }
 
-            if (!bought && totalCost >= 2000)
+            // Shard: any purchase can draw on the bank. Pack gold goes first, the bank pays the rest.
+            if (!bought)
             {
-                if (Banker.Withdraw(buyer, totalCost))
+                var packGold = Math.Min(cont?.GetAmount(typeof(Gold)) ?? 0, totalCost);
+                if (packGold + Banker.GetBalance(buyer) >= totalCost && Banker.Withdraw(buyer, totalCost - packGold))
                 {
+                    if (packGold > 0)
+                    {
+                        cont.ConsumeTotal(typeof(Gold), packGold);
+                    }
+
                     bought = true;
                     fromBank = true;
                 }
                 else
                 {
-                    SayTo(buyer, 500191); // Begging thy pardon, but thy bank account lacks these funds.
+                    SayTo(buyer, 500192); // Begging thy pardon, but thou canst not afford that.
                 }
             }
 
