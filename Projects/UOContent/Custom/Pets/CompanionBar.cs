@@ -41,7 +41,17 @@ public static class CompanionBar
     public static void Initialize() => Timer.DelayCall(TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(1), Tick);
 
     [ModernUO.CodeGeneratedEvents.OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
-    public static void OnLogin(PlayerMobile pm) => Timer.DelayCall(TimeSpan.FromSeconds(3), () => Open(pm, false));
+    public static void OnLogin(PlayerMobile pm) => Timer.DelayCall(TimeSpan.FromSeconds(3), () =>
+    {
+        try
+        {
+            Open(pm, false);
+        }
+        catch (Exception e)
+        {
+            Server.Logging.LogFactory.GetLogger(typeof(CompanionBar)).Error(e, "Companion bar open failed");
+        }
+    });
 
     public static BaseCreature PetOf(PlayerMobile pm)
     {
@@ -101,6 +111,18 @@ public static class CompanionBar
         HashCode.Combine(Companions.LevelOf(pet), Companions.ExperienceOf(pet), pet.ControlOrder, pet.Combatant != null, pet.Poisoned));
 
     private static void Tick()
+    {
+        try
+        {
+            TickInner();
+        }
+        catch (Exception e)
+        {
+            Server.Logging.LogFactory.GetLogger(typeof(CompanionBar)).Error(e, "Companion bar tick failed");
+        }
+    }
+
+    private static void TickInner()
     {
         List<PlayerMobile> gone = null;
         foreach (var pm in _open)

@@ -298,7 +298,13 @@ public class Companions : GenericPersistence
     public static List<BaseCreature> OwnedBy(PlayerMobile pm)
     {
         var list = new List<BaseCreature>();
-        foreach (var m in pm.AllFollowers)
+        if (pm.Deleted)
+        {
+            return list;
+        }
+
+        // AllFollowers can be null (no followers yet), e.g. right after login or a map change.
+        foreach (var m in pm.AllFollowers ?? (IEnumerable<Mobile>)Array.Empty<Mobile>())
         {
             if (m is BaseCreature bc && IsCompanion(bc) && !bc.Deleted)
             {
@@ -375,6 +381,18 @@ public class Companions : GenericPersistence
     }
 
     private static void Tick()
+    {
+        try
+        {
+            TickInner();
+        }
+        catch (Exception e)
+        {
+            Server.Logging.LogFactory.GetLogger(typeof(Companions)).Error(e, "Companion tick failed");
+        }
+    }
+
+    private static void TickInner()
     {
         foreach (var (pet, d) in _data)
         {
@@ -532,6 +550,19 @@ public class Companions : GenericPersistence
 
     /// <summary>Bring the companion to its owner. Auto calls skip one told to Stay, or one already close by.</summary>
     public static void Call(PlayerMobile pm, bool auto)
+    {
+        // Runs from timers: an error here must never take the server down.
+        try
+        {
+            CallInner(pm, auto);
+        }
+        catch (Exception e)
+        {
+            Server.Logging.LogFactory.GetLogger(typeof(Companions)).Error(e, "Companion call failed for {Player}", pm?.Name);
+        }
+    }
+
+    private static void CallInner(PlayerMobile pm, bool auto)
     {
         if (pm.Deleted || pm.NetState == null || pm.Map == null || pm.Map == Map.Internal)
         {
