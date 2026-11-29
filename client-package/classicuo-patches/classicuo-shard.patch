@@ -185,9 +185,10 @@ index 0dfac5283..6d699f064 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
+index 3fe3530f7..08a634e9b 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-@@ -16,6 +16,38 @@
+@@ -16,6 +16,40 @@ namespace ClassicUO.Game.GameObjects
      internal partial class Mobile
      {
          private const int SIT_OFFSET_Y = 4;
@@ -206,6 +207,9 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
 +        private bool IsShardPeopleBody =>
 +            Graphic >= 1000 && Graphic <= 1238 &&
 +            Client.Game.UO.Animations.GetAnimType(Graphic) == AnimationGroupsType.Human;
++
++        // Shard: the shard's own saddle horse (body 1229) is drawn under shard player models when its
++        // art is built, so riders and horse match in size and style (helper's horse redraw).
 +        private const ushort ShardHorseBody = 1229;
 +
 +        private ushort GetMountAnimationGraphic(Item mount)
@@ -222,24 +226,22 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
 +
 +            return mount.GetGraphicForAnimation();
 +        }
-+
          private static EquipConvData? _equipConvData;
          private static int _characterFrameStartY;
          private static int _startCharacterWaistY;
-@@ -160,9 +192,9 @@
+@@ -160,9 +194,9 @@ namespace ClassicUO.Game.GameObjects
              Item mount = FindItemByLayer(Layer.Mount);
              sbyte mountOffsetY = 0;
  
 -            if (isHuman && mount != null && mount.Graphic != 0x3E96)
--            {
--                ushort mountGraphic = mount.GetGraphicForAnimation();
 +            if ((isHuman || IsShardPeopleBody) && mount != null && mount.Graphic != 0x3E96)
-+            {
+             {
+-                ushort mountGraphic = mount.GetGraphicForAnimation();
 +                ushort mountGraphic = GetMountAnimationGraphic(mount);
                  byte animGroupMount = 0;
-
+ 
                  if (
-@@ -170,7 +202,7 @@
+@@ -170,7 +204,7 @@ namespace ClassicUO.Game.GameObjects
                      && mountGraphic < Client.Game.UO.Animations.MaxAnimationCount
                  )
                  {
@@ -248,7 +250,7 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
                      {
                          mountOffsetY = mountInfo.OffsetY;
                      }
-@@ -370,7 +402,7 @@
+@@ -370,7 +404,7 @@ namespace ClassicUO.Game.GameObjects
                          continue;
                      }
  
@@ -257,7 +259,7 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -1009,12 +1041,12 @@
+@@ -1009,12 +1043,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -269,10 +271,19 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
                  {
 -                    var mountGraphic = mount.GetGraphicForAnimation();
 +                    var mountGraphic = GetMountAnimationGraphic(mount);
-
+ 
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1095,7 +1127,8 @@
+@@ -1059,7 +1093,7 @@ namespace ClassicUO.Game.GameObjects
+                                 return true;
+                             }
+ 
+-                            if (Mounts.TryGet(mount.Graphic, out var moutInfo))
++                            if (mountGraphic != ShardHorseBody && Mounts.TryGet(mount.Graphic, out var moutInfo))
+                             {
+                                 position.Y += moutInfo.OffsetY;
+                             }
+@@ -1095,7 +1129,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -282,7 +293,7 @@ diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/Cla
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1136,7 @@
+@@ -1103,6 +1138,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
