@@ -1,0 +1,9 @@
+{
+  "name": "Lizardman",
+  "body": 1202,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

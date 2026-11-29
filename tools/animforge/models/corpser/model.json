@@ -1,0 +1,9 @@
+{
+  "name": "Corpser",
+  "body": 1212,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
