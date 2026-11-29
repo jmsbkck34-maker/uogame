@@ -361,6 +361,20 @@ public sealed class HelpGump : DynamicGump
                             // You'll need a better jailbreak plan than that!
                             from.SendLocalizedMessage(1114345, "", 0x35);
                         }
+                        else if (Server.Custom.Misc.ShardRules.YoungMayTravel)
+                        {
+                            // Shard: Felucca-only, so Young players go to Kaelin's Sanctum instead of Trammel's Haven.
+                            if (Server.Custom.Prologue.KaelinSanctum.IsInside(from))
+                            {
+                                from.SendMessage("You're already in Kaelin's Sanctum.");
+                            }
+                            else
+                            {
+                                Server.Mobiles.BaseCreature.TeleportPets(from, Server.Custom.Prologue.KaelinSanctum.ArrivalSpot, Map.Felucca);
+                                from.MoveToWorld(Server.Custom.Prologue.KaelinSanctum.ArrivalSpot, Map.Felucca);
+                                from.SendMessage(0x8A5, "You are carried to Kaelin's Sanctum. The red gate leads to Britain.");
+                            }
+                        }
                         else if (from.Region.IsPartOf("Haven Island"))
                         {
                             from.SendLocalizedMessage(1041529); // You're already in Haven
