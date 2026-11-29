@@ -255,6 +255,23 @@ public class StoryQuests : GenericPersistence
 
     public static StoryAct CurrentAct(PlayerMobile pm) => Acts[Get(pm).Act];
 
+    /// <summary>The act the player is on (0-based; Acts.Length once all are done).</summary>
+    public static int CurrentActIndex(PlayerMobile pm) => Get(pm).Act;
+
+    /// <summary>Act III (Exodus) waits until all Eight Virtues are attained through the Virtue Errands.</summary>
+    private static bool MeetsVirtues(PlayerMobile pm, int act, out string why)
+    {
+        why = null;
+        if (act < 2 || VirtueErrands.AllAttained(pm) || pm.AccessLevel > AccessLevel.Player)
+        {
+            return true;
+        }
+
+        why = $"Virtues attained: {VirtueErrands.AttainedCount(pm)}/{VirtueErrands.All.Length}. Still to attain: " +
+              $"{VirtueErrands.Missing(pm)}. Type [errands.";
+        return false;
+    }
+
     private static StoryStep CurrentStep(PlayerMobile pm, out State s)
     {
         s = Get(pm);
@@ -323,10 +340,19 @@ public class StoryQuests : GenericPersistence
         switch (step.Kind)
         {
             case StoryStepKind.Briefing:
+                if (!MeetsVirtues(pm, s.Act, out var virtues))
+                {
+                    return "Not yet. Exodus can't be faced by someone who hasn't walked the Eight Virtues. The Stranger " +
+                           "attained every one of them before facing what Mondain and Minax left behind, and so must you. " +
+                           "The towns of the Virtues need help: go to them, and come back to me." +
+                           $"<BR><BR><I>{virtues}</I>";
+                }
+
                 if (!MeetsSkill(pm, s.Act, out var why))
                 {
                     return "You must grow stronger, Shardwalker. What waits in this act would end you as you are now. " +
-                           $"Train, and come back to me when you're ready.<BR><BR><I>{why}</I>";
+                           "Train, and come back to me when you're ready. The towns of the Virtues need help, and helping " +
+                           $"them will make you stronger: type [errands.<BR><BR><I>{why}</I>";
                 }
 
                 button = $"Begin {Acts[s.Act].Title}";
@@ -353,6 +379,13 @@ public class StoryQuests : GenericPersistence
         switch (step.Kind)
         {
             case StoryStepKind.Briefing:
+                if (!MeetsVirtues(pm, s.Act, out var virtues))
+                {
+                    kaelin.SayTo(pm, "Walk the Eight Virtues first, Shardwalker.");
+                    pm.SendMessage(0x22, virtues);
+                    return;
+                }
+
                 if (!MeetsSkill(pm, s.Act, out var why))
                 {
                     kaelin.SayTo(pm, "You must grow stronger, Shardwalker. Come back when you're ready.");
