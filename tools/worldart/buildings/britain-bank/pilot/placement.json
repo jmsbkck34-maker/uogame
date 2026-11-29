@@ -1,0 +1,54 @@
+{
+  "facet": "Felucca",
+  "origin": [
+    1423,
+    1680,
+    0
+  ],
+  "projection": "x=(dx-dy)*22; y=(dx+dy)*22-dz*4",
+  "entrance": [
+    [
+      1438,
+      1692
+    ],
+    [
+      1439,
+      1692
+    ]
+  ],
+  "layers": [
+    {
+      "file": "south-facade.png",
+      "pixelOffset": [
+        -264,
+        184
+      ],
+      "size": [
+        397,
+        477
+      ]
+    },
+    {
+      "file": "east-facade.png",
+      "pixelOffset": [
+        132,
+        360
+      ],
+      "size": [
+        221,
+        301
+      ]
+    },
+    {
+      "file": "roof.png",
+      "pixelOffset": [
+        -265,
+        -83
+      ],
+      "size": [
+        619,
+        665
+      ]
+    }
+  ]
+}
