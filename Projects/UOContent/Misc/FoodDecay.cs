@@ -24,6 +24,7 @@ namespace Server.Misc
             foreach (var state in NetState.Instances)
             {
                 HungerDecay(state.Mobile);
+                Server.Custom.Misc.BodyBuild.OnHungerTick(state.Mobile); // shard: body follows your eating
                 ThirstDecay(state.Mobile);
             }
         }

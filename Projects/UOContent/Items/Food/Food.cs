@@ -57,8 +57,11 @@ public abstract partial class Food : Item
     public virtual bool Eat(Mobile from)
     {
         // Fill the Mobile with FillFactor
+        var hungerBefore = from.Hunger;
         if (CheckHunger(from))
         {
+            Server.Custom.Misc.BodyBuild.OnAte(from, FillFactor, hungerBefore); // shard: overeating fills you out
+
             // Play a random "eat" sound
             from.PlaySound(Utility.Random(0x3A, 3));
 

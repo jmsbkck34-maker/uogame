@@ -598,6 +598,9 @@ public static class OutgoingMobilePackets
         ns.Send(writer.Span);
     }
 
+    // Shard: called after a mobile is sent to a client (our client gets extra data, e.g. body build).
+    public static Action<NetState, Mobile> MobileIncomingHook;
+
     public static void SendMobileIncoming(this NetState ns, Mobile beholder, Mobile beheld)
     {
         if (ns.CannotSendPackets())
@@ -711,5 +714,6 @@ public static class OutgoingMobilePackets
 
         writer.WritePacketLength();
         ns.Send(writer.Span);
+        MobileIncomingHook?.Invoke(ns, beheld); // shard: extra per-mobile data for our client
     }
 }
