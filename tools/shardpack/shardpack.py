@@ -10,7 +10,8 @@ Only our own art goes in. Nothing is copied from the official files.
 Sources:
   tools/worldart/land/0xNNNN.png    64x64 ground texture  -> art (diamond tile) and texmaps (hills)
   tools/worldart/static/0xNNNN.png  object                -> art (static)
-  (later: gumps, sounds, lights)
+  tools/shardpack/gumps/0xNNNN.png  interface art        -> gumpart
+  world art RGB samples                               -> radarcol.bin
 
 --uo reads tiledata.mul from your own UO install to find each ground tile's hill-texture number
 (just numbers). Without it, ground pieces get their flat tile only.
@@ -19,6 +20,7 @@ import argparse
 import os
 import re
 import struct
+from collections import Counter
 import sys
 
 from PIL import Image
@@ -209,26 +211,53 @@ def pngs(folder):
     return [(int(m.group(1), 16), os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if (m := NAME.match(f))]
 
 
+def radar_color(image):
+    # Prefer opaque interior colors so a dark sprite outline does not dominate the map.
+    colors = Counter(c16(r, g, b) for r, g, b, a in image.convert("RGBA").getdata() if a >= 128)
+    if not colors:
+        return None
+    common = colors.most_common(12)
+    total = sum(n for _, n in common)
+    channels = [round(sum(((c >> shift) & 31) * n for c, n in common) / total) for shift in (10, 5, 0)]
+    return channels[0] << 10 | channels[1] << 5 | channels[2]
+
+
 def build(out, uo=None):
     os.makedirs(out, exist_ok=True)
     art, tex = Pack(), Pack()
+    radar = {}
     tex_ids = land_texture_ids(uo) if uo else {}
     for i, path in pngs(os.path.join(WORLD, "land")):
         img = Image.open(path)
         art.add(i, land_tile(img))
+        radar[i] = radar_color(img)
         t = tex_ids.get(i, 0)
         if t:
             tex.add(t, texmap(img))
     for i, path in pngs(os.path.join(WORLD, "static")):
-        art.add(STATIC_BASE + i, static_art(Image.open(path)))
+        img = Image.open(path)
+        art.add(STATIC_BASE + i, static_art(img))
+        radar[STATIC_BASE + i] = radar_color(img)
     gumps = Pack()
     for body, img in portraits():
         w, h, data = gump(img)
         gumps.add(PORTRAIT_BASE + body - 1000, data, (w << 16) | h)
+    for i, path in pngs(os.path.join(HERE, "gumps")):
+        w, h, data = gump(Image.open(path))
+        gumps.add(i, data, (w << 16) | h)
+    # Sparse little-endian records preserve the player's palette for all other IDs.
+    radar_path = os.path.join(out, "radarcol.bin")
+    radar_records = b"".join(
+        struct.pack("<HH", i, color)
+        for i, color in sorted(radar.items())
+        if 0 <= i <= 0xFFFF and color is not None
+    )
+    with open(radar_path, "wb") as f:
+        f.write(radar_records)
     n_art = art.write(out, "art")
     n_tex = tex.write(out, "texmaps")
     n_gump = gumps.write(out, "gumpart")
-    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} paperdoll portraits -> {out}")
+    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")
 

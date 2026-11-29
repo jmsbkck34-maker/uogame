@@ -8,6 +8,8 @@ keep its LICENSE.md with any client we distribute.
 | `classicuo-shard.patch` | Shows saddle horse body 1229 under shard player models when its animation is available. Mounted melee uses actions 26 and 29 for one-handed and two-handed attacks. | Client rebuild required |
 | `classicuo-preclass-standing-equipment.patch` | Draws the equipped one- and two-handed items (weapon, shield) on the pre-class body 1072 while it stands. Walking, running, combat and mounted frames are unchanged (they have weapons drawn in). | Test build only, not shipped |
 
+ShardPack includes a world map and minimap palette derived from shard terrain and nature art, plus the shared in-game panel and button sprites. Rebuild the pack and the client to load both. The world map cache uses the palette content to pick the matching cached map.
+
 ## Rebuild
 
 ClassicUO source revision: `ee79d7ebc1cc0e53ff84fe6cae17d389e2737f93` (the version in the client package, 1.1.0.347).
