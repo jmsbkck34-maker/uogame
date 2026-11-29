@@ -108,14 +108,19 @@ public partial class HeroCompanion : BaseCreature
         }
     }
 
-    // The shard's townsfolk models that suit each role (warriors, healers, mages, rangers).
-    private static int[] LookPool(HeroRole r) => r switch
+    // The class player bodies that suit each role. These have every action (riding, fighting, casting);
+    // the townsfolk models only stand, walk and die, so a hero on one couldn't ride or swing.
+    private int[] LookPool(HeroRole r) => r switch
     {
-        HeroRole.Fighter => new[] { 1184, 1185, 1186, 1106, 1107, 1108 },
-        HeroRole.Healer => new[] { 1127, 1128, 1129 },
-        HeroRole.Mage => new[] { 1079, 1080, 1081 },
-        _ => new[] { 1175, 1176, 1177 }
+        HeroRole.Fighter => Female ? new[] { 1098, 1099 } : new[] { 1075, 1088 }, // bulwark, warlord
+        HeroRole.Healer => Female ? new[] { 1091 } : new[] { 1096 },               // cleric
+        HeroRole.Mage => Female ? new[] { 1095 } : new[] { 1074 },                 // archmage
+        _ => Female ? new[] { 1089 } : new[] { 1193 }                              // hunter
     };
+
+    // Townsfolk bodies the first heroes were given (no riding poses): swapped on load.
+    private static bool IsOldLook(int body) => body is 0x190 or 0x191 or >= 1079 and <= 1081 or >= 1106 and <= 1108
+        or >= 1127 and <= 1129 or >= 1175 and <= 1177 or >= 1184 and <= 1186;
 
     /// <summary>A drawn model for the role (gear still counts, but a drawn model doesn't show it).</summary>
     private void PickLook()
@@ -834,7 +839,7 @@ public partial class HeroCompanion : BaseCreature
     private void AfterDeserialization()
     {
         // Heroes made before the new models: give them one.
-        if (Body == 0x190 || Body == 0x191)
+        if (IsOldLook(Body))
         {
             PickLook();
         }
