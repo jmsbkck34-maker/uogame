@@ -6898,7 +6898,9 @@
       "kind": "animal",
       "slot": 215,
       "drawn": [
+        "alert",
         "attack1",
+        "attack2",
         "die1",
         "gethit",
         "run",
@@ -6907,8 +6909,6 @@
       ],
       "borrowed": {
         "eat": "stand",
-        "alert": "stand",
-        "attack2": "attack1",
         "fidget1": "stand",
         "fidget2": "stand",
         "liedown": "die1",
@@ -7623,6 +7623,258 @@
         "fly": "walk",
         "land": "stand",
         "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Imp",
+      "body": 1327,
+      "kind": "monster",
+      "slot": 36,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Scorpion",
+      "body": 1328,
+      "kind": "monster",
+      "slot": 37,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Acid Elemental",
+      "body": 1329,
+      "kind": "monster",
+      "slot": 38,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Sewer Rat",
+      "body": 1330,
+      "kind": "animal",
+      "slot": 226,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Ridable Llama",
+      "body": 1331,
+      "kind": "animal",
+      "slot": 227,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Gorilla",
+      "body": 1332,
+      "kind": "monster",
+      "slot": 39,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "White Wolf",
+      "body": 1333,
+      "kind": "monster",
+      "slot": 40,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Polar Bear",
+      "body": 1334,
+      "kind": "animal",
+      "slot": 228,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Walrus",
+      "body": 1335,
+      "kind": "animal",
+      "slot": 229,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
       }
     }
   ]
