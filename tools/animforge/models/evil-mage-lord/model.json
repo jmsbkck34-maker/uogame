@@ -1,0 +1,9 @@
+{
+  "name": "Evil Mage Lord",
+  "body": 1398,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

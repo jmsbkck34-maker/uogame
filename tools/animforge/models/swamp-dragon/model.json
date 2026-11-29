@@ -1,0 +1,9 @@
+{
+  "name": "Swamp Dragon",
+  "body": 1665,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

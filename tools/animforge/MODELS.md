@@ -268,3 +268,11 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1350 | forest-ostard | animal | Articulated bipedal mount silhouette |
 | 1366 | bull-frog | monster | Articulated amphibian |
 | 1374 | giant-toad | monster | Articulated amphibian |
+| 1398 | evil-mage-lord | monster | evil-mage |
+| 1657 | shadow-fiend | monster | daemon |
+| 1661 | desert-ostard | animal | forest-ostard |
+| 1665 | swamp-dragon | monster | dragon |
+| 1752 | efreet | monster | fire-elemental |
+| 1753 | frenzied-ostard | animal | forest-ostard |
+| 1767 | juka-lord | monster | juka-warrior |
+| 1768 | juka-mage | monster | evil-mage |

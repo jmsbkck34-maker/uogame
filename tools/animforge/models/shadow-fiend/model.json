@@ -1,0 +1,9 @@
+{
+  "name": "Shadow Fiend",
+  "body": 1657,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
