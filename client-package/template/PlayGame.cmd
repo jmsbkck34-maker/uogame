@@ -3,6 +3,10 @@ setlocal EnableExtensions
 title __SHARD_NAME__
 set "HERE=%~dp0"
 set "UODIR="
+rem Modes: (none) play your own world | host = your world, open to friends | join = a friend's world
+set "MODE=%~1"
+set "IP=127.0.0.1"
+set "GPORT=__PORT__"
 
 rem ---- Find the player's Ultima Online install (official free client from uo.com) ----
 if exist "%HERE%uo-path.txt" set /p UODIR=<"%HERE%uo-path.txt"
@@ -13,19 +17,44 @@ if not defined UODIR if exist "%ProgramFiles(x86)%\Electronic Arts\Ultima Online
 if not defined UODIR goto :nouo
 if not exist "%UODIR%\tiledata.mul" goto :nouo
 
+rem ---- Joining a friend: ask for their join code; no world of our own to start ----
+if /i "%MODE%"=="join" (
+  set "JOINTO="
+  for /f "usebackq tokens=1,2" %%A in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%invite.ps1" -JoinGame -Port __PORT__ -Name "__SHARD_NAME__"`) do (
+    set "IP=%%A"
+    set "GPORT=%%B"
+    set "JOINTO=1"
+  )
+  if not defined JOINTO exit /b 0
+  goto :ready
+)
+
 rem ---- Start the world (the game's own server) unless it's already running ----
-netstat -ano -p tcp | findstr "LISTENING" | findstr "127.0.0.1:__PORT__" >nul
+netstat -ano -p tcp | findstr "LISTENING" | findstr /c:"0.0.0.0:__PORT__ " >nul
 if not errorlevel 1 goto :ready
+netstat -ano -p tcp | findstr "LISTENING" | findstr /c:"127.0.0.1:__PORT__ " >nul
+if errorlevel 1 goto :start
+if /i not "%MODE%"=="host" goto :ready
+echo.
+echo  Your world is already running just for you. Leave the game, wait two minutes for the world
+echo  to save and close, then choose "Host a game for friends" again.
+echo.
+pause
+exit /b 1
+
+:start
 
 echo Starting the world...
 rem Server settings: the template with this computer's folders filled in.
-powershell -NoProfile -Command "$t = [IO.File]::ReadAllText('%HERE%Server\Configuration\modernuo.template.json'); $t = $t.Replace('__MAPDATA__', ('%HERE%MapData').Replace('\', '\\')).Replace('__UODIR__', ('%UODIR%').Replace('\', '\\')); [IO.File]::WriteAllText('%HERE%Server\Configuration\modernuo.json', $t)"
+set "LISTEN=127.0.0.1"
+if /i "%MODE%"=="host" set "LISTEN=0.0.0.0"
+powershell -NoProfile -Command "$t = [IO.File]::ReadAllText('%HERE%Server\Configuration\modernuo.template.json'); $t = $t.Replace('__MAPDATA__', ('%HERE%MapData').Replace('\', '\\')).Replace('__UODIR__', ('%UODIR%').Replace('\', '\\')).Replace('127.0.0.1:__PORT__', '%LISTEN%:__PORT__'); [IO.File]::WriteAllText('%HERE%Server\Configuration\modernuo.json', $t)"
 powershell -NoProfile -Command "Start-Process -FilePath '%HERE%dotnet\dotnet.exe' -ArgumentList 'ModernUO.dll' -WorkingDirectory '%HERE%Server' -WindowStyle Hidden"
 
 rem The first start builds path data and can take a few minutes.
 set /a TRIES=0
 :wait
-netstat -ano -p tcp | findstr "LISTENING" | findstr "127.0.0.1:__PORT__" >nul
+netstat -ano -p tcp | findstr "LISTENING" | findstr /c:":__PORT__ " >nul
 if not errorlevel 1 goto :ready
 set /a TRIES+=1
 if %TRIES% GEQ 300 goto :noserver
@@ -50,7 +79,10 @@ if exist "%HERE%ClientArt\anim7.mul" (
 )
 if exist "%HERE%ClientArt\ShardPack\art.mul" echo shardpack=%HERE%ClientArt\ShardPack>> "%OVR%"
 
-start "" /D "%HERE%ClassicUO" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip 127.0.0.1 -port __PORT__ -clientversion __CLIENT_VERSION__ -plugins "" -last_server_name "__SHARD_NAME__"
+rem Hosting: show the join codes for friends (and open the router, if it allows it).
+if /i "%MODE%"=="host" start "" powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%HERE%invite.ps1" -HostGame -Port __PORT__ -Name "__SHARD_NAME__"
+
+start "" /D "%HERE%ClassicUO" "%HERE%ClassicUO\ClassicUO.exe" -uofilesoverride "%OVR%" -uopath "%UODIR%" -ip %IP% -port %GPORT% -clientversion __CLIENT_VERSION__ -plugins "" -last_server_name "__SHARD_NAME__"
 rem The world saves and closes itself a couple of minutes after you leave the game.
 exit /b 0
 

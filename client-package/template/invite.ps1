@@ -1,0 +1,92 @@
+<#
+  Hosting and joining friends' games. Called by Play.cmd:
+    invite.ps1 -HostGame -Port 2595 -Name "My Shard"   opens the port on the router (UPnP, if it allows it) and shows
+                                                   the join codes (copied to the clipboard)
+    invite.ps1 -JoinGame -Port 2595 -Name "My Shard"   asks for a friend's join code; prints "address port" for Play.cmd
+                                                   (nothing if cancelled)
+  A join code is just the host's address and port, e.g. 81.2.69.160:2595.
+#>
+param(
+    [switch]$HostGame,
+    [switch]$JoinGame,
+    [int]$Port = 2595,
+    [string]$Name = "the game"
+)
+
+$ErrorActionPreference = "SilentlyContinue"
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName Microsoft.VisualBasic
+
+function LanAddress {
+    $ip = Get-NetIPAddress -AddressFamily IPv4 |
+        Where-Object { $_.IPAddress -notlike "169.254*" -and $_.IPAddress -ne "127.0.0.1" -and
+                       $_.InterfaceAlias -notmatch "vEthernet|Loopback|VirtualBox|VMware|WSL" } |
+        Sort-Object { $_.PrefixOrigin -ne "Dhcp" } | Select-Object -First 1
+    return $ip.IPAddress
+}
+
+if ($HostGame) {
+    $lan = LanAddress
+
+    # Ask the router to forward the port to this computer (UPnP). Many home routers allow it; some don't.
+    $upnp = $false
+    try {
+        $nat = New-Object -ComObject HNetCfg.NATUPnP
+        $maps = $nat.StaticPortMappingCollection
+        if ($maps -and $lan) {
+            try { $maps.Remove($Port, "TCP") | Out-Null } catch {}
+            $maps.Add($Port, "TCP", $Port, $lan, $true, $Name) | Out-Null
+            $upnp = $true
+        }
+    } catch {}
+
+    # This computer's internet address, as the outside world sees it.
+    $public = $null
+    try { $public = (Invoke-RestMethod -Uri "https://api.ipify.org" -TimeoutSec 6).ToString().Trim() } catch {}
+
+    $lines = @()
+    if ($public) {
+        $code = "${public}:$Port"
+        Set-Clipboard -Value $code
+        $lines += "Join code for friends:   $code"
+        $lines += "(copied to your clipboard: paste it to your friends)"
+    }
+    if ($lan) {
+        $lines += ""
+        $lines += "Friends on the same network (same house) use:   ${lan}:$Port"
+        if (-not $public) { Set-Clipboard -Value "${lan}:$Port" }
+    }
+    $lines += ""
+    if ($upnp) {
+        $lines += "Your router was asked to let friends in (UPnP)."
+    } else {
+        $lines += "Your router didn't open the way in by itself. For friends over the internet, forward port"
+        $lines += "$Port (TCP) to this computer ($lan) in your router's settings, or all use a free VPN like Tailscale."
+    }
+    $lines += ""
+    $lines += "If Windows asks whether to allow the game through the firewall, choose Allow."
+    $lines += "Friends: install $Name, then use 'Join a friend's game' and paste the code."
+    $lines += "Your world stays open while you play; it closes a couple of minutes after you leave."
+    [System.Windows.Forms.MessageBox]::Show(($lines -join "`r`n"), "$Name - hosting for friends") | Out-Null
+    exit 0
+}
+
+if ($JoinGame) {
+    $last = Join-Path $PSScriptRoot "last-join.txt"
+    $default = if (Test-Path $last) { (Get-Content $last -Raw).Trim() } else { "" }
+    $code = [Microsoft.VisualBasic.Interaction]::InputBox(
+        "Paste the join code your friend sent you (like 81.2.69.160:2595):", "$Name - join a friend's game", $default)
+    $code = ($code -replace "\s", "")
+    if (-not $code) { exit 1 }
+
+    $hostPart = $code; $portPart = $Port
+    if ($code -match "^\[?([^\]]+?)\]?:(\d{2,5})$") { $hostPart = $Matches[1]; $portPart = [int]$Matches[2] }
+    if ($hostPart -notmatch "^[A-Za-z0-9\.\-]+$") {
+        [System.Windows.Forms.MessageBox]::Show("That doesn't look like a join code. It should look like 81.2.69.160:2595.", $Name) | Out-Null
+        exit 1
+    }
+
+    Set-Content -Path $last -Value $code
+    Write-Output "$hostPart $portPart"
+    exit 0
+}

@@ -113,7 +113,14 @@ $cuoZip = Get-ChildItem $downloads -Filter "ClassicUO-win-x64*.zip" | Select-Obj
 if (-not $cuoZip) { throw "Put ClassicUO-win-x64-release.zip in $downloads" }
 $cuoDir = Join-Path $staging "ClassicUO"
 [IO.Compression.ZipFile]::ExtractToDirectory($cuoZip.FullName, $cuoDir)
-Copy-Item (Join-Path $root "classicuo\cuo.dll") (Join-Path $cuoDir "cuo.dll") -Force
+# Our client: the newest build (classicuo-build, next to this repo) if it's newer than the packaged copy.
+$packaged = Join-Path $root "classicuo\cuo.dll"
+$built = Join-Path (Split-Path $repo -Parent) "uo-shard-client\classicuo-build\cuo.dll"
+if ((Test-Path $built) -and (-not (Test-Path $packaged) -or (Get-Item $built).LastWriteTime -gt (Get-Item $packaged).LastWriteTime)) {
+    Copy-Item $built $packaged -Force
+    Write-Host "   client: newest build ($((Get-Item $built).LastWriteTime))"
+}
+Copy-Item $packaged (Join-Path $cuoDir "cuo.dll") -Force
 Copy-Item (Join-Path $root "classicuo\ClassicUO-LICENSE.md") $cuoDir -Force
 
 $settings = [ordered]@{
@@ -137,6 +144,7 @@ if (Test-Path $markers) {
 $play = [IO.File]::ReadAllText((Join-Path $template "PlayGame.cmd"))
 $play = $play.Replace("__SHARD_NAME__", $ShardName).Replace("__CLIENT_VERSION__", $ClientVersion).Replace("__PORT__", "$Port") -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText((Join-Path $staging "Play.cmd"), $play, (New-Object System.Text.ASCIIEncoding))
+Copy-Item (Join-Path $template "invite.ps1") $staging   # hosting and joining friends
 $readme = @"
 $ShardName
 
@@ -144,6 +152,13 @@ Play: double-click "Play $ShardName" (or Play.cmd here). The world starts by its
 The first start takes a few minutes; after that it's quick.
 
 First login: type any account name and password you like. The account is made for you.
+
+Play with friends:
+  Host: "Host a game for friends" starts your world open to friends and shows a join code (also copied to
+        your clipboard). Send it to them. It tries to open your router by itself; if friends can't get in,
+        forward port 2595 (TCP) to your computer, or all use a free VPN such as Tailscale.
+  Join: install $ShardName, then "Join a friend's game" and paste their code. You make a character in
+        their world.
 
 The world saves itself and closes a couple of minutes after you leave the game. Your world lives in
 Server\Saves; back that folder up if you want to keep a copy.

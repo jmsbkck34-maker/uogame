@@ -192,7 +192,7 @@ public class SkillTrackerGump : DynamicGump
     {
         var skills = new List<SkillName>(SkillTracker.Tracked(_pm));
         skills.Sort((x, y) => string.CompareOrdinal(SkillInfo.Table[(int)x].Name, SkillInfo.Table[(int)y].Name));
-        const int width = 250;
+        const int width = 284; // the game frame's right column
         var height = 40 + Math.Max(1, skills.Count) * 20;
 
         b.AddPage();
@@ -215,8 +215,8 @@ public class SkillTrackerGump : DynamicGump
             var color = skill.Base >= skill.Cap ? "#00FF00" : "#FFFFFF";
             var gain = SkillTracker.SessionGain(_pm, s);
             var gainText = gain > 0 ? $" <BASEFONT COLOR=#66FF66>+{gain / 10.0:0.0}</BASEFONT>" : "";
-            b.AddHtml(30, y, 120, 18, $"<BASEFONT COLOR={color}>{skill.Name}</BASEFONT>");
-            b.AddHtml(150, y, 95, 18, $"<BASEFONT COLOR={color}>{skill.Base:0.0}/{skill.Cap:0}</BASEFONT>{gainText}");
+            b.AddHtml(30, y, 128, 18, $"<BASEFONT COLOR={color}>{skill.Name}</BASEFONT>");
+            b.AddHtml(160, y, 118, 18, $"<BASEFONT COLOR={color}>{skill.Base:0.0}/{skill.Cap:0}</BASEFONT>{gainText}");
             y += 20;
         }
     }

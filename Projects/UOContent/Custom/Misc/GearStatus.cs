@@ -144,8 +144,8 @@ public static class GearStatus
 
 public class GearStatusGump : DynamicGump
 {
-    private const int Width = 210;
-    private const int Row = 18;
+    private const int Width = 300;
+    private const int FrameHeight = 194; // the game frame's bottom bar, inside its padding
     private readonly PlayerMobile _pm;
 
     public override bool Singleton => true;
@@ -164,28 +164,38 @@ public class GearStatusGump : DynamicGump
         }
 
         var mend = CraftingProfession.Level(_pm) >= 6;
-        var height = 34 + Math.Max(1, rows.Count) * Row + (mend ? 24 : 6);
+
+        // Sized to the game frame's bottom bar: full height; one column, or two when there are many pieces.
+        const int height = FrameHeight;
+        var cols = rows.Count > 6 ? 2 : 1;
+        var perCol = Math.Max(1, (rows.Count + cols - 1) / cols);
+        var room = height - 34 - (mend ? 28 : 8);
+        var row = Math.Clamp(room / perCol, 14, 22);
+        var colW = (Width - 20) / cols;
 
         b.AddPage();
         b.AddBackground(0, 0, Width, height, 9270);
         b.AddAlphaRegion(6, 6, Width - 12, height - 12);
         b.AddHtml(12, 9, 150, 18, "<BASEFONT COLOR=#FFD700>Gear</BASEFONT>");
 
-        var y = 30;
         if (rows.Count == 0)
         {
-            b.AddHtml(12, y, Width - 24, 18, "<BASEFONT COLOR=#888888>Nothing worn wears down.</BASEFONT>");
+            b.AddHtml(12, 30, Width - 24, 18, "<BASEFONT COLOR=#888888>Nothing worn wears down.</BASEFONT>");
         }
 
-        foreach (var (label, d) in rows)
+        for (var i = 0; i < rows.Count; i++)
         {
+            var (label, d) = rows[i];
+            var x = 10 + i / perCol * colW;
+            var y = 30 + i % perCol * row;
             var pct = Math.Clamp(d.Hits * 100 / d.Max, 0, 100);
             var color = pct < 10 ? "#FF4444" : pct < 25 ? "#FF9933" : pct < 60 ? "#FFE066" : "#66FF66";
-            b.AddHtml(12, y, 62, 18, $"<BASEFONT COLOR=#BBBBBB>{label}</BASEFONT>");
-            b.AddImageTiled(74, y + 5, 60, 7, 0x805);
-            b.AddImageTiled(74, y + 5, Math.Max(1, pct * 60 / 100), 7, pct < 25 ? 0x808 : 0x806);
-            b.AddHtml(140, y, 64, 18, $"<BASEFONT COLOR={color}>{d.Hits}/{d.Max}</BASEFONT>");
-            y += Row;
+            var labelW = colW * 30 / 100;
+            var barW = colW * 34 / 100;
+            b.AddHtml(x, y, labelW, 18, $"<BASEFONT COLOR=#BBBBBB>{label}</BASEFONT>");
+            b.AddImageTiled(x + labelW, y + 5, barW, 7, 0x805);
+            b.AddImageTiled(x + labelW, y + 5, Math.Max(1, pct * barW / 100), 7, pct < 25 ? 0x808 : 0x806);
+            b.AddHtml(x + labelW + barW + 4, y, colW - labelW - barW - 6, 18, $"<BASEFONT COLOR={color}>{d.Hits}/{d.Max}</BASEFONT>");
         }
 
         if (mend)
