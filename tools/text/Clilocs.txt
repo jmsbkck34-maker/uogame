@@ -1487,3 +1487,253 @@
 502515	Course complete, captain.
 502531	Yes, captain.
 502575	That's no map, it's a blank sheet of paper!
+502576	This map has no course marked on it!
+502577	A map!
+502580	What do you want to name your ship?
+502615	You set off a firework!
+502620	You leave your hair as it is.
+502622	You dye your hair.
+502626	Your hands must be free to cast or meditate.
+502629	You can't cast spells here.
+502630	This spell needs more reagents.
+502642	You're already casting a spell.
+502644	You haven't recovered from your last spell yet.
+502646	You can't cast while frozen.
+502673	I can't stable summoned creatures.
+502677	You don't have enough in the bank!
+502679	Your pet is stabled. Say 'claim' to me to get it back. If it isn't claimed within a week, I'll sell it!
+502692	This only works locked down in a house.
+502693	Remember, this only works when locked down.
+502694	Cancelled.
+502698	What do you want to try to steal?
+502699	You can't steal from new players.
+502700	You can't steal from people or monsters yet. Practise on chests and barrels.
+502704	You catch yourself red-handed.
+502706	You're suspended from the Thieves' Guild.
+502709	You can't steal from vendors.
+502722	That's too heavy to lift out of someone's backpack.
+502723	You fail to steal it.
+502724	You steal it.
+502725	Hide first.
+502726	You aren't hidden well enough. Get better at Hiding.
+502727	You can't move quietly in this much armour.
+502730	You start moving quietly.
+502731	You fail to move unseen.
+502789	Tame which animal?
+502790	Will you be my friend?
+502794	The animal is too angry to keep taming.
+502795	You're too far away to keep taming.
+502796	You're dead and can't keep taming.
+502797	That was too easy.
+502798	You fail to tame the creature.
+502799	It seems to accept you as its master.
+502802	Someone else is already taming this.
+502805	You seem to have angered the beast!
+502806	You have no chance of taming this creature.
+502807	What do you want to taste?
+502808	That would have poisoned you, but you're new to these lands. Be careful in future.
+502813	You already know what kind of potion that is.
+502815	You're too far away to taste that.
+502820	You can't taste that.
+502823	You can't tell anything about this.
+502868	Your backpack is too full.
+502921	What do you want to trap?
+502942	You can't trap this!
+502967	You put the unlit candles left over in your backpack.
+502968	You can't hold the candle, so it's at your feet.
+502969	You hold the candle in your left hand.
+502970	You put the unlit torches left over in your backpack.
+502972	You hold the torch in your left hand.
+502976	Hear ye! Hear ye!
+502991	You see no sign of animals around here.
+502993	You see no sign of creatures around here.
+502995	You see no sign of people around here.
+502998	A dart sinks into your flesh!
+502999	You set off a trap!
+503000	Your skin blisters in the heat!
+503004	A foul green cloud swallows you!
+503013	This map is too hard to even try decoding.
+503014	This treasure hunt is already over.
+503017	The red pin marks the treasure. Grab a shovel and dig it up!
+503018	You can't make sense of the map.
+503019	You decode a treasure map!
+503021	You've found the chest, but something stops you digging it up.
+503023	You can't move while digging for treasure. You'll have to start again.
+503024	You stop digging: something is sitting right on top of the chest.
+503030	You can't dig up the chest while you're standing on it.
+503032	You dig and dig, but there's no treasure here.
+503035	You dig and dig, but find no treasure.
+503098	You can't cast this on a secure item.
+503099	My spell doesn't seem to work on that lock.
+503170	Uh oh! That doesn't look like a fish!
+503175	You haul a heavy chest up from the depths!
+503177	You've lost your prey.
+503201	You take it.
+503202	That isn't for sale.
+503208	Have a look at my goods.
+503211	I can't carry any more.
+503213	Choose what you want to buy.
+503215	I'm not holding any gold for you.
+503223	If you want to buy something, just say so.
+503226	Why do you care? It isn't your shop.
+503234	All the gold I was carrying has gone into your bank.
+503235	I regret nothing!
+503236	Collect your vendor's belongings before moving.
+503240	Vendors can only go in houses.
+503241	You can't place this vendor or barkeep. Make sure the house is public and has enough storage free.
+503242	Ask this building's owner to make you a friend of the house before placing a vendor here.
+503393	A deed for the tree is in your backpack.
+503396	You can't take this tree down.
+1001002	<CENTER><U>Help</U></CENTER>
+1001015	NO - I wanted help with something else.
+1004003	You're too tired to try anything.
+1004004	You fail to disarm them.
+1004005	They tried to disarm you but failed.
+1004006	You disarm them!
+1004007	You've been disarmed!
+1004009	You're too tired to try anything.
+1004010	You fail to stun them.
+1004011	They tried to stun you and failed.
+1004029	Your hands must be free to try disarming them.
+1004031	Your hands must be free to try stunning them.
+1004041	You can't do that while a trade is open.
+1005018	What do you want to bless? (Clothes only.)
+1005019	This bless deed only works on clothes.
+1005036	Looting this monster's corpse would be a crime!
+1005038	Looting this corpse would be a crime!
+1005047	This gate's magic is too wild to dispel.
+1005053	This isn't your faction stone!
+1005056	You can't join a faction while at war.
+1005057	You can't join a faction: you're in a guild and aren't its leader.
+1005058	You've joined the faction.
+1005059	You can't join a faction: another of your characters has already sworn to one.
+1005060	Your guild will leave the faction in 3 days.
+1005061	Only the guild leader can leave the faction.
+1005065	You'll be out of the faction in 3 days.
+1005081	You've been dismissed as treasurer.
+1005144	Yes, my lord.
+1005146	This spot needs guarding! I'll defend it with my life.
+1005163	You've left your faction.
+1005179	Townsfolk will be left alone now.
+1005180	Townsfolk will now be warned before they're cut down.
+1005213	You can't do that.
+1005220	They already have a sigil; you can't give them another.
+1005221	You can't give them the sigil.
+1005222	You can't give the sigil to someone outside your faction.
+1005223	You can't give the sigil to someone with no faction.
+1005224	You can't use the sigil on that.
+1005225	You'll have to steal the sigil to pick it up.
+1005242	Only faction leaders can use town stones.
+1005281	You've been removed from your guild because of a faction clash.
+1005288	You can't declare war while in a faction.
+1005307	Help request removed.
+1005326	Please wait while the other player confirms the transfer.
+1005398	The stone seems to shift as you look at it.
+1005399	You can't bury a stone while riding.
+1005400	You can't bury a stone in this form.
+1005402	The stone's magic won't answer someone with blood on their hands.
+1005403	The stone's magic won't answer the lawless.
+1005408	Something is blocking the way out of the facet gate.
+1005414	The stone settles into the ground.
+1005423	You've wiped off some of the acid, but not all.
+1005424	Choose what to use the cloth on.
+1005425	You can only wipe things you're holding or carrying.
+1005426	The cloth won't work on that.
+1005437	You've rejoined the party.
+1005442	You can only add living things to your party!
+1005447	Your party can now loot your corpse.
+1005448	Your party can no longer loot your corpse.
+1005451	You've been removed from the party.
+1005454	Who do you want to add to your party?
+1005455	Who do you want to remove from your party?
+1005481	Summoned creatures are loyal only to whoever summoned them.
+1005482	Your pet doesn't feel like making new friends right now.
+1005487	You can't hand over a summoned creature.
+1005494	enslaved
+1005556	Your reactive armour spell has been undone.
+1005570	You can't open a gate to another facet.
+1005571	You can't put things in the book while reading it.
+1005576	You can't throw this at yourself.
+1005585	You can't steal things someone is wearing.
+1005588	Join a faction to do that.
+1005589	You're leaving your faction and can't steal the town sigil.
+1005590	You can't steal your own sigil.
+1005592	You can't steal this sigil until it's been cleansed.
+1005594	You aren't skilled enough to steal the sigil.
+1005596	You have to be in the Thieves' Guild to steal from other players.
+1005598	You can't steal from shopkeepers.
+1005603	You can move again!
+1005608	I promise to take good care of you.
+1005701	The holiday tree can only go in your house.
+1006000	You've chosen:
+1006001	This goes to this character:
+1006002	Are you sure you want this reward for this character? It can't be moved to a character in another world. Click 'ok' to confirm, or 'cancel' to go back and choose again.
+1006006	Rewards you can still choose:
+1006007	You've already chosen:
+1006046	You have rewards waiting. Click 'ok' to choose them now, or 'cancel' to be asked next time you log in.
+1007101	Well met!
+1007110	Why ask about virtue guards when you are one?
+1007139	I see you need our shield. Here you are.
+1007168	Barnacles and bilge! We've sprung a leak! Start bailing!
+1008000	I've put gold in your bank for the deed:
+1008001	I'll pay you this much gold for the deed:
+1008053	Welcome to the guild! Keep to the shadows, friend.
+1008055	I run the guild for heroic townsfolk.
+1008077	Thanks for asking for help. Your place in line:
+1008084	Ask the world's host for help. To cancel your request, press the help button again and choose cancel.
+1008085	Your music stirs them to anger. Who do you want them to attack?
+1008086	*rummages through a corpse and takes something*
+1008088	A party can't mix players from rival factions!
+1008090	You've invited them to the party.
+1008091	 : doesn't want to join the party.
+1008093	A party can't have members from rival factions.
+1008096	You've poisoned your target:
+1008097	 : poisoned you!
+1008112	The fierce heat is burning you!
+1008113	You've earned faction silver for clearing the enemy's trap:
+1008138	This key ring is full.
+1008140	You don't have a key for that.
+1008142	You've reached the limit of secure items:
+1008155	You gaze into the sky, looking for the moons...
+1010001	The bolt of cloth has only just been started.
+1010005	You've taken gold out of your account.
+1010006	We can't write cheques for so little gold!
+1010007	We can't write a cheque for that much!
+1010026	You've blessed it. It can't be stolen, and it stays with you if you die.
+1010035	~1_name~ hits the bullseye!
+1010042	This broadcast crystal is already linked to 10 receivers.
+1010043	That receiver crystal is already linked to another broadcast crystal.
+1010044	You unlink the receiver crystal.
+1010046	You unlink the broadcast crystal from all its receivers.
+1010061	A deep sense of peace fills you.
+1010084	The creature resisted being dispelled!
+1010086	What do you want to use this on?
+1010089	You fill the container with water.
+1010092	You can't use this on a black dye tub.
+1010095	You need to be carrying this to use it.
+1010104	New players can't join a faction.
+1010117	You're now standing for office.
+1010118	You need a higher rank to stand for office.
+1010120	Your merchant title has been taken away.
+1010151	You've been dismissed as treasurer.
+1010154	[Faction Trap]
+1010264	Not enough time has passed since the last message.
+1010265	Faction message:
+1010332	Your faction doesn't control this town.
+1010340	You're now the sheriff.
+1010341	You've chosen a sheriff.
+1010343	You're now the treasurer.
+1010344	You've chosen a treasurer.
+1010345	Dismiss your treasurer before choosing a new one.
+1010347	Who will be your new sheriff?
+1010348	Who will be your new treasurer?
+1010349	You've dismissed your sheriff.
+1010350	You have no sheriff to dismiss.
+1010351	You've dismissed your treasurer.
+1010352	You have no treasurer to dismiss.
+1010353	Only faction members can set faction traps.
+1010354	You can only set traps made by your own faction.
+1010358	Your faction already has as many traps out as it can.
+1010360	You arm the trap and hide it carefully.
+1010366	You can't ride a faction war horse!
+1010367	You can't ride a rival faction's war horse!

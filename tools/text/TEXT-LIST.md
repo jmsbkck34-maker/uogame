@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**1485 of 9770 lines in our own words.**
+**1735 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 1000 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 1250 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -1501,256 +1501,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 502515 | message | 1 | BaseBoat | yes |
 | 502531 | message | 1 | BaseBoat | yes |
 | 502575 | message | 1 | BaseBoat | yes |
-| 502576 | message | 1 | BaseBoat |  |
-| 502577 | message | 1 | BaseBoat |  |
-| 502580 | message | 1 | BaseBoat |  |
-| 502615 | message | 1 | FireworksWand |  |
-| 502620 | message | 1 | MelisandesHairDye |  |
-| 502622 | message | 1 | MelisandesHairDye |  |
-| 502626 | message | 1 | Meditation |  |
-| 502629 | message | 1 | JailRegion |  |
-| 502630 | message | 1 | Spell |  |
-| 502642 | message | 1 | Spell |  |
-| 502644 | message | 1 | Spell |  |
-| 502646 | message | 1 | Spell |  |
-| 502673 | message | 1 | AnimalTrainer |  |
-| 502677 | message | 1 | AnimalTrainer |  |
-| 502679 | message | 1 | AnimalTrainer |  |
-| 502692 | message | 1 | Brazier |  |
-| 502693 | message | 1 | GumpToggleItems |  |
-| 502694 | message | 1 | GumpToggleItems |  |
-| 502698 | message | 1 | Stealing |  |
-| 502699 | message | 1 | Stealing |  |
-| 502700 | message | 1 | Stealing |  |
-| 502704 | message | 1 | Stealing |  |
-| 502706 | message | 1 | Stealing |  |
-| 502709 | message | 1 | Stealing |  |
-| 502722 | message | 1 | Stealing |  |
-| 502723 | message | 1 | Stealing |  |
-| 502724 | message | 1 | Stealing |  |
-| 502725 | message | 1 | Stealth |  |
-| 502726 | message | 1 | Stealth |  |
-| 502727 | message | 1 | Stealth |  |
-| 502730 | message | 1 | Stealth |  |
-| 502731 | message | 1 | Stealth |  |
-| 502789 | message | 1 | AnimalTaming |  |
-| 502790 | message | 1 | AnimalTaming |  |
-| 502794 | message | 1 | AnimalTaming |  |
-| 502795 | message | 1 | AnimalTaming |  |
-| 502796 | message | 1 | AnimalTaming |  |
-| 502797 | message | 1 | AnimalTaming |  |
-| 502798 | message | 1 | AnimalTaming |  |
-| 502799 | message | 1 | AnimalTaming |  |
-| 502802 | message | 1 | AnimalTaming |  |
-| 502805 | message | 1 | AnimalTaming |  |
-| 502806 | message | 1 | AnimalTaming |  |
-| 502807 | message | 1 | TasteID |  |
-| 502808 | message | 1 | PlayerMobile |  |
-| 502813 | message | 1 | TasteID |  |
-| 502815 | message | 1 | TasteID |  |
-| 502820 | message | 1 | TasteID |  |
-| 502823 | message | 1 | TasteID |  |
-| 502868 | message | 1 | BaseShieldGuard |  |
-| 502921 | message | 1 | DefTinkering |  |
-| 502942 | message | 1 | MagicTrap |  |
-| 502967 | message | 1 | BaseEquipableLight |  |
-| 502968 | message | 1 | BaseEquipableLight |  |
-| 502969 | message | 1 | BaseEquipableLight |  |
-| 502970 | message | 1 | BaseEquipableLight |  |
-| 502972 | message | 1 | BaseEquipableLight |  |
-| 502976 | message | 1 | TownCrier |  |
-| 502991 | message | 1 | Tracking |  |
-| 502993 | message | 1 | Tracking |  |
-| 502995 | message | 1 | Tracking |  |
-| 502998 | message | 1 | TrappableContainer.ExecuteTrap |  |
-| 502999 | message | 1 | TrappableContainer.ExecuteTrap |  |
-| 503000 | message | 1 | TrappableContainer.ExecuteTrap |  |
-| 503004 | message | 1 | TrappableContainer.ExecuteTrap |  |
-| 503013 | message | 1 | TreasureMap |  |
-| 503014 | message | 1 | TreasureMap |  |
-| 503017 | message | 1 | TreasureMap |  |
-| 503018 | message | 1 | TreasureMap |  |
-| 503019 | message | 1 | TreasureMap |  |
-| 503021 | message | 1 | TreasureMap |  |
-| 503023 | message | 1 | TreasureMap |  |
-| 503024 | message | 1 | TreasureMap |  |
-| 503030 | message | 1 | TreasureMap |  |
-| 503032 | message | 1 | TreasureMap |  |
-| 503035 | message | 1 | TreasureMap |  |
-| 503098 | message | 1 | Unlock |  |
-| 503099 | message | 1 | Unlock |  |
-| 503170 | message | 1 | Fishing |  |
-| 503175 | message | 1 | Fishing |  |
-| 503177 | message | 1 | TrackArrow |  |
-| 503201 | message | 1 | PlayerVendorGumps |  |
-| 503202 | message | 1 | PlayerVendor |  |
-| 503208 | message | 1 | PlayerVendor |  |
-| 503211 | message | 1 | PlayerVendor |  |
-| 503213 | message | 1 | PlayerVendor |  |
-| 503215 | message | 1 | PlayerVendor |  |
-| 503223 | message | 1 | PlayerVendor |  |
-| 503226 | message | 1 | PlayerVendor |  |
-| 503234 | message | 1 | PlayerVendor |  |
-| 503235 | message | 1 | BaseHire |  |
-| 503236 | message | 1 | ConfirmResizeHouseGump |  |
-| 503240 | message | 1 | PlayerVendorDeed |  |
-| 503241 | message | 1 | PlayerVendorDeed |  |
-| 503242 | message | 1 | PlayerVendorDeed |  |
-| 503393 | message | 1 | HolidayTree |  |
-| 503396 | message | 1 | HolidayTree |  |
-| 1001002 | message | 1 | HelpGump |  |
-| 1001015 | message | 1 | HelpGump |  |
-| 1004003 | message | 1 | Fists |  |
-| 1004004 | message | 1 | Fists |  |
-| 1004005 | message | 1 | Fists |  |
-| 1004006 | message | 1 | Fists |  |
-| 1004007 | message | 1 | Fists |  |
-| 1004009 | message | 1 | Fists |  |
-| 1004010 | message | 1 | Fists |  |
-| 1004011 | message | 1 | Fists |  |
-| 1004029 | message | 1 | Fists |  |
-| 1004031 | message | 1 | Fists |  |
-| 1004041 | message | 1 | PlayerMobile |  |
-| 1005018 | message | 1 | ClothingBlessDeed |  |
-| 1005019 | message | 1 | ClothingBlessDeed |  |
-| 1005036 | message | 1 | Corpse |  |
-| 1005038 | message | 1 | Corpse |  |
-| 1005047 | message | 1 | DispelField |  |
-| 1005053 | message | 1 | FactionStone |  |
-| 1005056 | message | 1 | Faction |  |
-| 1005057 | message | 1 | Faction |  |
-| 1005058 | message | 1 | Faction |  |
-| 1005059 | message | 1 | Faction |  |
-| 1005060 | message | 1 | LeaveFactionGump |  |
-| 1005061 | message | 1 | LeaveFactionGump |  |
-| 1005065 | message | 1 | LeaveFactionGump |  |
-| 1005081 | message | 1 | Keywords |  |
-| 1005144 | message | 1 | BaseFactionGuard |  |
-| 1005146 | message | 1 | BaseFactionGuard |  |
-| 1005163 | message | 1 | Faction |  |
-| 1005179 | message | 1 | BaseFactionGuard |  |
-| 1005180 | message | 1 | BaseFactionGuard |  |
-| 1005213 | message | 1 | Lumberjacking |  |
-| 1005220 | message | 1 | Sigil |  |
-| 1005221 | message | 1 | Sigil |  |
-| 1005222 | message | 1 | Sigil |  |
-| 1005223 | message | 1 | Sigil |  |
-| 1005224 | message | 1 | Sigil |  |
-| 1005225 | message | 1 | Sigil |  |
-| 1005242 | message | 1 | TownStone |  |
-| 1005281 | message | 1 | Faction |  |
-| 1005288 | message | 1 | GuildDeclareWarGump |  |
-| 1005307 | message | 1 | HelpGump |  |
-| 1005326 | message | 1 | BaseHouse |  |
-| 1005398 | message | 1 | Moonstone |  |
-| 1005399 | message | 1 | Moonstone |  |
-| 1005400 | message | 1 | Moonstone |  |
-| 1005402 | message | 1 | Moonstone |  |
-| 1005403 | message | 1 | Moonstone |  |
-| 1005408 | message | 1 | Moonstone |  |
-| 1005414 | message | 1 | Moonstone |  |
-| 1005423 | message | 1 | OilCloth |  |
-| 1005424 | message | 1 | OilCloth |  |
-| 1005425 | message | 1 | OilCloth |  |
-| 1005426 | message | 1 | OilCloth |  |
-| 1005437 | message | 1 | Party |  |
-| 1005442 | message | 1 | AddPartyTarget |  |
-| 1005447 | message | 1 | PartyCommands |  |
-| 1005448 | message | 1 | PartyCommands |  |
-| 1005451 | message | 1 | Party |  |
-| 1005454 | message | 1 | AddPartyTarget |  |
-| 1005455 | message | 1 | PartyCommands |  |
-| 1005481 | message | 1 | OnSpeech |  |
-| 1005482 | message | 1 | PetOrders |  |
-| 1005487 | message | 1 | OnSpeech |  |
-| 1005494 | property | 1 | ServantOfSemidar |  |
-| 1005556 | message | 1 | ReactiveArmor |  |
-| 1005570 | message | 1 | GateTravel |  |
-| 1005571 | message | 1 | Runebook |  |
-| 1005576 | message | 1 | SnowTarget |  |
-| 1005585 | message | 1 | Stealing |  |
-| 1005588 | message | 1 | Stealing |  |
-| 1005589 | message | 1 | Stealing |  |
-| 1005590 | message | 1 | Stealing |  |
-| 1005592 | message | 1 | Stealing |  |
-| 1005594 | message | 1 | Stealing |  |
-| 1005596 | message | 1 | Stealing |  |
-| 1005598 | message | 1 | Stealing |  |
-| 1005603 | message | 1 | RaiJu |  |
-| 1005608 | message | 1 | AnimalTaming |  |
-| 1005701 | message | 1 | HolidayTreeDeed |  |
-| 1006000 | message | 1 | RewardConfirmGump |  |
-| 1006001 | message | 1 | RewardConfirmGump |  |
-| 1006002 | message | 1 | RewardConfirmGump |  |
-| 1006006 | message | 1 | RewardChoiceGump |  |
-| 1006007 | message | 1 | RewardChoiceGump |  |
-| 1006046 | message | 1 | RewardNoticeGump |  |
-| 1007101 | message | 1 | BaseShieldGuard |  |
-| 1007110 | message | 1 | BaseShieldGuard |  |
-| 1007139 | message | 1 | BaseShieldGuard |  |
-| 1007168 | message | 1 | BaseBoat |  |
-| 1008000 | message | 1 | RealEstateBroker |  |
-| 1008001 | message | 1 | RealEstateBroker |  |
-| 1008053 | message | 1 | ThiefGuildmaster |  |
-| 1008055 | message | 1 | BaseGuildmaster |  |
-| 1008077 | message | 1 | PageQueue |  |
-| 1008084 | message | 1 | PageQueue |  |
-| 1008085 | message | 1 | Provocation |  |
-| 1008086 | message | 1 | BaseCreature |  |
-| 1008088 | message | 1 | Party |  |
-| 1008090 | message | 1 | Party |  |
-| 1008091 | message | 1 | Party |  |
-| 1008093 | message | 1 | Party |  |
-| 1008096 | message | 1 | InfectiousStrike |  |
-| 1008097 | message | 1 | InfectiousStrike |  |
-| 1008112 | message | 1 | TalismanSummons |  |
-| 1008113 | message | 1 | RemoveTrap |  |
-| 1008138 | message | 1 | KeyRing |  |
-| 1008140 | message | 1 | KeyRing |  |
-| 1008142 | message | 1 | BaseHouse |  |
-| 1008155 | message | 1 | Spyglass |  |
-| 1010001 | message | 1 | YarnsAndThreads |  |
-| 1010005 | message | 1 | Banker |  |
-| 1010006 | message | 1 | Banker |  |
-| 1010007 | message | 1 | Banker |  |
-| 1010026 | message | 1 | ClothingBlessDeed |  |
-| 1010035 | message | 1 | ArcheryButteAddon |  |
-| 1010042 | message | 1 | CommunicationCrystals |  |
-| 1010043 | message | 1 | CommunicationCrystals |  |
-| 1010044 | message | 1 | CommunicationCrystals |  |
-| 1010046 | message | 1 | CommunicationCrystals |  |
-| 1010061 | message | 1 | RejuvinationAnkhs |  |
-| 1010084 | message | 1 | Dispel |  |
-| 1010086 | message | 1 | Beverage |  |
-| 1010089 | message | 1 | Beverage |  |
-| 1010092 | message | 1 | Dyes |  |
-| 1010095 | message | 1 | Ethereals |  |
-| 1010104 | message | 1 | Faction |  |
-| 1010117 | message | 1 | Election |  |
-| 1010118 | message | 1 | ElectionGump |  |
-| 1010120 | message | 1 | FactionStoneGump |  |
-| 1010151 | message | 1 | TownStoneGump |  |
-| 1010154 | message | 1 | BaseFactionTrap |  |
-| 1010264 | message | 1 | Keywords |  |
-| 1010265 | message | 1 | Faction |  |
-| 1010332 | message | 1 | TownStone |  |
-| 1010340 | message | 1 | TownStoneGump |  |
-| 1010341 | message | 1 | TownStoneGump |  |
-| 1010343 | message | 1 | TownStoneGump |  |
-| 1010344 | message | 1 | TownStoneGump |  |
-| 1010345 | message | 1 | TownStoneGump |  |
-| 1010347 | message | 1 | TownStoneGump |  |
-| 1010348 | message | 1 | TownStoneGump |  |
-| 1010349 | message | 1 | TownStoneGump |  |
-| 1010350 | message | 1 | TownStoneGump |  |
-| 1010351 | message | 1 | TownStoneGump |  |
-| 1010352 | message | 1 | TownStoneGump |  |
-| 1010353 | message | 1 | BaseFactionTrapDeed |  |
-| 1010354 | message | 1 | BaseFactionTrapDeed |  |
-| 1010358 | message | 1 | BaseFactionTrapDeed |  |
-| 1010360 | message | 1 | BaseFactionTrapDeed |  |
-| 1010366 | message | 1 | FactionWarHorse |  |
-| 1010367 | message | 1 | FactionWarHorse |  |
+| 502576 | message | 1 | BaseBoat | yes |
+| 502577 | message | 1 | BaseBoat | yes |
+| 502580 | message | 1 | BaseBoat | yes |
+| 502615 | message | 1 | FireworksWand | yes |
+| 502620 | message | 1 | MelisandesHairDye | yes |
+| 502622 | message | 1 | MelisandesHairDye | yes |
+| 502626 | message | 1 | Meditation | yes |
+| 502629 | message | 1 | JailRegion | yes |
+| 502630 | message | 1 | Spell | yes |
+| 502642 | message | 1 | Spell | yes |
+| 502644 | message | 1 | Spell | yes |
+| 502646 | message | 1 | Spell | yes |
+| 502673 | message | 1 | AnimalTrainer | yes |
+| 502677 | message | 1 | AnimalTrainer | yes |
+| 502679 | message | 1 | AnimalTrainer | yes |
+| 502692 | message | 1 | Brazier | yes |
+| 502693 | message | 1 | GumpToggleItems | yes |
+| 502694 | message | 1 | GumpToggleItems | yes |
+| 502698 | message | 1 | Stealing | yes |
+| 502699 | message | 1 | Stealing | yes |
+| 502700 | message | 1 | Stealing | yes |
+| 502704 | message | 1 | Stealing | yes |
+| 502706 | message | 1 | Stealing | yes |
+| 502709 | message | 1 | Stealing | yes |
+| 502722 | message | 1 | Stealing | yes |
+| 502723 | message | 1 | Stealing | yes |
+| 502724 | message | 1 | Stealing | yes |
+| 502725 | message | 1 | Stealth | yes |
+| 502726 | message | 1 | Stealth | yes |
+| 502727 | message | 1 | Stealth | yes |
+| 502730 | message | 1 | Stealth | yes |
+| 502731 | message | 1 | Stealth | yes |
+| 502789 | message | 1 | AnimalTaming | yes |
+| 502790 | message | 1 | AnimalTaming | yes |
+| 502794 | message | 1 | AnimalTaming | yes |
+| 502795 | message | 1 | AnimalTaming | yes |
+| 502796 | message | 1 | AnimalTaming | yes |
+| 502797 | message | 1 | AnimalTaming | yes |
+| 502798 | message | 1 | AnimalTaming | yes |
+| 502799 | message | 1 | AnimalTaming | yes |
+| 502802 | message | 1 | AnimalTaming | yes |
+| 502805 | message | 1 | AnimalTaming | yes |
+| 502806 | message | 1 | AnimalTaming | yes |
+| 502807 | message | 1 | TasteID | yes |
+| 502808 | message | 1 | PlayerMobile | yes |
+| 502813 | message | 1 | TasteID | yes |
+| 502815 | message | 1 | TasteID | yes |
+| 502820 | message | 1 | TasteID | yes |
+| 502823 | message | 1 | TasteID | yes |
+| 502868 | message | 1 | BaseShieldGuard | yes |
+| 502921 | message | 1 | DefTinkering | yes |
+| 502942 | message | 1 | MagicTrap | yes |
+| 502967 | message | 1 | BaseEquipableLight | yes |
+| 502968 | message | 1 | BaseEquipableLight | yes |
+| 502969 | message | 1 | BaseEquipableLight | yes |
+| 502970 | message | 1 | BaseEquipableLight | yes |
+| 502972 | message | 1 | BaseEquipableLight | yes |
+| 502976 | message | 1 | TownCrier | yes |
+| 502991 | message | 1 | Tracking | yes |
+| 502993 | message | 1 | Tracking | yes |
+| 502995 | message | 1 | Tracking | yes |
+| 502998 | message | 1 | TrappableContainer.ExecuteTrap | yes |
+| 502999 | message | 1 | TrappableContainer.ExecuteTrap | yes |
+| 503000 | message | 1 | TrappableContainer.ExecuteTrap | yes |
+| 503004 | message | 1 | TrappableContainer.ExecuteTrap | yes |
+| 503013 | message | 1 | TreasureMap | yes |
+| 503014 | message | 1 | TreasureMap | yes |
+| 503017 | message | 1 | TreasureMap | yes |
+| 503018 | message | 1 | TreasureMap | yes |
+| 503019 | message | 1 | TreasureMap | yes |
+| 503021 | message | 1 | TreasureMap | yes |
+| 503023 | message | 1 | TreasureMap | yes |
+| 503024 | message | 1 | TreasureMap | yes |
+| 503030 | message | 1 | TreasureMap | yes |
+| 503032 | message | 1 | TreasureMap | yes |
+| 503035 | message | 1 | TreasureMap | yes |
+| 503098 | message | 1 | Unlock | yes |
+| 503099 | message | 1 | Unlock | yes |
+| 503170 | message | 1 | Fishing | yes |
+| 503175 | message | 1 | Fishing | yes |
+| 503177 | message | 1 | TrackArrow | yes |
+| 503201 | message | 1 | PlayerVendorGumps | yes |
+| 503202 | message | 1 | PlayerVendor | yes |
+| 503208 | message | 1 | PlayerVendor | yes |
+| 503211 | message | 1 | PlayerVendor | yes |
+| 503213 | message | 1 | PlayerVendor | yes |
+| 503215 | message | 1 | PlayerVendor | yes |
+| 503223 | message | 1 | PlayerVendor | yes |
+| 503226 | message | 1 | PlayerVendor | yes |
+| 503234 | message | 1 | PlayerVendor | yes |
+| 503235 | message | 1 | BaseHire | yes |
+| 503236 | message | 1 | ConfirmResizeHouseGump | yes |
+| 503240 | message | 1 | PlayerVendorDeed | yes |
+| 503241 | message | 1 | PlayerVendorDeed | yes |
+| 503242 | message | 1 | PlayerVendorDeed | yes |
+| 503393 | message | 1 | HolidayTree | yes |
+| 503396 | message | 1 | HolidayTree | yes |
+| 1001002 | message | 1 | HelpGump | yes |
+| 1001015 | message | 1 | HelpGump | yes |
+| 1004003 | message | 1 | Fists | yes |
+| 1004004 | message | 1 | Fists | yes |
+| 1004005 | message | 1 | Fists | yes |
+| 1004006 | message | 1 | Fists | yes |
+| 1004007 | message | 1 | Fists | yes |
+| 1004009 | message | 1 | Fists | yes |
+| 1004010 | message | 1 | Fists | yes |
+| 1004011 | message | 1 | Fists | yes |
+| 1004029 | message | 1 | Fists | yes |
+| 1004031 | message | 1 | Fists | yes |
+| 1004041 | message | 1 | PlayerMobile | yes |
+| 1005018 | message | 1 | ClothingBlessDeed | yes |
+| 1005019 | message | 1 | ClothingBlessDeed | yes |
+| 1005036 | message | 1 | Corpse | yes |
+| 1005038 | message | 1 | Corpse | yes |
+| 1005047 | message | 1 | DispelField | yes |
+| 1005053 | message | 1 | FactionStone | yes |
+| 1005056 | message | 1 | Faction | yes |
+| 1005057 | message | 1 | Faction | yes |
+| 1005058 | message | 1 | Faction | yes |
+| 1005059 | message | 1 | Faction | yes |
+| 1005060 | message | 1 | LeaveFactionGump | yes |
+| 1005061 | message | 1 | LeaveFactionGump | yes |
+| 1005065 | message | 1 | LeaveFactionGump | yes |
+| 1005081 | message | 1 | Keywords | yes |
+| 1005144 | message | 1 | BaseFactionGuard | yes |
+| 1005146 | message | 1 | BaseFactionGuard | yes |
+| 1005163 | message | 1 | Faction | yes |
+| 1005179 | message | 1 | BaseFactionGuard | yes |
+| 1005180 | message | 1 | BaseFactionGuard | yes |
+| 1005213 | message | 1 | Lumberjacking | yes |
+| 1005220 | message | 1 | Sigil | yes |
+| 1005221 | message | 1 | Sigil | yes |
+| 1005222 | message | 1 | Sigil | yes |
+| 1005223 | message | 1 | Sigil | yes |
+| 1005224 | message | 1 | Sigil | yes |
+| 1005225 | message | 1 | Sigil | yes |
+| 1005242 | message | 1 | TownStone | yes |
+| 1005281 | message | 1 | Faction | yes |
+| 1005288 | message | 1 | GuildDeclareWarGump | yes |
+| 1005307 | message | 1 | HelpGump | yes |
+| 1005326 | message | 1 | BaseHouse | yes |
+| 1005398 | message | 1 | Moonstone | yes |
+| 1005399 | message | 1 | Moonstone | yes |
+| 1005400 | message | 1 | Moonstone | yes |
+| 1005402 | message | 1 | Moonstone | yes |
+| 1005403 | message | 1 | Moonstone | yes |
+| 1005408 | message | 1 | Moonstone | yes |
+| 1005414 | message | 1 | Moonstone | yes |
+| 1005423 | message | 1 | OilCloth | yes |
+| 1005424 | message | 1 | OilCloth | yes |
+| 1005425 | message | 1 | OilCloth | yes |
+| 1005426 | message | 1 | OilCloth | yes |
+| 1005437 | message | 1 | Party | yes |
+| 1005442 | message | 1 | AddPartyTarget | yes |
+| 1005447 | message | 1 | PartyCommands | yes |
+| 1005448 | message | 1 | PartyCommands | yes |
+| 1005451 | message | 1 | Party | yes |
+| 1005454 | message | 1 | AddPartyTarget | yes |
+| 1005455 | message | 1 | PartyCommands | yes |
+| 1005481 | message | 1 | OnSpeech | yes |
+| 1005482 | message | 1 | PetOrders | yes |
+| 1005487 | message | 1 | OnSpeech | yes |
+| 1005494 | property | 1 | ServantOfSemidar | yes |
+| 1005556 | message | 1 | ReactiveArmor | yes |
+| 1005570 | message | 1 | GateTravel | yes |
+| 1005571 | message | 1 | Runebook | yes |
+| 1005576 | message | 1 | SnowTarget | yes |
+| 1005585 | message | 1 | Stealing | yes |
+| 1005588 | message | 1 | Stealing | yes |
+| 1005589 | message | 1 | Stealing | yes |
+| 1005590 | message | 1 | Stealing | yes |
+| 1005592 | message | 1 | Stealing | yes |
+| 1005594 | message | 1 | Stealing | yes |
+| 1005596 | message | 1 | Stealing | yes |
+| 1005598 | message | 1 | Stealing | yes |
+| 1005603 | message | 1 | RaiJu | yes |
+| 1005608 | message | 1 | AnimalTaming | yes |
+| 1005701 | message | 1 | HolidayTreeDeed | yes |
+| 1006000 | message | 1 | RewardConfirmGump | yes |
+| 1006001 | message | 1 | RewardConfirmGump | yes |
+| 1006002 | message | 1 | RewardConfirmGump | yes |
+| 1006006 | message | 1 | RewardChoiceGump | yes |
+| 1006007 | message | 1 | RewardChoiceGump | yes |
+| 1006046 | message | 1 | RewardNoticeGump | yes |
+| 1007101 | message | 1 | BaseShieldGuard | yes |
+| 1007110 | message | 1 | BaseShieldGuard | yes |
+| 1007139 | message | 1 | BaseShieldGuard | yes |
+| 1007168 | message | 1 | BaseBoat | yes |
+| 1008000 | message | 1 | RealEstateBroker | yes |
+| 1008001 | message | 1 | RealEstateBroker | yes |
+| 1008053 | message | 1 | ThiefGuildmaster | yes |
+| 1008055 | message | 1 | BaseGuildmaster | yes |
+| 1008077 | message | 1 | PageQueue | yes |
+| 1008084 | message | 1 | PageQueue | yes |
+| 1008085 | message | 1 | Provocation | yes |
+| 1008086 | message | 1 | BaseCreature | yes |
+| 1008088 | message | 1 | Party | yes |
+| 1008090 | message | 1 | Party | yes |
+| 1008091 | message | 1 | Party | yes |
+| 1008093 | message | 1 | Party | yes |
+| 1008096 | message | 1 | InfectiousStrike | yes |
+| 1008097 | message | 1 | InfectiousStrike | yes |
+| 1008112 | message | 1 | TalismanSummons | yes |
+| 1008113 | message | 1 | RemoveTrap | yes |
+| 1008138 | message | 1 | KeyRing | yes |
+| 1008140 | message | 1 | KeyRing | yes |
+| 1008142 | message | 1 | BaseHouse | yes |
+| 1008155 | message | 1 | Spyglass | yes |
+| 1010001 | message | 1 | YarnsAndThreads | yes |
+| 1010005 | message | 1 | Banker | yes |
+| 1010006 | message | 1 | Banker | yes |
+| 1010007 | message | 1 | Banker | yes |
+| 1010026 | message | 1 | ClothingBlessDeed | yes |
+| 1010035 | message | 1 | ArcheryButteAddon | yes |
+| 1010042 | message | 1 | CommunicationCrystals | yes |
+| 1010043 | message | 1 | CommunicationCrystals | yes |
+| 1010044 | message | 1 | CommunicationCrystals | yes |
+| 1010046 | message | 1 | CommunicationCrystals | yes |
+| 1010061 | message | 1 | RejuvinationAnkhs | yes |
+| 1010084 | message | 1 | Dispel | yes |
+| 1010086 | message | 1 | Beverage | yes |
+| 1010089 | message | 1 | Beverage | yes |
+| 1010092 | message | 1 | Dyes | yes |
+| 1010095 | message | 1 | Ethereals | yes |
+| 1010104 | message | 1 | Faction | yes |
+| 1010117 | message | 1 | Election | yes |
+| 1010118 | message | 1 | ElectionGump | yes |
+| 1010120 | message | 1 | FactionStoneGump | yes |
+| 1010151 | message | 1 | TownStoneGump | yes |
+| 1010154 | message | 1 | BaseFactionTrap | yes |
+| 1010264 | message | 1 | Keywords | yes |
+| 1010265 | message | 1 | Faction | yes |
+| 1010332 | message | 1 | TownStone | yes |
+| 1010340 | message | 1 | TownStoneGump | yes |
+| 1010341 | message | 1 | TownStoneGump | yes |
+| 1010343 | message | 1 | TownStoneGump | yes |
+| 1010344 | message | 1 | TownStoneGump | yes |
+| 1010345 | message | 1 | TownStoneGump | yes |
+| 1010347 | message | 1 | TownStoneGump | yes |
+| 1010348 | message | 1 | TownStoneGump | yes |
+| 1010349 | message | 1 | TownStoneGump | yes |
+| 1010350 | message | 1 | TownStoneGump | yes |
+| 1010351 | message | 1 | TownStoneGump | yes |
+| 1010352 | message | 1 | TownStoneGump | yes |
+| 1010353 | message | 1 | BaseFactionTrapDeed | yes |
+| 1010354 | message | 1 | BaseFactionTrapDeed | yes |
+| 1010358 | message | 1 | BaseFactionTrapDeed | yes |
+| 1010360 | message | 1 | BaseFactionTrapDeed | yes |
+| 1010366 | message | 1 | FactionWarHorse | yes |
+| 1010367 | message | 1 | FactionWarHorse | yes |
 | 1010368 | message | 1 | FactionWarHorse |  |
 | 1010371 | message | 1 | PlayerMobile |  |
 | 1010372 | message | 1 | PlayerMobile |  |
