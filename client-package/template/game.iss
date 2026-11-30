@@ -1,7 +1,7 @@
-; Single-player installer: game client + the game's own server (with a private .NET runtime) + the
+﻿; Single-player installer: game client + the game's own server (with a private .NET runtime) + the
 ; starting world + the shard's art. Built by build-game.ps1 (passes ShardName, AppKey, SourceDir,
 ; OutputDir, OutputName, AppVersion). The official UO game files are NOT included: if they're missing,
-; Setup downloads EA's own free installer from EA's server and runs it, then finds where it put them.
+; Setup downloads EA's free installer from EA's server, runs it and its updater, then finds where it put them.
 
 #ifndef ShardName
   #error Run build-game.ps1 instead of compiling this file directly.
@@ -36,8 +36,6 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\
 ; The starting world: only on a first install, and never removed (it's the player's progress).
 Source: "{#SourceDir}\Server\Saves\*"; DestDir: "{app}\Server\Saves"; Flags: recursesubdirs createallsubdirs onlyifdoesntexist uninsneveruninstall
 Source: "{#SourceDir}\ClassicUO\settings.json"; DestDir: "{app}\ClassicUO"; Flags: onlyifdoesntexist
-; The finder, for Setup itself to look for Ultima Online before and after EA's installer runs.
-Source: "{#SourceDir}\find-uo.ps1"; Flags: dontcopy
 
 [Icons]
 Name: "{group}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"
@@ -48,15 +46,19 @@ Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir:
 
 [UninstallDelete]
 Type: files; Name: "{app}\uo-path.txt"
+Type: files; Name: "{app}\setup-uo.log"
 
 [Run]
 Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postinstall nowait skipifsilent shellexec; Check: UOInstalled
 
 [Code]
-// The game needs EA's free Ultima Online Classic files. If they aren't on this computer, Setup downloads EA's own
-// installer from EA's server and runs it, so players don't have to find it themselves. We never host EA files.
-// EA's installer doesn't always use the same folder, so find-uo.ps1 looks everywhere and remembers what it finds
-// in uo-path.txt (Play.cmd reads it); if it still can't find it, it asks the player to point at the folder.
+// The game needs EA's free Ultima Online Classic files. Setup finds them itself (no PowerShell needed):
+//  - EA's registry keys, Windows' installed-programs list, the usual folders and a short folder search;
+//  - EA's setup is a starter that launches the real installer and exits, so we wait for the player to say it's done;
+//  - EA's setup only installs its launcher (UO.exe); the game files download when that launcher's updater runs, so
+//    Setup starts it and waits for the player to say it has finished;
+//  - as a last resort Setup's own folder picker lets the player show us.
+// The folder is saved in uo-path.txt for Play.cmd, and every step is written to setup-uo.log in the game folder.
 const
   UOPage = 'https://uo.com/client-download/';
   UOFallback = 'https://downloads.eamythic.com/uo/installers/UOClassicSetup_7_0_24_0.exe';
@@ -65,25 +67,163 @@ var
   DownloadPage: TDownloadWizardPage;
   HaveEASetup: Boolean;
   UOFound: Boolean;
+  UODir, LauncherDir, LogFile: String;
 
-// Runs find-uo.ps1 and returns its exit code: 0 found, 2 only EA's launcher is installed (files not downloaded
-// yet), 1 nothing. Quick: registry and usual folders only. Patch: start EA's updater if only the launcher is
-// there and wait for it. Ask: a folder picker (on top of Setup) as the last resort.
-function RunFind(OutFile: String; Quick, Patch, Ask: Boolean): Integer;
-var
-  Args: String;
+procedure Note(S: String);
 begin
-  ExtractTemporaryFile('find-uo.ps1');
-  Args := '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ExpandConstant('{tmp}\find-uo.ps1') + '" -Out "' + OutFile + '"';
-  if Quick then Args := Args + ' -Quick';
-  if Patch then Args := Args + ' -Patch';
-  if Ask then Args := Args + ' -Ask';
-  if not Exec('powershell.exe', Args, '', SW_HIDE, ewWaitUntilTerminated, Result) then Result := 1;
+  Log(S);
+  if LogFile <> '' then
+    SaveStringToFile(LogFile, GetDateTimeString('yyyy-mm-dd hh:nn:ss', '-', ':') + '  ' + S + #13#10, True);
 end;
 
-function FindUO(OutFile: String; Quick, Ask: Boolean): Boolean;
+// 2 = the game files are here, 1 = only EA's launcher is here, 0 = neither.
+function CheckOne(Dir: String): Integer;
 begin
-  Result := RunFind(OutFile, Quick, Ask, Ask) = 0;
+  Result := 0;
+  if (Dir = '') or not DirExists(Dir) then Exit;
+  if FileExists(AddBackslash(Dir) + 'tiledata.mul') then
+  begin
+    UODir := Dir; Result := 2;
+  end
+  else if FileExists(AddBackslash(Dir) + 'UO.exe') then
+  begin
+    if LauncherDir = '' then LauncherDir := Dir;
+    Result := 1;
+  end;
+end;
+
+// The folder itself, a file inside it, or one level down.
+function CheckDir(Dir: String): Integer;
+var
+  FR: TFindRec;
+  R: Integer;
+begin
+  Result := 0;
+  Dir := Trim(RemoveQuotes(Trim(Dir)));
+  if Dir = '' then Exit;
+  if (Pos(',', Dir) > 0) and not DirExists(Dir) then Dir := Copy(Dir, 1, Pos(',', Dir) - 1);  // "file.exe,0" icons
+  if FileExists(Dir) and not DirExists(Dir) then Dir := ExtractFileDir(Dir);
+  if (Length(Dir) > 3) and (Dir[Length(Dir)] = '\') then Dir := Copy(Dir, 1, Length(Dir) - 1);
+  Result := CheckOne(Dir);
+  if (Result = 2) or not DirExists(Dir) then Exit;
+  if FindFirst(AddBackslash(Dir) + '*', FR) then
+  try
+    repeat
+      if ((FR.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0) and (FR.Name <> '.') and (FR.Name <> '..') then
+      begin
+        R := CheckOne(AddBackslash(Dir) + FR.Name);
+        if R > Result then Result := R;
+        if Result = 2 then Exit;
+      end;
+    until not FindNext(FR);
+  finally
+    FindClose(FR);
+  end;
+end;
+
+function Better(A, B: Integer): Integer;
+begin
+  if A > B then Result := A else Result := B;
+end;
+
+function CheckRegKey(Root: Integer; Key: String): Integer;
+var
+  V: String;
+begin
+  Result := 0;
+  if RegQueryStringValue(Root, Key, 'InstallDir', V) then Result := Better(Result, CheckDir(V));
+  if (Result < 2) and RegQueryStringValue(Root, Key, 'Install Dir', V) then Result := Better(Result, CheckDir(V));
+  if (Result < 2) and RegQueryStringValue(Root, Key, 'InstallLocation', V) then Result := Better(Result, CheckDir(V));
+  if (Result < 2) and RegQueryStringValue(Root, Key, 'ExePath', V) then Result := Better(Result, CheckDir(V));
+  if (Result < 2) and RegQueryStringValue(Root, Key, 'Path', V) then Result := Better(Result, CheckDir(V));
+end;
+
+function CheckUninstall(Root: Integer): Integer;
+var
+  Names: TArrayOfString;
+  I: Integer;
+  Key, DN, V: String;
+begin
+  Result := 0;
+  Key := 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall';
+  if not RegGetSubkeyNames(Root, Key, Names) then Exit;
+  for I := 0 to GetArrayLength(Names) - 1 do
+    if RegQueryStringValue(Root, Key + '\' + Names[I], 'DisplayName', DN) and (Pos('ULTIMA ONLINE', Uppercase(DN)) > 0) then
+    begin
+      Note('Installed programs: ' + DN);
+      if RegQueryStringValue(Root, Key + '\' + Names[I], 'InstallLocation', V) then Result := Better(Result, CheckDir(V));
+      if (Result < 2) and RegQueryStringValue(Root, Key + '\' + Names[I], 'DisplayIcon', V) then Result := Better(Result, CheckDir(V));
+      if Result = 2 then Exit;
+    end;
+end;
+
+// Folders named like Ultima Online, a few levels under Root.
+function SearchUnder(Root: String; Depth: Integer): Integer;
+var
+  FR: TFindRec;
+  Sub, U: String;
+begin
+  Result := 0;
+  if (Depth < 0) or not DirExists(Root) then Exit;
+  if FindFirst(AddBackslash(Root) + '*', FR) then
+  try
+    repeat
+      if ((FR.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0) and (FR.Name <> '.') and (FR.Name <> '..') then
+      begin
+        Sub := AddBackslash(Root) + FR.Name;
+        U := Uppercase(FR.Name);
+        if (U <> 'WINDOWS') and (U <> '$RECYCLE.BIN') and (U <> 'SYSTEM VOLUME INFORMATION') then
+        begin
+          if (Pos('ULTIMA', U) > 0) or (Pos('UO', U) = 1) then Result := Better(Result, CheckDir(Sub));
+          if Result = 2 then Exit;
+          Result := Better(Result, SearchUnder(Sub, Depth - 1));
+          if Result = 2 then Exit;
+        end;
+      end;
+    until not FindNext(FR);
+  finally
+    FindClose(FR);
+  end;
+end;
+
+function ScanAll(Deep: Boolean): Integer;
+var
+  Keys: array[0..4] of String;
+  I: Integer;
+begin
+  UODir := ''; LauncherDir := '';
+  Keys[0] := 'SOFTWARE\Electronic Arts\EA Games\Ultima Online Classic';
+  Keys[1] := 'SOFTWARE\Electronic Arts\EA Games\Ultima Online';
+  Keys[2] := 'SOFTWARE\Origin Worldwide Inc.\Ultima Online Classic';
+  Keys[3] := 'SOFTWARE\Broadsword\Ultima Online Classic';
+  Keys[4] := 'SOFTWARE\Ultima Online Classic';
+  Result := 0;
+  for I := 0 to 4 do
+  begin
+    Result := Better(Result, CheckRegKey(HKLM32, Keys[I]));
+    if IsWin64 then Result := Better(Result, CheckRegKey(HKLM64, Keys[I]));
+    Result := Better(Result, CheckRegKey(HKCU, Keys[I]));
+    if Result = 2 then Break;
+  end;
+  if Result < 2 then Result := Better(Result, CheckUninstall(HKLM32));
+  if (Result < 2) and IsWin64 then Result := Better(Result, CheckUninstall(HKLM64));
+  if Result < 2 then Result := Better(Result, CheckUninstall(HKCU));
+  if Result < 2 then Result := Better(Result, CheckDir(ExpandConstant('{commonpf32}\Electronic Arts\Ultima Online Classic')));
+  if Result < 2 then Result := Better(Result, CheckDir(ExpandConstant('{commonpf32}\Ultima Online Classic')));
+  if (Result < 2) and IsWin64 then Result := Better(Result, CheckDir(ExpandConstant('{commonpf64}\Electronic Arts\Ultima Online Classic')));
+  if (Result < 2) and IsWin64 then Result := Better(Result, CheckDir(ExpandConstant('{commonpf64}\Ultima Online Classic')));
+  if Deep then
+  begin
+    if Result < 2 then Result := Better(Result, SearchUnder(ExpandConstant('{commonpf32}'), 2));
+    if (Result < 2) and IsWin64 then Result := Better(Result, SearchUnder(ExpandConstant('{commonpf64}'), 2));
+    if Result < 2 then Result := Better(Result, SearchUnder(ExpandConstant('{localappdata}'), 2));
+    if Result < 2 then Result := Better(Result, SearchUnder(ExpandConstant('{userdocs}'), 2));
+    if Result < 2 then Result := Better(Result, SearchUnder(ExpandConstant('{userdesktop}'), 2));
+    if Result < 2 then Result := Better(Result, SearchUnder(ExpandConstant('{sd}'), 2));
+  end;
+  if Result = 2 then Note('Found the game files in: ' + UODir)
+  else if Result = 1 then Note('Found only EA''s launcher (game files not downloaded yet) in: ' + LauncherDir)
+  else Note('No Ultima Online found yet.');
 end;
 
 // Used by [Run]: only offer "Play now" once the files have been found.
@@ -126,16 +266,18 @@ end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
 var
-  Code: Integer;
+  R: Integer;
+  Url: String;
 begin
   Result := True;
   if CurPageID <> wpReady then Exit;
-  Code := RunFind(ExpandConstant('{tmp}\uo-path-check.txt'), True, False, False);
-  UOFound := Code = 0;
-  // Found, or EA's launcher is already installed (its updater runs after our files are in): nothing to download.
-  if Code <> 1 then Exit;
+  R := ScanAll(False);
+  UOFound := R = 2;
+  if R > 0 then Exit;  // found, or EA's launcher is already installed: nothing to download
+  Url := ClassicSetupUrl;
+  Note('Downloading EA''s installer: ' + Url);
   DownloadPage.Clear;
-  DownloadPage.Add(ClassicSetupUrl, 'UOClassicSetup.exe', '');
+  DownloadPage.Add(Url, 'UOClassicSetup.exe', '');
   DownloadPage.Show;
   try
     try
@@ -143,6 +285,7 @@ begin
       HaveEASetup := True;
     except
       HaveEASetup := False;
+      Note('Download failed: ' + GetExceptionMessage);
       SuppressibleMsgBox('Setup couldn''t download the Ultima Online game files right now (' + GetExceptionMessage + ').' + #13#10#13#10 +
         '{#ShardName} will still install. Before playing, get the free "Ultima Online Classic Client" from ' + UOPage,
         mbInformation, MB_OK, IDOK);
@@ -152,28 +295,70 @@ begin
   end;
 end;
 
-procedure CurStepChanged(CurStep: TSetupStep);
+// Starts EA's updater (UO.exe in its folder) and waits for the player to say it has finished downloading.
+procedure RunEAUpdater;
 var
   Code: Integer;
-  PathFile: String;
+begin
+  Note('Starting EA''s updater in: ' + LauncherDir);
+  SuppressibleMsgBox('EA''s launcher is installed. Now its updater downloads the Ultima Online game files.' + #13#10#13#10 +
+    'Click OK to start it. It can take a while. When it has finished (it shows a Play button), close it ' +
+    '(no need to log in), then come back here.', mbInformation, MB_OK, IDOK);
+  if not ShellExec('open', AddBackslash(LauncherDir) + 'UO.exe', '', LauncherDir, SW_SHOWNORMAL, ewNoWait, Code) then
+    Note('EA''s updater didn''t start: ' + SysErrorMessage(Code));
+  SuppressibleMsgBox('Click OK once EA''s updater has finished downloading and you''ve closed it.', mbInformation, MB_OK, IDOK);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Code, R, Tries: Integer;
+  Dir: String;
 begin
   if CurStep <> ssPostInstall then Exit;
-  PathFile := ExpandConstant('{app}\uo-path.txt');
-  UOFound := FindUO(PathFile, False, False);
-  if UOFound then Exit;
-  if HaveEASetup then
+  LogFile := ExpandConstant('{app}\setup-uo.log');
+  Note('--- {#ShardName} Setup: looking for Ultima Online');
+  R := ScanAll(True);
+  if (R = 0) and HaveEASetup then
   begin
+    Note('Running EA''s installer');
     SuppressibleMsgBox('Next: EA''s installer for the free Ultima Online files opens.' + #13#10#13#10 +
       'Keep its suggested choices and click through to the end. If it offers to start Ultima Online at the end, ' +
-      'say no; Setup starts EA''s updater for you right after, to download the game files.', mbInformation, MB_OK, IDOK);
-    if not Exec(ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
-      SuppressibleMsgBox('EA''s installer didn''t start (' + SysErrorMessage(Code) + ').', mbError, MB_OK, IDOK);
+      'say no. When EA''s installer has completely finished, come back here and click OK.', mbInformation, MB_OK, IDOK);
+    if not ShellExec('open', ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code) then
+      Note('EA''s installer didn''t start: ' + SysErrorMessage(Code));
+    // EA's setup hands over to another program and exits, so the player tells us when it's done.
+    SuppressibleMsgBox('Click OK once EA''s installer has completely finished.', mbInformation, MB_OK, IDOK);
+    R := ScanAll(True);
   end;
-  // Look everywhere (EA's installer may have used any folder). EA's setup only installs its launcher, so if that's
-  // all there is, start EA's updater to download the game files and wait; if it's still hiding, ask the player.
-  UOFound := RunFind(PathFile, False, True, True) = 0;
-  if not UOFound then
-    if SuppressibleMsgBox('The Ultima Online files still weren''t found. Open EA''s download page? Once it''s installed, ' +
-      'start {#ShardName} and it will look again (or ask you where it went).', mbConfirmation, MB_YESNO, IDNO) = IDYES then
-      ShellExec('open', UOPage, '', '', SW_SHOWNORMAL, ewNoWait, Code);
+  if R = 1 then
+  begin
+    RunEAUpdater;
+    R := ScanAll(True);
+  end;
+  Tries := 0;
+  while (R < 2) and (Tries < 5) do
+  begin
+    Tries := Tries + 1;
+    if SuppressibleMsgBox('Setup can''t find the Ultima Online game files yet.' + #13#10#13#10 +
+      'Click Yes to show Setup the folder where Ultima Online installed (it holds UO.exe). Click No to skip; ' +
+      '{#ShardName} will look again when you start it.', mbConfirmation, MB_YESNO, IDNO) <> IDYES then Break;
+    Dir := ExpandConstant('{commonpf32}');
+    if not BrowseForFolder('Choose the folder where Ultima Online installed (it holds UO.exe):', Dir, False) then Break;
+    Note('Player chose: ' + Dir);
+    UODir := ''; LauncherDir := '';
+    R := CheckDir(Dir);
+    if R = 1 then
+    begin
+      RunEAUpdater;
+      R := CheckDir(Dir);
+    end;
+  end;
+  UOFound := R = 2;
+  if UOFound then
+  begin
+    SaveStringToFile(ExpandConstant('{app}\uo-path.txt'), UODir, False);
+    Note('Saved for the game: ' + UODir);
+  end
+  else
+    Note('Gave up for now; Play will look again.');
 end;
