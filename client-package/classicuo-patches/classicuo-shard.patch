@@ -253,10 +253,10 @@ index 0dfac5283..92686e081 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
-index e3f3b55d0..b34ccfe99 100644
+index e3f3b55d0..1214653a8 100644
 --- a/src/ClassicUO.Client/Configuration/Profile.cs
 +++ b/src/ClassicUO.Client/Configuration/Profile.cs
-@@ -249,6 +249,18 @@ namespace ClassicUO.Configuration
+@@ -249,6 +249,19 @@ namespace ClassicUO.Configuration
          public bool HideChatGradient { get; set; } = false;
  
          public bool StandardSkillsGump { get; set; } = true;
@@ -271,6 +271,7 @@ index e3f3b55d0..b34ccfe99 100644
 +        // Shard: the one-UI game frame (ShardFrameGump): on/off, edit mode, and your nudges per piece ("dx,dy").
 +        public bool ShardFrameEnabled { get; set; } = true;
 +        public bool ShardFrameEdit { get; set; }
++        public int ShardFrameLayout { get; set; } // layout version: nudges made for an older layout are cleared
 +        public Dictionary<string, string> ShardFrameOffsets { get; set; } = new Dictionary<string, string>();
  
          public bool ShowNewMobileNameIncoming { get; set; } = true;
@@ -1259,20 +1260,195 @@ index dff3b7402..305b119fe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs
+new file mode 100644
+index 000000000..4a25a42c2
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs
+@@ -0,0 +1,168 @@
++// Shard: the buffs panel of the game frame (replaces ClassicUO's buff bar). A box that the frame sizes to its slot,
++// listing every active buff and debuff: its icon, its name and the time left, in as many columns as fit.
++
++using System;
++using System.Collections.Generic;
++using System.Text;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Assets;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal class ShardBuffPanelGump : Gump
++    {
++        private const int RowH = 34;
++        private const int ColW = 150;
++
++        private readonly ResizePic _back;
++        private readonly AlphaBlendControl _shade;
++        private readonly Label _title, _empty;
++        private readonly List<Control> _rows = new();
++        private readonly List<(Label Time, BuffIcon Icon)> _timers = new();
++        private string _shownKey = "";
++        private uint _nextRefresh;
++
++        public ShardBuffPanelGump(World world) : base(world, 0, 0)
++        {
++            CanMove = true;
++            CanCloseWithRightClick = false;
++            CanCloseWithEsc = false;
++            AcceptMouseInput = true;
++            Width = 240;
++            Height = 180;
++
++            Add(_back = new ResizePic(9270) { Width = Width, Height = Height });
++            Add(_shade = new AlphaBlendControl(0.6f) { X = 6, Y = 6, Width = Width - 12, Height = Height - 12 });
++            Add(_title = new Label("Buffs", true, 0x0035, 0, 1, FontStyle.BlackBorder) { X = 12, Y = 9 });
++            Add(_empty = new Label("No buffs right now.", true, 0x03B2, 0, 1, FontStyle.BlackBorder) { X = 12, Y = 32 });
++        }
++
++        /// <summary>The frame gives the panel its box.</summary>
++        public void SetSize(int w, int h)
++        {
++            if (w == Width && h == Height)
++            {
++                return;
++            }
++
++            Width = w;
++            Height = h;
++            _back.Width = w;
++            _back.Height = h;
++            _shade.Width = w - 12;
++            _shade.Height = h - 12;
++            _shownKey = ""; // re-lay the rows for the new size
++        }
++
++        public override void Update()
++        {
++            base.Update();
++            if (IsDisposed || World?.Player == null || Time.Ticks < _nextRefresh)
++            {
++                return;
++            }
++
++            _nextRefresh = Time.Ticks + 500;
++            var buffs = World.Player.BuffIcons;
++
++            var key = new StringBuilder();
++            foreach (var b in buffs.Values)
++            {
++                key.Append((int)b.Type).Append(',');
++            }
++
++            if (key.ToString() != _shownKey)
++            {
++                _shownKey = key.ToString();
++                Rebuild(buffs.Values);
++            }
++
++            foreach (var (time, icon) in _timers)
++            {
++                time.Text = Left(icon);
++            }
++        }
++
++        private void Rebuild(IEnumerable<BuffIcon> buffs)
++        {
++            foreach (var c in _rows)
++            {
++                c.Dispose();
++            }
++
++            _rows.Clear();
++            _timers.Clear();
++
++            int cols = Math.Max(1, (Width - 16) / ColW);
++            int perCol = Math.Max(1, (Height - 34) / RowH);
++            int i = 0, count = 0;
++            foreach (var b in buffs)
++            {
++                count++;
++                if (i >= cols * perCol)
++                {
++                    continue; // more than fit: the count in the title says so
++                }
++
++                int x = 10 + i / perCol * ColW;
++                int y = 30 + i % perCol * RowH;
++                var pic = new GumpPic(x, y, b.Graphic, 0) { AcceptMouseInput = true };
++                pic.SetTooltip(Clean(b.Text));
++                Add(pic);
++                _rows.Add(pic);
++
++                var name = new Label(Name(b.Type), true, 0x0481, ColW - 40, 1, FontStyle.BlackBorder) { X = x + 34, Y = y };
++                Add(name);
++                _rows.Add(name);
++
++                var time = new Label(Left(b), true, 0x03B2, ColW - 40, 1, FontStyle.BlackBorder) { X = x + 34, Y = y + 15 };
++                Add(time);
++                _rows.Add(time);
++                _timers.Add((time, b));
++                i++;
++            }
++
++            _title.Text = count > i ? $"Buffs ({count}, {count - i} more)" : count > 0 ? $"Buffs ({count})" : "Buffs";
++            _empty.IsVisible = count == 0;
++        }
++
++        private static string Left(BuffIcon b)
++        {
++            if (b.Timer == 0xFFFF_FFFF)
++            {
++                return "";
++            }
++
++            long ms = b.Timer - Time.Ticks;
++            if (ms <= 0)
++            {
++                return "ending";
++            }
++
++            var t = TimeSpan.FromMilliseconds(ms);
++            return t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m" : t.TotalMinutes >= 1 ? $"{t.Minutes}m {t.Seconds:00}s" : $"{t.Seconds}s";
++        }
++
++        // "NightSight" -> "Night Sight"
++        private static string Name(BuffIconType type)
++        {
++            var s = type.ToString();
++            var sb = new StringBuilder(s.Length + 4);
++            for (int i = 0; i < s.Length; i++)
++            {
++                if (i > 0 && char.IsUpper(s[i]) && !char.IsUpper(s[i - 1]))
++                {
++                    sb.Append(' ');
++                }
++
++                sb.Append(s[i]);
++            }
++
++            return sb.ToString();
++        }
++
++        private static string Clean(string text) =>
++            string.IsNullOrEmpty(text) ? "" : text.Replace("<br>", "\n").Replace("<BR>", "\n").Replace("\t", " ");
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..1c2892ea8
+index 000000000..46bf7847b
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,551 @@
+@@ -0,0 +1,603 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
 +// Panels:
-+//   Left   - your nameplate (ShardPlayerBarGump), status, buffs, then the backpack filling the rest of the column.
-+//   Right  - a column: minimap, quest tracker, skill tracker, the group (companion, hero, party), targets...
++//   Left   - your portrait (status), your nameplate (ShardPlayerBarGump), companion and hero plates, party, buffs.
++//   Right  - a column: minimap, quest tracker, skill tracker, assistant, targets...
 +//            and the world map filling the lower half.
-+//   Bottom - the journal on the left; the hotbar, hub and command bars flow along the rest.
++//   Bottom - the backpack on the left (full height), the gear panel, then the hotbar filling the rest.
++//   Over the world: the command bar top right, the hub buttons bottom centre. The journal opens as a pop-up.
 +// Server windows are placed by the slot the server assigns to their gump type (0xBF sub 0x5EB2), so new server
 +// windows dock without a client change. Locked by default; "Edit layout" lets you nudge pieces (remembered per
 +// piece), "Lock" saves, "Reset" puts everything back. "-frame" in chat turns the whole frame on or off.
@@ -1297,7 +1473,9 @@ index 000000000..1c2892ea8
 +        Left = 1,
 +        Right = 2,
 +        Bottom = 3,
-+        Popup = 4
++        Popup = 4,
++        WorldTop = 5,    // over the world, top right (the command bar)
++        WorldBottom = 6  // over the world, bottom centre (the hub buttons)
 +    }
 +
 +    internal static class ShardFrame
@@ -1348,9 +1526,16 @@ index 000000000..1c2892ea8
 +                UIManager.Add(new ShardPlayerBarGump(world));
 +            }
 +
-+            if (UIManager.GetGump<BuffGump>() == null)
++            if (UIManager.GetGump<ShardBuffPanelGump>() == null)
 +            {
-+                UIManager.Add(new BuffGump(world, 0, 0));
++                UIManager.Add(new ShardBuffPanelGump(world));
++            }
++
++            UIManager.GetGump<BuffGump>()?.Dispose(); // replaced by the buffs panel
++
++            if (UIManager.GetGump<ResizableJournal>() == null)
++            {
++                GameActions.OpenJournal(world);
 +            }
 +
 +            ProfileManager.CurrentProfile.TopbarGumpIsDisabled = true;
@@ -1387,6 +1572,7 @@ index 000000000..1c2892ea8
 +        private const int Pad = 8;
 +        private const int Gap = 4;
 +        private const ushort PanelArt = 9270;
++        private const int LayoutVersion = 2;
 +
 +        private readonly ResizePic _left, _right, _bottom;
 +        private readonly NiceButton _editButton, _resetButton;
@@ -1414,6 +1600,11 @@ index 000000000..1c2892ea8
 +
 +            var profile = ProfileManager.CurrentProfile;
 +            profile.ShardFrameEdit = false;
++            if (profile.ShardFrameLayout < LayoutVersion)
++            {
++                profile.ShardFrameOffsets?.Clear(); // nudges were for the old slots
++                profile.ShardFrameLayout = LayoutVersion;
++            }
 +            profile.GameWindowFullSize = false;
 +            profile.GameWindowLock = true;
 +            RefreshButtons();
@@ -1470,8 +1661,8 @@ index 000000000..1c2892ea8
 +            Place(_right, _rightArea);
 +            Place(_bottom, _bottomArea);
 +
-+            _resetButton.X = w - _resetButton.Width - Pad;
-+            _resetButton.Y = h - _resetButton.Height - 4;
++            _resetButton.X = _rightArea.Right - _resetButton.Width - Pad;
++            _resetButton.Y = _rightArea.Bottom - _resetButton.Height - 6;
 +            _editButton.X = _resetButton.X - _editButton.Width - 4;
 +            _editButton.Y = _resetButton.Y;
 +
@@ -1508,7 +1699,8 @@ index 000000000..1c2892ea8
 +            public Gump Gump;
 +            public ShardPanel Panel;
 +            public int Order;
-+            public bool Fill; // backpack (right) and journal (bottom): sized to the space left
++            public bool Fill;   // sized by the frame
++            public float Frac;  // bottom bar: share of the width (0 = whatever is left)
 +        }
 +
 +        private readonly List<Docked> _docked = new();
@@ -1544,7 +1736,8 @@ index 000000000..1c2892ea8
 +            _docked.Sort((a, b) => a.Panel != b.Panel ? a.Panel.CompareTo(b.Panel) : a.Order.CompareTo(b.Order));
 +
 +            int leftY = _leftArea.Y + Pad, rightY = _rightArea.Y + Pad;
-+            int flowX = _bottomArea.X + Pad + JournalWidth + Pad, flowY = _bottomArea.Y + Pad, rowH = 0;
++            int flowX = _bottomArea.X + Pad, flowY = _bottomArea.Y + Pad, rowH = 0;
++            int topY = _world.Y + Pad, bottomY = _world.Bottom - Pad;
 +
 +            foreach (var d in _docked)
 +            {
@@ -1573,14 +1766,39 @@ index 000000000..1c2892ea8
 +                        at = new Point(_rightArea.X + Pad, rightY);
 +                        rightY += g.Height + Gap;
 +                        break;
++                    case ShardPanel.Bottom when d.Fill && d.Frac > 0:
++                        {
++                            // A box across the bottom bar: its share of the width, full height.
++                            int w = (int)((_bottomArea.Width - Pad * 2) * d.Frac);
++                            Fit(g, new Point(w, _bottomArea.Height - Pad * 2));
++                            at = new Point(flowX, _bottomArea.Y + Pad);
++                            flowX += w + Gap;
++                            break;
++                        }
 +                    case ShardPanel.Bottom when d.Fill:
-+                        Fit(g, new Point(JournalWidth, _bottomArea.Height - Pad * 2));
-+                        at = new Point(_bottomArea.X + Pad, _bottomArea.Y + Pad);
++                        // The hotbar: the rest of the bar, to the right edge.
++                        Fit(g, new Point(_bottomArea.Right - Pad - flowX, _bottomArea.Height - Pad * 2));
++                        at = new Point(flowX, _bottomArea.Y + Pad);
++                        flowX = _bottomArea.Right;
++                        break;
++                    case ShardPanel.Bottom:
++                        // Fixed-size pieces (the gear panel): in line, centred top to bottom.
++                        at = new Point(flowX, _bottomArea.Y + Math.Max(Pad, (_bottomArea.Height - g.Height) / 2));
++                        flowX += g.Width + Gap;
++                        break;
++                    case ShardPanel.WorldTop:
++                        at = new Point(_world.Right - g.Width - Pad - 4, topY);
++                        topY += g.Height + Gap;
++                        break;
++                    case ShardPanel.WorldBottom:
++                        bottomY -= g.Height;
++                        at = new Point(_world.X + (_world.Width - g.Width) / 2, bottomY);
++                        bottomY -= Gap;
 +                        break;
 +                    default: // bottom flow, left to right, wrapping
-+                        if (flowX + g.Width > _bottomArea.Right - Pad && flowX > _bottomArea.X + JournalWidth + Pad * 2)
++                        if (flowX + g.Width > _bottomArea.Right - Pad && flowX > _bottomArea.X + BagWidth + Pad * 2)
 +                        {
-+                            flowX = _bottomArea.X + Pad + JournalWidth + Pad;
++                            flowX = _bottomArea.X + Pad + BagWidth + Pad;
 +                            flowY += rowH + Gap;
 +                            rowH = 0;
 +                        }
@@ -1595,7 +1813,7 @@ index 000000000..1c2892ea8
 +            }
 +        }
 +
-+        private int JournalWidth => Math.Min(520, _screen.X * 2 / 5);
++        private int BagWidth => Math.Min(740, _screen.X * 2 / 5);
 +
 +        private void Hold(Gump g, Point slot)
 +        {
@@ -1625,6 +1843,12 @@ index 000000000..1c2892ea8
 +        {
 +            if (size.X <= 0 || size.Y <= 0)
 +            {
++                return;
++            }
++
++            if (g is ShardBuffPanelGump bp)
++            {
++                bp.SetSize(size.X, size.Y);
 +                return;
 +            }
 +
@@ -1681,7 +1905,8 @@ index 000000000..1c2892ea8
 +
 +        private static Docked Classify(Gump g, uint backpack)
 +        {
-+            Docked D(ShardPanel p, int order, bool fill = false) => new Docked { Panel = p, Order = order, Fill = fill };
++            Docked D(ShardPanel p, int order, bool fill = false, float frac = 0) =>
++                new Docked { Panel = p, Order = order, Fill = fill, Frac = frac };
 +
 +            if (g.ServerSerial != 0 && ShardFrame.TryServerSlot(g.ServerSerial, out var panel, out var order))
 +            {
@@ -1693,29 +1918,31 @@ index 000000000..1c2892ea8
 +                case TopBarGump or InfoBarGump:
 +                    g.Dispose(); // replaced by your nameplate (ShardPlayerBarGump)
 +                    return default;
-+                case ShardPlayerBarGump:
-+                    return D(ShardPanel.Left, 0);
 +                case StatusGumpBase:
++                    return D(ShardPanel.Left, 0); // your portrait
++                case ShardPlayerBarGump:
 +                    return D(ShardPanel.Left, 1);
 +                case BaseHealthBarGump hb when hb.LocalSerial == g.World.Player.Serial:
 +                    return D(ShardPanel.Left, 2);
-+                case BuffGump:
-+                    return D(ShardPanel.Left, 3);
-+                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
-+                    return D(ShardPanel.Left, 5, true); // the backpack, under your portrait, maxed
 +                case BaseHealthBarGump party when g.World.Party.Contains(party.LocalSerial):
-+                    return D(ShardPanel.Right, 32); // party members, with your companions (30, 31)
++                    return D(ShardPanel.Left, 12); // party members, under your companions (10, 11)
++                case BuffGump:
++                    g.Dispose(); // replaced by the buffs panel (ShardBuffPanelGump)
++                    return default;
++                // The bottom bar, left to right: backpack | buffs | gear (server, order 20) | journal | hotbar.
++                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
++                    return D(ShardPanel.Bottom, 0, true, 0.30f);
++                case ShardBuffPanelGump:
++                    return D(ShardPanel.Bottom, 10, true, 0.15f);
++                case ResizableJournal:
++                    return D(ShardPanel.Bottom, 30, true, 0.20f);
 +                case BaseHealthBarGump:
 +                    return D(ShardPanel.Right, 60); // targets and others, stacked
 +                case MiniMapGump:
 +                    return D(ShardPanel.Right, 0);
-+                case WorldMapGump:
-+                    return D(ShardPanel.Right, 200, true); // bottom right, filling the lower half
-+                case ResizableJournal or JournalGump:
-+                    return D(ShardPanel.Bottom, 0, true);
 +                case CounterBarGump:
-+                    return D(ShardPanel.Bottom, 5);
-+                case PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
++                    return D(ShardPanel.Bottom, 100, true); // the hotbar: the rest, to the right edge
++                case WorldMapGump or JournalGump or PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
 +                    or GridContainerGump or ProfileGump or MapGump:
 +                    return D(ShardPanel.Popup, 0);
 +            }
@@ -1818,7 +2045,7 @@ index 000000000..1c2892ea8
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..cf88a53b6
+index 000000000..a84966ed0
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 @@ -0,0 +1,203 @@
@@ -1837,7 +2064,7 @@ index 000000000..cf88a53b6
 +    internal class ShardPlayerBarGump : Gump
 +    {
 +        private const int W = 264;
-+        private const int BarW = 186;
++        private const int BarW = 160;
 +
 +        private readonly ResizePic _back;
 +        private readonly AlphaBlendControl _shade;
@@ -1868,7 +2095,7 @@ index 000000000..cf88a53b6
 +                Add(new ColorBox(BarW, 9, 0x0001) { X = 36, Y = y });
 +                var fill = new ColorBox(BarW, 9, hues[i]) { X = 36, Y = y };
 +                Add(fill);
-+                var text = new Label("", true, 0x0481, 40, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 52, Y = y - 3 };
++                var text = new Label("", true, 0x0481, 58, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 68, Y = y - 3 };
 +                Add(text);
 +                _bars[i] = (fill, text, hues[i]);
 +            }
