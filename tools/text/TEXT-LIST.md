@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**7840 of 9770 lines in our own words.**
+**8140 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -3493,7 +3493,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1078029 | window | 1 | SirHelper | yes |
 | 3000091 | window | 1 | OtherGuildInfo | yes |
 
-## Round D: 6299 lines, 4372 done (item and creature names, titles, everything else)
+## Round D: 6299 lines, 4672 done (item and creature names, titles, everything else)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -3506,11 +3506,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044287 | name, other | 89 | DefBlacksmithy, DefCarpentry, DefTailoring | yes |
 | 1044462 | name, other | 73 | DefTailoring, DefTinkering | yes |
 | 1044463 | name, other | 69 | DefTailoring, DefTinkering | yes |
-| 1053098 | other | 68 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1053098 | other | 68 | DefBlacksmithy, DefBowFletching, DefCarpentry | yes |
 | 1011081 | name | 58 | DefBlacksmithy | yes |
-| 1072271 | other | 45 | Heartwood, Ilshenar, NewHavenTraining |  |
-| 1044240 | other | 42 | DefBlacksmithy, DefTinkering |  |
-| 1072270 | other | 34 | Britannia, Heartwood, Ilshenar |  |
+| 1072271 | other | 45 | Heartwood, Ilshenar, NewHavenTraining | yes |
+| 1044240 | other | 42 | DefBlacksmithy, DefTinkering | yes |
+| 1072270 | other | 34 | Britannia, Heartwood, Ilshenar | yes |
 | 1044292 | name | 33 | DefCarpentry | yes |
 | 1044566 | name, other | 31 | DefBowFletching, DefCarpentry | yes |
 | 1015293 | name, other | 29 | DefTailoring | yes |
@@ -3518,26 +3518,26 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044050 | name, other | 27 | DefGlassblowing, DefTinkering | yes |
 | 1025360 | item name | 26 | BarkeepContract, BaseAddonContainerDeed, BaseAddonDeed | yes |
 | 1044038 | other, message | 25 | DefAlchemy, DefBlacksmithy, DefBowFletching | yes |
-| 500315 | other | 24 | DefAlchemy |  |
+| 500315 | other | 24 | DefAlchemy | yes |
 | 1044529 | other | 24 | DefAlchemy | yes |
 | 1044046 | name | 23 | DefTinkering | yes |
 | 1044291 | name | 23 | DefCarpentry | yes |
-| 1044268 | other | 22 | DefBlacksmithy, DefTinkering |  |
+| 1044268 | other | 22 | DefBlacksmithy, DefTinkering | yes |
 | 1044514 | name, other | 22 | DefMasonry | yes |
 | 1044290 | name | 21 | DefCarpentry | yes |
-| 1073921 | other | 21 | Heartwood |  |
+| 1073921 | other | 21 | Heartwood | yes |
 | 1015283 | name, other | 20 | DefTailoring | yes |
-| 1074063 | other | 20 | Sanctuary, WarriorsOfTheGemKeeper |  |
+| 1074063 | other | 20 | Sanctuary, WarriorsOfTheGemKeeper | yes |
 | 1015269 | name, other | 19 | DefTailoring | yes |
-| 1073580 | other | 19 | Heartwood, Ilshenar, Sanctuary |  |
+| 1073580 | other | 19 | Heartwood, Ilshenar, Sanctuary | yes |
 | 1015300 | name, other | 18 | DefTailoring | yes |
-| 1074064 | other | 18 | Sanctuary |  |
+| 1074064 | other | 18 | Sanctuary | yes |
 | 1074065 | other | 18 | Sanctuary |  |
 | 1011079 | name | 16 | DefBlacksmithy | yes |
 | 1011375 | name, other | 16 | DefTailoring, PlayerVendorGumps | yes |
 | 1044497 | name, other | 16 | DefCooking | yes |
 | 1044298 | name | 15 | DefCarpentry | yes |
-| 1072652 | other, message | 15 | DefBowFletching, DefCarpentry, Log |  |
+| 1072652 | other, message | 15 | DefBowFletching, DefCarpentry, Log | yes |
 | 1044496 | name, other | 14 | DefCooking | yes |
 | 1044625 | name | 14 | DefGlassblowing | yes |
 | 1044627 | name | 14 | DefGlassblowing | yes |
@@ -3555,26 +3555,26 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1074807 | other | 12 | Sanctuary, Spellweaving | yes |
 | 1011083 | name | 11 | DefBlacksmithy | yes |
 | 1020001 | item name | 11 | BaseAddon, ClothingBlessTarget, ProjectedItem | yes |
-| 1044043 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 1044043 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching | yes |
 | 1044154 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching | yes |
-| 1044263 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 1044263 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching | yes |
 | 500000 | other | 10 | CustomHairstylist, SBHairStylist, TalismanShrine | yes |
-| 502785 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 502785 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry | yes |
 | 1032687 | other, item name | 10 | BarkFragment, BlightedGrove, DefCarpentry | yes |
-| 1042081 | other | 10 | DefBlacksmithy, DefTailoring |  |
-| 1044155 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
-| 1044156 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
-| 1044157 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1042081 | other | 10 | DefBlacksmithy, DefTailoring | yes |
+| 1044155 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry | yes |
+| 1044156 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry | yes |
+| 1044157 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry | yes |
 | 1044469 | name | 10 | DefCooking | yes |
-| 1061856 | other, message | 10 | EmptyTheBowlGump, MainPlantGump, PlantItem |  |
-| 1073733 | other | 10 | Heartwood, Sanctuary |  |
-| 1074205 | other | 10 | Heritage, NewHavenTraining |  |
+| 1061856 | other, message | 10 | EmptyTheBowlGump, MainPlantGump, PlantItem | yes |
+| 1073733 | other | 10 | Heartwood, Sanctuary | yes |
+| 1074205 | other | 10 | Heritage, NewHavenTraining | yes |
 | 1074482 | name | 10 | MountedPixieBlue, MountedPixieGreen, MountedPixieLime | yes |
 | 1032696 | other, item name | 9 | BlightedGrove, DefBlacksmithy, DefTinkering | yes |
 | 1044047 | name, other | 9 | DefTinkering | yes |
 | 1046458 | other | 9 | DefCooking | yes |
 | 1074806 | other | 9 | Heartwood | yes |
-| 502925 | other, message | 8 | CraftItem, CraftRes |  |
+| 502925 | other, message | 8 | CraftItem, CraftRes | yes |
 | 1011080 | name | 8 | DefBlacksmithy | yes |
 | 1020002 | item name | 8 | FeeblemindScroll, InternalTarget | yes |
 | 1020003 | item name | 8 | CopyTarget, InternalTarget, PickWheelTarget | yes |
@@ -3584,12 +3584,12 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044051 | name | 8 | DefTinkering | yes |
 | 1044052 | other, name | 8 | DefTinkering | yes |
 | 1044295 | name | 8 | DefCarpentry | yes |
-| 1044527 | other | 8 | DefMasonry |  |
+| 1044527 | other | 8 | DefMasonry | yes |
 | 1073019 | other | 8 | Heartwood | yes |
 | 1074186 | other | 8 | Heartwood, MistakenIdentity, Sanctuary | yes |
 | 1074187 | other | 8 | Heartwood, Sanctuary | yes |
 | 1074211 | other | 8 | Heartwood, NewHavenTraining, Sanctuary | yes |
-| 1074872 | other | 8 | Spellweaving |  |
+| 1074872 | other | 8 | Spellweaving | yes |
 | 1076610 | other | 8 | HeritageTokenGump |  |
 | 1078872 | other, name | 8 | CollectObjective, CraftItem, SmallBulkEntry | yes |
 | 1015279 | name | 7 | DefTailoring | yes |
@@ -3597,17 +3597,17 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1032675 | other, item name | 7 | DefBlacksmithy, DefBowFletching, DefTailoring | yes |
 | 1044042 | name | 7 | DefTinkering | yes |
 | 1044231 | other | 7 | DefTinkering | yes |
-| 1044267 | other | 7 | DefBlacksmithy, DefTinkering, Repair |  |
+| 1044267 | other | 7 | DefBlacksmithy, DefTinkering, Repair | yes |
 | 1044293 | name | 7 | DefCarpentry | yes |
 | 1044476 | other, name | 7 | DefCooking | yes |
 | 1044495 | name | 7 | DefCooking | yes |
 | 1049063 | other | 7 | DefBlacksmithy, DefTailoring | yes |
 | 1049064 | other | 7 | DefBlacksmithy, DefTailoring | yes |
-| 1074206 | other | 7 | Heartwood, Heritage, Spellweaving |  |
+| 1074206 | other | 7 | Heartwood, Heritage, Spellweaving | yes |
 | 1074804 | other | 7 | Heartwood | yes |
-| 1076620 | other | 7 | HeritageTokenGump |  |
+| 1076620 | other | 7 | HeritageTokenGump | yes |
 | 502261 | other | 6 | BrigandCamp, LizardmenCamp, Prisoner | yes |
-| 1011064 | other, message | 6 | CustomHairstylist, HairRestylingDeed |  |
+| 1011064 | other, message | 6 | CustomHairstylist, HairRestylingDeed | yes |
 | 1015306 | name | 6 | DefTailoring | yes |
 | 1016449 | other, name | 6 | CheckerBoard, SBBarkeeper, SBInnKeeper | yes |
 | 1016450 | other, name | 6 | Chessboard, SBBarkeeper, SBInnKeeper | yes |
@@ -3620,7 +3620,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1032694 | other, item name | 6 | DefBlacksmithy, DefTailoring, DefTinkering | yes |
 | 1032695 | other, item name | 6 | DefBlacksmithy, DefTailoring, DefTinkering | yes |
 | 1032697 | other, item name | 6 | BrilliantAmber, DefBlacksmithy | yes |
-| 1044153 | other, message | 6 | CraftItem, Enhance, Repair |  |
+| 1044153 | other, message | 6 | CraftItem, Enhance, Repair | yes |
 | 1044296 | name | 6 | DefCarpentry | yes |
 | 1044299 | name | 6 | DefCarpentry | yes |
 | 1044353 | other, name | 6 | DefAlchemy, DefInscription | yes |
@@ -3631,17 +3631,17 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060740 | other, name | 6 | CommunicationCrystals, SBJewel | yes |
 | 1061119 | name, other | 6 | RunicSewingKit | yes |
 | 1070739 | name, other | 6 | Guild, OtherGuildInfo | yes |
-| 1070840 | other, message | 6 | YomotsuElder, YomotsuPriest, YomotsuWarrior |  |
-| 1073978 | other | 6 | Heartwood |  |
+| 1070840 | other, message | 6 | YomotsuElder, YomotsuPriest, YomotsuWarrior | yes |
+| 1073978 | other | 6 | Heartwood | yes |
 | 1074634 | other, name | 6 | MistakenIdentity | yes |
-| 1074876 | other | 6 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074876 | other | 6 | TheAncientWorld, WarriorsOfTheGemKeeper | yes |
 | 502262 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 502263 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 502264 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 502265 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 502266 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 502267 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
-| 502268 | other, message | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502268 | other, message | 5 | BrigandCamp, LizardmenCamp, Prisoner | yes |
 | 1011047 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps | yes |
 | 1011049 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps | yes |
 | 1011050 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps | yes |
@@ -3679,13 +3679,13 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060883 | name | 5 | DefBlacksmithy | yes |
 | 1060884 | name | 5 | DefBlacksmithy | yes |
 | 1062332 | other, name | 5 | SBBanker, SBBarkeeper, VendorRentalContract | yes |
-| 1073968 | other | 5 | Heartwood |  |
-| 1074209 | other | 5 | BlightedGrove, Heartwood |  |
-| 1074218 | other | 5 | Heartwood, Ilshenar, Sanctuary |  |
-| 1074962 | other | 5 | BlightedGrove |  |
+| 1073968 | other | 5 | Heartwood | yes |
+| 1074209 | other | 5 | BlightedGrove, Heartwood | yes |
+| 1074218 | other | 5 | Heartwood, Ilshenar, Sanctuary | yes |
+| 1074962 | other | 5 | BlightedGrove | yes |
 | 1075386 | other, message | 5 | CharacterStatueGump, HouseLadder, SelectAddonDirectionGump | yes |
-| 501627 | other | 4 | DefInscription |  |
-| 502502 | other, message | 4 | BaseDoor, LockableContainer, Plank |  |
+| 501627 | other | 4 | DefInscription | yes |
+| 502502 | other, message | 4 | BaseDoor, LockableContainer, Plank | yes |
 | 1011048 | other | 4 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps | yes |
 | 1011076 | name | 4 | DefBlacksmithy | yes |
 | 1011396 | other | 4 | HairRestylingDeed, PlayerVendorGumps | yes |
@@ -3748,9 +3748,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044503 | name | 4 | DefMasonry | yes |
 | 1044535 | other, name | 4 | DefAlchemy | yes |
 | 1044537 | other, name | 4 | DefAlchemy | yes |
-| 1045142 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
-| 1049311 | other | 4 | DefTailoring |  |
-| 1049348 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
+| 1045142 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump | yes |
+| 1049311 | other | 4 | DefTailoring | yes |
+| 1049348 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump | yes |
 | 1053069 | other | 4 | PlantItem | yes |
 | 1053101 | other | 4 | BaseArmor, BaseClothing, BaseWeapon | yes |
 | 1053102 | other | 4 | BaseArmor, BaseClothing, BaseWeapon | yes |
@@ -3763,8 +3763,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060795 | other | 4 | BarkeeperTitleGump, Shadowlords | yes |
 | 1060820 | other | 4 | BaseArmor, BaseClothing, PlantHue | yes |
 | 1060821 | other | 4 | BaseArmor, BaseClothing, PlantHue | yes |
-| 1061136 | other | 4 | Repair |  |
-| 1062488 | other, message | 4 | Discordance, Peacemaking, Provocation |  |
+| 1061136 | other | 4 | Repair | yes |
+| 1062488 | other, message | 4 | Discordance, Peacemaking, Provocation | yes |
 | 1070769 | name | 4 | OtherGuildInfo | yes |
 | 1070933 | name, other | 4 | BasePigmentsOfTokuno, GreaterArtifacts, TreasuresOfTokuno | yes |
 | 1070963 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno | yes |
@@ -3776,31 +3776,31 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1070969 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno | yes |
 | 1070970 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno | yes |
 | 1070971 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno | yes |
-| 1070981 | other | 4 | TreasuresOfTokuno |  |
+| 1070981 | other | 4 | TreasuresOfTokuno | yes |
 | 1072208 | other, message | 4 | BaseQuestGump | yes |
 | 1072643 | other | 4 | DefBowFletching, DefCarpentry | yes |
 | 1072979 | other | 4 | Heartwood | yes |
 | 1072980 | other | 4 | Heartwood |  |
-| 1074188 | other | 4 | Heartwood, Heritage, Malas |  |
-| 1074200 | other | 4 | Heartwood, MistakenIdentity, TheAncientWorld |  |
-| 1074204 | other | 4 | Heartwood, Ilshenar |  |
-| 1074210 | other | 4 | Heartwood |  |
-| 1074222 | other | 4 | Bedlam, Heartwood, Ilshenar |  |
-| 1074223 | other | 4 | Heartwood, Spellweaving |  |
-| 1074365 | other | 4 | Aquarium |  |
+| 1074188 | other | 4 | Heartwood, Heritage, Malas | yes |
+| 1074200 | other | 4 | Heartwood, MistakenIdentity, TheAncientWorld | yes |
+| 1074204 | other | 4 | Heartwood, Ilshenar | yes |
+| 1074210 | other | 4 | Heartwood | yes |
+| 1074222 | other | 4 | Bedlam, Heartwood, Ilshenar | yes |
+| 1074223 | other | 4 | Heartwood, Spellweaving | yes |
+| 1074365 | other | 4 | Aquarium | yes |
 | 1074479 | name | 4 | AwesomeDisturbingPortrait, DisturbingPortrait | yes |
-| 1074577 | other, property | 4 | Aquarium |  |
-| 1074578 | other, property | 4 | Aquarium |  |
-| 1074671 | other | 4 | Heartwood |  |
-| 1074672 | other | 4 | Heartwood |  |
-| 1074673 | other | 4 | Heartwood |  |
+| 1074577 | other, property | 4 | Aquarium | yes |
+| 1074578 | other, property | 4 | Aquarium | yes |
+| 1074671 | other | 4 | Heartwood | yes |
+| 1074672 | other | 4 | Heartwood | yes |
+| 1074673 | other | 4 | Heartwood | yes |
 | 1074805 | other | 4 | Heartwood | yes |
-| 1076624 | other | 4 | HeritageTokenGump |  |
+| 1076624 | other | 4 | HeritageTokenGump | yes |
 | 1079998 | other, name | 4 | DefCooking | yes |
-| 500976 | other, message | 3 | Fishing, SpecialFishingNet |  |
-| 1005629 | other | 3 | TestCenter |  |
-| 1008125 | other | 3 | Fishing |  |
-| 1008126 | other | 3 | CharacterStatue, RewardSystem |  |
+| 500976 | other, message | 3 | Fishing, SpecialFishingNet | yes |
+| 1005629 | other | 3 | TestCenter | yes |
+| 1008125 | other | 3 | Fishing | yes |
+| 1008126 | other | 3 | CharacterStatue, RewardSystem | yes |
 | 1011062 | other | 3 | DisguiseKit, PlayerVendorGumps | yes |
 | 1011077 | name | 3 | DefBlacksmithy | yes |
 | 1011303 | other | 3 | HousePlacementTool, MiniHouses | yes |
@@ -3810,8 +3810,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1011307 | other | 3 | HousePlacementTool, MiniHouses | yes |
 | 1011308 | other | 3 | HousePlacementTool, MiniHouses | yes |
 | 1011309 | other | 3 | HousePlacementTool, MiniHouses | yes |
-| 1011310 | other | 3 | HousePlacementTool, MiniHouses |  |
-| 1011311 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011310 | other | 3 | HousePlacementTool, MiniHouses | yes |
+| 1011311 | other | 3 | HousePlacementTool, MiniHouses | yes |
 | 1011312 | other | 3 | HousePlacementTool, MiniHouses | yes |
 | 1011313 | other | 3 | HousePlacementTool, MiniHouses | yes |
 | 1011314 | other | 3 | HousePlacementTool, MiniHouses | yes |
@@ -3893,18 +3893,18 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1030288 | item name, name | 3 | HouseRaffleDeed, Origami, OrigamiPaper | yes |
 | 1031602 | other | 3 | GiftOfRenewal, Spellweaving | yes |
 | 1035117 | item name | 3 | AlbinoFrog, KillerFrog, PurpleFrog | yes |
-| 1038026 | other | 3 | Election |  |
-| 1038028 | other | 3 | Election |  |
-| 1038031 | other, message | 3 | Election |  |
+| 1038026 | other | 3 | Election | yes |
+| 1038028 | other | 3 | Election | yes |
+| 1038031 | other, message | 3 | Election | yes |
 | 1041205 | other, name | 3 | SBProvisioner, SBShipwright, SmallBoat | yes |
 | 1041502 | other, property | 3 | TreasureMap | yes |
 | 1041503 | other, property | 3 | TreasureMap | yes |
 | 1041602 | name, message | 3 | SoulStone, TransferItem | yes |
-| 1042403 | other | 3 | DefInscription |  |
-| 1043248 | other | 3 | PetOrders, TransferItem |  |
-| 1043249 | other | 3 | PetOrders, TransferItem |  |
-| 1043250 | other | 3 | PetOrders, TransferItem |  |
-| 1043251 | other | 3 | PetOrders, TransferItem |  |
+| 1042403 | other | 3 | DefInscription | yes |
+| 1043248 | other | 3 | PetOrders, TransferItem | yes |
+| 1043249 | other | 3 | PetOrders, TransferItem | yes |
+| 1043250 | other | 3 | PetOrders, TransferItem | yes |
+| 1043251 | other | 3 | PetOrders, TransferItem | yes |
 | 1044023 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
 | 1044024 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
 | 1044025 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
@@ -3913,15 +3913,15 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044028 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
 | 1044029 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
 | 1044030 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering | yes |
-| 1044275 | other | 3 | Repair |  |
-| 1044278 | other | 3 | Repair |  |
+| 1044275 | other | 3 | Repair | yes |
+| 1044278 | other | 3 | Repair | yes |
 | 1044280 | other | 3 | Repair | yes |
 | 1044281 | other | 3 | Repair | yes |
 | 1044355 | name | 3 | DefAlchemy | yes |
 | 1044359 | other | 3 | DefAlchemy | yes |
 | 1044360 | other | 3 | DefAlchemy, DefInscription | yes |
 | 1044363 | name | 3 | DefAlchemy | yes |
-| 1044367 | other | 3 | DefAlchemy |  |
+| 1044367 | other | 3 | DefAlchemy | yes |
 | 1044475 | other, name | 3 | DefCooking | yes |
 | 1044533 | name | 3 | DefAlchemy | yes |
 | 1044536 | name | 3 | DefAlchemy | yes |
@@ -3929,8 +3929,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044567 | name, other | 3 | DefTinkering, SBCook, Skillet | yes |
 | 1045151 | name, message | 3 | BODBuyGump, LargeBOD, SmallBOD | yes |
 | 1046026 | other, message | 3 | QuestLogDetailedGump, QuestLogGump, QuestObjective | yes |
-| 1047026 | other, message | 3 | BankCheck, CommodityDeed |  |
-| 1048146 | other | 3 | DefBlacksmithy, DefGlassblowing, DefMasonry |  |
+| 1047026 | other, message | 3 | BankCheck, CommodityDeed | yes |
+| 1048146 | other | 3 | DefBlacksmithy, DefGlassblowing, DefMasonry | yes |
 | 1049117 | other, name | 3 | Conversations, HornOfRetreat | yes |
 | 1060774 | other | 3 | BarkeeperTitleGump, MerchantTitles, RepairDeed | yes |
 | 1060780 | other | 3 | Minax | yes |
@@ -3941,16 +3941,16 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060791 | other | 3 | TrueBritannians | yes |
 | 1060796 | other | 3 | Shadowlords | yes |
 | 1060847 | name, property | 3 | BaseSpawner, PaintedImage | yes |
-| 1061010 | other | 3 | Enhance |  |
+| 1061010 | other | 3 | Enhance | yes |
 | 1061116 | other | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
 | 1061117 | other | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
 | 1061118 | other | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
-| 1061137 | other | 3 | Repair |  |
-| 1061919 | other, message | 3 | PlantItem, Seed |  |
+| 1061137 | other | 3 | Repair | yes |
+| 1061919 | other, message | 3 | PlantItem, Seed | yes |
 | 1062226 | other | 3 | BOBFilterGump, BOBGump | yes |
 | 1062229 | other | 3 | BOBFilterGump | yes |
 | 1063136 | other | 3 | AdvancedSearch, DiplomacyGump | yes |
-| 1063198 | other | 3 | BlueNinjaQuestTeleporter, GreenNinjaQuestTeleporter, WhiteNinjaQuestTeleporter |  |
+| 1063198 | other | 3 | BlueNinjaQuestTeleporter, GreenNinjaQuestTeleporter, WhiteNinjaQuestTeleporter | yes |
 | 1070978 | other | 3 | TreasuresOfTokuno |  |
 | 1070998 | name, message | 3 | HeritageToken, PromotionalToken | yes |
 | 1071002 | other | 3 | TreasuresOfTokuno |  |
@@ -3961,7 +3961,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1071007 | other | 3 | TreasuresOfTokuno |  |
 | 1071008 | other | 3 | TreasuresOfTokuno |  |
 | 1071009 | other | 3 | TreasuresOfTokuno |  |
-| 1072306 | other, message | 3 | HammerOfHephaestus, JacobsPickaxe |  |
+| 1072306 | other, message | 3 | HammerOfHephaestus, JacobsPickaxe | yes |
 | 1072865 | name | 3 | DefCarpentry, ElvenWashbasinSouthAddon | yes |
 | 1072875 | name | 3 | DefCarpentry, ElvenForgeAddon | yes |
 | 1072893 | other, name | 3 | DefCarpentry, DefInscription, EnchantedSwitch | yes |
@@ -3971,14 +3971,14 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1073465 | name, other | 3 | DefCarpentry, DefInscription, RunedPrism | yes |
 | 1074027 | name, other | 3 | HeritageTokenGump, Vanity | yes |
 | 1074185 | other | 3 | Heartwood, Sanctuary | yes |
-| 1074195 | other | 3 | Heartwood, Heritage, Sanctuary |  |
-| 1074197 | other | 3 | Heartwood, Sanctuary |  |
-| 1074221 | other | 3 | Heartwood, Ilshenar |  |
-| 1074655 | other | 3 | Heartwood, Sanctuary |  |
+| 1074195 | other | 3 | Heartwood, Heritage, Sanctuary | yes |
+| 1074197 | other | 3 | Heartwood, Sanctuary | yes |
+| 1074221 | other | 3 | Heartwood, Ilshenar | yes |
+| 1074655 | other | 3 | Heartwood, Sanctuary | yes |
 | 1074800 | name, other | 3 | HauntedMirror, HeritageTokenGump | yes |
 | 1074801 | name, other | 3 | BedOfNails, HeritageTokenGump | yes |
-| 1074875 | other | 3 | Heritage |  |
-| 1074965 | other | 3 | BlightedGrove |  |
+| 1074875 | other | 3 | Heritage | yes |
+| 1074965 | other | 3 | BlightedGrove | yes |
 | 1075074 | other | 3 | CharacterCreation |  |
 | 1075197 | name, other | 3 | FountainOfLife, HeritageTokenGump | yes |
 | 1075389 | other, message | 3 | Cannon, CharacterStatueGump, HouseLadder | yes |
@@ -4005,29 +4005,29 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1079997 | other | 3 | DefCooking | yes |
 | 1079999 | other, name | 3 | DefCooking | yes |
 | 1080001 | other | 3 | DefCooking | yes |
-| 1080526 | other | 3 | CommodityDeed |  |
+| 1080526 | other | 3 | CommodityDeed | yes |
 | 1080530 | name | 3 | Chocolatiering, DefCooking | yes |
-| 1095162 | other | 3 | IcyPatch |  |
+| 1095162 | other | 3 | IcyPatch | yes |
 | 500426 | other | 2 | Repair | yes |
-| 500464 | other, message | 2 | BaseCreature, Lumberjacking |  |
-| 500493 | other, message | 2 | BladedItemTarget, Lumberjacking |  |
-| 500896 | other, message | 2 | BaseHire, EscortObjective |  |
-| 500968 | other | 2 | Bandage |  |
+| 500464 | other, message | 2 | BaseCreature, Lumberjacking | yes |
+| 500493 | other, message | 2 | BladedItemTarget, Lumberjacking | yes |
+| 500896 | other, message | 2 | BaseHire, EscortObjective | yes |
+| 500968 | other | 2 | Bandage | yes |
 | 501306 | other | 2 | HouseGump |  |
-| 501317 | other | 2 | HouseGump, HouseGumpAOS |  |
-| 501328 | other | 2 | HouseGump, HouseGumpAOS |  |
+| 501317 | other | 2 | HouseGump, HouseGumpAOS | yes |
+| 501328 | other | 2 | HouseGump, HouseGumpAOS | yes |
 | 501478 | other, message | 2 | SacrificialAltar, TrashBarrel | yes |
 | 501805 | other, message | 2 | RecallRune, RecallSpellTarget | yes |
-| 501886 | other, message | 2 | HouseGump, HouseGumpAOS |  |
+| 501886 | other, message | 2 | HouseGump, HouseGumpAOS | yes |
 | 501887 | other, message | 2 | HouseGump, HouseGumpAOS |  |
 | 502246 | other, message | 2 | PotionKeg | yes |
 | 502946 | other, message | 2 | Beverage, DefTinkering | yes |
-| 503041 | other | 2 | Mining |  |
-| 503255 | other | 2 | Bandage |  |
+| 503041 | other | 2 | Mining | yes |
+| 503255 | other | 2 | Bandage | yes |
 | 1006008 | other, name | 2 | RewardBlackDyeTub, RewardSystem | yes |
 | 1008124 | other | 2 | Fishing | yes |
 | 1008146 | other | 2 | Spyglass | yes |
-| 1010518 | other, message | 2 | Poisoning |  |
+| 1010518 | other, message | 2 | Poisoning | yes |
 | 1011051 | other | 2 | DisguiseKit | yes |
 | 1011056 | other | 2 | DisguiseKit | yes |
 | 1011059 | other | 2 | DisguiseKit | yes |
@@ -4388,7 +4388,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1032657 | name | 2 | DefTailoring, ElvenQuiver | yes |
 | 1035100 | item name | 2 | LongClawCrab, SpeckledCrab | yes |
 | 1035114 | item name | 2 | StrippedFlakeFish, StrippedSosarianSwill | yes |
-| 1038324 | other, message | 2 | PlayerVendorGumps |  |
+| 1038324 | other, message | 2 | PlayerVendorGumps | yes |
 | 1040000 | other, name | 2 | DefCooking, TribalPaint | yes |
 | 1041002 | name | 2 | CookableFood, DefCooking | yes |
 | 1041055 | name, other | 2 | GuildDeed, SBProvisioner | yes |
@@ -4417,22 +4417,22 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1041348 | other, name | 2 | DefCooking, Food | yes |
 | 1041361 | name, other | 2 | BankCheck | yes |
 | 1041498 | name | 2 | DefTailoring, OilCloth | yes |
-| 1041510 | other | 2 | TreasureMap |  |
+| 1041510 | other | 2 | TreasureMap | yes |
 | 1041516 | other | 2 | TreasureMap | yes |
 | 1041522 | other | 2 | TreasureMap | yes |
 | 1042769 | other | 2 | BaseEscortable, NewHaven |  |
 | 1042772 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042775 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042781 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042784 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042787 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042775 | other | 2 | BaseEscortable, NewHaven | yes |
+| 1042781 | other | 2 | BaseEscortable, NewHaven | yes |
+| 1042784 | other | 2 | BaseEscortable, NewHaven | yes |
+| 1042787 | other | 2 | BaseEscortable, NewHaven | yes |
 | 1042790 | other | 2 | BaseEscortable, NewHaven |  |
 | 1042793 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042796 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042799 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042796 | other | 2 | BaseEscortable, NewHaven | yes |
+| 1042799 | other | 2 | BaseEscortable, NewHaven | yes |
 | 1042802 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042805 | other | 2 | BaseEscortable, NewHaven |  |
-| 1042814 | other | 2 | BaseEscortable |  |
+| 1042805 | other | 2 | BaseEscortable, NewHaven | yes |
+| 1042814 | other | 2 | BaseEscortable | yes |
 | 1042884 | name | 2 | TillerMan | yes |
 | 1042887 | name | 2 | Strongbox | yes |
 | 1042959 | name | 2 | Beverage, BeverageBuy | yes |
@@ -4450,7 +4450,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044254 | other | 2 | DefTinkering | yes |
 | 1044258 | name | 2 | DefTinkering | yes |
 | 1044265 | other, message | 2 | Resmelt, SalvageBag | yes |
-| 1044272 | other | 2 | Resmelt |  |
+| 1044272 | other | 2 | Resmelt | yes |
 | 1044321 | name | 2 | DefCarpentry, SmallBedSouthAddon | yes |
 | 1044322 | name | 2 | DefCarpentry, SmallBedEastAddon | yes |
 | 1044323 | name | 2 | DefCarpentry, LargeBedSouthAddon | yes |
@@ -4482,7 +4482,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044354 | name, other | 2 | DefAlchemy | yes |
 | 1044357 | other | 2 | DefAlchemy | yes |
 | 1044362 | name, other | 2 | DefAlchemy | yes |
-| 1044365 | other | 2 | DefAlchemy |  |
+| 1044365 | other | 2 | DefAlchemy | yes |
 | 1044457 | name | 2 | DefBowFletching | yes |
 | 1044472 | other, name | 2 | DefCooking | yes |
 | 1044508 | name | 2 | DefMasonry, MediumStoneTableEastAddon | yes |
@@ -4508,14 +4508,14 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044629 | other | 2 | Mining | yes |
 | 1046445 | name, other | 2 | DefTinkering | yes |
 | 1047016 | name, other | 2 | CommodityDeed, SBBanker | yes |
-| 1047027 | other | 2 | CommodityDeed |  |
-| 1047031 | other | 2 | CommodityDeed |  |
+| 1047027 | other | 2 | CommodityDeed | yes |
+| 1047031 | other | 2 | CommodityDeed | yes |
 | 1048030 | other | 2 | Conversations, TreasureMap | yes |
 | 1048032 | other | 2 | Conversations | yes |
 | 1048128 | name | 2 | Beverage, BeverageBuy | yes |
 | 1049010 | other, message | 2 | QuestOfferGump, QuestSystem | yes |
-| 1049123 | other | 2 | Cloth, UncutCloth |  |
-| 1049124 | other | 2 | Cloth, UncutCloth |  |
+| 1049123 | other | 2 | Cloth, UncutCloth | yes |
+| 1049124 | other | 2 | Cloth, UncutCloth | yes |
 | 1049144 | name, message | 2 | SchmendrickApprenticeCorpse | yes |
 | 1049150 | other | 2 | DefTailoring | yes |
 | 1049318 | name, message | 2 | MilitiaFighter | yes |
@@ -4541,20 +4541,20 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049768 | other | 2 | MonsterStatuette, RewardSystem | yes |
 | 1049769 | other | 2 | MonsterStatuette, RewardSystem | yes |
 | 1049770 | other | 2 | MonsterStatuette, RewardSystem | yes |
-| 1050008 | other | 2 | LeverPuzzleController |  |
-| 1052047 | other | 2 | VirtueInfoGump |  |
-| 1052048 | other | 2 | VirtueInfoGump |  |
-| 1052050 | other | 2 | VirtueInfoGump, VirtueSystem |  |
+| 1050008 | other | 2 | LeverPuzzleController | yes |
+| 1052047 | other | 2 | VirtueInfoGump | yes |
+| 1052048 | other | 2 | VirtueInfoGump | yes |
+| 1052050 | other | 2 | VirtueInfoGump, VirtueSystem | yes |
 | 1053002 | name, message | 2 | BaseEscortable, VirtueSystem | yes |
 | 1053003 | name, message | 2 | BaseEscortable, VirtueSystem | yes |
 | 1053012 | name | 2 | DefBlacksmithy, DragonBardingDeed | yes |
-| 1053047 | other | 2 | EmptyTheBowlGump |  |
-| 1053049 | other | 2 | PlantItem |  |
-| 1053050 | other | 2 | PollinateTarget, ReproductionGump |  |
-| 1053051 | other | 2 | PollinateTarget, ReproductionGump |  |
-| 1053052 | other | 2 | PollinateTarget, ReproductionGump |  |
-| 1053056 | other | 2 | ReproductionGump |  |
-| 1054103 | other | 2 | SolenHelper |  |
+| 1053047 | other | 2 | EmptyTheBowlGump | yes |
+| 1053049 | other | 2 | PlantItem | yes |
+| 1053050 | other | 2 | PollinateTarget, ReproductionGump | yes |
+| 1053051 | other | 2 | PollinateTarget, ReproductionGump | yes |
+| 1053052 | other | 2 | PollinateTarget, ReproductionGump | yes |
+| 1053056 | other | 2 | ReproductionGump | yes |
+| 1054103 | other | 2 | SolenHelper | yes |
 | 1054131 | name | 2 | BallOfSummoning | yes |
 | 1055126 | name | 2 | PaintedImage | yes |
 | 1055139 | name | 2 | Obsidian | yes |
@@ -4576,8 +4576,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060810 | other, name | 2 | PlantItem, Seed | yes |
 | 1060816 | other | 2 | PlantHue | yes |
 | 1060817 | other | 2 | PlantHue | yes |
-| 1060831 | other | 2 | PlantItem, PlantType |  |
-| 1060832 | other | 2 | PlantItem, PlantType |  |
+| 1060831 | other | 2 | PlantItem, PlantType | yes |
+| 1060832 | other | 2 | PlantItem, PlantType | yes |
 | 1060834 | name, other | 2 | PlantBowl, SBProvisioner | yes |
 | 1060838 | other, property | 2 | Seed | yes |
 | 1060839 | other, property | 2 | Seed | yes |
@@ -4585,11 +4585,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1061133 | name | 2 | RepairDeed | yes |
 | 1061643 | other | 2 | AnimalLore | yes |
 | 1061690 | name | 2 | MovingCrate | yes |
-| 1061887 | other | 2 | PlantType |  |
-| 1061888 | other | 2 | PlantType |  |
+| 1061887 | other | 2 | PlantType | yes |
+| 1061888 | other | 2 | PlantType | yes |
 | 1061903 | other, message | 2 | HouseFoundation |  |
-| 1062001 | other, message | 2 | DuelContext, PlayerMobile |  |
-| 1062003 | other, message | 2 | DuelContext, PlayerMobile |  |
+| 1062001 | other, message | 2 | DuelContext, PlayerMobile | yes |
+| 1062003 | other, message | 2 | DuelContext, PlayerMobile | yes |
 | 1062051 | name, message | 2 | DuelContext, Moongate | yes |
 | 1062224 | other, message | 2 | BOBFilterGump, BOBGump | yes |
 | 1062225 | other, message | 2 | BOBFilterGump, BOBGump | yes |
@@ -4600,8 +4600,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1062420 | name | 2 | DefCarpentry, PlayerBulletinBoards | yes |
 | 1062421 | name | 2 | DefCarpentry, PlayerBulletinBoards | yes |
 | 1062481 | name | 2 | BulkOrderBook | yes |
-| 1062493 | other | 2 | PlayerVendor |  |
-| 1062674 | other, message | 2 | PlayerVendor |  |
+| 1062493 | other | 2 | PlayerVendor | yes |
+| 1062674 | other, message | 2 | PlayerVendor | yes |
 | 1062692 | other | 2 | MiniHouses, RewardSystem | yes |
 | 1062913 | other, name | 2 | HeritageTokenGump, RoseOfTrinsic | yes |
 | 1062915 | other, name | 2 | HeritageTokenGump, ShaminoCrossbow | yes |
@@ -4611,34 +4611,34 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1062923 | other, name | 2 | HeritageTokenGump, SamuraiHelm | yes |
 | 1062963 | name, other | 2 | Guild, GuildMemberInfoGump | yes |
 | 1063033 | other | 2 | Conversations |  |
-| 1063174 | other | 2 | EminosUndertakingQuest, Objectives |  |
+| 1063174 | other | 2 | EminosUndertakingQuest, Objectives | yes |
 | 1063347 | name | 2 | WeaponAbility | yes |
-| 1063449 | other, property | 2 | ParagonChest |  |
-| 1063452 | other | 2 | TreasureMap |  |
-| 1063453 | other | 2 | TreasureMap |  |
+| 1063449 | other, property | 2 | ParagonChest | yes |
+| 1063452 | other | 2 | TreasureMap | yes |
+| 1063453 | other | 2 | TreasureMap | yes |
 | 1070740 | name | 2 | OtherGuildInfo | yes |
 | 1070780 | name | 2 | OtherGuildInfo | yes |
-| 1070805 | other | 2 | AnimalForm |  |
-| 1070806 | other | 2 | AnimalForm |  |
+| 1070805 | other | 2 | AnimalForm | yes |
+| 1070806 | other | 2 | AnimalForm | yes |
 | 1070809 | other | 2 | AnimalForm | yes |
-| 1070810 | other | 2 | AnimalForm |  |
-| 1070820 | other, message | 2 | InterredGrizzle , Kappa |  |
-| 1070827 | other, message | 2 | KazeKemono |  |
-| 1070829 | other, message | 2 | KazeKemono |  |
+| 1070810 | other | 2 | AnimalForm | yes |
+| 1070820 | other, message | 2 | InterredGrizzle , Kappa | yes |
+| 1070827 | other, message | 2 | KazeKemono | yes |
+| 1070829 | other, message | 2 | KazeKemono | yes |
 | 1070830 | other, message | 2 | LadyOfTheSnow | yes |
-| 1070831 | other, message | 2 | LadyOfTheSnow |  |
-| 1070832 | other, message | 2 | LadyOfTheSnow |  |
-| 1070834 | other, message | 2 | FanningFire |  |
-| 1070839 | other, message | 2 | RaiJu |  |
-| 1070850 | other, message | 2 | KazeKemono |  |
-| 1070852 | other, message | 2 | KazeKemono |  |
+| 1070831 | other, message | 2 | LadyOfTheSnow | yes |
+| 1070832 | other, message | 2 | LadyOfTheSnow | yes |
+| 1070834 | other, message | 2 | FanningFire | yes |
+| 1070839 | other, message | 2 | RaiJu | yes |
+| 1070850 | other, message | 2 | KazeKemono | yes |
+| 1070852 | other, message | 2 | KazeKemono | yes |
 | 1070855 | other | 2 | SlayerEntry | yes |
 | 1070881 | other, property | 2 | LightOfTheWinterSolstice | yes |
 | 1070935 | name | 2 | LesserArtifacts | yes |
 | 1070936 | name | 2 | LesserArtifacts | yes |
 | 1071000 | name | 2 | PromotionalToken, SoulStone | yes |
 | 1071011 | other | 2 | TreasuresOfTokuno |  |
-| 1071091 | other | 2 | EarringsOfProtection |  |
+| 1071091 | other | 2 | EarringsOfProtection | yes |
 | 1071092 | other | 2 | EarringsOfProtection | yes |
 | 1071093 | other | 2 | EarringsOfProtection | yes |
 | 1071094 | other | 2 | EarringsOfProtection | yes |
@@ -4647,7 +4647,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1072135 | other | 2 | DefBlacksmithy | yes |
 | 1072209 | other | 2 | BaseQuestGump | yes |
 | 1072288 | other | 2 | NewHaven, TownEscorts |  |
-| 1072301 | other | 2 | BaseEscortable |  |
+| 1072301 | other | 2 | BaseEscortable | yes |
 | 1072304 | name, property | 2 | BaseTalisman | yes |
 | 1072414 | other | 2 | BaseTalisman | yes |
 | 1072434 | other | 2 | BaseTalisman | yes |
@@ -4660,21 +4660,21 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1072647 | other | 2 | DefBowFletching, DefCarpentry | yes |
 | 1072648 | other | 2 | DefBowFletching, DefCarpentry | yes |
 | 1072649 | other | 2 | DefBowFletching, DefCarpentry | yes |
-| 1072687 | other | 2 | NewHavenTraining, Sanctuary |  |
+| 1072687 | other | 2 | NewHavenTraining, Sanctuary | yes |
 | 1072703 | name | 2 | ArcaneCircleAddon, DefCarpentry | yes |
 | 1072763 | other | 2 | Spellweaving |  |
-| 1072764 | other | 2 | Spellweaving |  |
+| 1072764 | other | 2 | Spellweaving | yes |
 | 1072765 | other | 2 | Spellweaving |  |
-| 1072767 | other | 2 | Spellweaving |  |
-| 1072768 | other | 2 | Spellweaving |  |
+| 1072767 | other | 2 | Spellweaving | yes |
+| 1072768 | other | 2 | Spellweaving | yes |
 | 1072769 | other | 2 | Spellweaving |  |
-| 1072770 | other | 2 | Spellweaving |  |
+| 1072770 | other | 2 | Spellweaving | yes |
 | 1072771 | other | 2 | Spellweaving |  |
-| 1072775 | other | 2 | Spellweaving |  |
-| 1072776 | other | 2 | Spellweaving |  |
-| 1072777 | other | 2 | Spellweaving |  |
+| 1072775 | other | 2 | Spellweaving | yes |
+| 1072776 | other | 2 | Spellweaving | yes |
+| 1072777 | other | 2 | Spellweaving | yes |
 | 1072797 | name | 2 | Spellweaving | yes |
-| 1072847 | other | 2 | CraftItem |  |
+| 1072847 | other | 2 | CraftItem | yes |
 | 1072858 | name | 2 | DefCarpentry, TallElvenBedSouthAddon | yes |
 | 1072859 | name | 2 | DefCarpentry, TallElvenBedEastAddon | yes |
 | 1072860 | name | 2 | DefCarpentry, ElvenBedSouthAddon | yes |
@@ -4779,32 +4779,32 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1073550 | name | 2 | AncientWildStaff, DefCarpentry | yes |
 | 1073551 | name | 2 | DefCarpentry, ThornedWildStaff | yes |
 | 1073552 | name | 2 | DefCarpentry, HardenedWildStaff | yes |
-| 1073746 | other | 2 | Heartwood |  |
+| 1073746 | other | 2 | Heartwood | yes |
 | 1073775 | name, message | 2 | Ilshenar, MLQuest | yes |
 | 1073894 | name | 2 | AquariumMessage, Heartwood | yes |
-| 1073969 | other | 2 | Heartwood |  |
-| 1073971 | other | 2 | Heartwood |  |
-| 1073973 | other | 2 | Heartwood |  |
-| 1074110 | other | 2 | Spellweaving |  |
+| 1073969 | other | 2 | Heartwood | yes |
+| 1073971 | other | 2 | Heartwood | yes |
+| 1073973 | other | 2 | Heartwood | yes |
+| 1074110 | other | 2 | Spellweaving | yes |
 | 1074152 | other | 2 | Spellweaving | yes |
-| 1074158 | other | 2 | Spellweaving |  |
-| 1074184 | other | 2 | Heartwood, Sanctuary |  |
-| 1074201 | other | 2 | Heartwood |  |
+| 1074158 | other | 2 | Spellweaving | yes |
+| 1074184 | other | 2 | Heartwood, Sanctuary | yes |
+| 1074201 | other | 2 | Heartwood | yes |
 | 1074203 | other | 2 | Heartwood, MistakenIdentity |  |
-| 1074207 | other | 2 | Heartwood, Spellweaving |  |
+| 1074207 | other | 2 | Heartwood, Spellweaving | yes |
 | 1074212 | other | 2 | Heartwood | yes |
-| 1074215 | other | 2 | BlightedGrove, Spellweaving |  |
-| 1074220 | other | 2 | Heartwood |  |
-| 1074247 | other, property | 2 | Aquarium |  |
+| 1074215 | other | 2 | BlightedGrove, Spellweaving | yes |
+| 1074220 | other | 2 | Heartwood | yes |
+| 1074247 | other, property | 2 | Aquarium | yes |
 | 1074248 | other, property | 2 | Aquarium | yes |
 | 1074249 | other, property | 2 | Aquarium | yes |
 | 1074250 | other, message | 2 | Aquarium | yes |
 | 1074251 | other, message | 2 | Aquarium | yes |
-| 1074253 | other | 2 | Aquarium |  |
-| 1074254 | other | 2 | Aquarium |  |
+| 1074253 | other | 2 | Aquarium | yes |
+| 1074254 | other | 2 | Aquarium | yes |
 | 1074295 | name | 2 | Spellweaving | yes |
 | 1074362 | other, property | 2 | Aquarium | yes |
-| 1074366 | other | 2 | Aquarium |  |
+| 1074366 | other | 2 | Aquarium | yes |
 | 1074426 | other, property | 2 | Aquarium | yes |
 | 1074430 | other, property | 2 | Aquarium | yes |
 | 1074476 | name | 2 | BoneThrone | yes |
@@ -4812,11 +4812,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1074480 | name | 2 | UnsettlingPortrait | yes |
 | 1074481 | name | 2 | CreepyPortrait | yes |
 | 1074533 | name | 2 | FragmentOfAMap, FragmentOfAMapDelivery | yes |
-| 1074538 | other | 2 | TheAncientWorld |  |
+| 1074538 | other | 2 | TheAncientWorld | yes |
 | 1074542 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper | yes |
-| 1074549 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
-| 1074554 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
-| 1074555 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074549 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper | yes |
+| 1074554 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper | yes |
+| 1074555 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper | yes |
 | 1074556 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
 | 1074825 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
 | 1074827 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
@@ -4825,7 +4825,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1074873 | other | 2 | Spellweaving |  |
 | 1074874 | other | 2 | Spellweaving |  |
 | 1074886 | name | 2 | AcidProofRope, DefCarpentry | yes |
-| 1074975 | other, message | 2 | BaseConfirmGump, RewardGump |  |
+| 1074975 | other, message | 2 | BaseConfirmGump, RewardGump | yes |
 | 1074999 | other, name | 2 | BlightedGrove, SamplesOfCorruptedWater | yes |
 | 1075062 | other | 2 | Board, Log | yes |
 | 1075072 | other | 2 | CharacterCreation |  |
@@ -4864,11 +4864,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1076190 | other | 2 | CharacterStatue, RewardSystem | yes |
 | 1076283 | other, name | 2 | Fountain, HeritageTokenGump | yes |
 | 1076608 | name | 2 | Scarecrow | yes |
-| 1076615 | other | 2 | HeritageTokenGump |  |
-| 1076616 | other | 2 | HeritageTokenGump |  |
-| 1076617 | other | 2 | HeritageTokenGump |  |
+| 1076615 | other | 2 | HeritageTokenGump | yes |
+| 1076616 | other | 2 | HeritageTokenGump | yes |
+| 1076617 | other | 2 | HeritageTokenGump | yes |
 | 1077582 | other, name | 2 | EmberStaff, NewHavenSkillTraining | yes |
-| 1077589 | other | 2 | ValentinesCard |  |
+| 1077589 | other | 2 | ValentinesCard | yes |
 | 1077602 | other, name | 2 | NewHavenSkillTraining, PhilosophersHat | yes |
 | 1077608 | other, name | 2 | NewHavenSkillTraining, RingOfTheSavant | yes |
 | 1077614 | other, name | 2 | GlovesOfSafeguarding, NewHavenSkillTraining | yes |
@@ -4898,8 +4898,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1079994 | other, name | 2 | Chocolatiering, DefCooking | yes |
 | 1079995 | other, name | 2 | Chocolatiering, DefCooking | yes |
 | 1079996 | other, name | 2 | Chocolatiering, DefCooking | yes |
-| 1080107 | other | 2 | MLQuest, MLQuestSystem |  |
-| 1080178 | other, message | 2 | HouseGumpAOS, HouseRegion |  |
+| 1080107 | other | 2 | MLQuest, MLQuestSystem | yes |
+| 1080178 | other, message | 2 | HouseGumpAOS, HouseRegion | yes |
 | 1080366 | other | 2 | RewardSystem | yes |
 | 1080367 | other | 2 | RewardSystem | yes |
 | 1080368 | other | 2 | RewardSystem | yes |
@@ -4926,153 +4926,153 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1080520 | other | 2 | MonsterStatuette, RewardSystem | yes |
 | 1080521 | other | 2 | MonsterStatuette, RewardSystem | yes |
 | 1080523 | other, name | 2 | CommodityDeedBox, RewardSystem | yes |
-| 1080525 | other | 2 | CommodityDeed |  |
+| 1080525 | other | 2 | CommodityDeed | yes |
 | 1080527 | other, name | 2 | Brazier, RewardSystem | yes |
-| 1080536 | other | 2 | PlantType |  |
+| 1080536 | other | 2 | PlantType | yes |
 | 1080549 | other, name | 2 | RewardSystem, WallBanner | yes |
-| 1095161 | other | 2 | IcyPatch |  |
+| 1095161 | other | 2 | IcyPatch | yes |
 | 1095375 | item name | 2 | DecoDragonsBlood, DragonsBlood | yes |
 | 1096662 | name, item name | 2 | DefTailoring, GargishLeatherWingArmor | yes |
 | 1113082 | other, message | 2 | ChampionTitleSystem, PlayerMobile | yes |
 | 1113490 | other, property | 2 | Seed | yes |
-| 1113491 | other, property | 2 | Seed |  |
+| 1113491 | other, property | 2 | Seed | yes |
 | 1113602 | other | 2 | PublicMoongate | yes |
 | 1113603 | other | 2 | PublicMoongate | yes |
-| 1113604 | other | 2 | PublicMoongate |  |
+| 1113604 | other | 2 | PublicMoongate | yes |
 | 1113813 | other, name | 2 | Ethereals, RewardSystem | yes |
-| 1114898 | other | 2 | PlantType |  |
+| 1114898 | other | 2 | PlantType | yes |
 | 1150061 | name | 2 | FireFliesDeed | yes |
 | 1150301 | other | 2 | StValentinesBears | yes |
 | 1150302 | other | 2 | StValentinesBears | yes |
 | 1150303 | other | 2 | StValentinesBears | yes |
 | 1150866 | name | 2 | DefGlassblowing, OilFlask | yes |
 | 1151285 | other | 2 | ForceArrow | yes |
-| 1151286 | other | 2 | ForceArrow |  |
-| 1154111 | other | 2 | PlayerMobile |  |
+| 1151286 | other | 2 | ForceArrow | yes |
+| 1154111 | other | 2 | PlayerMobile | yes |
 | 3006156 | other | 2 | QuestConversationGump, QuestReportBackGump | yes |
-| 500207 | other | 1 | Spellbook |  |
-| 500279 | other | 1 | DefAlchemy |  |
-| 500287 | other | 1 | DefAlchemy |  |
-| 500322 | other | 1 | Anatomy |  |
-| 500324 | other | 1 | Anatomy |  |
+| 500207 | other | 1 | Spellbook | yes |
+| 500279 | other | 1 | DefAlchemy | yes |
+| 500287 | other | 1 | DefAlchemy | yes |
+| 500322 | other | 1 | Anatomy | yes |
+| 500324 | other | 1 | Anatomy | yes |
 | 500326 | other | 1 | Anatomy | yes |
-| 500370 | other | 1 | BallotBox |  |
-| 500418 | other | 1 | Resmelt |  |
-| 500423 | other | 1 | Repair |  |
-| 500442 | other | 1 | Repair |  |
-| 500495 | other | 1 | Lumberjacking |  |
-| 500497 | other | 1 | Lumberjacking |  |
-| 500498 | other | 1 | Lumberjacking |  |
+| 500370 | other | 1 | BallotBox | yes |
+| 500418 | other | 1 | Resmelt | yes |
+| 500423 | other | 1 | Repair | yes |
+| 500442 | other | 1 | Repair | yes |
+| 500495 | other | 1 | Lumberjacking | yes |
+| 500497 | other | 1 | Lumberjacking | yes |
+| 500498 | other | 1 | Lumberjacking | yes |
 | 500499 | other | 1 | Lumberjacking | yes |
-| 500594 | other | 1 | ArcheryButteAddon |  |
-| 500595 | other | 1 | ArcheryButteAddon |  |
-| 500596 | other | 1 | ArcheryButteAddon |  |
-| 500597 | other | 1 | ArcheryButteAddon |  |
-| 500598 | other | 1 | ArcheryButteAddon |  |
-| 500610 | other | 1 | RealEstateBroker |  |
+| 500594 | other | 1 | ArcheryButteAddon | yes |
+| 500595 | other | 1 | ArcheryButteAddon | yes |
+| 500596 | other | 1 | ArcheryButteAddon | yes |
+| 500597 | other | 1 | ArcheryButteAddon | yes |
+| 500598 | other | 1 | ArcheryButteAddon | yes |
+| 500610 | other | 1 | RealEstateBroker | yes |
 | 500651 | other | 1 | MilitiaCanoneer | yes |
 | 500752 | other | 1 | DartBoard | yes |
-| 500753 | other | 1 | DartBoard |  |
+| 500753 | other | 1 | DartBoard | yes |
 | 500754 | other | 1 | DartBoard | yes |
 | 500755 | other | 1 | DartBoard | yes |
 | 500756 | other | 1 | DartBoard | yes |
 | 500757 | other | 1 | DartBoard | yes |
 | 500813 | other | 1 | DetectHidden | yes |
 | 500859 | other | 1 | DyeTub | yes |
-| 500907 | other | 1 | EvalInt |  |
-| 500908 | other | 1 | EvalInt |  |
-| 500909 | other | 1 | EvalInt |  |
-| 500965 | other | 1 | Bandage |  |
+| 500907 | other | 1 | EvalInt | yes |
+| 500908 | other | 1 | EvalInt | yes |
+| 500909 | other | 1 | EvalInt | yes |
+| 500965 | other | 1 | Bandage | yes |
 | 501019 | other | 1 | FurnitureDyeTub | yes |
-| 501021 | other | 1 | FurnitureDyeTub |  |
+| 501021 | other | 1 | FurnitureDyeTub | yes |
 | 501035 | name | 1 | SpellHelper | yes |
 | 501036 | other | 1 | HouseSign | yes |
 | 501165 | other | 1 | RecruitTarget |  |
 | 501479 | other | 1 | TrashBarrel | yes |
 | 501603 | other | 1 | VendorAI | yes |
-| 501629 | other | 1 | DefInscription |  |
-| 501630 | other | 1 | DefInscription |  |
+| 501629 | other | 1 | DefInscription | yes |
+| 501630 | other | 1 | DefInscription | yes |
 | 501643 | other | 1 | HouseRegion | yes |
 | 501644 | other | 1 | HouseRegion | yes |
 | 501662 | other | 1 | Key | yes |
-| 501663 | other | 1 | Key |  |
-| 501665 | other | 1 | Key |  |
-| 501668 | other | 1 | Key |  |
+| 501663 | other | 1 | Key | yes |
+| 501665 | other | 1 | Key | yes |
+| 501668 | other | 1 | Key | yes |
 | 501675 | other | 1 | Key | yes |
 | 501676 | other | 1 | Key | yes |
-| 501678 | other | 1 | Key |  |
+| 501678 | other | 1 | Key | yes |
 | 501688 | other | 1 | Key | yes |
 | 501797 | other | 1 | Mark | yes |
-| 501804 | other | 1 | RecallRune |  |
-| 501828 | other | 1 | TrainingDummies |  |
-| 501933 | other | 1 | NewPlayerTicket |  |
-| 501935 | other | 1 | NewPlayerTicket |  |
-| 501936 | other | 1 | NewPlayerTicket |  |
-| 501937 | other | 1 | NewPlayerTicket |  |
-| 502085 | other | 1 | YoungGumps |  |
-| 502145 | other | 1 | Poisoning |  |
+| 501804 | other | 1 | RecallRune | yes |
+| 501828 | other | 1 | TrainingDummies | yes |
+| 501933 | other | 1 | NewPlayerTicket | yes |
+| 501935 | other | 1 | NewPlayerTicket | yes |
+| 501936 | other | 1 | NewPlayerTicket | yes |
+| 501937 | other | 1 | NewPlayerTicket | yes |
+| 502085 | other | 1 | YoungGumps | yes |
+| 502145 | other | 1 | Poisoning | yes |
 | 502248 | other | 1 | PotionKeg | yes |
 | 502249 | other | 1 | PotionKeg | yes |
-| 502250 | other | 1 | PotionKeg |  |
-| 502251 | other | 1 | PotionKeg |  |
+| 502250 | other | 1 | PotionKeg | yes |
+| 502251 | other | 1 | PotionKeg | yes |
 | 502252 | other | 1 | PotionKeg | yes |
-| 502253 | other | 1 | PotionKeg |  |
-| 502254 | other | 1 | PotionKeg |  |
-| 502255 | other | 1 | PotionKeg |  |
+| 502253 | other | 1 | PotionKeg | yes |
+| 502254 | other | 1 | PotionKeg | yes |
+| 502255 | other | 1 | PotionKeg | yes |
 | 502256 | other | 1 | PotionKeg | yes |
-| 502257 | other | 1 | PotionKeg |  |
+| 502257 | other | 1 | PotionKeg | yes |
 | 502258 | other | 1 | PotionKeg | yes |
-| 502357 | other | 1 | RecallSpellTarget |  |
+| 502357 | other | 1 | RecallSpellTarget | yes |
 | 502361 | name | 1 | SpellHelper | yes |
-| 502376 | other | 1 | FactionGasTrap |  |
-| 502467 | other | 1 | ShepherdsCrook |  |
+| 502376 | other | 1 | FactionGasTrap | yes |
+| 502467 | other | 1 | ShepherdsCrook | yes |
 | 502471 | other | 1 | ShepherdsCrook | yes |
-| 502943 | other | 1 | DefTinkering |  |
-| 502944 | other | 1 | DefTinkering |  |
-| 502945 | other | 1 | DefTinkering |  |
-| 502956 | other | 1 | BaseFactionTrap |  |
-| 502971 | other | 1 | BaseEquipableLight |  |
-| 503040 | other | 1 | Mining |  |
-| 503042 | other | 1 | Mining |  |
-| 503043 | other | 1 | Mining |  |
+| 502943 | other | 1 | DefTinkering | yes |
+| 502944 | other | 1 | DefTinkering | yes |
+| 502945 | other | 1 | DefTinkering | yes |
+| 502956 | other | 1 | BaseFactionTrap | yes |
+| 502971 | other | 1 | BaseEquipableLight | yes |
+| 503040 | other | 1 | Mining | yes |
+| 503042 | other | 1 | Mining | yes |
+| 503043 | other | 1 | Mining | yes |
 | 503057 | name | 1 | Blocker | yes |
-| 503171 | other | 1 | Fishing |  |
-| 503172 | other | 1 | Fishing |  |
+| 503171 | other | 1 | Fishing | yes |
+| 503172 | other | 1 | Fishing | yes |
 | 503174 | other | 1 | Fishing | yes |
-| 503176 | other | 1 | Fishing |  |
-| 1000001 | other | 1 | BaseRunicTool |  |
+| 503176 | other | 1 | Fishing | yes |
+| 1000001 | other | 1 | BaseRunicTool | yes |
 | 1001003 | other | 1 | HelpGump |  |
 | 1001004 | other | 1 | HelpGump |  |
 | 1001009 | other | 1 | HelpGump |  |
 | 1002070 | name | 1 | AOS | yes |
 | 1002078 | name | 1 | AOS | yes |
 | 1002097 | name | 1 | AOS | yes |
-| 1004039 | other | 1 | PlayerMobile |  |
-| 1004040 | other | 1 | PlayerMobile |  |
-| 1004042 | other | 1 | PlayerMobile |  |
-| 1004043 | other | 1 | PlayerMobile |  |
-| 1004044 | other | 1 | PlayerMobile |  |
-| 1005012 | other | 1 | Repair |  |
-| 1005181 | other | 1 | TrueBritannians |  |
-| 1005182 | other | 1 | TrueBritannians |  |
-| 1005183 | other | 1 | TrueBritannians |  |
-| 1005184 | other | 1 | Shadowlords |  |
-| 1005185 | other | 1 | Shadowlords |  |
-| 1005186 | other | 1 | Shadowlords |  |
-| 1005187 | other | 1 | CouncilOfMages |  |
-| 1005188 | other | 1 | CouncilOfMages |  |
-| 1005189 | other | 1 | CouncilOfMages |  |
-| 1005190 | other | 1 | Minax |  |
-| 1005191 | other | 1 | Minax |  |
-| 1005192 | other | 1 | Minax |  |
+| 1004039 | other | 1 | PlayerMobile | yes |
+| 1004040 | other | 1 | PlayerMobile | yes |
+| 1004042 | other | 1 | PlayerMobile | yes |
+| 1004043 | other | 1 | PlayerMobile | yes |
+| 1004044 | other | 1 | PlayerMobile | yes |
+| 1005012 | other | 1 | Repair | yes |
+| 1005181 | other | 1 | TrueBritannians | yes |
+| 1005182 | other | 1 | TrueBritannians | yes |
+| 1005183 | other | 1 | TrueBritannians | yes |
+| 1005184 | other | 1 | Shadowlords | yes |
+| 1005185 | other | 1 | Shadowlords | yes |
+| 1005186 | other | 1 | Shadowlords | yes |
+| 1005187 | other | 1 | CouncilOfMages | yes |
+| 1005188 | other | 1 | CouncilOfMages | yes |
+| 1005189 | other | 1 | CouncilOfMages | yes |
+| 1005190 | other | 1 | Minax | yes |
+| 1005191 | other | 1 | Minax | yes |
+| 1005192 | other | 1 | Minax | yes |
 | 1005305 | other | 1 | VendorAI | yes |
 | 1005449 | other | 1 | Party | yes |
-| 1005450 | other | 1 | Party |  |
-| 1005452 | other | 1 | Party |  |
+| 1005450 | other | 1 | Party | yes |
+| 1005452 | other | 1 | Party | yes |
 | 1005578 | name | 1 | SnowPile | yes |
-| 1005638 | other | 1 | DefTinkering |  |
-| 1005639 | other | 1 | DefTinkering |  |
-| 1005700 | other | 1 | HolidayTreeDeed |  |
+| 1005638 | other | 1 | DefTinkering | yes |
+| 1005639 | other | 1 | DefTinkering | yes |
+| 1005700 | other | 1 | HolidayTreeDeed | yes |
 | 1006009 | other | 1 | RewardSystem | yes |
 | 1006010 | other | 1 | RewardSystem | yes |
 | 1006011 | other | 1 | RewardSystem | yes |
@@ -5110,30 +5110,30 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1006050 | other | 1 | RewardSystem | yes |
 | 1006051 | other | 1 | RewardSystem | yes |
 | 1006052 | other | 1 | RewardSystem | yes |
-| 1007072 | other | 1 | Mining |  |
-| 1007073 | other | 1 | Mining |  |
-| 1007074 | other | 1 | Mining |  |
-| 1007075 | other | 1 | Mining |  |
-| 1007076 | other | 1 | Mining |  |
-| 1007077 | other | 1 | Mining |  |
-| 1007078 | other | 1 | Mining |  |
-| 1007079 | other | 1 | Mining |  |
-| 1007080 | other | 1 | Mining |  |
-| 1007140 | other | 1 | ChaosGuard |  |
-| 1007141 | other | 1 | OrderGuard |  |
-| 1008052 | other | 1 | BaseGuildmaster |  |
-| 1008054 | other | 1 | BaseGuildmaster |  |
+| 1007072 | other | 1 | Mining | yes |
+| 1007073 | other | 1 | Mining | yes |
+| 1007074 | other | 1 | Mining | yes |
+| 1007075 | other | 1 | Mining | yes |
+| 1007076 | other | 1 | Mining | yes |
+| 1007077 | other | 1 | Mining | yes |
+| 1007078 | other | 1 | Mining | yes |
+| 1007079 | other | 1 | Mining | yes |
+| 1007080 | other | 1 | Mining | yes |
+| 1007140 | other | 1 | ChaosGuard | yes |
+| 1007141 | other | 1 | OrderGuard | yes |
+| 1008052 | other | 1 | BaseGuildmaster | yes |
+| 1008054 | other | 1 | BaseGuildmaster | yes |
 | 1008087 | other | 1 | Party | yes |
-| 1008089 | other | 1 | Party |  |
+| 1008089 | other | 1 | Party | yes |
 | 1008094 | other | 1 | Party | yes |
-| 1010027 | other | 1 | ArcheryButteAddon |  |
-| 1010121 | other | 1 | MerchantTitles |  |
-| 1010122 | other | 1 | MerchantTitles |  |
-| 1010123 | other | 1 | MerchantTitles |  |
-| 1010124 | other | 1 | MerchantTitles |  |
-| 1010125 | other | 1 | MerchantTitles |  |
-| 1010355 | other | 1 | BaseFactionTrap |  |
-| 1010356 | other | 1 | BaseFactionTrap |  |
+| 1010027 | other | 1 | ArcheryButteAddon | yes |
+| 1010121 | other | 1 | MerchantTitles | yes |
+| 1010122 | other | 1 | MerchantTitles | yes |
+| 1010123 | other | 1 | MerchantTitles | yes |
+| 1010124 | other | 1 | MerchantTitles | yes |
+| 1010125 | other | 1 | MerchantTitles | yes |
+| 1010355 | other | 1 | BaseFactionTrap | yes |
+| 1010356 | other | 1 | BaseFactionTrap | yes |
 | 1010357 | other | 1 | BaseFactionTrap |  |
 | 1010481 | other | 1 | Mining |  |
 | 1010494 | other | 1 | NewPlayerTicket |  |

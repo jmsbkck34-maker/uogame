@@ -7844,3 +7844,303 @@
 3002039	Greater Heal
 3002040	Lightning
 3002041	Mana Drain
+1053098	You don't have the materials to make that.
+1072271	You're not quite finished. Back to work!
+1044240	You don't have the gems to make that.
+1072270	All right. If you change your mind, come back and see me.
+500315	You need an empty bottle to make a potion.
+1044268	You can't work this strange metal.
+1073921	I'll wait patiently for you to think again.
+1074063	Fine, then. I'll find someone else to run my errands.
+1073580	I hope you'll think again. Until then, farewell.
+1074064	Hurry up! I haven't got all day to wait for what I want!
+1072652	You can't work this strange wood.
+1044043	You failed to make it, and lost some of your materials.
+1044263	You need to be carrying the tool to use it.
+502785	You only just managed to make it. It's below average quality.
+1042081	You don't have enough materials to make that.
+1044155	You make an exceptional piece.
+1044156	You make an exceptional piece and add your maker's mark.
+1044157	You fail to make it, but lose no materials.
+1061856	It has to be in your backpack or locked down to use it.
+1073733	Maybe you'll change your mind and come back one day.
+1074205	Oh great adventurer, would you help a weak soul in need?
+502925	You don't have the materials to make that.
+1044527	You can't work this strange stone.
+1074872	A chance to learn the ways of the arcanist.
+1044267	You need to be near an anvil and a forge to smith.
+1074206	Excuse me, traveller, could you spare me a moment?
+1076620	Tired of that cold stone floor? Just the thing for chilly winter nights.
+1011064	Bald (going bald means losing your hair colour.)
+1044153	You don't have the skills to try making this.
+1070840	You freeze as the creature cackles madly.
+1073978	Please accept my thanks for your help.
+1074876	Knowledge of the legendary minotaur.
+502268	Quickly, I beg you! Unlock my chains! Look closely and you'll see them.
+1073968	Thank you for your help. Now I'll teach you some elven archery.
+1074209	Hey, could you help me out with something?
+1074218	Hey! I want a word with you, now.
+1074962	A step closer to entering the Blighted Grove.
+501627	You don't have the reagents to write this spell.
+502502	It's locked, but as staff you open it anyway.
+1045142	Everything must be made with dull copper ingots.
+1049311	You can't work this strange leather.
+1049348	Everything must be made with spined leather.
+1061136	This kind of repair contract can't fix that.
+1062488	The instrument you're playing isn't in your backpack any more!
+1070981	You've handed in ~1_COUNT~ minor artifacts. Hand in ~2_NUM~ for a reward.
+1074188	Weakling! You're not up to the job I have.
+1074200	Thank goodness you're here, there's no time to lose.
+1074204	Greetings, seeker. I have an urgent matter for you, if you're willing.
+1074210	Hi. Looking for something to do?
+1074222	Could I trouble you for some help?
+1074223	Have you done it yet? Oh, I haven't told you, have I?
+1074365	A new creature hatched in the tank overnight.
+1074577	Food added: ~1_CUR~ Needed: ~2_NEED~
+1074578	Water added: ~1_CUR~ Needed: ~2_NEED~
+1074671	These abominations mustn't be allowed to fester!
+1074672	Don't waste time. Don't let these crystal abominations live.
+1074673	Well done. Enjoy this reward.
+1076624	Decoration for halls, dining rooms and bedrooms. Perfect for showing off your treasures.
+500976	Get closer to the water to fish!
+1005629	You can't go over the stat limit. Lower another stat first.
+1008125	You pull out an item, and a monster with it: ~1_val~
+1008126	Your account isn't old enough to use this. Months until you can:
+1011310	Two-storey wood and plaster house
+1011311	Two-storey stone and plaster house
+1038026	The faction's leadership hasn't changed.
+1038028	The faction has a new commander.
+1038031	Nobody is left standing in the faction commander election.
+1042403	You don't have the mana to write that spell.
+1043248	The pet won't be handed over: it won't obey ~1_NAME~.~3_BLANK~
+1043249	The pet won't take you as its master: it doesn't trust you.~3_BLANK~
+1043250	The pet won't be handed over: it doesn't obey you well enough.~3_BLANK~
+1043251	The pet won't take you as its master: it doesn't trust ~2_NAME~.~3_BLANK~
+1044275	It has to be in your backpack to repair it.
+1044278	That's been repaired so many times it will break if you try again.
+1044367	You don't have enough sulphurous ash to make that.
+1047026	That has to be in your bank box to use it.
+1048146	If you have a tool equipped, use that one.
+1061010	Choose a special material to improve an item with.
+1061137	You fail to repair it, and the repair contract is destroyed.
+1061919	Use seeds on prepared soil!
+1063198	You stand on the strange floor tile, but nothing happens.
+1072306	Wait a moment for it to recharge.
+1074195	You there, in the silly hat! Come here.
+1074197	Excuse me, if you could spare a moment I'd be very grateful.
+1074221	Greetings! I have a small job for you, good traveller.
+1074655	Maybe I thought too highly of you.
+1074875	Another step closer to becoming human.
+1074965	Sure, no problem. I thought you wanted to work this out.
+1080526	That has to be in your bank box, vault or commodity deed box to use it.
+1095162	You lose your footing and land in a heap on the ground.
+500464	Use this on corpses to carve off meat and hide.
+500493	There isn't enough wood here to gather.
+500896	I see you already have an escort.
+500968	You put on the bandages, but they barely help.
+501317	Choose the person to make a friend of your house.
+501328	Choose the person to make a co-owner of your house.
+501886	This house is now public. The owner can place vendors and vendor rental contracts.
+503041	You've moved too far away to keep mining.
+503255	You can bring the creature back.
+1010518	You don't put on enough poison.
+1038324	I charge, per real day:
+1041510	a tattered beginner's treasure map
+1042775	I need a hammer and nails. Never mind what for. Take me to the carpenter or leave me be.
+1042781	I need new clothes for a party. Could you take me to the tailor?
+1042784	I have a debt to pay at the bank. Do you know the way?
+1042787	I need help getting rid of the mongbats in my home. Please take me to the swordsman.
+1042796	I'm starving and need something to eat. Can you take me to the inn?
+1042799	I'd love to swap stories about soil with a farmer, but I can't find one. Can you take me to one?
+1042805	You there. Do you know the way to the archer?
+1042814	Lead the way! I'll pay you when we reach the weapons trainer.
+1044272	You can't melt that down into ingots.
+1044365	You don't have enough mandrake root to make that.
+1047027	The bankers won't fill a commodity deed with that.
+1047031	The commodity has been claimed.
+1049123	piles of folded cloth (~1_PILES~ yards)
+1049124	a pile of folded cloth (~1_PILES~ yards)
+1050008	~1_NUM~ souls turned the key the right way, but the rest have left the circle...
+1052047	Your journey along this virtue is going well.
+1052048	You feel very close to the next step in this virtue.
+1052050	You've reached the highest step in this virtue.
+1053047	You can't empty a bowl with a full pack!
+1053049	This is a decorative plant; it doesn't need watering!
+1053050	You can't gather pollen from a mutated plant!
+1053051	You can't gather pollen from a plant at this stage!
+1053052	You can't gather pollen from a sickly plant!
+1053056	This plant has nothing to gather!
+1054103	The solen have withdrawn their friendship. They'll treat you as an intruder now.
+1060831	a ~1_val~ of ~2_val~ dirt with a ~3_val~ ~4_val~ ~5_val~
+1060832	a ~1_val~ of ~2_val~ dirt with a ~3_val~ bright ~4_val~ ~5_val~
+1061887	a ~1_val~ of ~2_val~ dirt with a ~3_val~ bright ~4_val~ ~5_val~ ~6_val~
+1061888	a ~1_val~ of ~2_val~ dirt with a ~3_val~ ~4_val~ ~5_val~ ~6_val~
+1062001	You can no longer wield your ~1_WEAPON~
+1062003	You can no longer use your ~1_SHIELD~
+1062493	Your vendor has enough money to run and can't take this gold.
+1062674	You've been banned from this shop, so you can't buy here.
+1063174	You must prove your worth as a ninja. Find Daimyo Emino and take the test he offers.
+1063449	taken from ~1_val~ (Paragon)
+1063452	a tattered, cleverly drawn treasure map
+1063453	a cleverly drawn treasure map
+1070805	Gives a bonus to Stealth.
+1070806	Makes you recover faster, more so the higher your Ninjitsu.
+1070810	Makes you move faster and gives a bonus to your chance to hit and your highest hit points.
+1070820	The creature spills a pool of acid slime!
+1070827	The creature's attack leaves you more open to energy attacks!
+1070829	Your energy resistance is back.
+1070831	The freezing wind keeps blowing!
+1070832	An icy wind swirls around you, freezing your lungs with every breath!
+1070834	Your fire resistance is back.
+1070839	The creature strikes with stunning force!
+1070850	The creature's flurry leaves you more open to physical blows!
+1070852	Your physical resistance is back.
+1071091	Earring of Protection (Physical)
+1072301	You there! Want to hear how to earn some easy gold?
+1072687	I quite understand. If you change your mind, I'll be here.
+1072764	We must see to our people's defence! Bring boards for new arrows.
+1072767	*nods* Not everyone has the temperament for the way of the arcanist.
+1072768	Your unwillingness puts your progress along the path at risk.
+1072770	Don't falter now. You've started to show promise.
+1072775	I don't care where you get the cotton, only that you bring it.
+1072776	It's simple: 250 boards.
+1072777	Where are the things you were asked to bring for the feast?
+1072847	You have to learn that recipe from a scroll.
+1073746	The unholy brutes, the golems, must be destroyed!
+1073969	Thank you for your help. Now I'll show you some elven carpentry.
+1073971	Thank you for your help. Here's something for you to enjoy.
+1073973	I'm grateful for your help. Now see what elven hands can make.
+1074110	Well, where are the cotton bales?
+1074158	Ah good, you're back. We're looking forward to the feast.
+1074184	Come here, I have work for you.
+1074201	Don't waste a minute! There's work to do.
+1074207	Good day, friend! Let me offer you a fabulous opportunity! Thrills and adventure await!
+1074215	Don't try my patience, you snivelling worm!
+1074220	May I call you friend? I have a favour to ask.
+1074247	Live creatures: ~1_NUM~ / ~2_MAX~
+1074253	Food added: ~1_CUR~ Feed: ~2_NEED~ Improve: ~3_GROW~
+1074254	Water added: ~1_CUR~ Keep up: ~2_NEED~ Improve: ~3_GROW~
+1074366	A sad accident has left a creature floating upside down. It's starting to smell.
+1074538	I'm disappointed, but I respect your choice.
+1074549	Yes? What do you want? I'm very busy.
+1074554	Oh, come now, don't be afraid. The magic won't hurt you.
+1074555	I can't get you past the bull-men's defences without the gaman horns.
+1074975	Are you sure you want this?
+1076615	The perfect centrepiece for any garden.
+1076616	From the famous orchards of the north-west.
+1076617	From the warmer lands to the south.
+1077589	To my one true love, ~1_target_player~. Signed: ~2_player~
+1080107	Sorry, I have nothing for you right now.
+1080178	Wait an hour between tearing down houses.
+1080525	Secure the commodity deed box before using it.
+1080536	a ~1_val~ of ~2_val~ dirt with a ~3_val~ cocoa tree seed
+1095161	You keep your balance with ease.
+1113491	~1_amount~ bright ~2_val~ seeds
+1113604	<BASEFONT COLOR=#2DDC1B>Ter Mur & Eodon</BASEFONT>
+1114898	a ~1_val~ of ~2_val~ dirt with ~3_val~ ~4_val~ sugar canes
+1151286	Your defence chance has dropped by ~1_VAL~%.
+1154111	~1_NAME~ isn't accepting trades.
+500207	The spellbook has to be in your backpack (not in a container inside it) to open.
+500279	You pour the potion into a bottle...
+500287	You don't manage to make a useful potion.
+500322	They look fine to me, though they may have some news...
+500324	You already know yourself well enough.
+500370	Type a line for your ballot and press ENTER. Press ESC after the last line.
+500418	This is made of bought material, probably from a shop, and won't give much metal.
+500423	That's already fully repaired.
+500442	You make it and put it in your backpack.
+500495	You chop at the tree for a while, but get no usable wood.
+500497	There's no room in your backpack for wood!
+500498	You put some logs in your backpack.
+500594	You don't have any arrows to practise with.
+500595	You don't have any crossbow bolts to practise with.
+500596	You'd do better standing in front of the target.
+500597	You aren't lined up with the target well enough to aim.
+500598	You're too far from the target to aim well.
+500610	Just hand me the deed if you want to sell it.
+500753	Just missed the centre! 20 points.
+500907	They look smart enough to remember the news. Ask them about it.
+500908	Smarter than a rock, but dumber than a plank.
+500909	They could probably work out what you owe them.
+500965	You can bring them back to life.
+501021	That isn't furniture.
+501629	You write the spell and put the scroll in your backpack.
+501630	You fail to write the spell, and the scroll is ruined.
+501663	This is a blank key. Which key do you want to copy?
+501665	Describe this key:
+501668	This key doesn't seem to unlock that.
+501678	The key broke in the attempt.
+501804	Describe this marked item:
+501828	Practising on a dummy won't improve your skill with this weapon any further.
+501933	A voucher for a free new hairstyle is in your backpack.
+501935	A wand of fireworks is in your backpack.
+501936	A spyglass is in your backpack.
+501937	The dyes and dye tub are in your backpack.
+502085	You've chosen to give up your new player status.
+502145	You can't poison that! Only blades, piercing weapons, food or drink can be poisoned.
+502250	The keg is about a quarter full.
+502251	The keg is about a third full.
+502253	The keg is more than half full.
+502254	The keg is about half full.
+502255	The keg is about three quarters full.
+502257	The keg is filled almost to the top.
+502357	I can't recall from that.
+502376	Your deft touch lets the poison drain harmlessly away.
+502467	That animal already looks tame.
+502943	You can only trap something unlocked.
+502944	You can't trap this: it's locked down.
+502945	Only one trap at a time can go on something.
+502956	You can't put a trap on that.
+502971	You hold the torch in your left hand.
+503040	There's no metal to mine here.
+503042	Someone has beaten you to the metal.
+503043	You loosen some rocks but find no usable ore.
+503171	You fish for a while but catch nothing.
+503172	The fish don't seem to be biting here.
+503176	There's no room in your backpack for a fish.
+1000001	<BASEFONT COLOR=#DFDFC0>BACK
+1004039	They couldn't carry this if the trade went through.
+1004040	You couldn't hold this if the trade fell through.
+1004042	While a trade is open, you can only equip what you're already carrying.
+1004043	You can't trade things stolen recently.
+1004044	You can't trade trapped items.
+1005012	You can't repair something with acid on it.
+1005181	Followers of Lord British will now be left alone.
+1005182	Followers of Lord British will now be warned of their coming doom.
+1005183	Followers of Lord British will now be attacked on sight.
+1005184	Minions of the Shadowlords will now be left alone.
+1005185	Minions of the Shadowlords will now be warned of their coming deaths.
+1005186	Minions of the Shadowlords will now be attacked at will.
+1005187	Members of the Council of Mages will now be left alone.
+1005188	Members of the Council of Mages will now be warned to leave.
+1005189	Members of the Council of Mages will now be beaten with a stick.
+1005190	Followers of Minax will now be left alone.
+1005191	Followers of Minax will now be told to go away.
+1005192	Followers of Minax will now be hung up by their toes.
+1005450	The last member has left the party...
+1005452	A player has been removed from your party.
+1005638	You can only trap chests that lock.
+1005639	The trap won't work until you lock the chest.
+1005700	You'll have to wait until next December to put your tree up again.
+1007072	You dig some iron ore and put it in your backpack.
+1007073	You dig some dull copper ore and put it in your backpack.
+1007074	You dig some shadow iron ore and put it in your backpack.
+1007075	You dig some copper ore and put it in your backpack.
+1007076	You dig some bronze ore and put it in your backpack.
+1007077	You dig some golden ore and put it in your backpack.
+1007078	You dig some agapite ore and put it in your backpack.
+1007079	You dig some verite ore and put it in your backpack.
+1007080	You dig some valorite ore and put it in your backpack.
+1007140	Join a guild of chaos if that appeals to you.
+1007141	Join a guild of order if that appeals to you.
+1008052	Joining the guild costs this much gold:
+1008054	Welcome to the guild! You'll find fellow members give you better prices in their shops.
+1008089	: You've been invited to the party. Type /accept to join or /decline to say no.
+1010027	~1_name~ splits ~2_name~'s arrow in the bullseye!
+1010121	Your faction title is now scribe.
+1010122	Your faction title is now carpenter.
+1010123	Your faction title is now tinker.
+1010124	Your faction title is now blacksmith.
+1010125	Your faction title is now bowyer.
+1010355	This trap can only be set in your stronghold.
+1010356	This trap can only be set in a faction town.
