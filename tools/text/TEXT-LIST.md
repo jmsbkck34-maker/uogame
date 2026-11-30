@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**485 of 9770 lines in our own words.**
+**735 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,260 +497,260 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 0 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 250 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
-| 1060658 | property, name | 15 | ChampionSpawn, LargeBOD, SmallBOD |  |
-| 1050043 | property, other | 14 | BaseArmor, BaseClothing, DragonBardingDeed |  |
-| 1060584 | property | 13 | BaseHarvestTool, BasePigmentsOfTokuno, FactionTrapRemovalKit |  |
-| 1061837 | property, other | 10 | Cloaks, LeafGloves, LeatherGloves |  |
-| 1073634 | property, message | 9 | AquariumGump, AquariumMessage, CaptainBlackheartsFishingPole |  |
-| 1041645 | property, other | 8 | Candelabra, Hats, LockableContainer |  |
-| 1060636 | property, other | 8 | BOBFilterGump, BOBGump, BaseClothing |  |
-| 1060741 | property, other | 7 | BagOfSending, CommunicationCrystals, HornOfRetreat |  |
-| 1060742 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals |  |
-| 1060743 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals |  |
-| 1041350 | property, other | 6 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 1050039 | property, name | 6 | BaseSpawner, Ingots, Ore |  |
-| 1053099 | property, name | 6 | BaseArmor, BaseClothing, BaseSpawner |  |
-| 1060802 | property, name | 6 | Guildstone |  |
-| 1061078 | property | 6 | BaseArmor, BaseClothing, BaseDecorationArtifact |  |
-| 1076217 | property | 6 | FurnitureDyeTub, RewardBlackDyeTub, SpecialDyeTub |  |
-| 1076218 | property | 6 | Banner, FlamingHead, LeatherDyeTub |  |
-| 1076221 | property | 6 | BloodyPentagram, MetallicLeatherDyeTub, StatuetteDyeTub |  |
-| 1060659 | property | 5 | BaseBook, ChampionSpawn, Teleporter |  |
-| 1062412 | property | 5 | Fukiya, FukiyaDarts, LeatherNinjaBelt |  |
-| 1076220 | property | 5 | DecorativeShield, HangingSkeleton, RunebookDyeTub |  |
-| 1060639 | property | 4 | BaseArmor, BaseClothing, BaseJewel |  |
-| 1060660 | property, name | 4 | BaseBook, ChampionSpawn, Teleporter |  |
-| 1063341 | property, other | 4 | BaseQuiver, PlantType, Runebook |  |
-| 1075085 | property | 4 | BaseQuiver, MelisandesFermentedWine, MelisandesHairDye |  |
-| 1076222 | property | 4 | Brazier, CharacterStatue, CharacterStatueMaker |  |
-| 1027154 | property, item name | 3 | BaseIngot, Ingots |  |
-| 1060435 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 1060485 | property | 3 | AOS, ArcaneFocus, BaseQuiver |  |
-| 1060656 | property | 3 | BaseSpawner, LargeBOD, SmallBOD |  |
-| 1060662 | property | 3 | Teleporter |  |
-| 1070857 | property, name | 3 | BigFish, TaxidermyKit |  |
-| 1070858 | property | 3 | BigFish, TaxidermyKit |  |
-| 1072269 | property | 3 | BaseCreature, QuestGiverItem |  |
-| 1075086 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 1076223 | property | 3 | Cannon, TreeStump |  |
-| 1111709 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 500110 | message | 2 | StaminaSystem |  |
-| 500111 | message | 2 | PlayerMobile, Spell |  |
-| 500131 | message | 2 | ArcherGuard, WarriorGuard |  |
-| 500169 | message | 2 | Container, Runebook |  |
-| 500179 | message | 2 | AddToSpellbookEntry, Spellbook |  |
-| 500206 | message | 2 | BaseMount, CompanionRide |  |
-| 500214 | message | 2 | BaseWeapon, FishingPole |  |
-| 500237 | message | 2 | SpellTarget, Stealing |  |
-| 500329 | message | 2 | AnimalLore |  |
-| 500331 | message | 2 | AnimalLore |  |
-| 500365 | message, other | 2 | PlagueBeastInnard, PlagueBeastLord |  |
-| 500373 | message | 2 | BallotBox |  |
-| 500374 | message | 2 | BallotBox |  |
-| 500376 | message | 2 | BallotBox |  |
-| 500378 | message | 2 | Banker, OpenBankEntry |  |
-| 500384 | message | 2 | Banker |  |
-| 500399 | message | 2 | Begging |  |
-| 500407 | message | 2 | Begging |  |
-| 500471 | message | 2 | BaseCreature |  |
-| 500487 | message | 2 | Lumberjacking |  |
-| 500489 | message | 2 | Lumberjacking, StoneAnkh |  |
-| 500509 | message | 2 | ClothingBlessDeed |  |
-| 500593 | message | 2 | ArcheryButteAddon |  |
-| 500607 | message | 2 | RealEstateBroker |  |
-| 500654 | message | 2 | BaseGuard |  |
-| 500661 | message | 2 | BaseGuard |  |
-| 500672 | message | 2 | CommunicationCrystals |  |
-| 500673 | message | 2 | CommunicationCrystals |  |
-| 500681 | message | 2 | CommunicationCrystals |  |
-| 500686 | message | 2 | T2ACooking |  |
-| 500720 | message | 2 | BaseTalisman, CharacterStatue |  |
-| 500849 | message | 2 | Beverage, Blackheart |  |
-| 500850 | message | 2 | Beverage |  |
-| 500861 | message | 2 | DyeTub |  |
-| 500946 | message | 2 | GuardedRegion, SpellHelper |  |
-| 500948 | message | 2 | Bandage |  |
-| 500955 | message | 2 | Bandage, CloseWounds |  |
-| 500969 | message, other | 2 | Bandage |  |
-| 500970 | message | 2 | Bandage |  |
-| 500971 | message | 2 | Fishing |  |
-| 500997 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon |  |
-| 500998 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon |  |
-| 501001 | message | 2 | ForensicEval |  |
-| 501003 | message | 2 | ForensicEval |  |
-| 501046 | message | 2 | BaseGuildmaster |  |
-| 501047 | message | 2 | BaseGuildmaster |  |
-| 501048 | message | 2 | BaseGuildmaster |  |
-| 501078 | message | 2 | ConsecrateWeapon, CurseWeapon |  |
-| 501137 | message | 2 | GuildDeed |  |
-| 501223 | message | 2 | Healer, WanderingHealer |  |
-| 501224 | message | 2 | Healer, WanderingHealer |  |
-| 501302 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 501307 | message | 2 | HouseGump |  |
-| 501309 | message, other | 2 | HouseGump, HouseGumpAOS |  |
-| 501326 | message | 2 | HouseGump, HouseRegion |  |
-| 501332 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 501333 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 501348 | message | 2 | BaseHouse |  |
-| 501352 | message | 2 | BaseHouse |  |
-| 501354 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
-| 501355 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
-| 501356 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
-| 501362 | message | 2 | BaseHouse |  |
-| 501367 | message | 2 | BaseHouse |  |
-| 501369 | message | 2 | BaseHouse |  |
-| 501371 | message | 2 | BaseHouse |  |
-| 501424 | message | 2 | BaseBoat |  |
-| 501589 | message | 2 | Provocation |  |
-| 501612 | message | 2 | Inscribe |  |
-| 501677 | message, other | 2 | Key |  |
-| 501699 | message | 2 | TribalPaint |  |
-| 501762 | message | 2 | MagicLock |  |
-| 501802 | message, name | 2 | GreenAcresRegion, SpellHelper |  |
-| 501815 | message | 2 | PickpocketDips, TrainingDummies |  |
-| 501816 | message | 2 | PickpocketDips, TrainingDummies |  |
-| 501829 | message | 2 | PickpocketDips, TrainingDummies |  |
-| 501864 | message | 2 | Mining |  |
-| 501865 | message | 2 | Mining |  |
-| 501888 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 501976 | message | 2 | Ore |  |
-| 501987 | message | 2 | Ore |  |
-| 502006 | property, other | 2 | BaseCreature |  |
-| 502039 | message | 2 | PetOrders |  |
-| 502040 | message | 2 | PetOrders |  |
-| 502041 | message | 2 | PetOrders |  |
-| 502094 | message | 2 | HouseRegion |  |
-| 502109 | message | 2 | BaseHouse, HouseRegion |  |
-| 502115 | message | 2 | FlamingHead |  |
-| 502167 | message | 2 | Polymorph |  |
-| 502232 | message | 2 | PotionKeg |  |
-| 502237 | message | 2 | PotionKeg |  |
-| 502238 | message | 2 | PotionKeg |  |
-| 502345 | message | 2 | SpellScroll, Spellbook |  |
-| 502368 | message | 2 | RemoveTrap |  |
-| 502372 | message | 2 | RemoveTrap |  |
-| 502443 | message | 2 | SpiritSpeak |  |
-| 502472 | message | 2 | ShepherdsCrook |  |
-| 502488 | message | 2 | BaseBoatDeed, BaseDockedBoat |  |
-| 502493 | message | 2 | BaseBoat |  |
-| 502494 | message | 2 | BaseBoat |  |
-| 502495 | message | 2 | BaseBoat |  |
-| 502496 | message | 2 | BaseBoat |  |
-| 502497 | message | 2 | BaseBoat |  |
-| 502513 | message | 2 | BaseBoat |  |
-| 502514 | message | 2 | BaseBoat |  |
-| 502526 | message | 2 | BaseBoat |  |
-| 502534 | message | 2 | BaseBoat |  |
-| 502632 | message | 2 | AnimalForm, Spell |  |
-| 502643 | message | 2 | Spell |  |
-| 502671 | message | 2 | AnimalTrainer |  |
-| 502672 | message | 2 | AnimalTrainer |  |
-| 502695 | property | 2 | MonsterStatuette, WindChimes |  |
-| 502696 | property | 2 | MonsterStatuette, WindChimes |  |
-| 502703 | message | 2 | Stealing |  |
-| 502801 | message | 2 | AnimalTaming |  |
-| 502804 | message | 2 | AnimalTaming |  |
-| 502816 | message | 2 | RemoveTrap, TasteID |  |
-| 502825 | message | 2 | GreenThorns, PlantBowl |  |
-| 502829 | message | 2 | ShadowJump, Teleport |  |
-| 502978 | message | 2 | PlayerBarkeeper, TownCrier |  |
-| 502980 | message | 2 | TownCrier |  |
-| 503016 | message | 2 | TreasureMap |  |
-| 503028 | message | 2 | TreasureMap |  |
-| 503033 | message | 2 | Mining, TreasureMap |  |
-| 503101 | message | 2 | Unlock |  |
-| 503205 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
-| 503207 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
-| 503209 | message | 2 | PlayerVendor |  |
-| 503210 | message | 2 | PlayerVendor |  |
-| 503216 | message | 2 | PlayerVendor, PlayerVendorGumps |  |
-| 503246 | message | 2 | PlayerVendorDeed |  |
-| 503248 | message | 2 | BarkeepContract, PlayerVendorDeed |  |
-| 503256 | message | 2 | Bandage, PetResurrectGump |  |
-| 503301 | message | 2 | GuildRosterGump |  |
-| 1001018 | message | 2 | Honor, Snooping |  |
-| 1004002 | message | 2 | Fists |  |
-| 1004008 | message | 2 | Fists |  |
-| 1004013 | message | 2 | Fists, ForceOfNature |  |
-| 1005035 | message | 2 | Corpse |  |
-| 1005049 | message | 2 | Dispel, DispelField |  |
-| 1005051 | message | 2 | Faction, FactionStone |  |
-| 1005052 | message | 2 | Faction |  |
-| 1005245 | message | 2 | TownStoneGump |  |
-| 1005330 | message | 2 | BaseHouse |  |
-| 1005401 | message | 2 | Moonstone |  |
-| 1005422 | message | 2 | OilCloth |  |
-| 1005439 | message | 2 | AddPartyTarget, AddToParty |  |
-| 1005440 | message | 2 | AddPartyTarget, AddToParty |  |
-| 1005441 | message | 2 | AddPartyTarget, AddToParty |  |
-| 1005446 | message | 2 | RemoveFromParty, RemovePartyTarget |  |
-| 1005526 | message | 2 | BaseHouse |  |
-| 1005569 | message | 2 | Recall, SacredJourney |  |
-| 1005575 | message | 2 | PileOfGlacialSnow, SnowPile |  |
-| 1005577 | message | 2 | SnowTarget |  |
-| 1005584 | message | 2 | Stealing |  |
-| 1005615 | message | 2 | AnimalTaming |  |
-| 1005643 | message | 2 | PlayerBarkeeper, TownCrier |  |
-| 1005653 | message | 2 | BaseEscortable, BaseHire |  |
-| 1008078 | message | 2 | Bandage, BaseCreature |  |
-| 1010045 | message | 2 | CommunicationCrystals |  |
-| 1010049 | message | 2 | Corpse |  |
-| 1010085 | message | 2 | EnchantedPaints |  |
-| 1010097 | message | 2 | PileOfGlacialSnow, SnowPile |  |
-| 1010258 | message | 2 | Faction, Stealing |  |
-| 1010259 | message | 2 | Faction, Stealing |  |
-| 1010270 | message | 2 | Keywords, TownStoneGump |  |
-| 1010305 | message | 2 | FinanceGump, SheriffGump |  |
-| 1010306 | message | 2 | FinanceGump, SheriffGump |  |
-| 1010334 | message | 2 | TownStoneGump |  |
-| 1010335 | message | 2 | TownStoneGump |  |
-| 1010337 | message | 2 | TownStoneGump |  |
-| 1010338 | message | 2 | TownStoneGump |  |
-| 1010424 | message | 2 | BaseHouse |  |
-| 1010442 | message | 2 | SacrificialAltar, TrashBarrel |  |
-| 1010445 | message | 2 | Incognito |  |
-| 1010449 | message | 2 | Aquarium, FishBowl |  |
-| 1010465 | message | 2 | DisguiseKit, TribalPaint |  |
-| 1010479 | message | 2 | TreasureMap |  |
-| 1010521 | message | 2 | Polymorph |  |
-| 1010570 | message | 2 | BaseBoat |  |
-| 1010577 | message | 2 | Cotton, Flax |  |
-| 1010639 | message | 2 | CustomHairstylist, PlayerVendorGumps |  |
-| 1011046 | message | 2 | BOBFilterGump, DisguiseKit |  |
-| 1011100 | message | 2 | GuildAcceptWarGump, GuildWarAdminGump |  |
-| 1011101 | message | 2 | GuildRejectWarGump, GuildWarAdminGump |  |
-| 1011102 | message | 2 | GuildRescindDeclarationGump, GuildWarAdminGump |  |
-| 1011118 | message | 2 | GrantGuildTitleGump, GuildmasterGump |  |
-| 1011142 | message, other | 2 | GuildChangeTypeGump |  |
-| 1011233 | message | 2 | HouseGump, QuestItemInfo |  |
-| 1011241 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 1011242 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 1011243 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011244 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011245 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011250 | message | 2 | HouseGump |  |
-| 1011260 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011261 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011266 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011267 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011268 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1011277 | message | 2 | HouseGump |  |
-| 1011356 | message | 2 | PlayerVendorGumps |  |
-| 1011429 | message | 2 | FactionStoneGump, JoinStoneGump |  |
-| 1011430 | message | 2 | FactionStoneGump |  |
-| 1011444 | message | 2 | FactionStoneGump |  |
-| 1011461 | message | 2 | FactionStoneGump |  |
-| 1011467 | message | 2 | FactionStoneGump |  |
-| 1011494 | message | 2 | SheriffGump |  |
-| 1011495 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011514 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011515 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011516 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011517 | message | 2 | FinanceGump, SheriffGump |  |
+| 1060658 | property, name | 15 | ChampionSpawn, LargeBOD, SmallBOD | yes |
+| 1050043 | property, other | 14 | BaseArmor, BaseClothing, DragonBardingDeed | yes |
+| 1060584 | property | 13 | BaseHarvestTool, BasePigmentsOfTokuno, FactionTrapRemovalKit | yes |
+| 1061837 | property, other | 10 | Cloaks, LeafGloves, LeatherGloves | yes |
+| 1073634 | property, message | 9 | AquariumGump, AquariumMessage, CaptainBlackheartsFishingPole | yes |
+| 1041645 | property, other | 8 | Candelabra, Hats, LockableContainer | yes |
+| 1060636 | property, other | 8 | BOBFilterGump, BOBGump, BaseClothing | yes |
+| 1060741 | property, other | 7 | BagOfSending, CommunicationCrystals, HornOfRetreat | yes |
+| 1060742 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals | yes |
+| 1060743 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals | yes |
+| 1041350 | property, other | 6 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 1050039 | property, name | 6 | BaseSpawner, Ingots, Ore | yes |
+| 1053099 | property, name | 6 | BaseArmor, BaseClothing, BaseSpawner | yes |
+| 1060802 | property, name | 6 | Guildstone | yes |
+| 1061078 | property | 6 | BaseArmor, BaseClothing, BaseDecorationArtifact | yes |
+| 1076217 | property | 6 | FurnitureDyeTub, RewardBlackDyeTub, SpecialDyeTub | yes |
+| 1076218 | property | 6 | Banner, FlamingHead, LeatherDyeTub | yes |
+| 1076221 | property | 6 | BloodyPentagram, MetallicLeatherDyeTub, StatuetteDyeTub | yes |
+| 1060659 | property | 5 | BaseBook, ChampionSpawn, Teleporter | yes |
+| 1062412 | property | 5 | Fukiya, FukiyaDarts, LeatherNinjaBelt | yes |
+| 1076220 | property | 5 | DecorativeShield, HangingSkeleton, RunebookDyeTub | yes |
+| 1060639 | property | 4 | BaseArmor, BaseClothing, BaseJewel | yes |
+| 1060660 | property, name | 4 | BaseBook, ChampionSpawn, Teleporter | yes |
+| 1063341 | property, other | 4 | BaseQuiver, PlantType, Runebook | yes |
+| 1075085 | property | 4 | BaseQuiver, MelisandesFermentedWine, MelisandesHairDye | yes |
+| 1076222 | property | 4 | Brazier, CharacterStatue, CharacterStatueMaker | yes |
+| 1027154 | property, item name | 3 | BaseIngot, Ingots | yes |
+| 1060435 | property | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 1060485 | property | 3 | AOS, ArcaneFocus, BaseQuiver | yes |
+| 1060656 | property | 3 | BaseSpawner, LargeBOD, SmallBOD | yes |
+| 1060662 | property | 3 | Teleporter | yes |
+| 1070857 | property, name | 3 | BigFish, TaxidermyKit | yes |
+| 1070858 | property | 3 | BigFish, TaxidermyKit | yes |
+| 1072269 | property | 3 | BaseCreature, QuestGiverItem | yes |
+| 1075086 | property | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 1076223 | property | 3 | Cannon, TreeStump | yes |
+| 1111709 | property | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 500110 | message | 2 | StaminaSystem | yes |
+| 500111 | message | 2 | PlayerMobile, Spell | yes |
+| 500131 | message | 2 | ArcherGuard, WarriorGuard | yes |
+| 500169 | message | 2 | Container, Runebook | yes |
+| 500179 | message | 2 | AddToSpellbookEntry, Spellbook | yes |
+| 500206 | message | 2 | BaseMount, CompanionRide | yes |
+| 500214 | message | 2 | BaseWeapon, FishingPole | yes |
+| 500237 | message | 2 | SpellTarget, Stealing | yes |
+| 500329 | message | 2 | AnimalLore | yes |
+| 500331 | message | 2 | AnimalLore | yes |
+| 500365 | message, other | 2 | PlagueBeastInnard, PlagueBeastLord | yes |
+| 500373 | message | 2 | BallotBox | yes |
+| 500374 | message | 2 | BallotBox | yes |
+| 500376 | message | 2 | BallotBox | yes |
+| 500378 | message | 2 | Banker, OpenBankEntry | yes |
+| 500384 | message | 2 | Banker | yes |
+| 500399 | message | 2 | Begging | yes |
+| 500407 | message | 2 | Begging | yes |
+| 500471 | message | 2 | BaseCreature | yes |
+| 500487 | message | 2 | Lumberjacking | yes |
+| 500489 | message | 2 | Lumberjacking, StoneAnkh | yes |
+| 500509 | message | 2 | ClothingBlessDeed | yes |
+| 500593 | message | 2 | ArcheryButteAddon | yes |
+| 500607 | message | 2 | RealEstateBroker | yes |
+| 500654 | message | 2 | BaseGuard | yes |
+| 500661 | message | 2 | BaseGuard | yes |
+| 500672 | message | 2 | CommunicationCrystals | yes |
+| 500673 | message | 2 | CommunicationCrystals | yes |
+| 500681 | message | 2 | CommunicationCrystals | yes |
+| 500686 | message | 2 | T2ACooking | yes |
+| 500720 | message | 2 | BaseTalisman, CharacterStatue | yes |
+| 500849 | message | 2 | Beverage, Blackheart | yes |
+| 500850 | message | 2 | Beverage | yes |
+| 500861 | message | 2 | DyeTub | yes |
+| 500946 | message | 2 | GuardedRegion, SpellHelper | yes |
+| 500948 | message | 2 | Bandage | yes |
+| 500955 | message | 2 | Bandage, CloseWounds | yes |
+| 500969 | message, other | 2 | Bandage | yes |
+| 500970 | message | 2 | Bandage | yes |
+| 500971 | message | 2 | Fishing | yes |
+| 500997 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon | yes |
+| 500998 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon | yes |
+| 501001 | message | 2 | ForensicEval | yes |
+| 501003 | message | 2 | ForensicEval | yes |
+| 501046 | message | 2 | BaseGuildmaster | yes |
+| 501047 | message | 2 | BaseGuildmaster | yes |
+| 501048 | message | 2 | BaseGuildmaster | yes |
+| 501078 | message | 2 | ConsecrateWeapon, CurseWeapon | yes |
+| 501137 | message | 2 | GuildDeed | yes |
+| 501223 | message | 2 | Healer, WanderingHealer | yes |
+| 501224 | message | 2 | Healer, WanderingHealer | yes |
+| 501302 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 501307 | message | 2 | HouseGump | yes |
+| 501309 | message, other | 2 | HouseGump, HouseGumpAOS | yes |
+| 501326 | message | 2 | HouseGump, HouseRegion | yes |
+| 501332 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 501333 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 501348 | message | 2 | BaseHouse | yes |
+| 501352 | message | 2 | BaseHouse | yes |
+| 501354 | message | 2 | BaseHouse, PlayerBulletinBoards | yes |
+| 501355 | message | 2 | BaseHouse, PlayerBulletinBoards | yes |
+| 501356 | message | 2 | BaseHouse, PlayerBulletinBoards | yes |
+| 501362 | message | 2 | BaseHouse | yes |
+| 501367 | message | 2 | BaseHouse | yes |
+| 501369 | message | 2 | BaseHouse | yes |
+| 501371 | message | 2 | BaseHouse | yes |
+| 501424 | message | 2 | BaseBoat | yes |
+| 501589 | message | 2 | Provocation | yes |
+| 501612 | message | 2 | Inscribe | yes |
+| 501677 | message, other | 2 | Key | yes |
+| 501699 | message | 2 | TribalPaint | yes |
+| 501762 | message | 2 | MagicLock | yes |
+| 501802 | message, name | 2 | GreenAcresRegion, SpellHelper | yes |
+| 501815 | message | 2 | PickpocketDips, TrainingDummies | yes |
+| 501816 | message | 2 | PickpocketDips, TrainingDummies | yes |
+| 501829 | message | 2 | PickpocketDips, TrainingDummies | yes |
+| 501864 | message | 2 | Mining | yes |
+| 501865 | message | 2 | Mining | yes |
+| 501888 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 501976 | message | 2 | Ore | yes |
+| 501987 | message | 2 | Ore | yes |
+| 502006 | property, other | 2 | BaseCreature | yes |
+| 502039 | message | 2 | PetOrders | yes |
+| 502040 | message | 2 | PetOrders | yes |
+| 502041 | message | 2 | PetOrders | yes |
+| 502094 | message | 2 | HouseRegion | yes |
+| 502109 | message | 2 | BaseHouse, HouseRegion | yes |
+| 502115 | message | 2 | FlamingHead | yes |
+| 502167 | message | 2 | Polymorph | yes |
+| 502232 | message | 2 | PotionKeg | yes |
+| 502237 | message | 2 | PotionKeg | yes |
+| 502238 | message | 2 | PotionKeg | yes |
+| 502345 | message | 2 | SpellScroll, Spellbook | yes |
+| 502368 | message | 2 | RemoveTrap | yes |
+| 502372 | message | 2 | RemoveTrap | yes |
+| 502443 | message | 2 | SpiritSpeak | yes |
+| 502472 | message | 2 | ShepherdsCrook | yes |
+| 502488 | message | 2 | BaseBoatDeed, BaseDockedBoat | yes |
+| 502493 | message | 2 | BaseBoat | yes |
+| 502494 | message | 2 | BaseBoat | yes |
+| 502495 | message | 2 | BaseBoat | yes |
+| 502496 | message | 2 | BaseBoat | yes |
+| 502497 | message | 2 | BaseBoat | yes |
+| 502513 | message | 2 | BaseBoat | yes |
+| 502514 | message | 2 | BaseBoat | yes |
+| 502526 | message | 2 | BaseBoat | yes |
+| 502534 | message | 2 | BaseBoat | yes |
+| 502632 | message | 2 | AnimalForm, Spell | yes |
+| 502643 | message | 2 | Spell | yes |
+| 502671 | message | 2 | AnimalTrainer | yes |
+| 502672 | message | 2 | AnimalTrainer | yes |
+| 502695 | property | 2 | MonsterStatuette, WindChimes | yes |
+| 502696 | property | 2 | MonsterStatuette, WindChimes | yes |
+| 502703 | message | 2 | Stealing | yes |
+| 502801 | message | 2 | AnimalTaming | yes |
+| 502804 | message | 2 | AnimalTaming | yes |
+| 502816 | message | 2 | RemoveTrap, TasteID | yes |
+| 502825 | message | 2 | GreenThorns, PlantBowl | yes |
+| 502829 | message | 2 | ShadowJump, Teleport | yes |
+| 502978 | message | 2 | PlayerBarkeeper, TownCrier | yes |
+| 502980 | message | 2 | TownCrier | yes |
+| 503016 | message | 2 | TreasureMap | yes |
+| 503028 | message | 2 | TreasureMap | yes |
+| 503033 | message | 2 | Mining, TreasureMap | yes |
+| 503101 | message | 2 | Unlock | yes |
+| 503205 | message | 2 | BODBuyGump, PlayerVendorGumps | yes |
+| 503207 | message | 2 | BODBuyGump, PlayerVendorGumps | yes |
+| 503209 | message | 2 | PlayerVendor | yes |
+| 503210 | message | 2 | PlayerVendor | yes |
+| 503216 | message | 2 | PlayerVendor, PlayerVendorGumps | yes |
+| 503246 | message | 2 | PlayerVendorDeed | yes |
+| 503248 | message | 2 | BarkeepContract, PlayerVendorDeed | yes |
+| 503256 | message | 2 | Bandage, PetResurrectGump | yes |
+| 503301 | message | 2 | GuildRosterGump | yes |
+| 1001018 | message | 2 | Honor, Snooping | yes |
+| 1004002 | message | 2 | Fists | yes |
+| 1004008 | message | 2 | Fists | yes |
+| 1004013 | message | 2 | Fists, ForceOfNature | yes |
+| 1005035 | message | 2 | Corpse | yes |
+| 1005049 | message | 2 | Dispel, DispelField | yes |
+| 1005051 | message | 2 | Faction, FactionStone | yes |
+| 1005052 | message | 2 | Faction | yes |
+| 1005245 | message | 2 | TownStoneGump | yes |
+| 1005330 | message | 2 | BaseHouse | yes |
+| 1005401 | message | 2 | Moonstone | yes |
+| 1005422 | message | 2 | OilCloth | yes |
+| 1005439 | message | 2 | AddPartyTarget, AddToParty | yes |
+| 1005440 | message | 2 | AddPartyTarget, AddToParty | yes |
+| 1005441 | message | 2 | AddPartyTarget, AddToParty | yes |
+| 1005446 | message | 2 | RemoveFromParty, RemovePartyTarget | yes |
+| 1005526 | message | 2 | BaseHouse | yes |
+| 1005569 | message | 2 | Recall, SacredJourney | yes |
+| 1005575 | message | 2 | PileOfGlacialSnow, SnowPile | yes |
+| 1005577 | message | 2 | SnowTarget | yes |
+| 1005584 | message | 2 | Stealing | yes |
+| 1005615 | message | 2 | AnimalTaming | yes |
+| 1005643 | message | 2 | PlayerBarkeeper, TownCrier | yes |
+| 1005653 | message | 2 | BaseEscortable, BaseHire | yes |
+| 1008078 | message | 2 | Bandage, BaseCreature | yes |
+| 1010045 | message | 2 | CommunicationCrystals | yes |
+| 1010049 | message | 2 | Corpse | yes |
+| 1010085 | message | 2 | EnchantedPaints | yes |
+| 1010097 | message | 2 | PileOfGlacialSnow, SnowPile | yes |
+| 1010258 | message | 2 | Faction, Stealing | yes |
+| 1010259 | message | 2 | Faction, Stealing | yes |
+| 1010270 | message | 2 | Keywords, TownStoneGump | yes |
+| 1010305 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1010306 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1010334 | message | 2 | TownStoneGump | yes |
+| 1010335 | message | 2 | TownStoneGump | yes |
+| 1010337 | message | 2 | TownStoneGump | yes |
+| 1010338 | message | 2 | TownStoneGump | yes |
+| 1010424 | message | 2 | BaseHouse | yes |
+| 1010442 | message | 2 | SacrificialAltar, TrashBarrel | yes |
+| 1010445 | message | 2 | Incognito | yes |
+| 1010449 | message | 2 | Aquarium, FishBowl | yes |
+| 1010465 | message | 2 | DisguiseKit, TribalPaint | yes |
+| 1010479 | message | 2 | TreasureMap | yes |
+| 1010521 | message | 2 | Polymorph | yes |
+| 1010570 | message | 2 | BaseBoat | yes |
+| 1010577 | message | 2 | Cotton, Flax | yes |
+| 1010639 | message | 2 | CustomHairstylist, PlayerVendorGumps | yes |
+| 1011046 | message | 2 | BOBFilterGump, DisguiseKit | yes |
+| 1011100 | message | 2 | GuildAcceptWarGump, GuildWarAdminGump | yes |
+| 1011101 | message | 2 | GuildRejectWarGump, GuildWarAdminGump | yes |
+| 1011102 | message | 2 | GuildRescindDeclarationGump, GuildWarAdminGump | yes |
+| 1011118 | message | 2 | GrantGuildTitleGump, GuildmasterGump | yes |
+| 1011142 | message, other | 2 | GuildChangeTypeGump | yes |
+| 1011233 | message | 2 | HouseGump, QuestItemInfo | yes |
+| 1011241 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011242 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011243 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011244 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011245 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011250 | message | 2 | HouseGump | yes |
+| 1011260 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011261 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011266 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011267 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011268 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1011277 | message | 2 | HouseGump | yes |
+| 1011356 | message | 2 | PlayerVendorGumps | yes |
+| 1011429 | message | 2 | FactionStoneGump, JoinStoneGump | yes |
+| 1011430 | message | 2 | FactionStoneGump | yes |
+| 1011444 | message | 2 | FactionStoneGump | yes |
+| 1011461 | message | 2 | FactionStoneGump | yes |
+| 1011467 | message | 2 | FactionStoneGump | yes |
+| 1011494 | message | 2 | SheriffGump | yes |
+| 1011495 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011514 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011515 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011516 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011517 | message | 2 | FinanceGump, SheriffGump | yes |
 | 1011518 | message | 2 | FinanceGump, SheriffGump |  |
 | 1011519 | message | 2 | FinanceGump, SheriffGump |  |
 | 1011520 | message | 2 | FinanceGump, SheriffGump |  |

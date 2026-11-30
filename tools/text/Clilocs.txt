@@ -486,3 +486,254 @@
 3000440	Shirt colour
 3000441	Trouser colour
 3000612	That name is too short.
+# Round B (other messages, menus, item properties)
+1060658	~1_val~: ~2_val~
+1050043	made by ~1_NAME~
+1060584	uses left: ~1_val~
+1061837	arcane charges: ~1_val~ / ~2_val~
+1073634	An aquarium ornament
+1041645	salvaged from a shipwreck
+1060636	exceptional
+1060741	charges: ~1_val~
+1060742	on
+1060743	off
+1041350	faction item
+1050039	~1_NUMBER~ ~2_ITEMNAME~
+1053099	~1_oretype~ ~2_armortype~
+1060802	Guild: ~1_val~
+1061078	artifact rarity ~1_val~
+1076217	1st Year Veteran Reward
+1076218	2nd Year Veteran Reward
+1076221	5th Year Veteran Reward
+1060659	~1_val~: ~2_val~
+1062412	weak poison charges: ~1_val~
+1076220	4th Year Veteran Reward
+1060639	durability ~1_val~ / ~2_val~
+1060660	~1_val~: ~2_val~
+1063341	exceptional
+1075085	Needs the elven lands
+1076222	6th Year Veteran Reward
+1027154	ingots
+1060435	lower requirements ~1_val~%
+1060485	strength bonus ~1_val~
+1060656	how many to make: ~1_val~
+1060662	~1_val~: ~2_val~
+1070857	Caught by ~1_fisherman~
+1070858	~1_weight~ stones
+1072269	Gives Quests
+1075086	Elves Only
+1076223	7th Year Veteran Reward
+1111709	Gargoyles Only
+500110	You're too tired to move.
+500111	You're frozen and can't move.
+500131	You'll be sorry for that, scum!
+500169	You can't pick that up.
+500179	That spellbook already has that spell.
+500206	That's too far away to ride.
+500214	Both your hands are already full.
+500237	You can't see that.
+500329	That isn't an animal!
+500331	Animal Lore can't tell you anything about the spirits of the dead.
+500365	Someone else is using that.
+500373	Your vote is in.
+500374	You've already voted on this.
+500376	Your vote is complete.
+500378	Criminals can't use their bank box.
+500384	Trying to fool me? You don't have that much gold!
+500399	You won't get much money out of that!
+500407	I haven't got enough money to give you any!
+500471	You skin it. The hides are in the corpse.
+500487	Equip the axe for any real wood chopping.
+500489	You can't use an axe on that.
+500509	You can't bless that!
+500593	Practise with ranged weapons on this.
+500607	I'm not interested in that.
+500654	Er... thanks.
+500661	That's going on my mantel!
+500672	You turn the crystal off.
+500673	You turn the crystal on.
+500681	You can't use this crystal on that.
+500686	You burn the food to a crisp. It's ruined.
+500720	There isn't enough room in your backpack!
+500849	*hic*
+500850	Your head clears.
+500861	You can't dye clothes while they're being worn.
+500946	You can't cast this in town!
+500948	Who do you want to bandage?
+500955	They aren't hurt!
+500969	You finish putting on the bandages.
+500970	Bandages won't work on that.
+500971	You can't fish while riding or flying!
+500997	You need more wheat for a sack of flour.
+500998	Your backpack is full! You stop grinding.
+501001	You can't work out anything useful.
+501003	You don't notice anything unusual.
+501046	Leave your other guild first.
+501047	You're already one of us.
+501048	You're too young to join my guild...
+501078	You need to be holding a weapon.
+501137	Leave your guild before founding another!
+501223	You haven't lived a good and decent life. I won't bring you back.
+501224	You've strayed from the path of virtue, but you still deserve another chance.
+501302	What do you want the sign to say?
+501307	Only the owner of the house can do that.
+501309	Choose who to give this house to.
+501326	Choose who to throw out of this house.
+501332	Everyone has been taken off the friends list.
+501333	Everyone has been taken off the co-owner list.
+501348	You can't throw out a friend of the house!
+501352	You can't throw out someone who isn't in your house!
+501354	Uh oh... you'll need a bigger boot.
+501355	This house can't ban anyone else!
+501356	They're already banned!
+501362	That can't be a co-owner.
+501367	They're banned! Lift the ban first.
+501369	They're already a co-owner!
+501371	That can't be a friend of the house.
+501424	We've stopped, captain.
+501589	You can't stir that up!
+501612	Choose a book to copy this into.
+501677	You don't manage to copy the key.
+501699	You can't disguise yourself while transformed.
+501762	It has to be an unlocked chest.
+501802	Your spell doesn't seem to work...
+501815	Wait until it stops swinging.
+501816	You're too far away to do that.
+501829	You can't practise on this while riding.
+501864	You can't dig while riding or flying.
+501865	You can't dig in this form.
+501888	This house is now private.
+501976	The ore is too far away.
+501987	There isn't enough metal in this pile to make an ingot.
+502006	(tame)
+502039	*looks puzzled*
+502040	New players can't make pets friendly to older players.
+502041	Older players can't make pets friendly to new players.
+502094	You need to be in your house to do this.
+502109	Owners don't get their own strongbox.
+502115	You need to be in your house to do this.
+502167	You can't transform while disguised.
+502232	The keg isn't made to hold that.
+502237	You put the empty bottle in your backpack.
+502238	There's no room in your backpack for the empty bottle.
+502345	This spell is switched off for now.
+502368	Which trap do you want to disarm?
+502372	You don't manage to disarm the trap... but you don't set it off either.
+502443	You fail to reach the netherworld.
+502472	You can't seem to get that to move.
+502488	You can't put a ship in a dungeon.
+502493	You seem to be dead.
+502494	You can't do that: this isn't your ship.
+502495	You can't dock with anyone aboard!
+502496	Clear the deck before docking.
+502497	Empty the hold and try again!
+502513	I haven't seen a map, captain.
+502514	The map's too far away for me, captain.
+502526	This ship has no name.
+502534	The ship's name has been cleared.
+502632	The spell fizzles.
+502643	You can't cast while frozen.
+502671	I'm not keeping any animals for you right now!
+502672	HA HA HA! Sorry, I'm not an inn.
+502695	on
+502696	off
+502703	You have to be right next to something to steal it.
+502801	You can't tame that!
+502804	That animal already looks tame.
+502816	That doesn't feel right to do.
+502825	That's too far away.
+502829	You can't teleport there.
+502978	Here's the latest news!
+502980	Message cancelled.
+503016	Only the one who decoded this map can dig up its treasure.
+503028	This map's treasure has already been found.
+503033	Where do you want to dig?
+503101	That wasn't locked.
+503205	You can't afford this.
+503207	Purchase cancelled.
+503209	I only take items from the shop's owner.
+503210	I'll take that towards my wages.
+503216	You can't buy that.
+503246	Ah! It's good to be working again!
+503248	As staff, you can place this vendor anywhere you like.
+503256	You fail to bring the creature back.
+503301	You aren't allowed to do that.
+1001018	You can't do anything harmful to them.
+1004002	You aren't skilled enough to disarm them.
+1004008	You aren't skilled enough to stun them.
+1004013	You stun them!
+1005035	You haven't earned the right to loot this creature!
+1005049	That can't be dispelled.
+1005051	Finish leaving your faction before using the faction stone.
+1005052	You're banned from factions for now.
+1005245	Pick someone who doesn't already hold a city post.
+1005330	You can't give a house to yourself.
+1005401	You can't bury the stone here.
+1005422	Hmm... this doesn't need cleaning.
+1005439	You can't add yourself to a party.
+1005440	They're already in your party!
+1005441	They're already in a party!
+1005446	The leader can't leave the party that way.
+1005526	That's already locked down.
+1005569	You can't recall to another facet.
+1005575	You pack the snow into a ball...
+1005577	Only throw snowballs at someone who can throw one back.
+1005584	You need both hands free to steal.
+1005615	This animal has had too many owners and is too upset to tame.
+1005643	I have no news right now.
+1005653	Hmm. I seem to have lost my master.
+1008078	 : Trying to heal you.
+1010045	That receiver crystal isn't linked.
+1010049	You can't loot this corpse.
+1010085	You can't use this.
+1010097	You can't use this while riding or flying.
+1010258	You already have a sigil, so this one went home.
+1010259	Your backpack is full, so the sigil went home.
+1010270	You've been dismissed as sheriff.
+1010305	You have to be in the city you control to buy items.
+1010306	You already have as many of these improvements as you can place.
+1010334	Choose a player to hold a city post!
+1010335	A commander can't take a town post.
+1010337	Pick someone in a faction.
+1010338	Pick someone from the right faction.
+1010424	You can't secure this.
+1010442	This item will vanish in three minutes.
+1010445	You can't go incognito while carrying a sigil.
+1010449	You can't use this while it's locked down.
+1010465	You can't disguise yourself while carrying a sigil.
+1010479	This looks like the right spot, but maybe the wrong facet!
+1010521	You can't transform while carrying a town sigil.
+1010570	Drop anchor before docking.
+1010577	You put the spools of thread in your backpack.
+1010639	Women can't have facial hair here!
+1011046	APPLY
+1011100	Accept offers of war.
+1011101	Turn down offers of war.
+1011102	Withdraw your declarations of war.
+1011118	Give another member a title.
+1011142	You changed your guild type too recently.
+1011233	INFO
+1011241	Visitors so far:
+1011242	Owner:
+1011243	See Friends
+1011244	Add a Friend
+1011245	Clear Friends
+1011250	Change the sign
+1011260	See Banned
+1011261	Lift a Ban
+1011266	See Co-owners
+1011267	Add a Co-owner
+1011268	Clear Co-owners
+1011277	That's fine.
+1011356	<center>VENDOR SETUP</center>
+1011429	Leader:
+1011430	CITY STATUS
+1011444	STATISTICS
+1011461	COMMANDER OPTIONS
+1011467	MERCHANT OPTIONS
+1011494	HIRE GUARDS
+1011495	VIEW FINANCES
+1011514	You have:
+1011515	Most:
+1011516	Cost:
+1011517	Daily pay:
