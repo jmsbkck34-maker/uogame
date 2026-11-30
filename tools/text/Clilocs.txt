@@ -8444,3 +8444,376 @@
 1060307	12x13 2-Storey House You Design
 1060308	12x14 3-Storey House You Design
 1060309	12x15 3-Storey House You Design
+1060310	12x16 3-Storey House You Design
+1060311	12x17 3-Storey House You Design
+1060314	13x8 2-Storey House You Design
+1060315	13x9 2-Storey House You Design
+1060316	13x10 2-Storey House You Design
+1060317	13x11 2-Storey House You Design
+1060318	13x12 2-Storey House You Design
+1060319	13x13 2-Storey House You Design
+1060320	13x14 3-Storey House You Design
+1060321	13x15 3-Storey House You Design
+1060322	13x16 3-Storey House You Design
+1060323	13x17 3-Storey House You Design
+1060324	13x18 3-Storey House You Design
+1060327	14x9 3-Storey House You Design
+1060328	14x10 3-Storey House You Design
+1060329	14x11 3-Storey House You Design
+1060330	14x12 3-Storey House You Design
+1060331	14x13 3-Storey House You Design
+1060332	14x14 3-Storey House You Design
+1060333	14x15 3-Storey House You Design
+1060334	14x16 3-Storey House You Design
+1060335	14x17 3-Storey House You Design
+1060336	14x18 3-Storey House You Design
+1060340	15x10 3-Storey House You Design
+1060341	15x11 3-Storey House You Design
+1060342	15x12 3-Storey House You Design
+1060343	15x13 3-Storey House You Design
+1060344	15x14 3-Storey House You Design
+1060345	15x15 3-Storey House You Design
+1060346	15x16 3-Storey House You Design
+1060347	15x17 3-Storey House You Design
+1060348	15x18 3-Storey House You Design
+1060353	16x11 3-Storey House You Design
+1060354	16x12 3-Storey House You Design
+1060355	16x13 3-Storey House You Design
+1060356	16x14 3-Storey House You Design
+1060357	16x15 3-Storey House You Design
+1060358	16x16 3-Storey House You Design
+1060359	16x17 3-Storey House You Design
+1060360	16x18 3-Storey House You Design
+1060366	17x12 3-Storey House You Design
+1060367	17x13 3-Storey House You Design
+1060368	17x14 3-Storey House You Design
+1060369	17x15 3-Storey House You Design
+1060370	17x16 3-Storey House You Design
+1060371	17x17 3-Storey House You Design
+1060372	17x18 3-Storey House You Design
+1060379	18x13 3-Storey House You Design
+1060380	18x14 3-Storey House You Design
+1060381	18x15 3-Storey House You Design
+1060382	18x16 3-Storey House You Design
+1060383	18x17 3-Storey House You Design
+1060384	18x18 3-Storey House You Design
+1072289	We're not at Yew yet. Let's keep going.
+1072290	We're not at Vesper yet. Let's keep going.
+1072291	We're not at Trinsic yet. Let's keep going.
+1072292	We're not at Skara yet. Let's keep going.
+1072293	We're not at Serpent's Hold yet. Let's keep going.
+1072294	We're not at Nujel'm yet. Let's keep going.
+1072295	We're not at Moonglow yet. Let's keep going.
+1072296	We're not at Minoc yet. Let's keep going.
+1072297	We're not at New Magincia yet. Let's keep going.
+1072298	We're not at Jhelom yet. Let's keep going.
+1072299	We're not at Cove yet. Let's keep going.
+1072300	We're not at Britain yet. Let's keep going.
+1072313	We're not at Ocllo yet. Let's keep going.
+1072314	Escort someone to the New Haven Alchemist in The Bottled Imp
+1072315	Escort someone to the New Haven Bard
+1072316	Escort someone to the New Haven Warrior
+1072317	Escort someone to the New Haven Tailor
+1072318	Escort someone to the New Haven Carpenter
+1072319	Escort someone to the New Haven Mapmaker
+1072320	Escort someone to the New Haven Mage
+1072322	Escort someone to the New Haven Farm
+1072323	Escort someone to the New Haven Docks
+1072324	Escort someone to the New Haven Bowyer
+1072325	Escort someone to the New Haven Bank
+1072326	We're not at New Haven Alchemist in The Bottled Imp yet. Let's keep going.
+1072327	We're not at New Haven Bard yet. Let's keep going.
+1072328	We're not at New Haven Warrior yet. Let's keep going.
+1072329	We're not at New Haven Tailor yet. Let's keep going.
+1072330	We're not at New Haven Carpenter yet. Let's keep going.
+1072331	We're not at New Haven Mapmaker yet. Let's keep going.
+1072332	We're not at New Haven Mage yet. Let's keep going.
+1072333	We're not at New Haven Inn yet. Let's keep going.
+1072334	We're not at New Haven Farm yet. Let's keep going.
+1072335	We're not at New Haven Docks yet. Let's keep going.
+1072336	We're not at New Haven Bowyer yet. Let's keep going.
+1072337	We're not at New Haven Bank yet. Let's keep going.
+1072540	You chop some ordinary logs and put them in your backpack.
+1072541	You chop some oak logs and put them in your backpack.
+1072542	You chop some ash logs and put them in your backpack.
+1072543	You chop some yew logs and put them in your backpack.
+1072544	You chop some heartwood logs and put them in your backpack.
+1072545	You chop some bloodwood logs and put them in your backpack.
+1072546	You chop some frostwood logs and put them in your backpack.
+1072562	You've found a flawless diamond!
+1072566	You've found a perfect emerald!
+1072567	You've found a dark sapphire!
+1072570	You've found an ecru citrine!
+1073922	I'll owe you if you bring me crossbow bolts.
+1073923	I'll owe you if you bring me bows.
+1073924	I'll owe you if you bring me crossbows.
+1073925	I'll owe you if you bring me heavy crossbows.
+1073926	I'll owe you if you bring me repeating crossbows.
+1073927	I'll owe you if you bring me lap harp.
+1073928	I'll owe you if you bring me foot stools.
+1073940	I'll owe you if you bring me empty bottles.
+1073941	I'll owe you if you bring me barrel taps.
+1073947	I'll owe you if you bring me flower garlands.
+1073948	I'll owe you if you bring me kilts.
+1073949	I'll owe you if you bring me fancy shirts.
+1073951	I'll owe you if you bring me studded bustiers.
+1073952	I'll owe you if you bring me tinker's tools.
+1073953	I'll owe you if you bring me clocks.
+1073954	I'll owe you if you bring me spyglasses.
+1073956	I'll owe you if you bring me fancy wind chimes.
+1073957	I'll owe you if you bring me bascinets.
+1073958	I'll owe you if you bring me heater shields.
+1073959	I'll owe you if you bring me broadswords.
+1073961	I'll owe you if you bring me dragon armor.
+1060387	Go back to Uzeraan: you have enough tithing points to carry on with your quest.
+1060507	Keep driving back the horde minions, as Uzeraan told you.
+1060678	This house is open to the public.
+1060711	Choose who to give access to.
+1060759	Turn Into a House You Design
+1061005	It has to be in your backpack to improve it.
+1061008	You improve it with the special material.
+1061011	That special material can't improve this kind of item.
+1061012	This has already been improved with a special material.
+1061080	You try to improve it, but it goes horribly wrong. The item is lost.
+1061082	You try to improve it, but fail. Some material is lost.
+1061132	You need to be near a tailor's shop to use the repair contract.
+1061134	You need to be near a bowyer's shop to use the repair contract.
+1061135	You need to be near a carpenter's shop to use the repair contract.
+1061142	This is the tomb of Maabus. Go inside and find the ancient necromancer's corpse.
+1061166	You need to be near a tinker's shop to use the repair contract.
+1061286	You draw on your own spirit to heal your wounds.
+1061287	You draw energy from a nearby corpse to heal your wounds.
+1061858	You soften the dirt with water.
+1061889	a ~1_HEALTH~ ~2_COLOR~ ~3_NAME~
+1061890	a ~1_HEALTH~ ~2_COLOR~ ~3_NAME~ plant
+1061891	a ~1_HEALTH~ bright ~2_COLOR~ ~3_NAME~
+1061892	a ~1_HEALTH~ bright ~2_COLOR~ ~3_NAME~ plant
+1061909	The ink in this book has already been sealed.
+1061910	You seal the ink onto the page with wax from the red leaf.
+1061911	Only red leaves can seal ink into book pages!
+1061916	Choose some prepared soil to plant this seed in.
+1061920	Soften the dirt first.
+1061921	The bowl of dirt has to be in your pack or locked down.
+1061922	You plant the seed in the bowl of dirt.
+1062039	<BASEFONT COLOR=#2DDC1B>Malas</BASEFONT>
+1062053	The sands of time have run out.
+1062091	The poison is becoming more than you can bear. You fear you could die at any moment.
+1062109	You're about to leave Dungeon Doom. Carry on?
+1062333	You need to be inside a house you own to use this contract.
+1062399	You can't edit this rune's description.
+1062464	This vendor's rental contract ends in ~1_DAY~ day(s) and ~2_HOUR~ hour(s).
+1062490	That would go over this house's limit of barkeeps.
+1062505	The renter needs to be closer to the vendor before you can make this offer.
+1062727	You can't trade with someone who's dragging something.
+1062779	They're already in a trade.
+1062781	You're already trading with someone else!
+1062910	You can't mount while recovering from a bola.
+1062965	<div align=center>You're at war with this guild!</div>
+1062969	<div align=center>This guild has challenged you to war!</div>
+1062970	<div align=center>You're allied with this guild.</div>
+1062971	<div align=center>You've asked this guild for an alliance.</div>
+1062972	<div align=center>This guild has asked you for an alliance.</div>
+1062973	<div align=center>You're at peace with this guild.</div>
+1063027	<div align=center>You've challenged this guild to war!</div>
+1063030	Follow the green path. The guards will let you through now.
+1063032	Kill 3 young ronin or 3 cursed souls, then go back to Daimyo Haochi.
+1063040	You've gained some <a href="?ForceTopic45">Karma</a> for killing a cursed soul.
+1063041	You've gained some <a href="?ForceTopic45">Karma</a> for killing a young ronin.
+1063044	The first trial is over. Go back to Daimyo Haochi.
+1063047	Follow the yellow path. The guards will let you through now.
+1063058	Choose your opponent and attack with all your skill.
+1063066	Follow the red path past the guards to the entrance of the fourth trial.
+1063068	Give the gypsy gold, or hunt one of the cats to end the hardship it has caused her.
+1063072	Fetch Daimyo Haochi's katana from the treasure room.
+1063073	Give the sword to Daimyo Haochi.
+1063074	What? You came back without the sword? Go back and look again.
+1063078	Light one of the candles by the altar and go back to Daimyo Haochi.
+1063176	Find Elite Ninja Zoel at once!
+1063179	Enter the cave and walk through it. You'll be tested along the way.
+1063187	You've lost my note? I'll write you another. Try not to lose this one.
+1063197	Go back through the blue teleporter and tell Daimyo Emino what you overheard.
+1063204	Take the sword and bring it back to Daimyo Emino.
+1063212	What? You came back without the sword? Go back and get it!
+1063229	The second trial is over. Go back to Daimyo Haochi.
+1063242	You've made your choice. Go back to Daimyo Haochi now.
+1063252	You've done as asked. Go back to Daimyo Haochi.
+1063253	The executions are done. Go back to the daimyo.
+1063261	Use your ninja training to slip unseen past the magic guardians.
+1063297	There are no shuriken in your ninja belt!
+1063298	You can't throw another shuriken yet.
+1063299	You need a free hand to throw shuriken.
+1063301	Shuriken only go in a ninja belt.
+1063302	You can't add any more shuriken.
+1063307	This item isn't available in this world.
+1063313	Go back to Ansella Gryen for your reward.
+1063316	Kill 10 deathwatch beetle hatchlings and go back to Ansella Gryen.
+1063319	Keep killing deathwatch beetle hatchlings.
+1063323	The deathwatch beetle hatchlings live in the Waste, the desert near this city.
+1063324	I know you can deal with those nasty deathwatch beetle hatchlings! Now get to it!
+1063326	You can't use another fukiya yet.
+1063327	You need a free hand to use a fukiya.
+1063330	You can't add any more fukiya darts.
+1063363	* Not available in this world
+1063415	<BASEFONT COLOR=#2DDC1B>Tokuno Islands</BASEFONT>
+1070751	An offer of war has gone to ~1_val~.
+1070755	Your bank box can't hold that much gold. I'll keep it until you can take it.
+1070756	I can only give you part of the gold now; your bank box is too full for all of it.
+1070782	~1_val~ has answered your offer.
+1070807	Poisons enemies who hurt you up close.
+1070808	Lightly poisons your foe whenever you hit them with a melee weapon.
+1070811	Makes you move faster and recover stamina quickly.
+1070812	Makes you move faster and shrugs off weak poisons.
+1070823	The creature hits you with its Angry Fire.
+1070859	You can't mount while recovering from being knocked down.
+1070973	a decorative ~1_COLOR~ ~2_TYPE~
+1070984	You've earned the Empire's thanks. The ~1_OBJTYPE~ is in your backpack.
+1071012	Click a minor artifact to give it to Ihara Soko.
+1071195	I need to rest ~1_minsleft~ minutes before we set off.
+1071904	* You slice through the plague beast's shapeless tissue *
+1071917	* You try to tear open the shapeless flesh, but it won't give *
+1071918	Scissors won't cut through the plague beast's shapeless skin!
+1071919	* ~1_VAL~ slices through the plague beast's shapeless tissue *
+1071920	* The plague beast's shapeless flesh hardens and stops moving *
+1071921	* The plague beast starts to bubble and dissolve! *
+1071945	You need a power crystal to build a golem.
+1071946	You need more gears to build a golem.
+1071947	You need more bronze ingots to build a golem.
+1071948	You need more iron ingots to build a golem.
+1072070	The hellish ooze sears you, setting you and your gear alight!
+1072196	The creature's music sets your blood racing. Your clothes feel far too tight.
+1072215	Contest 2004 winning house design
+1072216	Mini Contest 2004 winning house
+1072241	Holds: ~1_COUNT~/~2_MAXCOUNT~ items, ~3_WEIGHT~/~4_MAXWEIGHT~ stones
+1072272	Thanks for helping me out. Here's the reward I promised.
+1072302	Adventurer! I have an offer for you.
+1072303	Wait! I have a chance for you to make some gold!
+1072344	Ah, well done. You chose the path of duty and carried out your task with honour.
+1072516	~1_name~ will expire in ~2_val~ seconds!
+1072571	Fine. It's no skin off my nose.
+1072572	Small words. Kill Moug-Guur. Go. Now!
+1072573	You're better than I expected. Not great, but not hopeless either.
+1072577	About time! Could you have taken any longer?
+1072579	Ha! I knew you couldn't handle it.
+1072581	Ha ha ha! I can see the fear in your eyes. Pathetic. Szavetra is waiting for you.
+1072587	*looks disappointed* Let me know if you change your mind.
+1072591	Whoever this "Dallid" is, he's probably missing his bucket.
+1072594	Don't tell me you're on the gargoyles' side? *spits*
+1072595	Those blasted gargoyles hang around the old tower. That's the best place to hunt them.
+1072633	Frostwood Runic Fletcher's Tools
+1072650	This item isn't available in this world.
+1072651	* Not available in this world
+1072667	Hmph. Well, maybe another time then.
+1072688	You can't miss those ogres. They're huge, and just outside the gates here.
+1072708	Holding back doesn't suit a hero like you. But as you wish.
+1072711	Oh, I see. *sigh* Maybe I thought too much of you.
+1072712	Make sure you size up every one of the cyclopes' tactics!
+1072714	Of course. You've earned a breather. Come back to me when you're ready for more.
+1072773	You're wasting my time. The task is simple: kill 50 rats in an hour.
+1072778	Why are you waiting? The human blight must be stopped.
+1072779	Every moment you put it off, these unnatural creatures harm Sosaria.
+1072810	*yawn* ... cold-soon-time ... *growl*
+1072811	*sniff* *sniff* ... not-much-fish ... hungry ... *grumble*
+1072827	*impatient hoof stamp* ... thirsty herd ... smell water.
+1072830	Then be gone. I've no time to waste on you, human.
+1072831	The timber wolves are easy to track, human.
+1072833	*giggle* Too serious. Too thinky!
+1072834	Magic baubles hidden, find them as you're bidden! *giggle*
+1072974	Once you're inside the Citadel, move carefully to find the sect leaders.
+1073555	You skin it and put the cut hides in your backpack.
+1073581	Until you kill 12 wailing banshees, there'll be no peace.
+1073582	Go back and kill all 20 bogglings!
+1073583	Er, I don't think you've finished killing mummies yet. <br>
+1073584	Got rocks in your head? I said kill 12 earth elementals, okay?<br>
+1073585	You're not done. Keep putting the skeletons and bone knights to rest.<br>
+1073586	The restless spirits still walk. You must kill 15 of them.
+1073587	Don't let the little devils scare you! Kill 12 imps, then we'll talk reward.<br>
+1073588	Unless you kill at least 10 terathan warriors, you won't make a dent in their hive.<br>
+1073589	A good start, but to stop the black-eyed fiends you need to kill a dozen. <br>
+1073590	Surely a brave soul like you can kill 10 bone magi and skeletal mages?<br>
+1073591	The only good orc is a dead orc, and 4 dead captains and 6 dead bombers is even better!<br>
+1073592	The brigands still plague us. Have you killed 20 of them?<br>
+1073593	I don't think you've got their attention yet. Kill at least 10 solen warriors.<br>
+1073594	Have you wiped out a dozen gazers yet, kind traveller?<br>
+1073595	I don't see 10 ratman archer tails on your belt, and until I do, there's no reward for you.<br>
+1073597	Dead solen queens aren't too much to ask, are they?
+1073598	You wouldn't just pretend you'd killed 10 giant ice worms, would you?<br>
+1073599	Four of each, that's all I ask: water, earth and fire. <br>
+1073620	You haven't learned this recipe.
+1073735	Have you killed the ophidian knights or avengers?
+1073736	Keep hunting down the bog things.
+1073738	I can't pay you until you've got enough gargoyle enforcers.
+1073740	Those smoky devils, the efreets, are still around.
+1073741	There's too much cuteness in the world. Kill those pixies!
+1073742	Dread spiders? Keep wiping out those eight-legged vermin, I say.
+1073744	How are farmers meant to work with these whipping vines about?
+1073745	Please, rid us of these ant lions.
+1073787	Broken those golems down into parts? Good, then you deserve this reward!
+1073974	Truly, that's a magnificent garment! You've more than earned a reward.
+1073976	It's worse than I feared. Still, thank you for trying.
+1073977	Now let's see what an elf can invent!
+1073980	Such a lovely sound. I don't think I'll ever tire of it.
+1073998	Blessings of Sosaria to you, and merry meet, friend.
+1074003	You still have these tasks to do:
+1074004	You've carved your path in history and sought to learn from our wise companions.
+1074007	Then step forward into history.
+1074160	I'll take the ears you've collected now. Hand them over.
+1074166	Have you gathered the mushrooms?
+1074167	Well done! Well done indeed. You're worthy of becoming an arcanist!
+1074183	You there! I have a job for you.
+1074191	That's right, keep walking! I thought so. Coward! I'll bite your legs off!
+1074193	You there! Yes, you. Stop gawping about and come here.
+1074196	Excuse me! Sorry to interrupt, but I badly need some help.
+1074217	I want to make you an offer you'd be a fool to refuse.
+1074219	Hello there, can I have a moment of your time?
+1074267	a decorative bright ~1_COLOR~ ~2_TYPE~
+1074287	You're probably right. They're not worth the bother.
+1074288	There's always time to make new friends.
+1074289	Surely you're not having trouble swatting those annoying pests?
+1074290	I think honey and some sparkly beads would please a pixie.
+1074292	What have we here? Oh yes, presents for a pixie.
+1074298	*giggle* Nasty reapers make pixies sad. *happy giggle* You could fix them!
+1074310	I'll keep this present in case you change your mind.
+1074314	If you're not up for it, so be it.
+1074316	Nasty reapers all around the trees! *giggle* Fix them up, please.
+1074317	Well, hurry up. Without a whip, how do you expect to control the little devil?
+1074318	Defeat an arcane daemon before the imps will fear you properly.
+1074321	That's a well-made whip. No imp will ignore the sting of that lash.
+1074367	The tank looks healthier today.
+1074368	The tank looks worse than it did yesterday.
+1074371	Brine shrimp hatched in the tank overnight.
+1074373	A sea horse hatched in the tank overnight.
+1074403	Greetings, traveller, and welcome.
+1074410	You've proved yourself able and committed, so I'll grant you the change you seek.
+1074411	Or turn away and embrace your heritage. It's all the same to me.
+1074412	A good start, but there's more to do.
+1074413	You still have these deeds to do:
+1074422	A very unusual live aquarium creature
+1074423	A live aquarium creature of unusual colour
+1074424	A very unusual dead aquarium creature
+1074425	A dead aquarium creature of unusual colour
+1074428	The aquarium will be in holiday mode for ~1_DAYS~ days.
+1074459	That's all right, I'll find someone else to make the delivery.
+1074460	If I knew where my cousin was, I'd deliver it myself.
+1074461	Oh, hello there. What do you have for me?
+1074490	A live creature flops about in your pack, then runs out of air.
+1074508	All right. Good luck with your other plans.
+1074510	Do you have those power crystals? I'm ready to finish my latest experiment.
+1074521	Oh yes, if you're too busy, no problem.
+1074523	Hey, if you've got cargo for me, you can start unloading over here.
+1074525	I hope my grandfather will be all right.
+1074528	My way of life isn't for everyone, that's true enough.
+1074529	You're not making much headway at honing mind and body, are you?
+1074532	I call on all who are near to witness your rebirth!
+1074547	Braen is close by. Run and talk to him.
+1074548	Canir is close by. Run and talk to her.
+1074580	Is that my bucket? I had to drop my favourite bucket when some ratmen jumped me!
+1074605	You're not getting a refund without the right forms and signatures.
+1074606	If you won't follow the proper process, go away.
+1074607	Oh, blast! Not another of those forms. I'm so sick of this endless paperwork.
+1074620	Giving up on your scheme, eh? Suit yourself.
+1074622	What? Hmph. Gorrow signed your form, did he? Let me see that. *squint*
+1074627	What are you waiting for? The iron maiden is still the way into Bedlam.
+1074633	Pulled it off, eh? Well then, you've earned this signature!
+1074636	Great! If you're staying around here, I know we have more jobs for you.
+1074643	I can't pay a bounty unless you bring back the ears.
+1074649	Thank you. I don't have the words to tell you how grateful I am.
