@@ -76,6 +76,9 @@
 !/tools/fonts/
 !/tools/text/
 !/tools/design/
+!/tools/gearart/
+/tools/gearart/local/
+/tools/gearart/out/
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/
