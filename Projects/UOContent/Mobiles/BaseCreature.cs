@@ -3556,6 +3556,9 @@ namespace Server.Mobiles
 
         public override void OnDeath(Container c)
         {
+            // Shard custom: a fallen leader's group breaks and runs (Custom/AI/MonsterTactics.cs)
+            Server.Custom.AI.MonsterTactics.OnDeath(this);
+
             if (Spawner is BaseSpawner spawner)
             {
                 spawner.NotifySpawnedDeath(this, LastKiller);
@@ -3953,6 +3956,9 @@ namespace Server.Mobiles
         public virtual void OnThink()
         {
             var tc = Core.TickCount;
+
+            // Shard custom: group tactics (healing allies, heavy blows): Custom/AI/MonsterTactics.cs
+            Server.Custom.AI.MonsterTactics.Think(this);
 
             if (EnableRummaging && CanRummageCorpses && !Summoned && !Controlled && tc - m_NextRummageTime >= 0)
             {
