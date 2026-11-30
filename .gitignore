@@ -74,6 +74,7 @@
 !/tools/traveltest/
 !/tools/audio/
 !/tools/fonts/
+!/tools/text/
 !/tools/design/
 /tools/animforge/templates/
 /tools/**/__pycache__/
@@ -96,3 +97,8 @@
 /tools/audio/out/
 /tools/fonts/out/
 /tools/design/out/
+
+# EA's game text, dumped locally for reference only: never commit.
+/tools/text/local/
+/tools/text/clilocdump/bin/
+/tools/text/clilocdump/obj/

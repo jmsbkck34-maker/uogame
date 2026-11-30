@@ -1,0 +1,9799 @@
+# Game text list
+
+Every game text line (cliloc number) the game shows, most seen first. Write our own wording for each in
+`Clilocs.txt` (number, a tab, the text); the client reads it after EA's file and ours wins. Keep the
+`~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
+`local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
+
+**71 of 9770 lines in our own words.**
+
+## Round A: 485 lines, 71 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
+
+| Number | Kind | Uses | Where | Done |
+|---|---|---|---|---|
+| 1019045 | message | 94 | BulkOrderBook, TournamentBracketItem, TournamentSignupItem | yes |
+| 1042001 | message, other | 87 | BoostScroll, MonsterContract, ShardDeeds | yes |
+| 500446 | message, other | 50 | BossAltar, RaffleStone, ShardAuctions | yes |
+| 1011012 | message | 47 | AdvancedSearchWarningGump, LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1000000 | other, name | 27 | AdminGump, Banker, ChatPackets | yes |
+| 1042038 | message | 23 | HangoverCure, OrangePetals, PowerFactionItem | yes |
+| 1062334 | message | 22 | BaseAddonContainerDeed, HarvestTarget, VendorRentalContract | yes |
+| 1046260 | message, other | 21 | Horus, Mardoth, TomasONeerlan | yes |
+| 1011036 | message | 19 | AdvancedSearchWarningGump, BODBuyGump, ConfirmHeritageGump | yes |
+| 1061632 | message | 19 | HelpGump, Moonstone, StuckMenu | yes |
+| 1042664 | message | 17 | GreenThorns, PlantBowl, Seed | yes |
+| 1060051 | message | 17 | CancelRenewInventoryInsuranceGump, ItemInsuranceMenuConfirmGump, RewardOptionGump | yes |
+| 501783 | message | 16 | FireHorn, MagicArrow, MindBlast | yes |
+| 1049645 | message | 16 | HolySteed, SummonFamiliar, UnholySteed | yes |
+| 500447 | message | 15 | Handlers, Interface, Properties | yes |
+| 1005559 | message | 15 | Incognito, MagicReflect, ReactiveArmor | yes |
+| 502092 | message | 14 | FireFliesDeed, HouseGumpAOS, Mistletoe | yes |
+| 1011067 | message | 14 | BOBGump, FinanceGump, SheriffGump | yes |
+| 501942 | message | 13 | EnergyVortex, SacredJourney, SpellHelper | yes |
+| 1030688 | message, name | 13 | GozaMats |  |
+| 502391 | message | 12 | Emino, Mardoth, Zoel | yes |
+| 1011011 | message | 12 | FactionImbueGump, HorseBreederGump, QueryMakersMarkGump | yes |
+| 1062760 | name, window | 12 | DefCarpentry, StatusGump |  |
+| 1076791 | message | 12 | HouseLadder |  |
+| 1011441 | message | 11 | BOBGump, LargeBODGump, SmallBODGump | yes |
+| 1063239 | message | 11 | OtherGuildInfo, WarDeclarationGump |  |
+| 1076273 | message, other | 11 | BlueFancyRug, HeritageTokenGump |  |
+| 1076585 | message, other | 11 | BluePlainRug, HeritageTokenGump |  |
+| 1076586 | message, other | 11 | GoldenDecorativeRug, HeritageTokenGump |  |
+| 1076587 | message, other | 11 | CinnamonFancyRug, HeritageTokenGump |  |
+| 1076588 | message, other | 11 | HeritageTokenGump, RedPlainRug |  |
+| 1076589 | message, other | 11 | BlueDecorativeRug, HeritageTokenGump |  |
+| 1076590 | message, other | 11 | HeritageTokenGump, PinkFancyRug |  |
+| 500295 | message | 10 | EndlessDecanter, Mistletoe, TaxidermyKit | yes |
+| 1005561 | message | 10 | BraceletOfBinding, PublicMoongate, Teleporter | yes |
+| 1005564 | message | 10 | LeverPuzzleItems, PublicMoongate, Teleporter | yes |
+| 1020000 | other, name | 10 | CollectObjective, CraftItem, SmallBulkEntry |  |
+| 1042036 | message | 10 | FireFliesDeed, Guildstone, Mistletoe | yes |
+| 1051000 | other, message | 10 | PacketHandlers, VirtueInfoGump, VirtueStatusGump |  |
+| 1060174 | message | 10 | MysticSpell, PaladinSpell, SamuraiSpell | yes |
+| 1060397 | message, other | 10 | Insurance, VendorInventoryGump, VendorRentalGumps | yes |
+| 1076263 | message, other | 10 | BrokenBed, HeritageTokenGump |  |
+| 1076279 | message, other | 10 | HeritageTokenGump, UnmadeBed |  |
+| 3000340 | other | 10 | AnimalLore, CharacterCreationValues | yes |
+| 500269 | message | 9 | BaseAddonContainerDeed, CharacterStatue, FireFliesDeed | yes |
+| 502440 | message | 9 | BaseArmor, BaseClothing, OuterTorso | yes |
+| 1005007 | message | 9 | BarkeeperGump, BarkeeperTitleGump | yes |
+| 1005385 | message | 9 | MagicReflect, Protection, ReactiveArmor | yes |
+| 502359 | message | 8 | BraceletOfBinding, Recall, SacredJourney | yes |
+| 1019004 | message, name | 8 | BraceletOfBinding, Moongate, PublicMoongate | yes |
+| 1060398 | message, other | 8 | CreateGuildGump, Insurance, VendorRentalGumps | yes |
+| 1061628 | message | 8 | BaseMount, Ethereals, SpellHelper | yes |
+| 1061637 | message | 8 | HouseDoors, MiningCart, TreeStump | yes |
+| 1063013 | message | 8 | EggBomb, SmokeBomb, SpecialMove | yes |
+| 1070707 | message | 8 | OtherGuildInfo, WarDeclarationGump |  |
+| 1076284 | message, other | 8 | HeritageTokenGump, Statue |  |
+| 500390 | message | 7 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, VendorRentalGumps | yes |
+| 1006044 | message | 7 | ItemInsuranceMenuGump, LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1006045 | message | 7 | CharacterStatueGump, RewardConfirmGump, RewardNoticeGump | yes |
+| 1011066 | message | 7 | BOBGump, GuildListGump, RewardChoiceGump | yes |
+| 1043353 | message | 7 | AddDoorGump, QuestConversation, QuestObjective | yes |
+| 1060640 | message | 7 | DragonBardingDeed, EggBomb, KeyRing | yes |
+| 1063436 | message | 7 | OtherGuildInfo |  |
+| 1078837 | message | 7 | Brazier, HolidayPottedPlant, SnowStatue | yes |
+| 3000611 | other | 7 | CreateCharAppearanceGump | yes |
+| 500461 | message | 6 | BaseAddon, BaseAddonContainer, HarvestTarget | yes |
+| 502437 | message | 6 | BaseArmor, BaseClothing, Hides | yes |
+| 502710 | message | 6 | Stealing | yes |
+| 1011393 | message, other | 6 | AddDoorGump, BaseImageTileButtonsGump, HeritageTokenGump | yes |
+| 1011447 | message | 6 | FactionStoneGump | yes |
+| 1042160 | message | 6 | FactionStone, JoinStone, Keywords |  |
+| 1045141 | message, property | 6 | LargeBOD, LargeBODAcceptGump, LargeBODGump | yes |
+| 1049543 | message | 6 | BraceletOfBinding, Moongate, Moonstone | yes |
+| 1062317 | message, other | 6 | ChampionSpawn, MondainsLegacy, TreasuresOfTokuno | yes |
+| 1062382 | message | 6 | BOBGump, BODBuyGump |  |
+| 1063427 | message | 6 | OtherGuildInfo |  |
+| 1063440 | message | 6 | OtherGuildInfo, WarDeclarationGump |  |
+| 1074818 | message, name | 6 | HeritageTokenGump, SacrificialAltar |  |
+| 1076260 | message, other | 6 | BrokenVanity, HeritageTokenGump |  |
+| 1076271 | message, other | 6 | HangingAxes, HeritageTokenGump |  |
+| 1076272 | message, other | 6 | HangingSwords, HeritageTokenGump |  |
+| 1076287 | message, other | 6 | HeritageTokenGump, HouseLadder |  |
+| 1080388 | message | 6 | MiningCart |  |
+| 500015 | message | 5 | RunebookGump, Spellbook | yes |
+| 501265 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
+| 501270 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool |  |
+| 501271 | message | 5 | HouseDeed, HousePlacementTool | yes |
+| 501419 | message | 5 | BaseBoat |  |
+| 501429 | message | 5 | BaseBoat |  |
+| 501666 | message, other | 5 | Key, KeyRing, LockPick | yes |
+| 502436 | message | 5 | BasePigmentsOfTokuno, DawnsMusicBox, FishBowl | yes |
+| 502623 | message | 5 | HairDye, SpecialBeardDye, SpecialHairDye | yes |
+| 1005000 | message | 5 | Bandage, BaseHealPotion, CloseWounds | yes |
+| 1010058 | message, other | 5 | Bandage, CleanseByFire, NobleSacrifice | yes |
+| 1010059 | message, other | 5 | Bandage, BaseCreature, CleanseByFire | yes |
+| 1010339 | message | 5 | FinanceGump, SheriffGump, TownStoneGump |  |
+| 1010507 | message, other | 5 | InternalEntry, OnSpeech, PetOrders |  |
+| 1011060 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps |  |
+| 1011061 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps |  |
+| 1011120 | message | 5 | GuildCandidatesGump, GuildCharterGump, GuildmasterGump | yes |
+| 1042010 | message | 5 | HairDye, PileOfGlacialSnow, SnowPile | yes |
+| 1042544 | message | 5 | BagOfSending, BaseTalisman, HornOfRetreat | yes |
+| 1043287 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
+| 1049048 | message | 5 | ProspectorsTool |  |
+| 1049372 | message | 5 | Justice | yes |
+| 1049616 | message | 5 | ArenaGump, Moongate, PublicMoongate | yes |
+| 1049784 | message | 5 | DecorativeShield, FireFliesDeed, RewardDemolitionGump |  |
+| 1060635 | message, other | 5 | AcceptHouseTransferGump, StaticWarningGump, WarningGump |  |
+| 1061091 | message | 5 | MirrorImage, Spell, SpellHelper | yes |
+| 1062381 | message | 5 | BOBGump, BODBuyGump, BulkOrderBook |  |
+| 1062398 | message | 5 | BountyBoard, PlayerBulletinBoards |  |
+| 1063156 | message | 5 | GuildMemberInfoGump |  |
+| 1070752 | message | 5 | OtherGuildInfo, WarDeclarationGump |  |
+| 1076267 | message, name | 5 | BoilingCauldron, HeritageTokenGump |  |
+| 1114345 | message, name | 5 | BraceletOfBinding, HelpGump, HornOfRetreat |  |
+| 1150493 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool |  |
+| 500119 | message | 4 | BaseInstrument, CraftItem, T2ACooking |  |
+| 500271 | message | 4 | BaseAddonContainerDeed, BaseAddonDeed, CharacterStatue |  |
+| 500309 | message, other | 4 | DynamicTeleporter, HornOfRetreat, Obsidian |  |
+| 500353 | message | 4 | ArmsLore, ItemIdentification |  |
+| 500612 | message | 4 | Discordance, Peacemaking, Provocation |  |
+| 501042 | message | 4 | Bandage, Resurrection |  |
+| 501222 | message | 4 | EvilHealer, EvilWanderingHealer, Healer |  |
+| 501284 | message | 4 | HouseRegion |  |
+| 501320 | message | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump |  |
+| 501389 | message, other | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump |  |
+| 501522 | message | 4 | BaseVendor |  |
+| 501661 | message | 4 | Key |  |
+| 501747 | message, other | 4 | LockableContainer, Stealing |  |
+| 501775 | message | 4 | AttuneWeapon, EtherealVoyage, GiftOfLife |  |
+| 501777 | message | 4 | Guillotine, IronMaiden |  |
+| 501857 | message | 4 | Invisibility, Spell, Telekinesis |  |
+| 502412 | message | 4 | FireworksWand, RunebookGump, SacredJourney |  |
+| 1005444 | message | 4 | AddToParty, ConfirmSignupGump, ParticipantGump |  |
+| 1010388 | message | 4 | BaseArmor, BaseClothing |  |
+| 1010395 | message | 4 | Bandage, NobleSacrifice, PetResurrectGump |  |
+| 1010398 | message | 4 | Bandage, CloseWounds, Heal |  |
+| 1010587 | message | 4 | HouseRegion |  |
+| 1011013 | message | 4 | HairDye, SpecialBeardDye, SpecialHairDye |  |
+| 1011480 | message | 4 | FactionStoneGump, JoinStoneGump |  |
+| 1022474 | item name, other | 4 | FillableWoodenBox, MacroManager, WoodenBox |  |
+| 1028838 | other | 4 | Bladeweave, CombatBookGump, UseAbilityButtonGump |  |
+| 1042317 | message | 4 | BaseMount, Ethereals |  |
+| 1044044 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump |  |
+| 1044045 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump |  |
+| 1045138 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
+| 1045140 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
+| 1045152 | message | 4 | BOBGump, LargeBODAcceptGump, SmallBODAcceptGump |  |
+| 1049357 | message | 4 | AnsellaGryen, Dryad, Schmendrick |  |
+| 1049607 | message | 4 | BaseCreature, ClockworkAssembly, HorseBreederGump |  |
+| 1053004 | message | 4 | BaseEscortable, VirtueSystem |  |
+| 1060508 | message | 4 | BloodOathSpell, EvilOmen, MindRot |  |
+| 1060595 | other | 4 | HonorableExecution, UseSpellButtonGump |  |
+| 1061121 | message, other | 4 | BaseArmor, BaseClothing, BaseShield |  |
+| 1061170 | property, other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1062396 | message | 4 | PlayerBulletinBoards |  |
+| 1062429 | message, other | 4 | HouseGumpAOS, HouseSign, VendorInventoryGump |  |
+| 1063024 | message | 4 | SpecialMove, WeaponAbility |  |
+| 1063087 | message | 4 | Backstab, ShadowJump, SurpriseAttack |  |
+| 1063343 | message | 4 | BaseArmor, BaseClothing |  |
+| 1063416 | message | 4 | OtherGuildInfo |  |
+| 1070947 | message, other | 4 | InternalEntry, OnSpeech, PetOrders |  |
+| 1073648 | message | 4 | CharacterStatue, CharacterStatueMaker, RaceChangeGump |  |
+| 1074386 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074387 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074388 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074391 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074392 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074394 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
+| 1075387 | message, other | 4 | CharacterStatueGump, HouseLadder, SelectAddonDirectionGump |  |
+| 1076268 | message, other | 4 | CherryBlossomTree, HeritageTokenGump |  |
+| 1076269 | message, other | 4 | FruitTrees, HeritageTokenGump |  |
+| 1076270 | message, other | 4 | FruitTrees, HeritageTokenGump |  |
+| 1080038 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen |  |
+| 1080060 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen |  |
+| 1080066 | message | 4 | GlassblowingBook, MasonryBook, SandMiningBook |  |
+| 3000211 | message | 4 | PartyCommands |  |
+| 500213 | message | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 500268 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute |  |
+| 500274 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute |  |
+| 500389 | message | 3 | Banker |  |
+| 500404 | message | 3 | Begging |  |
+| 500485 | message | 3 | BaseCreature, Corpse |  |
+| 500616 | message | 3 | Peacemaking, Satyr |  |
+| 500814 | message | 3 | BaseAI, DetectHidden |  |
+| 500846 | message | 3 | Beverage |  |
+| 500951 | message | 3 | Bandage, GreaterHeal, Heal |  |
+| 501138 | message | 3 | GuildDeed, GuildTeleporter |  |
+| 501141 | message | 3 | GuildDeed, GuildTeleporter |  |
+| 501142 | message | 3 | GuildDeed, GuildTeleporter |  |
+| 501199 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye |  |
+| 501200 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye |  |
+| 501234 | message | 3 | AccountHandler, PagePrompt, PagePromptGump |  |
+| 501235 | message | 3 | HelpGump, PagePrompt, PagePromptGump |  |
+| 501325 | message | 3 | HouseGump, HouseGumpAOS, HouseRegion |  |
+| 501347 | message | 3 | BaseHouse |  |
+| 501351 | message | 3 | BaseHouse, PlayerBulletinBoards |  |
+| 501388 | message | 3 | BaseHouse |  |
+| 501611 | message | 3 | Inscribe |  |
+| 501619 | message | 3 | Inscribe |  |
+| 501621 | message | 3 | Inscribe |  |
+| 501732 | message | 3 | BaseHouse |  |
+| 501789 | message, other | 3 | Evasion, GiftOfRenewal, Repair |  |
+| 501853 | message | 3 | VendorRentalContract, VendorRentalGumps |  |
+| 502173 | message | 3 | BaseAgilityPotion, BaseStrengthPotion, MagicFish |  |
+| 502276 | message | 3 | GuardedRegion |  |
+| 502373 | message | 3 | RemoveTrap |  |
+| 502413 | message | 3 | Runebook, RunebookGump |  |
+| 502482 | message | 3 | BaseBoatDeed, BaseDockedBoat |  |
+| 502503 | message | 3 | BaseDoor, Plank |  |
+| 502582 | message | 3 | BaseBoat |  |
+| 502625 | message | 3 | Spell |  |
+| 502641 | message | 3 | BaseTalisman, BaseWand |  |
+| 502655 | message | 3 | Cotton, Flax, Wool |  |
+| 502656 | message | 3 | Cotton, Flax, Wool |  |
+| 502658 | message | 3 | Cotton, Flax, Wool |  |
+| 502691 | message | 3 | DawnsMusicBoxGump, MonsterStatuette, WindChimes |  |
+| 502831 | message | 3 | ShadowJump, Teleport |  |
+| 503020 | message | 3 | TreasureMap |  |
+| 503031 | message | 3 | TreasureMap |  |
+| 503204 | message | 3 | BOBGump, BODBuyGump, PlayerVendorGumps |  |
+| 503212 | message | 3 | PlayerVendor, PlayerVendorGumps |  |
+| 1004001 | message | 3 | Disarm, Fists |  |
+| 1004014 | message | 3 | Fists, ForceOfNature, JukaWarrior |  |
+| 1005306 | message | 3 | HelpGump |  |
+| 1005321 | message, other | 3 | BaseHouse, HouseGumpAOS |  |
+| 1005377 | message | 3 | BaseHouse |  |
+| 1005379 | message | 3 | BaseHouse |  |
+| 1005443 | message | 3 | AddPartyTarget, ConfirmSignupGump, ParticipantGump |  |
+| 1005453 | message | 3 | AddPartyTarget, AddToParty, PartyCommands |  |
+| 1005525 | message | 3 | BaseHouse |  |
+| 1005574 | message | 3 | PileOfGlacialSnow, SnowPile, SnowTarget |  |
+| 1005583 | message | 3 | BaseMount, CompanionRide, Ethereals |  |
+| 1005628 | message | 3 | TestCenter |  |
+| 1005630 | message | 3 | TestCenter |  |
+| 1005631 | message | 3 | Skills, TestCenter |  |
+| 1008095 | message | 3 | AddPartyTarget, AddToParty, PartyCommands |  |
+| 1010018 | message | 3 | BaseAxe, BaseKnife, BaseSword |  |
+| 1010060 | message | 3 | Bandage, CleanseByFire, Cure |  |
+| 1010342 | message | 3 | TownStoneGump |  |
+| 1011014 | message | 3 | CustomHairstylist, HairDye, SpecialHairDye |  |
+| 1011104 | message | 3 | GuildWarAdminGump, HouseGump |  |
+| 1011402 | message | 3 | PlayerVendorGumps |  |
+| 1011403 | message | 3 | PlayerVendorGumps |  |
+| 1011428 | message | 3 | ElectionGump, FactionStoneGump, VoteGump |  |
+| 1011457 | message | 3 | FactionStoneGump, JoinStoneGump |  |
+| 1013026 | message, other | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
+| 1013027 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
+| 1013028 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
+| 1015233 | name, window | 3 | DefCartography, TopBarGump, WorldMap |  |
+| 1022473 | item name, other | 3 | FillableSmallCrate, MacroManager, SmallCrate |  |
+| 1040008 | message | 3 | Savage, SavageRider, SavageShaman |  |
+| 1042021 | message | 3 | CancelRenewInventoryInsuranceGump, ItemInsuranceMenuConfirmGump, SolenMatriarch |  |
+| 1042293 | message | 3 | CustomHairstylist |  |
+| 1042417 | message | 3 | BasePigmentsOfTokuno |  |
+| 1042551 | message | 3 | BaseBoat |  |
+| 1042880 | message | 3 | BaseBoat |  |
+| 1043284 | message | 3 | BaseBoatDeed, BaseDockedBoat |  |
+| 1045166 | message | 3 | BaseBOD, LargeBOD, SmallBOD |  |
+| 1046296 | message | 3 | Inscribe |  |
+| 1046362 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll |  |
+| 1046363 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll |  |
+| 1046447 | message | 3 | TreasureMap |  |
+| 1048053 | message | 3 | AnimalTrainer |  |
+| 1049012 | message | 3 | Impresario, QuestSystem, VendorRentalGumps |  |
+| 1049019 | message, other | 3 | MLQuest, QuestSystem, RunicHammer |  |
+| 1049073 | message | 3 | BaseQuestGump, QuestObjective |  |
+| 1049083 | message | 3 | PowderOfTemperament |  |
+| 1049368 | message | 3 | BaseChampion, ChampionSpawn, Harrower |  |
+| 1049369 | message | 3 | Justice |  |
+| 1049370 | message | 3 | Justice |  |
+| 1049446 | message | 3 | Provocation |  |
+| 1049524 | message | 3 | BaseChampion, ChampionSpawn, Harrower |  |
+| 1049542 | message | 3 | Justice |  |
+| 1049610 | message | 3 | Justice |  |
+| 1049612 | message | 3 | AnimalTrainer, PlayerMobile |  |
+| 1052015 | message | 3 | Sacrifice, Valor |  |
+| 1054030 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem |  |
+| 1054032 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem |  |
+| 1054160 | message, name | 3 | Grizelda, Sacrifice, VirtueSystem |  |
+| 1060167 | message | 3 | Bandage, BaseCreature, BleedAttack |  |
+| 1060177 | message | 3 | CloseWounds, GreaterHeal, Heal |  |
+| 1060868 | message | 3 | Insurance |  |
+| 1061152 | window | 3 | StatusGump |  |
+| 1061156 | window | 3 | StatusGump |  |
+| 1061631 | message | 3 | AnimalForm, Incognito, SpellHelper |  |
+| 1061654 | message | 3 | CloseWounds, GreaterHeal, Heal |  |
+| 1061839 | message | 3 | BaseHouse, VendorBackpack |  |
+| 1061923 | message | 3 | NerveStrike, Paralyze, ParalyzingBlow |  |
+| 1062002 | message, other | 3 | DuelContext, PlayerMobile |  |
+| 1062467 | message, other | 3 | BaseHouse, HouseGumpAOS |  |
+| 1062613 | property, other | 3 | BaseWeapon, PacketHandlers |  |
+| 1062677 | message | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump |  |
+| 1062678 | message, other | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump |  |
+| 1062725 | message | 3 | BaseConflagrationPotion, BaseConfusionBlastPotion, BaseExplosionPotion |  |
+| 1062838 | message | 3 | Guildstone, Mistletoe, Wreath |  |
+| 1062954 | message, name | 3 | DiplomacyGump, GuildInfoGump, OtherGuildInfo |  |
+| 1062978 | message | 3 | AdvancedSearch, BaseGuildGump, DiplomacyGump |  |
+| 1063318 | message | 3 | Objectives |  |
+| 1063426 | message | 3 | OtherGuildInfo |  |
+| 1063456 | message | 3 | NinjaSpell, SamuraiSpell, WeaponAbility |  |
+| 1070758 | message | 3 | OtherGuildInfo |  |
+| 1070804 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe |  |
+| 1070813 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe |  |
+| 1070836 | message, other | 3 | GraspingClaw, Swoop |  |
+| 1070837 | message, other | 3 | GraspingClaw, Swoop |  |
+| 1070838 | message, other | 3 | GraspingClaw, Swoop |  |
+| 1070982 | message | 3 | TreasuresOfTokuno |  |
+| 1071013 | message | 3 | TreasuresOfTokuno |  |
+| 1074393 | other | 3 | CharacterCreationValues, HairRestylingDeed |  |
+| 1080063 | message | 3 | CupidsArrow, StValentinesBears, ValentinesCard |  |
+| 1112198 | other | 3 | RacialAbilitiesBookGump, RacialAbilityButton |  |
+| 1112310 | other | 3 | CharacterCreationValues |  |
+| 1112311 | other | 3 | CharacterCreationValues |  |
+| 1112312 | other | 3 | CharacterCreationValues |  |
+| 1112313 | other | 3 | CharacterCreationValues |  |
+| 1005445 | message, other | 2 | PacketHandlers, Party |  |
+| 1008092 | message, other | 2 | PacketHandlers, Party |  |
+| 1023709 | name, other | 2 | DefCarpentry, MacroManager |  |
+| 1031678 | other | 2 | DefInscription, UseSpellButtonGump |  |
+| 1044309 | name, other | 2 | DefCarpentry, MacroManager |  |
+| 1053122 | name, other | 2 | MacroManager, OrangePetals |  |
+| 1060509 | other | 2 | DefInscription, UseSpellButtonGump |  |
+| 1061150 | window | 2 | StatusGump |  |
+| 1061151 | other | 2 | StatusGump |  |
+| 1061154 | other | 2 | StatusGump |  |
+| 1061157 | window | 2 | StatusGump |  |
+| 1061693 | other | 2 | CombatBookGump |  |
+| 1062926 | name, other | 2 | MacroManager, RoseOfTrinsic |  |
+| 1072095 | name, other | 2 | ConflagrationPotion, MacroManager |  |
+| 1072098 | name, other | 2 | GreaterConflagrationPotion, MacroManager |  |
+| 1074385 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074389 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
+| 1074390 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
+| 1080032 | window | 2 | CreateCharTradeGump |  |
+| 1112309 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 1112314 | other | 2 | CharacterCreationValues |  |
+| 1112315 | other | 2 | CharacterCreationValues |  |
+| 1112316 | other | 2 | CharacterCreationValues |  |
+| 1112317 | other | 2 | CharacterCreationValues |  |
+| 1112322 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 1112511 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 1112512 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3000000 | other | 2 | ContextMenuSystem, PopupMenuData |  |
+| 3000007 | name, other | 2 | ServerErrorMessages |  |
+| 3000112 | message, other | 2 | AnimalLore, CreateCharTradeGump |  |
+| 3000113 | message, other | 2 | AnimalLore, CreateCharTradeGump |  |
+| 3000121 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3000122 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3000183 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3000184 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3000326 | other | 2 | CreateCharProfessionGump, CreateCharTradeGump |  |
+| 3000341 | other | 2 | CharacterCreationValues |  |
+| 3000342 | other | 2 | CharacterCreationValues |  |
+| 3000343 | other | 2 | CharacterCreationValues |  |
+| 3000344 | other | 2 | CharacterCreationValues |  |
+| 3000345 | other | 2 | CharacterCreationValues |  |
+| 3000346 | other | 2 | CharacterCreationValues |  |
+| 3000347 | other | 2 | CharacterCreationValues |  |
+| 3000349 | other | 2 | CharacterCreationValues |  |
+| 3000446 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
+| 3002011 | other | 2 | BaseWand, UseSpellButtonGump |  |
+| 1015093 | other | 1 | MacroManager |  |
+| 1027808 | other | 1 | MacroManager |  |
+| 1027809 | other | 1 | MacroManager |  |
+| 1032248 | other | 1 | MacroManager |  |
+| 1041315 | other | 1 | MacroManager |  |
+| 1041316 | other | 1 | MacroManager |  |
+| 1041317 | other | 1 | MacroManager |  |
+| 1041318 | other | 1 | MacroManager |  |
+| 1041319 | other | 1 | MacroManager |  |
+| 1041320 | other | 1 | MacroManager |  |
+| 1041321 | other | 1 | MacroManager |  |
+| 1041326 | other | 1 | MacroManager |  |
+| 1041327 | other | 1 | MacroManager |  |
+| 1041328 | other | 1 | MacroManager |  |
+| 1041329 | other | 1 | MacroManager |  |
+| 1041330 | other | 1 | MacroManager |  |
+| 1041331 | other | 1 | MacroManager |  |
+| 1041332 | other | 1 | MacroManager |  |
+| 1041333 | other | 1 | MacroManager |  |
+| 1042237 | window | 1 | TopBarGump |  |
+| 1042295 | other | 1 | ColorPickerGump |  |
+| 1044577 | other | 1 | ServerSelectionGump |  |
+| 1044578 | other | 1 | ServerSelectionGump |  |
+| 1044579 | other | 1 | ServerSelectionGump |  |
+| 1044580 | other | 1 | ServerSelectionGump |  |
+| 1060585 | other | 1 | UseSpellButtonGump |  |
+| 1060610 | other | 1 | UseSpellButtonGump |  |
+| 1061039 | other | 1 | HouseCustomizationGump |  |
+| 1061146 | window | 1 | StatusGump |  |
+| 1061147 | window | 1 | StatusGump |  |
+| 1061148 | window | 1 | StatusGump |  |
+| 1061149 | window | 1 | StatusGump |  |
+| 1061153 | window | 1 | StatusGump |  |
+| 1061155 | window | 1 | StatusGump |  |
+| 1061158 | window | 1 | StatusGump |  |
+| 1061159 | window | 1 | StatusGump |  |
+| 1061160 | window | 1 | StatusGump |  |
+| 1061161 | window | 1 | StatusGump |  |
+| 1061162 | window | 1 | StatusGump |  |
+| 1061290 | other | 1 | SpellbookGump |  |
+| 1061390 | other | 1 | SpellbookGump |  |
+| 1061490 | other | 1 | SpellbookGump |  |
+| 1062113 | other | 1 | HouseCustomizationGump |  |
+| 1063016 | other | 1 | CharCreationGump |  |
+| 1063263 | other | 1 | SpellbookGump |  |
+| 1063279 | other | 1 | SpellbookGump |  |
+| 1071026 | other | 1 | UseSpellButtonGump |  |
+| 1072042 | other | 1 | SpellbookGump |  |
+| 1075616 | window | 1 | StatusGump |  |
+| 1075617 | window | 1 | StatusGump |  |
+| 1075618 | window | 1 | StatusGump |  |
+| 1075619 | window | 1 | StatusGump |  |
+| 1075620 | window | 1 | StatusGump |  |
+| 1075621 | window | 1 | StatusGump |  |
+| 1075625 | window | 1 | StatusGump |  |
+| 1075628 | window | 1 | StatusGump |  |
+| 1075629 | window | 1 | StatusGump |  |
+| 1079449 | window | 1 | TopBarGump |  |
+| 1080418 | other | 1 | PacketHandlers |  |
+| 1095193 | other | 1 | SpellbookGump |  |
+| 1095376 | other | 1 | MacroManager |  |
+| 1095377 | other | 1 | MacroManager |  |
+| 1112202 | other | 1 | RacialAbilitiesBookGump |  |
+| 1112208 | other | 1 | RacialAbilitiesBookGump |  |
+| 1115612 | other | 1 | UseSpellButtonGump |  |
+| 1115689 | other | 1 | SpellbookGump |  |
+| 1155896 | other | 1 | UseSpellButtonGump |  |
+| 1155938 | other | 1 | SpellbookGump |  |
+| 1158008 | window | 1 | TopBarGump |  |
+| 1158390 | window | 1 | TopBarGump |  |
+| 1159561 | other | 1 | PacketHandlers |  |
+| 1161061 | other | 1 | ServerErrorMessages |  |
+| 1161062 | other | 1 | ServerErrorMessages |  |
+| 3000001 | other | 1 | LoginScene |  |
+| 3000002 | other | 1 | LoginScene |  |
+| 3000003 | other | 1 | LoginScene |  |
+| 3000005 | other | 1 | ServerErrorMessages |  |
+| 3000006 | other | 1 | ServerErrorMessages |  |
+| 3000009 | other | 1 | ServerErrorMessages |  |
+| 3000012 | other | 1 | ServerErrorMessages |  |
+| 3000013 | other | 1 | ServerErrorMessages |  |
+| 3000016 | other | 1 | ServerErrorMessages |  |
+| 3000017 | other | 1 | ServerErrorMessages |  |
+| 3000018 | other | 1 | ServerErrorMessages |  |
+| 3000019 | other | 1 | ServerErrorMessages |  |
+| 3000020 | other | 1 | ServerErrorMessages |  |
+| 3000021 | other | 1 | ServerErrorMessages |  |
+| 3000022 | other | 1 | ServerErrorMessages |  |
+| 3000023 | other | 1 | ServerErrorMessages |  |
+| 3000034 | other | 1 | ServerErrorMessages |  |
+| 3000035 | other | 1 | ServerErrorMessages |  |
+| 3000036 | other | 1 | ServerErrorMessages |  |
+| 3000037 | other | 1 | ServerErrorMessages |  |
+| 3000050 | other | 1 | CharacterSelectionGump |  |
+| 3000053 | other | 1 | LoginScene |  |
+| 3000076 | window | 1 | StatusGump |  |
+| 3000077 | window | 1 | StatusGump |  |
+| 3000078 | window | 1 | StatusGump |  |
+| 3000079 | window | 1 | StatusGump |  |
+| 3000080 | other | 1 | StatusGump |  |
+| 3000111 | other | 1 | CreateCharTradeGump |  |
+| 3000129 | window | 1 | TopBarGump |  |
+| 3000131 | window | 1 | TopBarGump |  |
+| 3000133 | window | 1 | TopBarGump |  |
+| 3000134 | window | 1 | TopBarGump |  |
+| 3000169 | window | 1 | TopBarGump |  |
+| 3000267 | other | 1 | ServerErrorMessages |  |
+| 3000268 | other | 1 | ServerErrorMessages |  |
+| 3000269 | other | 1 | ServerErrorMessages |  |
+| 3000270 | other | 1 | ServerErrorMessages |  |
+| 3000271 | other | 1 | ServerErrorMessages |  |
+| 3000348 | other | 1 | CharacterCreationValues |  |
+| 3000350 | other | 1 | CharacterCreationValues |  |
+| 3000351 | other | 1 | CharacterCreationValues |  |
+| 3000352 | other | 1 | CharacterCreationValues |  |
+| 3000353 | other | 1 | CharacterCreationValues |  |
+| 3000354 | other | 1 | CharacterCreationValues |  |
+| 3000357 | other | 1 | CharacterCreationValues |  |
+| 3000430 | window | 1 | TopBarGump |  |
+| 3000431 | window | 1 | TopBarGump |  |
+| 3000440 | other | 1 | CreateCharAppearanceGump |  |
+| 3000441 | other | 1 | CreateCharAppearanceGump |  |
+| 3000612 | other | 1 | CreateCharAppearanceGump |  |
+
+## Round B: 2922 lines, 0 done (other messages, menu entries and item properties)
+
+| Number | Kind | Uses | Where | Done |
+|---|---|---|---|---|
+| 1060658 | property, name | 15 | ChampionSpawn, LargeBOD, SmallBOD |  |
+| 1050043 | property, other | 14 | BaseArmor, BaseClothing, DragonBardingDeed |  |
+| 1060584 | property | 13 | BaseHarvestTool, BasePigmentsOfTokuno, FactionTrapRemovalKit |  |
+| 1061837 | property, other | 10 | Cloaks, LeafGloves, LeatherGloves |  |
+| 1073634 | property, message | 9 | AquariumGump, AquariumMessage, CaptainBlackheartsFishingPole |  |
+| 1041645 | property, other | 8 | Candelabra, Hats, LockableContainer |  |
+| 1060636 | property, other | 8 | BOBFilterGump, BOBGump, BaseClothing |  |
+| 1060741 | property, other | 7 | BagOfSending, CommunicationCrystals, HornOfRetreat |  |
+| 1060742 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals |  |
+| 1060743 | property, other | 7 | BaseSpawner, ChampionSpawn, CommunicationCrystals |  |
+| 1041350 | property, other | 6 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1050039 | property, name | 6 | BaseSpawner, Ingots, Ore |  |
+| 1053099 | property, name | 6 | BaseArmor, BaseClothing, BaseSpawner |  |
+| 1060802 | property, name | 6 | Guildstone |  |
+| 1061078 | property | 6 | BaseArmor, BaseClothing, BaseDecorationArtifact |  |
+| 1076217 | property | 6 | FurnitureDyeTub, RewardBlackDyeTub, SpecialDyeTub |  |
+| 1076218 | property | 6 | Banner, FlamingHead, LeatherDyeTub |  |
+| 1076221 | property | 6 | BloodyPentagram, MetallicLeatherDyeTub, StatuetteDyeTub |  |
+| 1060659 | property | 5 | BaseBook, ChampionSpawn, Teleporter |  |
+| 1062412 | property | 5 | Fukiya, FukiyaDarts, LeatherNinjaBelt |  |
+| 1076220 | property | 5 | DecorativeShield, HangingSkeleton, RunebookDyeTub |  |
+| 1060639 | property | 4 | BaseArmor, BaseClothing, BaseJewel |  |
+| 1060660 | property, name | 4 | BaseBook, ChampionSpawn, Teleporter |  |
+| 1063341 | property, other | 4 | BaseQuiver, PlantType, Runebook |  |
+| 1075085 | property | 4 | BaseQuiver, MelisandesFermentedWine, MelisandesHairDye |  |
+| 1076222 | property | 4 | Brazier, CharacterStatue, CharacterStatueMaker |  |
+| 1027154 | property, item name | 3 | BaseIngot, Ingots |  |
+| 1060435 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1060485 | property | 3 | AOS, ArcaneFocus, BaseQuiver |  |
+| 1060656 | property | 3 | BaseSpawner, LargeBOD, SmallBOD |  |
+| 1060662 | property | 3 | Teleporter |  |
+| 1070857 | property, name | 3 | BigFish, TaxidermyKit |  |
+| 1070858 | property | 3 | BigFish, TaxidermyKit |  |
+| 1072269 | property | 3 | BaseCreature, QuestGiverItem |  |
+| 1075086 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1076223 | property | 3 | Cannon, TreeStump |  |
+| 1111709 | property | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 500110 | message | 2 | StaminaSystem |  |
+| 500111 | message | 2 | PlayerMobile, Spell |  |
+| 500131 | message | 2 | ArcherGuard, WarriorGuard |  |
+| 500169 | message | 2 | Container, Runebook |  |
+| 500179 | message | 2 | AddToSpellbookEntry, Spellbook |  |
+| 500206 | message | 2 | BaseMount, CompanionRide |  |
+| 500214 | message | 2 | BaseWeapon, FishingPole |  |
+| 500237 | message | 2 | SpellTarget, Stealing |  |
+| 500329 | message | 2 | AnimalLore |  |
+| 500331 | message | 2 | AnimalLore |  |
+| 500365 | message, other | 2 | PlagueBeastInnard, PlagueBeastLord |  |
+| 500373 | message | 2 | BallotBox |  |
+| 500374 | message | 2 | BallotBox |  |
+| 500376 | message | 2 | BallotBox |  |
+| 500378 | message | 2 | Banker, OpenBankEntry |  |
+| 500384 | message | 2 | Banker |  |
+| 500399 | message | 2 | Begging |  |
+| 500407 | message | 2 | Begging |  |
+| 500471 | message | 2 | BaseCreature |  |
+| 500487 | message | 2 | Lumberjacking |  |
+| 500489 | message | 2 | Lumberjacking, StoneAnkh |  |
+| 500509 | message | 2 | ClothingBlessDeed |  |
+| 500593 | message | 2 | ArcheryButteAddon |  |
+| 500607 | message | 2 | RealEstateBroker |  |
+| 500654 | message | 2 | BaseGuard |  |
+| 500661 | message | 2 | BaseGuard |  |
+| 500672 | message | 2 | CommunicationCrystals |  |
+| 500673 | message | 2 | CommunicationCrystals |  |
+| 500681 | message | 2 | CommunicationCrystals |  |
+| 500686 | message | 2 | T2ACooking |  |
+| 500720 | message | 2 | BaseTalisman, CharacterStatue |  |
+| 500849 | message | 2 | Beverage, Blackheart |  |
+| 500850 | message | 2 | Beverage |  |
+| 500861 | message | 2 | DyeTub |  |
+| 500946 | message | 2 | GuardedRegion, SpellHelper |  |
+| 500948 | message | 2 | Bandage |  |
+| 500955 | message | 2 | Bandage, CloseWounds |  |
+| 500969 | message, other | 2 | Bandage |  |
+| 500970 | message | 2 | Bandage |  |
+| 500971 | message | 2 | Fishing |  |
+| 500997 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon |  |
+| 500998 | message | 2 | FlourMillEastAddon, FlourMillSouthAddon |  |
+| 501001 | message | 2 | ForensicEval |  |
+| 501003 | message | 2 | ForensicEval |  |
+| 501046 | message | 2 | BaseGuildmaster |  |
+| 501047 | message | 2 | BaseGuildmaster |  |
+| 501048 | message | 2 | BaseGuildmaster |  |
+| 501078 | message | 2 | ConsecrateWeapon, CurseWeapon |  |
+| 501137 | message | 2 | GuildDeed |  |
+| 501223 | message | 2 | Healer, WanderingHealer |  |
+| 501224 | message | 2 | Healer, WanderingHealer |  |
+| 501302 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 501307 | message | 2 | HouseGump |  |
+| 501309 | message, other | 2 | HouseGump, HouseGumpAOS |  |
+| 501326 | message | 2 | HouseGump, HouseRegion |  |
+| 501332 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 501333 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 501348 | message | 2 | BaseHouse |  |
+| 501352 | message | 2 | BaseHouse |  |
+| 501354 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
+| 501355 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
+| 501356 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
+| 501362 | message | 2 | BaseHouse |  |
+| 501367 | message | 2 | BaseHouse |  |
+| 501369 | message | 2 | BaseHouse |  |
+| 501371 | message | 2 | BaseHouse |  |
+| 501424 | message | 2 | BaseBoat |  |
+| 501589 | message | 2 | Provocation |  |
+| 501612 | message | 2 | Inscribe |  |
+| 501677 | message, other | 2 | Key |  |
+| 501699 | message | 2 | TribalPaint |  |
+| 501762 | message | 2 | MagicLock |  |
+| 501802 | message, name | 2 | GreenAcresRegion, SpellHelper |  |
+| 501815 | message | 2 | PickpocketDips, TrainingDummies |  |
+| 501816 | message | 2 | PickpocketDips, TrainingDummies |  |
+| 501829 | message | 2 | PickpocketDips, TrainingDummies |  |
+| 501864 | message | 2 | Mining |  |
+| 501865 | message | 2 | Mining |  |
+| 501888 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 501976 | message | 2 | Ore |  |
+| 501987 | message | 2 | Ore |  |
+| 502006 | property, other | 2 | BaseCreature |  |
+| 502039 | message | 2 | PetOrders |  |
+| 502040 | message | 2 | PetOrders |  |
+| 502041 | message | 2 | PetOrders |  |
+| 502094 | message | 2 | HouseRegion |  |
+| 502109 | message | 2 | BaseHouse, HouseRegion |  |
+| 502115 | message | 2 | FlamingHead |  |
+| 502167 | message | 2 | Polymorph |  |
+| 502232 | message | 2 | PotionKeg |  |
+| 502237 | message | 2 | PotionKeg |  |
+| 502238 | message | 2 | PotionKeg |  |
+| 502345 | message | 2 | SpellScroll, Spellbook |  |
+| 502368 | message | 2 | RemoveTrap |  |
+| 502372 | message | 2 | RemoveTrap |  |
+| 502443 | message | 2 | SpiritSpeak |  |
+| 502472 | message | 2 | ShepherdsCrook |  |
+| 502488 | message | 2 | BaseBoatDeed, BaseDockedBoat |  |
+| 502493 | message | 2 | BaseBoat |  |
+| 502494 | message | 2 | BaseBoat |  |
+| 502495 | message | 2 | BaseBoat |  |
+| 502496 | message | 2 | BaseBoat |  |
+| 502497 | message | 2 | BaseBoat |  |
+| 502513 | message | 2 | BaseBoat |  |
+| 502514 | message | 2 | BaseBoat |  |
+| 502526 | message | 2 | BaseBoat |  |
+| 502534 | message | 2 | BaseBoat |  |
+| 502632 | message | 2 | AnimalForm, Spell |  |
+| 502643 | message | 2 | Spell |  |
+| 502671 | message | 2 | AnimalTrainer |  |
+| 502672 | message | 2 | AnimalTrainer |  |
+| 502695 | property | 2 | MonsterStatuette, WindChimes |  |
+| 502696 | property | 2 | MonsterStatuette, WindChimes |  |
+| 502703 | message | 2 | Stealing |  |
+| 502801 | message | 2 | AnimalTaming |  |
+| 502804 | message | 2 | AnimalTaming |  |
+| 502816 | message | 2 | RemoveTrap, TasteID |  |
+| 502825 | message | 2 | GreenThorns, PlantBowl |  |
+| 502829 | message | 2 | ShadowJump, Teleport |  |
+| 502978 | message | 2 | PlayerBarkeeper, TownCrier |  |
+| 502980 | message | 2 | TownCrier |  |
+| 503016 | message | 2 | TreasureMap |  |
+| 503028 | message | 2 | TreasureMap |  |
+| 503033 | message | 2 | Mining, TreasureMap |  |
+| 503101 | message | 2 | Unlock |  |
+| 503205 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
+| 503207 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
+| 503209 | message | 2 | PlayerVendor |  |
+| 503210 | message | 2 | PlayerVendor |  |
+| 503216 | message | 2 | PlayerVendor, PlayerVendorGumps |  |
+| 503246 | message | 2 | PlayerVendorDeed |  |
+| 503248 | message | 2 | BarkeepContract, PlayerVendorDeed |  |
+| 503256 | message | 2 | Bandage, PetResurrectGump |  |
+| 503301 | message | 2 | GuildRosterGump |  |
+| 1001018 | message | 2 | Honor, Snooping |  |
+| 1004002 | message | 2 | Fists |  |
+| 1004008 | message | 2 | Fists |  |
+| 1004013 | message | 2 | Fists, ForceOfNature |  |
+| 1005035 | message | 2 | Corpse |  |
+| 1005049 | message | 2 | Dispel, DispelField |  |
+| 1005051 | message | 2 | Faction, FactionStone |  |
+| 1005052 | message | 2 | Faction |  |
+| 1005245 | message | 2 | TownStoneGump |  |
+| 1005330 | message | 2 | BaseHouse |  |
+| 1005401 | message | 2 | Moonstone |  |
+| 1005422 | message | 2 | OilCloth |  |
+| 1005439 | message | 2 | AddPartyTarget, AddToParty |  |
+| 1005440 | message | 2 | AddPartyTarget, AddToParty |  |
+| 1005441 | message | 2 | AddPartyTarget, AddToParty |  |
+| 1005446 | message | 2 | RemoveFromParty, RemovePartyTarget |  |
+| 1005526 | message | 2 | BaseHouse |  |
+| 1005569 | message | 2 | Recall, SacredJourney |  |
+| 1005575 | message | 2 | PileOfGlacialSnow, SnowPile |  |
+| 1005577 | message | 2 | SnowTarget |  |
+| 1005584 | message | 2 | Stealing |  |
+| 1005615 | message | 2 | AnimalTaming |  |
+| 1005643 | message | 2 | PlayerBarkeeper, TownCrier |  |
+| 1005653 | message | 2 | BaseEscortable, BaseHire |  |
+| 1008078 | message | 2 | Bandage, BaseCreature |  |
+| 1010045 | message | 2 | CommunicationCrystals |  |
+| 1010049 | message | 2 | Corpse |  |
+| 1010085 | message | 2 | EnchantedPaints |  |
+| 1010097 | message | 2 | PileOfGlacialSnow, SnowPile |  |
+| 1010258 | message | 2 | Faction, Stealing |  |
+| 1010259 | message | 2 | Faction, Stealing |  |
+| 1010270 | message | 2 | Keywords, TownStoneGump |  |
+| 1010305 | message | 2 | FinanceGump, SheriffGump |  |
+| 1010306 | message | 2 | FinanceGump, SheriffGump |  |
+| 1010334 | message | 2 | TownStoneGump |  |
+| 1010335 | message | 2 | TownStoneGump |  |
+| 1010337 | message | 2 | TownStoneGump |  |
+| 1010338 | message | 2 | TownStoneGump |  |
+| 1010424 | message | 2 | BaseHouse |  |
+| 1010442 | message | 2 | SacrificialAltar, TrashBarrel |  |
+| 1010445 | message | 2 | Incognito |  |
+| 1010449 | message | 2 | Aquarium, FishBowl |  |
+| 1010465 | message | 2 | DisguiseKit, TribalPaint |  |
+| 1010479 | message | 2 | TreasureMap |  |
+| 1010521 | message | 2 | Polymorph |  |
+| 1010570 | message | 2 | BaseBoat |  |
+| 1010577 | message | 2 | Cotton, Flax |  |
+| 1010639 | message | 2 | CustomHairstylist, PlayerVendorGumps |  |
+| 1011046 | message | 2 | BOBFilterGump, DisguiseKit |  |
+| 1011100 | message | 2 | GuildAcceptWarGump, GuildWarAdminGump |  |
+| 1011101 | message | 2 | GuildRejectWarGump, GuildWarAdminGump |  |
+| 1011102 | message | 2 | GuildRescindDeclarationGump, GuildWarAdminGump |  |
+| 1011118 | message | 2 | GrantGuildTitleGump, GuildmasterGump |  |
+| 1011142 | message, other | 2 | GuildChangeTypeGump |  |
+| 1011233 | message | 2 | HouseGump, QuestItemInfo |  |
+| 1011241 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 1011242 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 1011243 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011244 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011245 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011250 | message | 2 | HouseGump |  |
+| 1011260 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011261 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011266 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011267 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011268 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1011277 | message | 2 | HouseGump |  |
+| 1011356 | message | 2 | PlayerVendorGumps |  |
+| 1011429 | message | 2 | FactionStoneGump, JoinStoneGump |  |
+| 1011430 | message | 2 | FactionStoneGump |  |
+| 1011444 | message | 2 | FactionStoneGump |  |
+| 1011461 | message | 2 | FactionStoneGump |  |
+| 1011467 | message | 2 | FactionStoneGump |  |
+| 1011494 | message | 2 | SheriffGump |  |
+| 1011495 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011514 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011515 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011516 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011517 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011518 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011519 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011520 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011521 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011522 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011523 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011524 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011538 | message | 2 | FinanceGump, SheriffGump |  |
+| 1011539 | message | 2 | FinanceGump |  |
+| 1011540 | message | 2 | FinanceGump |  |
+| 1013009 | message | 2 | CustomHairstylist |  |
+| 1013031 | message | 2 | GuildGump, GuildmasterGump |  |
+| 1013033 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
+| 1013037 | message | 2 | BaseCreature, GuardedRegion |  |
+| 1013055 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
+| 1013060 | message | 2 | GuildDeed, GuildmasterGump |  |
+| 1013071 | message | 2 | GuildInfoGump, GuildmasterGump |  |
+| 1013072 | message | 2 | GuildCharterPrompt, GuildInfoGump |  |
+| 1015234 | message | 2 | PolymorphGump |  |
+| 1015327 | message | 2 | PlayerVendorGumps |  |
+| 1015328 | message | 2 | PlayerVendorGumps |  |
+| 1018012 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
+| 1018031 | message | 2 | Faction |  |
+| 1018032 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 1018035 | message | 2 | HouseGump, HouseGumpAOS |  |
+| 1018036 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1018037 | message, window | 2 | HouseGump, HouseGumpAOS |  |
+| 1018313 | message | 2 | PuzzleChest |  |
+| 1018322 | message, property | 2 | HolidayTreeDeed, InteriorDecorator |  |
+| 1019002 | message | 2 | ArenaGump, PublicMoongate |  |
+| 1019003 | message | 2 | ArenaGump, PublicMoongate |  |
+| 1019068 | message | 2 | PlayerVendorGumps |  |
+| 1019069 | message | 2 | PlayerVendorGumps |  |
+| 1019070 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
+| 1019071 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
+| 1019073 | message | 2 | BaseWand |  |
+| 1024199 | property | 2 | Leathers |  |
+| 1024216 | property | 2 | Hides |  |
+| 1026583 | property | 2 | Ore |  |
+| 1038033 | message | 2 | ElectionGump |  |
+| 1038284 | message | 2 | ArmsLore, TasteID |  |
+| 1038285 | message | 2 | ArmsLore |  |
+| 1038318 | message | 2 | PlayerVendorGumps |  |
+| 1038322 | message | 2 | PlayerVendorGumps |  |
+| 1040015 | message | 2 | Bola |  |
+| 1040016 | message | 2 | Bola |  |
+| 1040019 | message | 2 | Bola |  |
+| 1040023 | message | 2 | Bola, Dismount |  |
+| 1042039 | message | 2 | Banner, HangingSkeleton |  |
+| 1042204 | message | 2 | FactionImbueGump, HorseBreederGump |  |
+| 1042256 | property, other | 2 | Sigil |  |
+| 1042257 | property, other | 2 | Sigil |  |
+| 1042258 | property, other | 2 | Sigil |  |
+| 1042259 | property, other | 2 | Sigil |  |
+| 1042266 | message | 2 | FlamingHead |  |
+| 1042274 | message | 2 | InteriorDecorator |  |
+| 1042275 | message | 2 | InteriorDecorator |  |
+| 1042402 | message | 2 | Incognito |  |
+| 1042495 | message | 2 | BaseHire |  |
+| 1042512 | message | 2 | Polymorph |  |
+| 1042549 | message | 2 | BaseBoatDeed, BaseDockedBoat |  |
+| 1042561 | message | 2 | Polymorph |  |
+| 1042593 | message | 2 | QuestGiverItem |  |
+| 1042672 | message | 2 | BankCheck |  |
+| 1042683 | message | 2 | ArcheryButteAddon |  |
+| 1042736 | message | 2 | BaseFactionTrap, Faction |  |
+| 1042763 | message | 2 | BankCheck, Gold |  |
+| 1042809 | message | 2 | BaseEscortable, EscortObjective |  |
+| 1042886 | property, other | 2 | Spellbook |  |
+| 1042891 | message | 2 | TrashChest |  |
+| 1043304 | property, other | 2 | VendorBackpack |  |
+| 1043306 | property, other | 2 | VendorBackpack |  |
+| 1043307 | property, other | 2 | VendorBackpack |  |
+| 1043310 | message | 2 | PlayerVendorGumps |  |
+| 1043354 | message | 2 | QuestConversation, QuestObjective |  |
+| 1044151 | message | 2 | CraftGumpItem |  |
+| 1044165 | message, other | 2 | CraftGump |  |
+| 1044276 | message | 2 | Repair |  |
+| 1045133 | message | 2 | SmallBODAcceptGump, SmallBODGump |  |
+| 1045134 | message | 2 | LargeBODAcceptGump, LargeBODGump |  |
+| 1045135 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
+| 1045136 | message | 2 | SmallBODAcceptGump, SmallBODGump |  |
+| 1045137 | message | 2 | LargeBODAcceptGump, LargeBODGump |  |
+| 1045139 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
+| 1045150 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
+| 1045153 | message | 2 | LargeBODGump, SmallBODGump |  |
+| 1045156 | message | 2 | LargeBOD, SmallBOD |  |
+| 1046439 | message | 2 | BaseTalisman, RunedSwitch |  |
+| 1048147 | message | 2 | Banker, Stealing |  |
+| 1049000 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
+| 1049005 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
+| 1049006 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
+| 1049011 | message | 2 | QuestSystem, VendorRentalGumps |  |
+| 1049069 | message | 2 | Impresario, QuestConversation |  |
+| 1049085 | message | 2 | PowderOfTemperament |  |
+| 1049086 | message | 2 | PowderOfTemperament |  |
+| 1049145 | property, message | 2 | SchmendrickApprenticeCorpse |  |
+| 1049319 | property, message | 2 | MilitiaFighter |  |
+| 1049343 | message | 2 | QuestItem |  |
+| 1049371 | message | 2 | PlayerMobile |  |
+| 1049384 | message | 2 | Mardoth, Uzeraan |  |
+| 1049385 | message | 2 | Mardoth, Uzeraan |  |
+| 1049436 | message | 2 | Justice |  |
+| 1049456 | message | 2 | EggBomb, SmokeBomb |  |
+| 1049463 | message, other | 2 | StatCapScroll |  |
+| 1049476 | message, other | 2 | StatCapScroll |  |
+| 1049487 | message | 2 | ChampionSkullBrazier |  |
+| 1049488 | message | 2 | ChampionSkullBrazier |  |
+| 1049513 | message | 2 | PowerScroll, ScrollofTranscendence |  |
+| 1049528 | message | 2 | Peacemaking |  |
+| 1049535 | message | 2 | Discordance |  |
+| 1049594 | message | 2 | AnimalLore |  |
+| 1049608 | property, other | 2 | BaseCreature |  |
+| 1049609 | message | 2 | VirtueGump |  |
+| 1049624 | message | 2 | Bola |  |
+| 1049639 | message, other | 2 | PowerScroll |  |
+| 1049644 | message, name | 2 | RecipeScroll |  |
+| 1049646 | property, other | 2 | BaseCreature |  |
+| 1049655 | message | 2 | AnimalTaming |  |
+| 1049666 | message | 2 | BaseCreature, ConfirmBreakCrystalGump |  |
+| 1049717 | message | 2 | VendorRentalGumps |  |
+| 1049718 | message | 2 | VendorRentalGumps |  |
+| 1049780 | message | 2 | DecorativeShield, HangingSkeleton |  |
+| 1050010 | message | 2 | BellOfTheDead |  |
+| 1050017 | message | 2 | BellOfTheDead |  |
+| 1050038 | message | 2 | Victoria |  |
+| 1050040 | property, message | 2 | BaseArmor |  |
+| 1050051 | message | 2 | BaseHouse, Chyloth |  |
+| 1052008 | message, name | 2 | Sacrifice, VirtueSystem |  |
+| 1052016 | message | 2 | Sacrifice |  |
+| 1052072 | message | 2 | SoulStone |  |
+| 1053034 | message | 2 | PlagueBeast |  |
+| 1054000 | property, other | 2 | BraceletOfBinding |  |
+| 1054025 | message | 2 | AnimalTaming |  |
+| 1054037 | message | 2 | Valor |  |
+| 1054055 | message | 2 | Objectives |  |
+| 1054076 | message | 2 | AmbitiousQueenQuest, SolenMatriarchQuest |  |
+| 1054139 | message | 2 | PowderOfTranslocation |  |
+| 1055121 | message, other | 2 | GainSkillObjective, Objectives |  |
+| 1055137 | property, other | 2 | Obsidian |  |
+| 1055138 | property, other | 2 | Obsidian |  |
+| 1060014 | message | 2 | BaseDoor, Teleporter |  |
+| 1060090 | message | 2 | BaseBashing, CrushingBlow |  |
+| 1060091 | message | 2 | CrushingBlow, DeathWatchBeetle |  |
+| 1060152 | message | 2 | KronusScroll |  |
+| 1060163 | message | 2 | BaseSpear, ParalyzingBlow |  |
+| 1060173 | message | 2 | PaladinSpell |  |
+| 1060179 | message | 2 | ImmolatingWeapon |  |
+| 1060181 | message | 2 | SpecialMove, WeaponAbility |  |
+| 1060193 | message | 2 | TithingGump |  |
+| 1060203 | message | 2 | CloseWounds, Poison |  |
+| 1060239 | message | 2 | HousePlacementTool |  |
+| 1060403 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1060404 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1060405 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1060406 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1060407 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1060408 | property | 2 | AOS, BaseQuiver |  |
+| 1060409 | property | 2 | AOS, BaseQuiver |  |
+| 1060410 | property | 2 | BaseArmor, BaseClothing |  |
+| 1060411 | property | 2 | AOS, BaseQuiver |  |
+| 1060412 | property | 2 | AOS, BaseQuiver |  |
+| 1060413 | property | 2 | AOS, BaseQuiver |  |
+| 1060415 | property | 2 | AOS, BaseQuiver |  |
+| 1060416 | property | 2 | AOS, ElvenGlasses |  |
+| 1060417 | property | 2 | AOS, ElvenGlasses |  |
+| 1060418 | property | 2 | AOS, ElvenGlasses |  |
+| 1060419 | property | 2 | AOS, ElvenGlasses |  |
+| 1060420 | property | 2 | AOS, ElvenGlasses |  |
+| 1060421 | property | 2 | AOS, ElvenGlasses |  |
+| 1060422 | property | 2 | AOS, ElvenGlasses |  |
+| 1060423 | property | 2 | AOS, ElvenGlasses |  |
+| 1060424 | property | 2 | AOS, ElvenGlasses |  |
+| 1060425 | property | 2 | AOS, ElvenGlasses |  |
+| 1060426 | property | 2 | AOS, ElvenGlasses |  |
+| 1060427 | property | 2 | AOS, ElvenGlasses |  |
+| 1060428 | property | 2 | AOS, ElvenGlasses |  |
+| 1060429 | property | 2 | AOS, ElvenGlasses |  |
+| 1060430 | property | 2 | AOS, ElvenGlasses |  |
+| 1060431 | property | 2 | AOS, BaseQuiver |  |
+| 1060432 | property | 2 | AOS, BaseQuiver |  |
+| 1060433 | property | 2 | AOS, BaseQuiver |  |
+| 1060434 | property | 2 | AOS, BaseQuiver |  |
+| 1060436 | property | 2 | AOS, BaseQuiver |  |
+| 1060439 | property | 2 | AOS, BaseQuiver |  |
+| 1060440 | property | 2 | AOS, BaseQuiver |  |
+| 1060441 | property | 2 | AOS, BaseQuiver |  |
+| 1060442 | property | 2 | AOS, BaseQuiver |  |
+| 1060443 | property | 2 | AOS, BaseQuiver |  |
+| 1060444 | property | 2 | AOS, BaseQuiver |  |
+| 1060450 | property | 2 | AOS |  |
+| 1060451 | property | 2 | AOS, AncientSmithyHammer |  |
+| 1060482 | property | 2 | AOS, TwilightLantern |  |
+| 1060483 | property | 2 | AOS, BaseQuiver |  |
+| 1060484 | property | 2 | AOS, BaseQuiver |  |
+| 1060486 | property | 2 | AOS, BaseQuiver |  |
+| 1060675 | message, window | 2 | HouseGumpAOS, PlayerVendorGumps |  |
+| 1060688 | message | 2 | HouseGumpAOS |  |
+| 1060689 | message | 2 | HouseGumpAOS |  |
+| 1060690 | message | 2 | HouseGumpAOS |  |
+| 1060691 | message | 2 | HouseGumpAOS |  |
+| 1060694 | message, window | 2 | HouseGumpAOS |  |
+| 1060712 | message | 2 | BaseHouse |  |
+| 1060730 | message | 2 | HouseGumpAOS |  |
+| 1060731 | message | 2 | HouseGumpAOS |  |
+| 1060732 | message | 2 | HouseGumpAOS |  |
+| 1060733 | message | 2 | HouseGumpAOS |  |
+| 1060734 | message | 2 | BaseHouse, HouseGumpAOS |  |
+| 1060738 | property | 2 | BankCheck |  |
+| 1060744 | property, other | 2 | CommunicationCrystals |  |
+| 1060745 | property, other | 2 | CommunicationCrystals |  |
+| 1060746 | property, other | 2 | CommunicationCrystals |  |
+| 1060768 | message, property | 2 | EnragedCreatures |  |
+| 1060804 | property, other | 2 | RecallRune |  |
+| 1060805 | property, other | 2 | RecallRune |  |
+| 1060806 | property, other | 2 | RecallRune |  |
+| 1060808 | message | 2 | MainPlantGump |  |
+| 1060830 | property | 2 | PlantItem |  |
+| 1060836 | message, other | 2 | QuestCancelConfirmGump, QuestSystem |  |
+| 1060848 | message | 2 | Dismount, RidingSwipe |  |
+| 1061067 | message | 2 | SoulStone |  |
+| 1061075 | message | 2 | CancelRenewInventoryInsuranceGump, Insurance |  |
+| 1061079 | message | 2 | Insurance |  |
+| 1061114 | property | 2 | BaseHouse |  |
+| 1061122 | message | 2 | HousePlacementTool |  |
+| 1061145 | message | 2 | MovingCrate |  |
+| 1061167 | property | 2 | BaseWeapon |  |
+| 1061169 | property | 2 | BaseSpawner, BaseWeapon |  |
+| 1061282 | message | 2 | SacredJourney |  |
+| 1061283 | message | 2 | Dismount, WeaponAbilityPackets |  |
+| 1061605 | message | 2 | SummonFamiliar |  |
+| 1061620 | message | 2 | BloodOathSpell |  |
+| 1061633 | message | 2 | Polymorph |  |
+| 1061634 | message | 2 | DisguiseKit, TribalPaint |  |
+| 1061646 | message | 2 | AnimalLore |  |
+| 1061647 | message | 2 | AnimalLore |  |
+| 1061648 | message | 2 | AnimalLore |  |
+| 1061649 | message | 2 | AnimalLore |  |
+| 1061650 | message | 2 | AnimalLore |  |
+| 1061687 | message | 2 | Strangle |  |
+| 1061688 | message | 2 | CorpseSkin |  |
+| 1061894 | message | 2 | PlantBowl |  |
+| 1061895 | message | 2 | PlantBowl |  |
+| 1061908 | message | 2 | GreenThorns |  |
+| 1062040 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
+| 1062049 | message | 2 | Moongate |  |
+| 1062071 | message | 2 | BaseHouse |  |
+| 1062214 | message | 2 | BOBGump, ItemInsuranceMenuGump |  |
+| 1062215 | message | 2 | BOBFilterGump, BOBGump |  |
+| 1062217 | message | 2 | BOBFilterGump, BOBGump |  |
+| 1062298 | message | 2 | SoulStone |  |
+| 1062299 | message | 2 | SoulStone |  |
+| 1062300 | message | 2 | SoulStone |  |
+| 1062335 | message | 2 | VendorRentalContract |  |
+| 1062343 | message | 2 | VendorRentalContract |  |
+| 1062344 | property, other | 2 | BulkOrderBook |  |
+| 1062352 | message | 2 | VendorRentalContract |  |
+| 1062374 | message | 2 | VendorRentalGumps |  |
+| 1062392 | message | 2 | BaseHouse |  |
+| 1062452 | property, other | 2 | RecallRune |  |
+| 1062453 | property, other | 2 | RecallRune |  |
+| 1062454 | property, other | 2 | RecallRune |  |
+| 1062471 | message | 2 | Corpse, DuelContext |  |
+| 1062472 | message | 2 | Corpse, DuelContext |  |
+| 1062485 | message | 2 | VendorRentalGumps |  |
+| 1062486 | message | 2 | VendorRentalContract, VendorRentalGumps |  |
+| 1062492 | message | 2 | Container |  |
+| 1062507 | message | 2 | RentedVendor, VendorRentalGumps |  |
+| 1062509 | message | 2 | PlayerVendorGumps, VendorRentalGumps |  |
+| 1062521 | message, other | 2 | BaseHouse, HouseRegion |  |
+| 1062679 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
+| 1062680 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
+| 1062681 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
+| 1062719 | message | 2 | ArcheryButteAddon |  |
+| 1062839 | message | 2 | Mistletoe, Wreath |  |
+| 1062927 | message | 2 | BloodRose, RoseOfTrinsic |  |
+| 1062943 | message | 2 | CreateGuildGump, GuildInvitationRequest |  |
+| 1062944 | message | 2 | CounterAttack, Evasion |  |
+| 1062953 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump |  |
+| 1062955 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump |  |
+| 1062956 | message, other | 2 | GuildMemberInfoGump, GuildRosterGump |  |
+| 1062974 | message | 2 | BaseGuildGump, GuildRosterGump |  |
+| 1063014 | message | 2 | BaseGuildGump, GuildInfoGump |  |
+| 1063025 | message | 2 | GuildInfoGump, OtherGuildInfo |  |
+| 1063131 | message | 2 | SurpriseAttack |  |
+| 1063132 | message | 2 | MirrorImage |  |
+| 1063133 | message | 2 | MirrorImage |  |
+| 1063148 | message | 2 | GuildMemberInfoGump |  |
+| 1063161 | message | 2 | Backstab, SurpriseAttack |  |
+| 1063218 | message | 2 | StoneFormSpell |  |
+| 1063219 | message | 2 | AnimalForm |  |
+| 1063225 | message, name | 2 | HonorContext, VirtueSystem |  |
+| 1063226 | message, name | 2 | HonorContext, VirtueSystem |  |
+| 1063228 | message, name | 2 | HonorContext, VirtueSystem |  |
+| 1063247 | message | 2 | EminosKatanaChest, HaochisTreasureChest |  |
+| 1063256 | message | 2 | HonorContext |  |
+| 1063259 | property, other | 2 | RecallRune |  |
+| 1063260 | property, other | 2 | RecallRune |  |
+| 1063487 | message | 2 | CharacterCreation |  |
+| 1070698 | message | 2 | CreateGuildGump, GuildInvitationRequest |  |
+| 1070709 | message | 2 | SoulStone |  |
+| 1070746 | message | 2 | GuildMemberInfoGump |  |
+| 1070747 | message | 2 | OtherGuildInfo |  |
+| 1070750 | message | 2 | OtherGuildInfo |  |
+| 1070772 | message | 2 | EggBomb, SmokeBomb |  |
+| 1070833 | message, other | 2 | FanningFire |  |
+| 1070846 | message, other | 2 | RuneCorruption |  |
+| 1070849 | message | 2 | DrainLifeAttack |  |
+| 1070902 | message | 2 | Bola |  |
+| 1070928 | property, other | 2 | BaseInstrument |  |
+| 1070931 | message | 2 | BasePigmentsOfTokuno |  |
+| 1070972 | message | 2 | ConfirmHeritageGump, PromotionalToken |  |
+| 1070980 | message | 2 | TreasuresOfTokuno |  |
+| 1071896 | message | 2 | PlagueBeastOrgans |  |
+| 1072060 | message | 2 | Spell |  |
+| 1072071 | message | 2 | Ilhenir, InterredGrizzle  |  |
+| 1072072 | message | 2 | Ilhenir, InterredGrizzle  |  |
+| 1072201 | message, other | 2 | BaseQuestGump, QuestRewardGump |  |
+| 1072221 | message | 2 | BaseSpear, JukaWarrior |  |
+| 1072400 | message, property | 2 | BaseTalisman |  |
+| 1072523 | message | 2 | MondainsLegacy, TreasuresOfTokuno |  |
+| 1072529 | message | 2 | BaseConflagrationPotion, BaseConfusionBlastPotion |  |
+| 1072846 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1074017 | message | 2 | BoonCollector |  |
+| 1074270 | message | 2 | ArcaneSummon, BaseTalisman |  |
+| 1074360 | message | 2 | Aquarium, MLQuestEntry |  |
+| 1074384 | message | 2 | MindRot, PsychicAttack |  |
+| 1074478 | message, name | 2 | BoneTable |  |
+| 1074514 | message | 2 | Aquarium |  |
+| 1074782 | message | 2 | CollectObjective, KillObjective |  |
+| 1074836 | message | 2 | BaseQuiver, FishBowl |  |
+| 1074882 | message, other | 2 | BaseTalisman |  |
+| 1074976 | message | 2 | BaseConfirmGump, RewardGump |  |
+| 1074977 | message | 2 | BaseConfirmGump, RewardGump |  |
+| 1075124 | message | 2 | AttuneWeapon, EtherealVoyage |  |
+| 1075209 | message | 2 | FountainOfLife |  |
+| 1075265 | property | 2 | BaseQuiver |  |
+| 1076164 | message | 2 | TinkerGuildmaster, WeaponEngravingTool |  |
+| 1076165 | message | 2 | WeaponEngravingTool |  |
+| 1076166 | message | 2 | WeaponEngravingTool |  |
+| 1076167 | message | 2 | TinkerGuildmaster, WeaponEngravingTool |  |
+| 1076178 | message | 2 | WeaponEngravingTool |  |
+| 1076179 | message | 2 | WeaponEngravingTool |  |
+| 1076194 | message | 2 | CharacterStatue, CharacterStatueMaker |  |
+| 1076198 | message | 2 | Cannon |  |
+| 1076203 | message | 2 | Cannon |  |
+| 1076207 | property | 2 | Cannon |  |
+| 1076275 | message, name | 2 | TableWithPurpleCloth |  |
+| 1076276 | message, name | 2 | TableWithBlueCloth |  |
+| 1076277 | message, name | 2 | TableWithRedCloth |  |
+| 1076278 | message, name | 2 | TableWithOrangeCloth |  |
+| 1077951 | message | 2 | ScrollofAlacrity, ScrollofTranscendence |  |
+| 1078115 | message, window | 2 | SoulStone |  |
+| 1078361 | message | 2 | BarkeeperGump |  |
+| 1078366 | message | 2 | BarkeeperGump, BarkeeperTitleGump |  |
+| 1079978 | property | 2 | BaseQuiver, BaseWeapon |  |
+| 1080041 | message | 2 | SandMiningBook, StoneMiningBook |  |
+| 1080457 | property | 2 | AnkhOfSacrifice, MiningCart |  |
+| 1094725 | message | 2 | MiningCart |  |
+| 1094935 | message | 2 | ScrollofAlacrity, ScrollofTranscendence |  |
+| 1112567 | message, other | 2 | FlySpell |  |
+| 1114066 | message | 2 | Bola, Dismount |  |
+| 1114333 | message | 2 | Mardoth, Uzeraan |  |
+| 1114416 | message | 2 | TreasureMap |  |
+| 1114443 | message | 2 | PowerGenerator |  |
+| 1114444 | message | 2 | PowerGenerator |  |
+| 1114450 | message | 2 | TalismanSummons, VorpalBunny |  |
+| 1115900 | message | 2 | EndlessDecanter |  |
+| 1150065 | message | 2 | FireFliesDeed |  |
+| 1150294 | property, message | 2 | StValentinesBears |  |
+| 1151836 | message | 2 | BasePigmentsOfTokuno, DyeTub |  |
+| 1152273 | property, other | 2 | CupidsArrow |  |
+| 3000087 | message | 2 | CollectObjective, KillObjective |  |
+| 3000222 | message | 2 | PartyCommands |  |
+| 3000363 | message | 2 | HousePlacementTool |  |
+| 3006108 | property | 2 | ContextMenu |  |
+| 3006112 | property | 2 | ContextMenu |  |
+| 3006114 | property | 2 | ContextMenu |  |
+| 500024 | message | 1 | BaseDoor |  |
+| 500039 | message | 1 | QuestLogDetailedGump |  |
+| 500108 | message | 1 | StaminaSystem |  |
+| 500109 | message | 1 | StaminaSystem |  |
+| 500112 | message | 1 | PlayerMobile |  |
+| 500113 | message | 1 | PlayerMobile |  |
+| 500135 | message | 1 | Meditation |  |
+| 500182 | message | 1 | PageQueue |  |
+| 500186 | message | 1 | BaseVendor |  |
+| 500187 | message | 1 | BaseVendor |  |
+| 500190 | message | 1 | BaseVendor |  |
+| 500192 | message | 1 | BaseVendor |  |
+| 500200 | message | 1 | BaseHire |  |
+| 500208 | message | 1 | BlankMap |  |
+| 500210 | message | 1 | Snooping |  |
+| 500215 | message | 1 | BaseWeapon |  |
+| 500231 | message | 1 | BaseCurePotion |  |
+| 500232 | message | 1 | BaseCurePotion |  |
+| 500235 | message | 1 | BaseHealPotion |  |
+| 500236 | message | 1 | BaseExplosionPotion |  |
+| 500263 | message | 1 | BaseWeapon |  |
+| 500278 | message | 1 | Spell |  |
+| 500318 | message | 1 | OilFlask |  |
+| 500321 | message | 1 | Anatomy |  |
+| 500323 | message | 1 | Anatomy |  |
+| 500328 | message | 1 | AnimalLore |  |
+| 500334 | message | 1 | AnimalLore |  |
+| 500343 | message | 1 | ItemIdentification |  |
+| 500349 | message | 1 | ArmsLore |  |
+| 500352 | message | 1 | ArmsLore |  |
+| 500366 | message | 1 | YarnsAndThreads |  |
+| 500367 | message | 1 | YarnsAndThreads |  |
+| 500368 | message | 1 | YarnsAndThreads |  |
+| 500369 | message | 1 | BallotBox |  |
+| 500371 | message | 1 | BallotBox |  |
+| 500377 | message | 1 | BallotBox |  |
+| 500381 | message | 1 | Banker |  |
+| 500386 | message | 1 | Banker |  |
+| 500397 | message | 1 | Begging |  |
+| 500398 | message | 1 | Begging |  |
+| 500401 | message | 1 | Begging |  |
+| 500402 | message | 1 | Begging |  |
+| 500405 | message | 1 | Begging |  |
+| 500406 | message | 1 | Begging |  |
+| 500424 | message | 1 | PrismaticAmber |  |
+| 500449 | message | 1 | Sheep |  |
+| 500450 | message | 1 | Lumberjacking |  |
+| 500452 | message | 1 | Sheep |  |
+| 500462 | message | 1 | HarvestTarget |  |
+| 500467 | message | 1 | BaseCreature |  |
+| 500479 | message | 1 | BaseCreature |  |
+| 500483 | message | 1 | BaseCreature |  |
+| 500490 | message | 1 | BladedItemTarget |  |
+| 500491 | message | 1 | BladedItemTarget |  |
+| 500492 | message | 1 | BladedItemTarget |  |
+| 500494 | message | 1 | BladedItemTarget |  |
+| 500592 | message | 1 | ArcheryButteAddon |  |
+| 500599 | message | 1 | ArcheryButteAddon |  |
+| 500604 | message | 1 | ArcheryButteAddon |  |
+| 500605 | message | 1 | RealEstateBroker |  |
+| 500606 | message | 1 | RealEstateBroker |  |
+| 500608 | message | 1 | RealEstateBroker |  |
+| 500609 | message | 1 | RealEstateBroker |  |
+| 500613 | message | 1 | Peacemaking |  |
+| 500615 | message | 1 | Peacemaking |  |
+| 500617 | message | 1 | BaseInstrument |  |
+| 500619 | message | 1 | BaseInstrument |  |
+| 500620 | message | 1 | Campfire |  |
+| 500621 | message | 1 | Campfire |  |
+| 500636 | message | 1 | LockableContainer |  |
+| 500637 | message | 1 | LockableContainer |  |
+| 500641 | message | 1 | Spell |  |
+| 500647 | message | 1 | PlayerMobile |  |
+| 500660 | message | 1 | BaseGuard |  |
+| 500669 | message | 1 | BaseGuard |  |
+| 500670 | message | 1 | BaseGuard |  |
+| 500674 | message | 1 | CommunicationCrystals |  |
+| 500675 | message | 1 | CommunicationCrystals |  |
+| 500676 | message | 1 | CommunicationCrystals |  |
+| 500677 | message | 1 | CommunicationCrystals |  |
+| 500678 | message | 1 | CommunicationCrystals |  |
+| 500679 | message | 1 | CommunicationCrystals |  |
+| 500680 | message | 1 | CommunicationCrystals |  |
+| 500685 | message | 1 | OilFlask |  |
+| 500722 | message | 1 | TreasuresOfTokuno |  |
+| 500737 | message | 1 | LeaveFactionGump |  |
+| 500751 | message | 1 | DartBoard |  |
+| 500760 | message | 1 | DeceitBrazier |  |
+| 500761 | message | 1 | DeceitBrazier |  |
+| 500801 | message | 1 | RejuvinationAnkhs |  |
+| 500802 | message | 1 | RejuvinationAnkhs |  |
+| 500803 | message | 1 | RejuvinationAnkhs |  |
+| 500807 | message | 1 | RejuvinationAnkhs |  |
+| 500817 | message | 1 | DetectHidden |  |
+| 500819 | message | 1 | DetectHidden |  |
+| 500837 | message | 1 | Beverage |  |
+| 500840 | message | 1 | Aquarium |  |
+| 500841 | message | 1 | Beverage |  |
+| 500842 | message | 1 | Beverage |  |
+| 500848 | message | 1 | Beverage |  |
+| 500852 | message | 1 | SpikeTrap |  |
+| 500853 | message | 1 | SawTrap |  |
+| 500855 | message | 1 | GasTrap |  |
+| 500856 | message | 1 | Dyes |  |
+| 500857 | message | 1 | Dyes |  |
+| 500867 | message | 1 | Food |  |
+| 500868 | message | 1 | Food |  |
+| 500869 | message | 1 | Food |  |
+| 500870 | message | 1 | Food |  |
+| 500871 | message | 1 | Food |  |
+| 500872 | message | 1 | Food |  |
+| 500901 | message | 1 | EscortObjective |  |
+| 500902 | message | 1 | EscortObjective |  |
+| 500906 | message | 1 | EvalInt |  |
+| 500910 | message | 1 | EvalInt |  |
+| 500952 | message | 1 | Bandage |  |
+| 500956 | message | 1 | Bandage |  |
+| 500961 | message | 1 | Bandage |  |
+| 500962 | message | 1 | Bandage |  |
+| 500963 | message | 1 | Bandage |  |
+| 500966 | message | 1 | Bandage |  |
+| 500967 | message | 1 | Bandage |  |
+| 500972 | message | 1 | Fishing |  |
+| 500974 | message | 1 | Fishing |  |
+| 500979 | message | 1 | SpecialFishingNet |  |
+| 501000 | message | 1 | ForensicEval |  |
+| 501002 | message | 1 | ForensicEval |  |
+| 501004 | message | 1 | ForensicEval |  |
+| 501015 | message | 1 | FruitTrees |  |
+| 501016 | message | 1 | FruitTrees |  |
+| 501017 | message | 1 | FruitTrees |  |
+| 501022 | message | 1 | DyeTub |  |
+| 501023 | message | 1 | DyeTub |  |
+| 501024 | message | 1 | GateTravel |  |
+| 501029 | message | 1 | RecallSpellTarget |  |
+| 501039 | message | 1 | Resurrection |  |
+| 501041 | message | 1 | Resurrection |  |
+| 501043 | message | 1 | Resurrection |  |
+| 501050 | message | 1 | ThiefGuildmaster |  |
+| 501051 | message | 1 | ThiefGuildmaster |  |
+| 501052 | message | 1 | BaseGuildmaster |  |
+| 501053 | message | 1 | BaseGuildmaster |  |
+| 501054 | message | 1 | BaseGuildmaster |  |
+| 501129 | property | 1 | PlayerMobile |  |
+| 501133 | message | 1 | GuildmasterGump |  |
+| 501145 | message | 1 | GuildDeed |  |
+| 501153 | message | 1 | CreateGuildGump |  |
+| 501158 | message | 1 | Guildstone |  |
+| 501161 | message | 1 | RecruitTarget |  |
+| 501162 | message | 1 | RecruitTarget |  |
+| 501163 | message | 1 | RecruitTarget |  |
+| 501164 | message | 1 | RecruitTarget |  |
+| 501166 | message | 1 | RecruitTarget |  |
+| 501178 | message | 1 | GuildMemberInfoGump |  |
+| 501179 | message | 1 | GuildMemberInfoGump |  |
+| 501183 | message | 1 | GuildDeclareWarGump |  |
+| 501184 | message | 1 | GuildDeclareWarGump |  |
+| 501197 | message | 1 | GuildTeleporter |  |
+| 501201 | message | 1 | HangoverCure |  |
+| 501204 | message | 1 | HangoverCure |  |
+| 501206 | message | 1 | HangoverCure |  |
+| 501228 | message | 1 | BaseHealer |  |
+| 501229 | message | 1 | BaseHealer |  |
+| 501237 | message | 1 | Hiding |  |
+| 501238 | message | 1 | Hiding |  |
+| 501240 | message | 1 | Hiding |  |
+| 501241 | message | 1 | Hiding |  |
+| 501263 | message | 1 | BaseMount |  |
+| 501264 | message | 1 | BaseMount |  |
+| 501280 | message | 1 | BaseDoor |  |
+| 501282 | message | 1 | BaseDoor |  |
+| 501293 | message | 1 | HouseSign |  |
+| 501297 | message | 1 | BaseHouse |  |
+| 501298 | message | 1 | BaseHouse |  |
+| 501299 | message | 1 | BaseHouse |  |
+| 501300 | message | 1 | BaseHouse |  |
+| 501303 | message | 1 | HouseGump |  |
+| 501310 | message | 1 | HouseGump |  |
+| 501311 | message | 1 | HeritageTokenGump |  |
+| 501316 | message | 1 | HouseGump |  |
+| 501318 | message | 1 | HouseGump |  |
+| 501319 | message | 1 | HouseGump |  |
+| 501327 | message | 1 | HouseGump |  |
+| 501329 | message | 1 | HouseGump |  |
+| 501330 | message | 1 | HouseGump |  |
+| 501337 | message | 1 | BaseHouse |  |
+| 501338 | message | 1 | BaseHouse |  |
+| 501339 | message | 1 | BaseHouse |  |
+| 501340 | message | 1 | BaseHouse |  |
+| 501341 | message | 1 | BaseHouse |  |
+| 501343 | message | 1 | BaseHouse |  |
+| 501346 | message | 1 | BaseHouse |  |
+| 501360 | message | 1 | BaseHouse |  |
+| 501361 | message | 1 | BaseHouse |  |
+| 501364 | message | 1 | BaseHouse |  |
+| 501368 | message | 1 | BaseHouse |  |
+| 501370 | message | 1 | BaseHouse |  |
+| 501374 | message | 1 | BaseHouse |  |
+| 501375 | message | 1 | BaseHouse |  |
+| 501376 | message | 1 | BaseHouse |  |
+| 501384 | message | 1 | BaseHouse |  |
+| 501423 | message | 1 | BaseBoat |  |
+| 501443 | message | 1 | BaseBoat |  |
+| 501444 | message | 1 | BaseBoat |  |
+| 501445 | message | 1 | BaseBoat |  |
+| 501446 | message | 1 | BaseBoat |  |
+| 501447 | message | 1 | BaseBoat |  |
+| 501487 | message | 1 | OnSpeech |  |
+| 501505 | message | 1 | OnSpeech |  |
+| 501508 | message | 1 | BaseCreature |  |
+| 501509 | message | 1 | BaseCreature |  |
+| 501510 | message | 1 | BaseCreature |  |
+| 501516 | message | 1 | OnSpeech |  |
+| 501539 | message | 1 | BaseCreature |  |
+| 501540 | message | 1 | BaseCreature |  |
+| 501548 | message | 1 | BaseCreature |  |
+| 501562 | message | 1 | PlayerMurderSystem |  |
+| 501587 | message | 1 | Provocation |  |
+| 501590 | message | 1 | Provocation |  |
+| 501591 | message | 1 | Provocation |  |
+| 501593 | message | 1 | Provocation |  |
+| 501599 | message | 1 | Provocation |  |
+| 501602 | message | 1 | Provocation |  |
+| 501605 | message | 1 | TribalPaint |  |
+| 501614 | message | 1 | Inscribe |  |
+| 501616 | message | 1 | Inscribe |  |
+| 501617 | message | 1 | Inscribe |  |
+| 501618 | message | 1 | Inscribe |  |
+| 501647 | message | 1 | HouseRegion |  |
+| 501656 | message | 1 | BaseHouse |  |
+| 501657 | message | 1 | BaseHouse |  |
+| 501669 | message | 1 | HouseGump |  |
+| 501672 | message | 1 | Key |  |
+| 501673 | message | 1 | Key |  |
+| 501680 | message | 1 | KeyRing |  |
+| 501685 | message | 1 | KeyRing |  |
+| 501689 | message | 1 | KeyRing |  |
+| 501691 | message | 1 | KeyRing |  |
+| 501693 | message | 1 | Faction |  |
+| 501695 | message | 1 | Kindling |  |
+| 501696 | message | 1 | Kindling |  |
+| 501698 | message | 1 | TribalPaint |  |
+| 501702 | message | 1 | DisguiseKit |  |
+| 501703 | message | 1 | DisguiseKit |  |
+| 501704 | message | 1 | DisguiseKit |  |
+| 501705 | message | 1 | DisguiseKit |  |
+| 501706 | message | 1 | DisguiseKit |  |
+| 501707 | message | 1 | DisguiseKit |  |
+| 501717 | message | 1 | BaseHouse |  |
+| 501727 | message | 1 | BaseHouse |  |
+| 501736 | message | 1 | BaseHouse |  |
+| 501737 | message | 1 | BaseHouse |  |
+| 501761 | message | 1 | MagicLock |  |
+| 501763 | message | 1 | MagicLock |  |
+| 501774 | message | 1 | MagicFish |  |
+| 501800 | message | 1 | HouseRaffleRegion |  |
+| 501808 | message | 1 | QueryMakersMarkGump |  |
+| 501809 | message | 1 | QueryMakersMarkGump |  |
+| 501822 | message | 1 | TrainingDummies |  |
+| 501830 | message | 1 | PickpocketDips |  |
+| 501831 | message | 1 | PickpocketDips |  |
+| 501834 | message | 1 | PickpocketDips |  |
+| 501838 | message | 1 | ThiefGuildmaster |  |
+| 501839 | message | 1 | ThiefGuildmaster |  |
+| 501845 | message | 1 | Meditation |  |
+| 501846 | message | 1 | Meditation |  |
+| 501849 | message | 1 | Meditation |  |
+| 501850 | message | 1 | Meditation |  |
+| 501851 | message | 1 | Meditation |  |
+| 501862 | message | 1 | Mining |  |
+| 501863 | message | 1 | Mining |  |
+| 501891 | message | 1 | MessageInABottle |  |
+| 501926 | message | 1 | NewPlayerTicket |  |
+| 501927 | message | 1 | NewPlayerTicket |  |
+| 501928 | message | 1 | NewPlayerTicket |  |
+| 501929 | message | 1 | NewPlayerTicket |  |
+| 501930 | message | 1 | NewPlayerTicket |  |
+| 501931 | message | 1 | NewPlayerTicket |  |
+| 501943 | message | 1 | SpellTarget |  |
+| 501947 | message | 1 | OilFlask |  |
+| 501971 | message | 1 | Ore |  |
+| 501972 | message | 1 | Ore |  |
+| 501978 | message | 1 | Ore |  |
+| 501979 | message | 1 | Ore |  |
+| 501986 | message | 1 | Ore |  |
+| 501988 | message | 1 | Ore |  |
+| 501990 | message | 1 | Ore |  |
+| 502020 | message | 1 | BaseAI |  |
+| 502038 | message | 1 | BaseAI |  |
+| 502051 | message | 1 | TransferItem |  |
+| 502052 | message | 1 | TransferItem |  |
+| 502060 | message | 1 | BaseCreature |  |
+| 502068 | message | 1 | LockPick |  |
+| 502069 | message | 1 | LockPick |  |
+| 502072 | message | 1 | LockPick |  |
+| 502073 | message | 1 | LockPick |  |
+| 502074 | message | 1 | LockPick |  |
+| 502075 | message | 1 | LockPick |  |
+| 502076 | message | 1 | LockPick |  |
+| 502077 | message | 1 | BaseArmor |  |
+| 502079 | message | 1 | BaseInstrument |  |
+| 502086 | message | 1 | YoungGumps |  |
+| 502089 | message | 1 | ThiefGuildmaster |  |
+| 502090 | message | 1 | Faction |  |
+| 502097 | message | 1 | HouseRegion |  |
+| 502100 | message | 1 | HouseRegion |  |
+| 502103 | message | 1 | HouseRegion |  |
+| 502106 | message | 1 | HouseRegion |  |
+| 502112 | message | 1 | BaseHouse |  |
+| 502113 | message | 1 | BaseHouse |  |
+| 502117 | message | 1 | BaseHouse |  |
+| 502120 | message | 1 | BaseHouse |  |
+| 502121 | message | 1 | BaseHouse |  |
+| 502122 | message | 1 | PlayerMurderSystem |  |
+| 502123 | message | 1 | PlayerMurderSystem |  |
+| 502124 | message | 1 | PlayerMurderSystem |  |
+| 502125 | message | 1 | PlayerMurderSystem |  |
+| 502126 | message | 1 | PlayerMurderSystem |  |
+| 502131 | message | 1 | Guild |  |
+| 502134 | message | 1 | PlayerMurderSystem |  |
+| 502136 | message | 1 | Poison |  |
+| 502137 | message | 1 | Poisoning |  |
+| 502138 | message | 1 | BasePotion |  |
+| 502139 | message | 1 | Poisoning |  |
+| 502142 | message | 1 | Poisoning |  |
+| 502148 | message | 1 | Poisoning |  |
+| 502172 | message | 1 | BasePotion |  |
+| 502218 | message | 1 | OilFlask |  |
+| 502228 | message | 1 | TasteID |  |
+| 502229 | message | 1 | TasteID |  |
+| 502233 | message | 1 | PotionKeg |  |
+| 502236 | message | 1 | PotionKeg |  |
+| 502242 | message | 1 | PotionKeg |  |
+| 502243 | message | 1 | PotionKeg |  |
+| 502244 | message | 1 | PotionKeg |  |
+| 502245 | message | 1 | PotionKeg |  |
+| 502275 | message | 1 | GuardedRegion |  |
+| 502354 | message | 1 | RecallSpellTarget |  |
+| 502366 | message | 1 | RemoveTrap |  |
+| 502367 | message | 1 | RemoveTrap |  |
+| 502377 | message | 1 | RemoveTrap |  |
+| 502385 | message | 1 | PrismaticCrystal |  |
+| 502401 | message | 1 | Runebook |  |
+| 502402 | message | 1 | Runebook |  |
+| 502406 | message | 1 | Runebook |  |
+| 502409 | message | 1 | Runebook |  |
+| 502410 | message | 1 | Runebook |  |
+| 502414 | message | 1 | RunebookGump |  |
+| 502415 | message | 1 | RunebookGump |  |
+| 502416 | message | 1 | RunebookGump |  |
+| 502417 | message | 1 | RunebookGump |  |
+| 502421 | message | 1 | Runebook |  |
+| 502431 | message | 1 | Scales |  |
+| 502432 | message | 1 | Scales |  |
+| 502434 | message | 1 | Scissors |  |
+| 502444 | message | 1 | SpiritSpeak |  |
+| 502445 | message | 1 | SpiritSpeak |  |
+| 502464 | message | 1 | ShepherdsCrook |  |
+| 502468 | message | 1 | ShepherdsCrook |  |
+| 502469 | message | 1 | AnimalTaming |  |
+| 502475 | message | 1 | ShepherdsCrook |  |
+| 502479 | message | 1 | ShepherdsCrook |  |
+| 502483 | message | 1 | BaseBoat |  |
+| 502484 | message | 1 | BaseBoat |  |
+| 502485 | message | 1 | BaseBoat |  |
+| 502490 | message | 1 | Hold |  |
+| 502491 | message | 1 | Hold |  |
+| 502507 | message | 1 | SerpentPillar |  |
+| 502508 | message | 1 | SerpentPillar |  |
+| 502515 | message | 1 | BaseBoat |  |
+| 502531 | message | 1 | BaseBoat |  |
+| 502575 | message | 1 | BaseBoat |  |
+| 502576 | message | 1 | BaseBoat |  |
+| 502577 | message | 1 | BaseBoat |  |
+| 502580 | message | 1 | BaseBoat |  |
+| 502615 | message | 1 | FireworksWand |  |
+| 502620 | message | 1 | MelisandesHairDye |  |
+| 502622 | message | 1 | MelisandesHairDye |  |
+| 502626 | message | 1 | Meditation |  |
+| 502629 | message | 1 | JailRegion |  |
+| 502630 | message | 1 | Spell |  |
+| 502642 | message | 1 | Spell |  |
+| 502644 | message | 1 | Spell |  |
+| 502646 | message | 1 | Spell |  |
+| 502673 | message | 1 | AnimalTrainer |  |
+| 502677 | message | 1 | AnimalTrainer |  |
+| 502679 | message | 1 | AnimalTrainer |  |
+| 502692 | message | 1 | Brazier |  |
+| 502693 | message | 1 | GumpToggleItems |  |
+| 502694 | message | 1 | GumpToggleItems |  |
+| 502698 | message | 1 | Stealing |  |
+| 502699 | message | 1 | Stealing |  |
+| 502700 | message | 1 | Stealing |  |
+| 502704 | message | 1 | Stealing |  |
+| 502706 | message | 1 | Stealing |  |
+| 502709 | message | 1 | Stealing |  |
+| 502722 | message | 1 | Stealing |  |
+| 502723 | message | 1 | Stealing |  |
+| 502724 | message | 1 | Stealing |  |
+| 502725 | message | 1 | Stealth |  |
+| 502726 | message | 1 | Stealth |  |
+| 502727 | message | 1 | Stealth |  |
+| 502730 | message | 1 | Stealth |  |
+| 502731 | message | 1 | Stealth |  |
+| 502789 | message | 1 | AnimalTaming |  |
+| 502790 | message | 1 | AnimalTaming |  |
+| 502794 | message | 1 | AnimalTaming |  |
+| 502795 | message | 1 | AnimalTaming |  |
+| 502796 | message | 1 | AnimalTaming |  |
+| 502797 | message | 1 | AnimalTaming |  |
+| 502798 | message | 1 | AnimalTaming |  |
+| 502799 | message | 1 | AnimalTaming |  |
+| 502802 | message | 1 | AnimalTaming |  |
+| 502805 | message | 1 | AnimalTaming |  |
+| 502806 | message | 1 | AnimalTaming |  |
+| 502807 | message | 1 | TasteID |  |
+| 502808 | message | 1 | PlayerMobile |  |
+| 502813 | message | 1 | TasteID |  |
+| 502815 | message | 1 | TasteID |  |
+| 502820 | message | 1 | TasteID |  |
+| 502823 | message | 1 | TasteID |  |
+| 502868 | message | 1 | BaseShieldGuard |  |
+| 502921 | message | 1 | DefTinkering |  |
+| 502942 | message | 1 | MagicTrap |  |
+| 502967 | message | 1 | BaseEquipableLight |  |
+| 502968 | message | 1 | BaseEquipableLight |  |
+| 502969 | message | 1 | BaseEquipableLight |  |
+| 502970 | message | 1 | BaseEquipableLight |  |
+| 502972 | message | 1 | BaseEquipableLight |  |
+| 502976 | message | 1 | TownCrier |  |
+| 502991 | message | 1 | Tracking |  |
+| 502993 | message | 1 | Tracking |  |
+| 502995 | message | 1 | Tracking |  |
+| 502998 | message | 1 | TrappableContainer.ExecuteTrap |  |
+| 502999 | message | 1 | TrappableContainer.ExecuteTrap |  |
+| 503000 | message | 1 | TrappableContainer.ExecuteTrap |  |
+| 503004 | message | 1 | TrappableContainer.ExecuteTrap |  |
+| 503013 | message | 1 | TreasureMap |  |
+| 503014 | message | 1 | TreasureMap |  |
+| 503017 | message | 1 | TreasureMap |  |
+| 503018 | message | 1 | TreasureMap |  |
+| 503019 | message | 1 | TreasureMap |  |
+| 503021 | message | 1 | TreasureMap |  |
+| 503023 | message | 1 | TreasureMap |  |
+| 503024 | message | 1 | TreasureMap |  |
+| 503030 | message | 1 | TreasureMap |  |
+| 503032 | message | 1 | TreasureMap |  |
+| 503035 | message | 1 | TreasureMap |  |
+| 503098 | message | 1 | Unlock |  |
+| 503099 | message | 1 | Unlock |  |
+| 503170 | message | 1 | Fishing |  |
+| 503175 | message | 1 | Fishing |  |
+| 503177 | message | 1 | TrackArrow |  |
+| 503201 | message | 1 | PlayerVendorGumps |  |
+| 503202 | message | 1 | PlayerVendor |  |
+| 503208 | message | 1 | PlayerVendor |  |
+| 503211 | message | 1 | PlayerVendor |  |
+| 503213 | message | 1 | PlayerVendor |  |
+| 503215 | message | 1 | PlayerVendor |  |
+| 503223 | message | 1 | PlayerVendor |  |
+| 503226 | message | 1 | PlayerVendor |  |
+| 503234 | message | 1 | PlayerVendor |  |
+| 503235 | message | 1 | BaseHire |  |
+| 503236 | message | 1 | ConfirmResizeHouseGump |  |
+| 503240 | message | 1 | PlayerVendorDeed |  |
+| 503241 | message | 1 | PlayerVendorDeed |  |
+| 503242 | message | 1 | PlayerVendorDeed |  |
+| 503393 | message | 1 | HolidayTree |  |
+| 503396 | message | 1 | HolidayTree |  |
+| 1001002 | message | 1 | HelpGump |  |
+| 1001015 | message | 1 | HelpGump |  |
+| 1004003 | message | 1 | Fists |  |
+| 1004004 | message | 1 | Fists |  |
+| 1004005 | message | 1 | Fists |  |
+| 1004006 | message | 1 | Fists |  |
+| 1004007 | message | 1 | Fists |  |
+| 1004009 | message | 1 | Fists |  |
+| 1004010 | message | 1 | Fists |  |
+| 1004011 | message | 1 | Fists |  |
+| 1004029 | message | 1 | Fists |  |
+| 1004031 | message | 1 | Fists |  |
+| 1004041 | message | 1 | PlayerMobile |  |
+| 1005018 | message | 1 | ClothingBlessDeed |  |
+| 1005019 | message | 1 | ClothingBlessDeed |  |
+| 1005036 | message | 1 | Corpse |  |
+| 1005038 | message | 1 | Corpse |  |
+| 1005047 | message | 1 | DispelField |  |
+| 1005053 | message | 1 | FactionStone |  |
+| 1005056 | message | 1 | Faction |  |
+| 1005057 | message | 1 | Faction |  |
+| 1005058 | message | 1 | Faction |  |
+| 1005059 | message | 1 | Faction |  |
+| 1005060 | message | 1 | LeaveFactionGump |  |
+| 1005061 | message | 1 | LeaveFactionGump |  |
+| 1005065 | message | 1 | LeaveFactionGump |  |
+| 1005081 | message | 1 | Keywords |  |
+| 1005144 | message | 1 | BaseFactionGuard |  |
+| 1005146 | message | 1 | BaseFactionGuard |  |
+| 1005163 | message | 1 | Faction |  |
+| 1005179 | message | 1 | BaseFactionGuard |  |
+| 1005180 | message | 1 | BaseFactionGuard |  |
+| 1005213 | message | 1 | Lumberjacking |  |
+| 1005220 | message | 1 | Sigil |  |
+| 1005221 | message | 1 | Sigil |  |
+| 1005222 | message | 1 | Sigil |  |
+| 1005223 | message | 1 | Sigil |  |
+| 1005224 | message | 1 | Sigil |  |
+| 1005225 | message | 1 | Sigil |  |
+| 1005242 | message | 1 | TownStone |  |
+| 1005281 | message | 1 | Faction |  |
+| 1005288 | message | 1 | GuildDeclareWarGump |  |
+| 1005307 | message | 1 | HelpGump |  |
+| 1005326 | message | 1 | BaseHouse |  |
+| 1005398 | message | 1 | Moonstone |  |
+| 1005399 | message | 1 | Moonstone |  |
+| 1005400 | message | 1 | Moonstone |  |
+| 1005402 | message | 1 | Moonstone |  |
+| 1005403 | message | 1 | Moonstone |  |
+| 1005408 | message | 1 | Moonstone |  |
+| 1005414 | message | 1 | Moonstone |  |
+| 1005423 | message | 1 | OilCloth |  |
+| 1005424 | message | 1 | OilCloth |  |
+| 1005425 | message | 1 | OilCloth |  |
+| 1005426 | message | 1 | OilCloth |  |
+| 1005437 | message | 1 | Party |  |
+| 1005442 | message | 1 | AddPartyTarget |  |
+| 1005447 | message | 1 | PartyCommands |  |
+| 1005448 | message | 1 | PartyCommands |  |
+| 1005451 | message | 1 | Party |  |
+| 1005454 | message | 1 | AddPartyTarget |  |
+| 1005455 | message | 1 | PartyCommands |  |
+| 1005481 | message | 1 | OnSpeech |  |
+| 1005482 | message | 1 | PetOrders |  |
+| 1005487 | message | 1 | OnSpeech |  |
+| 1005494 | property | 1 | ServantOfSemidar |  |
+| 1005556 | message | 1 | ReactiveArmor |  |
+| 1005570 | message | 1 | GateTravel |  |
+| 1005571 | message | 1 | Runebook |  |
+| 1005576 | message | 1 | SnowTarget |  |
+| 1005585 | message | 1 | Stealing |  |
+| 1005588 | message | 1 | Stealing |  |
+| 1005589 | message | 1 | Stealing |  |
+| 1005590 | message | 1 | Stealing |  |
+| 1005592 | message | 1 | Stealing |  |
+| 1005594 | message | 1 | Stealing |  |
+| 1005596 | message | 1 | Stealing |  |
+| 1005598 | message | 1 | Stealing |  |
+| 1005603 | message | 1 | RaiJu |  |
+| 1005608 | message | 1 | AnimalTaming |  |
+| 1005701 | message | 1 | HolidayTreeDeed |  |
+| 1006000 | message | 1 | RewardConfirmGump |  |
+| 1006001 | message | 1 | RewardConfirmGump |  |
+| 1006002 | message | 1 | RewardConfirmGump |  |
+| 1006006 | message | 1 | RewardChoiceGump |  |
+| 1006007 | message | 1 | RewardChoiceGump |  |
+| 1006046 | message | 1 | RewardNoticeGump |  |
+| 1007101 | message | 1 | BaseShieldGuard |  |
+| 1007110 | message | 1 | BaseShieldGuard |  |
+| 1007139 | message | 1 | BaseShieldGuard |  |
+| 1007168 | message | 1 | BaseBoat |  |
+| 1008000 | message | 1 | RealEstateBroker |  |
+| 1008001 | message | 1 | RealEstateBroker |  |
+| 1008053 | message | 1 | ThiefGuildmaster |  |
+| 1008055 | message | 1 | BaseGuildmaster |  |
+| 1008077 | message | 1 | PageQueue |  |
+| 1008084 | message | 1 | PageQueue |  |
+| 1008085 | message | 1 | Provocation |  |
+| 1008086 | message | 1 | BaseCreature |  |
+| 1008088 | message | 1 | Party |  |
+| 1008090 | message | 1 | Party |  |
+| 1008091 | message | 1 | Party |  |
+| 1008093 | message | 1 | Party |  |
+| 1008096 | message | 1 | InfectiousStrike |  |
+| 1008097 | message | 1 | InfectiousStrike |  |
+| 1008112 | message | 1 | TalismanSummons |  |
+| 1008113 | message | 1 | RemoveTrap |  |
+| 1008138 | message | 1 | KeyRing |  |
+| 1008140 | message | 1 | KeyRing |  |
+| 1008142 | message | 1 | BaseHouse |  |
+| 1008155 | message | 1 | Spyglass |  |
+| 1010001 | message | 1 | YarnsAndThreads |  |
+| 1010005 | message | 1 | Banker |  |
+| 1010006 | message | 1 | Banker |  |
+| 1010007 | message | 1 | Banker |  |
+| 1010026 | message | 1 | ClothingBlessDeed |  |
+| 1010035 | message | 1 | ArcheryButteAddon |  |
+| 1010042 | message | 1 | CommunicationCrystals |  |
+| 1010043 | message | 1 | CommunicationCrystals |  |
+| 1010044 | message | 1 | CommunicationCrystals |  |
+| 1010046 | message | 1 | CommunicationCrystals |  |
+| 1010061 | message | 1 | RejuvinationAnkhs |  |
+| 1010084 | message | 1 | Dispel |  |
+| 1010086 | message | 1 | Beverage |  |
+| 1010089 | message | 1 | Beverage |  |
+| 1010092 | message | 1 | Dyes |  |
+| 1010095 | message | 1 | Ethereals |  |
+| 1010104 | message | 1 | Faction |  |
+| 1010117 | message | 1 | Election |  |
+| 1010118 | message | 1 | ElectionGump |  |
+| 1010120 | message | 1 | FactionStoneGump |  |
+| 1010151 | message | 1 | TownStoneGump |  |
+| 1010154 | message | 1 | BaseFactionTrap |  |
+| 1010264 | message | 1 | Keywords |  |
+| 1010265 | message | 1 | Faction |  |
+| 1010332 | message | 1 | TownStone |  |
+| 1010340 | message | 1 | TownStoneGump |  |
+| 1010341 | message | 1 | TownStoneGump |  |
+| 1010343 | message | 1 | TownStoneGump |  |
+| 1010344 | message | 1 | TownStoneGump |  |
+| 1010345 | message | 1 | TownStoneGump |  |
+| 1010347 | message | 1 | TownStoneGump |  |
+| 1010348 | message | 1 | TownStoneGump |  |
+| 1010349 | message | 1 | TownStoneGump |  |
+| 1010350 | message | 1 | TownStoneGump |  |
+| 1010351 | message | 1 | TownStoneGump |  |
+| 1010352 | message | 1 | TownStoneGump |  |
+| 1010353 | message | 1 | BaseFactionTrapDeed |  |
+| 1010354 | message | 1 | BaseFactionTrapDeed |  |
+| 1010358 | message | 1 | BaseFactionTrapDeed |  |
+| 1010360 | message | 1 | BaseFactionTrapDeed |  |
+| 1010366 | message | 1 | FactionWarHorse |  |
+| 1010367 | message | 1 | FactionWarHorse |  |
+| 1010368 | message | 1 | FactionWarHorse |  |
+| 1010371 | message | 1 | PlayerMobile |  |
+| 1010372 | message | 1 | PlayerMobile |  |
+| 1010373 | message | 1 | PlayerMobile |  |
+| 1010374 | message | 1 | Faction |  |
+| 1010405 | message | 1 | GuildChangeTypeGump |  |
+| 1010416 | message | 1 | BaseHouse |  |
+| 1010423 | message | 1 | BaseHouse |  |
+| 1010433 | message | 1 | HouseDeed |  |
+| 1010437 | message | 1 | BaseTalisman |  |
+| 1010463 | message | 1 | Stealing |  |
+| 1010464 | message | 1 | Stealing |  |
+| 1010474 | message | 1 | RecallRune |  |
+| 1010483 | message | 1 | SpecialFishingNet |  |
+| 1010484 | message | 1 | SpecialFishingNet |  |
+| 1010485 | message | 1 | SpecialFishingNet |  |
+| 1010487 | message | 1 | SpecialFishingNet |  |
+| 1010497 | message | 1 | OilCloth |  |
+| 1010517 | message | 1 | Poisoning |  |
+| 1010523 | message | 1 | PuzzleChest |  |
+| 1010524 | message | 1 | PuzzleChest |  |
+| 1010525 | message | 1 | PuzzleChest |  |
+| 1010526 | message | 1 | PuzzleChest |  |
+| 1010537 | message | 1 | RemoveTrap |  |
+| 1010538 | message | 1 | RemoveTrap |  |
+| 1010550 | message | 1 | BaseHouse |  |
+| 1010563 | message | 1 | HouseRegion |  |
+| 1010567 | message | 1 | BaseBoatDeed |  |
+| 1010568 | message | 1 | BaseBoatDeed |  |
+| 1010572 | message | 1 | SnowTarget |  |
+| 1010573 | message | 1 | SnowTarget |  |
+| 1010574 | message | 1 | Wool |  |
+| 1010576 | message | 1 | Wool |  |
+| 1010581 | message | 1 | Stealing |  |
+| 1010582 | message | 1 | Stealing |  |
+| 1010583 | message | 1 | Stealing |  |
+| 1010586 | message | 1 | Stealing |  |
+| 1010588 | message | 1 | StuckMenu |  |
+| 1010589 | message | 1 | StuckMenu |  |
+| 1010593 | message | 1 | AnimalTaming |  |
+| 1010597 | message | 1 | AnimalTaming |  |
+| 1010598 | message | 1 | AnimalTaming |  |
+| 1010600 | message | 1 | TasteID |  |
+| 1010630 | message | 1 | TreasureMapChest |  |
+| 1010631 | message | 1 | TreasureMapChest |  |
+| 1010642 | message | 1 | PlayerVendor |  |
+| 1011000 | message | 1 | BallotBox |  |
+| 1011001 | message | 1 | BallotBox |  |
+| 1011002 | message | 1 | BallotBox |  |
+| 1011003 | message | 1 | BallotBox |  |
+| 1011004 | message | 1 | BallotBox |  |
+| 1011005 | message | 1 | BallotBox |  |
+| 1011006 | message | 1 | BallotBox |  |
+| 1011007 | message | 1 | BallotBox |  |
+| 1011008 | message | 1 | BallotBox |  |
+| 1011015 | message | 1 | Bedroll |  |
+| 1011016 | message | 1 | Bedroll |  |
+| 1011022 | message | 1 | ResurrectGump |  |
+| 1011023 | message | 1 | ResurrectGump |  |
+| 1011027 | message | 1 | StuckMenu |  |
+| 1011034 | message | 1 | GumpToggleItems |  |
+| 1011035 | message | 1 | GumpToggleItems |  |
+| 1011045 | message | 1 | DisguiseKit |  |
+| 1011065 | message | 1 | GuildDeclareWarGump |  |
+| 1011068 | message | 1 | GuildDeclareWarGump |  |
+| 1011085 | message | 1 | GuildGump |  |
+| 1011086 | message | 1 | GuildGump |  |
+| 1011087 | message | 1 | GuildGump |  |
+| 1011092 | message | 1 | GuildGump |  |
+| 1011093 | message | 1 | GuildGump |  |
+| 1011094 | message | 1 | GuildGump |  |
+| 1011095 | message | 1 | GuildGump |  |
+| 1011097 | message | 1 | DeclareFealtyGump |  |
+| 1011098 | message | 1 | DeclareFealtyGump |  |
+| 1011099 | message | 1 | GuildWarAdminGump |  |
+| 1011103 | message | 1 | GuildWarAdminGump |  |
+| 1011105 | message | 1 | GuildWarAdminGump |  |
+| 1011107 | message | 1 | GuildmasterGump |  |
+| 1011109 | message | 1 | GuildmasterGump |  |
+| 1011112 | message | 1 | GuildmasterGump |  |
+| 1011113 | message | 1 | GuildmasterGump |  |
+| 1011114 | message | 1 | GuildmasterGump |  |
+| 1011117 | message | 1 | GuildmasterGump |  |
+| 1011119 | message | 1 | GuildmasterGump |  |
+| 1011121 | message | 1 | GuildmasterGump |  |
+| 1011122 | message | 1 | GuildCharterGump |  |
+| 1011124 | message | 1 | GuildDismissGump |  |
+| 1011125 | message | 1 | GuildDismissGump |  |
+| 1011127 | message | 1 | GrantGuildTitleGump |  |
+| 1011128 | message | 1 | GuildMemberInfoGump |  |
+| 1011133 | message | 1 | GuildWarGump |  |
+| 1011134 | message | 1 | GuildWarGump |  |
+| 1011135 | message | 1 | GuildWarGump |  |
+| 1011136 | message | 1 | GuildWarGump |  |
+| 1011137 | message | 1 | GuildDeclarePeaceGump |  |
+| 1011138 | message | 1 | GuildDeclarePeaceGump |  |
+| 1011140 | message | 1 | CreateGuildGump |  |
+| 1011147 | message | 1 | GuildAcceptWarGump |  |
+| 1011148 | message | 1 | GuildRejectWarGump |  |
+| 1011150 | message | 1 | GuildRescindDeclarationGump |  |
+| 1011234 | message | 1 | HouseGump |  |
+| 1011235 | message | 1 | HouseGump |  |
+| 1011236 | message | 1 | HouseGump |  |
+| 1011237 | message | 1 | HouseGump |  |
+| 1011238 | message | 1 | HouseGump |  |
+| 1011239 | message | 1 | HouseGump |  |
+| 1011240 | message | 1 | HouseGump |  |
+| 1011247 | message | 1 | HouseGump |  |
+| 1011248 | message | 1 | HouseGump |  |
+| 1011249 | message | 1 | HouseGump |  |
+| 1011252 | message | 1 | HouseGump |  |
+| 1011254 | message | 1 | HouseGump |  |
+| 1011255 | message | 1 | HouseGump |  |
+| 1011258 | message | 1 | HouseGump |  |
+| 1011259 | message | 1 | HouseGump |  |
+| 1011262 | message | 1 | GuildGump |  |
+| 1011263 | message | 1 | GuildGump |  |
+| 1011270 | message | 1 | HouseGump |  |
+| 1011296 | message | 1 | RunebookGump |  |
+| 1011297 | message | 1 | RunebookGump |  |
+| 1011298 | message | 1 | RunebookGump |  |
+| 1011299 | message | 1 | RunebookGump |  |
+| 1011300 | message | 1 | RunebookGump |  |
+| 1011350 | message | 1 | Tracking |  |
+| 1011425 | message | 1 | JoinStoneGump |  |
+| 1011426 | message | 1 | FactionStoneGump |  |
+| 1011427 | message | 1 | ElectionGump |  |
+| 1011431 | message | 1 | SheriffGump |  |
+| 1011445 | message | 1 | FactionStoneGump |  |
+| 1011446 | message | 1 | FactionStoneGump |  |
+| 1011458 | message | 1 | FactionStoneGump |  |
+| 1011459 | message | 1 | FactionStoneGump |  |
+| 1011460 | message | 1 | FactionStoneGump |  |
+| 1011462 | message | 1 | FactionStoneGump |  |
+| 1011473 | message | 1 | FactionStoneGump |  |
+| 1011474 | message | 1 | FactionStoneGump |  |
+| 1011476 | message | 1 | FactionStoneGump |  |
+| 1011477 | message | 1 | FactionStoneGump |  |
+| 1011478 | message | 1 | FactionStoneGump |  |
+| 1011479 | message | 1 | FactionStoneGump |  |
+| 1011491 | message | 1 | FactionStoneGump |  |
+| 1011492 | message | 1 | FactionStoneGump |  |
+| 1011509 | message | 1 | FinanceGump |  |
+| 1011541 | message | 1 | FinanceGump |  |
+| 1011557 | message | 1 | TownStoneGump |  |
+| 1011558 | message | 1 | TownStoneGump |  |
+| 1011559 | message | 1 | TownStoneGump |  |
+| 1011560 | message | 1 | TownStoneGump |  |
+| 1011569 | message | 1 | FactionImbueGump |  |
+| 1011570 | message | 1 | FactionImbueGump |  |
+| 1011571 | message | 1 | FactionImbueGump |  |
+| 1011572 | message | 1 | FactionImbueGump |  |
+| 1011573 | message | 1 | FactionImbueGump |  |
+| 1011576 | message | 1 | HousePlacementTool |  |
+| 1012011 | message | 1 | PublicMoongate |  |
+| 1013004 | message | 1 | YoungGumps |  |
+| 1013005 | message | 1 | YoungGumps |  |
+| 1013007 | message | 1 | SpecialBeardDye |  |
+| 1013008 | message | 1 | HairRestylingDeed |  |
+| 1013011 | message | 1 | NewPlayerTicket |  |
+| 1013012 | message | 1 | NewPlayerTicket |  |
+| 1013013 | message | 1 | NewPlayerTicket |  |
+| 1013014 | message | 1 | NewPlayerTicket |  |
+| 1013015 | message | 1 | NewPlayerTicket |  |
+| 1013016 | message | 1 | NewPlayerTicket |  |
+| 1013017 | message | 1 | NewPlayerTicket |  |
+| 1013022 | message | 1 | GuildGump |  |
+| 1013023 | message | 1 | GuildGump |  |
+| 1013030 | message | 1 | GuildCandidatesGump |  |
+| 1013032 | message | 1 | GuildCharterGump |  |
+| 1013056 | message | 1 | GuildmasterGump |  |
+| 1013057 | message | 1 | GuildmasterGump |  |
+| 1013058 | message | 1 | GuildmasterGump |  |
+| 1013059 | message | 1 | GuildmasterGump |  |
+| 1013061 | message | 1 | GuildmasterGump |  |
+| 1013062 | message | 1 | GuildChangeTypeGump |  |
+| 1013063 | message | 1 | GuildChangeTypeGump |  |
+| 1013064 | message | 1 | GuildChangeTypeGump |  |
+| 1013065 | message | 1 | GuildChangeTypeGump |  |
+| 1013066 | message | 1 | GuildChangeTypeGump |  |
+| 1013073 | message | 1 | GuildmasterGump |  |
+| 1013074 | message | 1 | GrantGuildTitleGump |  |
+| 1013075 | message | 1 | GuildAdminCandidatesGump |  |
+| 1013076 | message | 1 | GuildAdminCandidatesGump |  |
+| 1013077 | message | 1 | GuildAdminCandidatesGump |  |
+| 1014088 | message | 1 | Impresario |  |
+| 1017319 | message | 1 | AnimalLore |  |
+| 1017326 | property | 1 | BaseWand |  |
+| 1017327 | property | 1 | BaseWand |  |
+| 1017328 | property | 1 | BaseWand |  |
+| 1017329 | property | 1 | BaseWand |  |
+| 1017330 | property | 1 | BaseWand |  |
+| 1017334 | property | 1 | BaseWand |  |
+| 1017339 | property | 1 | BaseWand |  |
+| 1017350 | property | 1 | BaseWand |  |
+| 1017410 | property | 1 | SpecialFishingNet |  |
+| 1018001 | message | 1 | GuildWarAdminGump |  |
+| 1018002 | message | 1 | GuildGump |  |
+| 1018003 | message | 1 | GuildDeclareWarPrompt |  |
+| 1018013 | message | 1 | GuildGump |  |
+| 1018030 | message | 1 | YoungGumps |  |
+| 1018039 | message | 1 | HouseGumpAOS |  |
+| 1018058 | message | 1 | ElectionGump |  |
+| 1018059 | message | 1 | ElectionGump |  |
+| 1018060 | message | 1 | ElectionGump |  |
+| 1018061 | message | 1 | ElectionGump |  |
+| 1018062 | message | 1 | ElectionGump |  |
+| 1018063 | message | 1 | LeaveFactionGump |  |
+| 1018064 | message | 1 | FactionStoneGump |  |
+| 1018087 | message | 1 | Tracking |  |
+| 1018088 | message | 1 | Tracking |  |
+| 1018089 | message | 1 | Tracking |  |
+| 1018090 | message | 1 | Tracking |  |
+| 1018092 | message | 1 | Tracking |  |
+| 1018093 | message | 1 | Tracking |  |
+| 1018301 | message | 1 | FactionStoneGump |  |
+| 1018302 | message | 1 | FactionImbueGump |  |
+| 1018306 | message | 1 | HorseBreederGump |  |
+| 1018308 | message | 1 | PuzzleChest |  |
+| 1018309 | message | 1 | PuzzleChest |  |
+| 1018310 | message | 1 | PuzzleChest |  |
+| 1018311 | message | 1 | PuzzleChest |  |
+| 1018312 | message | 1 | PuzzleChest |  |
+| 1018314 | message | 1 | PuzzleChest |  |
+| 1018315 | message | 1 | PuzzleChest |  |
+| 1018316 | message | 1 | PuzzleChest |  |
+| 1018317 | message | 1 | QueryMakersMarkGump |  |
+| 1018319 | message | 1 | ConfirmDryDockGump |  |
+| 1018321 | message | 1 | HolidayTreeDeed |  |
+| 1018323 | message | 1 | InteriorDecorator |  |
+| 1018324 | message | 1 | InteriorDecorator |  |
+| 1018325 | message | 1 | InteriorDecorator |  |
+| 1018326 | message | 1 | SOS |  |
+| 1018327 | message | 1 | KillObjective |  |
+| 1018328 | message | 1 | FlamingHead |  |
+| 1018330 | message | 1 | Banner |  |
+| 1018353 | message | 1 | CustomHairstylist |  |
+| 1018354 | message | 1 | CustomHairstylist |  |
+| 1018356 | message | 1 | CustomHairstylist |  |
+| 1019011 | message | 1 | Fists |  |
+| 1019012 | message | 1 | Fists |  |
+| 1019013 | message | 1 | Fists |  |
+| 1019014 | message | 1 | Fists |  |
+| 1019035 | message | 1 | PlayerMobile |  |
+| 1019039 | message | 1 | Account |  |
+| 1019051 | message | 1 | Titles |  |
+| 1019052 | message | 1 | Titles |  |
+| 1019053 | message | 1 | Titles |  |
+| 1019054 | message | 1 | Titles |  |
+| 1019055 | message | 1 | Titles |  |
+| 1019056 | message | 1 | Titles |  |
+| 1019057 | message | 1 | Titles |  |
+| 1019058 | message | 1 | Titles |  |
+| 1019067 | message | 1 | PlayerMobile |  |
+| 1019077 | message | 1 | BaseCreature |  |
+| 1023823 | message | 1 | ResurrectGump |  |
+| 1028335 | message | 1 | AnimalLore |  |
+| 1031760 | message | 1 | ArcaneBookshelfSouthAddon |  |
+| 1038032 | message | 1 | VoteGump |  |
+| 1038034 | message | 1 | ElectionGump |  |
+| 1038216 | message | 1 | ArmsLore |  |
+| 1038218 | message | 1 | ArmsLore |  |
+| 1038220 | message | 1 | ArmsLore |  |
+| 1038222 | message | 1 | ArmsLore |  |
+| 1038224 | message | 1 | ArmsLore |  |
+| 1038295 | message | 1 | ArmsLore |  |
+| 1038319 | message | 1 | PlayerVendorGumps |  |
+| 1038320 | message | 1 | PlayerVendorGumps |  |
+| 1038321 | message | 1 | PlayerVendorGumps |  |
+| 1038325 | message | 1 | PlayerVendor |  |
+| 1040002 | message | 1 | DisguiseKit |  |
+| 1040006 | message | 1 | OilCloth |  |
+| 1041474 | message | 1 | SetSecureLevelGump |  |
+| 1041492 | property | 1 | NewPlayerTicket |  |
+| 1041529 | message | 1 | HelpGump |  |
+| 1041603 | property | 1 | TransferItem |  |
+| 1042000 | message | 1 | BaseCurePotion |  |
+| 1042037 | message | 1 | Banner |  |
+| 1042047 | message | 1 | Bola |  |
+| 1042144 | message | 1 | HornOfRetreat |  |
+| 1042153 | message | 1 | LordOaks |  |
+| 1042155 | message | 1 | CrystalLatticeSeeker |  |
+| 1042156 | message | 1 | CrystalLatticeSeeker |  |
+| 1042157 | message | 1 | CrystalLatticeSeeker |  |
+| 1042161 | message | 1 | Faction |  |
+| 1042165 | message | 1 | FinanceGump |  |
+| 1042166 | message | 1 | FinanceGump |  |
+| 1042167 | message | 1 | FinanceGump |  |
+| 1042168 | message | 1 | FinanceGump |  |
+| 1042169 | message | 1 | FinanceGump |  |
+| 1042180 | message | 1 | BaseFactionGuard |  |
+| 1042183 | message | 1 | BaseFactionGuard |  |
+| 1042189 | message | 1 | BaseFactionGuard |  |
+| 1042205 | message | 1 | HorseBreederGump |  |
+| 1042227 | message | 1 | FactionState |  |
+| 1042230 | message | 1 | Faction |  |
+| 1042231 | message | 1 | Faction |  |
+| 1042233 | message | 1 | Keywords |  |
+| 1042244 | message | 1 | Sigil |  |
+| 1042245 | message | 1 | Sigil |  |
+| 1042246 | message | 1 | Sigil |  |
+| 1042247 | message | 1 | Sigil |  |
+| 1042248 | message | 1 | Sigil |  |
+| 1042251 | message | 1 | Sigil |  |
+| 1042264 | message | 1 | FlamingHead |  |
+| 1042270 | message | 1 | InteriorDecorator |  |
+| 1042271 | message | 1 | InteriorDecorator |  |
+| 1042272 | message | 1 | InteriorDecorator |  |
+| 1042273 | message | 1 | InteriorDecorator |  |
+| 1042278 | message | 1 | TaxidermyKit |  |
+| 1042283 | message | 1 | Faction |  |
+| 1042285 | message | 1 | LeaveFactionGump |  |
+| 1042292 | message | 1 | MagicFlute |  |
+| 1042318 | message | 1 | Unicorn |  |
+| 1042319 | message | 1 | Kirin |  |
+| 1042354 | property | 1 | AncientSmithyHammer |  |
+| 1042419 | message | 1 | DyeTub |  |
+| 1042473 | message | 1 | BaseEscortable |  |
+| 1042496 | message | 1 | Faction |  |
+| 1042497 | message | 1 | Faction |  |
+| 1042499 | message | 1 | Faction |  |
+| 1042500 | message | 1 | Faction |  |
+| 1042511 | message | 1 | Titles |  |
+| 1042530 | message | 1 | RemoveTrap |  |
+| 1042531 | message | 1 | FactionTrapRemovalKit |  |
+| 1042534 | message | 1 | Kirin |  |
+| 1042537 | message | 1 | TribalPaint |  |
+| 1042556 | message | 1 | AnimalTrainer |  |
+| 1042558 | message | 1 | AnimalTrainer |  |
+| 1042559 | message | 1 | AnimalTrainer |  |
+| 1042562 | message | 1 | AnimalTrainer |  |
+| 1042563 | message | 1 | AnimalTrainer |  |
+| 1042564 | message | 1 | AnimalTrainer |  |
+| 1042565 | message | 1 | AnimalTrainer |  |
+| 1042590 | message | 1 | AnimalTaming |  |
+| 1042594 | message | 1 | TaxidermyKit |  |
+| 1042595 | message | 1 | TaxidermyKit |  |
+| 1042596 | message | 1 | TaxidermyKit |  |
+| 1042598 | message | 1 | TaxidermyKit |  |
+| 1042599 | message | 1 | TaxidermyKit |  |
+| 1042600 | message | 1 | TaxidermyKit |  |
+| 1042602 | message | 1 | TaxidermyKit |  |
+| 1042603 | message | 1 | TaxidermyKit |  |
+| 1042626 | message | 1 | TaxidermyKit |  |
+| 1042635 | message | 1 | Fishing |  |
+| 1042639 | message | 1 | PlayerVendor |  |
+| 1042695 | message | 1 | CreateFood |  |
+| 1042726 | message | 1 | FactionStoneGump |  |
+| 1042737 | message | 1 | Faction |  |
+| 1042738 | message | 1 | Faction |  |
+| 1042741 | message | 1 | Keywords |  |
+| 1042742 | message | 1 | Keywords |  |
+| 1042743 | message | 1 | Keywords |  |
+| 1042748 | message | 1 | Faction |  |
+| 1042749 | message | 1 | ForensicEval |  |
+| 1042750 | message | 1 | ForensicEval |  |
+| 1042751 | message | 1 | ForensicEval |  |
+| 1042752 | message | 1 | ForensicEval |  |
+| 1042756 | message | 1 | Faction |  |
+| 1042759 | message | 1 | Banker |  |
+| 1042806 | message | 1 | BaseEscortable |  |
+| 1042807 | message | 1 | BaseEscortable |  |
+| 1042839 | message | 1 | BaseHouse |  |
+| 1042840 | message | 1 | BaseHouse |  |
+| 1042854 | message | 1 | BaseGuard |  |
+| 1042855 | message | 1 | BaseGuard |  |
+| 1042881 | message | 1 | BaseBoat |  |
+| 1042882 | message | 1 | BaseBoat |  |
+| 1042885 | message | 1 | BaseBoat |  |
+| 1042958 | message | 1 | Clocks |  |
+| 1043009 | message | 1 | HouseSign |  |
+| 1043058 | message | 1 | OnSpeech |  |
+| 1043108 | message | 1 | BaseCreature |  |
+| 1043246 | message | 1 | PetOrders |  |
+| 1043252 | message | 1 | TransferItem |  |
+| 1043253 | message | 1 | TransferItem |  |
+| 1043255 | message | 1 | BaseCreature |  |
+| 1043256 | message | 1 | BaseHire |  |
+| 1043257 | message | 1 | BaseCreature |  |
+| 1043258 | message | 1 | BaseHire |  |
+| 1043268 | message | 1 | BaseHire |  |
+| 1043270 | message | 1 | BaseCreature |  |
+| 1043283 | message | 1 | BaseHire |  |
+| 1043293 | message | 1 | HouseDoors |  |
+| 1043298 | message | 1 | PlayerVendor |  |
+| 1043299 | message | 1 | PlayerVendor |  |
+| 1043303 | message | 1 | PlayerVendor |  |
+| 1043305 | property | 1 | VendorBackpack |  |
+| 1044010 | message | 1 | CraftGump |  |
+| 1044011 | message | 1 | CraftGump |  |
+| 1044012 | message | 1 | CraftGump |  |
+| 1044013 | message | 1 | CraftGump |  |
+| 1044014 | message | 1 | CraftGump |  |
+| 1044053 | message | 1 | CraftGumpItem |  |
+| 1044054 | message | 1 | CraftGumpItem |  |
+| 1044055 | message | 1 | CraftGumpItem |  |
+| 1044056 | message | 1 | CraftGumpItem |  |
+| 1044057 | message | 1 | CraftGumpItem |  |
+| 1044058 | message | 1 | CraftGumpItem |  |
+| 1044061 | message | 1 | AnimalLore |  |
+| 1044076 | message | 1 | AnimalLore |  |
+| 1044077 | message | 1 | AnimalLore |  |
+| 1044085 | message | 1 | AnimalLore |  |
+| 1044086 | message | 1 | AnimalLore |  |
+| 1044087 | message | 1 | AnimalLore |  |
+| 1044090 | message | 1 | AnimalLore |  |
+| 1044103 | message | 1 | AnimalLore |  |
+| 1044106 | message | 1 | AnimalLore |  |
+| 1044114 | message | 1 | ArcanistSpell |  |
+| 1044150 | message | 1 | CraftGumpItem |  |
+| 1044259 | message | 1 | CraftGump |  |
+| 1044260 | message | 1 | CraftGump |  |
+| 1044273 | message | 1 | Resmelt |  |
+| 1044447 | message | 1 | CraftGumpItem |  |
+| 1044606 | message | 1 | Mining |  |
+| 1045113 | message | 1 | ClothingBlessDeed |  |
+| 1045114 | message | 1 | ClothingBlessDeed |  |
+| 1045130 | message | 1 | BaseVendor |  |
+| 1045131 | message | 1 | BaseVendor |  |
+| 1045132 | message | 1 | BaseVendor |  |
+| 1045154 | message | 1 | SmallBODGump |  |
+| 1045158 | message | 1 | BODTarget |  |
+| 1045159 | message | 1 | LargeBOD |  |
+| 1045160 | message | 1 | LargeBOD |  |
+| 1045161 | message | 1 | LargeBOD |  |
+| 1045162 | message | 1 | LargeBOD |  |
+| 1045163 | message | 1 | LargeBOD |  |
+| 1045164 | message | 1 | LargeBOD |  |
+| 1045165 | message | 1 | LargeBOD |  |
+| 1045167 | message | 1 | SmallBOD |  |
+| 1045168 | message | 1 | SmallBOD |  |
+| 1045169 | message | 1 | SmallBOD |  |
+| 1045170 | message | 1 | SmallBOD |  |
+| 1046257 | message | 1 | ConfirmReleaseGump |  |
+| 1046287 | message | 1 | YoungGumps |  |
+| 1046288 | message | 1 | YoungGumps |  |
+| 1046289 | message | 1 | YoungGumps |  |
+| 1046291 | message | 1 | YoungGumps |  |
+| 1046292 | message | 1 | YoungGumps |  |
+| 1046293 | message | 1 | YoungGumps |  |
+| 1046294 | message | 1 | YoungGumps |  |
+| 1046295 | message | 1 | Inscribe |  |
+| 1046444 | message | 1 | Cartography |  |
+| 1046446 | message | 1 | TreasureMap |  |
+| 1046448 | message | 1 | TreasureMapChest |  |
+| 1047012 | message | 1 | RepairDeed |  |
+| 1048000 | message | 1 | Key |  |
+| 1048001 | message | 1 | Key |  |
+| 1048122 | message | 1 | TreasureMapChest |  |
+| 1048124 | message | 1 | TreasureMapChest |  |
+| 1048125 | message | 1 | TreasureMapChest |  |
+| 1048126 | message | 1 | TreasureMapChest |  |
+| 1048127 | message | 1 | TreasureMapChest |  |
+| 1049001 | message | 1 | QuestSystem |  |
+| 1049002 | message | 1 | QuestSystem |  |
+| 1049014 | message | 1 | QuestSystem |  |
+| 1049015 | message | 1 | QuestSystem |  |
+| 1049018 | message | 1 | QuestSystem |  |
+| 1049038 | message | 1 | BaseVendor |  |
+| 1049039 | message | 1 | BaseVendor |  |
+| 1049049 | message | 1 | ProspectorsTool |  |
+| 1049050 | message | 1 | ProspectorsTool |  |
+| 1049061 | message | 1 | ProspectorsTool |  |
+| 1049062 | message | 1 | ProspectorsTool |  |
+| 1049066 | message | 1 | ReportMurdererGump |  |
+| 1049067 | message | 1 | PlayerMurderSystem |  |
+| 1049076 | message | 1 | QuestObjective |  |
+| 1049079 | message | 1 | QuestObjective |  |
+| 1049084 | message | 1 | PowderOfTemperament |  |
+| 1049102 | message | 1 | HornOfRetreat |  |
+| 1049115 | message | 1 | HornOfRetreat |  |
+| 1049143 | message | 1 | SchmendrickApprenticeCorpse |  |
+| 1049146 | message | 1 | SchmendrickApprenticeCorpse |  |
+| 1049147 | message | 1 | SchmendrickApprenticeCorpse |  |
+| 1049331 | message | 1 | DaemonBloodChest |  |
+| 1049338 | message | 1 | DaemonBloodChest |  |
+| 1049341 | message | 1 | Corpse |  |
+| 1049342 | message | 1 | Corpse |  |
+| 1049344 | message | 1 | QuestItem |  |
+| 1049346 | message | 1 | Schmendrick |  |
+| 1049351 | message | 1 | LargeBOD |  |
+| 1049352 | message | 1 | SmallBOD |  |
+| 1049365 | message | 1 | Justice |  |
+| 1049366 | message | 1 | Justice |  |
+| 1049373 | message | 1 | Justice |  |
+| 1049378 | message | 1 | Uzeraan |  |
+| 1049379 | message | 1 | Uzeraan |  |
+| 1049380 | message | 1 | Uzeraan |  |
+| 1049381 | message | 1 | Uzeraan |  |
+| 1049383 | message | 1 | DuelContext |  |
+| 1049444 | message | 1 | Justice |  |
+| 1049445 | message | 1 | Justice |  |
+| 1049450 | message | 1 | Provocation |  |
+| 1049451 | message | 1 | Justice |  |
+| 1049452 | message | 1 | Justice |  |
+| 1049453 | message | 1 | Justice |  |
+| 1049454 | message | 1 | Justice |  |
+| 1049478 | message | 1 | SpecialScroll |  |
+| 1049485 | message | 1 | ChampionSkullBrazier |  |
+| 1049486 | message | 1 | ChampionSkullBrazier |  |
+| 1049495 | message | 1 | ChampionSkullPlatform |  |
+| 1049496 | message | 1 | ChampionSkullPlatform |  |
+| 1049497 | message | 1 | ChampionSkullPlatform |  |
+| 1049499 | message | 1 | Harrower |  |
+| 1049510 | message | 1 | StatCapScroll |  |
+| 1049511 | message | 1 | PowerScroll |  |
+| 1049512 | message | 1 | StatCapScroll |  |
+| 1049525 | message | 1 | Peacemaking |  |
+| 1049526 | message | 1 | Peacemaking |  |
+| 1049527 | message | 1 | Peacemaking |  |
+| 1049531 | message | 1 | Peacemaking |  |
+| 1049532 | message | 1 | Peacemaking |  |
+| 1049537 | message | 1 | Discordance |  |
+| 1049539 | message | 1 | Discordance |  |
+| 1049540 | message | 1 | Discordance |  |
+| 1049541 | message | 1 | Discordance |  |
+| 1049547 | message | 1 | BaseHealPotion |  |
+| 1049563 | message | 1 | AnimalLore |  |
+| 1049569 | message | 1 | AnimalLore |  |
+| 1049578 | message | 1 | AnimalLore |  |
+| 1049579 | message | 1 | AnimalLore |  |
+| 1049580 | message | 1 | AnimalLore |  |
+| 1049581 | message | 1 | AnimalLore |  |
+| 1049583 | message | 1 | HousePlacementTool |  |
+| 1049593 | message | 1 | AnimalLore |  |
+| 1049611 | message | 1 | AnimalTaming |  |
+| 1049615 | message | 1 | FireHorn |  |
+| 1049617 | message | 1 | FireHorn |  |
+| 1049618 | message | 1 | FireHorn |  |
+| 1049619 | message | 1 | FireHorn |  |
+| 1049620 | message | 1 | FireHorn |  |
+| 1049621 | message | 1 | FireHorn |  |
+| 1049628 | message | 1 | Bola |  |
+| 1049629 | message | 1 | Bola |  |
+| 1049630 | message | 1 | Cannon |  |
+| 1049631 | message | 1 | Bola |  |
+| 1049632 | message | 1 | Bola |  |
+| 1049633 | message | 1 | Bola |  |
+| 1049648 | message | 1 | Peacemaking |  |
+| 1049652 | message | 1 | AnimalTaming |  |
+| 1049653 | message | 1 | AnimalTaming |  |
+| 1049654 | message | 1 | AnimalTaming |  |
+| 1049661 | message | 1 | MilitiaFighter |  |
+| 1049665 | message | 1 | PetResurrectGump |  |
+| 1049668 | message | 1 | AnimalTrainer |  |
+| 1049671 | message | 1 | PetOrders |  |
+| 1049674 | message | 1 | AnimalLore |  |
+| 1049675 | message | 1 | AnimalLore |  |
+| 1049676 | message | 1 | PetOrders |  |
+| 1049677 | message | 1 | AnimalTrainer |  |
+| 1049678 | message | 1 | Justice |  |
+| 1049679 | message | 1 | Ethereals |  |
+| 1049690 | message | 1 | ArcaneGem |  |
+| 1049691 | message | 1 | PetOrders |  |
+| 1049692 | message | 1 | BaseMount |  |
+| 1049719 | message | 1 | HouseSign |  |
+| 1049755 | message | 1 | RewardChoiceGump |  |
+| 1049776 | message | 1 | DyeTub |  |
+| 1049779 | message | 1 | DyeTub |  |
+| 1049781 | message | 1 | DecorativeShield |  |
+| 1050013 | message | 1 | Chyloth |  |
+| 1050014 | message | 1 | Chyloth |  |
+| 1050015 | message | 1 | Chyloth |  |
+| 1050022 | message | 1 | Corpse |  |
+| 1050023 | message | 1 | Corpse |  |
+| 1050030 | message | 1 | TheSummoningQuest |  |
+| 1050033 | message | 1 | Objectives |  |
+| 1050034 | message | 1 | Objectives |  |
+| 1050035 | message | 1 | Objectives |  |
+| 1050046 | message | 1 | Chyloth |  |
+| 1050047 | message | 1 | Chyloth |  |
+| 1050048 | message | 1 | Chyloth |  |
+| 1050049 | message | 1 | Chyloth |  |
+| 1050050 | message | 1 | Chyloth |  |
+| 1050052 | message | 1 | Chyloth |  |
+| 1050053 | message | 1 | Chyloth |  |
+| 1050054 | message | 1 | Chyloth |  |
+| 1051001 | message | 1 | VirtueStatusGump |  |
+| 1051002 | message | 1 | VirtueStatusGump |  |
+| 1051003 | message | 1 | VirtueStatusGump |  |
+| 1051004 | message | 1 | VirtueStatusGump |  |
+| 1051005 | message | 1 | VirtueStatusGump |  |
+| 1051006 | message | 1 | VirtueStatusGump |  |
+| 1051007 | message | 1 | VirtueStatusGump |  |
+| 1052004 | message | 1 | Sacrifice |  |
+| 1052005 | message | 1 | Sacrifice |  |
+| 1052007 | message | 1 | Sacrifice |  |
+| 1052009 | message | 1 | Sacrifice |  |
+| 1052010 | message | 1 | Sacrifice |  |
+| 1052013 | message | 1 | Sacrifice |  |
+| 1052014 | message | 1 | Sacrifice |  |
+| 1052017 | message | 1 | Sacrifice |  |
+| 1052041 | message | 1 | Sacrifice |  |
+| 1052052 | message | 1 | VirtueInfoGump |  |
+| 1052055 | message | 1 | VirtueInfoGump |  |
+| 1052062 | message | 1 | VirtueStatusGump |  |
+| 1052066 | message | 1 | VirtueGump |  |
+| 1052068 | message | 1 | Sacrifice |  |
+| 1053001 | message | 1 | Compassion |  |
+| 1053005 | message | 1 | BaseEscortable |  |
+| 1053021 | message | 1 | ArmsLore |  |
+| 1053022 | message | 1 | BladedItemTarget |  |
+| 1053024 | message | 1 | DragonBardingDeed |  |
+| 1053025 | message | 1 | DragonBardingDeed |  |
+| 1053026 | message | 1 | DragonBardingDeed |  |
+| 1053027 | message | 1 | DragonBardingDeed |  |
+| 1053031 | message | 1 | AOS |  |
+| 1053032 | message | 1 | PlagueBeast |  |
+| 1053054 | message | 1 | ReproductionGump |  |
+| 1053091 | message | 1 | OrangePetals |  |
+| 1054001 | message | 1 | BraceletOfBinding |  |
+| 1054002 | message | 1 | BraceletOfBinding |  |
+| 1054003 | message | 1 | BraceletOfBinding |  |
+| 1054004 | message | 1 | BraceletOfBinding |  |
+| 1054005 | message | 1 | BraceletOfBinding |  |
+| 1054006 | message | 1 | BraceletOfBinding |  |
+| 1054009 | message | 1 | BraceletOfBinding |  |
+| 1054010 | message | 1 | BraceletOfBinding |  |
+| 1054011 | message | 1 | BraceletOfBinding |  |
+| 1054012 | message | 1 | BraceletOfBinding |  |
+| 1054013 | message | 1 | BraceletOfBinding |  |
+| 1054014 | message | 1 | BraceletOfBinding |  |
+| 1054015 | message | 1 | BraceletOfBinding |  |
+| 1054020 | message | 1 | BaseHarvestTool |  |
+| 1054021 | message | 1 | BaseHarvestTool |  |
+| 1054022 | message | 1 | BaseHarvestTool |  |
+| 1054023 | message | 1 | BaseHarvestTool |  |
+| 1054024 | message | 1 | BaseHarvestTool |  |
+| 1054034 | message | 1 | Valor |  |
+| 1054035 | message | 1 | Valor |  |
+| 1054036 | message | 1 | Valor |  |
+| 1054038 | message | 1 | Valor |  |
+| 1054039 | message | 1 | Valor |  |
+| 1054040 | message | 1 | Valor |  |
+| 1054045 | message | 1 | Objectives |  |
+| 1054046 | message | 1 | Objectives |  |
+| 1054047 | message | 1 | Objectives |  |
+| 1054054 | message | 1 | Objectives |  |
+| 1054057 | message | 1 | Objectives |  |
+| 1054058 | message | 1 | Objectives |  |
+| 1054072 | message | 1 | AmbitiousSolenQueen |  |
+| 1054074 | message | 1 | AmbitiousQueenQuest |  |
+| 1054075 | message | 1 | AmbitiousQueenQuest |  |
+| 1054080 | message | 1 | SolenMatriarch |  |
+| 1054093 | message | 1 | Objectives |  |
+| 1054100 | message | 1 | SolenMatriarch |  |
+| 1054108 | message | 1 | BagOfSending |  |
+| 1054109 | message | 1 | BagOfSending |  |
+| 1054110 | message | 1 | BagOfSending |  |
+| 1054114 | message | 1 | BallOfSummoning |  |
+| 1054115 | message | 1 | BallOfSummoning |  |
+| 1054116 | message | 1 | BallOfSummoning |  |
+| 1054117 | message | 1 | BallOfSummoning |  |
+| 1054118 | message | 1 | BallOfSummoning |  |
+| 1054119 | message | 1 | BallOfSummoning |  |
+| 1054120 | message | 1 | BallOfSummoning |  |
+| 1054122 | message | 1 | BallOfSummoning |  |
+| 1054124 | message | 1 | BallOfSummoning |  |
+| 1054125 | message | 1 | BallOfSummoning |  |
+| 1054126 | message | 1 | BallOfSummoning |  |
+| 1054127 | message | 1 | BallOfSummoning |  |
+| 1054128 | message | 1 | BallOfSummoning |  |
+| 1054137 | message | 1 | PowderOfTranslocation |  |
+| 1054138 | message | 1 | PowderOfTranslocation |  |
+| 1054140 | message | 1 | PowderOfTranslocation |  |
+| 1054150 | message | 1 | BagOfSending |  |
+| 1054152 | message | 1 | BagOfSending |  |
+| 1055035 | message | 1 | Beverage |  |
+| 1055036 | message | 1 | BladedItemTarget |  |
+| 1055037 | message | 1 | HarvestTarget |  |
+| 1055039 | message | 1 | Spyglass |  |
+| 1055040 | message | 1 | Spyglass |  |
+| 1055041 | message | 1 | Blackheart |  |
+| 1055043 | message | 1 | Objectives |  |
+| 1055047 | message | 1 | HagApprenticeCorpse |  |
+| 1055048 | message | 1 | HagApprenticeCorpse |  |
+| 1055049 | message | 1 | Objectives |  |
+| 1055052 | message | 1 | MagicFlute |  |
+| 1055053 | message | 1 | MagicFlute |  |
+| 1055061 | message | 1 | Objectives |  |
+| 1055062 | message | 1 | Objectives |  |
+| 1055086 | message | 1 | Fishing |  |
+| 1055087 | message | 1 | Fishing |  |
+| 1055107 | message | 1 | Impresario |  |
+| 1055108 | message | 1 | Impresario |  |
+| 1055124 | message | 1 | EnchantedPaints |  |
+| 1055125 | message | 1 | EnchantedPaints |  |
+| 1060001 | message | 1 | LeverPuzzleItems |  |
+| 1060002 | message | 1 | LeverPuzzleItems |  |
+| 1060003 | message | 1 | LeverPuzzleItems |  |
+| 1060012 | message | 1 | HouseGumpAOS |  |
+| 1060013 | message | 1 | HouseGumpAOS |  |
+| 1060015 | message | 1 | ResurrectGump |  |
+| 1060016 | message | 1 | ResurrectGump |  |
+| 1060017 | message | 1 | ResurrectGump |  |
+| 1060018 | message | 1 | ResurrectGump |  |
+| 1060020 | message | 1 | ResurrectGump |  |
+| 1060021 | message | 1 | ResurrectGump |  |
+| 1060022 | message | 1 | ResurrectGump |  |
+| 1060025 | message | 1 | Stealing |  |
+| 1060034 | message | 1 | HousePlacementTool |  |
+| 1060076 | message | 1 | ArmorIgnore |  |
+| 1060077 | message | 1 | ArmorIgnore |  |
+| 1060078 | message | 1 | ShadowStrike |  |
+| 1060079 | message | 1 | ShadowStrike |  |
+| 1060080 | message | 1 | InfectiousStrike |  |
+| 1060081 | message | 1 | InfectiousStrike |  |
+| 1060082 | message | 1 | Dismount |  |
+| 1060083 | message | 1 | Dismount |  |
+| 1060084 | message | 1 | DoubleStrike |  |
+| 1060085 | message | 1 | DoubleStrike |  |
+| 1060086 | message | 1 | MortalStrike |  |
+| 1060087 | message | 1 | MortalStrike |  |
+| 1060088 | message | 1 | Bandage |  |
+| 1060089 | message | 1 | MovingShot |  |
+| 1060092 | message | 1 | Disarm |  |
+| 1060093 | message | 1 | Disarm |  |
+| 1060116 | message | 1 | ScrollOfAbraxus |  |
+| 1060120 | message | 1 | KronusScrollBox |  |
+| 1060122 | message | 1 | SummonedPaladin |  |
+| 1060123 | message | 1 | SummonedPaladin |  |
+| 1060139 | message | 1 | SummonedPaladin |  |
+| 1060140 | message | 1 | SummonedPaladin |  |
+| 1060147 | message | 1 | SummonFamiliar |  |
+| 1060148 | message | 1 | KronusScrollBox |  |
+| 1060150 | message | 1 | KronusScroll |  |
+| 1060151 | message | 1 | KronusScroll |  |
+| 1060159 | message | 1 | BleedAttack |  |
+| 1060160 | message | 1 | BleedAttack |  |
+| 1060161 | message | 1 | WhirlwindAttack |  |
+| 1060162 | message | 1 | WhirlwindAttack |  |
+| 1060164 | message | 1 | ParalyzingBlow |  |
+| 1060165 | message | 1 | ConcussionBlow |  |
+| 1060166 | message | 1 | ConcussionBlow |  |
+| 1060176 | message | 1 | CleanseByFire |  |
+| 1060178 | message | 1 | CloseWounds |  |
+| 1060182 | message | 1 | WeaponAbility |  |
+| 1060183 | message | 1 | ShadowStrike |  |
+| 1060185 | message | 1 | Horus |  |
+| 1060188 | message | 1 | VaultOfSecretsBarrier |  |
+| 1060191 | message | 1 | Ankhs |  |
+| 1060192 | message | 1 | Ankhs |  |
+| 1060194 | message | 1 | TithingGump |  |
+| 1060195 | message | 1 | TithingGump |  |
+| 1060197 | message | 1 | AnkhOfSacrifice |  |
+| 1060198 | message | 1 | TithingGump |  |
+| 1060208 | message | 1 | MortalStrike |  |
+| 1060216 | message | 1 | MovingShot |  |
+| 1060235 | message | 1 | HousePlacementTool |  |
+| 1060236 | message | 1 | HousePlacementTool |  |
+| 1060237 | message | 1 | HousePlacementTool |  |
+| 1060390 | message | 1 | HousePlacementTool |  |
+| 1060391 | message | 1 | HousePlacementTool |  |
+| 1060392 | message | 1 | HousePlacementTool |  |
+| 1060400 | property | 1 | AOS |  |
+| 1060401 | property | 1 | AOS |  |
+| 1060437 | property | 1 | AOS |  |
+| 1060438 | property | 1 | AOS |  |
+| 1060487 | property | 1 | BaseWand |  |
+| 1060491 | property | 1 | BaseWand |  |
+| 1060492 | property | 1 | BaseWand |  |
+| 1060579 | message | 1 | OilCloth |  |
+| 1060580 | message | 1 | OilCloth |  |
+| 1060581 | message | 1 | Firebomb |  |
+| 1060582 | message | 1 | Firebomb |  |
+| 1060583 | message | 1 | Firebomb |  |
+| 1060645 | message | 1 | HousePlacementTool |  |
+| 1060646 | message | 1 | HousePlacementTool |  |
+| 1060647 | message | 1 | HousePlacementTool |  |
+| 1060648 | message | 1 | CrystalCaveBarrier |  |
+| 1060649 | message | 1 | CrystalCaveBarrier |  |
+| 1060654 | property | 1 | SmallBOD |  |
+| 1060655 | property | 1 | LargeBOD |  |
+| 1060663 | property | 1 | Teleporter |  |
+| 1060682 | message | 1 | HouseGumpAOS |  |
+| 1060683 | message | 1 | HouseGumpAOS |  |
+| 1060685 | message | 1 | HouseGumpAOS |  |
+| 1060686 | message | 1 | HouseGumpAOS |  |
+| 1060687 | message | 1 | HouseGumpAOS |  |
+| 1060692 | message | 1 | HouseGumpAOS |  |
+| 1060693 | message | 1 | HouseGumpAOS |  |
+| 1060729 | message | 1 | BaseHouse |  |
+| 1060735 | message | 1 | BaseHouse |  |
+| 1060736 | message | 1 | HouseGumpAOS |  |
+| 1060748 | property | 1 | CommodityDeed |  |
+| 1060750 | message | 1 | PlayerBulletinBoards |  |
+| 1060751 | message | 1 | BaseHouse |  |
+| 1060753 | message | 1 | HouseGumpAOS |  |
+| 1060754 | message | 1 | HouseGumpAOS |  |
+| 1060757 | message | 1 | BleedAttack |  |
+| 1060849 | message | 1 | Disarm |  |
+| 1060853 | property | 1 | SwampDragon |  |
+| 1060869 | message | 1 | Insurance |  |
+| 1060871 | message | 1 | Insurance |  |
+| 1060872 | message | 1 | MindRot |  |
+| 1060873 | message | 1 | Insurance |  |
+| 1060874 | message | 1 | Insurance |  |
+| 1060881 | message | 1 | Insurance |  |
+| 1061001 | message | 1 | CraftGump |  |
+| 1061004 | message | 1 | Enhance |  |
+| 1061028 | message | 1 | AddGump |  |
+| 1061038 | message | 1 | ItemInsuranceMenuGump |  |
+| 1061083 | message | 1 | AnimateDeadSpell |  |
+| 1061084 | message | 1 | AnimateDeadSpell |  |
+| 1061085 | message | 1 | AnimateDeadSpell |  |
+| 1061086 | message | 1 | AnimateDeadSpell |  |
+| 1061087 | message | 1 | SoulStone |  |
+| 1061113 | property | 1 | BaseHouse |  |
+| 1061115 | message | 1 | Insurance |  |
+| 1061140 | message | 1 | BaseWeapon |  |
+| 1061141 | message | 1 | InfectiousStrike |  |
+| 1061168 | property | 1 | BaseWeapon |  |
+| 1061171 | property | 1 | BaseWeapon |  |
+| 1061172 | property | 1 | BaseWeapon |  |
+| 1061173 | property | 1 | BaseWeapon |  |
+| 1061174 | property | 1 | BaseWeapon |  |
+| 1061175 | property | 1 | BaseWeapon |  |
+| 1061276 | message | 1 | SetSecureLevelGump |  |
+| 1061277 | message | 1 | SetSecureLevelGump |  |
+| 1061278 | message | 1 | SetSecureLevelGump |  |
+| 1061279 | message | 1 | SetSecureLevelGump |  |
+| 1061280 | message | 1 | SetSecureLevelGump |  |
+| 1061281 | message | 1 | SetSecureLevelGump |  |
+| 1061285 | message | 1 | SpiritSpeak |  |
+| 1061606 | message | 1 | SummonFamiliar |  |
+| 1061607 | message | 1 | BloodOathSpell |  |
+| 1061608 | message | 1 | BloodOathSpell |  |
+| 1061609 | message | 1 | BloodOathSpell |  |
+| 1061622 | message | 1 | Stealing |  |
+| 1061626 | message | 1 | SetSecureLevelGump |  |
+| 1061629 | message | 1 | Hats |  |
+| 1061641 | property | 1 | HouseSign |  |
+| 1061642 | property | 1 | HouseSign |  |
+| 1061645 | message | 1 | AnimalLore |  |
+| 1061651 | message | 1 | Spell |  |
+| 1061652 | message | 1 | BaseCurePotion |  |
+| 1061672 | message | 1 | HordeMinion |  |
+| 1061684 | message | 1 | EnchantedSextant |  |
+| 1061689 | message | 1 | CorpseSkin |  |
+| 1061793 | message | 1 | HouseGumpAOS |  |
+| 1061795 | message | 1 | ConfirmDemolishHouseGump |  |
+| 1061811 | message | 1 | ParalyzingBlow |  |
+| 1061821 | message | 1 | Mardoth |  |
+| 1061824 | property | 1 | BaseWeapon |  |
+| 1061825 | message | 1 | SummonFamiliar |  |
+| 1061826 | message | 1 | HouseRegion |  |
+| 1061827 | message | 1 | ReclaimVendorGump |  |
+| 1061832 | message | 1 | VengefulSpirit |  |
+| 1061833 | property | 1 | MovingCrate |  |
+| 1061842 | message | 1 | HouseGumpAOS |  |
+| 1061843 | message | 1 | HouseGumpAOS |  |
+| 1061884 | message | 1 | MainPlantGump |  |
+| 1061885 | message | 1 | MainPlantGump |  |
+| 1061893 | message | 1 | PlantBowl |  |
+| 1061896 | message | 1 | PlantBowl |  |
+| 1061897 | message | 1 | PlantBowl |  |
+| 1061898 | message | 1 | HouseFoundation |  |
+| 1061899 | message | 1 | HouseFoundation |  |
+| 1061900 | message | 1 | HouseFoundation |  |
+| 1061901 | message | 1 | HouseFoundation |  |
+| 1061902 | message | 1 | HouseFoundation |  |
+| 1061904 | message | 1 | OrangePetals |  |
+| 1061905 | message | 1 | OrangePetals |  |
+| 1061906 | message | 1 | GreenThorns |  |
+| 1061907 | message | 1 | RedLeaves |  |
+| 1061912 | message | 1 | GreenThorns |  |
+| 1061913 | message | 1 | GreenThorns |  |
+| 1061914 | message | 1 | GreenThorns |  |
+| 1061915 | message | 1 | GreenThorns |  |
+| 1061925 | message | 1 | HouseFoundation |  |
+| 1062005 | property | 1 | GlovesOfMining |  |
+| 1062028 | message | 1 | HouseSign |  |
+| 1062050 | message | 1 | Moongate |  |
+| 1062052 | message | 1 | BleedAttack |  |
+| 1062059 | message | 1 | HouseFoundation |  |
+| 1062060 | message | 1 | HouseFoundation |  |
+| 1062061 | message | 1 | BaseMount |  |
+| 1062067 | message | 1 | BaseHouse |  |
+| 1062069 | message | 1 | BaseHouse |  |
+| 1062074 | message | 1 | SpiritSpeak |  |
+| 1062086 | message | 1 | AcceptHouseTransferGump |  |
+| 1062089 | message | 1 | BagOfSending |  |
+| 1062092 | message | 1 | LeverPuzzleController |  |
+| 1062205 | message | 1 | CharacterCreation |  |
+| 1062206 | message | 1 | HouseFoundation |  |
+| 1062207 | message | 1 | HouseGumpAOS |  |
+| 1062208 | message | 1 | HouseGumpAOS |  |
+| 1062209 | message | 1 | HouseGumpAOS |  |
+| 1062212 | message | 1 | BOBGump |  |
+| 1062213 | message | 1 | BOBGump |  |
+| 1062216 | message | 1 | BOBGump |  |
+| 1062218 | message | 1 | BOBGump |  |
+| 1062219 | message | 1 | BOBGump |  |
+| 1062220 | message | 1 | BOBGump |  |
+| 1062223 | message | 1 | BOBFilterGump |  |
+| 1062227 | message | 1 | BOBGump |  |
+| 1062228 | message | 1 | BOBFilterGump |  |
+| 1062230 | message | 1 | BOBGump |  |
+| 1062231 | message | 1 | BOBFilterGump |  |
+| 1062232 | message | 1 | BOBFilterGump |  |
+| 1062279 | message | 1 | SoulStone |  |
+| 1062297 | message | 1 | SoulStone |  |
+| 1062315 | message | 1 | Dismount |  |
+| 1062318 | message | 1 | HitLower |  |
+| 1062319 | message | 1 | HitLower |  |
+| 1062320 | message | 1 | HitLower |  |
+| 1062321 | message | 1 | HitLower |  |
+| 1062336 | message | 1 | VendorRentalContract |  |
+| 1062337 | message | 1 | VendorRentalContract |  |
+| 1062338 | message | 1 | VendorRentalContract |  |
+| 1062339 | message | 1 | VendorRentalContract |  |
+| 1062341 | message | 1 | VendorRentalContract |  |
+| 1062342 | message | 1 | VendorRentalContract |  |
+| 1062351 | message | 1 | HouseGumpAOS |  |
+| 1062353 | message | 1 | VendorRentalGumps |  |
+| 1062354 | message | 1 | VendorRentalGumps |  |
+| 1062355 | message | 1 | VendorRentalGumps |  |
+| 1062356 | message | 1 | VendorRentalGumps |  |
+| 1062358 | message | 1 | VendorRentalGumps |  |
+| 1062359 | message | 1 | VendorRentalGumps |  |
+| 1062360 | message | 1 | VendorRentalGumps |  |
+| 1062365 | message | 1 | VendorRentalGumps |  |
+| 1062369 | message | 1 | VendorRentalGumps |  |
+| 1062370 | message | 1 | VendorRentalGumps |  |
+| 1062371 | message | 1 | VendorRentalGumps |  |
+| 1062372 | message | 1 | VendorRentalGumps |  |
+| 1062373 | message | 1 | VendorRentalGumps |  |
+| 1062375 | message | 1 | VendorRentalGumps |  |
+| 1062376 | message | 1 | VendorRentalGumps |  |
+| 1062377 | message | 1 | VendorRentalGumps |  |
+| 1062378 | message | 1 | VendorRentalGumps |  |
+| 1062379 | message | 1 | BaseObjective |  |
+| 1062380 | message | 1 | VendorRentalGumps |  |
+| 1062383 | message | 1 | BOBGump |  |
+| 1062384 | message | 1 | BOBGump |  |
+| 1062385 | message | 1 | BulkOrderBook |  |
+| 1062386 | message | 1 | BulkOrderBook |  |
+| 1062387 | message | 1 | BulkOrderBook |  |
+| 1062388 | message | 1 | BulkOrderBook |  |
+| 1062390 | message | 1 | BOBGump |  |
+| 1062391 | message | 1 | HouseGumpAOS |  |
+| 1062395 | message | 1 | HouseGumpAOS |  |
+| 1062397 | message | 1 | PlayerBulletinBoards |  |
+| 1062400 | message | 1 | PlayerBulletinBoards |  |
+| 1062401 | message | 1 | PlayerBulletinBoards |  |
+| 1062402 | message | 1 | PlayerBulletinBoards |  |
+| 1062404 | message | 1 | PlayerBulletinBoards |  |
+| 1062405 | message | 1 | PlayerBulletinBoards |  |
+| 1062406 | message | 1 | PlayerBulletinBoards |  |
+| 1062409 | message | 1 | PlayerBulletinBoards |  |
+| 1062410 | message | 1 | PlayerBulletinBoards |  |
+| 1062411 | message | 1 | PlayerBulletinBoards |  |
+| 1062417 | message | 1 | PlayerBulletinBoards |  |
+| 1062418 | message | 1 | PlayerMobile |  |
+| 1062419 | message | 1 | PlayerMobile |  |
+| 1062422 | message | 1 | Mark |  |
+| 1062423 | message | 1 | PlayerVendorDeed |  |
+| 1062428 | message | 1 | HouseGumpAOS |  |
+| 1062433 | message | 1 | PlayerVendor |  |
+| 1062434 | message | 1 | PlayerVendorGumps |  |
+| 1062435 | message | 1 | VendorInventoryGump |  |
+| 1062436 | message | 1 | VendorInventoryGump |  |
+| 1062437 | message | 1 | VendorInventoryGump |  |
+| 1062438 | message | 1 | VendorInventoryGump |  |
+| 1062440 | message | 1 | VendorInventoryGump |  |
+| 1062451 | message | 1 | BOBGump |  |
+| 1062459 | message | 1 | PlayerVendorGumps |  |
+| 1062460 | message | 1 | PlayerVendorGumps |  |
+| 1062465 | message | 1 | VendorInventoryGump |  |
+| 1062466 | message | 1 | VendorInventoryGump |  |
+| 1062468 | message | 1 | VendorRentalContract |  |
+| 1062475 | message | 1 | BOBGump |  |
+| 1062476 | message | 1 | BOBGump |  |
+| 1062477 | message | 1 | BOBFilterGump |  |
+| 1062478 | message | 1 | BOBFilterGump |  |
+| 1062479 | message | 1 | BulkOrderBook |  |
+| 1062480 | message | 1 | BulkOrderBook |  |
+| 1062482 | message | 1 | VendorRentalGumps |  |
+| 1062483 | message | 1 | VendorRentalGumps |  |
+| 1062487 | message | 1 | BaseHouse |  |
+| 1062491 | message | 1 | InteriorDecorator |  |
+| 1062494 | message | 1 | PlayerVendor |  |
+| 1062496 | message | 1 | PlayerVendor |  |
+| 1062497 | property | 1 | HouseSign |  |
+| 1062499 | message | 1 | VendorRentalGumps |  |
+| 1062500 | message | 1 | VendorRentalGumps |  |
+| 1062501 | message | 1 | VendorRentalGumps |  |
+| 1062503 | message | 1 | RentedVendor |  |
+| 1062504 | message | 1 | RentedVendor |  |
+| 1062506 | message | 1 | RentedVendor |  |
+| 1062508 | message | 1 | VendorRentalGumps |  |
+| 1062510 | message | 1 | VendorRentalGumps |  |
+| 1062511 | message | 1 | VendorRentalGumps |  |
+| 1062512 | message | 1 | VendorRentalGumps |  |
+| 1062513 | message | 1 | VendorRentalGumps |  |
+| 1062524 | message | 1 | PagePromptGump |  |
+| 1062610 | message | 1 | PageResponseGump |  |
+| 1062611 | message | 1 | PageResponseGump |  |
+| 1062638 | message | 1 | PagePromptGump |  |
+| 1062695 | message | 1 | MahjongDices |  |
+| 1062696 | message | 1 | MahjongGame |  |
+| 1062697 | message | 1 | MahjongPlayers |  |
+| 1062698 | message | 1 | MahjongPlayers |  |
+| 1062699 | message | 1 | MahjongPlayers |  |
+| 1062715 | message | 1 | MahjongGame |  |
+| 1062716 | message | 1 | MahjongGame |  |
+| 1062717 | property | 1 | MahjongGame |  |
+| 1062718 | property | 1 | MahjongGame |  |
+| 1062722 | message | 1 | RunebookGump |  |
+| 1062723 | message | 1 | RunebookGump |  |
+| 1062724 | message | 1 | RunebookGump |  |
+| 1062762 | message | 1 | MahjongPlayers |  |
+| 1062771 | message | 1 | MahjongGame |  |
+| 1062772 | message | 1 | MahjongPlayers |  |
+| 1062773 | message | 1 | MahjongPlayers |  |
+| 1062774 | message | 1 | MahjongPlayers |  |
+| 1062775 | message | 1 | MahjongPlayers |  |
+| 1062776 | message | 1 | MahjongPlayers |  |
+| 1062777 | message | 1 | MahjongGame |  |
+| 1062778 | message | 1 | MahjongGame |  |
+| 1062840 | message | 1 | Wreath |  |
+| 1062841 | property | 1 | Snowman |  |
+| 1062844 | message | 1 | Ore |  |
+| 1062845 | message | 1 | Scissors |  |
+| 1062925 | property | 1 | RoseOfTrinsic |  |
+| 1062939 | message | 1 | CreateGuildGump |  |
+| 1062940 | message | 1 | CreateGuildGump |  |
+| 1062941 | message | 1 | CreateGuildGump |  |
+| 1062946 | message | 1 | GuildInvitationRequest |  |
+| 1062966 | message | 1 | OtherGuildInfo |  |
+| 1062967 | message | 1 | OtherGuildInfo |  |
+| 1062968 | message | 1 | OtherGuildInfo |  |
+| 1062975 | message | 1 | OtherGuildInfo |  |
+| 1062979 | message | 1 | WarDeclarationGump |  |
+| 1062992 | message | 1 | GuildRosterGump |  |
+| 1062993 | message | 1 | GuildMemberInfoGump |  |
+| 1062994 | message | 1 | GuildMemberInfoGump |  |
+| 1062995 | message | 1 | GuildMemberInfoGump |  |
+| 1062997 | message | 1 | GuildMemberInfoGump |  |
+| 1063000 | message | 1 | CreateGuildGump |  |
+| 1063001 | message | 1 | CreateGuildGump |  |
+| 1063005 | message | 1 | AdvancedSearch |  |
+| 1063006 | message | 1 | AdvancedSearch |  |
+| 1063007 | message | 1 | AdvancedSearch |  |
+| 1063009 | message | 1 | WarDeclarationGump |  |
+| 1063010 | message | 1 | WarDeclarationGump |  |
+| 1063011 | message | 1 | WarDeclarationGump |  |
+| 1063012 | message | 1 | WarDeclarationGump |  |
+| 1063018 | message | 1 | GuildMemberInfoGump |  |
+| 1063035 | message | 1 | CreateGuildGump |  |
+| 1063036 | message | 1 | CreateGuildGump |  |
+| 1063037 | message | 1 | CreateGuildGump |  |
+| 1063038 | message | 1 | Objectives |  |
+| 1063039 | message | 1 | Objectives |  |
+| 1063048 | message | 1 | GuildRosterGump |  |
+| 1063049 | message | 1 | GuildRosterGump |  |
+| 1063050 | message | 1 | GuildRosterGump |  |
+| 1063051 | message | 1 | GuildRosterGump |  |
+| 1063052 | message | 1 | GuildRosterGump |  |
+| 1063053 | message | 1 | GuildRosterGump |  |
+| 1063056 | message | 1 | GuildInvitationRequest |  |
+| 1063083 | message | 1 | DiplomacyGump |  |
+| 1063084 | message | 1 | GuildInfoGump |  |
+| 1063085 | message | 1 | GuildInfoGump |  |
+| 1063086 | message | 1 | Stealth |  |
+| 1063088 | message | 1 | ShadowJump |  |
+| 1063090 | message | 1 | Backstab |  |
+| 1063092 | message | 1 | DeathStrike |  |
+| 1063093 | message | 1 | DeathStrike |  |
+| 1063094 | message | 1 | DeathStrike |  |
+| 1063096 | message | 1 | FocusAttack |  |
+| 1063097 | message | 1 | FocusAttack |  |
+| 1063098 | message | 1 | FocusAttack |  |
+| 1063100 | message | 1 | KiAttack |  |
+| 1063101 | message | 1 | KiAttack |  |
+| 1063102 | message | 1 | KiAttack |  |
+| 1063106 | message | 1 | BaseAI |  |
+| 1063108 | message | 1 | AnimalForm |  |
+| 1063115 | message | 1 | Confidence |  |
+| 1063116 | message | 1 | Confidence |  |
+| 1063117 | message | 1 | BaseWeapon |  |
+| 1063118 | message | 1 | CounterAttack |  |
+| 1063119 | message | 1 | CounterAttack |  |
+| 1063120 | message | 1 | Evasion |  |
+| 1063121 | message | 1 | Evasion |  |
+| 1063123 | message | 1 | MomentumStrike |  |
+| 1063124 | message | 1 | AdvancedSearch |  |
+| 1063127 | message | 1 | KiAttack |  |
+| 1063129 | message | 1 | SurpriseAttack |  |
+| 1063130 | message | 1 | SurpriseAttack |  |
+| 1063134 | message | 1 | MirrorImage |  |
+| 1063139 | message | 1 | OtherGuildInfo |  |
+| 1063140 | message | 1 | BaseWeapon |  |
+| 1063141 | message | 1 | BaseWeapon |  |
+| 1063142 | message | 1 | PlayerMobile |  |
+| 1063143 | message | 1 | GuildMemberInfoGump |  |
+| 1063144 | message | 1 | GuildMemberInfoGump |  |
+| 1063146 | message | 1 | GuildMemberInfoGump |  |
+| 1063149 | message | 1 | GuildMemberInfoGump |  |
+| 1063151 | message | 1 | GuildMemberInfoGump |  |
+| 1063152 | message | 1 | GuildMemberInfoGump |  |
+| 1063157 | message | 1 | GuildMemberInfoGump |  |
+| 1063158 | message | 1 | GuildMemberInfoGump |  |
+| 1063159 | message | 1 | GuildMemberInfoGump |  |
+| 1063160 | message | 1 | Honor |  |
+| 1063166 | message | 1 | Honor |  |
+| 1063168 | message | 1 | LightningStrike |  |
+| 1063169 | message | 1 | LightningStrike |  |
+| 1063171 | message | 1 | MomentumStrike |  |
+| 1063172 | message | 1 | MomentumStrike |  |
+| 1063207 | message | 1 | Objectives |  |
+| 1063222 | message | 1 | Stealing |  |
+| 1063230 | message | 1 | Honor |  |
+| 1063232 | message | 1 | Honor |  |
+| 1063233 | message | 1 | Honor |  |
+| 1063234 | message | 1 | Honor |  |
+| 1063235 | message | 1 | Honor |  |
+| 1063236 | message | 1 | Honor |  |
+| 1063238 | message | 1 | CreateGuildGump |  |
+| 1063240 | message | 1 | Honor |  |
+| 1063241 | message | 1 | Relnia |  |
+| 1063249 | message | 1 | GuildInvitationRequest |  |
+| 1063250 | message | 1 | GuildInvitationRequest |  |
+| 1063251 | message | 1 | HonorCandle |  |
+| 1063254 | message | 1 | HonorContext |  |
+| 1063255 | message | 1 | HonorContext |  |
+| 1063257 | message | 1 | HonorContext |  |
+| 1063303 | message | 1 | NinjaWeapons |  |
+| 1063305 | message | 1 | Scissors |  |
+| 1063322 | message | 1 | AnsellaGryen |  |
+| 1063332 | message | 1 | GuildInfoGump |  |
+| 1063333 | message | 1 | GuildMemberInfoGump |  |
+| 1063334 | message | 1 | GuildRosterGump |  |
+| 1063345 | message | 1 | Block |  |
+| 1063346 | message | 1 | Block |  |
+| 1063348 | message | 1 | DoubleShot |  |
+| 1063349 | message | 1 | DoubleShot |  |
+| 1063350 | message | 1 | ArmorPierce |  |
+| 1063351 | message | 1 | ArmorPierce |  |
+| 1063352 | message | 1 | NinjaSpell |  |
+| 1063353 | message | 1 | DefenseMastery |  |
+| 1063356 | message | 1 | NerveStrike |  |
+| 1063357 | message | 1 | NerveStrike |  |
+| 1063358 | message | 1 | TalonStrike |  |
+| 1063359 | message | 1 | TalonStrike |  |
+| 1063360 | message | 1 | Feint |  |
+| 1063361 | message | 1 | Feint |  |
+| 1063362 | message | 1 | DualWield |  |
+| 1063394 | message | 1 | AnimalForm |  |
+| 1063424 | message | 1 | GuildMemberInfoGump |  |
+| 1063425 | message | 1 | GuildMemberInfoGump |  |
+| 1063428 | message | 1 | OtherGuildInfo |  |
+| 1063434 | message | 1 | OtherGuildInfo |  |
+| 1063439 | message | 1 | OtherGuildInfo |  |
+| 1063455 | message | 1 | SetSecureLevelGump |  |
+| 1063483 | property | 1 | BaseSpawner |  |
+| 1070699 | message | 1 | CreateGuildGump |  |
+| 1070712 | message | 1 | SoulStone |  |
+| 1070713 | message | 1 | SoulStone |  |
+| 1070714 | message | 1 | SoulStone |  |
+| 1070718 | message | 1 | SoulStone |  |
+| 1070719 | message | 1 | SoulStone |  |
+| 1070720 | message | 1 | SoulStone |  |
+| 1070721 | property | 1 | SoulStone |  |
+| 1070723 | message | 1 | SoulStone |  |
+| 1070724 | message | 1 | SoulStone |  |
+| 1070725 | message | 1 | SoulStone |  |
+| 1070726 | message | 1 | SoulStone |  |
+| 1070727 | message | 1 | SoulStone |  |
+| 1070728 | message | 1 | SoulStone |  |
+| 1070729 | message | 1 | SoulStone |  |
+| 1070730 | message | 1 | SoulStone |  |
+| 1070731 | message | 1 | SoulStone |  |
+| 1070733 | message | 1 | SoulStone |  |
+| 1070734 | message | 1 | SoulStone |  |
+| 1070735 | message | 1 | SoulStone |  |
+| 1070766 | message | 1 | GuildRosterGump |  |
+| 1070767 | message | 1 | NinjaWeapons |  |
+| 1070768 | message | 1 | SamuraiSpell |  |
+| 1070770 | message | 1 | DoubleShot |  |
+| 1070771 | message | 1 | PlayerMobile |  |
+| 1070774 | message | 1 | GuildInfoGump |  |
+| 1070775 | message | 1 | GuildInfoGump |  |
+| 1070777 | message | 1 | GuildInfoGump |  |
+| 1070778 | message | 1 | GuildInfoGump |  |
+| 1070779 | message | 1 | DeathStrike |  |
+| 1070785 | message | 1 | LeatherNinjaBelt |  |
+| 1070793 | message | 1 | AnimalLore |  |
+| 1070800 | message | 1 | CraftItem |  |
+| 1070801 | message | 1 | IndecipherableMap |  |
+| 1070821 | message | 1 | DeathWatchBeetle |  |
+| 1070822 | message | 1 | Origami |  |
+| 1070824 | message | 1 | BloodBathAttack |  |
+| 1070825 | message | 1 | BloodBathAttack |  |
+| 1070826 | message | 1 | BloodBathAttack |  |
+| 1070828 | message | 1 | KazeKemono |  |
+| 1070844 | message | 1 | AOS |  |
+| 1070845 | message | 1 | RuneCorruption |  |
+| 1070847 | message | 1 | DrainLifeAttack |  |
+| 1070848 | message | 1 | DrainLifeAttack |  |
+| 1070851 | message | 1 | KazeKemono |  |
+| 1070860 | message | 1 | BaseWand |  |
+| 1070883 | message | 1 | Mistletoe |  |
+| 1070884 | message | 1 | CreateGuildGump |  |
+| 1070885 | message | 1 | CreateGuildGump |  |
+| 1070886 | message | 1 | OtherGuildInfo |  |
+| 1070887 | message | 1 | OtherGuildInfo |  |
+| 1070929 | message | 1 | BasePigmentsOfTokuno |  |
+| 1070930 | message | 1 | BasePigmentsOfTokuno |  |
+| 1070932 | message | 1 | BasePigmentsOfTokuno |  |
+| 1070948 | message | 1 | BaseAI |  |
+| 1070951 | message | 1 | PetOrders |  |
+| 1070952 | message | 1 | PetOrders |  |
+| 1070953 | message | 1 | PetOrders |  |
+| 1070974 | message | 1 | SoulStone |  |
+| 1070975 | message | 1 | SoulStone |  |
+| 1071020 | message | 1 | PlayerMobile |  |
+| 1071021 | message | 1 | CancelRenewInventoryInsuranceGump |  |
+| 1071022 | message | 1 | CancelRenewInventoryInsuranceGump |  |
+| 1071182 | message | 1 | Cow |  |
+| 1071194 | message | 1 | EscortObjective |  |
+| 1071218 | message | 1 | HonorSelfGump |  |
+| 1071242 | message | 1 | GateTravel |  |
+| 1071345 | message | 1 | ScrollofAlacrity |  |
+| 1071346 | property | 1 | ScrollofAlacrity |  |
+| 1071895 | message | 1 | PlagueBeastInnard |  |
+| 1071897 | message | 1 | PlagueBeastOrgans |  |
+| 1071898 | message | 1 | PlagueBeastOrgans |  |
+| 1071899 | message | 1 | PlagueBeastVein |  |
+| 1071900 | message | 1 | PlagueBeastVein |  |
+| 1071901 | message | 1 | PlagueBeastOrgans |  |
+| 1071905 | message | 1 | MeerMage |  |
+| 1071906 | message | 1 | PlagueBeastMutationCore |  |
+| 1071913 | message | 1 | PlagueBeastOrgans |  |
+| 1071914 | message | 1 | PlagueBeastInnard |  |
+| 1071916 | message | 1 | PlagueBeastBlood |  |
+| 1071922 | message | 1 | PlagueBeastOrgans |  |
+| 1071924 | message | 1 | MeerMage |  |
+| 1071925 | message | 1 | MeerMage |  |
+| 1071931 | message | 1 | MeerMage |  |
+| 1071932 | message | 1 | MeerMage |  |
+| 1071943 | message | 1 | ClockworkAssembly |  |
+| 1071944 | message | 1 | ClockworkAssembly |  |
+| 1071961 | message | 1 | DawnsMusicGear |  |
+| 1071962 | message | 1 | DawnsMusicGear |  |
+| 1071964 | message | 1 | DawnsMusicGear |  |
+| 1071967 | message | 1 | RuneCorruption |  |
+| 1071981 | message | 1 | CuSidhe |  |
+| 1071984 | message | 1 | VendorRentalGumps |  |
+| 1071990 | message | 1 | VendorRentalGumps |  |
+| 1072000 | message | 1 | BaseTalisman |  |
+| 1072058 | message | 1 | BaseVendor |  |
+| 1072061 | message | 1 | Satyr |  |
+| 1072062 | message | 1 | Satyr |  |
+| 1072065 | message | 1 | MLDryad |  |
+| 1072069 | message | 1 | Ilhenir |  |
+| 1072077 | message | 1 | GiftOfLife |  |
+| 1072111 | message | 1 | Exorcism |  |
+| 1072112 | message | 1 | Exorcism |  |
+| 1072176 | message | 1 | ArcanistSpell |  |
+| 1072197 | message | 1 | MLDryad |  |
+| 1072203 | message | 1 | CuSidhe |  |
+| 1072204 | message | 1 | KillObjective |  |
+| 1072205 | message | 1 | CollectObjective |  |
+| 1072206 | message | 1 | EscortObjective |  |
+| 1072207 | message | 1 | DeliverObjective |  |
+| 1072210 | property | 1 | BaseQuiver |  |
+| 1072223 | message | 1 | MondainsLegacy |  |
+| 1072224 | message | 1 | MondainsLegacy |  |
+| 1072258 | message | 1 | MLQuestEntry |  |
+| 1072305 | property | 1 | Spellbook |  |
+| 1072309 | message | 1 | WeaponEngravingTool |  |
+| 1072352 | message | 1 | PlayerMobile |  |
+| 1072353 | message | 1 | PlayerMobile |  |
+| 1072354 | message | 1 | PlayerMobile |  |
+| 1072355 | message | 1 | PlayerMobile |  |
+| 1072357 | message | 1 | WeaponEngravingTool |  |
+| 1072359 | message | 1 | WeaponEngravingTool |  |
+| 1072361 | message | 1 | WeaponEngravingTool |  |
+| 1072362 | message | 1 | WeaponEngravingTool |  |
+| 1072363 | message | 1 | WeaponEngravingTool |  |
+| 1072375 | message | 1 | Sanctuary |  |
+| 1072379 | message | 1 | DeliverObjective |  |
+| 1072389 | message | 1 | BaseTalisman |  |
+| 1072394 | property | 1 | BaseTalisman |  |
+| 1072395 | property | 1 | BaseTalisman |  |
+| 1072402 | message | 1 | BaseTalisman |  |
+| 1072403 | message | 1 | BaseTalisman |  |
+| 1072405 | message | 1 | BaseTalisman |  |
+| 1072406 | message | 1 | BaseTalisman |  |
+| 1072408 | message | 1 | BaseTalisman |  |
+| 1072409 | message | 1 | BaseTalisman |  |
+| 1072503 | property | 1 | BaseTalisman |  |
+| 1072512 | property | 1 | ButchersWarCleaver |  |
+| 1072515 | message | 1 | TransientItem |  |
+| 1072517 | property | 1 | TransientItem |  |
+| 1072519 | message | 1 | HouseGumpAOS |  |
+| 1072586 | message | 1 | EtherealVoyage |  |
+| 1072622 | message | 1 | RenameRequests |  |
+| 1072623 | message | 1 | RenameRequests |  |
+| 1072705 | message | 1 | ArcaneCircle |  |
+| 1072740 | message | 1 | ArcaneCircle |  |
+| 1072788 | property | 1 | BaseCreature |  |
+| 1072789 | property | 1 | BaseCreature |  |
+| 1072791 | message | 1 | MondainsLegacy |  |
+| 1072792 | property | 1 | BaseWeapon |  |
+| 1072793 | property | 1 | BaseWeapon |  |
+| 1072794 | message | 1 | BaseRanged |  |
+| 1072795 | message | 1 | BaseRanged |  |
+| 1072828 | message | 1 | ArcaneCircle |  |
+| 1072841 | message | 1 | Bladeweave |  |
+| 1072843 | message | 1 | RewardGump |  |
+| 1072844 | message | 1 | RewardGump |  |
+| 1072850 | message | 1 | Poison |  |
+| 1072854 | message | 1 | RewardGump |  |
+| 1073185 | message | 1 | InvisibilityPotion |  |
+| 1073186 | message | 1 | InvisibilityPotion |  |
+| 1073187 | message | 1 | InvisibilityPotion |  |
+| 1073220 | message | 1 | ArcanistSpell |  |
+| 1073427 | message | 1 | RecipeScroll |  |
+| 1073451 | message | 1 | RecipeScroll |  |
+| 1073461 | message | 1 | MelisandesHairDye |  |
+| 1073504 | message | 1 | AmmoRecovery |  |
+| 1073632 | message | 1 | Aquarium |  |
+| 1073633 | message | 1 | Aquarium |  |
+| 1073635 | message | 1 | Aquarium |  |
+| 1073636 | message | 1 | Aquarium |  |
+| 1073642 | message | 1 | RaceChangeGump |  |
+| 1073643 | message | 1 | RaceChangeGump |  |
+| 1073644 | message | 1 | BoonCollector |  |
+| 1073645 | message | 1 | BoonCollector |  |
+| 1073646 | message | 1 | RaceChangeGump |  |
+| 1073647 | message | 1 | RaceChangeGump |  |
+| 1073649 | message | 1 | RaceChangeGump |  |
+| 1073650 | message | 1 | RaceChangeGump |  |
+| 1073651 | message | 1 | RaceChangeGump |  |
+| 1073652 | message | 1 | RaceChangeGump |  |
+| 1073653 | message | 1 | RaceChangeGump |  |
+| 1073654 | message | 1 | RaceChangeGump |  |
+| 1073821 | message | 1 | Aquarium |  |
+| 1073822 | message | 1 | Aquarium |  |
+| 1073838 | message | 1 | AquariumGump |  |
+| 1073990 | message | 1 | Scribe |  |
+| 1073996 | message | 1 | ItemInsuranceMenuConfirmGump |  |
+| 1074235 | message | 1 | SoulStone |  |
+| 1074259 | message | 1 | Aquarium |  |
+| 1074260 | message | 1 | Aquarium |  |
+| 1074276 | message | 1 | BedlamTeleporter |  |
+| 1074320 | message | 1 | Spellweaving |  |
+| 1074322 | message | 1 | Spellweaving |  |
+| 1074361 | message | 1 | Aquarium |  |
+| 1074374 | message | 1 | ForceOfNature |  |
+| 1074375 | message | 1 | ForceOfNature |  |
+| 1074381 | message | 1 | ForceArrow |  |
+| 1074382 | message | 1 | ForceArrow |  |
+| 1074383 | message | 1 | PsychicAttack |  |
+| 1074427 | message | 1 | Aquarium |  |
+| 1074429 | message | 1 | Aquarium |  |
+| 1074432 | message | 1 | VacationWafer |  |
+| 1074487 | message | 1 | AquariumFishingNet |  |
+| 1074488 | message | 1 | AquariumFishingNet |  |
+| 1074489 | message | 1 | AquariumFishingNet |  |
+| 1074491 | message | 1 | SpecialFishingNet |  |
+| 1074492 | message | 1 | SpecialFishingNet |  |
+| 1074494 | message | 1 | FishBowl |  |
+| 1074495 | message | 1 | FishBowl |  |
+| 1074496 | message | 1 | FishBowl |  |
+| 1074502 | property | 1 | MelisandesFermentedWine |  |
+| 1074507 | property | 1 | BaseFish |  |
+| 1074511 | message | 1 | Aquarium |  |
+| 1074512 | message | 1 | Aquarium |  |
+| 1074513 | message | 1 | Aquarium |  |
+| 1074563 | message | 1 | SummonFey |  |
+| 1074564 | message | 1 | SummonFiend |  |
+| 1074762 | property | 1 | BaseQuiver |  |
+| 1074769 | message | 1 | PlayerMobile |  |
+| 1074770 | message | 1 | EtherealVoyage |  |
+| 1074771 | message | 1 | EtherealVoyage |  |
+| 1074774 | message | 1 | GiftOfLife |  |
+| 1074775 | message | 1 | GiftOfLife |  |
+| 1074776 | message | 1 | GiftOfLife |  |
+| 1074813 | message | 1 | DeliverObjective |  |
+| 1074861 | message | 1 | DeliverObjective |  |
+| 1074863 | message | 1 | HouseGumpAOS |  |
+| 1074870 | message | 1 | BaseAddonContainer |  |
+| 1074880 | message | 1 | RewardGump |  |
+| 1074883 | property | 1 | BaseTalisman |  |
+| 1074884 | property | 1 | BaseTalisman |  |
+| 1074885 | message | 1 | DeliverObjective |  |
+| 1074940 | message | 1 | Heritage |  |
+| 1074941 | message | 1 | Heritage |  |
+| 1074942 | message | 1 | Heritage |  |
+| 1074943 | message | 1 | Heritage |  |
+| 1074944 | message | 1 | Heritage |  |
+| 1074945 | message | 1 | Heritage |  |
+| 1074946 | message | 1 | Heritage |  |
+| 1074947 | message | 1 | Heritage |  |
+| 1074948 | message | 1 | Heritage |  |
+| 1074949 | message | 1 | Heritage |  |
+| 1074974 | message | 1 | RewardGump |  |
+| 1075000 | message | 1 | BaseTalisman |  |
+| 1075001 | message | 1 | BaseTalisman |  |
+| 1075002 | message | 1 | BaseTalisman |  |
+| 1075005 | message | 1 | BlightedGrove |  |
+| 1075006 | message | 1 | BlightedGrove |  |
+| 1075023 | message | 1 | QuestCancelConfirmGump |  |
+| 1075050 | message | 1 | KillObjective |  |
+| 1075051 | message | 1 | KillObjective |  |
+| 1075071 | message | 1 | GiftOfRenewal |  |
+| 1075099 | message | 1 | RunedSwitch |  |
+| 1075100 | message | 1 | RunedSwitch |  |
+| 1075101 | message | 1 | RunedSwitch |  |
+| 1075126 | message | 1 | AttuneWeapon |  |
+| 1075127 | message | 1 | AttuneWeapon |  |
+| 1075130 | message | 1 | DawnsMusicBoxGump |  |
+| 1075200 | property | 1 | Talismans |  |
+| 1075204 | property | 1 | DawnsMusicGear |  |
+| 1075205 | property | 1 | DawnsMusicGear |  |
+| 1075206 | property | 1 | DawnsMusicGear |  |
+| 1075207 | message | 1 | DawnsMusicBoxGump |  |
+| 1075208 | property | 1 | BaseQuiver |  |
+| 1075210 | property | 1 | AOS |  |
+| 1075216 | property | 1 | FountainOfLife |  |
+| 1075217 | property | 1 | FountainOfLife |  |
+| 1075234 | property | 1 | DawnsMusicBox |  |
+| 1075235 | property | 1 | DawnsMusicBox |  |
+| 1075236 | property | 1 | DawnsMusicBox |  |
+| 1075266 | property | 1 | BaseQuiver |  |
+| 1075268 | message | 1 | BaseCreature |  |
+| 1075269 | property | 1 | PrismaticAmber |  |
+| 1075464 | message | 1 | PrismaticCrystal |  |
+| 1075507 | message | 1 | NewHavenTraining |  |
+| 1075576 | message | 1 | HeritageTokenGump |  |
+| 1075614 | message | 1 | Honor |  |
+| 1075857 | message | 1 | Firebomb |  |
+| 1075858 | message | 1 | KiAttack |  |
+| 1076154 | message | 1 | HornOfRetreat |  |
+| 1076156 | message | 1 | CharacterStatueGump |  |
+| 1076163 | message | 1 | WeaponEngravingTool |  |
+| 1076168 | message | 1 | CharacterStatueGump |  |
+| 1076169 | message | 1 | WeaponEngravingTool |  |
+| 1076170 | message | 1 | CharacterStatueGump |  |
+| 1076171 | message | 1 | CharacterStatueGump |  |
+| 1076172 | message | 1 | WeaponEngravingTool |  |
+| 1076174 | message | 1 | CharacterStatueGump |  |
+| 1076175 | message | 1 | WeaponEngravingTool |  |
+| 1076176 | message | 1 | WeaponEngravingTool |  |
+| 1076177 | message | 1 | WeaponEngravingTool |  |
+| 1076191 | message | 1 | CharacterStatue |  |
+| 1076192 | message | 1 | CharacterStatue |  |
+| 1076193 | message | 1 | CharacterStatueGump |  |
+| 1076196 | message | 1 | Cannon |  |
+| 1076197 | message | 1 | Cannon |  |
+| 1076199 | message | 1 | Cannon |  |
+| 1076206 | message | 1 | Evasion |  |
+| 1076208 | message | 1 | CharacterStatueGump |  |
+| 1076215 | message | 1 | Cannon |  |
+| 1076219 | property | 1 | PottedCactus |  |
+| 1076224 | property | 1 | WeaponEngravingTool |  |
+| 1076225 | property | 1 | WallBanner |  |
+| 1076229 | message | 1 | WeaponEngravingTool |  |
+| 1076251 | message | 1 | PlayerMobile |  |
+| 1076595 | message | 1 | HeritageToken |  |
+| 1076750 | message | 1 | AnimalLore |  |
+| 1076764 | message | 1 | TrickOrTreat |  |
+| 1076765 | message | 1 | TrickOrTreat |  |
+| 1076766 | message | 1 | Cannon |  |
+| 1076767 | message | 1 | TrickOrTreat |  |
+| 1076769 | message | 1 | TrickOrTreat |  |
+| 1076770 | message | 1 | TrickOrTreat |  |
+| 1076777 | message | 1 | TrickOrTreat |  |
+| 1076780 | message | 1 | HouseLadder |  |
+| 1076781 | message | 1 | TrickOrTreat |  |
+| 1076792 | message | 1 | HouseLadder |  |
+| 1076793 | message | 1 | HouseLadder |  |
+| 1076794 | message | 1 | HouseLadder |  |
+| 1076795 | message | 1 | HouseLadder |  |
+| 1077250 | message | 1 | Teleporter |  |
+| 1077252 | message | 1 | Teleporter |  |
+| 1077387 | message | 1 | HolidayFoods |  |
+| 1077388 | message | 1 | HolidayFoods |  |
+| 1077393 | message | 1 | HolidayFoods |  |
+| 1077395 | message | 1 | GingerBreadHouseDeed |  |
+| 1077485 | message | 1 | GainSkillObjective |  |
+| 1077488 | message | 1 | ValentinesCard |  |
+| 1077495 | message | 1 | ValentinesCard |  |
+| 1077496 | message | 1 | ValentinesCard |  |
+| 1077497 | message | 1 | ValentinesCard |  |
+| 1077498 | message | 1 | ValentinesCard |  |
+| 1077728 | property | 1 | PlayerMobile |  |
+| 1077829 | message | 1 | BarkeeperGump |  |
+| 1077956 | message | 1 | ScrollofAlacrity |  |
+| 1077957 | message | 1 | ScrollofAlacrity |  |
+| 1077972 | message | 1 | VirtueStatusGump |  |
+| 1078352 | message | 1 | BarkeeperGump |  |
+| 1078353 | message | 1 | BarkeeperGump |  |
+| 1078354 | message | 1 | BarkeeperGump |  |
+| 1078355 | message | 1 | BarkeeperGump |  |
+| 1078356 | message | 1 | BarkeeperGump |  |
+| 1078357 | message | 1 | BarkeeperGump |  |
+| 1078358 | message | 1 | BarkeeperGump |  |
+| 1078359 | message | 1 | BarkeeperGump |  |
+| 1078360 | message | 1 | BarkeeperGump |  |
+| 1078362 | message | 1 | BarkeeperGump |  |
+| 1078363 | message | 1 | BarkeeperGump |  |
+| 1078364 | message | 1 | BarkeeperGump |  |
+| 1078365 | message | 1 | BarkeeperGump |  |
+| 1078445 | message | 1 | BarkeeperTitleGump |  |
+| 1078456 | message | 1 | BarkeeperTitleGump |  |
+| 1078524 | message | 1 | MLQuestEntry |  |
+| 1079022 | message | 1 | Incognito |  |
+| 1079251 | message | 1 | TithingGump |  |
+| 1079263 | message | 1 | AnkhOfSacrifice |  |
+| 1079265 | message | 1 | AnkhOfSacrifice |  |
+| 1079267 | message | 1 | PlayerBarkeeper |  |
+| 1079268 | message | 1 | PlayerBarkeeper |  |
+| 1079284 | message | 1 | BaseCreature |  |
+| 1079308 | message | 1 | WeaponAbility |  |
+| 1079428 | message | 1 | BagOfSending |  |
+| 1079730 | message | 1 | TreasuresOfTokuno |  |
+| 1079822 | message | 1 | SalvageBag |  |
+| 1079823 | message | 1 | SalvageBag |  |
+| 1079932 | message | 1 | BagOfSending |  |
+| 1079973 | message | 1 | SalvageBag |  |
+| 1079974 | message | 1 | SalvageBag |  |
+| 1079975 | message | 1 | SalvageBag |  |
+| 1079976 | message | 1 | BaseVendor |  |
+| 1080034 | message | 1 | DestroyEquipment |  |
+| 1080035 | message | 1 | DestroyEquipment |  |
+| 1080039 | message | 1 | Unicorn |  |
+| 1080042 | message | 1 | GlassblowingBook |  |
+| 1080043 | message | 1 | MasonryBook |  |
+| 1080044 | message | 1 | MasonryBook |  |
+| 1080045 | message | 1 | StoneMiningBook |  |
+| 1080049 | message | 1 | BallOfSummoning |  |
+| 1080057 | message | 1 | BaseCreature |  |
+| 1080058 | message | 1 | BankCheck |  |
+| 1080065 | message | 1 | SandMiningBook |  |
+| 1080072 | message | 1 | BallOfSummoning |  |
+| 1080073 | message | 1 | BallOfSummoning |  |
+| 1080074 | message | 1 | BallOfSummoning |  |
+| 1080078 | property | 1 | BaseCreature |  |
+| 1080196 | message | 1 | ConfirmResizeHouseGump |  |
+| 1080197 | message | 1 | Beverage |  |
+| 1080198 | message | 1 | Cow |  |
+| 1080333 | message | 1 | AnimalTrainer |  |
+| 1080389 | message | 1 | PlantItem |  |
+| 1080390 | property | 1 | MiningCart |  |
+| 1080391 | property | 1 | MiningCart |  |
+| 1080392 | message | 1 | RewardOptionGump |  |
+| 1080398 | property | 1 | AnkhOfSacrifice |  |
+| 1080399 | property | 1 | AnkhOfSacrifice |  |
+| 1080400 | message | 1 | Cow |  |
+| 1080401 | property | 1 | TreeStump |  |
+| 1080402 | property | 1 | TreeStump |  |
+| 1080403 | property | 1 | TreeStump |  |
+| 1080404 | property | 1 | TreeStump |  |
+| 1080410 | property | 1 | MinotaurStatue |  |
+| 1080411 | property | 1 | MinotaurStatue |  |
+| 1080412 | property | 1 | MinotaurStatue |  |
+| 1080413 | property | 1 | MinotaurStatue |  |
+| 1080452 | message | 1 | ArcaneCircle |  |
+| 1080454 | message | 1 | Faction |  |
+| 1080455 | message | 1 | ConfirmResizeHouseGump |  |
+| 1080499 | property | 1 | MiningCart |  |
+| 1080500 | property | 1 | MiningCart |  |
+| 1094719 | message | 1 | TreeStump |  |
+| 1094720 | message | 1 | TreeStump |  |
+| 1094723 | message | 1 | MiningCart |  |
+| 1094724 | message | 1 | MiningCart |  |
+| 1094936 | message | 1 | ChampionSpawn |  |
+| 1111702 | message | 1 | GlassblowingBook |  |
+| 1111917 | property | 1 | BaseWeapon |  |
+| 1111918 | message | 1 | RaceChangeGump |  |
+| 1112075 | property | 1 | BaseWeapon |  |
+| 1112281 | message | 1 | BaseMount |  |
+| 1112369 | message | 1 | SerpentArrow |  |
+| 1112453 | message | 1 | PlayerMobile |  |
+| 1112454 | message | 1 | PlayerMobile |  |
+| 1112455 | message | 1 | PlayerMobile |  |
+| 1112456 | message | 1 | PlayerMobile |  |
+| 1112457 | message | 1 | PlayerMobile |  |
+| 1112470 | message | 1 | Valor |  |
+| 1112554 | message | 1 | TailSwipe |  |
+| 1112555 | message | 1 | TailSwipe |  |
+| 1113038 | message | 1 | EndlessDecanter |  |
+| 1113192 | message | 1 | FlySpell |  |
+| 1113415 | message | 1 | StoneFormSpell |  |
+| 1113590 | message | 1 | Dismount |  |
+| 1113967 | message | 1 | TrickOrTreat |  |
+| 1113972 | message | 1 | TrickOrTreat |  |
+| 1113987 | message | 1 | HalloweenPumpkin |  |
+| 1113988 | message | 1 | HalloweenPumpkin |  |
+| 1114121 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114122 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114123 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114125 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114299 | property | 1 | PlayerMobile |  |
+| 1114300 | message | 1 | ItemInsuranceMenuConfirmGump |  |
+| 1114310 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114311 | message | 1 | ItemInsuranceMenuGump |  |
+| 1114359 | message | 1 | MagicalBarrier |  |
+| 1114360 | message | 1 | MagicalBarrier |  |
+| 1114362 | message | 1 | BaseCreature |  |
+| 1114370 | message | 1 | PlayerMurderSystem |  |
+| 1114420 | message | 1 | Compassion |  |
+| 1114428 | message | 1 | GreenThorns |  |
+| 1114429 | message | 1 | GreenThorns |  |
+| 1114430 | message | 1 | GreenThorns |  |
+| 1114431 | message | 1 | GreenThorns |  |
+| 1114432 | message | 1 | GreenThorns |  |
+| 1114441 | message | 1 | Poison |  |
+| 1114442 | message | 1 | Poison |  |
+| 1114446 | message | 1 | SolenAntHole |  |
+| 1114513 | message | 1 | BaseQuestGump |  |
+| 1114915 | message | 1 | Insurance |  |
+| 1115889 | property | 1 | EndlessDecanter |  |
+| 1115892 | message | 1 | EndlessDecanter |  |
+| 1115893 | property | 1 | EndlessDecanter |  |
+| 1115894 | property | 1 | EndlessDecanter |  |
+| 1115895 | message | 1 | EndlessDecanter |  |
+| 1115896 | message | 1 | EndlessDecanter |  |
+| 1115897 | message | 1 | EndlessDecanter |  |
+| 1115898 | message | 1 | EndlessDecanter |  |
+| 1115899 | message | 1 | EndlessDecanter |  |
+| 1115901 | message | 1 | EndlessDecanter |  |
+| 1115917 | message | 1 | MLQuestEntry |  |
+| 1115972 | message | 1 | EndlessDecanter |  |
+| 1116617 | message | 1 | GateTravel |  |
+| 1149563 | message | 1 | InfusedThrow |  |
+| 1149564 | message | 1 | InfusedThrow |  |
+| 1149791 | property | 1 | BaseThrown |  |
+| 1150063 | message | 1 | MetallicHuePicker |  |
+| 1150064 | message | 1 | MetallicHuePicker |  |
+| 1150292 | message | 1 | PsychicAttack |  |
+| 1150293 | message | 1 | StValentinesBears |  |
+| 1150295 | property | 1 | StValentinesBears |  |
+| 1150296 | message | 1 | StValentinesBears |  |
+| 1150297 | message | 1 | StValentinesBears |  |
+| 1150298 | message | 1 | StValentinesBears |  |
+| 1150435 | message | 1 | PlantItem |  |
+| 1150484 | message | 1 | HouseRaffleDeed |  |
+| 1150486 | property | 1 | HouseRaffleDeed |  |
+| 1150487 | property | 1 | HouseRaffleDeed |  |
+| 1151783 | message | 1 | BraceletOfBinding |  |
+| 1151930 | property | 1 | ScrollofTranscendence |  |
+| 1151931 | property | 1 | ScrollofTranscendence |  |
+| 1152318 | message | 1 | CupidsArrow |  |
+| 1153561 | message | 1 | BarkeeperTitleGump |  |
+| 1154112 | property | 1 | PlayerMobile |  |
+| 1154113 | property | 1 | PlayerMobile |  |
+| 1154645 | message | 1 | StValentinesBears |  |
+| 1156487 | message | 1 | SnowStatue |  |
+| 3000311 | message | 1 | TithingGump |  |
+| 3000405 | message | 1 | HousePlacementTool |  |
+| 3000406 | message | 1 | HousePlacementTool |  |
+| 3001002 | message | 1 | PageQueueGump |  |
+| 3001016 | message | 1 | AnimalLore |  |
+| 3001030 | message | 1 | AnimalLore |  |
+| 3001032 | message | 1 | AnimalLore |  |
+| 3006098 | property | 1 | ContextMenu |  |
+| 3006099 | property | 1 | ContextMenu |  |
+| 3006107 | property | 1 | ContextMenu |  |
+| 3006109 | property | 1 | ContextMenu |  |
+| 3006110 | property | 1 | ContextMenu |  |
+| 3006111 | property | 1 | ContextMenu |  |
+| 3006113 | property | 1 | ContextMenu |  |
+| 3006115 | message | 1 | GuildInfoGump |  |
+| 3006118 | property | 1 | ContextMenu |  |
+| 3006123 | message | 1 | PlayerVendorGumps |  |
+| 3006217 | message | 1 | PlayerVendorGumps |  |
+| 3010005 | message | 1 | AddGump |  |
+
+## Round C: 64 lines, 0 done (text in windows (gumps))
+
+| Number | Kind | Uses | Where | Done |
+|---|---|---|---|---|
+| 1049783 | window | 4 | DecorativeShield, FireFliesDeed, HangingSkeleton |  |
+| 1070717 | window | 4 | SoulStone |  |
+| 1063164 | window | 3 | OtherGuildInfo |  |
+| 1001006 | window, other | 2 | HelpGump |  |
+| 1060695 | window, message | 2 | HouseGumpAOS |  |
+| 1062989 | window, message | 2 | OtherGuildInfo, WarDeclarationGump |  |
+| 1001005 | window | 1 | HelpGump |  |
+| 1011269 | window | 1 | HouseGump |  |
+| 1011271 | window | 1 | HouseGump |  |
+| 1011272 | window | 1 | HouseGump |  |
+| 1011273 | window | 1 | HouseGump |  |
+| 1011274 | window | 1 | HouseGump |  |
+| 1011275 | window | 1 | HouseGump |  |
+| 1018318 | window | 1 | Banner |  |
+| 1018329 | window | 1 | FlamingHead |  |
+| 1044001 | window | 1 | DefAlchemy |  |
+| 1044002 | window | 1 | DefBlacksmithy |  |
+| 1044003 | window | 1 | DefCooking |  |
+| 1044004 | window | 1 | DefCarpentry |  |
+| 1044005 | window | 1 | DefTailoring |  |
+| 1044006 | window | 1 | DefBowFletching |  |
+| 1044007 | window | 1 | DefTinkering |  |
+| 1044008 | window | 1 | DefCartography |  |
+| 1044009 | window | 1 | DefInscription |  |
+| 1044500 | window | 1 | DefMasonry |  |
+| 1044622 | window | 1 | DefGlassblowing |  |
+| 1049090 | window | 1 | Objectives |  |
+| 1050019 | window | 1 | Objectives |  |
+| 1050028 | window | 1 | Objectives |  |
+| 1055085 | window | 1 | Objectives |  |
+| 1060669 | window | 1 | HouseGumpAOS |  |
+| 1060670 | window | 1 | HouseGumpAOS |  |
+| 1060671 | window | 1 | HouseGumpAOS |  |
+| 1060672 | window | 1 | HouseGumpAOS |  |
+| 1060674 | window | 1 | HouseGumpAOS |  |
+| 1060676 | window | 1 | HouseGumpAOS |  |
+| 1060677 | window | 1 | HouseGumpAOS |  |
+| 1060698 | window | 1 | HouseGumpAOS |  |
+| 1060699 | window | 1 | HouseGumpAOS |  |
+| 1060700 | window | 1 | HouseGumpAOS |  |
+| 1060761 | window | 1 | HouseGumpAOS |  |
+| 1060764 | window | 1 | HouseGumpAOS |  |
+| 1061797 | window | 1 | HouseGumpAOS |  |
+| 1061798 | window | 1 | HouseGumpAOS |  |
+| 1062980 | window | 1 | OtherGuildInfo |  |
+| 1062981 | window | 1 | OtherGuildInfo |  |
+| 1062982 | window | 1 | OtherGuildInfo |  |
+| 1062983 | window | 1 | OtherGuildInfo |  |
+| 1062984 | window | 1 | OtherGuildInfo |  |
+| 1062985 | window | 1 | OtherGuildInfo |  |
+| 1062986 | window | 1 | OtherGuildInfo |  |
+| 1062987 | window | 1 | OtherGuildInfo |  |
+| 1062988 | window | 1 | OtherGuildInfo |  |
+| 1062990 | window | 1 | OtherGuildInfo |  |
+| 1063433 | window | 1 | OtherGuildInfo |  |
+| 1070710 | window | 1 | SoulStone |  |
+| 1070711 | window | 1 | SoulStone |  |
+| 1070715 | window | 1 | SoulStone |  |
+| 1070716 | window | 1 | SoulStone |  |
+| 1070802 | window | 1 | SoulStone |  |
+| 1070999 | window | 1 | PromotionalToken |  |
+| 1078028 | window | 1 | SirHelper |  |
+| 1078029 | window | 1 | SirHelper |  |
+| 3000091 | window | 1 | OtherGuildInfo |  |
+
+## Round D: 6299 lines, 0 done (item and creature names, titles, everything else)
+
+| Number | Kind | Uses | Where | Done |
+|---|---|---|---|---|
+| 1044036 | name, other | 252 | DefBlacksmithy, DefCarpentry, DefTinkering |  |
+| 1044037 | name, other | 235 | DefBlacksmithy, DefCarpentry, DefTinkering |  |
+| 1044041 | name, other | 197 | DefBowFletching, DefCarpentry, DefTinkering |  |
+| 1044351 | name, other | 183 | DefBowFletching, DefCarpentry, DefTinkering |  |
+| 1044253 | other, name | 145 | DefAlchemy, DefCarpentry, DefCooking |  |
+| 1044286 | name, other | 92 | BOBFilterGump, BOBGump, DefBlacksmithy |  |
+| 1044287 | name, other | 89 | DefBlacksmithy, DefCarpentry, DefTailoring |  |
+| 1044462 | name, other | 73 | DefTailoring, DefTinkering |  |
+| 1044463 | name, other | 69 | DefTailoring, DefTinkering |  |
+| 1053098 | other | 68 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1011081 | name | 58 | DefBlacksmithy |  |
+| 1072271 | other | 45 | Heartwood, Ilshenar, NewHavenTraining |  |
+| 1044240 | other | 42 | DefBlacksmithy, DefTinkering |  |
+| 1072270 | other | 34 | Britannia, Heartwood, Ilshenar |  |
+| 1044292 | name | 33 | DefCarpentry |  |
+| 1044566 | name, other | 31 | DefBowFletching, DefCarpentry |  |
+| 1015293 | name, other | 29 | DefTailoring |  |
+| 1044294 | name, other | 29 | DefCarpentry, DefInscription |  |
+| 1044050 | name, other | 27 | DefGlassblowing, DefTinkering |  |
+| 1025360 | item name | 26 | BarkeepContract, BaseAddonContainerDeed, BaseAddonDeed |  |
+| 1044038 | other, message | 25 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 500315 | other | 24 | DefAlchemy |  |
+| 1044529 | other | 24 | DefAlchemy |  |
+| 1044046 | name | 23 | DefTinkering |  |
+| 1044291 | name | 23 | DefCarpentry |  |
+| 1044268 | other | 22 | DefBlacksmithy, DefTinkering |  |
+| 1044514 | name, other | 22 | DefMasonry |  |
+| 1044290 | name | 21 | DefCarpentry |  |
+| 1073921 | other | 21 | Heartwood |  |
+| 1015283 | name, other | 20 | DefTailoring |  |
+| 1074063 | other | 20 | Sanctuary, WarriorsOfTheGemKeeper |  |
+| 1015269 | name, other | 19 | DefTailoring |  |
+| 1073580 | other | 19 | Heartwood, Ilshenar, Sanctuary |  |
+| 1015300 | name, other | 18 | DefTailoring |  |
+| 1074064 | other | 18 | Sanctuary |  |
+| 1074065 | other | 18 | Sanctuary |  |
+| 1011079 | name | 16 | DefBlacksmithy |  |
+| 1011375 | name, other | 16 | DefTailoring, PlayerVendorGumps |  |
+| 1044497 | name, other | 16 | DefCooking |  |
+| 1044298 | name | 15 | DefCarpentry |  |
+| 1072652 | other, message | 15 | DefBowFletching, DefCarpentry, Log |  |
+| 1044496 | name, other | 14 | DefCooking |  |
+| 1044625 | name | 14 | DefGlassblowing |  |
+| 1044627 | name | 14 | DefGlassblowing |  |
+| 1011084 | name | 13 | DefBlacksmithy |  |
+| 1044049 | name, other | 13 | DefTinkering |  |
+| 1044513 | name, other | 13 | DefMasonry |  |
+| 1074282 | other | 13 | ItemReward, NewHavenTraining |  |
+| 1011078 | name | 12 | DefBlacksmithy |  |
+| 1011082 | name | 12 | DefBlacksmithy |  |
+| 1044048 | name | 12 | DefTinkering |  |
+| 1044377 | other, name | 12 | DefCarpentry, DefInscription |  |
+| 1044378 | other, name | 12 | DefCarpentry, DefInscription |  |
+| 1070880 | other, property | 12 | DecorativeTopiary, FestiveCactus, LightOfTheWinterSolstice |  |
+| 1074213 | other | 12 | Heartwood, NewHavenTraining |  |
+| 1074807 | other | 12 | Sanctuary, Spellweaving |  |
+| 1011083 | name | 11 | DefBlacksmithy |  |
+| 1020001 | item name | 11 | BaseAddon, ClothingBlessTarget, ProjectedItem |  |
+| 1044043 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 1044154 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 1044263 | other | 11 | DefAlchemy, DefBlacksmithy, DefBowFletching |  |
+| 500000 | other | 10 | CustomHairstylist, SBHairStylist, TalismanShrine |  |
+| 502785 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1032687 | other, item name | 10 | BarkFragment, BlightedGrove, DefCarpentry |  |
+| 1042081 | other | 10 | DefBlacksmithy, DefTailoring |  |
+| 1044155 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1044156 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1044157 | other | 10 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1044469 | name | 10 | DefCooking |  |
+| 1061856 | other, message | 10 | EmptyTheBowlGump, MainPlantGump, PlantItem |  |
+| 1073733 | other | 10 | Heartwood, Sanctuary |  |
+| 1074205 | other | 10 | Heritage, NewHavenTraining |  |
+| 1074482 | name | 10 | MountedPixieBlue, MountedPixieGreen, MountedPixieLime |  |
+| 1032696 | other, item name | 9 | BlightedGrove, DefBlacksmithy, DefTinkering |  |
+| 1044047 | name, other | 9 | DefTinkering |  |
+| 1046458 | other | 9 | DefCooking |  |
+| 1074806 | other | 9 | Heartwood |  |
+| 502925 | other, message | 8 | CraftItem, CraftRes |  |
+| 1011080 | name | 8 | DefBlacksmithy |  |
+| 1020002 | item name | 8 | FeeblemindScroll, InternalTarget |  |
+| 1020003 | item name | 8 | CopyTarget, InternalTarget, PickWheelTarget |  |
+| 1023649 | item name | 8 | FillableMetalGoldenChest, MetalGoldenChest, MetalGoldenTreasureChest |  |
+| 1032676 | other, item name | 8 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1032678 | other, item name | 8 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1044051 | name | 8 | DefTinkering |  |
+| 1044052 | other, name | 8 | DefTinkering |  |
+| 1044295 | name | 8 | DefCarpentry |  |
+| 1044527 | other | 8 | DefMasonry |  |
+| 1073019 | other | 8 | Heartwood |  |
+| 1074186 | other | 8 | Heartwood, MistakenIdentity, Sanctuary |  |
+| 1074187 | other | 8 | Heartwood, Sanctuary |  |
+| 1074211 | other | 8 | Heartwood, NewHavenTraining, Sanctuary |  |
+| 1074872 | other | 8 | Spellweaving |  |
+| 1076610 | other | 8 | HeritageTokenGump |  |
+| 1078872 | other, name | 8 | CollectObjective, CraftItem, SmallBulkEntry |  |
+| 1015279 | name | 7 | DefTailoring |  |
+| 1015288 | name | 7 | DefTailoring |  |
+| 1032675 | other, item name | 7 | DefBlacksmithy, DefBowFletching, DefTailoring |  |
+| 1044042 | name | 7 | DefTinkering |  |
+| 1044231 | other | 7 | DefTinkering |  |
+| 1044267 | other | 7 | DefBlacksmithy, DefTinkering, Repair |  |
+| 1044293 | name | 7 | DefCarpentry |  |
+| 1044476 | other, name | 7 | DefCooking |  |
+| 1044495 | name | 7 | DefCooking |  |
+| 1049063 | other | 7 | DefBlacksmithy, DefTailoring |  |
+| 1049064 | other | 7 | DefBlacksmithy, DefTailoring |  |
+| 1074206 | other | 7 | Heartwood, Heritage, Spellweaving |  |
+| 1074804 | other | 7 | Heartwood |  |
+| 1076620 | other | 7 | HeritageTokenGump |  |
+| 502261 | other | 6 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 1011064 | other, message | 6 | CustomHairstylist, HairRestylingDeed |  |
+| 1015306 | name | 6 | DefTailoring |  |
+| 1016449 | other, name | 6 | CheckerBoard, SBBarkeeper, SBInnKeeper |  |
+| 1016450 | other, name | 6 | Chessboard, SBBarkeeper, SBInnKeeper |  |
+| 1020012 | item name | 6 | InternalTarget, MagicTrapScroll, ThrowTarget |  |
+| 1024161 | item name | 6 | FruitPie, MeatPie, PumpkinPie |  |
+| 1024162 | item name | 6 | UnbakedFruitPie, UnbakedMeatPie, UnbakedPeachCobbler |  |
+| 1032677 | other, item name | 6 | DefBlacksmithy, DefBowFletching, DefCarpentry |  |
+| 1032679 | other, item name | 6 | DefBowFletching, DefCarpentry, DefInscription |  |
+| 1032690 | other, item name | 6 | DarkSapphire, DefBlacksmithy |  |
+| 1032694 | other, item name | 6 | DefBlacksmithy, DefTailoring, DefTinkering |  |
+| 1032695 | other, item name | 6 | DefBlacksmithy, DefTailoring, DefTinkering |  |
+| 1032697 | other, item name | 6 | BrilliantAmber, DefBlacksmithy |  |
+| 1044153 | other, message | 6 | CraftItem, Enhance, Repair |  |
+| 1044296 | name | 6 | DefCarpentry |  |
+| 1044299 | name | 6 | DefCarpentry |  |
+| 1044353 | other, name | 6 | DefAlchemy, DefInscription |  |
+| 1044498 | name | 6 | DefCooking |  |
+| 1046414 | name, message | 6 | Corpse, DecayedCorpse |  |
+| 1049149 | name | 6 | DefTailoring |  |
+| 1053137 | other | 6 | DefBlacksmithy |  |
+| 1060740 | other, name | 6 | CommunicationCrystals, SBJewel |  |
+| 1061119 | name, other | 6 | RunicSewingKit |  |
+| 1070739 | name, other | 6 | Guild, OtherGuildInfo |  |
+| 1070840 | other, message | 6 | YomotsuElder, YomotsuPriest, YomotsuWarrior |  |
+| 1073978 | other | 6 | Heartwood |  |
+| 1074634 | other, name | 6 | MistakenIdentity |  |
+| 1074876 | other | 6 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 502262 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502263 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502264 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502265 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502266 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502267 | other | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 502268 | other, message | 5 | BrigandCamp, LizardmenCamp, Prisoner |  |
+| 1011047 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011049 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011050 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011052 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011053 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011054 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011055 | other | 5 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011542 | other, message | 5 | BOBFilterGump, BOBGump, FinanceGump |  |
+| 1018305 | other, message | 5 | BaseArmor, BaseClothing, FactionImbueGump |  |
+| 1020150 | item name | 5 | InternalGump, TurnOnOffGump, WreathDeedGump |  |
+| 1022540 | other, item name | 5 | JarHoney, Spellweaving, TribalPaint |  |
+| 1024153 | other, item name | 5 | DefCooking, SackOfSugar, Spellweaving |  |
+| 1024159 | item name, name | 5 | CocoaLiquor, DefCooking, NewHavenTraining |  |
+| 1027163 | other, name | 5 | AmmoRecovery, DefBowFletching, Heartwood |  |
+| 1032682 | other, item name | 5 | DefBlacksmithy, DefBowFletching, DefInscription |  |
+| 1032684 | other, item name | 5 | DefBlacksmithy, GrizzledBones |  |
+| 1032691 | other, item name | 5 | DefBlacksmithy, Turquoise |  |
+| 1032692 | other, item name | 5 | DefBlacksmithy, PerfectEmerald |  |
+| 1032693 | other, item name | 5 | DefBlacksmithy, EcruCitrine |  |
+| 1038000 | other | 5 | BaseArmor, BaseWand, BaseWeapon |  |
+| 1038021 | other | 5 | BaseArmor, BaseClothing, BaseInstrument |  |
+| 1041000 | other | 5 | BaseArmor, BaseClothing, BaseInstrument |  |
+| 1041243 | other, name | 5 | PlayerVendorDeed, SBBanker, SBBarkeeper |  |
+| 1041267 | name, other | 5 | CraftGumpItem, CraftItem, DefInscription |  |
+| 1044477 | name, other | 5 | AnimalLore, DefAlchemy, DefCooking |  |
+| 1044502 | name | 5 | DefMasonry |  |
+| 1044572 | other | 5 | DefTinkering |  |
+| 1049092 | other | 5 | Conversations |  |
+| 1049643 | other | 5 | BaseArmor, BaseClothing, BaseInstrument |  |
+| 1053114 | name | 5 | DefBlacksmithy |  |
+| 1060814 | other | 5 | BaseArmor, BaseClothing, PlantHue |  |
+| 1060815 | other | 5 | BaseArmor, BaseClothing, PlantHue |  |
+| 1060818 | other | 5 | BaseArmor, BaseClothing, PlantHue |  |
+| 1060819 | other | 5 | BaseArmor, BaseClothing, PlantHue |  |
+| 1060883 | name | 5 | DefBlacksmithy |  |
+| 1060884 | name | 5 | DefBlacksmithy |  |
+| 1062332 | other, name | 5 | SBBanker, SBBarkeeper, VendorRentalContract |  |
+| 1073968 | other | 5 | Heartwood |  |
+| 1074209 | other | 5 | BlightedGrove, Heartwood |  |
+| 1074218 | other | 5 | Heartwood, Ilshenar, Sanctuary |  |
+| 1074962 | other | 5 | BlightedGrove |  |
+| 1075386 | other, message | 5 | CharacterStatueGump, HouseLadder, SelectAddonDirectionGump |  |
+| 501627 | other | 4 | DefInscription |  |
+| 502502 | other, message | 4 | BaseDoor, LockableContainer, Plank |  |
+| 1011048 | other | 4 | DisguiseKit, HairRestylingDeed, PlayerVendorGumps |  |
+| 1011076 | name | 4 | DefBlacksmithy |  |
+| 1011396 | other | 4 | HairRestylingDeed, PlayerVendorGumps |  |
+| 1011510 | other | 4 | CouncilOfMages, Minax, Shadowlords |  |
+| 1011511 | other | 4 | CouncilOfMages, Minax, Shadowlords |  |
+| 1011526 | other | 4 | CouncilOfMages, Minax, Shadowlords |  |
+| 1011527 | other | 4 | CouncilOfMages, Minax, Shadowlords |  |
+| 1020006 | item name | 4 | DarkWoodWall, DigTarget, ReactiveArmorScroll |  |
+| 1020010 | item name | 4 | CureScroll, HerdingTarget, InternalTarget |  |
+| 1022427 | other, name | 4 | DefCooking, FishSteak, Spellweaving |  |
+| 1022910 | other, name | 4 | DefCarpentry, Heartwood, Sanctuary |  |
+| 1023633 | item name, name | 4 | Brazier, BrazierArtifact, DeceitBrazier |  |
+| 1023760 | name, item name | 4 | BulletinMessage, RoseInAVase |  |
+| 1023762 | other, name | 4 | DefCarpentry, Heartwood, Sanctuary |  |
+| 1023854 | other, name | 4 | DefGlassblowing, Heartwood, Sanctuary |  |
+| 1023903 | other, name | 4 | AmmoRecovery, Arrow, DefBowFletching |  |
+| 1023934 | other, name | 4 | DefBlacksmithy, Heartwood, Sanctuary |  |
+| 1024079 | item name | 4 | BrownBook |  |
+| 1024080 | item name | 4 | TanBook |  |
+| 1024081 | item name | 4 | RedBook |  |
+| 1024082 | item name | 4 | BlueBook |  |
+| 1024100 | other, name | 4 | DefTinkering, Heartwood, Sanctuary |  |
+| 1024175 | name, other | 4 | ClockParts, DefTinkering, NewHavenTraining |  |
+| 1024230 | item name | 4 | GoldBracelet, HolidayTimepiece, WristWatch |  |
+| 1024656 | name, other | 4 | Guillotine, HeritageTokenGump |  |
+| 1025365 | other, name | 4 | DefTinkering, Heartwood, Sanctuary |  |
+| 1025431 | other, name | 4 | DefTailoring, Heartwood, Sanctuary |  |
+| 1026153 | other | 4 | Conversations, Objectives |  |
+| 1027030 | other, name | 4 | DefBlacksmithy, Heartwood, Sanctuary |  |
+| 1027127 | other, name | 4 | Board, DefCarpentry, Spellweaving |  |
+| 1027180 | other, name | 4 | DefTailoring, Heartwood, Sanctuary |  |
+| 1027933 | other, name | 4 | DefTailoring, Heartwood, Sanctuary |  |
+| 1027939 | item name, name | 4 | DefTailoring, RewardRobe, Robe |  |
+| 1029860 | item name | 4 | EmbroideredOakLeafCloak, TheMostKnowledgePerson, TheRobeOfBritanniaAri |  |
+| 1029923 | other, name | 4 | DefBowFletching, Heartwood, Sanctuary |  |
+| 1030291 | other, name | 4 | DefTinkering, Sanctuary, WindChimes |  |
+| 1032680 | other, item name | 4 | DefBlacksmithy, DefBowFletching, DefTailoring |  |
+| 1032681 | other, item name | 4 | DefBowFletching, LardOfParoxysmus |  |
+| 1032683 | other, item name | 4 | DefCarpentry, DiseasedBark |  |
+| 1032685 | other, item name | 4 | DefTailoring, DefTinkering, EyeOfTheTravesty |  |
+| 1032686 | other, item name | 4 | CapturedEssence, DefTailoring, DefTinkering |  |
+| 1041060 | other, name | 4 | HairDye, SBAlchemist, SBHairStylist |  |
+| 1041072 | other, name | 4 | Hats, SBHolyMage, SBMage |  |
+| 1043297 | other | 4 | Fishing |  |
+| 1044022 | other | 4 | DefBlacksmithy, DefTinkering |  |
+| 1044109 | other | 4 | DefAlchemy |  |
+| 1044277 | other | 4 | Repair |  |
+| 1044279 | other | 4 | Repair |  |
+| 1044297 | name | 4 | DefCarpentry |  |
+| 1044356 | name, other | 4 | DefAlchemy |  |
+| 1044358 | other, name | 4 | DefAlchemy |  |
+| 1044361 | other, name | 4 | DefAlchemy, DefInscription |  |
+| 1044364 | name, other | 4 | DefAlchemy |  |
+| 1044366 | other, name | 4 | DefAlchemy |  |
+| 1044448 | name | 4 | DefCartography |  |
+| 1044449 | name | 4 | DefCartography |  |
+| 1044450 | name | 4 | DefCartography |  |
+| 1044468 | name, other | 4 | DefCooking |  |
+| 1044501 | name, other | 4 | DefMasonry |  |
+| 1044503 | name | 4 | DefMasonry |  |
+| 1044535 | other, name | 4 | DefAlchemy |  |
+| 1044537 | other, name | 4 | DefAlchemy |  |
+| 1045142 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
+| 1049311 | other | 4 | DefTailoring |  |
+| 1049348 | other | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
+| 1053069 | other | 4 | PlantItem |  |
+| 1053101 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053102 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053103 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053104 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053105 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053106 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053107 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1053108 | other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1060795 | other | 4 | BarkeeperTitleGump, Shadowlords |  |
+| 1060820 | other | 4 | BaseArmor, BaseClothing, PlantHue |  |
+| 1060821 | other | 4 | BaseArmor, BaseClothing, PlantHue |  |
+| 1061136 | other | 4 | Repair |  |
+| 1062488 | other, message | 4 | Discordance, Peacemaking, Provocation |  |
+| 1070769 | name | 4 | OtherGuildInfo |  |
+| 1070933 | name, other | 4 | BasePigmentsOfTokuno, GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070963 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070964 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070965 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070966 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070967 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070968 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070969 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070970 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070971 | other, name | 4 | GreaterArtifacts, TreasuresOfTokuno |  |
+| 1070981 | other | 4 | TreasuresOfTokuno |  |
+| 1072208 | other, message | 4 | BaseQuestGump |  |
+| 1072643 | other | 4 | DefBowFletching, DefCarpentry |  |
+| 1072979 | other | 4 | Heartwood |  |
+| 1072980 | other | 4 | Heartwood |  |
+| 1074188 | other | 4 | Heartwood, Heritage, Malas |  |
+| 1074200 | other | 4 | Heartwood, MistakenIdentity, TheAncientWorld |  |
+| 1074204 | other | 4 | Heartwood, Ilshenar |  |
+| 1074210 | other | 4 | Heartwood |  |
+| 1074222 | other | 4 | Bedlam, Heartwood, Ilshenar |  |
+| 1074223 | other | 4 | Heartwood, Spellweaving |  |
+| 1074365 | other | 4 | Aquarium |  |
+| 1074479 | name | 4 | AwesomeDisturbingPortrait, DisturbingPortrait |  |
+| 1074577 | other, property | 4 | Aquarium |  |
+| 1074578 | other, property | 4 | Aquarium |  |
+| 1074671 | other | 4 | Heartwood |  |
+| 1074672 | other | 4 | Heartwood |  |
+| 1074673 | other | 4 | Heartwood |  |
+| 1074805 | other | 4 | Heartwood |  |
+| 1076624 | other | 4 | HeritageTokenGump |  |
+| 1079998 | other, name | 4 | DefCooking |  |
+| 500976 | other, message | 3 | Fishing, SpecialFishingNet |  |
+| 1005629 | other | 3 | TestCenter |  |
+| 1008125 | other | 3 | Fishing |  |
+| 1008126 | other | 3 | CharacterStatue, RewardSystem |  |
+| 1011062 | other | 3 | DisguiseKit, PlayerVendorGumps |  |
+| 1011077 | name | 3 | DefBlacksmithy |  |
+| 1011303 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011304 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011305 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011306 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011307 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011308 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011309 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011310 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011311 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011312 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011313 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011314 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011315 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011316 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011317 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011318 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011319 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011320 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011321 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011322 | other | 3 | HousePlacementTool, MiniHouses |  |
+| 1011401 | other | 3 | DisguiseKit, PlayerVendorGumps |  |
+| 1017323 | other | 3 | BaseHarvestTool, BaseTool, PowderOfTemperament |  |
+| 1018332 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018333 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018334 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018335 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018336 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018337 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018338 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1018339 | other | 3 | BOBFilterGump, BOBGump, CustomHuePicker |  |
+| 1020050 | item name | 3 | CustomHuePickerGump, FlamestrikeScroll, HairDyeGump |  |
+| 1020051 | item name | 3 | GateTravelScroll, PrizedFish, ThinBrickWall |  |
+| 1020643 | item name, name | 3 | DefTailoring, GargishStoneArmsType2, GargishStuddedArmsType2 |  |
+| 1020644 | item name, name | 3 | DefTailoring, GargishStoneArmsType1, GargishStuddedArmsType1 |  |
+| 1020645 | item name, name | 3 | DefTailoring, GargishStoneChestType2, GargishStuddedChestType2 |  |
+| 1020646 | item name, name | 3 | DefTailoring, GargishStoneChestType1, GargishStuddedChestType1 |  |
+| 1020647 | item name, name | 3 | DefTailoring, GargishStoneKiltType2, GargishStuddedKiltType2 |  |
+| 1020648 | item name, name | 3 | DefTailoring, GargishStoneKiltType1, GargishStuddedKiltType1 |  |
+| 1020649 | item name, name | 3 | DefTailoring, GargishStoneLegsType2, GargishStuddedLegsType2 |  |
+| 1020650 | item name, name | 3 | DefTailoring, GargishStoneLegsType1, GargishStuddedLegsType1 |  |
+| 1022472 | item name | 3 | BallotBox, FillableMetalBox, MetalBox |  |
+| 1022475 | item name | 3 | FillableMetalChest, MetalChest, MetalTreasureChest |  |
+| 1022485 | item name | 3 | BrightlyColoredEggs, EasterEggs, Eggs |  |
+| 1022537 | item name, name | 3 | Cake, DefCooking, RewardCake |  |
+| 1022800 | other | 3 | Houses, RealEstateBroker, SBHouseDeed |  |
+| 1023577 | other, item name | 3 | Cotton, Spellweaving |  |
+| 1023651 | item name | 3 | FillableWoodenChest, WoodenChest, WoodenTreasureChest |  |
+| 1023703 | item name | 3 | Barrel, FillableBarrel, TrashBarrel |  |
+| 1023718 | item name, name | 3 | DefTinkering, Pickaxe, SturdyPickaxe |  |
+| 1023846 | item name | 3 | BaseConflagrationPotion, BaseConfusionBlastPotion, NightSightPotion |  |
+| 1023919 | other, name | 3 | DefBowFletching, Heartwood, Sanctuary |  |
+| 1023922 | item name | 3 | Dagger, LuckyDagger, ThrowingDagger |  |
+| 1023938 | item name, name | 3 | DefBlacksmithy, Spear, TribalSpear |  |
+| 1023978 | other, item name | 3 | DefAlchemy, PigIron |  |
+| 1023983 | other, item name | 3 | DefAlchemy, GraveDust |  |
+| 1024031 | item name | 3 | MapmakersPen, PenAndInk, ScribesPen |  |
+| 1024157 | item name, name | 3 | DefCooking, Dough, SweetDough |  |
+| 1024179 | item name, name | 3 | DawnsMusicGear, DefTinkering, Gears |  |
+| 1024185 | name, item name | 3 | DefTinkering, SextantParts |  |
+| 1024773 | item name | 3 | DecoTarot, DecoTarot7, TarotCardsArtifact |  |
+| 1024963 | item name | 3 | DecoRock2, PlagueBeastHeart, RockArtifact |  |
+| 1025077 | item name, name | 3 | DefTailoring, RangerGloves, StuddedGloves |  |
+| 1025078 | item name, name | 3 | DefTailoring, RangerGorget, StuddedGorget |  |
+| 1025082 | item name, name | 3 | DefTailoring, RangerLegs, StuddedLegs |  |
+| 1025083 | item name, name | 3 | DefTailoring, RangerChest, StuddedChest |  |
+| 1025132 | name, other | 3 | Bascinet, DefBlacksmithy, Heartwood |  |
+| 1025199 | item name, name | 3 | BoneChest, DaemonChest, DefTailoring |  |
+| 1025202 | item name, name | 3 | BoneLegs, DaemonLegs, DefTailoring |  |
+| 1025397 | item name, name | 3 | Cloak, DefTailoring, RewardCloak |  |
+| 1025907 | item name, name | 3 | CraftysFishingHat, DefTailoring, FloppyHat |  |
+| 1025912 | item name, name | 3 | DefTailoring, MagicWizardsHat, WizardsHat |  |
+| 1025916 | item name, name | 3 | DefTailoring, JesterHat, JesterHatofChuckles |  |
+| 1026157 | name | 3 | BlueNinjaQuestTeleporter, GreenNinjaQuestTeleporter, WhiteNinjaQuestTeleporter |  |
+| 1026195 | item name | 3 | RedCurvedFlask, ResurrectEntry |  |
+| 1026251 | other | 3 | DefBowFletching, DefCarpentry |  |
+| 1026254 | other | 3 | DefBowFletching, DefCarpentry |  |
+| 1027026 | item name, name | 3 | BronzeShield, DefBlacksmithy, EffectController |  |
+| 1027027 | name, other | 3 | Buckler, DefBlacksmithy, NewHavenTraining |  |
+| 1027107 | item name, name | 3 | ChaosShield, DefBlacksmithy, Teleporter |  |
+| 1027123 | other | 3 | DefCarpentry |  |
+| 1027164 | other, item name | 3 | AmmoRecovery, CrossbowBolts |  |
+| 1027868 | other, item name | 3 | Heartwood, Sanctuary, TinkersTools |  |
+| 1027937 | item name, name | 3 | DefTailoring, PlainDress, RewardDress |  |
+| 1028965 | other, name | 3 | DefTailoring, Heartwood, Sanctuary |  |
+| 1029244 | item name, name | 3 | DefMasonry, FishBowl, SmallUrn |  |
+| 1029797 | name, other | 3 | DefBlacksmithy, DragonHelm, Heartwood |  |
+| 1030248 | item name, name | 3 | DefAlchemy, EggBomb, SmokeBomb |  |
+| 1030288 | item name, name | 3 | HouseRaffleDeed, Origami, OrigamiPaper |  |
+| 1031602 | other | 3 | GiftOfRenewal, Spellweaving |  |
+| 1035117 | item name | 3 | AlbinoFrog, KillerFrog, PurpleFrog |  |
+| 1038026 | other | 3 | Election |  |
+| 1038028 | other | 3 | Election |  |
+| 1038031 | other, message | 3 | Election |  |
+| 1041205 | other, name | 3 | SBProvisioner, SBShipwright, SmallBoat |  |
+| 1041502 | other, property | 3 | TreasureMap |  |
+| 1041503 | other, property | 3 | TreasureMap |  |
+| 1041602 | name, message | 3 | SoulStone, TransferItem |  |
+| 1042403 | other | 3 | DefInscription |  |
+| 1043248 | other | 3 | PetOrders, TransferItem |  |
+| 1043249 | other | 3 | PetOrders, TransferItem |  |
+| 1043250 | other | 3 | PetOrders, TransferItem |  |
+| 1043251 | other | 3 | PetOrders, TransferItem |  |
+| 1044023 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044024 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044025 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044026 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044027 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044028 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044029 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044030 | other | 3 | DefBlacksmithy, DefMasonry, DefTinkering |  |
+| 1044275 | other | 3 | Repair |  |
+| 1044278 | other | 3 | Repair |  |
+| 1044280 | other | 3 | Repair |  |
+| 1044281 | other | 3 | Repair |  |
+| 1044355 | name | 3 | DefAlchemy |  |
+| 1044359 | other | 3 | DefAlchemy |  |
+| 1044360 | other | 3 | DefAlchemy, DefInscription |  |
+| 1044363 | name | 3 | DefAlchemy |  |
+| 1044367 | other | 3 | DefAlchemy |  |
+| 1044475 | other, name | 3 | DefCooking |  |
+| 1044533 | name | 3 | DefAlchemy |  |
+| 1044536 | name | 3 | DefAlchemy |  |
+| 1044565 | name | 3 | DefBowFletching |  |
+| 1044567 | name, other | 3 | DefTinkering, SBCook, Skillet |  |
+| 1045151 | name, message | 3 | BODBuyGump, LargeBOD, SmallBOD |  |
+| 1046026 | other, message | 3 | QuestLogDetailedGump, QuestLogGump, QuestObjective |  |
+| 1047026 | other, message | 3 | BankCheck, CommodityDeed |  |
+| 1048146 | other | 3 | DefBlacksmithy, DefGlassblowing, DefMasonry |  |
+| 1049117 | other, name | 3 | Conversations, HornOfRetreat |  |
+| 1060774 | other | 3 | BarkeeperTitleGump, MerchantTitles, RepairDeed |  |
+| 1060780 | other | 3 | Minax |  |
+| 1060781 | other | 3 | Minax |  |
+| 1060785 | other | 3 | CouncilOfMages |  |
+| 1060786 | other | 3 | CouncilOfMages |  |
+| 1060790 | other | 3 | TrueBritannians |  |
+| 1060791 | other | 3 | TrueBritannians |  |
+| 1060796 | other | 3 | Shadowlords |  |
+| 1060847 | name, property | 3 | BaseSpawner, PaintedImage |  |
+| 1061010 | other | 3 | Enhance |  |
+| 1061116 | other | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1061117 | other | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1061118 | other | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
+| 1061137 | other | 3 | Repair |  |
+| 1061919 | other, message | 3 | PlantItem, Seed |  |
+| 1062226 | other | 3 | BOBFilterGump, BOBGump |  |
+| 1062229 | other | 3 | BOBFilterGump |  |
+| 1063136 | other | 3 | AdvancedSearch, DiplomacyGump |  |
+| 1063198 | other | 3 | BlueNinjaQuestTeleporter, GreenNinjaQuestTeleporter, WhiteNinjaQuestTeleporter |  |
+| 1070978 | other | 3 | TreasuresOfTokuno |  |
+| 1070998 | name, message | 3 | HeritageToken, PromotionalToken |  |
+| 1071002 | other | 3 | TreasuresOfTokuno |  |
+| 1071003 | other | 3 | TreasuresOfTokuno |  |
+| 1071004 | other | 3 | TreasuresOfTokuno |  |
+| 1071005 | other | 3 | TreasuresOfTokuno |  |
+| 1071006 | other | 3 | TreasuresOfTokuno |  |
+| 1071007 | other | 3 | TreasuresOfTokuno |  |
+| 1071008 | other | 3 | TreasuresOfTokuno |  |
+| 1071009 | other | 3 | TreasuresOfTokuno |  |
+| 1072306 | other, message | 3 | HammerOfHephaestus, JacobsPickaxe |  |
+| 1072865 | name | 3 | DefCarpentry, ElvenWashbasinSouthAddon |  |
+| 1072875 | name | 3 | DefCarpentry, ElvenForgeAddon |  |
+| 1072893 | other, name | 3 | DefCarpentry, DefInscription, EnchantedSwitch |  |
+| 1072894 | other, name | 3 | DefCarpentry, DefTinkering, JeweledFiligree |  |
+| 1072895 | name, other | 3 | DefGlassblowing, DefInscription, HollowPrism |  |
+| 1073107 | other | 3 | DefTinkering |  |
+| 1073465 | name, other | 3 | DefCarpentry, DefInscription, RunedPrism |  |
+| 1074027 | name, other | 3 | HeritageTokenGump, Vanity |  |
+| 1074185 | other | 3 | Heartwood, Sanctuary |  |
+| 1074195 | other | 3 | Heartwood, Heritage, Sanctuary |  |
+| 1074197 | other | 3 | Heartwood, Sanctuary |  |
+| 1074221 | other | 3 | Heartwood, Ilshenar |  |
+| 1074655 | other | 3 | Heartwood, Sanctuary |  |
+| 1074800 | name, other | 3 | HauntedMirror, HeritageTokenGump |  |
+| 1074801 | name, other | 3 | BedOfNails, HeritageTokenGump |  |
+| 1074875 | other | 3 | Heritage |  |
+| 1074965 | other | 3 | BlightedGrove |  |
+| 1075074 | other | 3 | CharacterCreation |  |
+| 1075197 | name, other | 3 | FountainOfLife, HeritageTokenGump |  |
+| 1075389 | other, message | 3 | Cannon, CharacterStatueGump, HouseLadder |  |
+| 1075390 | other, message | 3 | Cannon, CharacterStatueGump, HouseLadder |  |
+| 1076187 | other | 3 | CharacterStatueGump |  |
+| 1076257 | name, other | 3 | BrokenCoveredChair, HeritageTokenGump |  |
+| 1076258 | name, other | 3 | BrokenBookcase, HeritageTokenGump |  |
+| 1076259 | name, other | 3 | HeritageTokenGump, StandingBrokenChair |  |
+| 1076261 | name, other | 3 | BrokenChestOfDrawers, HeritageTokenGump |  |
+| 1076262 | name, other | 3 | BrokenArmoire, HeritageTokenGump |  |
+| 1076264 | name, other | 3 | BrokenFallenChair, HeritageTokenGump |  |
+| 1076265 | name, other | 3 | HeritageTokenGump, SuitOfGoldArmor |  |
+| 1076266 | name, other | 3 | HeritageTokenGump, SuitOfSilverArmor |  |
+| 1076274 | name, other | 3 | HeritageTokenGump, WoodenCoffin |  |
+| 1076280 | name, other | 3 | Curtains, HeritageTokenGump |  |
+| 1076282 | name, other | 3 | HeritageTokenGump, WallTorch |  |
+| 1076285 | name, other | 3 | HeritageTokenGump, LargeFishingNet |  |
+| 1076286 | name, other | 3 | HeritageTokenGump, SmallFishingNet |  |
+| 1076288 | other, message | 3 | HeritageTokenGump, IronMaiden |  |
+| 1076784 | other, message | 3 | CherryBlossomTrunk, HeritageTokenGump |  |
+| 1076785 | other, message | 3 | AppleTrunk, HeritageTokenGump |  |
+| 1076786 | other, message | 3 | HeritageTokenGump, PeachTrunk |  |
+| 1079508 | name | 3 | DefBlacksmithy |  |
+| 1079997 | other | 3 | DefCooking |  |
+| 1079999 | other, name | 3 | DefCooking |  |
+| 1080001 | other | 3 | DefCooking |  |
+| 1080526 | other | 3 | CommodityDeed |  |
+| 1080530 | name | 3 | Chocolatiering, DefCooking |  |
+| 1095162 | other | 3 | IcyPatch |  |
+| 500426 | other | 2 | Repair |  |
+| 500464 | other, message | 2 | BaseCreature, Lumberjacking |  |
+| 500493 | other, message | 2 | BladedItemTarget, Lumberjacking |  |
+| 500896 | other, message | 2 | BaseHire, EscortObjective |  |
+| 500968 | other | 2 | Bandage |  |
+| 501306 | other | 2 | HouseGump |  |
+| 501317 | other | 2 | HouseGump, HouseGumpAOS |  |
+| 501328 | other | 2 | HouseGump, HouseGumpAOS |  |
+| 501478 | other, message | 2 | SacrificialAltar, TrashBarrel |  |
+| 501805 | other, message | 2 | RecallRune, RecallSpellTarget |  |
+| 501886 | other, message | 2 | HouseGump, HouseGumpAOS |  |
+| 501887 | other, message | 2 | HouseGump, HouseGumpAOS |  |
+| 502246 | other, message | 2 | PotionKeg |  |
+| 502946 | other, message | 2 | Beverage, DefTinkering |  |
+| 503041 | other | 2 | Mining |  |
+| 503255 | other | 2 | Bandage |  |
+| 1006008 | other, name | 2 | RewardBlackDyeTub, RewardSystem |  |
+| 1008124 | other | 2 | Fishing |  |
+| 1008146 | other | 2 | Spyglass |  |
+| 1010518 | other, message | 2 | Poisoning |  |
+| 1011051 | other | 2 | DisguiseKit |  |
+| 1011056 | other | 2 | DisguiseKit |  |
+| 1011059 | other | 2 | DisguiseKit |  |
+| 1011382 | other | 2 | PlayerVendorGumps |  |
+| 1012003 | other | 2 | PublicMoongate |  |
+| 1012004 | other | 2 | PublicMoongate |  |
+| 1012005 | other | 2 | PublicMoongate |  |
+| 1012006 | other | 2 | PublicMoongate |  |
+| 1012007 | other | 2 | PublicMoongate |  |
+| 1012008 | other | 2 | PublicMoongate |  |
+| 1012009 | other | 2 | PublicMoongate |  |
+| 1012010 | other | 2 | PublicMoongate |  |
+| 1015230 | name | 2 | DefCartography, LocalMap |  |
+| 1015231 | name | 2 | CityMap, DefCartography |  |
+| 1015232 | name | 2 | DefCartography, SeaChart |  |
+| 1015246 | other | 2 | MonsterStatuette, PolymorphGump |  |
+| 1015321 | other | 2 | PlayerVendorGumps |  |
+| 1015322 | other | 2 | PlayerVendorGumps |  |
+| 1015323 | other | 2 | PlayerVendorGumps |  |
+| 1017396 | other | 2 | SlayerEntry |  |
+| 1017412 | other | 2 | Conversations |  |
+| 1019072 | other | 2 | PlayerVendorGumps |  |
+| 1020008 | item name | 2 | AgilityScroll, BolaTarget |  |
+| 1020026 | item name | 2 | CurseScroll, ThinStoneWall |  |
+| 1020060 | item name | 2 | InternalGump, SummonDaemonScroll |  |
+| 1020100 | item name | 2 | AnimateDeadScroll, LogoutGump |  |
+| 1020575 | item name | 2 | PrimitiveFetish, ProtectorsEssence |  |
+| 1020769 | name, item name | 2 | DefTailoring, GargishLeatherArmsType1 |  |
+| 1020770 | name, item name | 2 | DefTailoring, GargishLeatherArmsType2 |  |
+| 1020771 | name, item name | 2 | DefTailoring, GargishLeatherChestType2 |  |
+| 1020772 | name, item name | 2 | DefTailoring, GargishLeatherChestType1 |  |
+| 1020773 | name, item name | 2 | DefTailoring, GargishLeatherLegsType1 |  |
+| 1020774 | name, item name | 2 | DefTailoring, GargishLeatherLegsType2 |  |
+| 1020784 | name, item name | 2 | DefTailoring, GargishLeatherKiltType2 |  |
+| 1020785 | name, item name | 2 | DefTailoring, GargishLeatherKiltType1 |  |
+| 1022426 | other, item name | 2 | Heritage, RawFishSteak |  |
+| 1022430 | other, item name | 2 | Bedlam, CheeseWheel |  |
+| 1022486 | name, item name | 2 | DefCooking, FriedEggs |  |
+| 1022487 | name, item name | 2 | CookedBird, DefCooking |  |
+| 1022508 | other, item name | 2 | BigFish, NewHavenTraining |  |
+| 1022512 | item name | 2 | Apple, TribalBerry |  |
+| 1022519 | name, item name | 2 | DefTinkering, Plate |  |
+| 1022539 | name, item name | 2 | DefCooking, Muffins |  |
+| 1022544 | other | 2 | DefCooking |  |
+| 1022546 | name, item name | 2 | DefCooking, Ribs |  |
+| 1022548 | item name | 2 | Fork, ForkLeft |  |
+| 1022550 | item name | 2 | Knife, KnifeLeft |  |
+| 1022552 | item name | 2 | Spoon, SpoonLeft |  |
+| 1022597 | name, item name | 2 | DefTinkering, Lantern |  |
+| 1022599 | name, item name | 2 | Candelabra, DefTinkering |  |
+| 1022602 | name, item name | 2 | DefCarpentry, Stool |  |
+| 1022711 | item name | 2 | FullBookcase, LibraryBookcase |  |
+| 1022887 | name, item name | 2 | ArtifactLargeVase, DefMasonry |  |
+| 1022888 | name, item name | 2 | ArtifactVase, DefMasonry |  |
+| 1022890 | name, item name | 2 | DefCarpentry, WritingTable |  |
+| 1022965 | item name | 2 | LocalizedSign, Sign |  |
+| 1023092 | item name | 2 | BrokenBookcaseComponent, RuinedBookcase |  |
+| 1023094 | item name | 2 | DamagedBooksArtifact, RuinedBooks |  |
+| 1023095 | item name | 2 | BrokenCoveredChairComponent, CoveredChair |  |
+| 1023097 | item name | 2 | BrokenFallenChairComponent, RuinedFallenChairB |  |
+| 1023099 | item name | 2 | RuinedChair, StandingBrokenChairComponent |  |
+| 1023108 | item name | 2 | BrokenChestOfDrawersComponent, RuinedDrawers |  |
+| 1023116 | item name | 2 | RuinedPainting, RuinedPaintingArtifact |  |
+| 1023519 | name | 2 | DefCarpentry |  |
+| 1023553 | name, item name | 2 | DefBowFletching, Kindling |  |
+| 1023570 | item name | 2 | BaseWand, MagicWand |  |
+| 1023617 | item name | 2 | Bandage, TatteredAncientMummyWrapping |  |
+| 1023622 | item name | 2 | SpecialBeardDye, SpecialHairDye |  |
+| 1023630 | item name | 2 | BallOfSummoning, DecoCrystalBall |  |
+| 1023643 | other | 2 | Conversations, Objectives |  |
+| 1023645 | item name | 2 | FillableLargeCrate, LargeCrate |  |
+| 1023676 | other | 2 | Conversations, Objectives |  |
+| 1023699 | name, item name | 2 | BolaBall, DefTinkering |  |
+| 1023702 | item name | 2 | Bag, BagOfSending |  |
+| 1023706 | item name | 2 | PicnicBasket, RedVelvetGiftBox |  |
+| 1023711 | name, item name | 2 | DefCarpentry, Keg |  |
+| 1023712 | name, item name | 2 | StrongBox, Strongbox |  |
+| 1023713 | name, item name | 2 | DefCarpentry, ShepherdsCrook |  |
+| 1023721 | name, item name | 2 | DefCarpentry, QuarterStaff |  |
+| 1023739 | name, item name | 2 | DefTinkering, MortarPestle |  |
+| 1023740 | name, item name | 2 | DefCarpentry, Drums |  |
+| 1023741 | name, item name | 2 | DefCarpentry, Tambourine |  |
+| 1023761 | name, item name | 2 | DefCarpentry, Harp |  |
+| 1023763 | name, item name | 2 | DefCarpentry, Lute |  |
+| 1023836 | item name | 2 | AquariumFood, RedBottle |  |
+| 1023839 | item name | 2 | HairDye, MelisandesHairDye |  |
+| 1023841 | item name | 2 | SmallGreenBottle, SweatOfParoxysmus |  |
+| 1023850 | item name | 2 | BasePoisonPotion, InvisibilityPotion |  |
+| 1023856 | item name | 2 | DarkChocolate, Emerald |  |
+| 1023897 | item name | 2 | Shovel, SturdyShovel |  |
+| 1023902 | other | 2 | NewHavenTraining, Sanctuary |  |
+| 1023904 | other | 2 | AmmoRecovery |  |
+| 1023907 | name, item name | 2 | DefTinkering, Hatchet |  |
+| 1023909 | name, item name | 2 | DefBlacksmithy, ExecutionersAxe |  |
+| 1023911 | name, item name | 2 | BattleAxe, DefBlacksmithy |  |
+| 1023913 | name, item name | 2 | Axe, DefBlacksmithy |  |
+| 1023915 | name, item name | 2 | DefBlacksmithy, DoubleAxe |  |
+| 1023917 | name, item name | 2 | Bardiche, DefBlacksmithy |  |
+| 1023932 | name, item name | 2 | DefBlacksmithy, Mace |  |
+| 1023937 | name, item name | 2 | DefBlacksmithy, Longsword |  |
+| 1023948 | item name | 2 | Moongate, PublicMoongate |  |
+| 1023964 | item name | 2 | CocoaPulp, DecoBloodspawn |  |
+| 1023965 | other, item name | 2 | Conversations, DaemonBlood |  |
+| 1023966 | item name | 2 | Bone, UnholyBone |  |
+| 1023979 | item name | 2 | DecoPumice, Moonstone |  |
+| 1023997 | name, item name | 2 | DefTinkering, SewingKit |  |
+| 1024006 | item name | 2 | CheckerBoard, Chessboard |  |
+| 1024015 | item name | 2 | Anvil, ColoredAnvil |  |
+| 1024021 | name, item name | 2 | DefTinkering, SledgeHammer |  |
+| 1024030 | item name | 2 | MasonryBook, StoneMiningBook |  |
+| 1024033 | item name | 2 | InteriorDecorator, PaintsAndBrush |  |
+| 1024084 | item name | 2 | GlassblowingBook, SandMiningBook |  |
+| 1024102 | item name | 2 | DecoFullJar, PowderOfTemperament |  |
+| 1024112 | name, other | 2 | DefTinkering, SBTinker |  |
+| 1024113 | name, item name | 2 | DefTinkering, KeyRing |  |
+| 1024117 | name | 2 | SpinningwheelEastAddon, SpinningwheelSouthAddon |  |
+| 1024136 | name, item name | 2 | DefTinkering, DovetailSaw |  |
+| 1024138 | name, item name | 2 | DefTinkering, Hammer |  |
+| 1024140 | name, item name | 2 | DefTinkering, MouldingPlane |  |
+| 1024144 | name, item name | 2 | DefTinkering, JointingPlane |  |
+| 1024146 | name, item name | 2 | DefTinkering, SmoothingPlane |  |
+| 1024148 | name, item name | 2 | DefTinkering, Saw |  |
+| 1024158 | name, item name | 2 | DefTinkering, FlourSifter |  |
+| 1024160 | item name | 2 | CheesePizza, SausagePizza |  |
+| 1024163 | name, item name | 2 | DefTinkering, RollingPin |  |
+| 1024164 | item name | 2 | CocoaButter, Spam |  |
+| 1024167 | name, item name | 2 | DefTinkering, Globe |  |
+| 1024173 | name, item name | 2 | ClockFrame, DefTinkering |  |
+| 1024177 | name, item name | 2 | AxleGears, DefTinkering |  |
+| 1024181 | name, item name | 2 | DefTinkering, Hinge |  |
+| 1024187 | name, item name | 2 | Axle, DefTinkering |  |
+| 1024189 | name, item name | 2 | DefTinkering, Springs |  |
+| 1024227 | item name | 2 | UncookedCheesePizza, UncookedSausagePizza |  |
+| 1024231 | item name | 2 | EarringsOfProtection, GoldEarrings |  |
+| 1024232 | item name | 2 | GoldNecklace, LuckyNecklace |  |
+| 1024234 | item name | 2 | GoldRing, WeddingRing |  |
+| 1024235 | other, item name | 2 | Beads, Spellweaving |  |
+| 1024324 | name, item name | 2 | DefTinkering, DrawKnife |  |
+| 1024325 | name, item name | 2 | DefTinkering, Froe |  |
+| 1024326 | name, item name | 2 | DefTinkering, Inshave |  |
+| 1024327 | name, item name | 2 | DefTinkering, Scorp |  |
+| 1024650 | item name | 2 | Acid, MeltedWax |  |
+| 1024980 | item name | 2 | DecoBridle, ResolvesBridle |  |
+| 1025040 | name, item name | 2 | DefBlacksmithy, WarAxe |  |
+| 1025041 | other | 2 | Heartwood, Sanctuary |  |
+| 1025042 | name, item name | 2 | Bow, DefBowFletching |  |
+| 1025046 | name, item name | 2 | DefBlacksmithy, Scimitar |  |
+| 1025049 | name, item name | 2 | DefBlacksmithy, VikingSword |  |
+| 1025051 | name, item name | 2 | ChainCoif, DefBlacksmithy |  |
+| 1025054 | name, item name | 2 | ChainLegs, DefBlacksmithy |  |
+| 1025055 | name, item name | 2 | ChainChest, DefBlacksmithy |  |
+| 1025062 | name, item name | 2 | DefTailoring, LeatherGloves |  |
+| 1025063 | name, item name | 2 | DefTailoring, LeatherGorget |  |
+| 1025067 | name, item name | 2 | DefTailoring, LeatherLegs |  |
+| 1025068 | name, item name | 2 | DefTailoring, LeatherChest |  |
+| 1025084 | item name | 2 | RangerArms, StuddedArms |  |
+| 1025091 | name, item name | 2 | DefTinkering, SmithHammer |  |
+| 1025099 | name, item name | 2 | DefBlacksmithy, RingmailGloves |  |
+| 1025100 | name, item name | 2 | DefBlacksmithy, RingmailChest |  |
+| 1025104 | name, item name | 2 | DefBlacksmithy, RingmailLegs |  |
+| 1025110 | name, item name | 2 | ButcherKnife, DefTinkering |  |
+| 1025112 | name, item name | 2 | DefCarpentry, GnarledStaff |  |
+| 1025115 | name, item name | 2 | DefBlacksmithy, LargeBattleAxe |  |
+| 1025116 | other | 2 | Heartwood, Sanctuary |  |
+| 1025117 | name, item name | 2 | DefBowFletching, HeavyCrossbow |  |
+| 1025119 | name, item name | 2 | DefBlacksmithy, Katana |  |
+| 1025121 | name, item name | 2 | DefBlacksmithy, Kryss |  |
+| 1025123 | name, item name | 2 | DefBlacksmithy, ShortSpear |  |
+| 1025125 | name, item name | 2 | DefBlacksmithy, WarFork |  |
+| 1025127 | name, item name | 2 | DefBlacksmithy, WarMace |  |
+| 1025128 | name, item name | 2 | CloseHelm, DefBlacksmithy |  |
+| 1025130 | name, item name | 2 | DefBlacksmithy, Helmet |  |
+| 1025134 | name, item name | 2 | DefBlacksmithy, NorseHelm |  |
+| 1025136 | name, item name | 2 | DefBlacksmithy, PlateArms |  |
+| 1025137 | name, item name | 2 | DefBlacksmithy, PlateLegs |  |
+| 1025138 | name, item name | 2 | DefBlacksmithy, PlateHelm |  |
+| 1025139 | name, item name | 2 | DefBlacksmithy, PlateGorget |  |
+| 1025140 | name, item name | 2 | DefBlacksmithy, PlateGloves |  |
+| 1025177 | name, item name | 2 | DefBlacksmithy, WarHammer |  |
+| 1025179 | name, item name | 2 | DefBlacksmithy, Maul |  |
+| 1025181 | name, item name | 2 | DefBlacksmithy, HammerPick |  |
+| 1025185 | name, item name | 2 | Cutlass, DefBlacksmithy |  |
+| 1025187 | name, item name | 2 | DefBlacksmithy, TwoHandedAxe |  |
+| 1025198 | item name | 2 | BoneArms, DaemonArms |  |
+| 1025200 | item name | 2 | BoneGloves, DaemonGloves |  |
+| 1025201 | item name | 2 | BoneHelm, DaemonHelm |  |
+| 1025359 | item name | 2 | BadCard, NewPlayerTicket |  |
+| 1025398 | name, item name | 2 | DefTailoring, Skirt |  |
+| 1025399 | name, item name | 2 | DefTailoring, Shirt |  |
+| 1025422 | name, item name | 2 | DefTailoring, ShortPants |  |
+| 1025433 | name, item name | 2 | DefTailoring, LongPants |  |
+| 1025435 | name, item name | 2 | DefTailoring, HalfApron |  |
+| 1025437 | name, item name | 2 | DefTailoring, FullApron |  |
+| 1025440 | name, item name | 2 | Bandana, DefTailoring |  |
+| 1025441 | name, item name | 2 | BodySash, DefTailoring |  |
+| 1025444 | name, item name | 2 | DefTailoring, SkullCap |  |
+| 1025451 | item name | 2 | SavageMask, TribalMask |  |
+| 1025624 | item name | 2 | EmptyWoodenBowl, WoodenBowl |  |
+| 1025629 | other, item name | 2 | DefCooking, EmptyPewterBowl |  |
+| 1025633 | other, item name | 2 | DefCooking, PewterBowlOfPeas |  |
+| 1025640 | name, item name | 2 | ChickenLeg, DefCooking |  |
+| 1025642 | name, item name | 2 | DefCooking, LambLeg |  |
+| 1025643 | name, item name | 2 | Cookies, DefCooking |  |
+| 1025899 | name, item name | 2 | Boots, DefTailoring |  |
+| 1025901 | name, item name | 2 | DefTailoring, Sandals |  |
+| 1025905 | item name | 2 | ThighBoots, WaterloggedBoots |  |
+| 1025908 | name, item name | 2 | DefTailoring, WideBrimHat |  |
+| 1025909 | name, item name | 2 | Cap, DefTailoring |  |
+| 1025910 | name, item name | 2 | DefTailoring, TallStrawHat |  |
+| 1025911 | name, item name | 2 | DefTailoring, StrawHat |  |
+| 1025913 | name, item name | 2 | Bonnet, DefTailoring |  |
+| 1025914 | name, item name | 2 | DefTailoring, FeatheredHat |  |
+| 1025915 | name, item name | 2 | DefTailoring, TricorneHat |  |
+| 1025927 | other, item name | 2 | Bedlam, Dates |  |
+| 1026009 | other, item name | 2 | BaseGranite, BlightedGrove |  |
+| 1026160 | item name | 2 | Hourglass, SpinningHourglass |  |
+| 1026162 | item name | 2 | DefaultEntry, ResetGameEntry |  |
+| 1026186 | item name | 2 | MediumFlask, SmallBlueFlask |  |
+| 1026189 | item name | 2 | SmallEmptyFlask, UseBagEntry |  |
+| 1026190 | item name | 2 | SmallFlask, YellowBeaker |  |
+| 1026194 | item name | 2 | CurvedFlask, EmptyCurvedFlaskW |  |
+| 1026198 | item name | 2 | BlueCurvedFlask, TitheEntry |  |
+| 1026200 | item name | 2 | LongFlask, RedRibbedFlask |  |
+| 1026203 | item name | 2 | LargeFlask, LargeYellowFlask |  |
+| 1026209 | item name | 2 | AniLargeVioletFlask, ContractOptionEntry |  |
+| 1026215 | item name | 2 | OpenCorpseEntry, SmallBlueBottle |  |
+| 1026217 | name, item name | 2 | DefTinkering, HeatingStand |  |
+| 1026232 | item name | 2 | GMAddWater, SkullCandleArtifact |  |
+| 1026235 | item name | 2 | EmptyVialsWRack, ExamineEntry |  |
+| 1026237 | item name | 2 | CollectRewardEntry, FullVialsWRack |  |
+| 1026249 | other, item name | 2 | DefBowFletching, GuildTeleporter |  |
+| 1026250 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1026253 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1026255 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1026367 | item name | 2 | DecoMandrake, DecoMandrake3 |  |
+| 1026585 | other, item name | 2 | Coal, NewHavenTraining |  |
+| 1026812 | name, item name | 2 | Flax |  |
+| 1026813 | item name | 2 | AbscessTail, ThrashersTail |  |
+| 1027025 | item name | 2 | FireColumnTrap, FlameSpurtTrap |  |
+| 1027028 | name, item name | 2 | DefBlacksmithy, MetalKiteShield |  |
+| 1027034 | name, item name | 2 | DefCarpentry, WoodenShield |  |
+| 1027035 | name, item name | 2 | DefBlacksmithy, MetalShield |  |
+| 1027108 | name, item name | 2 | DefBlacksmithy, OrderShield |  |
+| 1027124 | name, item name | 2 | DefBowFletching, Shaft |  |
+| 1027133 | other, item name | 2 | Log, NewHavenTraining |  |
+| 1027147 | item name | 2 | DecoGoldIngots2, GoldBricks |  |
+| 1027151 | item name | 2 | DecoIronIngot, DecoIronIngot2 |  |
+| 1027152 | item name | 2 | DecoIronIngots2, DecoIronIngots3 |  |
+| 1027153 | item name | 2 | DecoIronIngots, DecoIronIngots4 |  |
+| 1027162 | item name | 2 | DecoSilverIngots, DecoSilverIngots5 |  |
+| 1027168 | name, item name | 2 | DefTailoring, LeatherShorts |  |
+| 1027170 | name, item name | 2 | DefTailoring, FemaleStuddedChest |  |
+| 1027174 | name, item name | 2 | DefTailoring, FemaleLeatherChest |  |
+| 1027176 | name, item name | 2 | DefTailoring, LeatherSkirt |  |
+| 1027178 | name, item name | 2 | DefTailoring, LeatherBustierArms |  |
+| 1027192 | item name | 2 | EmptyOilFlask, OilFlask |  |
+| 1027608 | name, item name | 2 | BarrelLid, DefCarpentry |  |
+| 1027609 | name, item name | 2 | DefTailoring, LeatherCap |  |
+| 1027717 | item name | 2 | AcademicBooksArtifact, BooksWestArtifact |  |
+| 1027857 | name, item name | 2 | BarrelStaves, DefCarpentry |  |
+| 1027888 | item name | 2 | BroadcastCrystal, ReceiverCrystal |  |
+| 1027935 | name, other | 2 | DefTailoring, NewHavenTraining |  |
+| 1027947 | name, item name | 2 | DefTailoring, OrcHelm |  |
+| 1027956 | item name | 2 | RecallRune, WayPoint |  |
+| 1028059 | name, item name | 2 | DefTailoring, Doublet |  |
+| 1028095 | name, item name | 2 | DefTailoring, JesterSuit |  |
+| 1028097 | name, item name | 2 | DefTailoring, Tunic |  |
+| 1028189 | name, item name | 2 | DefTailoring, Surcoat |  |
+| 1028496 | other | 2 | AnimalForm, BaseTalisman |  |
+| 1028967 | name, item name | 2 | DefTailoring, FurBoots |  |
+| 1029037 | item name | 2 | DecoRoseOfTrinsic2, RoseOfTrinsic |  |
+| 1029233 | item name | 2 | Painting3Artifact, Painting4NorthArtifact |  |
+| 1029242 | other, item name | 2 | DefMasonry, SmallTowerSculpture |  |
+| 1029404 | other, item name | 2 | DefTinkering, ShojiLantern |  |
+| 1029406 | other, item name | 2 | DefTinkering, PaperLantern |  |
+| 1029418 | other, item name | 2 | DefTinkering, RoundPaperLantern |  |
+| 1029451 | other, item name | 2 | DefCooking, WasabiClumps |  |
+| 1029793 | name, item name | 2 | DefBlacksmithy, DragonChest |  |
+| 1029795 | name, item name | 2 | DefBlacksmithy, DragonGloves |  |
+| 1029799 | name, item name | 2 | DefBlacksmithy, DragonLegs |  |
+| 1029815 | name, item name | 2 | DefBlacksmithy, DragonArms |  |
+| 1029908 | item name | 2 | BaseScales, HydraScale |  |
+| 1029914 | name, item name | 2 | DefBlacksmithy, Scythe |  |
+| 1029915 | name, item name | 2 | BoneHarvester, DefBlacksmithy |  |
+| 1029916 | name, item name | 2 | DefBlacksmithy, Scepter |  |
+| 1029917 | name, item name | 2 | BladedStaff, DefBlacksmithy |  |
+| 1029918 | name, item name | 2 | DefBlacksmithy, Pike |  |
+| 1029919 | name, item name | 2 | DefBlacksmithy, DoubleBladedStaff |  |
+| 1029920 | name, item name | 2 | DefBlacksmithy, Lance |  |
+| 1029921 | name, item name | 2 | CrescentBlade, DefBlacksmithy |  |
+| 1029922 | name, item name | 2 | CompositeBow, DefBowFletching |  |
+| 1030083 | other | 2 | AnimalForm, BaseTalisman |  |
+| 1030134 | item name | 2 | SamuraiTabi, Waraji |  |
+| 1030158 | name, item name | 2 | DefTinkering, Nunchaku |  |
+| 1030182 | name, item name | 2 | DefTailoring, LeatherDo |  |
+| 1030183 | name, item name | 2 | DefTailoring, StuddedDo |  |
+| 1030194 | other, item name | 2 | DefTailoring, StuddedSuneate |  |
+| 1030246 | name, item name | 2 | DefBowFletching, FukiyaDarts |  |
+| 1030249 | name | 2 | DefCooking, EggBomb |  |
+| 1030251 | name, item name | 2 | DefCarpentry, PlainWoodenChest |  |
+| 1030253 | name, item name | 2 | DefCarpentry, OrnateWoodenChest |  |
+| 1030255 | name, item name | 2 | DefCarpentry, GildedWoodenChest |  |
+| 1030257 | name, item name | 2 | DefCarpentry, WoodenFootLocker |  |
+| 1030259 | name, item name | 2 | DefCarpentry, FinishedWoodenChest |  |
+| 1030261 | name, item name | 2 | DefCarpentry, TallCabinet |  |
+| 1030263 | name, item name | 2 | DefCarpentry, ShortCabinet |  |
+| 1030265 | name, item name | 2 | DefCarpentry, ElegantLowTable |  |
+| 1030266 | name, item name | 2 | DefCarpentry, PlainLowTable |  |
+| 1030290 | name, item name | 2 | DefTinkering, WindChimes |  |
+| 1030296 | name, item name | 2 | Origami, OrigamiButterfly |  |
+| 1030297 | name, item name | 2 | Origami, OrigamiSwan |  |
+| 1030298 | name, item name | 2 | Origami, OrigamiFrog |  |
+| 1030299 | name, item name | 2 | Origami, OrigamiShape |  |
+| 1030300 | name, item name | 2 | Origami, OrigamiSongbird |  |
+| 1030301 | name, item name | 2 | Origami, OrigamiFish |  |
+| 1030315 | other, item name | 2 | DefCooking, GreenTeaBasket |  |
+| 1030316 | other, item name | 2 | DefCooking, GreenTea |  |
+| 1030317 | name, item name | 2 | DefCooking, MisoSoup |  |
+| 1030318 | other, item name | 2 | DefCooking, WhiteMisoSoup |  |
+| 1030319 | other, item name | 2 | DefCooking, RedMisoSoup |  |
+| 1030320 | other, item name | 2 | AwaseMisoSoup, DefCooking |  |
+| 1030404 | name | 2 | DefTailoring, GozaMats |  |
+| 1030405 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030406 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030407 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030408 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030409 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030410 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030411 | other, name | 2 | DefTailoring, GozaMats |  |
+| 1030845 | item name | 2 | AwesomeDisturbingPortraitComponent, DisturbingPortraitComponent |  |
+| 1030922 | item name | 2 | PromotionalToken, ThorvaldsMedallion |  |
+| 1031111 | name, item name | 2 | DefCarpentry, WoodlandChest |  |
+| 1031113 | name, item name | 2 | DefCarpentry, WoodlandGorget |  |
+| 1031114 | name, item name | 2 | DefCarpentry, WoodlandGloves |  |
+| 1031115 | name, item name | 2 | DefCarpentry, WoodlandLegs |  |
+| 1031116 | name, item name | 2 | DefCarpentry, WoodlandArms |  |
+| 1031121 | name, item name | 2 | DefCarpentry, RavenHelm |  |
+| 1031122 | name, item name | 2 | DefCarpentry, VultureHelm |  |
+| 1031123 | name, item name | 2 | DefCarpentry, WingedHelm |  |
+| 1031556 | name, item name | 2 | DefBlacksmithy, DiamondMace |  |
+| 1031557 | name, item name | 2 | DefCarpentry, WildStaff |  |
+| 1031567 | name, item name | 2 | DefBlacksmithy, WarCleaver |  |
+| 1031570 | name, item name | 2 | DefBlacksmithy, RuneBlade |  |
+| 1031571 | name, item name | 2 | DefBlacksmithy, RadiantScimitar |  |
+| 1031573 | name, item name | 2 | DefBlacksmithy, ElvenMachete |  |
+| 1031600 | other | 2 | Spellweaving |  |
+| 1031601 | other | 2 | Spellweaving |  |
+| 1031670 | other | 2 | AnimalForm, Talismans |  |
+| 1031671 | other | 2 | AnimalForm, Talismans |  |
+| 1031672 | other | 2 | AnimalForm, Talismans |  |
+| 1031737 | name | 2 | ElvenSpinningWheelEastAddon, ElvenSpinningwheelSouthAddon |  |
+| 1032127 | other, item name | 2 | DefCarpentry, SwitchItem |  |
+| 1032216 | name, item name | 2 | ElvenGlasses |  |
+| 1032420 | name, item name | 2 | ArcaneBookshelfEastAddon, ArcaneBookshelfSouthAddon |  |
+| 1032591 | other | 2 | Sanctuary, Spellweaving |  |
+| 1032632 | name, item name | 2 | DefCarpentry, MountedDreadHorn |  |
+| 1032634 | other, item name | 2 | DefCarpentry, PristineDreadHorn |  |
+| 1032657 | name | 2 | DefTailoring, ElvenQuiver |  |
+| 1035100 | item name | 2 | LongClawCrab, SpeckledCrab |  |
+| 1035114 | item name | 2 | StrippedFlakeFish, StrippedSosarianSwill |  |
+| 1038324 | other, message | 2 | PlayerVendorGumps |  |
+| 1040000 | other, name | 2 | DefCooking, TribalPaint |  |
+| 1041002 | name | 2 | CookableFood, DefCooking |  |
+| 1041055 | name, other | 2 | GuildDeed, SBProvisioner |  |
+| 1041117 | name | 2 | HolidayTree |  |
+| 1041206 | other, name | 2 | SBShipwright, SmallDragonBoat |  |
+| 1041207 | other, name | 2 | MediumBoat, SBShipwright |  |
+| 1041208 | other, name | 2 | MediumDragonBoat, SBShipwright |  |
+| 1041209 | other, name | 2 | LargeBoat, SBShipwright |  |
+| 1041210 | other, name | 2 | LargeDragonBoat, SBShipwright |  |
+| 1041279 | name, other | 2 | SBTanner, TaxidermyKit |  |
+| 1041280 | name, other | 2 | InteriorDecorator, SBArchitect |  |
+| 1041334 | name | 2 | CookableFood, DefCooking |  |
+| 1041335 | name | 2 | CookableFood, DefCooking |  |
+| 1041336 | name | 2 | CookableFood, DefCooking |  |
+| 1041337 | name | 2 | CookableFood, DefCooking |  |
+| 1041338 | name | 2 | CookableFood, DefCooking |  |
+| 1041339 | name | 2 | CookableFood, DefCooking |  |
+| 1041340 | name | 2 | Cooking, DefCooking |  |
+| 1041341 | name | 2 | CookableFood, DefCooking |  |
+| 1041342 | name | 2 | CookableFood, DefCooking |  |
+| 1041343 | name | 2 | DefCooking, Food |  |
+| 1041344 | other, name | 2 | DefCooking, Food |  |
+| 1041345 | name | 2 | DefCooking, Food |  |
+| 1041346 | name | 2 | DefCooking, Food |  |
+| 1041347 | name | 2 | DefCooking, Food |  |
+| 1041348 | other, name | 2 | DefCooking, Food |  |
+| 1041361 | name, other | 2 | BankCheck |  |
+| 1041498 | name | 2 | DefTailoring, OilCloth |  |
+| 1041510 | other | 2 | TreasureMap |  |
+| 1041516 | other | 2 | TreasureMap |  |
+| 1041522 | other | 2 | TreasureMap |  |
+| 1042769 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042772 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042775 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042781 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042784 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042787 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042790 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042793 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042796 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042799 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042802 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042805 | other | 2 | BaseEscortable, NewHaven |  |
+| 1042814 | other | 2 | BaseEscortable |  |
+| 1042884 | name | 2 | TillerMan |  |
+| 1042887 | name | 2 | Strongbox |  |
+| 1042959 | name | 2 | Beverage, BeverageBuy |  |
+| 1042965 | name | 2 | Beverage, BeverageBuy |  |
+| 1044167 | name | 2 | DefTinkering, MapmakersPen |  |
+| 1044168 | name | 2 | DefTinkering, ScribesPen |  |
+| 1044170 | name | 2 | DefTinkering |  |
+| 1044171 | other | 2 | DefTinkering |  |
+| 1044173 | other | 2 | DefTinkering |  |
+| 1044174 | name | 2 | DefTinkering |  |
+| 1044176 | other | 2 | DefTinkering, Ring |  |
+| 1044203 | other | 2 | DefTinkering, Earrings |  |
+| 1044221 | other | 2 | Bracelet, DefTinkering |  |
+| 1044251 | other | 2 | DefCarpentry, DefTinkering |  |
+| 1044254 | other | 2 | DefTinkering |  |
+| 1044258 | name | 2 | DefTinkering |  |
+| 1044265 | other, message | 2 | Resmelt, SalvageBag |  |
+| 1044272 | other | 2 | Resmelt |  |
+| 1044321 | name | 2 | DefCarpentry, SmallBedSouthAddon |  |
+| 1044322 | name | 2 | DefCarpentry, SmallBedEastAddon |  |
+| 1044323 | name | 2 | DefCarpentry, LargeBedSouthAddon |  |
+| 1044324 | name | 2 | DefCarpentry, LargeBedEastAddon |  |
+| 1044325 | name | 2 | DartBoard, DefCarpentry |  |
+| 1044326 | name | 2 | DartBoard, DefCarpentry |  |
+| 1044327 | name | 2 | BallotBox, DefCarpentry |  |
+| 1044328 | name | 2 | DefCarpentry, PentagramAddon |  |
+| 1044329 | name | 2 | AbbatoirAddon, DefCarpentry |  |
+| 1044330 | name | 2 | DefCarpentry, SmallForgeAddon |  |
+| 1044331 | name | 2 | DefCarpentry, LargeForgeEastAddon |  |
+| 1044332 | name | 2 | DefCarpentry, LargeForgeSouthAddon |  |
+| 1044333 | name | 2 | AnvilEastAddon, DefCarpentry |  |
+| 1044334 | name | 2 | AnvilSouthAddon, DefCarpentry |  |
+| 1044335 | name | 2 | DefCarpentry, TrainingDummies |  |
+| 1044336 | name | 2 | DefCarpentry, TrainingDummies |  |
+| 1044337 | name | 2 | DefCarpentry, PickpocketDips |  |
+| 1044338 | name | 2 | DefCarpentry, PickpocketDips |  |
+| 1044341 | name | 2 | DefCarpentry, SpinningwheelEastAddon |  |
+| 1044342 | name | 2 | DefCarpentry, SpinningwheelSouthAddon |  |
+| 1044343 | name | 2 | DefCarpentry, LoomEastAddon |  |
+| 1044344 | name | 2 | DefCarpentry, LoomSouthAddon |  |
+| 1044345 | name | 2 | DefCarpentry, StoneOvenEastAddon |  |
+| 1044346 | name | 2 | DefCarpentry, StoneOvenSouthAddon |  |
+| 1044347 | name | 2 | DefCarpentry, FlourMillEastAddon |  |
+| 1044348 | name | 2 | DefCarpentry, FlourMillSouthAddon |  |
+| 1044349 | name | 2 | DefCarpentry, WaterTroughEastAddon |  |
+| 1044350 | name | 2 | DefCarpentry, WaterTroughSouthAddon |  |
+| 1044354 | name, other | 2 | DefAlchemy |  |
+| 1044357 | other | 2 | DefAlchemy |  |
+| 1044362 | name, other | 2 | DefAlchemy |  |
+| 1044365 | other | 2 | DefAlchemy |  |
+| 1044457 | name | 2 | DefBowFletching |  |
+| 1044472 | other, name | 2 | DefCooking |  |
+| 1044508 | name | 2 | DefMasonry, MediumStoneTableEastAddon |  |
+| 1044509 | name | 2 | DefMasonry, MediumStoneTableSouthAddon |  |
+| 1044511 | name | 2 | DefMasonry, LargeStoneTableEastAddon |  |
+| 1044512 | name | 2 | DefMasonry, LargeStoneTableSouthAddon |  |
+| 1044516 | other, name | 2 | DefCooking, Food |  |
+| 1044517 | other, name | 2 | DefCooking, Food |  |
+| 1044525 | other | 2 | DefMasonry |  |
+| 1044530 | name, other | 2 | DefAlchemy |  |
+| 1044531 | name, other | 2 | DefAlchemy |  |
+| 1044534 | other | 2 | DefAlchemy |  |
+| 1044560 | name | 2 | DefBowFletching |  |
+| 1044561 | name | 2 | DefBowFletching |  |
+| 1044562 | other | 2 | DefBowFletching |  |
+| 1044563 | other | 2 | DefBowFletching |  |
+| 1044569 | other | 2 | DefTinkering |  |
+| 1044571 | other | 2 | DefTinkering |  |
+| 1044598 | other, name | 2 | DefTinkering, FactionGasTrap |  |
+| 1044599 | other, name | 2 | DefTinkering, FactionExplosionTrap |  |
+| 1044601 | other, name | 2 | DefTinkering, FactionSpikeTrap |  |
+| 1044608 | name, other | 2 | Blowpipe, SBGlassblower |  |
+| 1044629 | other | 2 | Mining |  |
+| 1046445 | name, other | 2 | DefTinkering |  |
+| 1047016 | name, other | 2 | CommodityDeed, SBBanker |  |
+| 1047027 | other | 2 | CommodityDeed |  |
+| 1047031 | other | 2 | CommodityDeed |  |
+| 1048030 | other | 2 | Conversations, TreasureMap |  |
+| 1048032 | other | 2 | Conversations |  |
+| 1048128 | name | 2 | Beverage, BeverageBuy |  |
+| 1049010 | other, message | 2 | QuestOfferGump, QuestSystem |  |
+| 1049123 | other | 2 | Cloth, UncutCloth |  |
+| 1049124 | other | 2 | Cloth, UncutCloth |  |
+| 1049144 | name, message | 2 | SchmendrickApprenticeCorpse |  |
+| 1049150 | other | 2 | DefTailoring |  |
+| 1049318 | name, message | 2 | MilitiaFighter |  |
+| 1049353 | other | 2 | ResourceInfo |  |
+| 1049354 | other | 2 | ResourceInfo |  |
+| 1049355 | other | 2 | ResourceInfo |  |
+| 1049356 | other | 2 | ResourceInfo |  |
+| 1049363 | name, message | 2 | PlayerMobile, VirtueSystem |  |
+| 1049367 | name, message | 2 | PlayerMobile, VirtueSystem |  |
+| 1049469 | other | 2 | PowerScroll, StatCapScroll |  |
+| 1049498 | name | 2 | HarrowerGate, StarRoomGate |  |
+| 1049595 | other | 2 | AnimalLore |  |
+| 1049740 | other, name | 2 | RewardSystem, RunebookDyeTub |  |
+| 1049741 | other, name | 2 | RewardSystem, StatuetteDyeTub |  |
+| 1049742 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1049743 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1049744 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1049745 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1049746 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1049747 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1049748 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1049749 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1049768 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1049769 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1049770 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1050008 | other | 2 | LeverPuzzleController |  |
+| 1052047 | other | 2 | VirtueInfoGump |  |
+| 1052048 | other | 2 | VirtueInfoGump |  |
+| 1052050 | other | 2 | VirtueInfoGump, VirtueSystem |  |
+| 1053002 | name, message | 2 | BaseEscortable, VirtueSystem |  |
+| 1053003 | name, message | 2 | BaseEscortable, VirtueSystem |  |
+| 1053012 | name | 2 | DefBlacksmithy, DragonBardingDeed |  |
+| 1053047 | other | 2 | EmptyTheBowlGump |  |
+| 1053049 | other | 2 | PlantItem |  |
+| 1053050 | other | 2 | PollinateTarget, ReproductionGump |  |
+| 1053051 | other | 2 | PollinateTarget, ReproductionGump |  |
+| 1053052 | other | 2 | PollinateTarget, ReproductionGump |  |
+| 1053056 | other | 2 | ReproductionGump |  |
+| 1054103 | other | 2 | SolenHelper |  |
+| 1054131 | name | 2 | BallOfSummoning |  |
+| 1055126 | name | 2 | PaintedImage |  |
+| 1055139 | name | 2 | Obsidian |  |
+| 1060137 | other | 2 | Conversations |  |
+| 1060184 | other, name | 2 | WeaponAbility |  |
+| 1060589 | other | 2 | DivineFury |  |
+| 1060596 | other | 2 | Confidence |  |
+| 1060637 | other | 2 | NoticeGump, StaticNoticeGump |  |
+| 1060642 | other | 2 | PublicMoongate |  |
+| 1060651 | other, name | 2 | HousePlacementTool, SBArchitect |  |
+| 1060661 | name, property | 2 | Teleporter |  |
+| 1060668 | other, window | 2 | HouseGumpAOS, InfoNPCGump |  |
+| 1060773 | other | 2 | BarkeeperTitleGump, MerchantTitles |  |
+| 1060776 | other, name | 2 | PlayerMobile |  |
+| 1060782 | other | 2 | Minax |  |
+| 1060787 | other | 2 | CouncilOfMages |  |
+| 1060792 | other | 2 | TrueBritannians |  |
+| 1060797 | other | 2 | Shadowlords |  |
+| 1060810 | other, name | 2 | PlantItem, Seed |  |
+| 1060816 | other | 2 | PlantHue |  |
+| 1060817 | other | 2 | PlantHue |  |
+| 1060831 | other | 2 | PlantItem, PlantType |  |
+| 1060832 | other | 2 | PlantItem, PlantType |  |
+| 1060834 | name, other | 2 | PlantBowl, SBProvisioner |  |
+| 1060838 | other, property | 2 | Seed |  |
+| 1060839 | other, property | 2 | Seed |  |
+| 1060875 | other | 2 | DefBlacksmithy |  |
+| 1061133 | name | 2 | RepairDeed |  |
+| 1061643 | other | 2 | AnimalLore |  |
+| 1061690 | name | 2 | MovingCrate |  |
+| 1061887 | other | 2 | PlantType |  |
+| 1061888 | other | 2 | PlantType |  |
+| 1061903 | other, message | 2 | HouseFoundation |  |
+| 1062001 | other, message | 2 | DuelContext, PlayerMobile |  |
+| 1062003 | other, message | 2 | DuelContext, PlayerMobile |  |
+| 1062051 | name, message | 2 | DuelContext, Moongate |  |
+| 1062224 | other, message | 2 | BOBFilterGump, BOBGump |  |
+| 1062225 | other, message | 2 | BOBFilterGump, BOBGump |  |
+| 1062235 | other | 2 | BOBFilterGump, BOBGump |  |
+| 1062236 | other | 2 | BOBFilterGump, BOBGump |  |
+| 1062237 | other | 2 | BOBFilterGump, BOBGump |  |
+| 1062238 | other | 2 | BOBFilterGump, BOBGump |  |
+| 1062420 | name | 2 | DefCarpentry, PlayerBulletinBoards |  |
+| 1062421 | name | 2 | DefCarpentry, PlayerBulletinBoards |  |
+| 1062481 | name | 2 | BulkOrderBook |  |
+| 1062493 | other | 2 | PlayerVendor |  |
+| 1062674 | other, message | 2 | PlayerVendor |  |
+| 1062692 | other | 2 | MiniHouses, RewardSystem |  |
+| 1062913 | other, name | 2 | HeritageTokenGump, RoseOfTrinsic |  |
+| 1062915 | other, name | 2 | HeritageTokenGump, ShaminoCrossbow |  |
+| 1062917 | other, name | 2 | HeritageTokenGump, TapestryOfSosaria |  |
+| 1062919 | other, name | 2 | HearthOfHomeFire, HeritageTokenGump |  |
+| 1062921 | other, name | 2 | HeritageTokenGump, HolySword |  |
+| 1062923 | other, name | 2 | HeritageTokenGump, SamuraiHelm |  |
+| 1062963 | name, other | 2 | Guild, GuildMemberInfoGump |  |
+| 1063033 | other | 2 | Conversations |  |
+| 1063174 | other | 2 | EminosUndertakingQuest, Objectives |  |
+| 1063347 | name | 2 | WeaponAbility |  |
+| 1063449 | other, property | 2 | ParagonChest |  |
+| 1063452 | other | 2 | TreasureMap |  |
+| 1063453 | other | 2 | TreasureMap |  |
+| 1070740 | name | 2 | OtherGuildInfo |  |
+| 1070780 | name | 2 | OtherGuildInfo |  |
+| 1070805 | other | 2 | AnimalForm |  |
+| 1070806 | other | 2 | AnimalForm |  |
+| 1070809 | other | 2 | AnimalForm |  |
+| 1070810 | other | 2 | AnimalForm |  |
+| 1070820 | other, message | 2 | InterredGrizzle , Kappa |  |
+| 1070827 | other, message | 2 | KazeKemono |  |
+| 1070829 | other, message | 2 | KazeKemono |  |
+| 1070830 | other, message | 2 | LadyOfTheSnow |  |
+| 1070831 | other, message | 2 | LadyOfTheSnow |  |
+| 1070832 | other, message | 2 | LadyOfTheSnow |  |
+| 1070834 | other, message | 2 | FanningFire |  |
+| 1070839 | other, message | 2 | RaiJu |  |
+| 1070850 | other, message | 2 | KazeKemono |  |
+| 1070852 | other, message | 2 | KazeKemono |  |
+| 1070855 | other | 2 | SlayerEntry |  |
+| 1070881 | other, property | 2 | LightOfTheWinterSolstice |  |
+| 1070935 | name | 2 | LesserArtifacts |  |
+| 1070936 | name | 2 | LesserArtifacts |  |
+| 1071000 | name | 2 | PromotionalToken, SoulStone |  |
+| 1071011 | other | 2 | TreasuresOfTokuno |  |
+| 1071091 | other | 2 | EarringsOfProtection |  |
+| 1071092 | other | 2 | EarringsOfProtection |  |
+| 1071093 | other | 2 | EarringsOfProtection |  |
+| 1071094 | other | 2 | EarringsOfProtection |  |
+| 1071095 | other | 2 | EarringsOfProtection |  |
+| 1071202 | other, name | 2 | AcademicBooksArtifacts, DefCarpentry |  |
+| 1072135 | other | 2 | DefBlacksmithy |  |
+| 1072209 | other | 2 | BaseQuestGump |  |
+| 1072288 | other | 2 | NewHaven, TownEscorts |  |
+| 1072301 | other | 2 | BaseEscortable |  |
+| 1072304 | name, property | 2 | BaseTalisman |  |
+| 1072414 | other | 2 | BaseTalisman |  |
+| 1072434 | other | 2 | BaseTalisman |  |
+| 1072459 | other | 2 | BaseTalisman |  |
+| 1072494 | other | 2 | BaseTalisman |  |
+| 1072617 | name | 2 | DefCarpentry, ParrotPerchAddon |  |
+| 1072644 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072645 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072646 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072647 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072648 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072649 | other | 2 | DefBowFletching, DefCarpentry |  |
+| 1072687 | other | 2 | NewHavenTraining, Sanctuary |  |
+| 1072703 | name | 2 | ArcaneCircleAddon, DefCarpentry |  |
+| 1072763 | other | 2 | Spellweaving |  |
+| 1072764 | other | 2 | Spellweaving |  |
+| 1072765 | other | 2 | Spellweaving |  |
+| 1072767 | other | 2 | Spellweaving |  |
+| 1072768 | other | 2 | Spellweaving |  |
+| 1072769 | other | 2 | Spellweaving |  |
+| 1072770 | other | 2 | Spellweaving |  |
+| 1072771 | other | 2 | Spellweaving |  |
+| 1072775 | other | 2 | Spellweaving |  |
+| 1072776 | other | 2 | Spellweaving |  |
+| 1072777 | other | 2 | Spellweaving |  |
+| 1072797 | name | 2 | Spellweaving |  |
+| 1072847 | other | 2 | CraftItem |  |
+| 1072858 | name | 2 | DefCarpentry, TallElvenBedSouthAddon |  |
+| 1072859 | name | 2 | DefCarpentry, TallElvenBedEastAddon |  |
+| 1072860 | name | 2 | DefCarpentry, ElvenBedSouthAddon |  |
+| 1072861 | name | 2 | DefCarpentry, ElvenBedEastAddon |  |
+| 1072862 | name | 2 | DefCarpentry, OrnateElvenChestSouthAddon |  |
+| 1072864 | name | 2 | DefCarpentry, ElvenDresserSouthAddon |  |
+| 1072867 | name | 2 | DefCarpentry, ElvenLoveseatSouthAddon |  |
+| 1072869 | name | 2 | DefCarpentry, OrnateElvenTableSouthAddon |  |
+| 1072871 | name | 2 | ArcaneBookshelfSouthAddon, DefCarpentry |  |
+| 1072878 | name | 2 | DefCarpentry, ElvenSpinningwheelSouthAddon |  |
+| 1072884 | name | 2 | DefCarpentry, SquirrelStatueSouthAddon |  |
+| 1072885 | name | 2 | ArcanistStatueSouthAddon, DefCarpentry |  |
+| 1072886 | name | 2 | ArcanistStatueEastAddon, DefCarpentry |  |
+| 1072887 | name | 2 | DefCarpentry, WarriorStatueSouthAddon |  |
+| 1072888 | name | 2 | DefCarpentry, WarriorStatueEastAddon |  |
+| 1072889 | name | 2 | DefCarpentry, GiantReplicaAcorn |  |
+| 1072896 | name | 2 | DefCarpentry, RunedSwitch |  |
+| 1072907 | other, name | 2 | BlightGrippedLongbow, DefBowFletching |  |
+| 1072908 | name | 2 | DefBowFletching, FaerieFire |  |
+| 1072910 | name | 2 | DefBowFletching, MischiefMaker |  |
+| 1072912 | name | 2 | DefBowFletching, TheNightReaper |  |
+| 1072915 | name | 2 | DefBlacksmithy, RuneCarvingKnife |  |
+| 1072916 | name | 2 | ColdForgedBlade, DefBlacksmithy |  |
+| 1072918 | name | 2 | DefBlacksmithy, ShardTrasher |  |
+| 1072919 | name | 2 | DefCarpentry, PhantomStaff |  |
+| 1072920 | name | 2 | DefBlacksmithy, OverseerSunderedBlade |  |
+| 1072922 | name | 2 | DefBlacksmithy, LuminousRuneBlade |  |
+| 1072924 | name | 2 | DefCarpentry, IronwoodCrown |  |
+| 1072925 | name | 2 | BrambleCoat, DefCarpentry |  |
+| 1072929 | other, name | 2 | DefTailoring, SpellWovenBritches |  |
+| 1072931 | other, name | 2 | DefTailoring, SongWovenMantle |  |
+| 1072932 | other, name | 2 | DefTailoring, StitchersMittens |  |
+| 1072933 | other, name | 2 | DefTinkering, ResillientBracer |  |
+| 1072935 | other, name | 2 | DefTinkering, EssenceOfBattle |  |
+| 1072937 | other, name | 2 | DefTinkering, PendantOfTheMagi |  |
+| 1072955 | other, name | 2 | DefBowFletching, SilvanisFeywoodBow |  |
+| 1072981 | other | 2 | NewHavenTraining |  |
+| 1073024 | other | 2 | Heartwood |  |
+| 1073109 | name | 2 | DefTailoring, QuiverOfFire |  |
+| 1073110 | name | 2 | DefTailoring, QuiverOfIce |  |
+| 1073111 | other, name | 2 | DefTailoring, QuiverOfBlight |  |
+| 1073112 | other, name | 2 | DefTailoring, QuiverOfLightning |  |
+| 1073256 | name | 2 | JesterHatofChuckles |  |
+| 1073371 | name | 2 | ArcaneBookshelfEastAddon, DefCarpentry |  |
+| 1073372 | name | 2 | DefCarpentry, ElvenLoveseatEastAddon |  |
+| 1073383 | name | 2 | DefCarpentry, OrnateElvenChestEastAddon |  |
+| 1073384 | name | 2 | DefCarpentry, OrnateElvenTableEastAddon |  |
+| 1073385 | name | 2 | DefCarpentry, FancyElvenTableSouthAddon |  |
+| 1073386 | name | 2 | DefCarpentry, FancyElvenTableEastAddon |  |
+| 1073388 | name | 2 | DefCarpentry, ElvenDresserEastAddon |  |
+| 1073393 | name | 2 | DefCarpentry, ElvenSpinningWheelEastAddon |  |
+| 1073394 | name | 2 | DefCarpentry, ElvenStoveSouthAddon |  |
+| 1073395 | name | 2 | DefCarpentry, ElvenStoveEastAddon |  |
+| 1073396 | name | 2 | AlchemistTableSouthAddon, DefCarpentry |  |
+| 1073397 | name | 2 | AlchemistTableEastAddon, DefCarpentry |  |
+| 1073398 | name | 2 | DefCarpentry, SquirrelStatueEastAddon |  |
+| 1073505 | name | 2 | BarbedLongbow, DefBowFletching |  |
+| 1073506 | name | 2 | DefBowFletching, SlayerLongbow |  |
+| 1073507 | name | 2 | DefBowFletching, FrozenLongbow |  |
+| 1073508 | name | 2 | DefBowFletching, LongbowOfMight |  |
+| 1073509 | name | 2 | DefBowFletching, RangersShortbow |  |
+| 1073510 | other, name | 2 | DefBowFletching, LightweightShortbow |  |
+| 1073511 | name | 2 | DefBowFletching, MysticalShortbow |  |
+| 1073512 | other, name | 2 | AssassinsShortbow, DefBowFletching |  |
+| 1073513 | name | 2 | DefBlacksmithy, TrueSpellblade |  |
+| 1073514 | name | 2 | DefBlacksmithy, IcySpellblade |  |
+| 1073515 | name | 2 | DefBlacksmithy, FierySpellblade |  |
+| 1073516 | name | 2 | DefBlacksmithy, SpellbladeOfDefense |  |
+| 1073517 | name | 2 | DefBlacksmithy, TrueAssassinSpike |  |
+| 1073518 | name | 2 | ChargedAssassinSpike, DefBlacksmithy |  |
+| 1073519 | name | 2 | DefBlacksmithy, MagekillerAssassinSpike |  |
+| 1073520 | name | 2 | DefBlacksmithy, WoundingAssassinSpike |  |
+| 1073521 | name | 2 | DefBlacksmithy, TrueLeafblade |  |
+| 1073522 | name | 2 | DefBlacksmithy, Luckblade |  |
+| 1073523 | name | 2 | DefBlacksmithy, MagekillerLeafblade |  |
+| 1073524 | name | 2 | DefBlacksmithy, LeafbladeOfEase |  |
+| 1073525 | name | 2 | DefBlacksmithy, KnightsWarCleaver |  |
+| 1073526 | name | 2 | ButchersWarCleaver, DefBlacksmithy |  |
+| 1073527 | name | 2 | DefBlacksmithy, SerratedWarCleaver |  |
+| 1073528 | name | 2 | DefBlacksmithy, TrueWarCleaver |  |
+| 1073529 | name | 2 | DefBlacksmithy, RubyMace |  |
+| 1073530 | name | 2 | DefBlacksmithy, EmeraldMace |  |
+| 1073531 | name | 2 | DefBlacksmithy, SapphireMace |  |
+| 1073532 | name | 2 | DefBlacksmithy, SilverEtchedMace |  |
+| 1073533 | name | 2 | AdventurersMachete, DefBlacksmithy |  |
+| 1073534 | name | 2 | DefBlacksmithy, OrcishMachete |  |
+| 1073535 | name | 2 | DefBlacksmithy, MacheteOfDefense |  |
+| 1073536 | name | 2 | DefBlacksmithy, DiseasedMachete |  |
+| 1073537 | name | 2 | DefBlacksmithy, Runesabre |  |
+| 1073538 | name | 2 | DefBlacksmithy, MagesRuneBlade |  |
+| 1073539 | name | 2 | DefBlacksmithy, RuneBladeOfKnowledge |  |
+| 1073540 | name | 2 | CorruptedRuneBlade, DefBlacksmithy |  |
+| 1073541 | name | 2 | DefBlacksmithy, TrueRadiantScimitar |  |
+| 1073542 | name | 2 | DarkglowScimitar, DefBlacksmithy |  |
+| 1073543 | name | 2 | DefBlacksmithy, IcyScimitar |  |
+| 1073544 | name | 2 | DefBlacksmithy, TwinklingScimitar |  |
+| 1073545 | name | 2 | DefBlacksmithy, GuardianAxe |  |
+| 1073546 | name | 2 | DefBlacksmithy, SingingAxe |  |
+| 1073547 | name | 2 | DefBlacksmithy, ThunderingAxe |  |
+| 1073548 | name | 2 | DefBlacksmithy, HeavyOrnateAxe |  |
+| 1073549 | name | 2 | ArcanistsWildStaff, DefCarpentry |  |
+| 1073550 | name | 2 | AncientWildStaff, DefCarpentry |  |
+| 1073551 | name | 2 | DefCarpentry, ThornedWildStaff |  |
+| 1073552 | name | 2 | DefCarpentry, HardenedWildStaff |  |
+| 1073746 | other | 2 | Heartwood |  |
+| 1073775 | name, message | 2 | Ilshenar, MLQuest |  |
+| 1073894 | name | 2 | AquariumMessage, Heartwood |  |
+| 1073969 | other | 2 | Heartwood |  |
+| 1073971 | other | 2 | Heartwood |  |
+| 1073973 | other | 2 | Heartwood |  |
+| 1074110 | other | 2 | Spellweaving |  |
+| 1074152 | other | 2 | Spellweaving |  |
+| 1074158 | other | 2 | Spellweaving |  |
+| 1074184 | other | 2 | Heartwood, Sanctuary |  |
+| 1074201 | other | 2 | Heartwood |  |
+| 1074203 | other | 2 | Heartwood, MistakenIdentity |  |
+| 1074207 | other | 2 | Heartwood, Spellweaving |  |
+| 1074212 | other | 2 | Heartwood |  |
+| 1074215 | other | 2 | BlightedGrove, Spellweaving |  |
+| 1074220 | other | 2 | Heartwood |  |
+| 1074247 | other, property | 2 | Aquarium |  |
+| 1074248 | other, property | 2 | Aquarium |  |
+| 1074249 | other, property | 2 | Aquarium |  |
+| 1074250 | other, message | 2 | Aquarium |  |
+| 1074251 | other, message | 2 | Aquarium |  |
+| 1074253 | other | 2 | Aquarium |  |
+| 1074254 | other | 2 | Aquarium |  |
+| 1074295 | name | 2 | Spellweaving |  |
+| 1074362 | other, property | 2 | Aquarium |  |
+| 1074366 | other | 2 | Aquarium |  |
+| 1074426 | other, property | 2 | Aquarium |  |
+| 1074430 | other, property | 2 | Aquarium |  |
+| 1074476 | name | 2 | BoneThrone |  |
+| 1074477 | name | 2 | BoneCouch |  |
+| 1074480 | name | 2 | UnsettlingPortrait |  |
+| 1074481 | name | 2 | CreepyPortrait |  |
+| 1074533 | name | 2 | FragmentOfAMap, FragmentOfAMapDelivery |  |
+| 1074538 | other | 2 | TheAncientWorld |  |
+| 1074542 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074549 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074554 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074555 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074556 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074825 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074827 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074828 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074829 | other | 2 | TheAncientWorld, WarriorsOfTheGemKeeper |  |
+| 1074873 | other | 2 | Spellweaving |  |
+| 1074874 | other | 2 | Spellweaving |  |
+| 1074886 | name | 2 | AcidProofRope, DefCarpentry |  |
+| 1074975 | other, message | 2 | BaseConfirmGump, RewardGump |  |
+| 1074999 | other, name | 2 | BlightedGrove, SamplesOfCorruptedWater |  |
+| 1075062 | other | 2 | Board, Log |  |
+| 1075072 | other | 2 | CharacterCreation |  |
+| 1075073 | other | 2 | CharacterCreation |  |
+| 1075075 | other | 2 | CharacterCreation |  |
+| 1075076 | other | 2 | CharacterCreation |  |
+| 1075077 | other | 2 | CharacterCreation |  |
+| 1075078 | other | 2 | CharacterCreation |  |
+| 1075079 | other | 2 | CharacterCreation |  |
+| 1075080 | other | 2 | CharacterCreation |  |
+| 1075196 | other, name | 2 | DupresShield, HeritageTokenGump |  |
+| 1075198 | other, name | 2 | DawnsMusicBox, HeritageTokenGump |  |
+| 1075201 | other, name | 2 | HeritageTokenGump, QuiverOfInfinity |  |
+| 1075202 | other | 2 | AnimalForm, Talismans |  |
+| 1075239 | name | 2 | LuckyNecklace |  |
+| 1075304 | other, name | 2 | Britannia, MirrorOfPurification |  |
+| 1075345 | other, name | 2 | AGhostOfCovetous, AndrosGratitude |  |
+| 1075375 | other, name | 2 | Bleach, UnfadingMemories |  |
+| 1075400 | other, name | 2 | HonestBeggar, TransparentHeart |  |
+| 1075524 | other, name | 2 | AnOldRing, NewHavenTraining |  |
+| 1075525 | other, name | 2 | AnOldNecklace, NewHavenTraining |  |
+| 1075557 | other, name | 2 | NewHavenTraining, PeppercornFishsteak |  |
+| 1075643 | other | 2 | NightSight |  |
+| 1075655 | other | 2 | PlayerMobile |  |
+| 1075825 | other | 2 | Invisibility, InvisibilityPotion |  |
+| 1075841 | other | 2 | Agility, BaseAgilityPotion |  |
+| 1075845 | other | 2 | BaseStrengthPotion, Strength |  |
+| 1076157 | other, name | 2 | Cannon, RewardSystem |  |
+| 1076158 | other, name | 2 | RewardSystem, WeaponEngravingTool |  |
+| 1076159 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1076173 | other, name | 2 | CharacterStatue, CharacterStatueMaker |  |
+| 1076181 | other | 2 | CharacterStatuePlinth |  |
+| 1076182 | other | 2 | CharacterStatueGump |  |
+| 1076188 | other | 2 | CharacterStatue, RewardSystem |  |
+| 1076189 | other | 2 | CharacterStatue, RewardSystem |  |
+| 1076190 | other | 2 | CharacterStatue, RewardSystem |  |
+| 1076283 | other, name | 2 | Fountain, HeritageTokenGump |  |
+| 1076608 | name | 2 | Scarecrow |  |
+| 1076615 | other | 2 | HeritageTokenGump |  |
+| 1076616 | other | 2 | HeritageTokenGump |  |
+| 1076617 | other | 2 | HeritageTokenGump |  |
+| 1077582 | other, name | 2 | EmberStaff, NewHavenSkillTraining |  |
+| 1077589 | other | 2 | ValentinesCard |  |
+| 1077602 | other, name | 2 | NewHavenSkillTraining, PhilosophersHat |  |
+| 1077608 | other, name | 2 | NewHavenSkillTraining, RingOfTheSavant |  |
+| 1077614 | other, name | 2 | GlovesOfSafeguarding, NewHavenSkillTraining |  |
+| 1077620 | other, name | 2 | HallowedSpellbook, NewHavenSkillTraining |  |
+| 1077626 | other | 2 | NewHavenSkillTraining |  |
+| 1077627 | other, name | 2 | BraceletOfResilience, NewHavenSkillTraining |  |
+| 1077666 | other, name | 2 | JocklesQuicksword, NewHavenSkillTraining |  |
+| 1077675 | other, name | 2 | ArmsOfArmstrong, NewHavenSkillTraining |  |
+| 1077684 | other, name | 2 | HealersTouch, NewHavenSkillTraining |  |
+| 1077693 | other, name | 2 | NewHavenSkillTraining, TunicOfGuarding |  |
+| 1077694 | other, name | 2 | EscutcheonDeAriadne, NewHavenSkillTraining |  |
+| 1077695 | other, name | 2 | ClaspOfConcentration, NewHavenSkillTraining |  |
+| 1077727 | other, name | 2 | BulwarkLeggings, NewHavenSkillTraining |  |
+| 1077740 | other, name | 2 | HammerOfHephaestus, NewHavenSkillTraining |  |
+| 1077749 | other, name | 2 | AmeliasToolbox, NewHavenSkillTraining |  |
+| 1077758 | other, name | 2 | JacobsPickaxe, NewHavenSkillTraining |  |
+| 1078015 | other, name | 2 | NewHavenSkillTraining, TheDragonsTail |  |
+| 1078062 | other, name | 2 | ChurchillsWarMace, NewHavenSkillTraining |  |
+| 1078068 | other | 2 | NewHavenSkillTraining |  |
+| 1078148 | other, name | 2 | HeritageTokenGump, OssianGrimoire |  |
+| 1078163 | other, name | 2 | NewHavenSkillTraining, SilverSerpentBlade |  |
+| 1078183 | other, name | 2 | NewHavenSkillTraining, TwilightJacket |  |
+| 1078195 | other, name | 2 | NewHavenSkillTraining, RecarosRiposte |  |
+| 1078210 | other, name | 2 | Heartseeker, NewHavenSkillTraining |  |
+| 1078222 | other, name | 2 | NewHavenSkillTraining, WalkersLeggings |  |
+| 1079931 | name, other | 2 | SBProvisioner, SalvageBag |  |
+| 1079994 | other, name | 2 | Chocolatiering, DefCooking |  |
+| 1079995 | other, name | 2 | Chocolatiering, DefCooking |  |
+| 1079996 | other, name | 2 | Chocolatiering, DefCooking |  |
+| 1080107 | other | 2 | MLQuest, MLQuestSystem |  |
+| 1080178 | other, message | 2 | HouseGumpAOS, HouseRegion |  |
+| 1080366 | other | 2 | RewardSystem |  |
+| 1080367 | other | 2 | RewardSystem |  |
+| 1080368 | other | 2 | RewardSystem |  |
+| 1080369 | other | 2 | RewardSystem |  |
+| 1080370 | other | 2 | RewardSystem |  |
+| 1080371 | other | 2 | RewardSystem |  |
+| 1080372 | other | 2 | RewardSystem |  |
+| 1080373 | other | 2 | RewardSystem |  |
+| 1080374 | other | 2 | RewardSystem |  |
+| 1080375 | other | 2 | RewardSystem |  |
+| 1080376 | other | 2 | RewardSystem |  |
+| 1080377 | other | 2 | RewardSystem |  |
+| 1080378 | other | 2 | RewardSystem |  |
+| 1080379 | other | 2 | RewardSystem |  |
+| 1080380 | other | 2 | RewardSystem |  |
+| 1080381 | other | 2 | RewardSystem |  |
+| 1080382 | other | 2 | RewardSystem |  |
+| 1080383 | other | 2 | RewardSystem |  |
+| 1080384 | other, name | 2 | BloodyPentagram, RewardSystem |  |
+| 1080386 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1080397 | other, name | 2 | AnkhOfSacrifice, RewardSystem |  |
+| 1080407 | other, name | 2 | PottedCactus, RewardSystem |  |
+| 1080409 | other, name | 2 | MinotaurStatue, RewardSystem |  |
+| 1080520 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1080521 | other | 2 | MonsterStatuette, RewardSystem |  |
+| 1080523 | other, name | 2 | CommodityDeedBox, RewardSystem |  |
+| 1080525 | other | 2 | CommodityDeed |  |
+| 1080527 | other, name | 2 | Brazier, RewardSystem |  |
+| 1080536 | other | 2 | PlantType |  |
+| 1080549 | other, name | 2 | RewardSystem, WallBanner |  |
+| 1095161 | other | 2 | IcyPatch |  |
+| 1095375 | item name | 2 | DecoDragonsBlood, DragonsBlood |  |
+| 1096662 | name, item name | 2 | DefTailoring, GargishLeatherWingArmor |  |
+| 1113082 | other, message | 2 | ChampionTitleSystem, PlayerMobile |  |
+| 1113490 | other, property | 2 | Seed |  |
+| 1113491 | other, property | 2 | Seed |  |
+| 1113602 | other | 2 | PublicMoongate |  |
+| 1113603 | other | 2 | PublicMoongate |  |
+| 1113604 | other | 2 | PublicMoongate |  |
+| 1113813 | other, name | 2 | Ethereals, RewardSystem |  |
+| 1114898 | other | 2 | PlantType |  |
+| 1150061 | name | 2 | FireFliesDeed |  |
+| 1150301 | other | 2 | StValentinesBears |  |
+| 1150302 | other | 2 | StValentinesBears |  |
+| 1150303 | other | 2 | StValentinesBears |  |
+| 1150866 | name | 2 | DefGlassblowing, OilFlask |  |
+| 1151285 | other | 2 | ForceArrow |  |
+| 1151286 | other | 2 | ForceArrow |  |
+| 1154111 | other | 2 | PlayerMobile |  |
+| 3006156 | other | 2 | QuestConversationGump, QuestReportBackGump |  |
+| 500207 | other | 1 | Spellbook |  |
+| 500279 | other | 1 | DefAlchemy |  |
+| 500287 | other | 1 | DefAlchemy |  |
+| 500322 | other | 1 | Anatomy |  |
+| 500324 | other | 1 | Anatomy |  |
+| 500326 | other | 1 | Anatomy |  |
+| 500370 | other | 1 | BallotBox |  |
+| 500418 | other | 1 | Resmelt |  |
+| 500423 | other | 1 | Repair |  |
+| 500442 | other | 1 | Repair |  |
+| 500495 | other | 1 | Lumberjacking |  |
+| 500497 | other | 1 | Lumberjacking |  |
+| 500498 | other | 1 | Lumberjacking |  |
+| 500499 | other | 1 | Lumberjacking |  |
+| 500594 | other | 1 | ArcheryButteAddon |  |
+| 500595 | other | 1 | ArcheryButteAddon |  |
+| 500596 | other | 1 | ArcheryButteAddon |  |
+| 500597 | other | 1 | ArcheryButteAddon |  |
+| 500598 | other | 1 | ArcheryButteAddon |  |
+| 500610 | other | 1 | RealEstateBroker |  |
+| 500651 | other | 1 | MilitiaCanoneer |  |
+| 500752 | other | 1 | DartBoard |  |
+| 500753 | other | 1 | DartBoard |  |
+| 500754 | other | 1 | DartBoard |  |
+| 500755 | other | 1 | DartBoard |  |
+| 500756 | other | 1 | DartBoard |  |
+| 500757 | other | 1 | DartBoard |  |
+| 500813 | other | 1 | DetectHidden |  |
+| 500859 | other | 1 | DyeTub |  |
+| 500907 | other | 1 | EvalInt |  |
+| 500908 | other | 1 | EvalInt |  |
+| 500909 | other | 1 | EvalInt |  |
+| 500965 | other | 1 | Bandage |  |
+| 501019 | other | 1 | FurnitureDyeTub |  |
+| 501021 | other | 1 | FurnitureDyeTub |  |
+| 501035 | name | 1 | SpellHelper |  |
+| 501036 | other | 1 | HouseSign |  |
+| 501165 | other | 1 | RecruitTarget |  |
+| 501479 | other | 1 | TrashBarrel |  |
+| 501603 | other | 1 | VendorAI |  |
+| 501629 | other | 1 | DefInscription |  |
+| 501630 | other | 1 | DefInscription |  |
+| 501643 | other | 1 | HouseRegion |  |
+| 501644 | other | 1 | HouseRegion |  |
+| 501662 | other | 1 | Key |  |
+| 501663 | other | 1 | Key |  |
+| 501665 | other | 1 | Key |  |
+| 501668 | other | 1 | Key |  |
+| 501675 | other | 1 | Key |  |
+| 501676 | other | 1 | Key |  |
+| 501678 | other | 1 | Key |  |
+| 501688 | other | 1 | Key |  |
+| 501797 | other | 1 | Mark |  |
+| 501804 | other | 1 | RecallRune |  |
+| 501828 | other | 1 | TrainingDummies |  |
+| 501933 | other | 1 | NewPlayerTicket |  |
+| 501935 | other | 1 | NewPlayerTicket |  |
+| 501936 | other | 1 | NewPlayerTicket |  |
+| 501937 | other | 1 | NewPlayerTicket |  |
+| 502085 | other | 1 | YoungGumps |  |
+| 502145 | other | 1 | Poisoning |  |
+| 502248 | other | 1 | PotionKeg |  |
+| 502249 | other | 1 | PotionKeg |  |
+| 502250 | other | 1 | PotionKeg |  |
+| 502251 | other | 1 | PotionKeg |  |
+| 502252 | other | 1 | PotionKeg |  |
+| 502253 | other | 1 | PotionKeg |  |
+| 502254 | other | 1 | PotionKeg |  |
+| 502255 | other | 1 | PotionKeg |  |
+| 502256 | other | 1 | PotionKeg |  |
+| 502257 | other | 1 | PotionKeg |  |
+| 502258 | other | 1 | PotionKeg |  |
+| 502357 | other | 1 | RecallSpellTarget |  |
+| 502361 | name | 1 | SpellHelper |  |
+| 502376 | other | 1 | FactionGasTrap |  |
+| 502467 | other | 1 | ShepherdsCrook |  |
+| 502471 | other | 1 | ShepherdsCrook |  |
+| 502943 | other | 1 | DefTinkering |  |
+| 502944 | other | 1 | DefTinkering |  |
+| 502945 | other | 1 | DefTinkering |  |
+| 502956 | other | 1 | BaseFactionTrap |  |
+| 502971 | other | 1 | BaseEquipableLight |  |
+| 503040 | other | 1 | Mining |  |
+| 503042 | other | 1 | Mining |  |
+| 503043 | other | 1 | Mining |  |
+| 503057 | name | 1 | Blocker |  |
+| 503171 | other | 1 | Fishing |  |
+| 503172 | other | 1 | Fishing |  |
+| 503174 | other | 1 | Fishing |  |
+| 503176 | other | 1 | Fishing |  |
+| 1000001 | other | 1 | BaseRunicTool |  |
+| 1001003 | other | 1 | HelpGump |  |
+| 1001004 | other | 1 | HelpGump |  |
+| 1001009 | other | 1 | HelpGump |  |
+| 1002070 | name | 1 | AOS |  |
+| 1002078 | name | 1 | AOS |  |
+| 1002097 | name | 1 | AOS |  |
+| 1004039 | other | 1 | PlayerMobile |  |
+| 1004040 | other | 1 | PlayerMobile |  |
+| 1004042 | other | 1 | PlayerMobile |  |
+| 1004043 | other | 1 | PlayerMobile |  |
+| 1004044 | other | 1 | PlayerMobile |  |
+| 1005012 | other | 1 | Repair |  |
+| 1005181 | other | 1 | TrueBritannians |  |
+| 1005182 | other | 1 | TrueBritannians |  |
+| 1005183 | other | 1 | TrueBritannians |  |
+| 1005184 | other | 1 | Shadowlords |  |
+| 1005185 | other | 1 | Shadowlords |  |
+| 1005186 | other | 1 | Shadowlords |  |
+| 1005187 | other | 1 | CouncilOfMages |  |
+| 1005188 | other | 1 | CouncilOfMages |  |
+| 1005189 | other | 1 | CouncilOfMages |  |
+| 1005190 | other | 1 | Minax |  |
+| 1005191 | other | 1 | Minax |  |
+| 1005192 | other | 1 | Minax |  |
+| 1005305 | other | 1 | VendorAI |  |
+| 1005449 | other | 1 | Party |  |
+| 1005450 | other | 1 | Party |  |
+| 1005452 | other | 1 | Party |  |
+| 1005578 | name | 1 | SnowPile |  |
+| 1005638 | other | 1 | DefTinkering |  |
+| 1005639 | other | 1 | DefTinkering |  |
+| 1005700 | other | 1 | HolidayTreeDeed |  |
+| 1006009 | other | 1 | RewardSystem |  |
+| 1006010 | other | 1 | RewardSystem |  |
+| 1006011 | other | 1 | RewardSystem |  |
+| 1006012 | other | 1 | RewardSystem |  |
+| 1006013 | other | 1 | RewardSystem |  |
+| 1006014 | other | 1 | RewardSystem |  |
+| 1006015 | other | 1 | RewardSystem |  |
+| 1006016 | other | 1 | RewardSystem |  |
+| 1006017 | other | 1 | RewardSystem |  |
+| 1006019 | other | 1 | RewardSystem |  |
+| 1006020 | other | 1 | RewardSystem |  |
+| 1006021 | other | 1 | RewardSystem |  |
+| 1006022 | other | 1 | RewardSystem |  |
+| 1006023 | other | 1 | RewardSystem |  |
+| 1006024 | other | 1 | RewardSystem |  |
+| 1006025 | other | 1 | RewardSystem |  |
+| 1006026 | other | 1 | RewardSystem |  |
+| 1006027 | other | 1 | RewardSystem |  |
+| 1006028 | other | 1 | RewardSystem |  |
+| 1006029 | other | 1 | RewardSystem |  |
+| 1006030 | other | 1 | RewardSystem |  |
+| 1006031 | other | 1 | RewardSystem |  |
+| 1006032 | other | 1 | RewardSystem |  |
+| 1006033 | other | 1 | RewardSystem |  |
+| 1006034 | other | 1 | RewardSystem |  |
+| 1006035 | other | 1 | RewardSystem |  |
+| 1006036 | other | 1 | RewardSystem |  |
+| 1006037 | other | 1 | RewardSystem |  |
+| 1006038 | other | 1 | RewardSystem |  |
+| 1006039 | other | 1 | RewardSystem |  |
+| 1006040 | other | 1 | RewardSystem |  |
+| 1006047 | other | 1 | RewardSystem |  |
+| 1006048 | other | 1 | RewardSystem |  |
+| 1006049 | other | 1 | RewardSystem |  |
+| 1006050 | other | 1 | RewardSystem |  |
+| 1006051 | other | 1 | RewardSystem |  |
+| 1006052 | other | 1 | RewardSystem |  |
+| 1007072 | other | 1 | Mining |  |
+| 1007073 | other | 1 | Mining |  |
+| 1007074 | other | 1 | Mining |  |
+| 1007075 | other | 1 | Mining |  |
+| 1007076 | other | 1 | Mining |  |
+| 1007077 | other | 1 | Mining |  |
+| 1007078 | other | 1 | Mining |  |
+| 1007079 | other | 1 | Mining |  |
+| 1007080 | other | 1 | Mining |  |
+| 1007140 | other | 1 | ChaosGuard |  |
+| 1007141 | other | 1 | OrderGuard |  |
+| 1008052 | other | 1 | BaseGuildmaster |  |
+| 1008054 | other | 1 | BaseGuildmaster |  |
+| 1008087 | other | 1 | Party |  |
+| 1008089 | other | 1 | Party |  |
+| 1008094 | other | 1 | Party |  |
+| 1010027 | other | 1 | ArcheryButteAddon |  |
+| 1010121 | other | 1 | MerchantTitles |  |
+| 1010122 | other | 1 | MerchantTitles |  |
+| 1010123 | other | 1 | MerchantTitles |  |
+| 1010124 | other | 1 | MerchantTitles |  |
+| 1010125 | other | 1 | MerchantTitles |  |
+| 1010355 | other | 1 | BaseFactionTrap |  |
+| 1010356 | other | 1 | BaseFactionTrap |  |
+| 1010357 | other | 1 | BaseFactionTrap |  |
+| 1010481 | other | 1 | Mining |  |
+| 1010494 | other | 1 | NewPlayerTicket |  |
+| 1010495 | other | 1 | NewPlayerTicket |  |
+| 1010516 | other | 1 | Poisoning |  |
+| 1010539 | other | 1 | FactionExplosionTrap |  |
+| 1010540 | other | 1 | FactionSawTrap |  |
+| 1010541 | other | 1 | FactionSpikeTrap |  |
+| 1010542 | other | 1 | FactionGasTrap |  |
+| 1010543 | other | 1 | FactionExplosionTrap |  |
+| 1010544 | other | 1 | FactionSawTrap |  |
+| 1010545 | other | 1 | FactionSpikeTrap |  |
+| 1011028 | other | 1 | StuckMenu |  |
+| 1011029 | other | 1 | StuckMenu |  |
+| 1011030 | other | 1 | StuckMenu |  |
+| 1011031 | other | 1 | StuckMenu |  |
+| 1011032 | other | 1 | StuckMenu |  |
+| 1011033 | other | 1 | StuckMenu |  |
+| 1011057 | other | 1 | StuckMenu |  |
+| 1011058 | other | 1 | StuckMenu |  |
+| 1011145 | other | 1 | GuildChangeTypeGump |  |
+| 1011228 | name | 1 | BarrelParts |  |
+| 1011253 | other | 1 | HouseGump |  |
+| 1011357 | other | 1 | PlayerVendorGumps |  |
+| 1011358 | other | 1 | PlayerVendorGumps |  |
+| 1011359 | other | 1 | PlayerVendorGumps |  |
+| 1011360 | other | 1 | PlayerVendorGumps |  |
+| 1011361 | other | 1 | PlayerVendorGumps |  |
+| 1011362 | other | 1 | PlayerVendorGumps |  |
+| 1011363 | other | 1 | PlayerVendorGumps |  |
+| 1011364 | other | 1 | PlayerVendorGumps |  |
+| 1011365 | other | 1 | PlayerVendorGumps |  |
+| 1011366 | other | 1 | PlayerVendorGumps |  |
+| 1011367 | other | 1 | PlayerVendorGumps |  |
+| 1011368 | other | 1 | PlayerVendorGumps |  |
+| 1011369 | other | 1 | PlayerVendorGumps |  |
+| 1011370 | other | 1 | PlayerVendorGumps |  |
+| 1011371 | other | 1 | PlayerVendorGumps |  |
+| 1011372 | other | 1 | PlayerVendorGumps |  |
+| 1011373 | other | 1 | PlayerVendorGumps |  |
+| 1011374 | other | 1 | PlayerVendorGumps |  |
+| 1011376 | other | 1 | PlayerVendorGumps |  |
+| 1011377 | other | 1 | PlayerVendorGumps |  |
+| 1011378 | other | 1 | PlayerVendorGumps |  |
+| 1011379 | other | 1 | PlayerVendorGumps |  |
+| 1011380 | other | 1 | PlayerVendorGumps |  |
+| 1011383 | other | 1 | PlayerVendorGumps |  |
+| 1011384 | other | 1 | PlayerVendorGumps |  |
+| 1011385 | other | 1 | PlayerVendorGumps |  |
+| 1011386 | other | 1 | PlayerVendorGumps |  |
+| 1011387 | other | 1 | PlayerVendorGumps |  |
+| 1011388 | other | 1 | PlayerVendorGumps |  |
+| 1011389 | other | 1 | PlayerVendorGumps |  |
+| 1011390 | other | 1 | PlayerVendorGumps |  |
+| 1011391 | other | 1 | PlayerVendorGumps |  |
+| 1011392 | other | 1 | PlayerVendorGumps |  |
+| 1011394 | other | 1 | PlayerVendorGumps |  |
+| 1011395 | other | 1 | PlayerVendorGumps |  |
+| 1011397 | other | 1 | PlayerVendorGumps |  |
+| 1011406 | other | 1 | PlayerVendorGumps |  |
+| 1011407 | other | 1 | PlayerVendorGumps |  |
+| 1011408 | other | 1 | PlayerVendorGumps |  |
+| 1011409 | other | 1 | PlayerVendorGumps |  |
+| 1011410 | other | 1 | PlayerVendorGumps |  |
+| 1011411 | other | 1 | PlayerVendorGumps |  |
+| 1011412 | other | 1 | PlayerVendorGumps |  |
+| 1011413 | other | 1 | PlayerVendorGumps |  |
+| 1011414 | other | 1 | PlayerVendorGumps |  |
+| 1011415 | other | 1 | PlayerVendorGumps |  |
+| 1011416 | other | 1 | PlayerVendorGumps |  |
+| 1011417 | other | 1 | PlayerVendorGumps |  |
+| 1011418 | other | 1 | PlayerVendorGumps |  |
+| 1011419 | other | 1 | PlayerVendorGumps |  |
+| 1011421 | other | 1 | Minax |  |
+| 1011422 | other | 1 | CouncilOfMages |  |
+| 1011423 | other | 1 | TrueBritannians |  |
+| 1011424 | other | 1 | Shadowlords |  |
+| 1011433 | other | 1 | Britain |  |
+| 1011434 | other | 1 | Trinsic |  |
+| 1011435 | other | 1 | Moonglow |  |
+| 1011437 | other | 1 | Minoc |  |
+| 1011438 | other | 1 | Yew |  |
+| 1011439 | other | 1 | SkaraBrae |  |
+| 1011440 | other | 1 | Magincia |  |
+| 1011448 | other | 1 | Minax |  |
+| 1011449 | other | 1 | CouncilOfMages |  |
+| 1011450 | other | 1 | TrueBritannians |  |
+| 1011451 | other | 1 | Shadowlords |  |
+| 1011453 | other | 1 | Minax |  |
+| 1011454 | other | 1 | TrueBritannians |  |
+| 1011455 | other | 1 | CouncilOfMages |  |
+| 1011456 | other | 1 | Shadowlords |  |
+| 1011463 | other | 1 | Minax |  |
+| 1011464 | other | 1 | CouncilOfMages |  |
+| 1011465 | other | 1 | TrueBritannians |  |
+| 1011466 | other | 1 | Shadowlords |  |
+| 1011468 | other | 1 | MerchantTitles |  |
+| 1011469 | other | 1 | MerchantTitles |  |
+| 1011470 | other | 1 | MerchantTitles |  |
+| 1011471 | other | 1 | MerchantTitles |  |
+| 1011472 | other | 1 | MerchantTitles |  |
+| 1011497 | other | 1 | TrueBritannians |  |
+| 1011498 | other | 1 | TrueBritannians |  |
+| 1011499 | other | 1 | Minax |  |
+| 1011500 | other | 1 | Minax |  |
+| 1011501 | other | 1 | CouncilOfMages |  |
+| 1011502 | other | 1 | CouncilOfMages |  |
+| 1011503 | other | 1 | Shadowlords |  |
+| 1011504 | other | 1 | Shadowlords |  |
+| 1011505 | other | 1 | Minax |  |
+| 1011506 | other | 1 | Minax |  |
+| 1011507 | other | 1 | CouncilOfMages |  |
+| 1011508 | other | 1 | CouncilOfMages |  |
+| 1011512 | other | 1 | Shadowlords |  |
+| 1011513 | other | 1 | Shadowlords |  |
+| 1011528 | other | 1 | TrueBritannians |  |
+| 1011529 | other | 1 | TrueBritannians |  |
+| 1011534 | other | 1 | Minax |  |
+| 1011535 | other | 1 | CouncilOfMages |  |
+| 1011536 | other | 1 | TrueBritannians |  |
+| 1011537 | other | 1 | Shadowlords |  |
+| 1011544 | other | 1 | VendorDefinition |  |
+| 1011545 | other | 1 | VendorDefinition |  |
+| 1011546 | other | 1 | VendorDefinition |  |
+| 1011547 | other | 1 | VendorDefinition |  |
+| 1011549 | other | 1 | VendorDefinition |  |
+| 1011552 | other | 1 | VendorDefinition |  |
+| 1011553 | other | 1 | VendorDefinition |  |
+| 1011554 | other | 1 | VendorDefinition |  |
+| 1011555 | other | 1 | VendorDefinition |  |
+| 1011556 | other | 1 | VendorDefinition |  |
+| 1011561 | other | 1 | Britain |  |
+| 1011562 | other | 1 | Trinsic |  |
+| 1011563 | other | 1 | Moonglow |  |
+| 1011564 | other | 1 | Minoc |  |
+| 1011565 | other | 1 | Yew |  |
+| 1011566 | other | 1 | Vesper |  |
+| 1011567 | other | 1 | SkaraBrae |  |
+| 1011568 | other | 1 | Magincia |  |
+| 1012000 | other | 1 | PublicMoongate |  |
+| 1012001 | other | 1 | PublicMoongate |  |
+| 1012002 | other | 1 | PublicMoongate |  |
+| 1012012 | other | 1 | PublicMoongate |  |
+| 1012013 | other | 1 | PublicMoongate |  |
+| 1012014 | other | 1 | PublicMoongate |  |
+| 1012015 | other | 1 | PublicMoongate |  |
+| 1012016 | other | 1 | PublicMoongate |  |
+| 1012017 | other | 1 | PublicMoongate |  |
+| 1012018 | other | 1 | PublicMoongate |  |
+| 1012019 | other | 1 | PublicMoongate |  |
+| 1012020 | other | 1 | PublicMoongate |  |
+| 1012021 | other | 1 | PublicMoongate |  |
+| 1012022 | other | 1 | PublicMoongate |  |
+| 1015101 | other | 1 | BaseTalisman |  |
+| 1015235 | other | 1 | PolymorphGump |  |
+| 1015236 | other | 1 | PolymorphGump |  |
+| 1015237 | other | 1 | PolymorphGump |  |
+| 1015238 | other | 1 | PolymorphGump |  |
+| 1015239 | other | 1 | PolymorphGump |  |
+| 1015240 | other | 1 | PolymorphGump |  |
+| 1015241 | other | 1 | PolymorphGump |  |
+| 1015242 | other | 1 | PolymorphGump |  |
+| 1015243 | other | 1 | PolymorphGump |  |
+| 1015244 | other | 1 | PolymorphGump |  |
+| 1015245 | other | 1 | PolymorphGump |  |
+| 1015247 | other | 1 | PolymorphGump |  |
+| 1015248 | other | 1 | PolymorphGump |  |
+| 1015249 | other | 1 | PolymorphGump |  |
+| 1015250 | other | 1 | PolymorphGump |  |
+| 1015251 | other | 1 | PolymorphGump |  |
+| 1015252 | other | 1 | PolymorphGump |  |
+| 1015253 | other | 1 | PolymorphGump |  |
+| 1015254 | other | 1 | PolymorphGump |  |
+| 1015319 | other | 1 | PlayerVendorGumps |  |
+| 1015320 | other | 1 | PlayerVendorGumps |  |
+| 1015324 | other | 1 | PlayerVendorGumps |  |
+| 1015325 | other | 1 | PlayerVendorGumps |  |
+| 1016007 | other | 1 | BOBFilterGump |  |
+| 1016105 | name | 1 | CookableFood |  |
+| 1016413 | other | 1 | Vesper |  |
+| 1016474 | name | 1 | Obelisk |  |
+| 1016492 | name | 1 | MeltedWax |  |
+| 1016511 | name | 1 | KhaldunPitTeleporter |  |
+| 1017085 | other | 1 | BaseWand |  |
+| 1017383 | other | 1 | BaseWeapon |  |
+| 1017384 | other | 1 | SlayerEntry |  |
+| 1017385 | other | 1 | SlayerEntry |  |
+| 1017386 | other | 1 | SlayerEntry |  |
+| 1017387 | other | 1 | SlayerEntry |  |
+| 1017388 | other | 1 | SlayerEntry |  |
+| 1017389 | other | 1 | SlayerEntry |  |
+| 1017390 | other | 1 | SlayerEntry |  |
+| 1017391 | other | 1 | SlayerEntry |  |
+| 1017392 | other | 1 | SlayerEntry |  |
+| 1017393 | other | 1 | SlayerEntry |  |
+| 1017394 | other | 1 | SlayerEntry |  |
+| 1017395 | other | 1 | SlayerEntry |  |
+| 1017397 | other | 1 | SlayerEntry |  |
+| 1017398 | other | 1 | SlayerEntry |  |
+| 1017399 | other | 1 | SlayerEntry |  |
+| 1017400 | other | 1 | SlayerEntry |  |
+| 1017401 | other | 1 | SlayerEntry |  |
+| 1017402 | other | 1 | SlayerEntry |  |
+| 1017403 | other | 1 | SlayerEntry |  |
+| 1017404 | other | 1 | SlayerEntry |  |
+| 1017405 | other | 1 | SlayerEntry |  |
+| 1017406 | other | 1 | SlayerEntry |  |
+| 1017407 | other | 1 | SlayerEntry |  |
+| 1017408 | other | 1 | SlayerEntry |  |
+| 1017409 | other | 1 | SlayerEntry |  |
+| 1017413 | name | 1 | GlacialStaff |  |
+| 1018015 | name | 1 | Guild |  |
+| 1018018 | name | 1 | GuildDeclarePeaceGump |  |
+| 1018019 | name | 1 | GuildDeclareWarGump |  |
+| 1018020 | name | 1 | GuildAcceptWarGump |  |
+| 1018021 | name | 1 | GuildDeclareWarGump |  |
+| 1018022 | other | 1 | GuildChangeTypeGump |  |
+| 1018024 | other | 1 | GuildNamePrompt |  |
+| 1018025 | other | 1 | GuildAbbrvPrompt |  |
+| 1018028 | other | 1 | Guild |  |
+| 1018057 | other | 1 | LeaveFactionGump |  |
+| 1018114 | other | 1 | AnimalForm |  |
+| 1018214 | other | 1 | AnimalForm |  |
+| 1018227 | other | 1 | BaseTalisman |  |
+| 1018239 | other | 1 | BaseTalisman |  |
+| 1018264 | other | 1 | AnimalForm |  |
+| 1018270 | other | 1 | NewHavenTraining |  |
+| 1018273 | other | 1 | AnimalForm |  |
+| 1018280 | other | 1 | AnimalForm |  |
+| 1018285 | other | 1 | BaseTalisman |  |
+| 1018292 | other | 1 | BaseTalisman |  |
+| 1018294 | other | 1 | AnimalForm |  |
+| 1018300 | other | 1 | MerchantTitles |  |
+| 1018340 | other | 1 | CustomHuePicker |  |
+| 1018341 | other | 1 | CustomHuePicker |  |
+| 1018342 | other | 1 | CustomHuePicker |  |
+| 1018343 | other | 1 | CustomHuePicker |  |
+| 1018344 | other | 1 | CustomHuePicker |  |
+| 1018345 | other | 1 | CustomHuePicker |  |
+| 1018346 | other | 1 | CustomHuePicker |  |
+| 1018347 | other | 1 | CustomHuePicker |  |
+| 1018348 | other | 1 | CustomHuePicker |  |
+| 1018349 | other | 1 | CustomHuePicker |  |
+| 1018350 | other | 1 | CustomHuePicker |  |
+| 1018351 | other | 1 | CustomHuePicker |  |
+| 1018352 | other | 1 | CustomHuePicker |  |
+| 1018357 | other | 1 | CustomHairstylist |  |
+| 1018358 | other | 1 | CustomHairstylist |  |
+| 1018359 | other | 1 | CustomHairstylist |  |
+| 1018360 | other | 1 | CustomHairstylist |  |
+| 1018361 | other | 1 | CustomHairstylist |  |
+| 1018362 | other | 1 | CustomHairstylist |  |
+| 1018363 | other | 1 | CustomHairstylist |  |
+| 1018364 | other | 1 | CustomHairstylist |  |
+| 1019000 | other | 1 | PublicMoongate |  |
+| 1019001 | other | 1 | PublicMoongate |  |
+| 1019036 | other | 1 | PlayerMobile |  |
+| 1019038 | other | 1 | Account |  |
+| 1019059 | other | 1 | Titles |  |
+| 1019060 | other | 1 | Titles |  |
+| 1019061 | other | 1 | Titles |  |
+| 1019062 | other | 1 | Titles |  |
+| 1019063 | other | 1 | Titles |  |
+| 1019064 | other | 1 | Titles |  |
+| 1019065 | other | 1 | Titles |  |
+| 1019066 | other | 1 | Titles |  |
+| 1020004 | item name | 1 | MagicArrowScroll |  |
+| 1020005 | item name | 1 | NightSightScroll |  |
+| 1020007 | item name | 1 | WeakenScroll |  |
+| 1020009 | item name | 1 | CunningScroll |  |
+| 1020011 | item name | 1 | HarmScroll |  |
+| 1020013 | item name | 1 | MagicUnTrapScroll |  |
+| 1020014 | item name | 1 | ProtectionScroll |  |
+| 1020015 | item name | 1 | StrengthScroll |  |
+| 1020016 | item name | 1 | BlessScroll |  |
+| 1020017 | item name | 1 | FireballScroll |  |
+| 1020018 | item name | 1 | MagicLockScroll |  |
+| 1020019 | item name | 1 | PoisonScroll |  |
+| 1020020 | item name | 1 | TelekinesisScroll |  |
+| 1020021 | item name | 1 | TeleportScroll |  |
+| 1020022 | item name | 1 | UnlockScroll |  |
+| 1020023 | item name | 1 | WallOfStoneScroll |  |
+| 1020024 | item name | 1 | ArchCureScroll |  |
+| 1020025 | item name | 1 | ArchProtectionScroll |  |
+| 1020027 | item name | 1 | FireFieldScroll |  |
+| 1020028 | item name | 1 | GreaterHealScroll |  |
+| 1020029 | item name | 1 | LightningScroll |  |
+| 1020030 | item name | 1 | ManaDrainScroll |  |
+| 1020031 | item name | 1 | RecallScroll |  |
+| 1020032 | item name | 1 | BladeSpiritsScroll |  |
+| 1020033 | item name | 1 | DispelFieldScroll |  |
+| 1020034 | item name | 1 | IncognitoScroll |  |
+| 1020035 | item name | 1 | MagicReflectScroll |  |
+| 1020036 | item name | 1 | MindBlastScroll |  |
+| 1020037 | item name | 1 | ParalyzeScroll |  |
+| 1020038 | item name | 1 | PoisonFieldScroll |  |
+| 1020039 | item name | 1 | SummonCreatureScroll |  |
+| 1020040 | item name | 1 | DispelScroll |  |
+| 1020041 | item name | 1 | EnergyBoltScroll |  |
+| 1020042 | item name | 1 | ExplosionScroll |  |
+| 1020043 | item name | 1 | InvisibilityScroll |  |
+| 1020044 | item name | 1 | MarkScroll |  |
+| 1020045 | item name | 1 | MassCurseScroll |  |
+| 1020046 | item name | 1 | ParalyzeFieldScroll |  |
+| 1020047 | item name | 1 | RevealScroll |  |
+| 1020048 | item name | 1 | ChainLightningScroll |  |
+| 1020049 | item name | 1 | EnergyFieldScroll |  |
+| 1020052 | item name | 1 | ManaVampireScroll |  |
+| 1020053 | item name | 1 | MassDispelScroll |  |
+| 1020054 | item name | 1 | MeteorSwarmScroll |  |
+| 1020055 | item name | 1 | PolymorphScroll |  |
+| 1020056 | item name | 1 | EarthquakeScroll |  |
+| 1020057 | item name | 1 | EnergyVortexScroll |  |
+| 1020058 | item name | 1 | ResurrectionScroll |  |
+| 1020059 | item name | 1 | SummonAirElementalScroll |  |
+| 1020061 | item name | 1 | SummonEarthElementalScroll |  |
+| 1020062 | item name | 1 | SummonFireElementalScroll |  |
+| 1020063 | item name | 1 | SummonWaterElementalScroll |  |
+| 1020066 | item name | 1 | PeculiarFish |  |
+| 1020076 | item name | 1 | TrulyRareFish |  |
+| 1020086 | item name | 1 | WondrousFish |  |
+| 1020087 | item name | 1 | WhiteStoneWall |  |
+| 1020101 | item name | 1 | BloodOathScroll |  |
+| 1020102 | item name | 1 | CorpseSkinScroll |  |
+| 1020103 | item name | 1 | CurseWeaponScroll |  |
+| 1020104 | item name | 1 | EvilOmenScroll |  |
+| 1020105 | item name | 1 | HorrificBeastScroll |  |
+| 1020106 | item name | 1 | LichFormScroll |  |
+| 1020107 | item name | 1 | MindRotScroll |  |
+| 1020108 | item name | 1 | PainSpikeScroll |  |
+| 1020109 | item name | 1 | PoisonStrikeScroll |  |
+| 1020110 | item name | 1 | StrangleScroll |  |
+| 1020111 | item name | 1 | SummonFamiliarScroll |  |
+| 1020112 | item name | 1 | VampiricEmbraceScroll |  |
+| 1020113 | item name | 1 | VengefulSpiritScroll |  |
+| 1020114 | item name | 1 | WitherScroll |  |
+| 1020115 | item name | 1 | WraithFormScroll |  |
+| 1020116 | item name | 1 | ExorcismScroll |  |
+| 1020122 | item name | 1 | ThickGrayStoneWall |  |
+| 1020128 | item name | 1 | Static |  |
+| 1020232 | item name | 1 | SecretStoneDoor1 |  |
+| 1020450 | item name | 1 | MetallicHuePicker |  |
+| 1020500 | item name | 1 | AmeliasToolbox |  |
+| 1020525 | item name | 1 | AcidProofRope |  |
+| 1020526 | name | 1 | DefBlacksmithy |  |
+| 1020572 | item name | 1 | SerpentFangSectBadge |  |
+| 1020573 | item name | 1 | TigerClawSectBadge |  |
+| 1020574 | item name | 1 | DragonFlameSectBadge |  |
+| 1020587 | item name | 1 | IcyHeart |  |
+| 1020600 | item name | 1 | ArcaneCircleScroll |  |
+| 1020601 | item name | 1 | GiftOfRenewalScroll |  |
+| 1020602 | item name | 1 | ImmolatingWeaponScroll |  |
+| 1020603 | item name | 1 | AttuneWeaponScroll |  |
+| 1020604 | item name | 1 | ThunderstormScroll |  |
+| 1020605 | item name | 1 | NatureFuryScroll |  |
+| 1020606 | item name | 1 | SummonFeyScroll |  |
+| 1020607 | item name | 1 | SummonFiendScroll |  |
+| 1020608 | item name | 1 | ReaperFormScroll |  |
+| 1020609 | item name | 1 | WildfireScroll |  |
+| 1020610 | item name | 1 | EssenceOfWindScroll |  |
+| 1020611 | item name | 1 | DryadAllureScroll |  |
+| 1020612 | item name | 1 | EtherealVoyageScroll |  |
+| 1020613 | item name | 1 | WordOfDeathScroll |  |
+| 1020614 | item name | 1 | GiftOfLifeScroll |  |
+| 1020615 | item name | 1 | ArcaneEmpowermentScroll |  |
+| 1020677 | item name | 1 | NetherBoltScroll |  |
+| 1020678 | item name | 1 | HealingStoneScroll |  |
+| 1020679 | item name | 1 | PurgeMagicScroll |  |
+| 1020680 | item name | 1 | EnchantScroll |  |
+| 1020681 | item name | 1 | SleepScroll |  |
+| 1020682 | item name | 1 | EagleStrikeScroll |  |
+| 1020683 | item name | 1 | AnimatedWeaponScroll |  |
+| 1020684 | item name | 1 | StoneFormScroll |  |
+| 1020685 | item name | 1 | SpellTriggerScroll |  |
+| 1020686 | item name | 1 | MassSleepScroll |  |
+| 1020687 | item name | 1 | CleansingWindsScroll |  |
+| 1020688 | item name | 1 | BombardScroll |  |
+| 1020689 | item name | 1 | SpellPlagueScroll |  |
+| 1020690 | item name | 1 | HailStormScroll |  |
+| 1020691 | item name | 1 | NetherCycloneScroll |  |
+| 1020692 | item name | 1 | RisingColossusScroll |  |
+| 1020755 | item name | 1 | GlobOfMonstreousInterredGrizzle |  |
+| 1020788 | item name | 1 | SecretDungeonDoor |  |
+| 1020804 | item name | 1 | SecretStoneDoor2 |  |
+| 1020820 | item name | 1 | SecretWoodenDoor |  |
+| 1020836 | item name | 1 | SecretLightWoodDoor |  |
+| 1020852 | item name | 1 | SecretStoneDoor3 |  |
+| 1021027 | item name | 1 | GargishClothArmsType2 |  |
+| 1021028 | item name | 1 | GargishClothArmsType1 |  |
+| 1021029 | item name | 1 | GargishClothChestType2 |  |
+| 1021030 | item name | 1 | GargishClothChestType1 |  |
+| 1021031 | item name | 1 | GargishClothKiltType2 |  |
+| 1021032 | item name | 1 | GargishClothKiltType1 |  |
+| 1021033 | item name | 1 | GargishClothLegsType2 |  |
+| 1021034 | item name | 1 | GargishClothLegsType1 |  |
+| 1021064 | item name | 1 | GruesomeStandardArtifact |  |
+| 1021150 | item name | 1 | PadsOfTheCuSidhe |  |
+| 1021173 | item name | 1 | MarblePavers |  |
+| 1021179 | item name | 1 | BlueSlateFloorCenter |  |
+| 1021180 | item name | 1 | GreySlateFloor |  |
+| 1021250 | item name | 1 | BricksFloor1 |  |
+| 1021276 | item name | 1 | GreyFlagstones |  |
+| 1021280 | item name | 1 | SandFlagstones |  |
+| 1021293 | item name | 1 | MarbleFloor |  |
+| 1021295 | item name | 1 | GreenMarbleFloor |  |
+| 1021297 | item name | 1 | GreyMarbleFloor |  |
+| 1021301 | item name | 1 | CobblestonesFloor |  |
+| 1021305 | item name | 1 | StonePaversLight |  |
+| 1021309 | item name | 1 | StonePaversMedium |  |
+| 1021313 | item name | 1 | StonePaversDark |  |
+| 1021317 | item name | 1 | SandstoneFloorN |  |
+| 1021321 | item name | 1 | SandstoneFloorW |  |
+| 1021327 | item name | 1 | DarkSandstoneFloorN |  |
+| 1021331 | item name | 1 | DarkSandstoneFloorW |  |
+| 1021335 | item name | 1 | BricksFloor2 |  |
+| 1021339 | item name | 1 | CaveFloorCenter |  |
+| 1021345 | item name | 1 | CaveFloorSouth |  |
+| 1021348 | item name | 1 | CaveFloorEast |  |
+| 1021354 | item name | 1 | CaveFloorWest |  |
+| 1021357 | item name | 1 | CaveFloorNorth |  |
+| 1021653 | item name | 1 | MetalDoor |  |
+| 1021669 | item name | 1 | BarredMetalDoor |  |
+| 1021685 | item name | 1 | RattanDoor |  |
+| 1021701 | item name | 1 | DarkWoodDoor |  |
+| 1021717 | item name | 1 | MediumWoodDoor |  |
+| 1021733 | item name | 1 | MetalDoor2 |  |
+| 1021749 | item name | 1 | LightWoodDoor |  |
+| 1021765 | item name | 1 | StrongWoodDoor |  |
+| 1021781 | item name | 1 | PortcullisNS |  |
+| 1021782 | item name | 1 | PortcullisEW |  |
+| 1022084 | item name | 1 | IronGate |  |
+| 1022105 | item name | 1 | LightWoodGate |  |
+| 1022124 | item name | 1 | IronGateShort |  |
+| 1022150 | item name | 1 | DarkWoodGate |  |
+| 1022301 | item name | 1 | DualShortAxes |  |
+| 1022302 | item name | 1 | BloodBlade |  |
+| 1022303 | item name | 1 | Boomerang |  |
+| 1022305 | item name | 1 | Cyclone |  |
+| 1022307 | item name | 1 | DiscMace |  |
+| 1022308 | item name | 1 | DualPointedSpear |  |
+| 1022309 | item name | 1 | GlassStaff |  |
+| 1022310 | item name | 1 | SerpentstoneStaff |  |
+| 1022312 | item name | 1 | GargishTalwar |  |
+| 1022314 | item name | 1 | SoulGlaive |  |
+| 1022315 | item name | 1 | DreadSword |  |
+| 1022316 | item name | 1 | GlassSword |  |
+| 1022322 | item name | 1 | TreasureChestDirt |  |
+| 1022323 | item name | 1 | DirtPatch |  |
+| 1022331 | item name | 1 | SwarmOfFlies |  |
+| 1022419 | item name | 1 | VacationWafer |  |
+| 1022422 | item name | 1 | SlabOfBacon |  |
+| 1022425 | item name | 1 | Bacon |  |
+| 1022428 | item name | 1 | CheeseSlice |  |
+| 1022429 | item name | 1 | CheeseWedge |  |
+| 1022431 | item name | 1 | Skillet |  |
+| 1022444 | item name | 1 | FrenchBread |  |
+| 1022448 | item name | 1 | Basket |  |
+| 1022449 | item name | 1 | DecoTray2 |  |
+| 1022451 | item name | 1 | FruitBasket |  |
+| 1022452 | item name | 1 | Pear |  |
+| 1022456 | name | 1 | Beverage |  |
+| 1022458 | name | 1 | DefTinkering |  |
+| 1022462 | item name | 1 | DecoBottlesOfLiquor |  |
+| 1022463 | item name | 1 | MessageInABottle |  |
+| 1022482 | item name | 1 | BackpackArtifact |  |
+| 1022484 | item name | 1 | Eggshells |  |
+| 1022489 | item name | 1 | RawBird |  |
+| 1022491 | item name | 1 | RoastPig |  |
+| 1022496 | item name | 1 | Sausage |  |
+| 1022505 | item name | 1 | Ham |  |
+| 1022513 | item name | 1 | Grapes |  |
+| 1022514 | item name | 1 | Peach |  |
+| 1022518 | item name | 1 | ParoxysmusCorrodedStein |  |
+| 1022524 | item name | 1 | DirtyKettle |  |
+| 1022525 | item name | 1 | DirtySmallPot |  |
+| 1022526 | item name | 1 | DirtyFrypan |  |
+| 1022527 | item name | 1 | DirtyRoundPot |  |
+| 1022534 | item name | 1 | DirtyPot |  |
+| 1022535 | item name | 1 | DirtySmallRoundPot |  |
+| 1022536 | item name | 1 | DirtyPan |  |
+| 1022545 | item name | 1 | RawRibs |  |
+| 1022549 | item name | 1 | ForkRight |  |
+| 1022551 | item name | 1 | KnifeRight |  |
+| 1022553 | item name | 1 | SpoonRight |  |
+| 1022555 | item name | 1 | WallSconce |  |
+| 1022565 | item name | 1 | WallTorch |  |
+| 1022581 | other | 1 | Conversations |  |
+| 1022589 | item name | 1 | HangingLantern |  |
+| 1022590 | item name | 1 | BowlFlour |  |
+| 1022598 | item name | 1 | CandleLarge |  |
+| 1022600 | item name | 1 | Candle |  |
+| 1022601 | item name | 1 | CandelabraStand |  |
+| 1022604 | item name | 1 | Drawer |  |
+| 1022608 | item name | 1 | FancyDrawer |  |
+| 1022637 | item name | 1 | FancyArmoire |  |
+| 1022639 | item name | 1 | Armoire |  |
+| 1022643 | name | 1 | DefCarpentry |  |
+| 1022647 | item name | 1 | Bedroll |  |
+| 1022717 | item name | 1 | EmptyBookcase |  |
+| 1022718 | name | 1 | DefCarpentry |  |
+| 1022849 | item name | 1 | LampPost1 |  |
+| 1022851 | item name | 1 | LampPost2 |  |
+| 1022852 | item name | 1 | LampPostArtifact |  |
+| 1022853 | item name | 1 | LampPost3 |  |
+| 1022854 | item name | 1 | CandelabraOfSouls |  |
+| 1022860 | name | 1 | DefCarpentry |  |
+| 1022861 | item name | 1 | WoodenBench |  |
+| 1022862 | item name | 1 | WoodenThrone |  |
+| 1022867 | item name | 1 | Throne |  |
+| 1022869 | item name | 1 | Nightstand |  |
+| 1022885 | item name | 1 | LargeVase |  |
+| 1022886 | item name | 1 | Vase |  |
+| 1022895 | item name | 1 | FancyWoodenChairCushion |  |
+| 1022899 | item name | 1 | WoodenChairCushion |  |
+| 1022903 | item name | 1 | WoodenChair |  |
+| 1022907 | item name | 1 | BambooChair |  |
+| 1022959 | item name | 1 | YewWoodTable |  |
+| 1022960 | item name | 1 | LargeTable |  |
+| 1022981 | other | 1 | RepairDeed |  |
+| 1022982 | other | 1 | MerchantTitles |  |
+| 1022983 | other | 1 | RepairDeed |  |
+| 1022984 | other | 1 | MerchantTitles |  |
+| 1023005 | other | 1 | RepairDeed |  |
+| 1023015 | other | 1 | RepairDeed |  |
+| 1023016 | other | 1 | MerchantTitles |  |
+| 1023022 | other | 1 | MerchantTitles |  |
+| 1023036 | item name | 1 | ControlPanel |  |
+| 1023088 | item name | 1 | RuinedFallenChairA |  |
+| 1023090 | item name | 1 | BrokenArmoireComponent |  |
+| 1023091 | item name | 1 | RuinedArmoire |  |
+| 1023103 | item name | 1 | RuinedClock |  |
+| 1023117 | item name | 1 | WoodDebris |  |
+| 1023132 | item name | 1 | WhiteDriedFlowers |  |
+| 1023134 | item name | 1 | GreenDriedFlowers |  |
+| 1023136 | item name | 1 | DriedOnions |  |
+| 1023138 | item name | 1 | DriedHerbs |  |
+| 1023164 | item name | 1 | Watermelon |  |
+| 1023165 | item name | 1 | SmallWatermelon |  |
+| 1023172 | item name | 1 | YellowGourd |  |
+| 1023174 | item name | 1 | GreenGourd |  |
+| 1023178 | item name | 1 | Pumpkin |  |
+| 1023180 | item name | 1 | SmallPumpkin |  |
+| 1023181 | item name | 1 | Onion |  |
+| 1023184 | item name | 1 | Lettuce |  |
+| 1023186 | item name | 1 | Squash |  |
+| 1023188 | item name | 1 | HoneydewMelon |  |
+| 1023192 | item name | 1 | Carrot |  |
+| 1023193 | item name | 1 | Cantaloupe |  |
+| 1023195 | item name | 1 | Cabbage |  |
+| 1023201 | item name | 1 | EarOfCorn |  |
+| 1023305 | other | 1 | PlantItem |  |
+| 1023307 | item name | 1 | Vines |  |
+| 1023386 | item name | 1 | Turnip |  |
+| 1023520 | item name | 1 | FishingPole |  |
+| 1023530 | item name | 1 | SpecialFishingNet |  |
+| 1023542 | item name | 1 | BaseMagicFish |  |
+| 1023555 | item name | 1 | Campfire |  |
+| 1023568 | item name | 1 | BlackStaff |  |
+| 1023576 | item name | 1 | Wool |  |
+| 1023578 | item name | 1 | TaintedSeeds |  |
+| 1023589 | item name | 1 | DisguiseKit |  |
+| 1023602 | item name | 1 | Chessmen2 |  |
+| 1023603 | item name | 1 | Chessmen |  |
+| 1023604 | item name | 1 | Chessmen3 |  |
+| 1023605 | item name | 1 | Cards3 |  |
+| 1023606 | item name | 1 | Cards2 |  |
+| 1023607 | item name | 1 | Cards4 |  |
+| 1023608 | item name | 1 | DecoCards5 |  |
+| 1023609 | item name | 1 | Cards |  |
+| 1023610 | item name | 1 | Checkers |  |
+| 1023611 | item name | 1 | Checkers2 |  |
+| 1023612 | item name | 1 | Backgammon |  |
+| 1023613 | item name | 1 | DarkYarn |  |
+| 1023614 | item name | 1 | LightYarn |  |
+| 1023615 | item name | 1 | LightYarnUnraveled |  |
+| 1023619 | item name | 1 | BloodyWaterArtifact |  |
+| 1023620 | item name | 1 | EmptyVial |  |
+| 1023624 | item name | 1 | BottleArtifact |  |
+| 1023626 | item name | 1 | Vanilla |  |
+| 1023627 | item name | 1 | GlassBottle |  |
+| 1023631 | item name | 1 | SnowGlobe |  |
+| 1023637 | other | 1 | Conversations |  |
+| 1023647 | item name | 1 | MediumCrate |  |
+| 1023648 | item name | 1 | TreasureMapChest |  |
+| 1023650 | name | 1 | DefCarpentry |  |
+| 1023652 | item name | 1 | EmptyJars |  |
+| 1023653 | item name | 1 | EmptyJars2 |  |
+| 1023654 | item name | 1 | EmptyJars3 |  |
+| 1023655 | item name | 1 | EmptyJars4 |  |
+| 1023658 | item name | 1 | DecoFullJars3 |  |
+| 1023659 | item name | 1 | DecoFullJars4 |  |
+| 1023660 | item name | 1 | HalfEmptyJars |  |
+| 1023661 | item name | 1 | Jars2 |  |
+| 1023662 | item name | 1 | Jars3 |  |
+| 1023663 | item name | 1 | Jars4 |  |
+| 1023701 | item name | 1 | Backpack |  |
+| 1023705 | item name | 1 | Pouch |  |
+| 1023717 | item name | 1 | GargoylesPickaxe |  |
+| 1023719 | item name | 1 | Pitchfork |  |
+| 1023720 | name | 1 | DefBlacksmithy |  |
+| 1023722 | item name | 1 | Blowpipe |  |
+| 1023742 | item name | 1 | TambourineTassel |  |
+| 1023743 | item name | 1 | WomanPortrait1 |  |
+| 1023744 | item name | 1 | LargePainting |  |
+| 1023746 | item name | 1 | ManPortrait1 |  |
+| 1023747 | item name | 1 | ManPortrait2 |  |
+| 1023750 | item name | 1 | LadyPortrait1 |  |
+| 1023751 | item name | 1 | LadyPortrait2 |  |
+| 1023754 | item name | 1 | Tapestry1N |  |
+| 1023755 | item name | 1 | InternalItem |  |
+| 1023756 | item name | 1 | Tapestry2N |  |
+| 1023757 | item name | 1 | InternalItem |  |
+| 1023758 | item name | 1 | Tapestry2W |  |
+| 1023759 | item name | 1 | InternalItem |  |
+| 1023766 | item name | 1 | ShortMusicStand |  |
+| 1023771 | item name | 1 | TallMusicStand |  |
+| 1023773 | item name | 1 | ValentinesCardSouth |  |
+| 1023774 | item name | 1 | ValentinesCardEast |  |
+| 1023778 | name | 1 | DefTinkering |  |
+| 1023779 | item name | 1 | Cleaver |  |
+| 1023780 | item name | 1 | SkinningKnife |  |
+| 1023781 | name | 1 | DefTinkering |  |
+| 1023782 | item name | 1 | Dressform |  |
+| 1023805 | item name | 1 | HouseRaffleStone |  |
+| 1023815 | item name | 1 | WomanPortrait2 |  |
+| 1023817 | other | 1 | BaseTalisman |  |
+| 1023821 | item name | 1 | Gold |  |
+| 1023827 | item name | 1 | BlankScroll |  |
+| 1023834 | name | 1 | DefInscription |  |
+| 1023835 | item name | 1 | GreenBottle |  |
+| 1023837 | item name | 1 | SmallBrownBottle |  |
+| 1023838 | item name | 1 | SamplesOfCorruptedWater |  |
+| 1023842 | item name | 1 | SmallVioletBottle |  |
+| 1023843 | item name | 1 | TinyYellowBottle |  |
+| 1023844 | item name | 1 | TinyRedBottle |  |
+| 1023847 | item name | 1 | BaseCurePotion |  |
+| 1023848 | item name | 1 | BaseAgilityPotion |  |
+| 1023849 | item name | 1 | BaseStrengthPotion |  |
+| 1023851 | item name | 1 | BaseRefreshPotion |  |
+| 1023852 | item name | 1 | BaseHealPotion |  |
+| 1023853 | item name | 1 | BaseExplosionPotion |  |
+| 1023857 | item name | 1 | WhiteChocolate |  |
+| 1023859 | item name | 1 | Ruby |  |
+| 1023861 | item name | 1 | Citrine |  |
+| 1023862 | item name | 1 | Amethyst |  |
+| 1023864 | item name | 1 | MilkChocolate |  |
+| 1023865 | item name | 1 | Sapphire |  |
+| 1023873 | item name | 1 | StarSapphire |  |
+| 1023877 | item name | 1 | Amber |  |
+| 1023878 | item name | 1 | Diamond |  |
+| 1023885 | item name | 1 | Tourmaline |  |
+| 1023892 | item name | 1 | DecoHay2 |  |
+| 1023893 | item name | 1 | DecoHay |  |
+| 1023894 | item name | 1 | SheafOfHay |  |
+| 1023896 | item name | 1 | SaddleArtifact |  |
+| 1023898 | name | 1 | DefTinkering |  |
+| 1023899 | item name | 1 | DecoHorseDung |  |
+| 1023920 | item name | 1 | Crossbow |  |
+| 1023921 | name | 1 | DefBlacksmithy |  |
+| 1023941 | item name | 1 | Easel |  |
+| 1023947 | item name | 1 | Torch |  |
+| 1023960 | item name | 1 | BatWing |  |
+| 1023961 | item name | 1 | DecoBlackmoor |  |
+| 1023962 | item name | 1 | BlackPearl |  |
+| 1023963 | item name | 1 | Bloodmoss |  |
+| 1023967 | item name | 1 | DecoBrimstone |  |
+| 1023968 | item name | 1 | DaemonBone |  |
+| 1023969 | other | 1 | Conversations |  |
+| 1023970 | item name | 1 | DecoDragonsBlood2 |  |
+| 1023971 | item name | 1 | ExecutionersCap |  |
+| 1023972 | item name | 1 | Garlic |  |
+| 1023973 | item name | 1 | Ginseng |  |
+| 1023974 | item name | 1 | MandrakeRoot |  |
+| 1023975 | item name | 1 | DecoEyeOfNewt |  |
+| 1023976 | item name | 1 | Nightshade |  |
+| 1023977 | item name | 1 | DecoObsidian |  |
+| 1023980 | item name | 1 | SulfurousAsh |  |
+| 1023981 | item name | 1 | SpidersSilk |  |
+| 1023982 | item name | 1 | NoxCrystal |  |
+| 1023984 | item name | 1 | DeadWood |  |
+| 1023985 | item name | 1 | DecoWyrmsHeart |  |
+| 1023989 | item name | 1 | BoltOfCloth |  |
+| 1023998 | name | 1 | DefTinkering |  |
+| 1023999 | item name | 1 | Scissors |  |
+| 1024000 | item name | 1 | SpoolOfThread |  |
+| 1024002 | item name | 1 | PlayingCards2 |  |
+| 1024003 | item name | 1 | PlayingCards |  |
+| 1024007 | item name | 1 | Dices |  |
+| 1024009 | item name | 1 | Dyes |  |
+| 1024010 | item name | 1 | MahjongGame |  |
+| 1024011 | item name | 1 | DyeTub |  |
+| 1024014 | item name | 1 | ClosedBarrel |  |
+| 1024017 | item name | 1 | Forge |  |
+| 1024020 | item name | 1 | ProspectorsTool |  |
+| 1024022 | item name | 1 | HorseShoes |  |
+| 1024024 | item name | 1 | ForgedMetal |  |
+| 1024027 | item name | 1 | Tongs |  |
+| 1024028 | name | 1 | DefTinkering |  |
+| 1024039 | item name | 1 | FireHorn |  |
+| 1024050 | item name | 1 | StringOfPartsOfParoxysmusVictims |  |
+| 1024051 | item name | 1 | TravestysCollectionOfShells |  |
+| 1024053 | item name | 1 | InternalItem |  |
+| 1024054 | item name | 1 | Tapestry3N |  |
+| 1024055 | item name | 1 | Tapestry3W |  |
+| 1024056 | item name | 1 | InternalItem |  |
+| 1024057 | item name | 1 | InternalItem |  |
+| 1024058 | item name | 1 | Tapestry4N |  |
+| 1024059 | item name | 1 | Tapestry4W |  |
+| 1024060 | item name | 1 | InternalItem |  |
+| 1024061 | item name | 1 | InternalItem |  |
+| 1024062 | item name | 1 | Tapestry5N |  |
+| 1024063 | item name | 1 | Tapestry5W |  |
+| 1024064 | item name | 1 | InternalItem |  |
+| 1024065 | item name | 1 | InternalItem |  |
+| 1024066 | item name | 1 | Tapestry6N |  |
+| 1024067 | item name | 1 | Tapestry6W |  |
+| 1024068 | item name | 1 | InternalItem |  |
+| 1024097 | name | 1 | DefTinkering |  |
+| 1024099 | item name | 1 | DecoSpittoon |  |
+| 1024101 | item name | 1 | EmptyJar |  |
+| 1024103 | item name | 1 | HalfEmptyJar |  |
+| 1024106 | name | 1 | ArcheryButteAddon |  |
+| 1024111 | other | 1 | SBTinker |  |
+| 1024115 | other | 1 | SBTinker |  |
+| 1024127 | item name | 1 | TaintedWool |  |
+| 1024128 | item name | 1 | SalivasFeather |  |
+| 1024129 | item name | 1 | RoseOfTrinsicPetal |  |
+| 1024130 | item name | 1 | FletcherTools |  |
+| 1024134 | item name | 1 | ChiselsNorth |  |
+| 1024135 | item name | 1 | ChiselsWest |  |
+| 1024137 | other | 1 | RunicDovetailSaw |  |
+| 1024142 | item name | 1 | Nails |  |
+| 1024155 | item name | 1 | BreadLoaf |  |
+| 1024156 | name | 1 | DefCooking |  |
+| 1024171 | other | 1 | Heartwood |  |
+| 1024172 | item name | 1 | ClockLeft |  |
+| 1024183 | name | 1 | DefTinkering |  |
+| 1024184 | item name | 1 | Sextant |  |
+| 1024203 | item name | 1 | StretchedHideArtifact |  |
+| 1024217 | item name | 1 | BaseHides |  |
+| 1024225 | item name | 1 | BaseLeather |  |
+| 1024229 | item name | 1 | Necklace |  |
+| 1024233 | item name | 1 | GoldBeadNecklace |  |
+| 1024313 | item name | 1 | EggCaseArtifact |  |
+| 1024314 | item name | 1 | CocoonArtifact |  |
+| 1024321 | name | 1 | DefTinkering |  |
+| 1024328 | item name | 1 | CoilsFang |  |
+| 1024348 | item name | 1 | StoneFaceTrap |  |
+| 1024389 | item name | 1 | MushroomTrap |  |
+| 1024396 | name | 1 | DefTinkering |  |
+| 1024484 | item name | 1 | Obelisk |  |
+| 1024550 | item name | 1 | SmallEmptyPot |  |
+| 1024551 | item name | 1 | LargeEmptyPot |  |
+| 1024552 | item name | 1 | PottedTree |  |
+| 1024553 | item name | 1 | PottedTree1 |  |
+| 1024554 | item name | 1 | PottedPlant |  |
+| 1024555 | item name | 1 | PottedPlant1 |  |
+| 1024556 | item name | 1 | PottedPlant2 |  |
+| 1024586 | item name | 1 | Sand |  |
+| 1024596 | item name | 1 | GrobusFur |  |
+| 1024632 | item name | 1 | StoneChair |  |
+| 1024635 | name | 1 | DefMasonry |  |
+| 1024644 | item name | 1 | StatueEast2 |  |
+| 1024645 | item name | 1 | StatueSouthEast |  |
+| 1024646 | item name | 1 | StatueWest |  |
+| 1024647 | item name | 1 | StatueSouth2 |  |
+| 1024648 | item name | 1 | StatuePegasus2 |  |
+| 1024652 | item name | 1 | PlagueBeastBlood |  |
+| 1024685 | item name | 1 | PlagueBeastMaidenOrgan |  |
+| 1024702 | item name | 1 | GuillotineComponent |  |
+| 1024774 | item name | 1 | DecoTarot2 |  |
+| 1024775 | item name | 1 | DecoTarot3 |  |
+| 1024776 | item name | 1 | DecoTarot4 |  |
+| 1024777 | item name | 1 | DecoTarot5 |  |
+| 1024778 | item name | 1 | DecoTarot6 |  |
+| 1024779 | item name | 1 | DecoDeckOfTarot |  |
+| 1024780 | item name | 1 | DecoDeckOfTarot2 |  |
+| 1024787 | item name | 1 | MalletAndChisel |  |
+| 1024810 | item name | 1 | BustEast |  |
+| 1024811 | item name | 1 | BustSouth |  |
+| 1024846 | item name | 1 | LavaTile |  |
+| 1024962 | item name | 1 | PlagueBeastBackupOrgan |  |
+| 1024967 | item name | 1 | DecoRocks |  |
+| 1024973 | item name | 1 | DecoRocks2 |  |
+| 1024981 | item name | 1 | DecoBridle2 |  |
+| 1025018 | item name | 1 | StatueSouth |  |
+| 1025019 | item name | 1 | StatueNorth |  |
+| 1025020 | item name | 1 | StatueEast |  |
+| 1025021 | item name | 1 | StatuePegasus |  |
+| 1025032 | item name | 1 | ManagementEntry |  |
+| 1025044 | item name | 1 | Club |  |
+| 1025048 | item name | 1 | ThinLongsword |  |
+| 1025061 | name | 1 | DefTailoring |  |
+| 1025066 | item name | 1 | LeatherTunicArtifact |  |
+| 1025069 | item name | 1 | LeatherArms |  |
+| 1025076 | name | 1 | DefTailoring |  |
+| 1025080 | item name | 1 | StuddedLeggingsArtifact |  |
+| 1025081 | item name | 1 | StuddedTunicArtifact |  |
+| 1025101 | item name | 1 | EditEntry |  |
+| 1025102 | item name | 1 | RingmailArms |  |
+| 1025103 | name | 1 | DefBlacksmithy |  |
+| 1025113 | item name | 1 | ActivateEntry |  |
+| 1025141 | item name | 1 | PlateChest |  |
+| 1025147 | item name | 1 | OrcishKinMask |  |
+| 1025154 | item name | 1 | Beeswax |  |
+| 1025167 | item name | 1 | CandleShort |  |
+| 1025171 | item name | 1 | CandleLong |  |
+| 1025182 | item name | 1 | Halberd |  |
+| 1025183 | name | 1 | DefBlacksmithy |  |
+| 1025203 | name | 1 | DefTailoring |  |
+| 1025205 | name | 1 | DefTailoring |  |
+| 1025206 | name | 1 | DefTailoring |  |
+| 1025356 | item name | 1 | MapItem |  |
+| 1025358 | item name | 1 | SOS |  |
+| 1025363 | item name | 1 | ShipModelOfTheHMSCape |  |
+| 1025364 | item name | 1 | ToyBoat |  |
+| 1025367 | item name | 1 | GhostShipAnchor |  |
+| 1025368 | item name | 1 | Rope |  |
+| 1025371 | name | 1 | DefTinkering |  |
+| 1025372 | item name | 1 | Lockpick |  |
+| 1025445 | item name | 1 | BearMask |  |
+| 1025447 | item name | 1 | DeerMask |  |
+| 1025449 | item name | 1 | HornedTribalMask |  |
+| 1025453 | name | 1 | WaterBarrel |  |
+| 1025476 | item name | 1 | InternalItem |  |
+| 1025477 | item name | 1 | DecorativeSwordNorth |  |
+| 1025478 | item name | 1 | DecorativeSwordWest |  |
+| 1025479 | item name | 1 | InternalItem |  |
+| 1025480 | item name | 1 | InternalItem |  |
+| 1025481 | item name | 1 | DecorativeDAxeNorth |  |
+| 1025482 | item name | 1 | DecorativeDAxeWest |  |
+| 1025483 | item name | 1 | InternalItem |  |
+| 1025484 | item name | 1 | DecorativeShield1 |  |
+| 1025486 | item name | 1 | DecorativeShield2 |  |
+| 1025488 | item name | 1 | DecorativeShield3 |  |
+| 1025490 | item name | 1 | DecorativeShield4 |  |
+| 1025492 | item name | 1 | DecorativeShield5 |  |
+| 1025494 | item name | 1 | DecorativeShield6 |  |
+| 1025496 | item name | 1 | DecorativeShield7 |  |
+| 1025498 | item name | 1 | DecorativeShield8 |  |
+| 1025500 | item name | 1 | DecorativeShield9 |  |
+| 1025502 | item name | 1 | DecorativeShield10 |  |
+| 1025504 | item name | 1 | DecorativeShield11 |  |
+| 1025625 | item name | 1 | WoodenBowlOfCarrots |  |
+| 1025626 | item name | 1 | WoodenBowlOfCorn |  |
+| 1025627 | item name | 1 | WoodenBowlOfLettuce |  |
+| 1025628 | item name | 1 | WoodenBowlOfPeas |  |
+| 1025630 | item name | 1 | PewterBowlOfCarrots |  |
+| 1025631 | item name | 1 | PewterBowlOfCorn |  |
+| 1025632 | item name | 1 | PewterBowlOfLettuce |  |
+| 1025634 | item name | 1 | PewterBowlOfPotatos |  |
+| 1025635 | item name | 1 | EmptyPewterTub |  |
+| 1025636 | item name | 1 | WoodenBowlOfStew |  |
+| 1025637 | item name | 1 | EmptyWoodenTub |  |
+| 1025638 | item name | 1 | WoodenBowlOfTomatoSoup |  |
+| 1025639 | item name | 1 | RawChickenLeg |  |
+| 1025641 | item name | 1 | RawLambLeg |  |
+| 1025702 | item name | 1 | DarkSource |  |
+| 1025703 | item name | 1 | LightSource |  |
+| 1025742 | item name | 1 | Whip |  |
+| 1025903 | item name | 1 | Shoes |  |
+| 1025904 | name | 1 | DefTailoring |  |
+| 1025906 | name | 1 | DefTailoring |  |
+| 1025919 | item name | 1 | Banana |  |
+| 1025921 | item name | 1 | Bananas |  |
+| 1025923 | item name | 1 | OpenCoconut |  |
+| 1025925 | item name | 1 | SplitCoconut |  |
+| 1025926 | item name | 1 | Coconut |  |
+| 1025928 | item name | 1 | Lemon |  |
+| 1025929 | item name | 1 | Lemons |  |
+| 1025930 | item name | 1 | Lime |  |
+| 1025931 | item name | 1 | Limes |  |
+| 1025981 | item name | 1 | OilCloth |  |
+| 1025990 | item name | 1 | Cloth |  |
+| 1025991 | item name | 1 | UncutCloth |  |
+| 1026008 | item name | 1 | DecoRock |  |
+| 1026010 | item name | 1 | PlagueBeastRockOrgan |  |
+| 1026095 | name | 1 | Teleporter |  |
+| 1026118 | item name | 1 | TalismanReleaseEntry |  |
+| 1026147 | item name | 1 | DecodeMapEntry |  |
+| 1026148 | item name | 1 | DigEntry |  |
+| 1026149 | item name | 1 | RemoveEntry |  |
+| 1026150 | item name | 1 | OpenMapEntry |  |
+| 1026161 | item name | 1 | HourglassAni |  |
+| 1026178 | item name | 1 | TimeoutGoal |  |
+| 1026187 | item name | 1 | SmallYellowFlask |  |
+| 1026188 | item name | 1 | SmallRedFlask |  |
+| 1026191 | item name | 1 | RedBeaker |  |
+| 1026192 | item name | 1 | BlueBeaker |  |
+| 1026193 | item name | 1 | GreenBeaker |  |
+| 1026196 | item name | 1 | LtBlueCurvedFlask |  |
+| 1026197 | item name | 1 | EmptyCurvedFlaskE |  |
+| 1026199 | item name | 1 | GreenCurvedFlask |  |
+| 1026201 | item name | 1 | VioletRibbedFlask |  |
+| 1026202 | item name | 1 | EmptyRibbedFlask |  |
+| 1026204 | item name | 1 | LargeVioletFlask |  |
+| 1026205 | item name | 1 | LargeEmptyFlask |  |
+| 1026206 | item name | 1 | AniRedRibbedFlask |  |
+| 1026212 | item name | 1 | AniSmallBlueFlask |  |
+| 1026216 | item name | 1 | SmallGreenBottle2 |  |
+| 1026225 | name | 1 | DefTinkering |  |
+| 1026226 | item name | 1 | Scales |  |
+| 1026227 | item name | 1 | CandleSkull |  |
+| 1026231 | item name | 1 | GMAddFood |  |
+| 1026233 | item name | 1 | GMForceEvaluate |  |
+| 1026234 | item name | 1 | GMOpen |  |
+| 1026236 | item name | 1 | GMFill |  |
+| 1026239 | item name | 1 | ViewEventEntry |  |
+| 1026240 | item name | 1 | CancelVacationMode |  |
+| 1026242 | item name | 1 | RemoveCreature |  |
+| 1026252 | other | 1 | DefBowFletching |  |
+| 1026256 | other | 1 | DefBowFletching |  |
+| 1026262 | item name | 1 | IronWire |  |
+| 1026263 | item name | 1 | SilverWire |  |
+| 1026264 | item name | 1 | GoldWire |  |
+| 1026265 | item name | 1 | CopperWire |  |
+| 1026276 | item name | 1 | SalvageAllEntry |  |
+| 1026277 | item name | 1 | SalvageIngotsEntry |  |
+| 1026278 | item name | 1 | SalvageClothEntry |  |
+| 1026361 | item name | 1 | DecoFlower2 |  |
+| 1026362 | item name | 1 | DecoFlower |  |
+| 1026365 | item name | 1 | DecoMandrakeRoot2 |  |
+| 1026366 | item name | 1 | DecoMandrakeRoot |  |
+| 1026368 | item name | 1 | DecoMandrake2 |  |
+| 1026369 | item name | 1 | DecoGarlic |  |
+| 1026370 | item name | 1 | DecoGarlic2 |  |
+| 1026371 | item name | 1 | DecoGarlicBulb |  |
+| 1026372 | item name | 1 | DecoGarlicBulb2 |  |
+| 1026373 | item name | 1 | DecoNightshade2 |  |
+| 1026374 | item name | 1 | DecoNightshade3 |  |
+| 1026375 | item name | 1 | DecoNightshade |  |
+| 1026377 | item name | 1 | DecoGinseng |  |
+| 1026378 | item name | 1 | DecoGinseng2 |  |
+| 1026379 | item name | 1 | DecoGinsengRoot |  |
+| 1026380 | item name | 1 | DecoGinsengRoot2 |  |
+| 1026464 | item name | 1 | PotionKeg |  |
+| 1026522 | item name | 1 | LargeForgeEast |  |
+| 1026526 | item name | 1 | InternalItem |  |
+| 1026530 | item name | 1 | InternalItem2 |  |
+| 1026546 | item name | 1 | InternalItem2 |  |
+| 1026550 | item name | 1 | InternalItem |  |
+| 1026554 | item name | 1 | LargeForgeWest |  |
+| 1026570 | item name | 1 | BrazierTall |  |
+| 1026921 | item name | 1 | BonePile |  |
+| 1026935 | item name | 1 | RibCage |  |
+| 1026951 | other | 1 | PlantItem |  |
+| 1027032 | name | 1 | DefBlacksmithy |  |
+| 1027033 | item name | 1 | WoodenKiteShield |  |
+| 1027121 | item name | 1 | Feather |  |
+| 1027145 | item name | 1 | DecoGoldIngot |  |
+| 1027146 | item name | 1 | DecoGoldIngots |  |
+| 1027148 | item name | 1 | DecoGoldIngot2 |  |
+| 1027149 | item name | 1 | DecoGoldIngots3 |  |
+| 1027150 | item name | 1 | DecoGoldIngots4 |  |
+| 1027155 | item name | 1 | DecoIronIngots5 |  |
+| 1027156 | item name | 1 | DecoIronIngots6 |  |
+| 1027157 | item name | 1 | DecoSilverIngot |  |
+| 1027158 | item name | 1 | DecoSilverIngots2 |  |
+| 1027159 | item name | 1 | DecoSilverIngots3 |  |
+| 1027160 | item name | 1 | DecoSilverIngot2 |  |
+| 1027161 | item name | 1 | DecoSilverIngots4 |  |
+| 1027172 | item name | 1 | FemalePlateChest |  |
+| 1027186 | item name | 1 | HolidayBell |  |
+| 1027199 | name | 1 | OilFlask |  |
+| 1027407 | item name | 1 | PlagueBeastGland |  |
+| 1027408 | item name | 1 | PlagueBeastMutationCore |  |
+| 1027583 | item name | 1 | Torso |  |
+| 1027584 | item name | 1 | Head |  |
+| 1027585 | item name | 1 | LeftArm |  |
+| 1027586 | item name | 1 | RightArm |  |
+| 1027587 | item name | 1 | LeftLeg |  |
+| 1027588 | item name | 1 | RightLeg |  |
+| 1027607 | item name | 1 | BarrelHoops |  |
+| 1027695 | item name | 1 | PottedCactus |  |
+| 1027696 | item name | 1 | PottedCactus1 |  |
+| 1027697 | item name | 1 | PottedCactus2 |  |
+| 1027698 | item name | 1 | PottedCactus3 |  |
+| 1027699 | item name | 1 | PottedCactus4 |  |
+| 1027700 | item name | 1 | PottedCactus5 |  |
+| 1027713 | item name | 1 | BooksFaceDownArtifact |  |
+| 1027716 | item name | 1 | BooksNorthArtifact |  |
+| 1027732 | item name | 1 | ScarecrowComponent |  |
+| 1027772 | name | 1 | AnkhOfSacrifice |  |
+| 1027774 | item name | 1 | BulletinBoard |  |
+| 1027816 | item name | 1 | SkinnedGoatArtifact |  |
+| 1027825 | item name | 1 | SkinnedDeerArtifact |  |
+| 1027829 | item name | 1 | ParoxysmusDinner |  |
+| 1027843 | item name | 1 | SmallFishingNetComponent |  |
+| 1027847 | item name | 1 | ArcaneGem |  |
+| 1027848 | item name | 1 | ClockworkAssembly |  |
+| 1027861 | item name | 1 | UnfinishedBarrel |  |
+| 1027862 | item name | 1 | EmptyToolKit |  |
+| 1027863 | item name | 1 | EmptyToolKit2 |  |
+| 1027864 | item name | 1 | TinkerTools |  |
+| 1027866 | item name | 1 | TaxidermyKit |  |
+| 1027869 | item name | 1 | WheatSheaf |  |
+| 1027936 | item name | 1 | FancyDress |  |
+| 1027940 | item name | 1 | RobeOfTheEquinox |  |
+| 1027941 | item name | 1 | SilverBeadNecklace |  |
+| 1027942 | item name | 1 | SilverBracelet |  |
+| 1027943 | item name | 1 | SilverEarrings |  |
+| 1027944 | item name | 1 | SilverNecklace |  |
+| 1027945 | item name | 1 | SilverRing |  |
+| 1027960 | item name | 1 | EvilIdolSkull |  |
+| 1027961 | item name | 1 | DecoMagicalCrystal |  |
+| 1027964 | item name | 1 | PowerCrystal |  |
+| 1027967 | item name | 1 | WindSpirit |  |
+| 1028065 | item name | 1 | Glass |  |
+| 1028173 | item name | 1 | BarredMetalDoor2 |  |
+| 1028198 | item name | 1 | Corpse |  |
+| 1028296 | item name | 1 | BoilingCauldronAddon |  |
+| 1028438 | other | 1 | AnimalForm |  |
+| 1028442 | item name | 1 | EternallyCorruptTree |  |
+| 1028448 | item name | 1 | HoveringWisp |  |
+| 1028482 | other | 1 | AnimalForm |  |
+| 1028485 | other | 1 | AnimalForm |  |
+| 1028610 | item name | 1 | LOSBlocker |  |
+| 1028612 | item name | 1 | Blocker |  |
+| 1028700 | item name | 1 | GrizzledSkullCollection |  |
+| 1028708 | item name | 1 | SkullPole |  |
+| 1028763 | item name | 1 | CrystallineFragments |  |
+| 1028782 | item name | 1 | DemonSkull |  |
+| 1028790 | item name | 1 | SmallBagBall |  |
+| 1028791 | item name | 1 | LargeBagBall |  |
+| 1028793 | name | 1 | DefInscription |  |
+| 1028825 | item name | 1 | OrdersFromMinax |  |
+| 1028827 | name | 1 | ScrollOfAbraxus |  |
+| 1028839 | other | 1 | Bladeweave |  |
+| 1028840 | other | 1 | Bladeweave |  |
+| 1028841 | other | 1 | Bladeweave |  |
+| 1028844 | other | 1 | Bladeweave |  |
+| 1028846 | other | 1 | Bladeweave |  |
+| 1028848 | other | 1 | Bladeweave |  |
+| 1028853 | other | 1 | Bladeweave |  |
+| 1028857 | other | 1 | Bladeweave |  |
+| 1028966 | item name | 1 | FlowerGarland |  |
+| 1028969 | name | 1 | DefTailoring |  |
+| 1028970 | item name | 1 | FurCape |  |
+| 1028971 | name | 1 | DefTailoring |  |
+| 1028972 | item name | 1 | FurSarong |  |
+| 1028973 | name | 1 | DefTailoring |  |
+| 1028974 | item name | 1 | GildedDress |  |
+| 1028975 | name | 1 | DefTailoring |  |
+| 1028976 | item name | 1 | FormalShirt |  |
+| 1028977 | item name | 1 | PlayerBBSouth |  |
+| 1028978 | item name | 1 | PlayerBBEast |  |
+| 1029004 | item name | 1 | WreathAddon |  |
+| 1029006 | item name | 1 | BlueSnowflake |  |
+| 1029007 | item name | 1 | WhiteSnowflake |  |
+| 1029008 | item name | 1 | RedPoinsettia |  |
+| 1029009 | item name | 1 | WhitePoinsettia |  |
+| 1029023 | item name | 1 | SerpentPillar |  |
+| 1029035 | item name | 1 | DecoRoseOfTrinsic3 |  |
+| 1029036 | item name | 1 | DecoRoseOfTrinsic |  |
+| 1029038 | item name | 1 | TapestryOfSosaria |  |
+| 1029068 | item name | 1 | SamuraiHelm |  |
+| 1029225 | item name | 1 | FanNorthArtifact |  |
+| 1029226 | item name | 1 | FanWestArtifact |  |
+| 1029227 | item name | 1 | TripleFanNorthArtifact |  |
+| 1029228 | item name | 1 | TripleFanWestArtifact |  |
+| 1029229 | item name | 1 | Painting1NorthArtifact |  |
+| 1029230 | item name | 1 | Painting1WestArtifact |  |
+| 1029231 | item name | 1 | Painting2NorthArtifact |  |
+| 1029232 | item name | 1 | Painting2WestArtifact |  |
+| 1029234 | item name | 1 | Painting4WestArtifact |  |
+| 1029237 | item name | 1 | Painting5NorthArtifact |  |
+| 1029238 | item name | 1 | Painting5WestArtifact |  |
+| 1029239 | item name | 1 | Painting6NorthArtifact |  |
+| 1029240 | item name | 1 | Painting6WestArtifact |  |
+| 1029241 | item name | 1 | Sculpture1Artifact |  |
+| 1029243 | item name | 1 | Sculpture2Artifact |  |
+| 1029245 | item name | 1 | Urn1Artifact |  |
+| 1029246 | item name | 1 | Urn2Artifact |  |
+| 1029408 | item name | 1 | TowerLanternArtifact |  |
+| 1029410 | item name | 1 | RedHangingLantern |  |
+| 1029412 | name | 1 | DefCarpentry |  |
+| 1029414 | item name | 1 | WhiteHangingLantern |  |
+| 1029416 | name | 1 | DefCarpentry |  |
+| 1029419 | item name | 1 | ShojiScreen |  |
+| 1029423 | name | 1 | DefCarpentry |  |
+| 1029424 | item name | 1 | BambooScreen |  |
+| 1029428 | name | 1 | DefCarpentry |  |
+| 1029429 | item name | 1 | Basket6Artifact |  |
+| 1029431 | item name | 1 | Basket2Artifact |  |
+| 1029432 | item name | 1 | Basket4Artifact |  |
+| 1029433 | item name | 1 | Basket3WestArtifact |  |
+| 1029434 | item name | 1 | Basket3NorthArtifact |  |
+| 1029435 | item name | 1 | Basket5NorthArtifact |  |
+| 1029436 | item name | 1 | Basket5WestArtifact |  |
+| 1029437 | item name | 1 | Basket1Artifact |  |
+| 1029438 | item name | 1 | BowlArtifact |  |
+| 1029439 | item name | 1 | BowlsVerticalArtifact |  |
+| 1029440 | item name | 1 | BowlsHorizontalArtifact |  |
+| 1029441 | item name | 1 | CupsArtifact |  |
+| 1029442 | item name | 1 | SakeArtifact |  |
+| 1029443 | item name | 1 | ZenRock2Artifact |  |
+| 1029444 | item name | 1 | ZenRock1Artifact |  |
+| 1029445 | item name | 1 | ZenRock3Artifact |  |
+| 1029446 | item name | 1 | TeapotNorthArtifact |  |
+| 1029447 | item name | 1 | TeapotWestArtifact |  |
+| 1029448 | item name | 1 | Wasabi |  |
+| 1029632 | other | 1 | AnimalForm |  |
+| 1029641 | other | 1 | MonsterStatuette |  |
+| 1029642 | other | 1 | MonsterStatuette |  |
+| 1029643 | other | 1 | MonsterStatuette |  |
+| 1029645 | other | 1 | MonsterStatuette |  |
+| 1029653 | other | 1 | BaseTalisman |  |
+| 1029668 | other | 1 | MonsterStatuette |  |
+| 1029733 | other | 1 | Spellweaving |  |
+| 1029735 | other | 1 | BaseTalisman |  |
+| 1029741 | other | 1 | BaseTalisman |  |
+| 1029747 | other | 1 | MonsterStatuette |  |
+| 1029751 | item name | 1 | GrizzledMareStatuette |  |
+| 1029755 | item name | 1 | PlagueBeastBackpack |  |
+| 1029779 | item name | 1 | MonsterousInterredGrizzleMaggots |  |
+| 1029863 | item name | 1 | MonkRobe |  |
+| 1029900 | item name | 1 | Bola |  |
+| 1029911 | item name | 1 | ZoogiFungus |  |
+| 1029912 | item name | 1 | PowderOfTranslocation |  |
+| 1029913 | other | 1 | PlantItem |  |
+| 1030100 | item name | 1 | ChainHatsuburi |  |
+| 1030101 | item name | 1 | PlateHatsuburi |  |
+| 1030102 | item name | 1 | LeatherJingasa |  |
+| 1030103 | item name | 1 | HeavyPlateJingasa |  |
+| 1030104 | item name | 1 | DecorativePlateKabuto |  |
+| 1030105 | item name | 1 | PlateMempo |  |
+| 1030106 | item name | 1 | LeatherMempo |  |
+| 1030109 | item name | 1 | PlateDo |  |
+| 1030110 | item name | 1 | LeatherHiroSode |  |
+| 1030111 | item name | 1 | StuddedHiroSode |  |
+| 1030112 | item name | 1 | PlateHiroSode |  |
+| 1030113 | item name | 1 | LightPlateJingasa |  |
+| 1030114 | item name | 1 | MaleKimono |  |
+| 1030115 | item name | 1 | FemaleKimono |  |
+| 1030116 | item name | 1 | SmallPlateJingasa |  |
+| 1030117 | item name | 1 | PlateBattleKabuto |  |
+| 1030118 | item name | 1 | LeatherSuneate |  |
+| 1030120 | item name | 1 | PlateSuneate |  |
+| 1030121 | item name | 1 | StandardPlateKabuto |  |
+| 1030122 | item name | 1 | LeatherHaidate |  |
+| 1030123 | item name | 1 | StuddedHaidate |  |
+| 1030125 | item name | 1 | PlateHaidate |  |
+| 1030126 | item name | 1 | LeatherNinjaHood |  |
+| 1030127 | item name | 1 | ClothNinjaHood |  |
+| 1030128 | item name | 1 | LeatherNinjaBelt |  |
+| 1030129 | item name | 1 | LeatherNinjaPants |  |
+| 1030130 | item name | 1 | LeatherNinjaMitts |  |
+| 1030131 | item name | 1 | LeatherNinjaJacket |  |
+| 1030132 | item name | 1 | ClothNinjaJacket |  |
+| 1030135 | item name | 1 | NinjaTabi |  |
+| 1030136 | item name | 1 | Kasa |  |
+| 1030137 | item name | 1 | Kamishimo |  |
+| 1030138 | item name | 1 | Hakama |  |
+| 1030139 | item name | 1 | TattsukeHakama |  |
+| 1030140 | item name | 1 | HakamaShita |  |
+| 1030141 | item name | 1 | StuddedMempo |  |
+| 1030144 | item name | 1 | Obi |  |
+| 1030145 | item name | 1 | JinBaori |  |
+| 1030146 | item name | 1 | NoDachi |  |
+| 1030147 | item name | 1 | Tessen |  |
+| 1030148 | item name | 1 | Wakizashi |  |
+| 1030149 | item name | 1 | Yumi |  |
+| 1030150 | item name | 1 | Tetsubo |  |
+| 1030151 | item name | 1 | Lajatang |  |
+| 1030152 | item name | 1 | Bokuto |  |
+| 1030153 | item name | 1 | Daisho |  |
+| 1030154 | item name | 1 | Fukiya |  |
+| 1030155 | item name | 1 | Tekagi |  |
+| 1030156 | item name | 1 | Shuriken |  |
+| 1030157 | item name | 1 | Kama |  |
+| 1030159 | item name | 1 | Sai |  |
+| 1030175 | name | 1 | DefBlacksmithy |  |
+| 1030176 | name | 1 | DefBlacksmithy |  |
+| 1030177 | name | 1 | DefTailoring |  |
+| 1030178 | name | 1 | DefBlacksmithy |  |
+| 1030179 | name | 1 | DefBlacksmithy |  |
+| 1030180 | name | 1 | DefBlacksmithy |  |
+| 1030181 | name | 1 | DefTailoring |  |
+| 1030184 | name | 1 | DefBlacksmithy |  |
+| 1030185 | other | 1 | DefTailoring |  |
+| 1030186 | other | 1 | DefTailoring |  |
+| 1030187 | name | 1 | DefBlacksmithy |  |
+| 1030188 | name | 1 | DefBlacksmithy |  |
+| 1030189 | name | 1 | DefTailoring |  |
+| 1030190 | name | 1 | DefTailoring |  |
+| 1030191 | name | 1 | DefBlacksmithy |  |
+| 1030192 | name | 1 | DefBlacksmithy |  |
+| 1030193 | other | 1 | DefTailoring |  |
+| 1030195 | name | 1 | DefBlacksmithy |  |
+| 1030196 | name | 1 | DefBlacksmithy |  |
+| 1030197 | other | 1 | DefTailoring |  |
+| 1030198 | other | 1 | DefTailoring |  |
+| 1030200 | name | 1 | DefBlacksmithy |  |
+| 1030201 | other | 1 | DefTailoring |  |
+| 1030202 | name | 1 | DefTailoring |  |
+| 1030203 | other | 1 | DefTailoring |  |
+| 1030204 | other | 1 | DefTailoring |  |
+| 1030205 | other | 1 | DefTailoring |  |
+| 1030206 | other | 1 | DefTailoring |  |
+| 1030207 | other | 1 | DefTailoring |  |
+| 1030209 | name | 1 | DefTailoring |  |
+| 1030210 | name | 1 | DefTailoring |  |
+| 1030211 | name | 1 | DefTailoring |  |
+| 1030212 | name | 1 | DefTailoring |  |
+| 1030213 | name | 1 | DefTailoring |  |
+| 1030214 | name | 1 | DefTailoring |  |
+| 1030215 | name | 1 | DefTailoring |  |
+| 1030216 | name | 1 | DefTailoring |  |
+| 1030219 | name | 1 | DefTailoring |  |
+| 1030220 | name | 1 | DefTailoring |  |
+| 1030221 | name | 1 | DefBlacksmithy |  |
+| 1030222 | name | 1 | DefBlacksmithy |  |
+| 1030223 | name | 1 | DefBlacksmithy |  |
+| 1030224 | name | 1 | DefBowFletching |  |
+| 1030225 | name | 1 | DefCarpentry |  |
+| 1030226 | name | 1 | DefBlacksmithy |  |
+| 1030227 | name | 1 | DefCarpentry |  |
+| 1030228 | name | 1 | DefBlacksmithy |  |
+| 1030229 | name | 1 | DefCarpentry |  |
+| 1030230 | name | 1 | DefBlacksmithy |  |
+| 1030231 | name | 1 | DefBlacksmithy |  |
+| 1030232 | name | 1 | DefBlacksmithy |  |
+| 1030234 | name | 1 | DefBlacksmithy |  |
+| 1030245 | item name | 1 | BambooFlute |  |
+| 1030247 | name | 1 | DefCarpentry |  |
+| 1030289 | item name | 1 | RecipeScroll |  |
+| 1030292 | item name | 1 | EmptyBentoBox |  |
+| 1030294 | item name | 1 | BentoBox |  |
+| 1030302 | item name | 1 | SushiRolls |  |
+| 1030303 | other | 1 | DefCooking |  |
+| 1030304 | item name | 1 | SushiPlatter |  |
+| 1030305 | other | 1 | DefCooking |  |
+| 1030306 | item name | 1 | SwordDisplay1WestArtifact |  |
+| 1030307 | item name | 1 | SwordDisplay1NorthArtifact |  |
+| 1030308 | item name | 1 | SwordDisplay2WestArtifact |  |
+| 1030309 | item name | 1 | SwordDisplay2NorthArtifact |  |
+| 1030310 | item name | 1 | DolphinLeftArtifact |  |
+| 1030311 | item name | 1 | DolphinRightArtifact |  |
+| 1030312 | item name | 1 | ManStatuetteSouthArtifact |  |
+| 1030313 | item name | 1 | ManStatuetteEastArtifact |  |
+| 1030314 | item name | 1 | FlowersArtifact |  |
+| 1030321 | item name | 1 | SwordDisplay5WestArtifact |  |
+| 1030322 | item name | 1 | SwordDisplay5NorthArtifact |  |
+| 1030323 | item name | 1 | SwordDisplay4WestArtifact |  |
+| 1030324 | item name | 1 | SwordDisplay4NorthArtifact |  |
+| 1030325 | item name | 1 | SwordDisplay3SouthArtifact |  |
+| 1030326 | item name | 1 | SwordDisplay3EastArtifact |  |
+| 1030327 | item name | 1 | RedArmoire |  |
+| 1030328 | name | 1 | DefCarpentry |  |
+| 1030329 | item name | 1 | ElegantArmoire |  |
+| 1030330 | name | 1 | DefCarpentry |  |
+| 1030331 | item name | 1 | MapleArmoire |  |
+| 1030332 | name | 1 | DefCarpentry |  |
+| 1030333 | item name | 1 | CherryArmoire |  |
+| 1030334 | name | 1 | DefCarpentry |  |
+| 1030840 | item name | 1 | BoneThroneComponent |  |
+| 1030853 | item name | 1 | UnsettlingPortraitComponent |  |
+| 1030857 | item name | 1 | CreepyPortraitComponent |  |
+| 1030865 | item name | 1 | MountedPixieGreenComponent |  |
+| 1030867 | item name | 1 | MountedPixieOrangeComponent |  |
+| 1030869 | item name | 1 | MountedPixieBlueComponent |  |
+| 1030871 | item name | 1 | MountedPixieLimeComponent |  |
+| 1030873 | item name | 1 | MountedPixieWhiteComponent |  |
+| 1030875 | item name | 1 | HaunterMirrorComponent |  |
+| 1030899 | name | 1 | SoulStone |  |
+| 1030907 | item name | 1 | SacrificialAltarAddon |  |
+| 1030944 | item name | 1 | FountainOfLife |  |
+| 1031001 | item name | 1 | DawnsMusicBox |  |
+| 1031009 | item name | 1 | DupresShield |  |
+| 1031010 | item name | 1 | QuiverOfInfinity |  |
+| 1031020 | item name | 1 | ValorGauntlets |  |
+| 1031024 | item name | 1 | SpiritualityHelm |  |
+| 1031112 | item name | 1 | WoodlandBelt |  |
+| 1031117 | item name | 1 | FemaleElvenPlateChest |  |
+| 1031118 | item name | 1 | Circlet |  |
+| 1031119 | item name | 1 | RoyalCirclet |  |
+| 1031120 | item name | 1 | GemmedCirclet |  |
+| 1031124 | item name | 1 | HideChest |  |
+| 1031125 | item name | 1 | HideGloves |  |
+| 1031126 | item name | 1 | HideGorget |  |
+| 1031127 | item name | 1 | HidePauldrons |  |
+| 1031128 | item name | 1 | HidePants |  |
+| 1031129 | item name | 1 | HideFemaleChest |  |
+| 1031525 | item name | 1 | SimpleElvenArmoire |  |
+| 1031527 | item name | 1 | FancyElvenArmoire |  |
+| 1031550 | item name | 1 | ElvenCompositeLongbow |  |
+| 1031552 | item name | 1 | ElvenSpellblade |  |
+| 1031553 | item name | 1 | AssassinSpike |  |
+| 1031554 | item name | 1 | Leafblade |  |
+| 1031560 | item name | 1 | OrnateAxe |  |
+| 1031563 | item name | 1 | MagicalShortbow |  |
+| 1031564 | name | 1 | DefBlacksmithy |  |
+| 1031565 | name | 1 | DefBlacksmithy |  |
+| 1031566 | name | 1 | DefBlacksmithy |  |
+| 1031572 | name | 1 | DefBlacksmithy |  |
+| 1031594 | item name | 1 | GiantReplicaAcorn |  |
+| 1031607 | other | 1 | Spellweaving |  |
+| 1031608 | other | 1 | Spellweaving |  |
+| 1031613 | other | 1 | EtherealVoyage |  |
+| 1031615 | other | 1 | GiftOfLife |  |
+| 1031651 | other | 1 | MonsterStatuette |  |
+| 1031657 | other | 1 | MonsterStatuette |  |
+| 1031677 | name | 1 | DefInscription |  |
+| 1031690 | other | 1 | SpellPlagueSpell |  |
+| 1031741 | item name | 1 | ElvenPodium |  |
+| 1031747 | item name | 1 | OrnateElvenChair |  |
+| 1031755 | item name | 1 | BigElvenChair |  |
+| 1031759 | item name | 1 | ArcaneBookshelfSouthAddon |  |
+| 1031761 | item name | 1 | RarewoodChest |  |
+| 1031764 | item name | 1 | DecorativeBox |  |
+| 1031765 | item name | 1 | ElvenReadingChair |  |
+| 1032119 | item name | 1 | RunedPrism |  |
+| 1032121 | item name | 1 | BaseFormTalisman |  |
+| 1032122 | item name | 1 | BloodwoodSpirit |  |
+| 1032123 | item name | 1 | TotemOfVoid |  |
+| 1032124 | item name | 1 | EnchantedSwitch |  |
+| 1032125 | item name | 1 | HollowPrism |  |
+| 1032126 | item name | 1 | JeweledFiligree |  |
+| 1032129 | item name | 1 | RunedSwitch |  |
+| 1032217 | item name | 1 | MaleElvenRobe |  |
+| 1032218 | item name | 1 | FemaleElvenRobe |  |
+| 1032227 | item name | 1 | ElvenPants |  |
+| 1032228 | item name | 1 | ElvenBoots |  |
+| 1032229 | item name | 1 | LeafChest |  |
+| 1032230 | item name | 1 | LeafGloves |  |
+| 1032231 | item name | 1 | LeafGorget |  |
+| 1032232 | item name | 1 | LeafArms |  |
+| 1032233 | item name | 1 | LeafLegs |  |
+| 1032234 | item name | 1 | LeafTonlet |  |
+| 1032235 | item name | 1 | FemaleLeafChest |  |
+| 1032440 | item name | 1 | OrnateElvenChestSouthAddon |  |
+| 1032442 | item name | 1 | OrnateElvenChestEastAddon |  |
+| 1032512 | item name | 1 | ElvenWashBasinEastAddon |  |
+| 1032514 | item name | 1 | ElvenWashBasinSouthAddon |  |
+| 1032516 | item name | 1 | ElvenDresserEastAddon |  |
+| 1032518 | item name | 1 | ElvenDresserSouthAddon |  |
+| 1032590 | other | 1 | Malas |  |
+| 1032629 | name | 1 | ArcaneFocus |  |
+| 1032630 | item name | 1 | MangledHeadOfDreadhorn |  |
+| 1032636 | item name | 1 | HornOfTheDreadhorn |  |
+| 1032645 | name | 1 | DefBlacksmithy |  |
+| 1032646 | name | 1 | DefBlacksmithy |  |
+| 1032647 | name | 1 | DefBlacksmithy |  |
+| 1032661 | item name | 1 | ElvenShirt |  |
+| 1032662 | item name | 1 | ElvenDarkShirt |  |
+| 1032688 | item name | 1 | ParasiticPlant |  |
+| 1032689 | item name | 1 | LuminescentFungi |  |
+| 1032813 | item name | 1 | SwampTile |  |
+| 1033048 | item name | 1 | WeaponEngravingTool |  |
+| 1033422 | item name | 1 | WaterTile |  |
+| 1033700 | item name | 1 | PieceWhiteChecker |  |
+| 1033701 | item name | 1 | PieceWhiteBishop |  |
+| 1033702 | item name | 1 | PieceWhiteRook |  |
+| 1033703 | item name | 1 | PieceWhiteKing |  |
+| 1033704 | item name | 1 | PieceWhiteKnight |  |
+| 1033705 | item name | 1 | PieceWhitePawn |  |
+| 1033706 | item name | 1 | PieceWhiteQueen |  |
+| 1033707 | item name | 1 | PieceBlackChecker |  |
+| 1033708 | item name | 1 | PieceBlackBishop |  |
+| 1033709 | item name | 1 | PieceBlackRook |  |
+| 1033710 | item name | 1 | PieceBlackKing |  |
+| 1033711 | item name | 1 | PieceBlackKnight |  |
+| 1033712 | item name | 1 | PieceBlackPawn |  |
+| 1033713 | item name | 1 | PieceBlackQueen |  |
+| 1033946 | item name | 1 | HeritageToken |  |
+| 1034732 | item name | 1 | InternalItem |  |
+| 1035101 | item name | 1 | MakotoCourtesanFish |  |
+| 1035102 | item name | 1 | MinocBlueFish |  |
+| 1035103 | item name | 1 | BritainCrownFish |  |
+| 1035104 | item name | 1 | RedDartFish |  |
+| 1035105 | item name | 1 | SmallMouthSuckerFin |  |
+| 1035106 | item name | 1 | FandancerFish |  |
+| 1035107 | item name | 1 | GoldenBroadtail |  |
+| 1035108 | item name | 1 | AlbinoCourtesanFish |  |
+| 1035109 | item name | 1 | SpinedScratcherFish |  |
+| 1035110 | item name | 1 | NujelmHoneyFish |  |
+| 1035111 | item name | 1 | YellowFinBluebelly |  |
+| 1035112 | item name | 1 | VesperReefTiger |  |
+| 1035113 | item name | 1 | SpottedBuccaneer |  |
+| 1035116 | item name | 1 | FishBones |  |
+| 1035118 | item name | 1 | Jellyfish |  |
+| 1035119 | item name | 1 | IslandStatue |  |
+| 1035120 | item name | 1 | SeaHorseFish |  |
+| 1035121 | item name | 1 | BrineShrimp |  |
+| 1035124 | item name | 1 | Shrimp |  |
+| 1035125 | item name | 1 | FullMoonFish |  |
+| 1035750 | item name | 1 | SuitOfSilverArmorComponent |  |
+| 1035758 | item name | 1 | LargeFishingNetComponent |  |
+| 1035768 | item name | 1 | WallTorchComponent |  |
+| 1035786 | item name | 1 | SuitOfGoldArmorComponent |  |
+| 1038005 | other | 1 | BaseArmor |  |
+| 1038010 | other | 1 | BaseWeapon |  |
+| 1038015 | other | 1 | BaseWeapon |  |
+| 1038023 | other | 1 | Election |  |
+| 1038024 | other | 1 | Election |  |
+| 1038025 | other | 1 | Election |  |
+| 1038027 | other | 1 | Election |  |
+| 1038029 | other | 1 | Election |  |
+| 1038030 | other | 1 | Election |  |
+| 1038045 | other | 1 | Anatomy |  |
+| 1038166 | other | 1 | EvalInt |  |
+| 1038169 | other | 1 | EvalInt |  |
+| 1038202 | other | 1 | EvalInt |  |
+| 1038303 | other | 1 | Anatomy |  |
+| 1040001 | name | 1 | TribalBerry |  |
+| 1040024 | other | 1 | PlayerMobile |  |
+| 1041006 | name | 1 | BallotBox |  |
+| 1041007 | name | 1 | Banner |  |
+| 1041030 | name | 1 | ChampionSpawn |  |
+| 1041034 | other | 1 | Britain |  |
+| 1041035 | other | 1 | Trinsic |  |
+| 1041036 | other | 1 | Minoc |  |
+| 1041037 | other | 1 | Moonglow |  |
+| 1041038 | other | 1 | Yew |  |
+| 1041039 | other | 1 | Vesper |  |
+| 1041040 | other | 1 | SkaraBrae |  |
+| 1041041 | other | 1 | Magincia |  |
+| 1041042 | name | 1 | StrongholdMonolith |  |
+| 1041043 | other | 1 | Minax |  |
+| 1041044 | other | 1 | CouncilOfMages |  |
+| 1041045 | other | 1 | TrueBritannians |  |
+| 1041046 | other | 1 | Shadowlords |  |
+| 1041047 | name | 1 | FactionSawTrap |  |
+| 1041050 | name | 1 | FlamingHead |  |
+| 1041054 | name | 1 | GuildTeleporter |  |
+| 1041061 | name | 1 | HairRestylingDeed |  |
+| 1041064 | name | 1 | TrashBarrel |  |
+| 1041073 | name | 1 | MagicFish |  |
+| 1041074 | name | 1 | MagicFish |  |
+| 1041075 | name | 1 | MagicFish |  |
+| 1041076 | name | 1 | MagicFish |  |
+| 1041078 | name | 1 | DisguiseKit |  |
+| 1041079 | name | 1 | SpecialFishingNet |  |
+| 1041080 | name | 1 | MessageInABottle |  |
+| 1041081 | other | 1 | SOS |  |
+| 1041087 | name | 1 | SpecialBeardDye |  |
+| 1041088 | name | 1 | MelisandesHairDye |  |
+| 1041090 | other | 1 | TaxidermyKit |  |
+| 1041091 | other | 1 | TaxidermyKit |  |
+| 1041092 | other | 1 | TaxidermyKit |  |
+| 1041093 | other | 1 | TaxidermyKit |  |
+| 1041094 | other | 1 | TaxidermyKit |  |
+| 1041095 | other | 1 | TaxidermyKit |  |
+| 1041096 | other | 1 | TaxidermyKit |  |
+| 1041104 | other | 1 | TaxidermyKit |  |
+| 1041105 | other | 1 | TaxidermyKit |  |
+| 1041106 | other | 1 | TaxidermyKit |  |
+| 1041107 | other | 1 | TaxidermyKit |  |
+| 1041108 | other | 1 | TaxidermyKit |  |
+| 1041109 | other | 1 | TaxidermyKit |  |
+| 1041110 | other | 1 | TaxidermyKit |  |
+| 1041111 | name | 1 | ChylothStaff |  |
+| 1041112 | name | 1 | BigFish |  |
+| 1041113 | name | 1 | HolidayTimepiece |  |
+| 1041114 | name | 1 | HolidayPottedPlant |  |
+| 1041116 | name | 1 | HolidayTreeDeed |  |
+| 1041118 | name | 1 | HolidayTree |  |
+| 1041177 | other | 1 | PresetMap |  |
+| 1041178 | other | 1 | PresetMap |  |
+| 1041179 | other | 1 | PresetMap |  |
+| 1041180 | other | 1 | PresetMap |  |
+| 1041181 | other | 1 | PresetMap |  |
+| 1041182 | other | 1 | PresetMap |  |
+| 1041183 | other | 1 | PresetMap |  |
+| 1041184 | other | 1 | PresetMap |  |
+| 1041185 | other | 1 | PresetMap |  |
+| 1041186 | other | 1 | PresetMap |  |
+| 1041187 | other | 1 | PresetMap |  |
+| 1041188 | other | 1 | PresetMap |  |
+| 1041189 | other | 1 | PresetMap |  |
+| 1041190 | other | 1 | PresetMap |  |
+| 1041191 | other | 1 | PresetMap |  |
+| 1041192 | other | 1 | PresetMap |  |
+| 1041193 | other | 1 | PresetMap |  |
+| 1041194 | other | 1 | PresetMap |  |
+| 1041195 | other | 1 | PresetMap |  |
+| 1041196 | other | 1 | PresetMap |  |
+| 1041197 | other | 1 | PresetMap |  |
+| 1041198 | other | 1 | PresetMap |  |
+| 1041199 | other | 1 | PresetMap |  |
+| 1041200 | other | 1 | PresetMap |  |
+| 1041201 | other | 1 | PresetMap |  |
+| 1041202 | other | 1 | PresetMap |  |
+| 1041203 | other | 1 | PresetMap |  |
+| 1041204 | other | 1 | PresetMap |  |
+| 1041211 | name | 1 | Deeds |  |
+| 1041212 | name | 1 | Deeds |  |
+| 1041213 | name | 1 | Deeds |  |
+| 1041214 | name | 1 | Deeds |  |
+| 1041215 | name | 1 | Deeds |  |
+| 1041216 | name | 1 | Deeds |  |
+| 1041219 | name | 1 | Deeds |  |
+| 1041220 | name | 1 | Deeds |  |
+| 1041221 | name | 1 | Deeds |  |
+| 1041222 | name | 1 | Deeds |  |
+| 1041223 | name | 1 | Deeds |  |
+| 1041224 | name | 1 | Deeds |  |
+| 1041231 | name | 1 | Deeds |  |
+| 1041233 | name | 1 | Guildstone |  |
+| 1041236 | name | 1 | Deeds |  |
+| 1041237 | name | 1 | Deeds |  |
+| 1041238 | name | 1 | Deeds |  |
+| 1041239 | name | 1 | Deeds |  |
+| 1041240 | name | 1 | Deeds |  |
+| 1041241 | name | 1 | Deeds |  |
+| 1041242 | name | 1 | Deeds |  |
+| 1041246 | name | 1 | FurnitureDyeTub |  |
+| 1041249 | other | 1 | MonsterStatuette |  |
+| 1041250 | other | 1 | MonsterStatuette |  |
+| 1041251 | other | 1 | MonsterStatuette |  |
+| 1041252 | other | 1 | MonsterStatuette |  |
+| 1041253 | other | 1 | MonsterStatuette |  |
+| 1041254 | other | 1 | MonsterStatuette |  |
+| 1041255 | other | 1 | MonsterStatuette |  |
+| 1041256 | other | 1 | MonsterStatuette |  |
+| 1041257 | other | 1 | MonsterStatuette |  |
+| 1041258 | other | 1 | MonsterStatuette |  |
+| 1041259 | other | 1 | MonsterStatuette |  |
+| 1041260 | other | 1 | MonsterStatuette |  |
+| 1041261 | other | 1 | MonsterStatuette |  |
+| 1041262 | other | 1 | MonsterStatuette |  |
+| 1041263 | other | 1 | MonsterStatuette |  |
+| 1041264 | other | 1 | MonsterStatuette |  |
+| 1041265 | other | 1 | MonsterStatuette |  |
+| 1041266 | name | 1 | FlamingHead |  |
+| 1041281 | name | 1 | GargoylesPickaxe |  |
+| 1041284 | name | 1 | LeatherDyeTub |  |
+| 1041285 | name | 1 | SpecialDyeTub |  |
+| 1041286 | other | 1 | RewardSystem |  |
+| 1041287 | other | 1 | RewardSystem |  |
+| 1041288 | other | 1 | RewardSystem |  |
+| 1041289 | other | 1 | RewardSystem |  |
+| 1041290 | other | 1 | RewardSystem |  |
+| 1041291 | other | 1 | RewardSystem |  |
+| 1041292 | other | 1 | RewardSystem |  |
+| 1041293 | other | 1 | RewardSystem |  |
+| 1041294 | other | 1 | RewardSystem |  |
+| 1041295 | other | 1 | RewardSystem |  |
+| 1041296 | other | 1 | RewardSystem |  |
+| 1041297 | other | 1 | RewardSystem |  |
+| 1041298 | name | 1 | Ethereals |  |
+| 1041299 | name | 1 | Ethereals |  |
+| 1041300 | name | 1 | Ethereals |  |
+| 1041314 | name | 1 | BasePotion |  |
+| 1041371 | name | 1 | DaemonArms |  |
+| 1041372 | name | 1 | DaemonChest |  |
+| 1041373 | name | 1 | DaemonGloves |  |
+| 1041374 | name | 1 | DaemonHelm |  |
+| 1041375 | name | 1 | DaemonLegs |  |
+| 1041381 | other | 1 | Minax |  |
+| 1041382 | other | 1 | CouncilOfMages |  |
+| 1041383 | other | 1 | TrueBritannians |  |
+| 1041384 | other | 1 | Shadowlords |  |
+| 1041386 | other | 1 | Britain |  |
+| 1041387 | other | 1 | Trinsic |  |
+| 1041388 | other | 1 | Minoc |  |
+| 1041389 | other | 1 | Moonglow |  |
+| 1041390 | other | 1 | Yew |  |
+| 1041391 | other | 1 | Vesper |  |
+| 1041392 | other | 1 | SkaraBrae |  |
+| 1041393 | other | 1 | Magincia |  |
+| 1041395 | other | 1 | Britain |  |
+| 1041396 | other | 1 | Trinsic |  |
+| 1041397 | other | 1 | Minoc |  |
+| 1041398 | other | 1 | Moonglow |  |
+| 1041399 | other | 1 | Yew |  |
+| 1041400 | other | 1 | Vesper |  |
+| 1041401 | other | 1 | SkaraBrae |  |
+| 1041402 | other | 1 | Magincia |  |
+| 1041403 | name | 1 | TownMonolith |  |
+| 1041404 | other | 1 | Britain |  |
+| 1041405 | other | 1 | Trinsic |  |
+| 1041406 | other | 1 | Minoc |  |
+| 1041407 | other | 1 | Moonglow |  |
+| 1041408 | other | 1 | Yew |  |
+| 1041409 | other | 1 | Vesper |  |
+| 1041410 | other | 1 | SkaraBrae |  |
+| 1041411 | other | 1 | Magincia |  |
+| 1041413 | other | 1 | Britain |  |
+| 1041414 | other | 1 | Trinsic |  |
+| 1041415 | other | 1 | Minoc |  |
+| 1041416 | other | 1 | Moonglow |  |
+| 1041417 | other | 1 | Yew |  |
+| 1041418 | other | 1 | Vesper |  |
+| 1041419 | other | 1 | SkaraBrae |  |
+| 1041420 | other | 1 | Magincia |  |
+| 1041421 | name | 1 | WristWatch |  |
+| 1041424 | name | 1 | FireworksWand |  |
+| 1041426 | name | 1 | PKHolidayStuff |  |
+| 1041428 | name | 1 | PKHolidayStuff |  |
+| 1041429 | name | 1 | Guildstone |  |
+| 1041441 | other | 1 | HolidayBell |  |
+| 1041454 | name | 1 | SnowGlobes |  |
+| 1041490 | name | 1 | Moonstone |  |
+| 1041493 | name | 1 | RangerArms |  |
+| 1041494 | name | 1 | RangerGloves |  |
+| 1041495 | name | 1 | RangerGorget |  |
+| 1041496 | name | 1 | RangerLegs |  |
+| 1041497 | name | 1 | RangerChest |  |
+| 1041507 | name | 1 | TreasureMap |  |
+| 1041508 | name | 1 | FactionTrapRemovalKit |  |
+| 1041525 | other | 1 | HelpGump |  |
+| 1041601 | name | 1 | TransferItem |  |
+| 1041619 | other | 1 | PotionKeg |  |
+| 1041620 | other | 1 | PotionKeg |  |
+| 1041641 | other | 1 | PotionKeg |  |
+| 1042083 | other | 1 | DyeTub |  |
+| 1042162 | other | 1 | MerchantTitles |  |
+| 1042201 | other | 1 | FactionHorseVendor |  |
+| 1042252 | other | 1 | Minax |  |
+| 1042253 | other | 1 | CouncilOfMages |  |
+| 1042254 | other | 1 | TrueBritannians |  |
+| 1042255 | other | 1 | Shadowlords |  |
+| 1042347 | other | 1 | AOS |  |
+| 1042404 | other | 1 | DefInscription |  |
+| 1042416 | other | 1 | LeatherDyeTub |  |
+| 1042418 | other | 1 | LeatherDyeTub |  |
+| 1042613 | name | 1 | DefTinkering |  |
+| 1042666 | other | 1 | Anatomy |  |
+| 1042673 | other | 1 | Banker |  |
+| 1042679 | other | 1 | BountyBoard |  |
+| 1042684 | other | 1 | Ingots |  |
+| 1042692 | other | 1 | Ingots |  |
+| 1042712 | other | 1 | DetectHidden |  |
+| 1042722 | other | 1 | EscortObjective |  |
+| 1042733 | name | 1 | PlayerMobile |  |
+| 1042734 | other | 1 | PlayerMobile |  |
+| 1042735 | other | 1 | PlayerMobile |  |
+| 1042767 | other | 1 | BaseEscortable |  |
+| 1042768 | other | 1 | BaseEscortable |  |
+| 1042770 | other | 1 | BaseEscortable |  |
+| 1042771 | other | 1 | BaseEscortable |  |
+| 1042773 | other | 1 | BaseEscortable |  |
+| 1042774 | other | 1 | BaseEscortable |  |
+| 1042776 | other | 1 | BaseEscortable |  |
+| 1042777 | other | 1 | BaseEscortable |  |
+| 1042778 | other | 1 | BaseEscortable |  |
+| 1042779 | other | 1 | BaseEscortable |  |
+| 1042780 | other | 1 | BaseEscortable |  |
+| 1042782 | other | 1 | BaseEscortable |  |
+| 1042783 | other | 1 | BaseEscortable |  |
+| 1042785 | other | 1 | BaseEscortable |  |
+| 1042786 | other | 1 | BaseEscortable |  |
+| 1042788 | other | 1 | BaseEscortable |  |
+| 1042789 | other | 1 | BaseEscortable |  |
+| 1042791 | other | 1 | BaseEscortable |  |
+| 1042792 | other | 1 | BaseEscortable |  |
+| 1042794 | other | 1 | BaseEscortable |  |
+| 1042795 | other | 1 | BaseEscortable |  |
+| 1042797 | other | 1 | BaseEscortable |  |
+| 1042798 | other | 1 | BaseEscortable |  |
+| 1042800 | other | 1 | BaseEscortable |  |
+| 1042801 | other | 1 | BaseEscortable |  |
+| 1042803 | other | 1 | BaseEscortable |  |
+| 1042804 | other | 1 | BaseEscortable |  |
+| 1042811 | other | 1 | BaseEscortable |  |
+| 1042812 | other | 1 | BaseEscortable |  |
+| 1042813 | other | 1 | BaseEscortable |  |
+| 1042815 | other | 1 | BaseEscortable |  |
+| 1042816 | other | 1 | BaseEscortable |  |
+| 1042817 | other | 1 | BaseEscortable |  |
+| 1042818 | other | 1 | BaseEscortable |  |
+| 1042819 | other | 1 | BaseEscortable |  |
+| 1042820 | other | 1 | BaseEscortable |  |
+| 1042821 | other | 1 | BaseEscortable |  |
+| 1042822 | other | 1 | BaseEscortable |  |
+| 1042824 | other | 1 | BaseEscortable |  |
+| 1042825 | other | 1 | BaseEscortable |  |
+| 1042826 | other | 1 | BaseEscortable |  |
+| 1042827 | other | 1 | BaseEscortable |  |
+| 1042828 | other | 1 | BaseEscortable |  |
+| 1042829 | other | 1 | BaseEscortable |  |
+| 1042830 | other | 1 | BaseEscortable |  |
+| 1042831 | other | 1 | BaseEscortable |  |
+| 1042832 | other | 1 | BaseEscortable |  |
+| 1042833 | other | 1 | BaseEscortable |  |
+| 1042834 | other | 1 | BaseEscortable |  |
+| 1042835 | other | 1 | BaseEscortable |  |
+| 1042836 | other | 1 | BaseEscortable |  |
+| 1042845 | other | 1 | Ore |  |
+| 1042853 | other | 1 | Ore |  |
+| 1042874 | other | 1 | BaseBoat |  |
+| 1042875 | other | 1 | BaseBoat |  |
+| 1042876 | other | 1 | BaseBoat |  |
+| 1042883 | other | 1 | BaseBoat |  |
+| 1042950 | other | 1 | Clocks |  |
+| 1042951 | other | 1 | Clocks |  |
+| 1042952 | other | 1 | Clocks |  |
+| 1042953 | other | 1 | Clocks |  |
+| 1042954 | other | 1 | Clocks |  |
+| 1042955 | other | 1 | Clocks |  |
+| 1042956 | other | 1 | Clocks |  |
+| 1042957 | other | 1 | Clocks |  |
+| 1042972 | other | 1 | Beverage |  |
+| 1042973 | other | 1 | Beverage |  |
+| 1042974 | other | 1 | Beverage |  |
+| 1042975 | other | 1 | Beverage |  |
+| 1042976 | name | 1 | Beverage |  |
+| 1042982 | name | 1 | Beverage |  |
+| 1042994 | name | 1 | Beverage |  |
+| 1043000 | name | 1 | Beverage |  |
+| 1043010 | other | 1 | BaseBoat |  |
+| 1043011 | other | 1 | BaseBoat |  |
+| 1043012 | other | 1 | BaseBoat |  |
+| 1043013 | other | 1 | BaseBoat |  |
+| 1043014 | other | 1 | BaseBoat |  |
+| 1043015 | other | 1 | BaseBoat |  |
+| 1043059 | name | 1 | OnSpeech |  |
+| 1043107 | other | 1 | OnSpeech |  |
+| 1043149 | other | 1 | MilitiaCanoneer |  |
+| 1043301 | other | 1 | PlayerVendor |  |
+| 1044017 | other | 1 | CraftGump |  |
+| 1044059 | other | 1 | CraftGumpItem |  |
+| 1044060 | other | 1 | AOS |  |
+| 1044063 | other | 1 | BaseWand |  |
+| 1044067 | other | 1 | BOBFilterGump |  |
+| 1044094 | other | 1 | BOBFilterGump |  |
+| 1044111 | other | 1 | EnemyOfOne |  |
+| 1044152 | other | 1 | CraftGumpItem |  |
+| 1044158 | name | 1 | DefTinkering |  |
+| 1044159 | name | 1 | DefTinkering |  |
+| 1044160 | name | 1 | DefTinkering |  |
+| 1044161 | name | 1 | DefTinkering |  |
+| 1044162 | name | 1 | DefTinkering |  |
+| 1044163 | name | 1 | DefTinkering |  |
+| 1044164 | name | 1 | DefTinkering |  |
+| 1044166 | name | 1 | DefTinkering |  |
+| 1044169 | name | 1 | DefTinkering |  |
+| 1044172 | other | 1 | DefTinkering |  |
+| 1044175 | name | 1 | DefTinkering |  |
+| 1044185 | other | 1 | DefTinkering |  |
+| 1044194 | other | 1 | DefTinkering |  |
+| 1044212 | other | 1 | DefTinkering |  |
+| 1044234 | other | 1 | DefTinkering |  |
+| 1044236 | other | 1 | DefBlacksmithy |  |
+| 1044237 | other | 1 | DefBlacksmithy |  |
+| 1044241 | other | 1 | Necklace |  |
+| 1044250 | other | 1 | DefTinkering |  |
+| 1044252 | other | 1 | DefTinkering |  |
+| 1044255 | name | 1 | DefTinkering |  |
+| 1044256 | name | 1 | DefTinkering |  |
+| 1044257 | name | 1 | DefTinkering |  |
+| 1044266 | other | 1 | Resmelt |  |
+| 1044269 | other | 1 | Resmelt |  |
+| 1044270 | other | 1 | Resmelt |  |
+| 1044282 | other | 1 | Repair |  |
+| 1044288 | name | 1 | DefCarpentry |  |
+| 1044289 | other | 1 | DefCarpentry |  |
+| 1044300 | name | 1 | DefCarpentry |  |
+| 1044301 | name | 1 | DefCarpentry |  |
+| 1044302 | name | 1 | DefCarpentry |  |
+| 1044303 | name | 1 | DefCarpentry |  |
+| 1044304 | name | 1 | DefCarpentry |  |
+| 1044305 | name | 1 | DefCarpentry |  |
+| 1044306 | name | 1 | DefCarpentry |  |
+| 1044307 | name | 1 | DefCarpentry |  |
+| 1044308 | name | 1 | DefCarpentry |  |
+| 1044310 | name | 1 | DefCarpentry |  |
+| 1044311 | name | 1 | DefCarpentry |  |
+| 1044312 | name | 1 | DefCarpentry |  |
+| 1044313 | name | 1 | DefCarpentry |  |
+| 1044315 | name | 1 | DefCarpentry |  |
+| 1044317 | name | 1 | DefCarpentry |  |
+| 1044320 | name | 1 | DefCarpentry |  |
+| 1044339 | name | 1 | DefCarpentry |  |
+| 1044368 | other | 1 | DefAlchemy |  |
+| 1044369 | other | 1 | DefInscription |  |
+| 1044379 | other | 1 | CraftGumpItem |  |
+| 1044381 | other | 1 | DefInscription |  |
+| 1044395 | other | 1 | DefCarpentry |  |
+| 1044445 | other | 1 | DefInscription |  |
+| 1044446 | other | 1 | DefInscription |  |
+| 1044465 | name | 1 | DefCarpentry |  |
+| 1044466 | name | 1 | DefCarpentry |  |
+| 1044470 | name | 1 | DefCooking |  |
+| 1044471 | name | 1 | DefCooking |  |
+| 1044473 | name | 1 | DefCooking |  |
+| 1044474 | name | 1 | DefCooking |  |
+| 1044478 | name | 1 | DefCooking |  |
+| 1044479 | other | 1 | DefCooking |  |
+| 1044480 | other | 1 | DefCooking |  |
+| 1044481 | other | 1 | DefCooking |  |
+| 1044482 | other | 1 | DefCooking |  |
+| 1044483 | other | 1 | DefCooking |  |
+| 1044484 | other | 1 | DefCooking |  |
+| 1044485 | name | 1 | DefCooking |  |
+| 1044486 | other | 1 | DefCooking |  |
+| 1044487 | other | 1 | CraftItem |  |
+| 1044489 | name | 1 | DefCooking |  |
+| 1044490 | name | 1 | DefCooking |  |
+| 1044491 | other | 1 | CraftItem |  |
+| 1044493 | other | 1 | CraftItem |  |
+| 1044505 | name | 1 | DefMasonry |  |
+| 1044506 | name | 1 | DefMasonry |  |
+| 1044507 | name | 1 | DefMasonry |  |
+| 1044510 | name | 1 | DefMasonry |  |
+| 1044515 | other | 1 | SBStoneCrafter |  |
+| 1044518 | name | 1 | DefCooking |  |
+| 1044519 | name | 1 | DefCooking |  |
+| 1044520 | other | 1 | DefCooking |  |
+| 1044521 | other | 1 | DefCooking |  |
+| 1044522 | name | 1 | DefCooking |  |
+| 1044523 | other | 1 | DefCooking |  |
+| 1044524 | name | 1 | DefCooking |  |
+| 1044526 | other | 1 | DefMasonry |  |
+| 1044532 | other | 1 | DefAlchemy |  |
+| 1044538 | name | 1 | DefAlchemy |  |
+| 1044539 | other | 1 | DefAlchemy |  |
+| 1044540 | name | 1 | DefAlchemy |  |
+| 1044541 | other | 1 | DefAlchemy |  |
+| 1044542 | other | 1 | DefAlchemy |  |
+| 1044543 | name | 1 | DefAlchemy |  |
+| 1044544 | name | 1 | DefAlchemy |  |
+| 1044545 | name | 1 | DefAlchemy |  |
+| 1044546 | other | 1 | DefAlchemy |  |
+| 1044547 | other | 1 | DefAlchemy |  |
+| 1044548 | other | 1 | DefAlchemy |  |
+| 1044549 | name | 1 | DefAlchemy |  |
+| 1044550 | other | 1 | DefAlchemy |  |
+| 1044551 | other | 1 | DefAlchemy |  |
+| 1044552 | name | 1 | DefAlchemy |  |
+| 1044553 | name | 1 | DefAlchemy |  |
+| 1044554 | name | 1 | DefAlchemy |  |
+| 1044555 | other | 1 | DefAlchemy |  |
+| 1044556 | other | 1 | DefAlchemy |  |
+| 1044557 | other | 1 | DefAlchemy |  |
+| 1044559 | other | 1 | RunicFletcherTool |  |
+| 1044570 | other | 1 | DefTinkering |  |
+| 1044573 | other | 1 | DefTinkering |  |
+| 1044593 | name | 1 | DefTinkering |  |
+| 1044597 | other | 1 | DefTinkering |  |
+| 1044600 | other | 1 | DefTinkering |  |
+| 1044602 | name | 1 | FactionGasTrap |  |
+| 1044603 | name | 1 | FactionExplosionTrap |  |
+| 1044604 | name | 1 | FactionSawTrap |  |
+| 1044605 | name | 1 | FactionSpikeTrap |  |
+| 1044607 | name | 1 | Granite |  |
+| 1044610 | name | 1 | DefGlassblowing |  |
+| 1044611 | name | 1 | DefGlassblowing |  |
+| 1044612 | name | 1 | DefGlassblowing |  |
+| 1044613 | name | 1 | DefGlassblowing |  |
+| 1044614 | name | 1 | DefGlassblowing |  |
+| 1044615 | name | 1 | DefGlassblowing |  |
+| 1044616 | name | 1 | DefGlassblowing |  |
+| 1044617 | name | 1 | DefGlassblowing |  |
+| 1044618 | name | 1 | DefGlassblowing |  |
+| 1044623 | name | 1 | DefGlassblowing |  |
+| 1044624 | name | 1 | DefGlassblowing |  |
+| 1044626 | name | 1 | Sand |  |
+| 1044628 | other | 1 | DefGlassblowing |  |
+| 1044630 | other | 1 | Mining |  |
+| 1044631 | other | 1 | Mining |  |
+| 1044632 | other | 1 | Mining |  |
+| 1044633 | other | 1 | DefMasonry |  |
+| 1044634 | other | 1 | DefGlassblowing |  |
+| 1045122 | name | 1 | GlovesOfMining |  |
+| 1045123 | name | 1 | GlovesOfMining |  |
+| 1045124 | name | 1 | GlovesOfMining |  |
+| 1045125 | name | 1 | SturdyShovel |  |
+| 1045126 | name | 1 | SturdyPickaxe |  |
+| 1045127 | name | 1 | AncientSmithyHammer |  |
+| 1045128 | other | 1 | RunicHammer |  |
+| 1045155 | other | 1 | LargeBODGump |  |
+| 1046039 | other | 1 | Objectives |  |
+| 1046226 | name | 1 | EnchantedSextant |  |
+| 1046258 | name | 1 | MLQuest |  |
+| 1046430 | name | 1 | DefBlacksmithy |  |
+| 1046431 | name | 1 | DefBlacksmithy |  |
+| 1046440 | name | 1 | DefTinkering |  |
+| 1046441 | name | 1 | DefTinkering |  |
+| 1046449 | other | 1 | EnchantedSextant |  |
+| 1046460 | other | 1 | DefCooking |  |
+| 1046461 | other | 1 | DefCooking |  |
+| 1046462 | other | 1 | EnchantedSextant |  |
+| 1047005 | other | 1 | Repair |  |
+| 1047013 | other | 1 | RepairDeed |  |
+| 1047017 | name | 1 | CommodityDeed |  |
+| 1047022 | other | 1 | Leathers |  |
+| 1047023 | other | 1 | Hides |  |
+| 1047024 | other | 1 | CommodityDeed |  |
+| 1047028 | other | 1 | CommodityDeed |  |
+| 1047029 | other | 1 | CommodityDeed |  |
+| 1047030 | other | 1 | CommodityDeed |  |
+| 1048002 | other | 1 | EnchantedSextant |  |
+| 1048010 | other | 1 | EnchantedSextant |  |
+| 1048018 | other | 1 | EnchantedSextant |  |
+| 1048019 | other | 1 | EnchantedSextant |  |
+| 1048020 | other | 1 | EnchantedSextant |  |
+| 1048021 | other | 1 | EnchantedSextant |  |
+| 1048135 | other | 1 | DyeTub |  |
+| 1048136 | other | 1 | DefAlchemy |  |
+| 1048176 | other | 1 | CraftGumpItem |  |
+| 1049007 | name | 1 | UzeraanTurmoilQuest |  |
+| 1049008 | other | 1 | UzeraanTurmoilQuest |  |
+| 1049016 | other | 1 | QuestSystem |  |
+| 1049017 | other | 1 | QuestSystem |  |
+| 1049065 | name | 1 | ProspectorsTool |  |
+| 1049077 | other | 1 | QuestObjective |  |
+| 1049078 | other | 1 | QuestObjective |  |
+| 1049082 | name | 1 | PowderOfTemperament |  |
+| 1049088 | other | 1 | Conversations |  |
+| 1049089 | other | 1 | Objectives |  |
+| 1049091 | other | 1 | Objectives |  |
+| 1049098 | other | 1 | MilitiaCanoneer |  |
+| 1049114 | name | 1 | HornOfRetreat |  |
+| 1049118 | name | 1 | SchmendrickScrollOfPower |  |
+| 1049119 | other | 1 | Conversations |  |
+| 1049120 | other | 1 | Objectives |  |
+| 1049121 | other | 1 | BoltOfCloth |  |
+| 1049122 | other | 1 | BoltOfCloth |  |
+| 1049151 | other | 1 | DefTailoring |  |
+| 1049152 | other | 1 | DefTailoring |  |
+| 1049153 | other | 1 | DefTailoring |  |
+| 1049320 | other | 1 | MilitiaCanoneer |  |
+| 1049322 | other | 1 | Conversations |  |
+| 1049323 | other | 1 | Objectives |  |
+| 1049324 | other | 1 | Objectives |  |
+| 1049325 | other | 1 | Conversations |  |
+| 1049326 | other | 1 | Conversations |  |
+| 1049327 | other | 1 | Objectives |  |
+| 1049329 | other | 1 | Conversations |  |
+| 1049330 | other | 1 | Objectives |  |
+| 1049332 | other | 1 | Objectives |  |
+| 1049333 | other | 1 | Conversations |  |
+| 1049334 | other | 1 | Objectives |  |
+| 1049335 | other | 1 | Conversations |  |
+| 1049336 | other | 1 | Objectives |  |
+| 1049345 | other | 1 | Conversations |  |
+| 1049358 | other | 1 | Objectives |  |
+| 1049359 | other | 1 | Conversations |  |
+| 1049360 | other | 1 | Conversations |  |
+| 1049361 | other | 1 | Objectives |  |
+| 1049362 | other | 1 | Objectives |  |
+| 1049374 | other | 1 | Conversations |  |
+| 1049375 | other | 1 | Conversations |  |
+| 1049376 | other | 1 | Conversations |  |
+| 1049377 | other | 1 | Conversations |  |
+| 1049382 | name | 1 | DynamicTeleporter |  |
+| 1049386 | other | 1 | Conversations |  |
+| 1049387 | other | 1 | Conversations |  |
+| 1049388 | other | 1 | Conversations |  |
+| 1049389 | other | 1 | Conversations |  |
+| 1049390 | other | 1 | Conversations |  |
+| 1049393 | name | 1 | FlowerTapestries |  |
+| 1049394 | name | 1 | FlowerTapestries |  |
+| 1049395 | name | 1 | FlowerTapestries |  |
+| 1049396 | name | 1 | FlowerTapestries |  |
+| 1049397 | name | 1 | BearRugs |  |
+| 1049398 | name | 1 | BearRugs |  |
+| 1049399 | name | 1 | BearRugs |  |
+| 1049400 | name | 1 | BearRugs |  |
+| 1049401 | name | 1 | StretchedHides |  |
+| 1049402 | name | 1 | StretchedHides |  |
+| 1049403 | name | 1 | StretchedHides |  |
+| 1049404 | name | 1 | StretchedHides |  |
+| 1049455 | other | 1 | Ethereals |  |
+| 1049458 | other | 1 | StatCapScroll |  |
+| 1049470 | name | 1 | AOS |  |
+| 1049471 | name | 1 | AOS |  |
+| 1049472 | name | 1 | AOS |  |
+| 1049473 | name | 1 | AOS |  |
+| 1049479 | name | 1 | ChampionSkull |  |
+| 1049489 | name | 1 | ChampionSkullBrazier |  |
+| 1049534 | name | 1 | VirtueSystem |  |
+| 1049564 | other | 1 | AnimalLore |  |
+| 1049565 | other | 1 | AnimalLore |  |
+| 1049566 | other | 1 | AnimalLore |  |
+| 1049567 | other | 1 | AnimalLore |  |
+| 1049568 | other | 1 | AnimalLore |  |
+| 1049570 | other | 1 | AnimalLore |  |
+| 1049571 | other | 1 | AnimalLore |  |
+| 1049572 | other | 1 | AnimalLore |  |
+| 1049573 | other | 1 | AnimalLore |  |
+| 1049574 | other | 1 | AnimalLore |  |
+| 1049575 | other | 1 | AnimalLore |  |
+| 1049576 | other | 1 | AnimalLore |  |
+| 1049577 | other | 1 | AnimalLore |  |
+| 1049635 | other | 1 | PowerScroll |  |
+| 1049660 | other | 1 | Conversations |  |
+| 1049670 | other | 1 | Bandage |  |
+| 1049684 | other | 1 | Leathers |  |
+| 1049687 | other | 1 | Hides |  |
+| 1049706 | other | 1 | BOBFilterGump |  |
+| 1049725 | other | 1 | RewardSystem |  |
+| 1049726 | other | 1 | RewardSystem |  |
+| 1049727 | other | 1 | RewardSystem |  |
+| 1049728 | other | 1 | RewardSystem |  |
+| 1049729 | other | 1 | RewardSystem |  |
+| 1049730 | other | 1 | RewardSystem |  |
+| 1049731 | other | 1 | RewardSystem |  |
+| 1049732 | other | 1 | RewardSystem |  |
+| 1049733 | other | 1 | RewardSystem |  |
+| 1049734 | other | 1 | RewardSystem |  |
+| 1049735 | other | 1 | RewardSystem |  |
+| 1049736 | other | 1 | RewardSystem |  |
+| 1049737 | other | 1 | RewardSystem |  |
+| 1049738 | other | 1 | RewardSystem |  |
+| 1049739 | other | 1 | RewardSystem |  |
+| 1049750 | other | 1 | RewardSystem |  |
+| 1049751 | other | 1 | RewardSystem |  |
+| 1049752 | other | 1 | RewardSystem |  |
+| 1049753 | other | 1 | RewardSystem |  |
+| 1049754 | other | 1 | RewardSystem |  |
+| 1049756 | other | 1 | RewardSystem |  |
+| 1049757 | other | 1 | RewardSystem |  |
+| 1049758 | other | 1 | RewardSystem |  |
+| 1049759 | other | 1 | RewardSystem |  |
+| 1049760 | other | 1 | RewardSystem |  |
+| 1049761 | other | 1 | RewardSystem |  |
+| 1049762 | other | 1 | RewardSystem |  |
+| 1049763 | other | 1 | RewardSystem |  |
+| 1049764 | other | 1 | RewardSystem |  |
+| 1049765 | other | 1 | RewardSystem |  |
+| 1049766 | other | 1 | RewardSystem |  |
+| 1049767 | other | 1 | RewardSystem |  |
+| 1049771 | name | 1 | DecorativeShield |  |
+| 1049772 | name | 1 | HangingSkeleton |  |
+| 1049773 | name | 1 | StoneAnkh |  |
+| 1049774 | other | 1 | RunebookDyeTub |  |
+| 1049775 | other | 1 | RunebookDyeTub |  |
+| 1049777 | other | 1 | StatuetteDyeTub |  |
+| 1049778 | other | 1 | StatuetteDyeTub |  |
+| 1049786 | name | 1 | RewardCake |  |
+| 1050001 | other | 1 | LeverPuzzleController |  |
+| 1050003 | other | 1 | LeverPuzzleController |  |
+| 1050004 | other | 1 | LeverPuzzleController |  |
+| 1050007 | other | 1 | LeverPuzzleController |  |
+| 1050009 | other | 1 | LeverPuzzleController |  |
+| 1050018 | name | 1 | BellOfTheDead |  |
+| 1050020 | other | 1 | TheSummoningQuest |  |
+| 1050021 | other | 1 | Conversations |  |
+| 1050025 | name | 1 | TheSummoningQuest |  |
+| 1050026 | other | 1 | Objectives |  |
+| 1050027 | other | 1 | Conversations |  |
+| 1050037 | other | 1 | Objectives |  |
+| 1050056 | other | 1 | LeverPuzzleController |  |
+| 1050057 | other | 1 | LeverPuzzleController |  |
+| 1052044 | other | 1 | VirtueInfoGump |  |
+| 1052045 | other | 1 | VirtueInfoGump |  |
+| 1052046 | other | 1 | VirtueInfoGump |  |
+| 1052049 | other | 1 | VirtueInfoGump |  |
+| 1052051 | name | 1 | VirtueStatusGump |  |
+| 1052053 | name | 1 | VirtueStatusGump |  |
+| 1052056 | name | 1 | VirtueStatusGump |  |
+| 1052058 | name | 1 | VirtueStatusGump |  |
+| 1052059 | name | 1 | VirtueStatusGump |  |
+| 1052060 | name | 1 | VirtueStatusGump |  |
+| 1052070 | name | 1 | VirtueSystem |  |
+| 1053000 | name | 1 | VirtueStatusGump |  |
+| 1053033 | other | 1 | PlagueBeast |  |
+| 1053055 | other | 1 | ReproductionGump |  |
+| 1053058 | other | 1 | ReproductionGump |  |
+| 1053059 | other | 1 | ReproductionGump |  |
+| 1053060 | other | 1 | ReproductionGump |  |
+| 1053061 | other | 1 | ReproductionGump |  |
+| 1053062 | other | 1 | ReproductionGump |  |
+| 1053063 | other | 1 | ReproductionGump |  |
+| 1053065 | other | 1 | PlantItem |  |
+| 1053066 | other | 1 | PlantItem |  |
+| 1053067 | other | 1 | PlantItem |  |
+| 1053068 | other | 1 | PlantItem |  |
+| 1053070 | other | 1 | PollinateTarget |  |
+| 1053071 | other | 1 | PollinateTarget |  |
+| 1053072 | other | 1 | PollinateTarget |  |
+| 1053073 | other | 1 | PollinateTarget |  |
+| 1053074 | other | 1 | PollinateTarget |  |
+| 1053075 | other | 1 | PollinateTarget |  |
+| 1053076 | other | 1 | PollinateTarget |  |
+| 1053077 | other | 1 | SetToDecorativeGump |  |
+| 1053100 | other | 1 | BaseArmor |  |
+| 1053109 | other | 1 | ResourceInfo |  |
+| 1053123 | name | 1 | RedLeaves |  |
+| 1053129 | other | 1 | ResourceInfo |  |
+| 1053130 | other | 1 | ResourceInfo |  |
+| 1053131 | other | 1 | ResourceInfo |  |
+| 1053132 | other | 1 | ResourceInfo |  |
+| 1053133 | other | 1 | ResourceInfo |  |
+| 1053134 | other | 1 | ResourceInfo |  |
+| 1053139 | name | 1 | Scales |  |
+| 1053140 | name | 1 | Scales |  |
+| 1053181 | name | 1 | DragonBardingDeed |  |
+| 1054031 | name | 1 | VirtueSystem |  |
+| 1054033 | name | 1 | VirtueStatusGump |  |
+| 1054041 | name | 1 | StudyOfSolenQuest |  |
+| 1054042 | other | 1 | StudyOfSolenQuest |  |
+| 1054043 | other | 1 | Conversations |  |
+| 1054044 | other | 1 | Objectives |  |
+| 1054048 | other | 1 | Objectives |  |
+| 1054049 | other | 1 | Conversations |  |
+| 1054050 | other | 1 | Conversations |  |
+| 1054051 | other | 1 | Conversations |  |
+| 1054052 | other | 1 | Conversations |  |
+| 1054053 | other | 1 | Conversations |  |
+| 1054059 | other | 1 | Conversations |  |
+| 1054060 | other | 1 | AmbitiousQueenQuest |  |
+| 1054061 | other | 1 | Conversations |  |
+| 1054062 | other | 1 | Objectives |  |
+| 1054063 | other | 1 | Objectives |  |
+| 1054064 | other | 1 | Objectives |  |
+| 1054065 | other | 1 | Objectives |  |
+| 1054066 | other | 1 | Conversations |  |
+| 1054067 | other | 1 | Objectives |  |
+| 1054068 | other | 1 | Conversations |  |
+| 1054069 | other | 1 | Objectives |  |
+| 1054070 | other | 1 | Conversations |  |
+| 1054073 | other | 1 | Conversations |  |
+| 1054077 | other | 1 | Conversations |  |
+| 1054078 | other | 1 | Conversations |  |
+| 1054079 | other | 1 | Conversations |  |
+| 1054081 | other | 1 | Conversations |  |
+| 1054082 | other | 1 | SolenMatriarchQuest |  |
+| 1054083 | other | 1 | SolenMatriarchQuest |  |
+| 1054084 | other | 1 | Conversations |  |
+| 1054085 | other | 1 | Objectives |  |
+| 1054086 | other | 1 | Objectives |  |
+| 1054087 | other | 1 | Objectives |  |
+| 1054088 | other | 1 | Objectives |  |
+| 1054089 | other | 1 | Conversations |  |
+| 1054090 | other | 1 | Objectives |  |
+| 1054091 | other | 1 | Conversations |  |
+| 1054092 | other | 1 | Objectives |  |
+| 1054094 | other | 1 | Conversations |  |
+| 1054095 | other | 1 | Objectives |  |
+| 1054096 | other | 1 | Conversations |  |
+| 1054097 | other | 1 | Conversations |  |
+| 1054098 | other | 1 | Objectives |  |
+| 1054099 | other | 1 | Conversations |  |
+| 1054101 | other | 1 | Conversations |  |
+| 1054102 | other | 1 | Conversations |  |
+| 1054104 | name | 1 | BagOfSending |  |
+| 1054107 | other | 1 | BagOfSending |  |
+| 1054129 | name | 1 | BallOfSummoning |  |
+| 1054146 | name | 1 | AmbitiousQueenQuest |  |
+| 1054147 | name | 1 | SolenMatriarchQuest |  |
+| 1054148 | other | 1 | Objectives |  |
+| 1054149 | other | 1 | Objectives |  |
+| 1055000 | other | 1 | Conversations |  |
+| 1055001 | other | 1 | WitchApprenticeQuest |  |
+| 1055002 | other | 1 | Conversations |  |
+| 1055003 | other | 1 | Conversations |  |
+| 1055004 | other | 1 | Conversations |  |
+| 1055005 | other | 1 | Conversations |  |
+| 1055006 | other | 1 | Conversations |  |
+| 1055007 | other | 1 | Conversations |  |
+| 1055008 | other | 1 | Conversations |  |
+| 1055009 | other | 1 | Conversations |  |
+| 1055010 | other | 1 | Conversations |  |
+| 1055011 | other | 1 | Conversations |  |
+| 1055012 | other | 1 | Conversations |  |
+| 1055013 | other | 1 | Conversations |  |
+| 1055014 | other | 1 | Objectives |  |
+| 1055015 | other | 1 | Objectives |  |
+| 1055016 | other | 1 | Objectives |  |
+| 1055017 | other | 1 | Objectives |  |
+| 1055018 | other | 1 | Objectives |  |
+| 1055019 | other | 1 | Objectives |  |
+| 1055020 | other | 1 | Ingredient |  |
+| 1055021 | other | 1 | Ingredient |  |
+| 1055022 | other | 1 | Ingredient |  |
+| 1055023 | other | 1 | Ingredient |  |
+| 1055024 | other | 1 | Ingredient |  |
+| 1055025 | other | 1 | Ingredient |  |
+| 1055026 | other | 1 | Ingredient |  |
+| 1055027 | other | 1 | Ingredient |  |
+| 1055028 | other | 1 | Ingredient |  |
+| 1055029 | other | 1 | Ingredient |  |
+| 1055030 | other | 1 | Ingredient |  |
+| 1055031 | other | 1 | Ingredient |  |
+| 1055032 | other | 1 | Ingredient |  |
+| 1055033 | other | 1 | Ingredient |  |
+| 1055034 | other | 1 | Ingredient |  |
+| 1055042 | name | 1 | WitchApprenticeQuest |  |
+| 1055044 | other | 1 | Objectives |  |
+| 1055045 | other | 1 | Objectives |  |
+| 1055046 | other | 1 | Objectives |  |
+| 1055050 | other | 1 | Objectives |  |
+| 1055051 | name | 1 | MagicFlute |  |
+| 1055054 | other | 1 | Conversations |  |
+| 1055055 | other | 1 | Objectives |  |
+| 1055056 | other | 1 | Conversations |  |
+| 1055057 | other | 1 | Conversations |  |
+| 1055058 | other | 1 | Conversations |  |
+| 1055059 | other | 1 | Conversations |  |
+| 1055060 | name | 1 | HangoverCure |  |
+| 1055064 | other | 1 | Conversations |  |
+| 1055065 | name | 1 | MoonfireBrew |  |
+| 1055080 | other | 1 | Conversations |  |
+| 1055081 | other | 1 | CollectorQuest |  |
+| 1055082 | other | 1 | Conversations |  |
+| 1055083 | other | 1 | Conversations |  |
+| 1055084 | other | 1 | Objectives |  |
+| 1055088 | other | 1 | Objectives |  |
+| 1055089 | other | 1 | Conversations |  |
+| 1055090 | other | 1 | Conversations |  |
+| 1055091 | other | 1 | Objectives |  |
+| 1055092 | other | 1 | Conversations |  |
+| 1055093 | other | 1 | Objectives |  |
+| 1055094 | other | 1 | Conversations |  |
+| 1055095 | other | 1 | Objectives |  |
+| 1055096 | other | 1 | Conversations |  |
+| 1055097 | other | 1 | Conversations |  |
+| 1055098 | other | 1 | Conversations |  |
+| 1055099 | other | 1 | Objectives |  |
+| 1055100 | other | 1 | Conversations |  |
+| 1055101 | other | 1 | Objectives |  |
+| 1055102 | other | 1 | Conversations |  |
+| 1055103 | other | 1 | Conversations |  |
+| 1055104 | other | 1 | Objectives |  |
+| 1055105 | other | 1 | Conversations |  |
+| 1055106 | other | 1 | Conversations |  |
+| 1055109 | other | 1 | Conversations |  |
+| 1055110 | other | 1 | Objectives |  |
+| 1055111 | other | 1 | Conversations |  |
+| 1055112 | other | 1 | Conversations |  |
+| 1055113 | other | 1 | Conversations |  |
+| 1055114 | other | 1 | Objectives |  |
+| 1055115 | other | 1 | Conversations |  |
+| 1055116 | other | 1 | Conversations |  |
+| 1055117 | other | 1 | Objectives |  |
+| 1055118 | other | 1 | Conversations |  |
+| 1055119 | other | 1 | Conversations |  |
+| 1055120 | other | 1 | Objectives |  |
+| 1055122 | other | 1 | Objectives |  |
+| 1055123 | other | 1 | Conversations |  |
+| 1055128 | other | 1 | Objectives |  |
+| 1055129 | other | 1 | Conversations |  |
+| 1055130 | other | 1 | Conversations |  |
+| 1055131 | other | 1 | Conversations |  |
+| 1055132 | other | 1 | Objectives |  |
+| 1055133 | other | 1 | Conversations |  |
+| 1055134 | other | 1 | Conversations |  |
+| 1055135 | other | 1 | Conversations |  |
+| 1055136 | other | 1 | Objectives |  |
+| 1060024 | name | 1 | TitansHammer |  |
+| 1060094 | other | 1 | DarkTidesQuest |  |
+| 1060095 | name | 1 | DarkTidesQuest |  |
+| 1060099 | other | 1 | Conversations |  |
+| 1060102 | other | 1 | Objectives |  |
+| 1060103 | other | 1 | Conversations |  |
+| 1060104 | other | 1 | Objectives |  |
+| 1060105 | other | 1 | Conversations |  |
+| 1060106 | other | 1 | Objectives |  |
+| 1060107 | other | 1 | Conversations |  |
+| 1060108 | other | 1 | Objectives |  |
+| 1060109 | other | 1 | Objectives |  |
+| 1060110 | other | 1 | Conversations |  |
+| 1060113 | other | 1 | Objectives |  |
+| 1060114 | other | 1 | Conversations |  |
+| 1060115 | other | 1 | Objectives |  |
+| 1060117 | other | 1 | Objectives |  |
+| 1060118 | other | 1 | Conversations |  |
+| 1060119 | other | 1 | Objectives |  |
+| 1060121 | other | 1 | Conversations |  |
+| 1060124 | other | 1 | Objectives |  |
+| 1060125 | other | 1 | Objectives |  |
+| 1060126 | other | 1 | Objectives |  |
+| 1060127 | other | 1 | Objectives |  |
+| 1060128 | other | 1 | Objectives |  |
+| 1060129 | other | 1 | Conversations |  |
+| 1060130 | other | 1 | Objectives |  |
+| 1060131 | other | 1 | Objectives |  |
+| 1060132 | other | 1 | Objectives |  |
+| 1060133 | other | 1 | Conversations |  |
+| 1060134 | other | 1 | Objectives |  |
+| 1060142 | other | 1 | SummonFamiliar |  |
+| 1060143 | other | 1 | SummonFamiliar |  |
+| 1060144 | other | 1 | SummonFamiliar |  |
+| 1060145 | other | 1 | SummonFamiliar |  |
+| 1060146 | other | 1 | SummonFamiliar |  |
+| 1060149 | name | 1 | KronusScroll |  |
+| 1060196 | other | 1 | Objectives |  |
+| 1060199 | other | 1 | Objectives |  |
+| 1060204 | other | 1 | Poisoning |  |
+| 1060206 | name | 1 | InquisitorsResolution |  |
+| 1060209 | other | 1 | Conversations |  |
+| 1060240 | other | 1 | Objectives |  |
+| 1060241 | other | 1 | HousePlacementTool |  |
+| 1060242 | other | 1 | HousePlacementTool |  |
+| 1060243 | other | 1 | HousePlacementTool |  |
+| 1060244 | other | 1 | HousePlacementTool |  |
+| 1060245 | other | 1 | HousePlacementTool |  |
+| 1060246 | other | 1 | HousePlacementTool |  |
+| 1060253 | other | 1 | HousePlacementTool |  |
+| 1060254 | other | 1 | HousePlacementTool |  |
+| 1060255 | other | 1 | HousePlacementTool |  |
+| 1060256 | other | 1 | HousePlacementTool |  |
+| 1060257 | other | 1 | HousePlacementTool |  |
+| 1060258 | other | 1 | HousePlacementTool |  |
+| 1060259 | other | 1 | HousePlacementTool |  |
+| 1060265 | other | 1 | HousePlacementTool |  |
+| 1060266 | other | 1 | HousePlacementTool |  |
+| 1060267 | other | 1 | HousePlacementTool |  |
+| 1060268 | other | 1 | HousePlacementTool |  |
+| 1060269 | other | 1 | HousePlacementTool |  |
+| 1060270 | other | 1 | HousePlacementTool |  |
+| 1060271 | other | 1 | HousePlacementTool |  |
+| 1060272 | other | 1 | HousePlacementTool |  |
+| 1060277 | other | 1 | HousePlacementTool |  |
+| 1060278 | other | 1 | HousePlacementTool |  |
+| 1060279 | other | 1 | HousePlacementTool |  |
+| 1060280 | other | 1 | HousePlacementTool |  |
+| 1060281 | other | 1 | HousePlacementTool |  |
+| 1060282 | other | 1 | HousePlacementTool |  |
+| 1060283 | other | 1 | HousePlacementTool |  |
+| 1060284 | other | 1 | HousePlacementTool |  |
+| 1060285 | other | 1 | HousePlacementTool |  |
+| 1060289 | other | 1 | HousePlacementTool |  |
+| 1060290 | other | 1 | HousePlacementTool |  |
+| 1060291 | other | 1 | HousePlacementTool |  |
+| 1060292 | other | 1 | HousePlacementTool |  |
+| 1060293 | other | 1 | HousePlacementTool |  |
+| 1060294 | other | 1 | HousePlacementTool |  |
+| 1060295 | other | 1 | HousePlacementTool |  |
+| 1060296 | other | 1 | HousePlacementTool |  |
+| 1060297 | other | 1 | HousePlacementTool |  |
+| 1060298 | other | 1 | HousePlacementTool |  |
+| 1060301 | other | 1 | HousePlacementTool |  |
+| 1060302 | other | 1 | HousePlacementTool |  |
+| 1060303 | other | 1 | HousePlacementTool |  |
+| 1060304 | other | 1 | HousePlacementTool |  |
+| 1060305 | other | 1 | HousePlacementTool |  |
+| 1060306 | other | 1 | HousePlacementTool |  |
+| 1060307 | other | 1 | HousePlacementTool |  |
+| 1060308 | other | 1 | HousePlacementTool |  |
+| 1060309 | other | 1 | HousePlacementTool |  |
+| 1060310 | other | 1 | HousePlacementTool |  |
+| 1060311 | other | 1 | HousePlacementTool |  |
+| 1060314 | other | 1 | HousePlacementTool |  |
+| 1060315 | other | 1 | HousePlacementTool |  |
+| 1060316 | other | 1 | HousePlacementTool |  |
+| 1060317 | other | 1 | HousePlacementTool |  |
+| 1060318 | other | 1 | HousePlacementTool |  |
+| 1060319 | other | 1 | HousePlacementTool |  |
+| 1060320 | other | 1 | HousePlacementTool |  |
+| 1060321 | other | 1 | HousePlacementTool |  |
+| 1060322 | other | 1 | HousePlacementTool |  |
+| 1060323 | other | 1 | HousePlacementTool |  |
+| 1060324 | other | 1 | HousePlacementTool |  |
+| 1060327 | other | 1 | HousePlacementTool |  |
+| 1060328 | other | 1 | HousePlacementTool |  |
+| 1060329 | other | 1 | HousePlacementTool |  |
+| 1060330 | other | 1 | HousePlacementTool |  |
+| 1060331 | other | 1 | HousePlacementTool |  |
+| 1060332 | other | 1 | HousePlacementTool |  |
+| 1060333 | other | 1 | HousePlacementTool |  |
+| 1060334 | other | 1 | HousePlacementTool |  |
+| 1060335 | other | 1 | HousePlacementTool |  |
+| 1060336 | other | 1 | HousePlacementTool |  |
+| 1060340 | other | 1 | HousePlacementTool |  |
+| 1060341 | other | 1 | HousePlacementTool |  |
+| 1060342 | other | 1 | HousePlacementTool |  |
+| 1060343 | other | 1 | HousePlacementTool |  |
+| 1060344 | other | 1 | HousePlacementTool |  |
+| 1060345 | other | 1 | HousePlacementTool |  |
+| 1060346 | other | 1 | HousePlacementTool |  |
+| 1060347 | other | 1 | HousePlacementTool |  |
+| 1060348 | other | 1 | HousePlacementTool |  |
+| 1060353 | other | 1 | HousePlacementTool |  |
+| 1060354 | other | 1 | HousePlacementTool |  |
+| 1060355 | other | 1 | HousePlacementTool |  |
+| 1060356 | other | 1 | HousePlacementTool |  |
+| 1060357 | other | 1 | HousePlacementTool |  |
+| 1060358 | other | 1 | HousePlacementTool |  |
+| 1060359 | other | 1 | HousePlacementTool |  |
+| 1060360 | other | 1 | HousePlacementTool |  |
+| 1060366 | other | 1 | HousePlacementTool |  |
+| 1060367 | other | 1 | HousePlacementTool |  |
+| 1060368 | other | 1 | HousePlacementTool |  |
+| 1060369 | other | 1 | HousePlacementTool |  |
+| 1060370 | other | 1 | HousePlacementTool |  |
+| 1060371 | other | 1 | HousePlacementTool |  |
+| 1060372 | other | 1 | HousePlacementTool |  |
+| 1060379 | other | 1 | HousePlacementTool |  |
+| 1060380 | other | 1 | HousePlacementTool |  |
+| 1060381 | other | 1 | HousePlacementTool |  |
+| 1060382 | other | 1 | HousePlacementTool |  |
+| 1060383 | other | 1 | HousePlacementTool |  |
+| 1060384 | other | 1 | HousePlacementTool |  |
+| 1060386 | other | 1 | Objectives |  |
+| 1060387 | other | 1 | Objectives |  |
+| 1060388 | other | 1 | Conversations |  |
+| 1060389 | other | 1 | Objectives |  |
+| 1060456 | name | 1 | FireHorn |  |
+| 1060457 | other | 1 | SlayerEntry |  |
+| 1060458 | other | 1 | SlayerEntry |  |
+| 1060459 | other | 1 | SlayerEntry |  |
+| 1060460 | other | 1 | SlayerEntry |  |
+| 1060461 | other | 1 | SlayerEntry |  |
+| 1060462 | other | 1 | SlayerEntry |  |
+| 1060463 | other | 1 | SlayerEntry |  |
+| 1060464 | other | 1 | SlayerEntry |  |
+| 1060465 | other | 1 | SlayerEntry |  |
+| 1060466 | other | 1 | SlayerEntry |  |
+| 1060467 | other | 1 | SlayerEntry |  |
+| 1060468 | other | 1 | SlayerEntry |  |
+| 1060469 | other | 1 | SlayerEntry |  |
+| 1060470 | other | 1 | SlayerEntry |  |
+| 1060471 | other | 1 | SlayerEntry |  |
+| 1060472 | other | 1 | SlayerEntry |  |
+| 1060473 | other | 1 | SlayerEntry |  |
+| 1060474 | other | 1 | SlayerEntry |  |
+| 1060475 | other | 1 | SlayerEntry |  |
+| 1060476 | other | 1 | SlayerEntry |  |
+| 1060477 | other | 1 | SlayerEntry |  |
+| 1060478 | other | 1 | SlayerEntry |  |
+| 1060479 | other | 1 | SlayerEntry |  |
+| 1060480 | other | 1 | SlayerEntry |  |
+| 1060481 | other | 1 | SlayerEntry |  |
+| 1060507 | other | 1 | Objectives |  |
+| 1060577 | other | 1 | Conversations |  |
+| 1060641 | other | 1 | PublicMoongate |  |
+| 1060643 | other | 1 | PublicMoongate |  |
+| 1060644 | other | 1 | Objectives |  |
+| 1060678 | other | 1 | HouseGumpAOS |  |
+| 1060679 | other | 1 | HouseGumpAOS |  |
+| 1060680 | other | 1 | HouseGumpAOS |  |
+| 1060681 | other | 1 | HouseGumpAOS |  |
+| 1060711 | other | 1 | HouseGumpAOS |  |
+| 1060717 | other | 1 | Conversations |  |
+| 1060718 | other | 1 | CleanseByFire |  |
+| 1060719 | other | 1 | CloseWounds |  |
+| 1060720 | other | 1 | ConsecrateWeapon |  |
+| 1060721 | other | 1 | DispelEvil |  |
+| 1060722 | other | 1 | DivineFury |  |
+| 1060723 | other | 1 | EnemyOfOne |  |
+| 1060724 | other | 1 | HolyLight |  |
+| 1060725 | other | 1 | NobleSacrifice |  |
+| 1060726 | other | 1 | RemoveCurse |  |
+| 1060727 | other | 1 | SacredJourney |  |
+| 1060749 | other | 1 | Conversations |  |
+| 1060755 | other | 1 | Objectives |  |
+| 1060758 | other | 1 | BleedAttack |  |
+| 1060759 | other | 1 | HouseGumpAOS |  |
+| 1060760 | other | 1 | HouseGumpAOS |  |
+| 1060762 | other | 1 | HouseGumpAOS |  |
+| 1060763 | other | 1 | HouseGumpAOS |  |
+| 1060765 | other | 1 | HouseGumpAOS |  |
+| 1060769 | other | 1 | Minax |  |
+| 1060770 | other | 1 | CouncilOfMages |  |
+| 1060771 | other | 1 | TrueBritannians |  |
+| 1060772 | other | 1 | Shadowlords |  |
+| 1060775 | other | 1 | BarkeeperTitleGump |  |
+| 1060783 | other | 1 | Minax |  |
+| 1060784 | other | 1 | Minax |  |
+| 1060788 | other | 1 | CouncilOfMages |  |
+| 1060789 | other | 1 | CouncilOfMages |  |
+| 1060793 | other | 1 | TrueBritannians |  |
+| 1060794 | other | 1 | TrueBritannians |  |
+| 1060798 | other | 1 | Shadowlords |  |
+| 1060799 | other | 1 | Shadowlords |  |
+| 1060801 | name | 1 | GrandGrimoire |  |
+| 1060812 | other | 1 | PlantItem |  |
+| 1060813 | other | 1 | PlantHue |  |
+| 1060822 | other | 1 | PlantSystem |  |
+| 1060823 | other | 1 | PlantSystem |  |
+| 1060824 | other | 1 | PlantSystem |  |
+| 1060825 | other | 1 | PlantSystem |  |
+| 1060826 | other | 1 | PlantSystem |  |
+| 1060827 | other | 1 | PlantSystem |  |
+| 1060828 | other | 1 | PlantSystem |  |
+| 1060829 | other | 1 | PlantSystem |  |
+| 1060837 | name | 1 | GreenThorns |  |
+| 1060842 | name | 1 | AOS |  |
+| 1060846 | name | 1 | BaseFactionGuard |  |
+| 1060860 | name | 1 | LegacyOfTheDreadLord |  |
+| 1060876 | other | 1 | DefBlacksmithy |  |
+| 1060877 | other | 1 | DefBlacksmithy |  |
+| 1060878 | other | 1 | DefBlacksmithy |  |
+| 1060879 | other | 1 | DefBlacksmithy |  |
+| 1060880 | other | 1 | DefBlacksmithy |  |
+| 1061005 | other | 1 | Enhance |  |
+| 1061008 | other | 1 | Enhance |  |
+| 1061011 | other | 1 | Enhance |  |
+| 1061012 | other | 1 | Enhance |  |
+| 1061027 | other | 1 | AddGump |  |
+| 1061080 | other | 1 | Enhance |  |
+| 1061082 | other | 1 | Enhance |  |
+| 1061088 | name | 1 | BladeOfInsanity |  |
+| 1061090 | name | 1 | TheDryadBow |  |
+| 1061092 | name | 1 | GauntletsOfNobility |  |
+| 1061093 | name | 1 | MidnightBracers |  |
+| 1061094 | name | 1 | VoiceOfTheFallenKing |  |
+| 1061095 | name | 1 | OrnateCrownOfTheHarrower |  |
+| 1061096 | name | 1 | HelmOfInsight |  |
+| 1061097 | name | 1 | HolyKnightsBreastplate |  |
+| 1061098 | name | 1 | ArmorOfFortune |  |
+| 1061099 | name | 1 | TunicOfFire |  |
+| 1061100 | name | 1 | LeggingsOfBane |  |
+| 1061101 | name | 1 | ArcaneShield |  |
+| 1061102 | name | 1 | RingOfTheVile |  |
+| 1061103 | name | 1 | BraceletOfHealth |  |
+| 1061104 | name | 1 | RingOfTheElements |  |
+| 1061105 | name | 1 | OrnamentOfTheMagician |  |
+| 1061106 | name | 1 | AxeOfTheHeavens |  |
+| 1061107 | name | 1 | BladeOfTheRighteous |  |
+| 1061108 | name | 1 | TheBeserkersMaul |  |
+| 1061109 | name | 1 | BreathOfTheDead |  |
+| 1061110 | name | 1 | TheTaskmaster |  |
+| 1061111 | name | 1 | Frostbringer |  |
+| 1061112 | name | 1 | BaseHouse |  |
+| 1061123 | other | 1 | RepairDeed |  |
+| 1061132 | other | 1 | RepairDeed |  |
+| 1061134 | other | 1 | RepairDeed |  |
+| 1061135 | other | 1 | RepairDeed |  |
+| 1061142 | other | 1 | Objectives |  |
+| 1061166 | other | 1 | RepairDeed |  |
+| 1061248 | name | 1 | TheDragonSlayer |  |
+| 1061286 | other | 1 | SpiritSpeak |  |
+| 1061287 | other | 1 | SpiritSpeak |  |
+| 1061289 | name | 1 | DivineCountenance |  |
+| 1061590 | other | 1 | CraftGump |  |
+| 1061591 | other | 1 | CraftGump |  |
+| 1061593 | name | 1 | ZyronicClaw |  |
+| 1061594 | name | 1 | JackalsCollar |  |
+| 1061595 | name | 1 | HuntersHeaddress |  |
+| 1061596 | name | 1 | BoneCrusher |  |
+| 1061597 | name | 1 | HatOfTheMagi |  |
+| 1061598 | name | 1 | ShadowDancerLeggings |  |
+| 1061599 | name | 1 | SpiritOfTheTotem |  |
+| 1061600 | name | 1 | StaffOfTheMagi |  |
+| 1061601 | name | 1 | SerpentsFang |  |
+| 1061602 | name | 1 | Aegis |  |
+| 1061610 | other | 1 | Conversations |  |
+| 1061613 | name | 1 | AOS |  |
+| 1061615 | name | 1 | AOS |  |
+| 1061618 | name | 1 | Lantern |  |
+| 1061619 | name | 1 | GoldenSkull |  |
+| 1061624 | other | 1 | HouseGumpAOS |  |
+| 1061638 | name | 1 | HouseSign |  |
+| 1061639 | name | 1 | HouseSign |  |
+| 1061640 | name | 1 | HouseSign |  |
+| 1061677 | other | 1 | DefInscription |  |
+| 1061692 | other | 1 | Conversations |  |
+| 1061794 | other | 1 | HouseGumpAOS |  |
+| 1061844 | name | 1 | SandstoneFireplaceEastAddon |  |
+| 1061845 | name | 1 | SandstoneFireplaceSouthAddon |  |
+| 1061846 | name | 1 | GrayBrickFireplaceEastAddon |  |
+| 1061847 | name | 1 | GrayBrickFireplaceSouthAddon |  |
+| 1061848 | name | 1 | StoneFireplaceEastAddon |  |
+| 1061849 | name | 1 | StoneFireplaceSouthAddon |  |
+| 1061852 | other | 1 | PlantHue |  |
+| 1061853 | other | 1 | PlantHue |  |
+| 1061854 | other | 1 | PlantHue |  |
+| 1061855 | other | 1 | PlantHue |  |
+| 1061858 | other | 1 | PlantItem |  |
+| 1061889 | other | 1 | PlantType |  |
+| 1061890 | other | 1 | PlantType |  |
+| 1061891 | other | 1 | PlantType |  |
+| 1061892 | other | 1 | PlantType |  |
+| 1061909 | other | 1 | RedLeaves |  |
+| 1061910 | other | 1 | RedLeaves |  |
+| 1061911 | other | 1 | RedLeaves |  |
+| 1061916 | other | 1 | Seed |  |
+| 1061917 | other | 1 | PlantType |  |
+| 1061918 | other | 1 | PlantType |  |
+| 1061920 | other | 1 | PlantItem |  |
+| 1061921 | other | 1 | PlantItem |  |
+| 1061922 | other | 1 | PlantItem |  |
+| 1061924 | other | 1 | PlantItem |  |
+| 1062004 | other | 1 | HouseGumpAOS |  |
+| 1062008 | other | 1 | RepairDeed |  |
+| 1062039 | other | 1 | PublicMoongate |  |
+| 1062046 | name | 1 | ShrineOfWisdomAddon |  |
+| 1062053 | other | 1 | LeverPuzzleController |  |
+| 1062058 | other | 1 | Conversations |  |
+| 1062091 | other | 1 | LeverPuzzleController |  |
+| 1062094 | name | 1 | NewPlayerTicket |  |
+| 1062096 | name | 1 | MiniHouses |  |
+| 1062108 | name | 1 | GenGauntlet |  |
+| 1062109 | other | 1 | GenGauntlet |  |
+| 1062239 | other | 1 | BOBFilterGump |  |
+| 1062333 | other | 1 | VendorRentalContract |  |
+| 1062361 | other | 1 | RentedVendor |  |
+| 1062362 | other | 1 | RentedVendor |  |
+| 1062363 | other | 1 | RentedVendor |  |
+| 1062364 | other | 1 | RentedVendor |  |
+| 1062368 | name | 1 | VendorRentalContract |  |
+| 1062399 | other | 1 | RecallRune |  |
+| 1062430 | other | 1 | PlayerVendor |  |
+| 1062431 | other | 1 | PlayerVendor |  |
+| 1062449 | name | 1 | PlayerVendor |  |
+| 1062464 | other | 1 | RentedVendor |  |
+| 1062490 | other | 1 | BarkeepContract |  |
+| 1062498 | name | 1 | PlayerVendorPlaceholder |  |
+| 1062505 | other | 1 | RentedVendor |  |
+| 1062572 | other | 1 | HelpGump |  |
+| 1062573 | other | 1 | HelpGump |  |
+| 1062600 | other | 1 | DefTinkering |  |
+| 1062603 | other | 1 | DefTinkering |  |
+| 1062608 | other | 1 | DefTinkering |  |
+| 1062727 | other | 1 | PlayerMobile |  |
+| 1062779 | other | 1 | PlayerMobile |  |
+| 1062781 | other | 1 | PlayerMobile |  |
+| 1062837 | name | 1 | Wreath |  |
+| 1062910 | other | 1 | PlayerMobile |  |
+| 1062911 | name | 1 | LeggingsOfEmbers |  |
+| 1062912 | other | 1 | HeritageTokenGump |  |
+| 1062914 | other | 1 | HeritageTokenGump |  |
+| 1062916 | other | 1 | HeritageTokenGump |  |
+| 1062918 | other | 1 | HeritageTokenGump |  |
+| 1062920 | other | 1 | HeritageTokenGump |  |
+| 1062922 | other | 1 | HeritageTokenGump |  |
+| 1062924 | other | 1 | HeritageTokenGump |  |
+| 1062935 | name | 1 | AOS |  |
+| 1062936 | name | 1 | AOS |  |
+| 1062952 | other | 1 | GuildRosterGump |  |
+| 1062957 | other | 1 | DiplomacyGump |  |
+| 1062958 | name | 1 | DiplomacyGump |  |
+| 1062959 | other | 1 | Guild |  |
+| 1062960 | other | 1 | Guild |  |
+| 1062961 | other | 1 | Guild |  |
+| 1062962 | other | 1 | Guild |  |
+| 1062964 | other | 1 | DiplomacyGump |  |
+| 1062965 | other | 1 | OtherGuildInfo |  |
+| 1062969 | other | 1 | OtherGuildInfo |  |
+| 1062970 | other | 1 | OtherGuildInfo |  |
+| 1062971 | other | 1 | OtherGuildInfo |  |
+| 1062972 | other | 1 | OtherGuildInfo |  |
+| 1062973 | other | 1 | OtherGuildInfo |  |
+| 1062996 | other | 1 | GuildMemberInfoGump |  |
+| 1063015 | other | 1 | GuildRosterGump |  |
+| 1063022 | name | 1 | HaochisTrialsQuest |  |
+| 1063023 | other | 1 | HaochisTrialsQuest |  |
+| 1063026 | other | 1 | Objectives |  |
+| 1063027 | other | 1 | OtherGuildInfo |  |
+| 1063029 | other | 1 | Conversations |  |
+| 1063030 | other | 1 | Objectives |  |
+| 1063031 | other | 1 | Conversations |  |
+| 1063032 | other | 1 | Objectives |  |
+| 1063040 | other | 1 | Conversations |  |
+| 1063041 | other | 1 | Conversations |  |
+| 1063044 | other | 1 | Objectives |  |
+| 1063045 | other | 1 | Conversations |  |
+| 1063046 | other | 1 | Conversations |  |
+| 1063047 | other | 1 | Objectives |  |
+| 1063057 | other | 1 | Conversations |  |
+| 1063058 | other | 1 | Objectives |  |
+| 1063059 | other | 1 | Conversations |  |
+| 1063060 | other | 1 | Conversations |  |
+| 1063061 | other | 1 | Objectives |  |
+| 1063062 | other | 1 | Conversations |  |
+| 1063063 | other | 1 | Objectives |  |
+| 1063064 | other | 1 | Objectives |  |
+| 1063065 | other | 1 | Conversations |  |
+| 1063066 | other | 1 | Objectives |  |
+| 1063067 | other | 1 | Conversations |  |
+| 1063068 | other | 1 | Objectives |  |
+| 1063070 | other | 1 | Conversations |  |
+| 1063071 | other | 1 | Conversations |  |
+| 1063072 | other | 1 | Objectives |  |
+| 1063073 | other | 1 | Objectives |  |
+| 1063074 | other | 1 | Conversations |  |
+| 1063076 | other | 1 | Conversations |  |
+| 1063077 | other | 1 | Conversations |  |
+| 1063078 | other | 1 | Objectives |  |
+| 1063079 | other | 1 | Conversations |  |
+| 1063080 | other | 1 | Objectives |  |
+| 1063082 | other | 1 | GuildMemberInfoGump |  |
+| 1063089 | name | 1 | Backstab |  |
+| 1063091 | name | 1 | DeathStrike |  |
+| 1063095 | name | 1 | FocusAttack |  |
+| 1063099 | name | 1 | KiAttack |  |
+| 1063122 | name | 1 | HonorableExecution |  |
+| 1063125 | other | 1 | Conversations |  |
+| 1063128 | name | 1 | SurpriseAttack |  |
+| 1063165 | name | 1 | HaochisKatana |  |
+| 1063167 | name | 1 | LightningStrike |  |
+| 1063173 | name | 1 | EminosUndertakingQuest |  |
+| 1063175 | other | 1 | Conversations |  |
+| 1063176 | other | 1 | Objectives |  |
+| 1063177 | other | 1 | Conversations |  |
+| 1063179 | other | 1 | Objectives |  |
+| 1063180 | other | 1 | Conversations |  |
+| 1063181 | other | 1 | Conversations |  |
+| 1063182 | other | 1 | Conversations |  |
+| 1063183 | other | 1 | Objectives |  |
+| 1063184 | other | 1 | Conversations |  |
+| 1063185 | other | 1 | Objectives |  |
+| 1063186 | name | 1 | NoteForZoel |  |
+| 1063187 | other | 1 | Conversations |  |
+| 1063189 | other | 1 | Conversations |  |
+| 1063190 | other | 1 | Objectives |  |
+| 1063191 | other | 1 | HiddenFigure |  |
+| 1063192 | other | 1 | HiddenFigure |  |
+| 1063196 | other | 1 | Conversations |  |
+| 1063197 | other | 1 | Objectives |  |
+| 1063199 | other | 1 | Conversations |  |
+| 1063200 | other | 1 | Objectives |  |
+| 1063201 | other | 1 | Conversations |  |
+| 1063202 | other | 1 | Objectives |  |
+| 1063203 | other | 1 | Conversations |  |
+| 1063204 | other | 1 | Objectives |  |
+| 1063205 | other | 1 | Conversations |  |
+| 1063206 | other | 1 | Objectives |  |
+| 1063208 | other | 1 | Conversations |  |
+| 1063210 | other | 1 | Objectives |  |
+| 1063211 | other | 1 | Conversations |  |
+| 1063212 | other | 1 | Conversations |  |
+| 1063214 | name | 1 | EminosKatana |  |
+| 1063216 | other | 1 | Conversations |  |
+| 1063217 | other | 1 | Conversations |  |
+| 1063229 | other | 1 | Objectives |  |
+| 1063237 | other | 1 | DiplomacyGump |  |
+| 1063242 | other | 1 | Objectives |  |
+| 1063248 | other | 1 | Conversations |  |
+| 1063252 | other | 1 | Objectives |  |
+| 1063253 | other | 1 | Objectives |  |
+| 1063258 | other | 1 | PublicMoongate |  |
+| 1063261 | other | 1 | Objectives |  |
+| 1063297 | other | 1 | LeatherNinjaBelt |  |
+| 1063298 | other | 1 | LeatherNinjaBelt |  |
+| 1063299 | other | 1 | LeatherNinjaBelt |  |
+| 1063301 | other | 1 | LeatherNinjaBelt |  |
+| 1063302 | other | 1 | LeatherNinjaBelt |  |
+| 1063307 | other | 1 | CraftItem |  |
+| 1063313 | other | 1 | Objectives |  |
+| 1063314 | name | 1 | TerribleHatchlingsQuest |  |
+| 1063315 | other | 1 | TerribleHatchlingsQuest |  |
+| 1063316 | other | 1 | Objectives |  |
+| 1063319 | other | 1 | Objectives |  |
+| 1063320 | other | 1 | Objectives |  |
+| 1063321 | other | 1 | Conversations |  |
+| 1063323 | other | 1 | Conversations |  |
+| 1063324 | other | 1 | Conversations |  |
+| 1063325 | other | 1 | Fukiya |  |
+| 1063326 | other | 1 | Fukiya |  |
+| 1063327 | other | 1 | Fukiya |  |
+| 1063329 | other | 1 | Fukiya |  |
+| 1063330 | other | 1 | Fukiya |  |
+| 1063335 | other | 1 | PlantType |  |
+| 1063336 | other | 1 | PlantType |  |
+| 1063337 | other | 1 | PlantType |  |
+| 1063342 | other | 1 | PlantType |  |
+| 1063363 | other | 1 | CraftGumpItem |  |
+| 1063411 | other | 1 | GuildInfoGump |  |
+| 1063412 | other | 1 | PublicMoongate |  |
+| 1063413 | other | 1 | PublicMoongate |  |
+| 1063414 | other | 1 | PublicMoongate |  |
+| 1063415 | other | 1 | PublicMoongate |  |
+| 1063450 | other | 1 | SOS |  |
+| 1063451 | name | 1 | SpecialFishingNet |  |
+| 1063467 | name | 1 | DreadPirateHat |  |
+| 1063469 | name | 1 | LunaLance |  |
+| 1063471 | name | 1 | VioletCourage |  |
+| 1063472 | name | 1 | CavortingClub |  |
+| 1063473 | name | 1 | BurglarsBandana |  |
+| 1063474 | name | 1 | CaptainQuacklebushsCutlass |  |
+| 1063475 | name | 1 | NightsKiss |  |
+| 1063476 | name | 1 | ShipModelOfTheHMSCape |  |
+| 1063477 | name | 1 | AdmiralsHeartyRum |  |
+| 1063479 | name | 1 | IolosLute |  |
+| 1063480 | name | 1 | GwennosHarp |  |
+| 1063481 | name | 1 | ArcticDeathDealer |  |
+| 1063482 | name | 1 | EnchantedTitanLegBone |  |
+| 1063485 | name | 1 | NoxRangersHeavyCrossbow |  |
+| 1063486 | name | 1 | BlazeOfDeath |  |
+| 1063488 | other | 1 | MonsterStatuette |  |
+| 1063489 | name | 1 | GoldBricks |  |
+| 1070636 | name | 1 | BowOfTheJukaKing |  |
+| 1070637 | name | 1 | PolarBearMask |  |
+| 1070638 | name | 1 | AlchemistsBauble |  |
+| 1070690 | name | 1 | GlovesOfThePugilist |  |
+| 1070691 | name | 1 | OrcishVisage |  |
+| 1070692 | name | 1 | StaffOfPower |  |
+| 1070693 | name | 1 | ShieldOfInvulnerability |  |
+| 1070751 | other | 1 | WarDeclarationGump |  |
+| 1070755 | other | 1 | PlayerVendor |  |
+| 1070756 | other | 1 | PlayerVendor |  |
+| 1070757 | name | 1 | MomentumStrike |  |
+| 1070760 | name | 1 | Guild |  |
+| 1070761 | name | 1 | Guild |  |
+| 1070762 | other | 1 | Guild |  |
+| 1070763 | name | 1 | Guild |  |
+| 1070764 | name | 1 | Guild |  |
+| 1070765 | name | 1 | Guild |  |
+| 1070781 | other | 1 | WarDeclarationGump |  |
+| 1070782 | other | 1 | OtherGuildInfo |  |
+| 1070799 | name | 1 | IndecipherableMap |  |
+| 1070807 | other | 1 | AnimalForm |  |
+| 1070808 | other | 1 | AnimalForm |  |
+| 1070811 | other | 1 | AnimalForm |  |
+| 1070812 | other | 1 | AnimalForm |  |
+| 1070816 | name | 1 | GhostShipAnchor |  |
+| 1070817 | name | 1 | HeartOfTheLion |  |
+| 1070818 | name | 1 | ColdBlood |  |
+| 1070819 | other | 1 | MonsterStatuette |  |
+| 1070823 | other | 1 | Oni |  |
+| 1070853 | name | 1 | WrathOfTheDryad |  |
+| 1070854 | name | 1 | PixieSwatter |  |
+| 1070859 | other | 1 | PlayerMobile |  |
+| 1070874 | name | 1 | PileOfGlacialSnow |  |
+| 1070882 | name | 1 | Mistletoe |  |
+| 1070912 | name | 1 | LesserArtifacts |  |
+| 1070913 | name | 1 | LesserArtifacts |  |
+| 1070914 | name | 1 | LesserArtifacts |  |
+| 1070915 | name | 1 | LesserArtifacts |  |
+| 1070916 | name | 1 | LesserArtifacts |  |
+| 1070917 | name | 1 | LesserArtifacts |  |
+| 1070918 | name | 1 | LesserArtifacts |  |
+| 1070919 | name | 1 | LesserArtifacts |  |
+| 1070920 | name | 1 | LesserArtifacts |  |
+| 1070921 | name | 1 | LesserArtifacts |  |
+| 1070922 | name | 1 | LesserArtifacts |  |
+| 1070924 | name | 1 | LesserArtifacts |  |
+| 1070925 | name | 1 | LesserArtifacts |  |
+| 1070926 | name | 1 | LesserArtifacts |  |
+| 1070927 | name | 1 | LesserArtifacts |  |
+| 1070934 | name | 1 | LesserArtifacts |  |
+| 1070937 | name | 1 | LesserArtifacts |  |
+| 1070973 | other | 1 | PlantType |  |
+| 1070976 | name | 1 | PromotionalToken |  |
+| 1070984 | other | 1 | TreasuresOfTokuno |  |
+| 1070985 | other | 1 | TreasuresOfTokuno |  |
+| 1070986 | other | 1 | TreasuresOfTokuno |  |
+| 1070987 | other | 1 | GreaterArtifacts |  |
+| 1070988 | other | 1 | GreaterArtifacts |  |
+| 1070989 | other | 1 | GreaterArtifacts |  |
+| 1070990 | other | 1 | GreaterArtifacts |  |
+| 1070991 | other | 1 | GreaterArtifacts |  |
+| 1070992 | other | 1 | GreaterArtifacts |  |
+| 1070993 | other | 1 | GreaterArtifacts |  |
+| 1070994 | other | 1 | GreaterArtifacts |  |
+| 1070995 | other | 1 | GreaterArtifacts |  |
+| 1070996 | other | 1 | GreaterArtifacts |  |
+| 1070997 | name | 1 | PromotionalToken |  |
+| 1071012 | other | 1 | TreasuresOfTokuno |  |
+| 1071014 | name | 1 | LesserArtifacts |  |
+| 1071015 | name | 1 | LesserArtifacts |  |
+| 1071023 | name | 1 | BaseTalisman |  |
+| 1071195 | other | 1 | EscortObjective |  |
+| 1071213 | name | 1 | DefCarpentry |  |
+| 1071450 | other | 1 | LesserArtifacts |  |
+| 1071451 | other | 1 | LesserArtifacts |  |
+| 1071452 | other | 1 | LesserArtifacts |  |
+| 1071453 | other | 1 | LesserArtifacts |  |
+| 1071454 | other | 1 | LesserArtifacts |  |
+| 1071455 | other | 1 | LesserArtifacts |  |
+| 1071456 | other | 1 | LesserArtifacts |  |
+| 1071457 | other | 1 | LesserArtifacts |  |
+| 1071458 | other | 1 | LesserArtifacts |  |
+| 1071459 | other | 1 | LesserArtifacts |  |
+| 1071460 | name | 1 | LesserArtifacts |  |
+| 1071904 | other | 1 | PlagueBeastLord |  |
+| 1071917 | other | 1 | PlagueBeastLord |  |
+| 1071918 | other | 1 | PlagueBeastLord |  |
+| 1071919 | other | 1 | PlagueBeastLord |  |
+| 1071920 | other | 1 | PlagueBeastLord |  |
+| 1071921 | other | 1 | PlagueBeastLord |  |
+| 1071945 | other | 1 | ClockworkAssembly |  |
+| 1071946 | other | 1 | ClockworkAssembly |  |
+| 1071947 | other | 1 | ClockworkAssembly |  |
+| 1071948 | other | 1 | ClockworkAssembly |  |
+| 1072070 | other | 1 | Ilhenir |  |
+| 1072081 | name | 1 | SweatOfParoxysmus |  |
+| 1072082 | name | 1 | StringOfPartsOfParoxysmusVictims |  |
+| 1072083 | name | 1 | ParoxysmusCorrodedStein |  |
+| 1072086 | name | 1 | ParoxysmusDinner |  |
+| 1072088 | name | 1 | MangledHeadOfDreadhorn |  |
+| 1072089 | name | 1 | HornOfTheDreadhorn |  |
+| 1072090 | name | 1 | TravestysCollectionOfShells |  |
+| 1072093 | name | 1 | EternallyCorruptTree |  |
+| 1072096 | other | 1 | DefAlchemy |  |
+| 1072099 | other | 1 | DefAlchemy |  |
+| 1072105 | name | 1 | ConfusionBlastPotion |  |
+| 1072106 | other | 1 | DefAlchemy |  |
+| 1072108 | name | 1 | GreaterConfusionBlastPotion |  |
+| 1072109 | other | 1 | DefAlchemy |  |
+| 1072114 | name | 1 | MelisandesFermentedWine |  |
+| 1072115 | name | 1 | MelisandesCorrodedHatchet |  |
+| 1072116 | name | 1 | GrizzledSkullCollection |  |
+| 1072117 | name | 1 | GlobOfMonstreousInterredGrizzle |  |
+| 1072123 | name | 1 | TombstoneOfTheDamned |  |
+| 1072134 | other | 1 | DefBlacksmithy |  |
+| 1072136 | other | 1 | DefBlacksmithy |  |
+| 1072139 | other | 1 | DefBlacksmithy |  |
+| 1072196 | other | 1 | Satyr |  |
+| 1072202 | other | 1 | BaseQuestGump |  |
+| 1072215 | other | 1 | MiniHouses |  |
+| 1072216 | other | 1 | RewardSystem |  |
+| 1072227 | other | 1 | TownEscorts |  |
+| 1072228 | other | 1 | TownEscorts |  |
+| 1072229 | other | 1 | TownEscorts |  |
+| 1072230 | other | 1 | TownEscorts |  |
+| 1072231 | other | 1 | TownEscorts |  |
+| 1072232 | other | 1 | TownEscorts |  |
+| 1072233 | other | 1 | TownEscorts |  |
+| 1072234 | other | 1 | TownEscorts |  |
+| 1072235 | other | 1 | TownEscorts |  |
+| 1072236 | other | 1 | TownEscorts |  |
+| 1072237 | other | 1 | TownEscorts |  |
+| 1072238 | other | 1 | TownEscorts |  |
+| 1072239 | other | 1 | TownEscorts |  |
+| 1072241 | other | 1 | BaseQuiver |  |
+| 1072242 | name | 1 | Heartwood |  |
+| 1072243 | name | 1 | Heartwood |  |
+| 1072244 | name | 1 | Heartwood |  |
+| 1072245 | name | 1 | Heartwood |  |
+| 1072246 | name | 1 | Heartwood |  |
+| 1072247 | name | 1 | Heartwood |  |
+| 1072248 | name | 1 | Heartwood |  |
+| 1072249 | name | 1 | Heartwood |  |
+| 1072250 | name | 1 | Heartwood |  |
+| 1072251 | name | 1 | Heartwood |  |
+| 1072252 | name | 1 | Heartwood |  |
+| 1072253 | other | 1 | Heartwood |  |
+| 1072254 | other | 1 | Heartwood |  |
+| 1072257 | other | 1 | Heartwood |  |
+| 1072259 | other | 1 | Heartwood |  |
+| 1072260 | other | 1 | Heartwood |  |
+| 1072261 | other | 1 | Heartwood |  |
+| 1072262 | other | 1 | Heartwood |  |
+| 1072263 | other | 1 | Heartwood |  |
+| 1072264 | other | 1 | Heartwood |  |
+| 1072265 | other | 1 | Heartwood |  |
+| 1072267 | other | 1 | Heartwood |  |
+| 1072268 | other | 1 | ItemReward |  |
+| 1072272 | other | 1 | NewHavenTraining |  |
+| 1072273 | name | 1 | MLQuest |  |
+| 1072275 | other | 1 | TownEscorts |  |
+| 1072276 | other | 1 | TownEscorts |  |
+| 1072277 | other | 1 | TownEscorts |  |
+| 1072278 | other | 1 | TownEscorts |  |
+| 1072279 | other | 1 | TownEscorts |  |
+| 1072280 | other | 1 | TownEscorts |  |
+| 1072281 | other | 1 | TownEscorts |  |
+| 1072282 | other | 1 | TownEscorts |  |
+| 1072283 | other | 1 | TownEscorts |  |
+| 1072284 | other | 1 | TownEscorts |  |
+| 1072285 | other | 1 | TownEscorts |  |
+| 1072286 | other | 1 | TownEscorts |  |
+| 1072287 | other | 1 | TownEscorts |  |
+| 1072289 | other | 1 | TownEscorts |  |
+| 1072290 | other | 1 | TownEscorts |  |
+| 1072291 | other | 1 | TownEscorts |  |
+| 1072292 | other | 1 | TownEscorts |  |
+| 1072293 | other | 1 | TownEscorts |  |
+| 1072294 | other | 1 | TownEscorts |  |
+| 1072295 | other | 1 | TownEscorts |  |
+| 1072296 | other | 1 | TownEscorts |  |
+| 1072297 | other | 1 | TownEscorts |  |
+| 1072298 | other | 1 | TownEscorts |  |
+| 1072299 | other | 1 | TownEscorts |  |
+| 1072300 | other | 1 | TownEscorts |  |
+| 1072302 | other | 1 | BaseEscortable |  |
+| 1072303 | other | 1 | BaseEscortable |  |
+| 1072312 | other | 1 | TownEscorts |  |
+| 1072313 | other | 1 | TownEscorts |  |
+| 1072314 | other | 1 | NewHaven |  |
+| 1072315 | other | 1 | NewHaven |  |
+| 1072316 | other | 1 | NewHaven |  |
+| 1072317 | other | 1 | NewHaven |  |
+| 1072318 | other | 1 | NewHaven |  |
+| 1072319 | other | 1 | NewHaven |  |
+| 1072320 | other | 1 | NewHaven |  |
+| 1072321 | other | 1 | NewHaven |  |
+| 1072322 | other | 1 | NewHaven |  |
+| 1072323 | other | 1 | NewHaven |  |
+| 1072324 | other | 1 | NewHaven |  |
+| 1072325 | other | 1 | NewHaven |  |
+| 1072326 | other | 1 | NewHaven |  |
+| 1072327 | other | 1 | NewHaven |  |
+| 1072328 | other | 1 | NewHaven |  |
+| 1072329 | other | 1 | NewHaven |  |
+| 1072330 | other | 1 | NewHaven |  |
+| 1072331 | other | 1 | NewHaven |  |
+| 1072332 | other | 1 | NewHaven |  |
+| 1072333 | other | 1 | NewHaven |  |
+| 1072334 | other | 1 | NewHaven |  |
+| 1072335 | other | 1 | NewHaven |  |
+| 1072336 | other | 1 | NewHaven |  |
+| 1072337 | other | 1 | NewHaven |  |
+| 1072339 | name | 1 | Sanctuary |  |
+| 1072340 | other | 1 | Sanctuary |  |
+| 1072341 | other | 1 | ItemReward |  |
+| 1072342 | other | 1 | Sanctuary |  |
+| 1072343 | other | 1 | Sanctuary |  |
+| 1072344 | other | 1 | Sanctuary |  |
+| 1072368 | name | 1 | Sanctuary |  |
+| 1072369 | name | 1 | Sanctuary |  |
+| 1072370 | name | 1 | LostItems |  |
+| 1072371 | name | 1 | Sanctuary |  |
+| 1072372 | name | 1 | Sanctuary |  |
+| 1072374 | name | 1 | Sanctuary |  |
+| 1072387 | name | 1 | BaseTalisman |  |
+| 1072388 | name | 1 | BaseTalisman |  |
+| 1072399 | other | 1 | BaseTalisman |  |
+| 1072401 | other | 1 | BaseTalisman |  |
+| 1072413 | other | 1 | BaseTalisman |  |
+| 1072418 | other | 1 | BaseTalisman |  |
+| 1072419 | other | 1 | BaseTalisman |  |
+| 1072420 | other | 1 | BaseTalisman |  |
+| 1072421 | other | 1 | BaseTalisman |  |
+| 1072423 | other | 1 | BaseTalisman |  |
+| 1072424 | other | 1 | BaseTalisman |  |
+| 1072425 | other | 1 | BaseTalisman |  |
+| 1072426 | other | 1 | BaseTalisman |  |
+| 1072427 | other | 1 | BaseTalisman |  |
+| 1072428 | other | 1 | BaseTalisman |  |
+| 1072429 | other | 1 | BaseTalisman |  |
+| 1072430 | other | 1 | BaseTalisman |  |
+| 1072431 | other | 1 | BaseTalisman |  |
+| 1072432 | other | 1 | BaseTalisman |  |
+| 1072433 | other | 1 | BaseTalisman |  |
+| 1072435 | other | 1 | BaseTalisman |  |
+| 1072438 | other | 1 | BaseTalisman |  |
+| 1072440 | other | 1 | BaseTalisman |  |
+| 1072441 | other | 1 | BaseTalisman |  |
+| 1072443 | other | 1 | BaseTalisman |  |
+| 1072444 | other | 1 | BaseTalisman |  |
+| 1072445 | other | 1 | BaseTalisman |  |
+| 1072446 | other | 1 | BaseTalisman |  |
+| 1072447 | other | 1 | BaseTalisman |  |
+| 1072448 | other | 1 | BaseTalisman |  |
+| 1072449 | other | 1 | BaseTalisman |  |
+| 1072450 | other | 1 | BaseTalisman |  |
+| 1072451 | other | 1 | BaseTalisman |  |
+| 1072452 | other | 1 | BaseTalisman |  |
+| 1072453 | other | 1 | BaseTalisman |  |
+| 1072454 | other | 1 | BaseTalisman |  |
+| 1072455 | other | 1 | BaseTalisman |  |
+| 1072456 | other | 1 | BaseTalisman |  |
+| 1072457 | other | 1 | BaseTalisman |  |
+| 1072458 | other | 1 | BaseTalisman |  |
+| 1072461 | other | 1 | BaseTalisman |  |
+| 1072462 | other | 1 | BaseTalisman |  |
+| 1072465 | other | 1 | BaseTalisman |  |
+| 1072468 | other | 1 | BaseTalisman |  |
+| 1072469 | other | 1 | BaseTalisman |  |
+| 1072470 | other | 1 | BaseTalisman |  |
+| 1072473 | other | 1 | BaseTalisman |  |
+| 1072474 | other | 1 | BaseTalisman |  |
+| 1072476 | other | 1 | BaseTalisman |  |
+| 1072477 | other | 1 | BaseTalisman |  |
+| 1072478 | other | 1 | BaseTalisman |  |
+| 1072479 | other | 1 | BaseTalisman |  |
+| 1072480 | other | 1 | BaseTalisman |  |
+| 1072481 | other | 1 | BaseTalisman |  |
+| 1072483 | other | 1 | BaseTalisman |  |
+| 1072485 | other | 1 | BaseTalisman |  |
+| 1072486 | other | 1 | BaseTalisman |  |
+| 1072487 | other | 1 | BaseTalisman |  |
+| 1072489 | other | 1 | BaseTalisman |  |
+| 1072490 | other | 1 | BaseTalisman |  |
+| 1072491 | other | 1 | BaseTalisman |  |
+| 1072492 | other | 1 | BaseTalisman |  |
+| 1072493 | other | 1 | BaseTalisman |  |
+| 1072495 | other | 1 | BaseTalisman |  |
+| 1072498 | other | 1 | BaseTalisman |  |
+| 1072516 | other | 1 | TransientItem |  |
+| 1072533 | other | 1 | ResourceInfo |  |
+| 1072534 | other | 1 | ResourceInfo |  |
+| 1072535 | other | 1 | ResourceInfo |  |
+| 1072536 | other | 1 | ResourceInfo |  |
+| 1072538 | other | 1 | ResourceInfo |  |
+| 1072539 | other | 1 | ResourceInfo |  |
+| 1072540 | other | 1 | Lumberjacking |  |
+| 1072541 | other | 1 | Lumberjacking |  |
+| 1072542 | other | 1 | Lumberjacking |  |
+| 1072543 | other | 1 | Lumberjacking |  |
+| 1072544 | other | 1 | Lumberjacking |  |
+| 1072545 | other | 1 | Lumberjacking |  |
+| 1072546 | other | 1 | Lumberjacking |  |
+| 1072547 | other | 1 | Lumberjacking |  |
+| 1072548 | other | 1 | Lumberjacking |  |
+| 1072549 | other | 1 | Lumberjacking |  |
+| 1072550 | other | 1 | Lumberjacking |  |
+| 1072551 | other | 1 | Lumberjacking |  |
+| 1072560 | name | 1 | Sanctuary |  |
+| 1072561 | other | 1 | Sanctuary |  |
+| 1072562 | other | 1 | Mining |  |
+| 1072564 | other | 1 | Mining |  |
+| 1072566 | other | 1 | Mining |  |
+| 1072567 | other | 1 | Mining |  |
+| 1072568 | other | 1 | Mining |  |
+| 1072570 | other | 1 | Mining |  |
+| 1072571 | other | 1 | Sanctuary |  |
+| 1072572 | other | 1 | Sanctuary |  |
+| 1072573 | other | 1 | Sanctuary |  |
+| 1072574 | other | 1 | Sanctuary |  |
+| 1072575 | other | 1 | Sanctuary |  |
+| 1072576 | other | 1 | Sanctuary |  |
+| 1072577 | other | 1 | Sanctuary |  |
+| 1072578 | other | 1 | Sanctuary |  |
+| 1072579 | other | 1 | Sanctuary |  |
+| 1072581 | other | 1 | Sanctuary |  |
+| 1072582 | other | 1 | Sanctuary |  |
+| 1072583 | other | 1 | ItemReward |  |
+| 1072584 | other | 1 | ItemReward |  |
+| 1072585 | other | 1 | Sanctuary |  |
+| 1072587 | other | 1 | Sanctuary |  |
+| 1072588 | other | 1 | Sanctuary |  |
+| 1072589 | other | 1 | LostItems |  |
+| 1072590 | other | 1 | LostItems |  |
+| 1072591 | other | 1 | LostItems |  |
+| 1072593 | other | 1 | Sanctuary |  |
+| 1072594 | other | 1 | Sanctuary |  |
+| 1072595 | other | 1 | Sanctuary |  |
+| 1072597 | other | 1 | Fishing |  |
+| 1072627 | other | 1 | RunicFletcherTool |  |
+| 1072633 | other | 1 | RunicDovetailSaw |  |
+| 1072650 | other | 1 | CraftItem |  |
+| 1072651 | other | 1 | CraftGumpItem |  |
+| 1072657 | other | 1 | Sanctuary |  |
+| 1072658 | other | 1 | PotionKeg |  |
+| 1072667 | other | 1 | Sanctuary |  |
+| 1072668 | other | 1 | Sanctuary |  |
+| 1072686 | other | 1 | Sanctuary |  |
+| 1072688 | other | 1 | Sanctuary |  |
+| 1072692 | name | 1 | Sanctuary |  |
+| 1072693 | name | 1 | Sanctuary |  |
+| 1072694 | name | 1 | Sanctuary |  |
+| 1072706 | other | 1 | ItemReward |  |
+| 1072707 | other | 1 | Sanctuary |  |
+| 1072708 | other | 1 | Sanctuary |  |
+| 1072709 | other | 1 | Sanctuary |  |
+| 1072710 | other | 1 | Sanctuary |  |
+| 1072711 | other | 1 | Sanctuary |  |
+| 1072712 | other | 1 | Sanctuary |  |
+| 1072713 | other | 1 | Sanctuary |  |
+| 1072714 | other | 1 | Sanctuary |  |
+| 1072715 | other | 1 | Sanctuary |  |
+| 1072744 | name | 1 | OfficialSealingWax |  |
+| 1072752 | name | 1 | Spellweaving |  |
+| 1072753 | name | 1 | Spellweaving |  |
+| 1072754 | name | 1 | Spellweaving |  |
+| 1072755 | name | 1 | Spellweaving |  |
+| 1072756 | name | 1 | Spellweaving |  |
+| 1072757 | name | 1 | Spellweaving |  |
+| 1072758 | name | 1 | Spellweaving |  |
+| 1072761 | other | 1 | Spellweaving |  |
+| 1072762 | other | 1 | Spellweaving |  |
+| 1072766 | other | 1 | Spellweaving |  |
+| 1072773 | other | 1 | Spellweaving |  |
+| 1072774 | other | 1 | Spellweaving |  |
+| 1072778 | other | 1 | Spellweaving |  |
+| 1072779 | other | 1 | Spellweaving |  |
+| 1072780 | other | 1 | Spellweaving |  |
+| 1072782 | name | 1 | Heritage |  |
+| 1072783 | name | 1 | Heritage |  |
+| 1072784 | name | 1 | Heritage |  |
+| 1072785 | name | 1 | Heritage |  |
+| 1072786 | name | 1 | Heritage |  |
+| 1072787 | name | 1 | Heritage |  |
+| 1072798 | name | 1 | Spellweaving |  |
+| 1072802 | other | 1 | Heritage |  |
+| 1072803 | other | 1 | Heritage |  |
+| 1072804 | other | 1 | Heritage |  |
+| 1072805 | other | 1 | Heritage |  |
+| 1072806 | other | 1 | Heritage |  |
+| 1072807 | other | 1 | Heritage |  |
+| 1072809 | other | 1 | Heritage |  |
+| 1072810 | other | 1 | Heritage |  |
+| 1072811 | other | 1 | Heritage |  |
+| 1072812 | other | 1 | Heritage |  |
+| 1072813 | other | 1 | Heritage |  |
+| 1072814 | other | 1 | Heritage |  |
+| 1072822 | other | 1 | Heritage |  |
+| 1072823 | other | 1 | Heritage |  |
+| 1072824 | other | 1 | Heritage |  |
+| 1072825 | other | 1 | Heritage |  |
+| 1072826 | other | 1 | Heritage |  |
+| 1072827 | other | 1 | Heritage |  |
+| 1072829 | other | 1 | Heritage |  |
+| 1072830 | other | 1 | Heritage |  |
+| 1072831 | other | 1 | Heritage |  |
+| 1072832 | other | 1 | Heritage |  |
+| 1072833 | other | 1 | Heritage |  |
+| 1072834 | other | 1 | Heritage |  |
+| 1072848 | name | 1 | ParasiticPotion |  |
+| 1072849 | name | 1 | DarkglowPotion |  |
+| 1072866 | name | 1 | DefCarpentry |  |
+| 1072870 | name | 1 | DefCarpentry |  |
+| 1072872 | name | 1 | DefCarpentry |  |
+| 1072873 | name | 1 | DefCarpentry |  |
+| 1072881 | name | 1 | HoveringWisp |  |
+| 1072905 | name | 1 | Heartwood |  |
+| 1072911 | name | 1 | Heartwood |  |
+| 1072913 | name | 1 | Heartwood |  |
+| 1072914 | name | 1 | Heartwood |  |
+| 1072917 | name | 1 | Heartwood |  |
+| 1072940 | name | 1 | DefInscription |  |
+| 1072941 | name | 1 | InvisibilityPotion |  |
+| 1072963 | other | 1 | Heartwood |  |
+| 1072966 | other | 1 | Heartwood |  |
+| 1072967 | other | 1 | Heartwood |  |
+| 1072968 | other | 1 | Heartwood |  |
+| 1072969 | other | 1 | Heartwood |  |
+| 1072973 | other | 1 | Heartwood |  |
+| 1072974 | other | 1 | Heartwood |  |
+| 1072983 | name | 1 | Heartwood |  |
+| 1072984 | name | 1 | Heartwood |  |
+| 1072985 | name | 1 | Heartwood |  |
+| 1072986 | name | 1 | Heartwood |  |
+| 1072987 | name | 1 | Heartwood |  |
+| 1072988 | name | 1 | Heartwood |  |
+| 1072989 | name | 1 | Heartwood |  |
+| 1072990 | name | 1 | Heartwood |  |
+| 1072991 | name | 1 | Heartwood |  |
+| 1072992 | name | 1 | Heartwood |  |
+| 1072993 | name | 1 | Ilshenar |  |
+| 1072994 | name | 1 | Ilshenar |  |
+| 1072995 | name | 1 | Sanctuary |  |
+| 1072996 | name | 1 | Heartwood |  |
+| 1072997 | name | 1 | Heartwood |  |
+| 1072998 | name | 1 | Heartwood |  |
+| 1072999 | name | 1 | Heartwood |  |
+| 1073000 | name | 1 | Heartwood |  |
+| 1073001 | name | 1 | Heartwood |  |
+| 1073002 | name | 1 | Heartwood |  |
+| 1073003 | name | 1 | Heartwood |  |
+| 1073004 | name | 1 | Heartwood |  |
+| 1073007 | name | 1 | Heartwood |  |
+| 1073008 | name | 1 | Heartwood |  |
+| 1073009 | other | 1 | Heartwood |  |
+| 1073011 | other | 1 | Heartwood |  |
+| 1073012 | other | 1 | Heartwood |  |
+| 1073013 | other | 1 | Heartwood |  |
+| 1073014 | other | 1 | Heartwood |  |
+| 1073015 | other | 1 | Heartwood |  |
+| 1073016 | other | 1 | Heartwood |  |
+| 1073017 | other | 1 | Heartwood |  |
+| 1073018 | other | 1 | Heartwood |  |
+| 1073020 | other | 1 | Heartwood |  |
+| 1073021 | other | 1 | Heartwood |  |
+| 1073022 | other | 1 | Heartwood |  |
+| 1073025 | other | 1 | Heartwood |  |
+| 1073026 | other | 1 | Ilshenar |  |
+| 1073027 | other | 1 | Heartwood |  |
+| 1073028 | other | 1 | Ilshenar |  |
+| 1073029 | other | 1 | Sanctuary |  |
+| 1073030 | other | 1 | Heartwood |  |
+| 1073031 | other | 1 | Heartwood |  |
+| 1073032 | other | 1 | Heartwood |  |
+| 1073033 | other | 1 | Heartwood |  |
+| 1073036 | other | 1 | Heartwood |  |
+| 1073048 | name | 1 | Heartwood |  |
+| 1073050 | name | 1 | Heartwood |  |
+| 1073053 | name | 1 | Heartwood |  |
+| 1073055 | name | 1 | Heartwood |  |
+| 1073057 | name | 1 | Heartwood |  |
+| 1073061 | name | 1 | Heartwood |  |
+| 1073062 | name | 1 | Heartwood |  |
+| 1073067 | name | 1 | Heartwood |  |
+| 1073068 | name | 1 | Heartwood |  |
+| 1073069 | name | 1 | Heartwood |  |
+| 1073070 | name | 1 | Heartwood |  |
+| 1073071 | name | 1 | Ilshenar |  |
+| 1073072 | name | 1 | Heartwood |  |
+| 1073073 | name | 1 | Heartwood |  |
+| 1073074 | name | 1 | Heartwood |  |
+| 1073075 | name | 1 | Heartwood |  |
+| 1073076 | name | 1 | Heartwood |  |
+| 1073077 | name | 1 | Heartwood |  |
+| 1073078 | name | 1 | Heartwood |  |
+| 1073079 | name | 1 | Heartwood |  |
+| 1073080 | name | 1 | Heartwood |  |
+| 1073081 | name | 1 | Heartwood |  |
+| 1073082 | name | 1 | Sanctuary |  |
+| 1073083 | name | 1 | Heartwood |  |
+| 1073084 | name | 1 | Heartwood |  |
+| 1073085 | name | 1 | Sanctuary |  |
+| 1073087 | name | 1 | Heartwood |  |
+| 1073088 | name | 1 | Heartwood |  |
+| 1073089 | name | 1 | Heartwood |  |
+| 1073126 | other | 1 | DefBlacksmithy |  |
+| 1073128 | name | 1 | APersonalLetterAddressedToAhie |  |
+| 1073129 | name | 1 | LostItems |  |
+| 1073131 | name | 1 | FriendsOfTheLibraryApplication |  |
+| 1073132 | name | 1 | SealingWaxOrderAddressedToPetrus |  |
+| 1073133 | name | 1 | SpeckledPoisonSac |  |
+| 1073135 | name | 1 | NotarizedApplication |  |
+| 1073136 | name | 1 | FriendOfTheLibraryToken |  |
+| 1073137 | name | 1 | ABauble |  |
+| 1073138 | name | 1 | MiniatureMushroom |  |
+| 1073139 | name | 1 | SerpentFangSectBadge |  |
+| 1073140 | name | 1 | TigerClawSectBadge |  |
+| 1073141 | name | 1 | DragonFlameSectBadge |  |
+| 1073159 | name | 1 | ProtectorsEssence |  |
+| 1073160 | name | 1 | CrystallineFragments |  |
+| 1073162 | name | 1 | IcyHeart |  |
+| 1073290 | other | 1 | BarkeeperTitleGump |  |
+| 1073291 | other | 1 | BarkeeperTitleGump |  |
+| 1073292 | other | 1 | BarkeeperTitleGump |  |
+| 1073297 | other | 1 | BarkeeperTitleGump |  |
+| 1073298 | other | 1 | BarkeeperTitleGump |  |
+| 1073362 | name | 1 | TradeGlasses |  |
+| 1073363 | name | 1 | ArtsGlasses |  |
+| 1073364 | name | 1 | MaritimeGlasses |  |
+| 1073373 | name | 1 | TreasureTrinketGlasses |  |
+| 1073374 | name | 1 | WizardsGlasses |  |
+| 1073376 | name | 1 | PoisonedGlasses |  |
+| 1073377 | name | 1 | NecromanticGlasses |  |
+| 1073378 | name | 1 | LightOfWayGlasses |  |
+| 1073379 | name | 1 | AnthropomorphistGlasses |  |
+| 1073380 | name | 1 | FoldedSteelGlasses |  |
+| 1073381 | name | 1 | MaceShieldGlasses |  |
+| 1073382 | name | 1 | LyricalGlasses |  |
+| 1073387 | name | 1 | ElvenWashbasinEastAddon |  |
+| 1073399 | name | 1 | DefCarpentry |  |
+| 1073401 | name | 1 | DefCarpentry |  |
+| 1073402 | name | 1 | DefCarpentry |  |
+| 1073403 | name | 1 | DefCarpentry |  |
+| 1073426 | name | 1 | ClockworkAssembly |  |
+| 1073464 | other | 1 | DefInscription |  |
+| 1073466 | name | 1 | DefCarpentry |  |
+| 1073480 | name | 1 | ArcaneFocus |  |
+| 1073555 | other | 1 | BaseCreature |  |
+| 1073561 | other | 1 | Ilshenar |  |
+| 1073562 | other | 1 | Heartwood |  |
+| 1073563 | other | 1 | Heartwood |  |
+| 1073564 | other | 1 | Heartwood |  |
+| 1073565 | other | 1 | Heartwood |  |
+| 1073566 | other | 1 | Heartwood |  |
+| 1073567 | other | 1 | Heartwood |  |
+| 1073568 | other | 1 | Heartwood |  |
+| 1073569 | other | 1 | Heartwood |  |
+| 1073570 | other | 1 | Heartwood |  |
+| 1073571 | other | 1 | Heartwood |  |
+| 1073572 | other | 1 | Sanctuary |  |
+| 1073573 | other | 1 | Heartwood |  |
+| 1073574 | other | 1 | Heartwood |  |
+| 1073575 | other | 1 | Sanctuary |  |
+| 1073577 | other | 1 | Heartwood |  |
+| 1073578 | other | 1 | Heartwood |  |
+| 1073579 | other | 1 | Heartwood |  |
+| 1073581 | other | 1 | Ilshenar |  |
+| 1073582 | other | 1 | Heartwood |  |
+| 1073583 | other | 1 | Heartwood |  |
+| 1073584 | other | 1 | Heartwood |  |
+| 1073585 | other | 1 | Heartwood |  |
+| 1073586 | other | 1 | Heartwood |  |
+| 1073587 | other | 1 | Heartwood |  |
+| 1073588 | other | 1 | Heartwood |  |
+| 1073589 | other | 1 | Heartwood |  |
+| 1073590 | other | 1 | Heartwood |  |
+| 1073591 | other | 1 | Heartwood |  |
+| 1073592 | other | 1 | Sanctuary |  |
+| 1073593 | other | 1 | Heartwood |  |
+| 1073594 | other | 1 | Heartwood |  |
+| 1073595 | other | 1 | Sanctuary |  |
+| 1073597 | other | 1 | Heartwood |  |
+| 1073598 | other | 1 | Heartwood |  |
+| 1073599 | other | 1 | Heartwood |  |
+| 1073620 | other | 1 | CraftGumpItem |  |
+| 1073622 | other | 1 | BaseFish |  |
+| 1073623 | other | 1 | BaseFish |  |
+| 1073655 | name | 1 | Heartwood |  |
+| 1073656 | name | 1 | Heartwood |  |
+| 1073658 | name | 1 | Heartwood |  |
+| 1073660 | name | 1 | Heartwood |  |
+| 1073661 | name | 1 | Sanctuary |  |
+| 1073662 | name | 1 | Heartwood |  |
+| 1073663 | name | 1 | Heartwood |  |
+| 1073664 | name | 1 | Heartwood |  |
+| 1073665 | name | 1 | Heartwood |  |
+| 1073666 | name | 1 | Heartwood |  |
+| 1073694 | other | 1 | Heartwood |  |
+| 1073695 | other | 1 | Heartwood |  |
+| 1073697 | other | 1 | Heartwood |  |
+| 1073699 | other | 1 | Heartwood |  |
+| 1073700 | other | 1 | Sanctuary |  |
+| 1073701 | other | 1 | Heartwood |  |
+| 1073702 | other | 1 | Heartwood |  |
+| 1073703 | other | 1 | Heartwood |  |
+| 1073704 | other | 1 | Heartwood |  |
+| 1073705 | other | 1 | Heartwood |  |
+| 1073735 | other | 1 | Heartwood |  |
+| 1073736 | other | 1 | Heartwood |  |
+| 1073738 | other | 1 | Heartwood |  |
+| 1073740 | other | 1 | Heartwood |  |
+| 1073741 | other | 1 | Sanctuary |  |
+| 1073742 | other | 1 | Heartwood |  |
+| 1073744 | other | 1 | Heartwood |  |
+| 1073745 | other | 1 | Heartwood |  |
+| 1073787 | other | 1 | Heartwood |  |
+| 1073823 | name | 1 | PurpleFrog |  |
+| 1073824 | name | 1 | AlbinoFrog |  |
+| 1073825 | name | 1 | KillerFrog |  |
+| 1073826 | name | 1 | SpeckledCrab |  |
+| 1073827 | name | 1 | LongClawCrab |  |
+| 1073828 | name | 1 | GoldenBroadtail |  |
+| 1073829 | name | 1 | MinocBlueFish |  |
+| 1073830 | name | 1 | NujelmHoneyFish |  |
+| 1073831 | name | 1 | YellowFinBluebelly |  |
+| 1073832 | name | 1 | SpinedScratcherFish |  |
+| 1073833 | name | 1 | SpottedBuccaneer |  |
+| 1073834 | name | 1 | RedDartFish |  |
+| 1073835 | name | 1 | MakotoCourtesanFish |  |
+| 1073836 | name | 1 | VesperReefTiger |  |
+| 1073864 | other | 1 | NewHaven |  |
+| 1073865 | other | 1 | NewHaven |  |
+| 1073866 | other | 1 | NewHaven |  |
+| 1073867 | other | 1 | NewHaven |  |
+| 1073868 | other | 1 | NewHaven |  |
+| 1073869 | other | 1 | NewHaven |  |
+| 1073870 | other | 1 | NewHaven |  |
+| 1073871 | other | 1 | NewHaven |  |
+| 1073872 | other | 1 | NewHaven |  |
+| 1073873 | other | 1 | NewHaven |  |
+| 1073874 | other | 1 | NewHaven |  |
+| 1073875 | other | 1 | NewHaven |  |
+| 1073876 | name | 1 | Heartwood |  |
+| 1073877 | name | 1 | Heartwood |  |
+| 1073878 | name | 1 | Heartwood |  |
+| 1073879 | name | 1 | Heartwood |  |
+| 1073880 | name | 1 | Heartwood |  |
+| 1073881 | name | 1 | Heartwood |  |
+| 1073882 | name | 1 | Heartwood |  |
+| 1073895 | name | 1 | Heartwood |  |
+| 1073901 | name | 1 | Heartwood |  |
+| 1073902 | name | 1 | Heartwood |  |
+| 1073903 | name | 1 | Heartwood |  |
+| 1073905 | name | 1 | Heartwood |  |
+| 1073906 | name | 1 | Heartwood |  |
+| 1073907 | name | 1 | Heartwood |  |
+| 1073908 | name | 1 | Heartwood |  |
+| 1073910 | name | 1 | Heartwood |  |
+| 1073911 | name | 1 | Heartwood |  |
+| 1073912 | name | 1 | Heartwood |  |
+| 1073913 | name | 1 | Heartwood |  |
+| 1073915 | name | 1 | Heartwood |  |
+| 1073922 | other | 1 | Heartwood |  |
+| 1073923 | other | 1 | Heartwood |  |
+| 1073924 | other | 1 | Heartwood |  |
+| 1073925 | other | 1 | Heartwood |  |
+| 1073926 | other | 1 | Heartwood |  |
+| 1073927 | other | 1 | Heartwood |  |
+| 1073928 | other | 1 | Heartwood |  |
+| 1073940 | other | 1 | Heartwood |  |
+| 1073941 | other | 1 | Heartwood |  |
+| 1073947 | other | 1 | Heartwood |  |
+| 1073948 | other | 1 | Heartwood |  |
+| 1073949 | other | 1 | Heartwood |  |
+| 1073951 | other | 1 | Heartwood |  |
+| 1073952 | other | 1 | Heartwood |  |
+| 1073953 | other | 1 | Heartwood |  |
+| 1073954 | other | 1 | Heartwood |  |
+| 1073956 | other | 1 | Heartwood |  |
+| 1073957 | other | 1 | Heartwood |  |
+| 1073958 | other | 1 | Heartwood |  |
+| 1073959 | other | 1 | Heartwood |  |
+| 1073961 | other | 1 | Heartwood |  |
+| 1073967 | name | 1 | MLQuest |  |
+| 1073974 | other | 1 | Heartwood |  |
+| 1073976 | other | 1 | Heartwood |  |
+| 1073977 | other | 1 | Heartwood |  |
+| 1073980 | other | 1 | Heartwood |  |
+| 1073998 | other | 1 | BoonCollector |  |
+| 1073999 | other | 1 | BoonCollector |  |
+| 1074000 | other | 1 | BoonCollector |  |
+| 1074001 | other | 1 | BoonCollector |  |
+| 1074002 | other | 1 | BoonCollector |  |
+| 1074003 | other | 1 | BoonCollector |  |
+| 1074004 | other | 1 | BoonCollector |  |
+| 1074005 | other | 1 | BoonCollector |  |
+| 1074006 | other | 1 | BoonCollector |  |
+| 1074007 | other | 1 | BoonCollector |  |
+| 1074018 | name | 1 | Sanctuary |  |
+| 1074019 | name | 1 | Sanctuary |  |
+| 1074020 | name | 1 | Sanctuary |  |
+| 1074021 | name | 1 | Sanctuary |  |
+| 1074022 | name | 1 | Sanctuary |  |
+| 1074023 | name | 1 | Sanctuary |  |
+| 1074024 | name | 1 | Sanctuary |  |
+| 1074036 | name | 1 | Sanctuary |  |
+| 1074037 | name | 1 | Sanctuary |  |
+| 1074043 | name | 1 | Sanctuary |  |
+| 1074044 | name | 1 | Sanctuary |  |
+| 1074045 | name | 1 | Sanctuary |  |
+| 1074047 | name | 1 | Sanctuary |  |
+| 1074048 | name | 1 | Sanctuary |  |
+| 1074050 | name | 1 | Sanctuary |  |
+| 1074052 | name | 1 | Sanctuary |  |
+| 1074054 | name | 1 | Sanctuary |  |
+| 1074055 | name | 1 | Sanctuary |  |
+| 1074066 | other | 1 | Heartwood |  |
+| 1074067 | other | 1 | Heartwood |  |
+| 1074068 | other | 1 | Heartwood |  |
+| 1074069 | other | 1 | Heartwood |  |
+| 1074070 | other | 1 | Heartwood |  |
+| 1074071 | other | 1 | Heartwood |  |
+| 1074072 | other | 1 | Heartwood |  |
+| 1074084 | other | 1 | Heartwood |  |
+| 1074085 | other | 1 | Heartwood |  |
+| 1074091 | other | 1 | Heartwood |  |
+| 1074092 | other | 1 | Heartwood |  |
+| 1074093 | other | 1 | Heartwood |  |
+| 1074095 | other | 1 | Heartwood |  |
+| 1074096 | other | 1 | Heartwood |  |
+| 1074097 | other | 1 | Heartwood |  |
+| 1074098 | other | 1 | Heartwood |  |
+| 1074100 | other | 1 | Heartwood |  |
+| 1074101 | other | 1 | Heartwood |  |
+| 1074102 | other | 1 | Heartwood |  |
+| 1074103 | other | 1 | Heartwood |  |
+| 1074105 | other | 1 | Heartwood |  |
+| 1074112 | other | 1 | Sanctuary |  |
+| 1074113 | other | 1 | Sanctuary |  |
+| 1074114 | other | 1 | Sanctuary |  |
+| 1074115 | other | 1 | Sanctuary |  |
+| 1074116 | other | 1 | Sanctuary |  |
+| 1074117 | other | 1 | Sanctuary |  |
+| 1074118 | other | 1 | Sanctuary |  |
+| 1074130 | other | 1 | Sanctuary |  |
+| 1074131 | other | 1 | Sanctuary |  |
+| 1074137 | other | 1 | Sanctuary |  |
+| 1074138 | other | 1 | Sanctuary |  |
+| 1074139 | other | 1 | Sanctuary |  |
+| 1074141 | other | 1 | Sanctuary |  |
+| 1074142 | other | 1 | Sanctuary |  |
+| 1074144 | other | 1 | Sanctuary |  |
+| 1074146 | other | 1 | Sanctuary |  |
+| 1074148 | other | 1 | Sanctuary |  |
+| 1074149 | other | 1 | Sanctuary |  |
+| 1074160 | other | 1 | Spellweaving |  |
+| 1074161 | name | 1 | BedlamTeleporter |  |
+| 1074166 | other | 1 | Spellweaving |  |
+| 1074167 | other | 1 | Spellweaving |  |
+| 1074174 | other | 1 | Heritage |  |
+| 1074175 | other | 1 | Heritage |  |
+| 1074176 | other | 1 | Heritage |  |
+| 1074177 | other | 1 | Heritage |  |
+| 1074178 | name | 1 | SapOfSosaria |  |
+| 1074183 | other | 1 | Heartwood |  |
+| 1074191 | other | 1 | Heartwood |  |
+| 1074193 | other | 1 | Sanctuary |  |
+| 1074196 | other | 1 | Sanctuary |  |
+| 1074214 | other | 1 | Sanctuary |  |
+| 1074217 | other | 1 | Sanctuary |  |
+| 1074219 | other | 1 | Heartwood |  |
+| 1074229 | name | 1 | CoilsFang |  |
+| 1074230 | name | 1 | ThrashersTail |  |
+| 1074231 | name | 1 | AbscessTail |  |
+| 1074232 | name | 1 | ThorvaldsMedallion |  |
+| 1074233 | name | 1 | TaintedSeeds |  |
+| 1074234 | name | 1 | SalivasFeather |  |
+| 1074236 | other | 1 | Aquarium |  |
+| 1074239 | other | 1 | Aquarium |  |
+| 1074240 | other | 1 | Aquarium |  |
+| 1074242 | other | 1 | Aquarium |  |
+| 1074267 | other | 1 | PlantType |  |
+| 1074269 | name | 1 | PrismaticCrystal |  |
+| 1074280 | name | 1 | Heartwood |  |
+| 1074283 | name | 1 | Spellweaving |  |
+| 1074284 | name | 1 | Spellweaving |  |
+| 1074285 | other | 1 | Spellweaving |  |
+| 1074286 | other | 1 | Spellweaving |  |
+| 1074287 | other | 1 | Spellweaving |  |
+| 1074288 | other | 1 | Spellweaving |  |
+| 1074289 | other | 1 | Spellweaving |  |
+| 1074290 | other | 1 | Spellweaving |  |
+| 1074291 | other | 1 | Spellweaving |  |
+| 1074292 | other | 1 | Spellweaving |  |
+| 1074293 | name | 1 | Spellweaving |  |
+| 1074294 | name | 1 | Spellweaving |  |
+| 1074297 | other | 1 | Spellweaving |  |
+| 1074298 | other | 1 | Spellweaving |  |
+| 1074300 | other | 1 | Spellweaving |  |
+| 1074302 | other | 1 | Spellweaving |  |
+| 1074310 | other | 1 | Spellweaving |  |
+| 1074311 | other | 1 | Spellweaving |  |
+| 1074313 | other | 1 | Spellweaving |  |
+| 1074314 | other | 1 | Spellweaving |  |
+| 1074315 | other | 1 | Spellweaving |  |
+| 1074316 | other | 1 | Spellweaving |  |
+| 1074317 | other | 1 | Spellweaving |  |
+| 1074318 | other | 1 | Spellweaving |  |
+| 1074319 | other | 1 | Spellweaving |  |
+| 1074321 | other | 1 | Spellweaving |  |
+| 1074349 | name | 1 | Britannia |  |
+| 1074350 | name | 1 | Heritage |  |
+| 1074351 | name | 1 | Heritage |  |
+| 1074352 | name | 1 | Ilshenar |  |
+| 1074353 | name | 1 | Heritage |  |
+| 1074354 | name | 1 | Britannia |  |
+| 1074356 | name | 1 | GiftForArielle |  |
+| 1074357 | other | 1 | Britannia |  |
+| 1074363 | name | 1 | ToyBoat |  |
+| 1074364 | name | 1 | WaterloggedBoots |  |
+| 1074367 | other | 1 | Aquarium |  |
+| 1074368 | other | 1 | Aquarium |  |
+| 1074369 | other | 1 | Aquarium |  |
+| 1074370 | other | 1 | Aquarium |  |
+| 1074371 | other | 1 | Aquarium |  |
+| 1074373 | other | 1 | Aquarium |  |
+| 1074395 | name | 1 | MelisandesHairDye |  |
+| 1074396 | name | 1 | MelisandesHairDye |  |
+| 1074397 | name | 1 | AOS |  |
+| 1074398 | other | 1 | BoonCollector |  |
+| 1074399 | other | 1 | BoonCollector |  |
+| 1074400 | other | 1 | BoonCollector |  |
+| 1074402 | name | 1 | SpecialHairDye |  |
+| 1074403 | other | 1 | BoonCollector |  |
+| 1074404 | other | 1 | BoonCollector |  |
+| 1074405 | other | 1 | BoonCollector |  |
+| 1074406 | other | 1 | BoonCollector |  |
+| 1074407 | other | 1 | BoonCollector |  |
+| 1074408 | other | 1 | BoonCollector |  |
+| 1074409 | other | 1 | BoonCollector |  |
+| 1074410 | other | 1 | BoonCollector |  |
+| 1074411 | other | 1 | BoonCollector |  |
+| 1074412 | other | 1 | BoonCollector |  |
+| 1074413 | other | 1 | BoonCollector |  |
+| 1074414 | name | 1 | SeaHorse |  |
+| 1074415 | name | 1 | BrineShrimp |  |
+| 1074422 | other | 1 | BaseFish |  |
+| 1074423 | other | 1 | BaseFish |  |
+| 1074424 | other | 1 | BaseFish |  |
+| 1074425 | other | 1 | BaseFish |  |
+| 1074428 | other | 1 | Aquarium |  |
+| 1074431 | name | 1 | VacationWafer |  |
+| 1074459 | other | 1 | Britannia |  |
+| 1074460 | other | 1 | Britannia |  |
+| 1074461 | other | 1 | Britannia |  |
+| 1074462 | other | 1 | Heritage |  |
+| 1074463 | name | 1 | AquariumFishingNet |  |
+| 1074464 | name | 1 | MountedDreadHorn |  |
+| 1074475 | name | 1 | GrizzledMareStatuette |  |
+| 1074490 | other | 1 | AquariumFishingNet |  |
+| 1074497 | name | 1 | Aquarium |  |
+| 1074499 | name | 1 | FishBowl |  |
+| 1074501 | name | 1 | Aquarium |  |
+| 1074508 | other | 1 | Heritage |  |
+| 1074509 | other | 1 | Heritage |  |
+| 1074510 | other | 1 | Heritage |  |
+| 1074517 | name | 1 | SpecialTreatForDrithen |  |
+| 1074519 | other | 1 | Heritage |  |
+| 1074520 | name | 1 | CrateForSledge |  |
+| 1074521 | other | 1 | Heritage |  |
+| 1074522 | other | 1 | Heritage |  |
+| 1074523 | other | 1 | Heritage |  |
+| 1074524 | other | 1 | Ilshenar |  |
+| 1074525 | other | 1 | Ilshenar |  |
+| 1074526 | other | 1 | Ilshenar |  |
+| 1074527 | other | 1 | Heritage |  |
+| 1074528 | other | 1 | Heritage |  |
+| 1074529 | other | 1 | Heritage |  |
+| 1074531 | other | 1 | BoonCollector |  |
+| 1074532 | other | 1 | BoonCollector |  |
+| 1074534 | name | 1 | TheAncientWorld |  |
+| 1074535 | other | 1 | TheAncientWorld |  |
+| 1074536 | name | 1 | WarriorsOfTheGemKeeper |  |
+| 1074537 | other | 1 | WarriorsOfTheGemKeeper |  |
+| 1074539 | other | 1 | TheAncientWorld |  |
+| 1074540 | other | 1 | WarriorsOfTheGemKeeper |  |
+| 1074543 | name | 1 | TheAncientWorld |  |
+| 1074544 | name | 1 | WarriorsOfTheGemKeeper |  |
+| 1074545 | other | 1 | TheAncientWorld |  |
+| 1074546 | other | 1 | WarriorsOfTheGemKeeper |  |
+| 1074547 | other | 1 | TheAncientWorld |  |
+| 1074548 | other | 1 | WarriorsOfTheGemKeeper |  |
+| 1074550 | name | 1 | TheAncientWorld |  |
+| 1074551 | name | 1 | WarriorsOfTheGemKeeper |  |
+| 1074552 | other | 1 | TheAncientWorld |  |
+| 1074553 | other | 1 | WarriorsOfTheGemKeeper |  |
+| 1074557 | name | 1 | GamanHorns |  |
+| 1074560 | name | 1 | RecipeScroll |  |
+| 1074571 | name | 1 | CaptainBlackheartsFishingPole |  |
+| 1074572 | name | 1 | CraftysFishingHat |  |
+| 1074573 | name | 1 | MistakenIdentity |  |
+| 1074574 | other | 1 | MistakenIdentity |  |
+| 1074579 | other | 1 | Sanctuary |  |
+| 1074580 | other | 1 | LostItems |  |
+| 1074588 | name | 1 | Coral |  |
+| 1074589 | name | 1 | BritainCrownFish |  |
+| 1074590 | name | 1 | SmallMouthSuckerFin |  |
+| 1074591 | name | 1 | FandancerFish |  |
+| 1074592 | name | 1 | AlbinoCourtesanFish |  |
+| 1074593 | name | 1 | Jellyfish |  |
+| 1074594 | name | 1 | StrippedSosarianSwill |  |
+| 1074595 | name | 1 | StrippedFlakeFish |  |
+| 1074596 | name | 1 | Shrimp |  |
+| 1074597 | name | 1 | FullMoonFish |  |
+| 1074598 | name | 1 | Shell |  |
+| 1074600 | name | 1 | IslandStatue |  |
+| 1074601 | name | 1 | FishBones |  |
+| 1074605 | other | 1 | MistakenIdentity |  |
+| 1074606 | other | 1 | MistakenIdentity |  |
+| 1074607 | other | 1 | MistakenIdentity |  |
+| 1074608 | name | 1 | MistakenIdentity |  |
+| 1074609 | other | 1 | MistakenIdentity |  |
+| 1074610 | name | 1 | TuitionReimbursementForm |  |
+| 1074611 | name | 1 | UnicornRibs |  |
+| 1074612 | name | 1 | KirinBrains |  |
+| 1074613 | name | 1 | PixieLeg |  |
+| 1074614 | name | 1 | SignedTuitionReimbursementForm |  |
+| 1074615 | other | 1 | MistakenIdentity |  |
+| 1074616 | other | 1 | MistakenIdentity |  |
+| 1074617 | other | 1 | MistakenIdentity |  |
+| 1074618 | name | 1 | MistakenIdentity |  |
+| 1074619 | other | 1 | MistakenIdentity |  |
+| 1074620 | other | 1 | MistakenIdentity |  |
+| 1074621 | other | 1 | MistakenIdentity |  |
+| 1074622 | other | 1 | MistakenIdentity |  |
+| 1074623 | name | 1 | MistakenIdentity |  |
+| 1074624 | other | 1 | MistakenIdentity |  |
+| 1074625 | name | 1 | CompletedTuitionReimbursementForm |  |
+| 1074626 | other | 1 | MistakenIdentity |  |
+| 1074627 | other | 1 | MistakenIdentity |  |
+| 1074628 | other | 1 | MistakenIdentity |  |
+| 1074629 | name | 1 | MistakenIdentity |  |
+| 1074630 | other | 1 | MistakenIdentity |  |
+| 1074631 | other | 1 | MistakenIdentity |  |
+| 1074632 | other | 1 | MistakenIdentity |  |
+| 1074633 | other | 1 | MistakenIdentity |  |
+| 1074635 | other | 1 | MistakenIdentity |  |
+| 1074636 | other | 1 | MistakenIdentity |  |
+| 1074637 | other | 1 | MistakenIdentity |  |
+| 1074638 | other | 1 | MistakenIdentity |  |
+| 1074639 | name | 1 | OrdersFromMinax |  |
+| 1074640 | name | 1 | Malas |  |
+| 1074641 | other | 1 | Malas |  |
+| 1074642 | other | 1 | Malas |  |
+| 1074643 | other | 1 | Malas |  |
+| 1074644 | other | 1 | Malas |  |
+| 1074645 | name | 1 | Heartwood |  |
+| 1074646 | other | 1 | Heartwood |  |
+| 1074647 | other | 1 | Heartwood |  |
+| 1074648 | other | 1 | Heartwood |  |
+| 1074649 | other | 1 | Heartwood |  |
+| 1074654 | other | 1 | Heartwood |  |
+| 1074656 | other | 1 | Heartwood |  |
+| 1074657 | other | 1 | Heartwood |  |
+| 1074668 | other | 1 | Heartwood |  |
+| 1074669 | other | 1 | Heartwood |  |
+| 1074670 | other | 1 | Heartwood |  |
+| 1074674 | other | 1 | Heartwood |  |
+| 1074675 | name | 1 | PrimitiveFetish |  |
+| 1074676 | name | 1 | GrobusFur |  |
+| 1074677 | other | 1 | Britannia |  |
+| 1074678 | other | 1 | Britannia |  |
+| 1074679 | other | 1 | Britannia |  |
+| 1074680 | other | 1 | Heartwood |  |
+| 1074681 | name | 1 | Heartwood |  |
+| 1074682 | other | 1 | Heartwood |  |
+| 1074683 | other | 1 | Heartwood |  |
+| 1074684 | name | 1 | Sanctuary |  |
+| 1074685 | other | 1 | Sanctuary |  |
+| 1074686 | other | 1 | Sanctuary |  |
+| 1074687 | other | 1 | Sanctuary |  |
+| 1074688 | name | 1 | Heartwood |  |
+| 1074689 | other | 1 | Heartwood |  |
+| 1074690 | other | 1 | Heartwood |  |
+| 1074691 | other | 1 | Heartwood |  |
+| 1074692 | other | 1 | Heartwood |  |
+| 1074693 | other | 1 | Heartwood |  |
+| 1074694 | other | 1 | Heartwood |  |
+| 1074695 | other | 1 | Heartwood |  |
+| 1074696 | other | 1 | Heartwood |  |
+| 1074697 | other | 1 | Heartwood |  |
+| 1074710 | other | 1 | Heartwood |  |
+| 1074711 | name | 1 | Heartwood |  |
+| 1074712 | other | 1 | Heartwood |  |
+| 1074720 | other | 1 | NewHavenTraining |  |
+| 1074721 | other | 1 | Heartwood |  |
+| 1074722 | other | 1 | Heartwood |  |
+| 1074723 | other | 1 | Heartwood |  |
+| 1074724 | other | 1 | Heartwood |  |
+| 1074725 | other | 1 | Heartwood |  |
+| 1074726 | name | 1 | Heartwood |  |
+| 1074727 | other | 1 | Heartwood |  |
+| 1074728 | other | 1 | Heartwood |  |
+| 1074729 | other | 1 | Heartwood |  |
+| 1074730 | other | 1 | Heartwood |  |
+| 1074734 | other | 1 | Heartwood |  |
+| 1074735 | other | 1 | Heartwood |  |
+| 1074736 | other | 1 | Heartwood |  |
+| 1074737 | other | 1 | Heartwood |  |
+| 1074738 | name | 1 | Heartwood |  |
+| 1074739 | name | 1 | Ilshenar |  |
+| 1074740 | other | 1 | Ilshenar |  |
+| 1074745 | other | 1 | Ilshenar |  |
+| 1074746 | other | 1 | Ilshenar |  |
+| 1074747 | other | 1 | Ilshenar |  |
+| 1074750 | name | 1 | Bedlam |  |
+| 1074751 | other | 1 | Bedlam |  |
+| 1074752 | other | 1 | Bedlam |  |
+| 1074753 | other | 1 | Bedlam |  |
+| 1074754 | other | 1 | Bedlam |  |
+| 1074755 | name | 1 | Bedlam |  |
+| 1074756 | other | 1 | Bedlam |  |
+| 1074757 | other | 1 | Bedlam |  |
+| 1074758 | other | 1 | Bedlam |  |
+| 1074759 | other | 1 | Bedlam |  |
+| 1074760 | name | 1 | HydraScale |  |
+| 1074761 | name | 1 | ResolvesBridle |  |
+| 1074779 | other | 1 | Heritage |  |
+| 1074781 | other | 1 | Ilshenar |  |
+| 1074795 | other | 1 | HelpGump |  |
+| 1074796 | other | 1 | HelpGump |  |
+| 1074797 | other | 1 | HeritageTokenGump |  |
+| 1074799 | other | 1 | HeritageTokenGump |  |
+| 1074808 | other | 1 | Heritage |  |
+| 1074809 | other | 1 | Heritage |  |
+| 1074812 | name | 1 | StoutWhip |  |
+| 1074816 | name | 1 | Ethereals |  |
+| 1074819 | name | 1 | AquariumFood |  |
+| 1074823 | name | 1 | TheAncientWorld |  |
+| 1074824 | name | 1 | WarriorsOfTheGemKeeper |  |
+| 1074826 | name | 1 | MinotaurArtifact |  |
+| 1074833 | other | 1 | Heritage |  |
+| 1074835 | other | 1 | MistakenIdentity |  |
+| 1074853 | other | 1 | BaseTalisman |  |
+| 1074855 | name | 1 | Bedlam |  |
+| 1074856 | other | 1 | Bedlam |  |
+| 1074857 | other | 1 | Bedlam |  |
+| 1074858 | other | 1 | Bedlam |  |
+| 1074859 | other | 1 | Bedlam |  |
+| 1074869 | other | 1 | Heritage |  |
+| 1074893 | other | 1 | BaseCreature |  |
+| 1074894 | other | 1 | Sanctuary |  |
+| 1074950 | name | 1 | BlightedGrove |  |
+| 1074951 | name | 1 | BlightedGrove |  |
+| 1074952 | name | 1 | BlightedGrove |  |
+| 1074953 | name | 1 | BlightedGrove |  |
+| 1074954 | name | 1 | BlightedGrove |  |
+| 1074955 | name | 1 | BlightedGrove |  |
+| 1074956 | other | 1 | BlightedGrove |  |
+| 1074957 | other | 1 | BlightedGrove |  |
+| 1074958 | other | 1 | BlightedGrove |  |
+| 1074959 | other | 1 | BlightedGrove |  |
+| 1074960 | other | 1 | BlightedGrove |  |
+| 1074961 | other | 1 | BlightedGrove |  |
+| 1074963 | other | 1 | BlightedGrove |  |
+| 1074964 | other | 1 | BlightedGrove |  |
+| 1074966 | other | 1 | BlightedGrove |  |
+| 1074967 | other | 1 | BlightedGrove |  |
+| 1074968 | other | 1 | BlightedGrove |  |
+| 1074969 | other | 1 | BlightedGrove |  |
+| 1074970 | other | 1 | BlightedGrove |  |
+| 1074971 | other | 1 | BlightedGrove |  |
+| 1074972 | other | 1 | BlightedGrove |  |
+| 1074973 | other | 1 | BlightedGrove |  |
+| 1074991 | other | 1 | BlightedGrove |  |
+| 1074992 | other | 1 | BlightedGrove |  |
+| 1074993 | other | 1 | BlightedGrove |  |
+| 1074994 | other | 1 | BlightedGrove |  |
+| 1074995 | other | 1 | BlightedGrove |  |
+| 1074996 | other | 1 | BlightedGrove |  |
+| 1074997 | name | 1 | TaintedTreeSample |  |
+| 1074998 | name | 1 | SealedNotesForJamal |  |
+| 1075007 | other | 1 | BoneMachete |  |
+| 1075008 | other | 1 | BoneMachete |  |
+| 1075011 | name | 1 | Heritage |  |
+| 1075024 | other | 1 | BaseQuestGump |  |
+| 1075029 | name | 1 | TalonBite |  |
+| 1075030 | name | 1 | Bonesmasher |  |
+| 1075031 | name | 1 | Windsong |  |
+| 1075032 | name | 1 | Boomstick |  |
+| 1075033 | name | 1 | BladeDance |  |
+| 1075034 | name | 1 | BloodwoodSpirit |  |
+| 1075035 | name | 1 | TotemOfVoid |  |
+| 1075036 | name | 1 | RaedsGlory |  |
+| 1075037 | name | 1 | HelmOfSwiftness |  |
+| 1075038 | name | 1 | QuiverOfRage |  |
+| 1075039 | name | 1 | BrightsightLenses |  |
+| 1075040 | name | 1 | QuiverOfElements |  |
+| 1075041 | name | 1 | FeyLeggings |  |
+| 1075042 | name | 1 | RobeOfTheEquinox |  |
+| 1075043 | name | 1 | CrimsonCincture |  |
+| 1075044 | name | 1 | WildfireBow |  |
+| 1075045 | name | 1 | FleshRipper |  |
+| 1075046 | name | 1 | SoulSeeker |  |
+| 1075047 | name | 1 | AegisOfGrace |  |
+| 1075048 | name | 1 | PadsOfTheCuSidhe |  |
+| 1075049 | name | 1 | RighteousAnger |  |
+| 1075052 | other | 1 | Board |  |
+| 1075055 | other | 1 | Board |  |
+| 1075056 | other | 1 | Board |  |
+| 1075082 | name | 1 | RobeOfTheEclipse |  |
+| 1075083 | other | 1 | BaseConfirmGump |  |
+| 1075084 | other | 1 | ConfirmBreakCrystalGump |  |
+| 1075088 | name | 1 | TaintedMushroom |  |
+| 1075090 | name | 1 | MonsterousInterredGrizzleMaggots |  |
+| 1075093 | name | 1 | TravestysSushiPreparations |  |
+| 1075094 | name | 1 | TravestysFineTeakwoodTray |  |
+| 1075095 | name | 1 | ShimmeringCrystal |  |
+| 1075131 | name | 1 | DawnsMusicBox |  |
+| 1075132 | name | 1 | DawnsMusicBox |  |
+| 1075133 | name | 1 | DawnsMusicBox |  |
+| 1075134 | name | 1 | DawnsMusicBox |  |
+| 1075135 | name | 1 | DawnsMusicBox |  |
+| 1075136 | name | 1 | DawnsMusicBox |  |
+| 1075137 | name | 1 | DawnsMusicBox |  |
+| 1075138 | name | 1 | DawnsMusicBox |  |
+| 1075139 | name | 1 | DawnsMusicBox |  |
+| 1075140 | name | 1 | DawnsMusicBox |  |
+| 1075142 | name | 1 | DawnsMusicBox |  |
+| 1075143 | name | 1 | DawnsMusicBox |  |
+| 1075144 | name | 1 | DawnsMusicBox |  |
+| 1075145 | name | 1 | DawnsMusicBox |  |
+| 1075146 | name | 1 | DawnsMusicBox |  |
+| 1075147 | name | 1 | DawnsMusicBox |  |
+| 1075148 | name | 1 | DawnsMusicBox |  |
+| 1075149 | name | 1 | DawnsMusicBox |  |
+| 1075150 | name | 1 | DawnsMusicBox |  |
+| 1075151 | name | 1 | DawnsMusicBox |  |
+| 1075152 | name | 1 | DawnsMusicBox |  |
+| 1075153 | name | 1 | DawnsMusicBox |  |
+| 1075154 | name | 1 | DawnsMusicBox |  |
+| 1075155 | name | 1 | DawnsMusicBox |  |
+| 1075156 | name | 1 | DawnsMusicBox |  |
+| 1075157 | name | 1 | DawnsMusicBox |  |
+| 1075158 | name | 1 | DawnsMusicBox |  |
+| 1075159 | name | 1 | DawnsMusicBox |  |
+| 1075160 | name | 1 | DawnsMusicBox |  |
+| 1075161 | name | 1 | DawnsMusicBox |  |
+| 1075162 | name | 1 | DawnsMusicBox |  |
+| 1075163 | name | 1 | DawnsMusicBox |  |
+| 1075164 | name | 1 | DawnsMusicBox |  |
+| 1075165 | name | 1 | DawnsMusicBox |  |
+| 1075166 | name | 1 | DawnsMusicBox |  |
+| 1075167 | name | 1 | DawnsMusicBox |  |
+| 1075168 | name | 1 | DawnsMusicBox |  |
+| 1075169 | name | 1 | DawnsMusicBox |  |
+| 1075170 | name | 1 | DawnsMusicBox |  |
+| 1075171 | name | 1 | DawnsMusicBox |  |
+| 1075172 | name | 1 | DawnsMusicBox |  |
+| 1075173 | name | 1 | DawnsMusicBox |  |
+| 1075174 | name | 1 | DawnsMusicBox |  |
+| 1075175 | name | 1 | DawnsMusicBox |  |
+| 1075176 | name | 1 | DawnsMusicBox |  |
+| 1075177 | name | 1 | DawnsMusicBox |  |
+| 1075178 | name | 1 | DawnsMusicBox |  |
+| 1075179 | name | 1 | DawnsMusicBox |  |
+| 1075180 | name | 1 | DawnsMusicBox |  |
+| 1075181 | name | 1 | DawnsMusicBox |  |
+| 1075182 | name | 1 | DawnsMusicBox |  |
+| 1075183 | name | 1 | DawnsMusicBox |  |
+| 1075184 | name | 1 | DawnsMusicBox |  |
+| 1075185 | name | 1 | DawnsMusicBox |  |
+| 1075186 | name | 1 | DawnsMusicBox |  |
+| 1075188 | other | 1 | HeritageTokenGump |  |
+| 1075192 | other | 1 | HeritageTokenGump |  |
+| 1075211 | other | 1 | BaseTalisman |  |
+| 1075220 | other | 1 | AnimalForm |  |
+| 1075221 | other | 1 | AnimalForm |  |
+| 1075222 | other | 1 | AnimalForm |  |
+| 1075223 | other | 1 | HeritageTokenGump |  |
+| 1075224 | other | 1 | HeritageTokenGump |  |
+| 1075225 | other | 1 | HeritageTokenGump |  |
+| 1075226 | other | 1 | HeritageTokenGump |  |
+| 1075227 | other | 1 | HeritageTokenGump |  |
+| 1075228 | other | 1 | HeritageTokenGump |  |
+| 1075237 | name | 1 | SpiritualityHelm |  |
+| 1075238 | name | 1 | ValorGauntlets |  |
+| 1075257 | name | 1 | Container |  |
+| 1075263 | other | 1 | BaseFactionTrap |  |
+| 1075283 | name | 1 | SpiritBottle |  |
+| 1075284 | other | 1 | AGhostOfCovetous |  |
+| 1075286 | other | 1 | AGhostOfCovetous |  |
+| 1075287 | name | 1 | AGhostOfCovetous |  |
+| 1075288 | other | 1 | AGhostOfCovetous |  |
+| 1075290 | other | 1 | AGhostOfCovetous |  |
+| 1075291 | other | 1 | AGhostOfCovetous |  |
+| 1075294 | other | 1 | SnowGlobes |  |
+| 1075299 | name | 1 | PrismaticAmber |  |
+| 1075300 | name | 1 | PortraitOfTheBride |  |
+| 1075301 | name | 1 | BridesLetter |  |
+| 1075303 | name | 1 | BasinOfCrystalClearWater |  |
+| 1075305 | name | 1 | ReginasRing |  |
+| 1075306 | name | 1 | ReginasLetter |  |
+| 1075319 | name | 1 | DreadSpiderSilk |  |
+| 1075321 | name | 1 | Britannia |  |
+| 1075322 | other | 1 | Britannia |  |
+| 1075323 | other | 1 | Britannia |  |
+| 1075324 | other | 1 | Britannia |  |
+| 1075325 | other | 1 | Britannia |  |
+| 1075326 | other | 1 | Britannia |  |
+| 1075327 | name | 1 | Britannia |  |
+| 1075328 | other | 1 | Britannia |  |
+| 1075330 | other | 1 | Britannia |  |
+| 1075331 | other | 1 | Britannia |  |
+| 1075332 | other | 1 | Britannia |  |
+| 1075337 | name | 1 | AGhostOfCovetous |  |
+| 1075338 | other | 1 | AGhostOfCovetous |  |
+| 1075339 | other | 1 | AGhostOfCovetous |  |
+| 1075340 | other | 1 | AGhostOfCovetous |  |
+| 1075341 | other | 1 | AGhostOfCovetous |  |
+| 1075342 | other | 1 | AGhostOfCovetous |  |
+| 1075343 | name | 1 | AGhostOfCovetous |  |
+| 1075344 | other | 1 | AGhostOfCovetous |  |
+| 1075346 | other | 1 | AGhostOfCovetous |  |
+| 1075347 | other | 1 | AGhostOfCovetous |  |
+| 1075348 | other | 1 | AGhostOfCovetous |  |
+| 1075355 | name | 1 | UnfadingMemories |  |
+| 1075356 | other | 1 | UnfadingMemories |  |
+| 1075357 | other | 1 | UnfadingMemories |  |
+| 1075358 | other | 1 | UnfadingMemories |  |
+| 1075359 | other | 1 | UnfadingMemories |  |
+| 1075360 | other | 1 | UnfadingMemories |  |
+| 1075367 | name | 1 | UnfadingMemories |  |
+| 1075368 | other | 1 | UnfadingMemories |  |
+| 1075369 | other | 1 | UnfadingMemories |  |
+| 1075370 | other | 1 | UnfadingMemories |  |
+| 1075371 | other | 1 | UnfadingMemories |  |
+| 1075372 | other | 1 | UnfadingMemories |  |
+| 1075373 | name | 1 | UnfadingMemories |  |
+| 1075374 | other | 1 | UnfadingMemories |  |
+| 1075376 | other | 1 | UnfadingMemories |  |
+| 1075377 | other | 1 | UnfadingMemories |  |
+| 1075378 | other | 1 | UnfadingMemories |  |
+| 1075388 | other | 1 | CharacterStatueGump |  |
+| 1075391 | other | 1 | CharacterStatueGump |  |
+| 1075392 | name | 1 | HonestBeggar |  |
+| 1075393 | other | 1 | HonestBeggar |  |
+| 1075394 | other | 1 | HonestBeggar |  |
+| 1075395 | other | 1 | HonestBeggar |  |
+| 1075396 | other | 1 | HonestBeggar |  |
+| 1075397 | other | 1 | HonestBeggar |  |
+| 1075398 | name | 1 | HonestBeggar |  |
+| 1075399 | other | 1 | HonestBeggar |  |
+| 1075401 | other | 1 | HonestBeggar |  |
+| 1075402 | other | 1 | HonestBeggar |  |
+| 1075403 | other | 1 | HonestBeggar |  |
+| 1075440 | other | 1 | SnowGlobes |  |
+| 1075452 | name | 1 | AlchemistsBandage |  |
+| 1075454 | other | 1 | MLQuest |  |
+| 1075478 | name | 1 | NewHavenTraining |  |
+| 1075479 | other | 1 | NewHavenTraining |  |
+| 1075480 | other | 1 | NewHavenTraining |  |
+| 1075481 | other | 1 | NewHavenTraining |  |
+| 1075482 | other | 1 | NewHavenTraining |  |
+| 1075483 | other | 1 | NewHavenTraining |  |
+| 1075484 | other | 1 | NewHavenTraining |  |
+| 1075486 | name | 1 | NewHavenTraining |  |
+| 1075487 | name | 1 | NewHavenTraining |  |
+| 1075488 | other | 1 | NewHavenTraining |  |
+| 1075489 | other | 1 | NewHavenTraining |  |
+| 1075490 | other | 1 | NewHavenTraining |  |
+| 1075491 | other | 1 | NewHavenTraining |  |
+| 1075506 | name | 1 | NewHavenTraining |  |
+| 1075508 | other | 1 | NewHavenTraining |  |
+| 1075509 | other | 1 | NewHavenTraining |  |
+| 1075511 | name | 1 | NewHavenTraining |  |
+| 1075512 | other | 1 | NewHavenTraining |  |
+| 1075514 | other | 1 | NewHavenTraining |  |
+| 1075515 | other | 1 | NewHavenTraining |  |
+| 1075516 | other | 1 | NewHavenTraining |  |
+| 1075517 | name | 1 | NewHavenTraining |  |
+| 1075518 | other | 1 | NewHavenTraining |  |
+| 1075522 | other | 1 | NewHavenTraining |  |
+| 1075523 | name | 1 | NewHavenTraining |  |
+| 1075526 | other | 1 | NewHavenTraining |  |
+| 1075527 | other | 1 | NewHavenTraining |  |
+| 1075528 | other | 1 | NewHavenTraining |  |
+| 1075529 | other | 1 | NewHavenTraining |  |
+| 1075530 | name | 1 | NewHavenTraining |  |
+| 1075531 | other | 1 | NewHavenTraining |  |
+| 1075532 | other | 1 | NewHavenTraining |  |
+| 1075533 | other | 1 | NewHavenTraining |  |
+| 1075534 | other | 1 | NewHavenTraining |  |
+| 1075535 | name | 1 | NewHavenTraining |  |
+| 1075536 | other | 1 | NewHavenTraining |  |
+| 1075537 | name | 1 | NewHavenTraining |  |
+| 1075538 | other | 1 | NewHavenTraining |  |
+| 1075539 | other | 1 | NewHavenTraining |  |
+| 1075542 | name | 1 | NewHavenTraining |  |
+| 1075543 | other | 1 | NewHavenTraining |  |
+| 1075545 | other | 1 | NewHavenTraining |  |
+| 1075546 | other | 1 | NewHavenTraining |  |
+| 1075547 | other | 1 | NewHavenTraining |  |
+| 1075548 | other | 1 | NewHavenTraining |  |
+| 1075555 | name | 1 | NewHavenTraining |  |
+| 1075556 | other | 1 | NewHavenTraining |  |
+| 1075558 | other | 1 | NewHavenTraining |  |
+| 1075559 | other | 1 | NewHavenTraining |  |
+| 1075560 | other | 1 | NewHavenTraining |  |
+| 1075575 | other | 1 | MLQuest |  |
+| 1075634 | other | 1 | DivineFury |  |
+| 1075637 | other | 1 | Disarm |  |
+| 1075647 | other | 1 | EvilOmen |  |
+| 1075648 | other | 1 | EvilOmen |  |
+| 1075653 | other | 1 | EnemyOfOne |  |
+| 1075657 | other | 1 | Meditation |  |
+| 1075659 | name | 1 | BloodOathSpell |  |
+| 1075661 | name | 1 | BloodOathSpell |  |
+| 1075663 | other | 1 | CorpseSkin |  |
+| 1075665 | other | 1 | MindRot |  |
+| 1075667 | other | 1 | PainSpike |  |
+| 1075794 | other | 1 | Strangle |  |
+| 1075795 | other | 1 | Strangle |  |
+| 1075797 | other | 1 | GiftOfRenewal |  |
+| 1075798 | other | 1 | AttuneWeapon |  |
+| 1075800 | other | 1 | Thunderstorm |  |
+| 1075802 | other | 1 | EssenceOfWind |  |
+| 1075805 | other | 1 | EtherealVoyage |  |
+| 1075807 | other | 1 | GiftOfLife |  |
+| 1075812 | other | 1 | ReactiveArmor |  |
+| 1075813 | other | 1 | ReactiveArmor |  |
+| 1075814 | other | 1 | Protection |  |
+| 1075815 | other | 1 | Protection |  |
+| 1075817 | other | 1 | MagicReflect |  |
+| 1075819 | other | 1 | Incognito |  |
+| 1075827 | other | 1 | PlayerMobile |  |
+| 1075831 | other | 1 | Clumsy |  |
+| 1075833 | other | 1 | Feeblemind |  |
+| 1075835 | other | 1 | Curse |  |
+| 1075836 | other | 1 | Curse |  |
+| 1075837 | other | 1 | Weaken |  |
+| 1075843 | other | 1 | Cunning |  |
+| 1075847 | other | 1 | Bless |  |
+| 1075848 | other | 1 | Bless |  |
+| 1075986 | other | 1 | HeritageTokenGump |  |
+| 1075987 | other | 1 | HeritageTokenGump |  |
+| 1075988 | other | 1 | HeritageTokenGump |  |
+| 1075989 | other | 1 | HeritageTokenGump |  |
+| 1075990 | other | 1 | HeritageTokenGump |  |
+| 1075991 | other | 1 | HeritageTokenGump |  |
+| 1075996 | other | 1 | BarkeeperTitleGump |  |
+| 1076083 | other | 1 | BarkeeperTitleGump |  |
+| 1076093 | other | 1 | BarkeeperTitleGump |  |
+| 1076096 | other | 1 | BarkeeperTitleGump |  |
+| 1076097 | other | 1 | BarkeeperTitleGump |  |
+| 1076102 | other | 1 | BarkeeperTitleGump |  |
+| 1076107 | other | 1 | BarkeeperTitleGump |  |
+| 1076112 | other | 1 | BarkeeperTitleGump |  |
+| 1076134 | other | 1 | BarkeeperTitleGump |  |
+| 1076137 | other | 1 | BarkeeperTitleGump |  |
+| 1076155 | other | 1 | RewardSystem |  |
+| 1076180 | other | 1 | CharacterStatuePlinth |  |
+| 1076183 | other | 1 | CharacterStatueGump |  |
+| 1076184 | other | 1 | CharacterStatueGump |  |
+| 1076185 | other | 1 | CharacterStatueGump |  |
+| 1076186 | other | 1 | CharacterStatueGump |  |
+| 1076195 | name | 1 | Cannon |  |
+| 1076201 | name | 1 | CharacterStatuePlinth |  |
+| 1076202 | name | 1 | CharacterStatue |  |
+| 1076204 | other | 1 | CharacterStatueGump |  |
+| 1076205 | other | 1 | CharacterStatueGump |  |
+| 1076216 | other | 1 | RewardSystem |  |
+| 1076228 | name | 1 | RegionSpawner |  |
+| 1076230 | other | 1 | CharacterStatuePlinth |  |
+| 1076231 | name | 1 | CharacterStatue |  |
+| 1076281 | other | 1 | HeritageTokenGump |  |
+| 1076579 | other | 1 | Statue |  |
+| 1076580 | other | 1 | UnmadeBed |  |
+| 1076581 | other | 1 | Curtains |  |
+| 1076584 | name | 1 | OuterTorso |  |
+| 1076596 | name | 1 | HeritageToken |  |
+| 1076611 | other | 1 | HeritageTokenGump |  |
+| 1076612 | other | 1 | HeritageTokenGump |  |
+| 1076613 | other | 1 | HeritageTokenGump |  |
+| 1076614 | other | 1 | HeritageTokenGump |  |
+| 1076618 | other | 1 | HeritageTokenGump |  |
+| 1076619 | other | 1 | HeritageTokenGump |  |
+| 1076621 | other | 1 | HeritageTokenGump |  |
+| 1076622 | other | 1 | HeritageTokenGump |  |
+| 1076623 | other | 1 | HeritageTokenGump |  |
+| 1076625 | other | 1 | HeritageTokenGump |  |
+| 1076626 | other | 1 | HeritageTokenGump |  |
+| 1076627 | other | 1 | HeritageTokenGump |  |
+| 1076628 | other | 1 | HeritageTokenGump |  |
+| 1076629 | other | 1 | HeritageTokenGump |  |
+| 1076630 | other | 1 | HeritageTokenGump |  |
+| 1076631 | other | 1 | HeritageTokenGump |  |
+| 1076632 | other | 1 | HeritageTokenGump |  |
+| 1076633 | other | 1 | HeritageTokenGump |  |
+| 1076635 | other | 1 | HeritageTokenGump |  |
+| 1076636 | other | 1 | HeritageTokenGump |  |
+| 1076637 | other | 1 | HeritageTokenGump |  |
+| 1076638 | other | 1 | HeritageTokenGump |  |
+| 1076744 | other | 1 | Vanity |  |
+| 1076745 | other | 1 | HangingAxes |  |
+| 1076746 | other | 1 | HangingSwords |  |
+| 1076747 | other | 1 | BrokenVanity |  |
+| 1076748 | other | 1 | WoodenCoffin |  |
+| 1076749 | other | 1 | BrokenBed |  |
+| 1076768 | other | 1 | TrickOrTreat |  |
+| 1076778 | other | 1 | TrickOrTreat |  |
+| 1076779 | other | 1 | TrickOrTreat |  |
+| 1076782 | other | 1 | MonsterStatuette |  |
+| 1077242 | other | 1 | BarkeeperTitleGump |  |
+| 1077244 | other | 1 | BarkeeperTitleGump |  |
+| 1077394 | name | 1 | GingerBreadHouseDeed |  |
+| 1077396 | other | 1 | HolidayFoods |  |
+| 1077397 | other | 1 | HolidayFoods |  |
+| 1077405 | other | 1 | HolidayFoods |  |
+| 1077406 | other | 1 | HolidayFoods |  |
+| 1077407 | other | 1 | HolidayFoods |  |
+| 1077408 | other | 1 | HolidayFoods |  |
+| 1077409 | other | 1 | HolidayFoods |  |
+| 1077576 | name | 1 | NewHavenSkillTraining |  |
+| 1077577 | other | 1 | NewHavenSkillTraining |  |
+| 1077578 | other | 1 | NewHavenSkillTraining |  |
+| 1077579 | other | 1 | NewHavenSkillTraining |  |
+| 1077580 | other | 1 | NewHavenSkillTraining |  |
+| 1077581 | other | 1 | NewHavenSkillTraining |  |
+| 1077590 | other | 1 | ValentinesCard |  |
+| 1077591 | other | 1 | ValentinesCard |  |
+| 1077592 | other | 1 | ValentinesCard |  |
+| 1077593 | other | 1 | ValentinesCard |  |
+| 1077596 | name | 1 | RedVelvetGiftBox |  |
+| 1077597 | name | 1 | NewHavenSkillTraining |  |
+| 1077598 | other | 1 | NewHavenSkillTraining |  |
+| 1077599 | other | 1 | NewHavenSkillTraining |  |
+| 1077600 | other | 1 | NewHavenSkillTraining |  |
+| 1077603 | name | 1 | NewHavenSkillTraining |  |
+| 1077604 | other | 1 | NewHavenSkillTraining |  |
+| 1077605 | other | 1 | NewHavenSkillTraining |  |
+| 1077606 | other | 1 | NewHavenSkillTraining |  |
+| 1077607 | other | 1 | NewHavenSkillTraining |  |
+| 1077609 | name | 1 | NewHavenSkillTraining |  |
+| 1077610 | other | 1 | NewHavenSkillTraining |  |
+| 1077611 | other | 1 | NewHavenSkillTraining |  |
+| 1077612 | other | 1 | NewHavenSkillTraining |  |
+| 1077613 | other | 1 | NewHavenSkillTraining |  |
+| 1077615 | name | 1 | NewHavenSkillTraining |  |
+| 1077616 | other | 1 | NewHavenSkillTraining |  |
+| 1077617 | other | 1 | NewHavenSkillTraining |  |
+| 1077618 | other | 1 | NewHavenSkillTraining |  |
+| 1077619 | other | 1 | NewHavenSkillTraining |  |
+| 1077621 | name | 1 | NewHavenSkillTraining |  |
+| 1077623 | other | 1 | NewHavenSkillTraining |  |
+| 1077624 | other | 1 | NewHavenSkillTraining |  |
+| 1077625 | other | 1 | NewHavenSkillTraining |  |
+| 1077628 | other | 1 | NewHavenSkillTraining |  |
+| 1077629 | other | 1 | NewHavenSkillTraining |  |
+| 1077630 | other | 1 | NewHavenSkillTraining |  |
+| 1077631 | other | 1 | NewHavenSkillTraining |  |
+| 1077632 | other | 1 | NewHavenSkillTraining |  |
+| 1077658 | name | 1 | NewHavenSkillTraining |  |
+| 1077661 | other | 1 | NewHavenSkillTraining |  |
+| 1077662 | other | 1 | NewHavenSkillTraining |  |
+| 1077663 | other | 1 | NewHavenSkillTraining |  |
+| 1077664 | other | 1 | NewHavenSkillTraining |  |
+| 1077665 | other | 1 | NewHavenSkillTraining |  |
+| 1077667 | name | 1 | NewHavenSkillTraining |  |
+| 1077670 | other | 1 | NewHavenSkillTraining |  |
+| 1077671 | other | 1 | NewHavenSkillTraining |  |
+| 1077672 | other | 1 | NewHavenSkillTraining |  |
+| 1077673 | other | 1 | NewHavenSkillTraining |  |
+| 1077674 | other | 1 | NewHavenSkillTraining |  |
+| 1077676 | name | 1 | NewHavenSkillTraining |  |
+| 1077679 | other | 1 | NewHavenSkillTraining |  |
+| 1077680 | other | 1 | NewHavenSkillTraining |  |
+| 1077681 | other | 1 | NewHavenSkillTraining |  |
+| 1077682 | other | 1 | NewHavenSkillTraining |  |
+| 1077683 | other | 1 | NewHavenSkillTraining |  |
+| 1077685 | name | 1 | NewHavenSkillTraining |  |
+| 1077688 | other | 1 | NewHavenSkillTraining |  |
+| 1077689 | other | 1 | NewHavenSkillTraining |  |
+| 1077690 | other | 1 | NewHavenSkillTraining |  |
+| 1077691 | other | 1 | NewHavenSkillTraining |  |
+| 1077692 | other | 1 | NewHavenSkillTraining |  |
+| 1077696 | name | 1 | NewHavenSkillTraining |  |
+| 1077699 | other | 1 | NewHavenSkillTraining |  |
+| 1077700 | other | 1 | NewHavenSkillTraining |  |
+| 1077701 | other | 1 | NewHavenSkillTraining |  |
+| 1077702 | other | 1 | NewHavenSkillTraining |  |
+| 1077703 | other | 1 | NewHavenSkillTraining |  |
+| 1077704 | name | 1 | NewHavenSkillTraining |  |
+| 1077707 | other | 1 | NewHavenSkillTraining |  |
+| 1077708 | other | 1 | NewHavenSkillTraining |  |
+| 1077709 | other | 1 | NewHavenSkillTraining |  |
+| 1077710 | other | 1 | NewHavenSkillTraining |  |
+| 1077711 | other | 1 | NewHavenSkillTraining |  |
+| 1077719 | name | 1 | NewHavenSkillTraining |  |
+| 1077722 | other | 1 | NewHavenSkillTraining |  |
+| 1077723 | other | 1 | NewHavenSkillTraining |  |
+| 1077724 | other | 1 | NewHavenSkillTraining |  |
+| 1077725 | other | 1 | NewHavenSkillTraining |  |
+| 1077726 | other | 1 | NewHavenSkillTraining |  |
+| 1077732 | name | 1 | NewHavenSkillTraining |  |
+| 1077735 | other | 1 | NewHavenSkillTraining |  |
+| 1077736 | other | 1 | NewHavenSkillTraining |  |
+| 1077737 | other | 1 | NewHavenSkillTraining |  |
+| 1077738 | other | 1 | NewHavenSkillTraining |  |
+| 1077739 | other | 1 | NewHavenSkillTraining |  |
+| 1077741 | name | 1 | NewHavenSkillTraining |  |
+| 1077744 | other | 1 | NewHavenSkillTraining |  |
+| 1077745 | other | 1 | NewHavenSkillTraining |  |
+| 1077746 | other | 1 | NewHavenSkillTraining |  |
+| 1077747 | other | 1 | NewHavenSkillTraining |  |
+| 1077748 | other | 1 | NewHavenSkillTraining |  |
+| 1077750 | name | 1 | NewHavenSkillTraining |  |
+| 1077753 | other | 1 | NewHavenSkillTraining |  |
+| 1077754 | other | 1 | NewHavenSkillTraining |  |
+| 1077755 | other | 1 | NewHavenSkillTraining |  |
+| 1077756 | other | 1 | NewHavenSkillTraining |  |
+| 1077757 | other | 1 | NewHavenSkillTraining |  |
+| 1077772 | other | 1 | GainSkillObjective |  |
+| 1078007 | name | 1 | NewHavenSkillTraining |  |
+| 1078010 | other | 1 | NewHavenSkillTraining |  |
+| 1078011 | other | 1 | NewHavenSkillTraining |  |
+| 1078012 | other | 1 | NewHavenSkillTraining |  |
+| 1078013 | other | 1 | NewHavenSkillTraining |  |
+| 1078014 | other | 1 | NewHavenSkillTraining |  |
+| 1078036 | name | 1 | NewHavenSkillTraining |  |
+| 1078039 | other | 1 | NewHavenSkillTraining |  |
+| 1078040 | other | 1 | NewHavenSkillTraining |  |
+| 1078041 | other | 1 | NewHavenSkillTraining |  |
+| 1078042 | other | 1 | NewHavenSkillTraining |  |
+| 1078043 | other | 1 | NewHavenSkillTraining |  |
+| 1078044 | name | 1 | NewHavenSkillTraining |  |
+| 1078047 | other | 1 | NewHavenSkillTraining |  |
+| 1078048 | other | 1 | NewHavenSkillTraining |  |
+| 1078049 | other | 1 | NewHavenSkillTraining |  |
+| 1078050 | other | 1 | NewHavenSkillTraining |  |
+| 1078051 | other | 1 | NewHavenSkillTraining |  |
+| 1078052 | other | 1 | NewHavenSkillTraining |  |
+| 1078053 | other | 1 | NewHavenSkillTraining |  |
+| 1078065 | other | 1 | NewHavenSkillTraining |  |
+| 1078067 | other | 1 | NewHavenSkillTraining |  |
+| 1078069 | other | 1 | NewHavenSkillTraining |  |
+| 1078070 | name | 1 | NewHavenSkillTraining |  |
+| 1078098 | other | 1 | PublicMoongate |  |
+| 1078099 | name | 1 | SirHelper |  |
+| 1078122 | other | 1 | NewHavenSkillTraining |  |
+| 1078123 | other | 1 | NewHavenSkillTraining |  |
+| 1078124 | other | 1 | NewHavenSkillTraining |  |
+| 1078125 | other | 1 | NewHavenSkillTraining |  |
+| 1078126 | other | 1 | NewHavenSkillTraining |  |
+| 1078127 | other | 1 | NewHavenSkillTraining |  |
+| 1078128 | other | 1 | NewHavenSkillTraining |  |
+| 1078129 | other | 1 | NewHavenSkillTraining |  |
+| 1078130 | other | 1 | NewHavenSkillTraining |  |
+| 1078131 | other | 1 | NewHavenSkillTraining |  |
+| 1078132 | other | 1 | NewHavenSkillTraining |  |
+| 1078133 | other | 1 | NewHavenSkillTraining |  |
+| 1078134 | other | 1 | NewHavenSkillTraining |  |
+| 1078135 | other | 1 | NewHavenSkillTraining |  |
+| 1078136 | other | 1 | NewHavenSkillTraining |  |
+| 1078137 | other | 1 | NewHavenSkillTraining |  |
+| 1078138 | other | 1 | NewHavenSkillTraining |  |
+| 1078139 | other | 1 | NewHavenSkillTraining |  |
+| 1078140 | other | 1 | NewHavenSkillTraining |  |
+| 1078141 | other | 1 | NewHavenSkillTraining |  |
+| 1078142 | other | 1 | HeritageTokenGump |  |
+| 1078143 | other | 1 | HeritageTokenGump |  |
+| 1078144 | other | 1 | HeritageTokenGump |  |
+| 1078145 | other | 1 | HeritageTokenGump |  |
+| 1078146 | other | 1 | HeritageTokenGump |  |
+| 1078147 | other | 1 | HeritageTokenGump |  |
+| 1078154 | name | 1 | NewHavenSkillTraining |  |
+| 1078155 | other | 1 | NewHavenSkillTraining |  |
+| 1078158 | other | 1 | NewHavenSkillTraining |  |
+| 1078159 | other | 1 | NewHavenSkillTraining |  |
+| 1078160 | other | 1 | NewHavenSkillTraining |  |
+| 1078161 | other | 1 | NewHavenSkillTraining |  |
+| 1078162 | other | 1 | NewHavenSkillTraining |  |
+| 1078164 | name | 1 | NewHavenSkillTraining |  |
+| 1078165 | other | 1 | NewHavenSkillTraining |  |
+| 1078168 | other | 1 | NewHavenSkillTraining |  |
+| 1078169 | other | 1 | NewHavenSkillTraining |  |
+| 1078170 | other | 1 | NewHavenSkillTraining |  |
+| 1078171 | other | 1 | NewHavenSkillTraining |  |
+| 1078172 | other | 1 | NewHavenSkillTraining |  |
+| 1078173 | other | 1 | NewHavenSkillTraining |  |
+| 1078174 | name | 1 | NewHavenSkillTraining |  |
+| 1078175 | other | 1 | NewHavenSkillTraining |  |
+| 1078178 | other | 1 | NewHavenSkillTraining |  |
+| 1078179 | other | 1 | NewHavenSkillTraining |  |
+| 1078180 | other | 1 | NewHavenSkillTraining |  |
+| 1078181 | other | 1 | NewHavenSkillTraining |  |
+| 1078182 | other | 1 | NewHavenSkillTraining |  |
+| 1078186 | name | 1 | NewHavenSkillTraining |  |
+| 1078187 | other | 1 | NewHavenSkillTraining |  |
+| 1078190 | other | 1 | NewHavenSkillTraining |  |
+| 1078191 | other | 1 | NewHavenSkillTraining |  |
+| 1078192 | other | 1 | NewHavenSkillTraining |  |
+| 1078193 | other | 1 | NewHavenSkillTraining |  |
+| 1078194 | other | 1 | NewHavenSkillTraining |  |
+| 1078201 | name | 1 | NewHavenSkillTraining |  |
+| 1078202 | other | 1 | NewHavenSkillTraining |  |
+| 1078205 | other | 1 | NewHavenSkillTraining |  |
+| 1078206 | other | 1 | NewHavenSkillTraining |  |
+| 1078207 | other | 1 | NewHavenSkillTraining |  |
+| 1078208 | other | 1 | NewHavenSkillTraining |  |
+| 1078209 | other | 1 | NewHavenSkillTraining |  |
+| 1078211 | name | 1 | NewHavenSkillTraining |  |
+| 1078212 | other | 1 | NewHavenSkillTraining |  |
+| 1078213 | other | 1 | NewHavenSkillTraining |  |
+| 1078214 | other | 1 | NewHavenSkillTraining |  |
+| 1078217 | other | 1 | NewHavenSkillTraining |  |
+| 1078218 | other | 1 | NewHavenSkillTraining |  |
+| 1078219 | other | 1 | NewHavenSkillTraining |  |
+| 1078220 | other | 1 | NewHavenSkillTraining |  |
+| 1078221 | other | 1 | NewHavenSkillTraining |  |
+| 1078439 | other | 1 | BarkeeperTitleGump |  |
+| 1078440 | other | 1 | BarkeeperTitleGump |  |
+| 1078441 | other | 1 | BarkeeperTitleGump |  |
+| 1078442 | other | 1 | BarkeeperTitleGump |  |
+| 1078443 | other | 1 | BarkeeperTitleGump |  |
+| 1078444 | other | 1 | BarkeeperTitleGump |  |
+| 1078446 | other | 1 | BarkeeperTitleGump |  |
+| 1078447 | other | 1 | BarkeeperTitleGump |  |
+| 1078448 | other | 1 | BarkeeperTitleGump |  |
+| 1078449 | other | 1 | BarkeeperTitleGump |  |
+| 1078450 | other | 1 | BarkeeperTitleGump |  |
+| 1078451 | other | 1 | BarkeeperTitleGump |  |
+| 1078452 | other | 1 | BarkeeperTitleGump |  |
+| 1078453 | other | 1 | BarkeeperTitleGump |  |
+| 1078454 | other | 1 | BarkeeperTitleGump |  |
+| 1078455 | other | 1 | BarkeeperTitleGump |  |
+| 1078464 | other | 1 | BarkeeperTitleGump |  |
+| 1078465 | other | 1 | BarkeeperTitleGump |  |
+| 1078466 | other | 1 | BarkeeperTitleGump |  |
+| 1078467 | other | 1 | BarkeeperTitleGump |  |
+| 1078468 | other | 1 | BarkeeperTitleGump |  |
+| 1078469 | other | 1 | BarkeeperTitleGump |  |
+| 1078470 | other | 1 | BarkeeperTitleGump |  |
+| 1078472 | other | 1 | BarkeeperTitleGump |  |
+| 1078475 | other | 1 | BarkeeperTitleGump |  |
+| 1078476 | other | 1 | BarkeeperTitleGump |  |
+| 1078479 | other | 1 | BarkeeperTitleGump |  |
+| 1078480 | other | 1 | BarkeeperTitleGump |  |
+| 1078481 | other | 1 | BarkeeperTitleGump |  |
+| 1078482 | other | 1 | BarkeeperTitleGump |  |
+| 1078483 | other | 1 | BarkeeperTitleGump |  |
+| 1078484 | other | 1 | BarkeeperTitleGump |  |
+| 1078487 | other | 1 | BarkeeperTitleGump |  |
+| 1078488 | other | 1 | BarkeeperTitleGump |  |
+| 1078489 | other | 1 | BarkeeperTitleGump |  |
+| 1078490 | other | 1 | BarkeeperTitleGump |  |
+| 1078491 | other | 1 | BarkeeperTitleGump |  |
+| 1078492 | other | 1 | BarkeeperTitleGump |  |
+| 1078493 | other | 1 | BarkeeperTitleGump |  |
+| 1078494 | other | 1 | BarkeeperTitleGump |  |
+| 1078495 | name | 1 | BarkeeperTitleGump |  |
+| 1078496 | other | 1 | BarkeeperTitleGump |  |
+| 1078526 | other | 1 | HeritageTokenGump |  |
+| 1078527 | other | 1 | HeritageTokenGump |  |
+| 1078528 | other | 1 | HeritageTokenGump |  |
+| 1078529 | other | 1 | HeritageTokenGump |  |
+| 1078530 | other | 1 | HeritageTokenGump |  |
+| 1078596 | other | 1 | RewardSystem |  |
+| 1078602 | other | 1 | ScrollofAlacrity |  |
+| 1078604 | name | 1 | ScrollofAlacrity |  |
+| 1079579 | other | 1 | GreaterArtifacts |  |
+| 1079580 | other | 1 | GreaterArtifacts |  |
+| 1079581 | other | 1 | GreaterArtifacts |  |
+| 1079582 | other | 1 | GreaterArtifacts |  |
+| 1079583 | other | 1 | GreaterArtifacts |  |
+| 1079584 | other | 1 | GreaterArtifacts |  |
+| 1079585 | other | 1 | GreaterArtifacts |  |
+| 1079586 | other | 1 | GreaterArtifacts |  |
+| 1079587 | other | 1 | GreaterArtifacts |  |
+| 1080000 | other | 1 | DefCooking |  |
+| 1080003 | name | 1 | Chocolatiering |  |
+| 1080005 | name | 1 | Chocolatiering |  |
+| 1080007 | name | 1 | Chocolatiering |  |
+| 1080009 | name | 1 | Chocolatiering |  |
+| 1080069 | other | 1 | PotionKeg |  |
+| 1080071 | other | 1 | PotionKeg |  |
+| 1080145 | other | 1 | StoneFormSpell |  |
+| 1080146 | other | 1 | StoneFormSpell |  |
+| 1080167 | other | 1 | SpellPlagueSpell |  |
+| 1080279 | name | 1 | BloodyPentagram |  |
+| 1080385 | name | 1 | MiningCart |  |
+| 1080406 | name | 1 | TreeStump |  |
+| 1080528 | other | 1 | PlantType |  |
+| 1080529 | other | 1 | PlantType |  |
+| 1080531 | other | 1 | PlantType |  |
+| 1080533 | other | 1 | PlantType |  |
+| 1080534 | other | 1 | PlantType |  |
+| 1080548 | other | 1 | RewardSystem |  |
+| 1080550 | other | 1 | RewardSystem |  |
+| 1094702 | other | 1 | PlantType |  |
+| 1094703 | other | 1 | PlantType |  |
+| 1094892 | name | 1 | FangOfRactus |  |
+| 1094893 | name | 1 | TheMostKnowledgePerson |  |
+| 1094894 | name | 1 | DetectiveBoots |  |
+| 1094901 | name | 1 | EmbroideredOakLeafCloak |  |
+| 1094902 | name | 1 | GauntletsOfAnger |  |
+| 1094903 | name | 1 | CrownOfTalKeesh |  |
+| 1094909 | name | 1 | BraveKnightOfTheBritannia |  |
+| 1094910 | name | 1 | LieutenantOfTheBritannianRoyalGuard |  |
+| 1094911 | name | 1 | CaptainJohnsHat |  |
+| 1094912 | name | 1 | TatteredAncientMummyWrapping |  |
+| 1094913 | name | 1 | ANecromancerShroud |  |
+| 1094914 | name | 1 | ShroudOfDeceit |  |
+| 1094915 | name | 1 | Calm |  |
+| 1094916 | name | 1 | OblivionsNeedle |  |
+| 1094917 | name | 1 | GladiatorsCollar |  |
+| 1094918 | name | 1 | RoyalGuardSurvivalKnife |  |
+| 1094924 | name | 1 | OrcChieftainHelm |  |
+| 1094925 | name | 1 | WindSpirit |  |
+| 1094926 | name | 1 | SamaritanRobe |  |
+| 1094927 | name | 1 | DjinnisRing |  |
+| 1094928 | name | 1 | Quell |  |
+| 1094929 | name | 1 | Pacify |  |
+| 1094930 | name | 1 | Subdue |  |
+| 1094931 | name | 1 | TheRobeOfBritanniaAri |  |
+| 1094932 | other | 1 | MonsterStatuette |  |
+| 1094933 | other | 1 | ScrollofTranscendence |  |
+| 1094934 | name | 1 | ScrollofTranscendence |  |
+| 1095159 | name | 1 | IcyPatch |  |
+| 1095160 | other | 1 | IcyPatch |  |
+| 1095221 | other | 1 | PlantType |  |
+| 1095236 | name | 1 | AcidProofRobe |  |
+| 1095237 | name | 1 | EvilIdolSkull |  |
+| 1095253 | name | 1 | SnowPiles |  |
+| 1095359 | name | 1 | DefBlacksmithy |  |
+| 1095363 | name | 1 | DefBlacksmithy |  |
+| 1095364 | name | 1 | DefBlacksmithy |  |
+| 1095768 | item name | 1 | GargishWoodenShield |  |
+| 1096646 | item name | 1 | SnowStatuePegasus |  |
+| 1096650 | item name | 1 | IcicleLargeSouth |  |
+| 1096651 | item name | 1 | IcicleMedSouth |  |
+| 1096652 | item name | 1 | IcicleSmallSouth |  |
+| 1096653 | item name | 1 | IcicleLargeEast |  |
+| 1096654 | item name | 1 | IcicleMedEast |  |
+| 1096655 | item name | 1 | IcicleSmallEast |  |
+| 1096656 | item name | 1 | SnowStatueSeahorse |  |
+| 1096658 | item name | 1 | SnowStatueMermaid |  |
+| 1096660 | item name | 1 | SnowStatueGriffon |  |
+| 1096928 | other | 1 | MonsterStatuette |  |
+| 1096932 | name | 1 | Jellybeans |  |
+| 1096936 | name | 1 | NougatSwirl |  |
+| 1096947 | name | 1 | PumpkinScarecrow |  |
+| 1096949 | name | 1 | Taffy |  |
+| 1096950 | name | 1 | WrappedCandy |  |
+| 1096954 | item name | 1 | GiftBoxCube |  |
+| 1096955 | item name | 1 | GiftBoxCylinder |  |
+| 1096956 | item name | 1 | GiftBoxOctogon |  |
+| 1096959 | item name | 1 | GiftBoxAngel |  |
+| 1097278 | name | 1 | DragonEasterEgg |  |
+| 1097968 | other | 1 | MonsterStatuette |  |
+| 1099220 | name | 1 | CupidStatue |  |
+| 1111671 | other | 1 | DefInscription |  |
+| 1111809 | other | 1 | DefCarpentry |  |
+| 1112393 | name | 1 | StoneSlithClaw |  |
+| 1112394 | name | 1 | RaptorClaw |  |
+| 1112544 | name | 1 | AOS |  |
+| 1112545 | name | 1 | AOS |  |
+| 1112553 | name | 1 | AOS |  |
+| 1112694 | name | 1 | AbyssReaver |  |
+| 1113093 | name | 1 | ChampionSpawnInfo |  |
+| 1113094 | name | 1 | ChampionSpawnInfo |  |
+| 1113095 | name | 1 | ChampionSpawnInfo |  |
+| 1113096 | name | 1 | ChampionSpawnInfo |  |
+| 1113097 | name | 1 | ChampionSpawnInfo |  |
+| 1113098 | name | 1 | ChampionSpawnInfo |  |
+| 1113099 | name | 1 | ChampionSpawnInfo |  |
+| 1113100 | name | 1 | ChampionSpawnInfo |  |
+| 1113101 | name | 1 | ChampionSpawnInfo |  |
+| 1113102 | name | 1 | ChampionSpawnInfo |  |
+| 1113103 | name | 1 | ChampionSpawnInfo |  |
+| 1113104 | name | 1 | ChampionSpawnInfo |  |
+| 1113105 | name | 1 | ChampionSpawnInfo |  |
+| 1113106 | name | 1 | ChampionSpawnInfo |  |
+| 1113107 | name | 1 | ChampionSpawnInfo |  |
+| 1113108 | name | 1 | ChampionSpawnInfo |  |
+| 1113109 | name | 1 | ChampionSpawnInfo |  |
+| 1113110 | name | 1 | ChampionSpawnInfo |  |
+| 1113111 | name | 1 | ChampionSpawnInfo |  |
+| 1113112 | name | 1 | ChampionSpawnInfo |  |
+| 1113113 | name | 1 | ChampionSpawnInfo |  |
+| 1113114 | name | 1 | ChampionSpawnInfo |  |
+| 1113115 | name | 1 | ChampionSpawnInfo |  |
+| 1113116 | name | 1 | ChampionSpawnInfo |  |
+| 1113117 | name | 1 | ChampionSpawnInfo |  |
+| 1113118 | name | 1 | ChampionSpawnInfo |  |
+| 1113119 | name | 1 | ChampionSpawnInfo |  |
+| 1113120 | name | 1 | ChampionSpawnInfo |  |
+| 1113121 | name | 1 | ChampionSpawnInfo |  |
+| 1113122 | name | 1 | ChampionSpawnInfo |  |
+| 1113123 | name | 1 | ChampionSpawnInfo |  |
+| 1113124 | name | 1 | ChampionSpawnInfo |  |
+| 1113125 | name | 1 | ChampionSpawnInfo |  |
+| 1113492 | other | 1 | PlantType |  |
+| 1113493 | other | 1 | PlantType |  |
+| 1113529 | name | 1 | BansheesCall |  |
+| 1113530 | name | 1 | StormCaller |  |
+| 1113531 | name | 1 | ValkyriesGlaive |  |
+| 1113608 | other | 1 | PotionKeg |  |
+| 1113715 | other | 1 | PlantType |  |
+| 1113716 | other | 1 | PlantType |  |
+| 1113812 | name | 1 | Ethereals |  |
+| 1113908 | other | 1 | RewardSystem |  |
+| 1114296 | name | 1 | SnowStatue |  |
+| 1114451 | other | 1 | VorpalBunny |  |
+| 1115752 | other | 1 | AnimalLore |  |
+| 1115877 | other | 1 | MLQuestEntry |  |
+| 1115891 | other | 1 | EndlessDecanter |  |
+| 1115929 | name | 1 | EndlessDecanter |  |
+| 1115930 | other | 1 | EndlessDecanter |  |
+| 1149900 | name | 1 | WhiteLeatherDyeTub |  |
+| 1149984 | name | 1 | WhiteClothDyeTub |  |
+| 1150168 | other | 1 | CharacterCreation |  |
+| 1150169 | other | 1 | CharacterCreation |  |
+| 1150218 | other | 1 | DivineFury |  |
+| 1150358 | name | 1 | WindOfCorruption |  |
+| 1150423 | name | 1 | BagOfSending |  |
+| 1150470 | other | 1 | HouseRaffleStone |  |
+| 1150863 | name | 1 | OilFlask |  |
+| 1150864 | other | 1 | OilFlask |  |
+| 1150865 | other | 1 | OilFlask |  |
+| 1151296 | other | 1 | PsychicAttack |  |
+| 1151297 | other | 1 | PsychicAttack |  |
+| 1151638 | other | 1 | BaseVendor |  |
+| 1151639 | other | 1 | BaseVendor |  |
+| 1151983 | name | 1 | LuckyDagger |  |
+| 1152269 | other | 1 | CupidsArrow |  |
+| 1152270 | name | 1 | CupidsArrow |  |
+| 1152360 | other | 1 | Banner |  |
+| 1152441 | name | 1 | FountainOfLife |  |
+| 1152920 | name | 1 | MetallicClothDyetub |  |
+| 1153495 | name | 1 | MetallicLeatherDyeTub |  |
+| 1153527 | name | 1 | MasonryBook |  |
+| 1153528 | name | 1 | GlassblowingBook |  |
+| 1153530 | name | 1 | StoneMiningBook |  |
+| 1153531 | name | 1 | SandMiningBook |  |
+| 1153537 | other | 1 | SOS |  |
+| 1153538 | other | 1 | SOS |  |
+| 1153539 | other | 1 | SOS |  |
+| 1153540 | other | 1 | SOS |  |
+| 1153541 | other | 1 | SOS |  |
+| 1153542 | other | 1 | SOS |  |
+| 1153543 | other | 1 | SOS |  |
+| 1153544 | other | 1 | SOS |  |
+| 1153545 | other | 1 | SOS |  |
+| 1153546 | other | 1 | SOS |  |
+| 1153547 | other | 1 | SOS |  |
+| 1153548 | other | 1 | SOS |  |
+| 1153549 | other | 1 | SOS |  |
+| 1153550 | other | 1 | SOS |  |
+| 1153759 | name | 1 | PlagueBeastGland |  |
+| 1153760 | name | 1 | PlagueBeastMutationCore |  |
+| 1153771 | name | 1 | VirtueSystem |  |
+| 1153807 | other | 1 | HonorableExecution |  |
+| 1153808 | other | 1 | HonorableExecution |  |
+| 1153809 | other | 1 | Confidence |  |
+| 1155808 | name | 1 | VirtueSystem |  |
+| 1155811 | name | 1 | VirtueSystem |  |
+| 1155831 | name | 1 | VirtueSystem |  |
+| 1155832 | name | 1 | VirtueSystem |  |
+| 1155833 | name | 1 | VirtueSystem |  |
+| 1155855 | other | 1 | Banker |  |
+| 1156262 | other | 1 | PublicMoongate |  |
+| 1157351 | other | 1 | WeaponAbility |  |
+| 1158748 | other | 1 | HousePlacementTool |  |
+| 1158749 | other | 1 | HousePlacementTool |  |
+| 1158750 | other | 1 | HousePlacementTool |  |
+| 1158760 | other | 1 | HousePlacementTool |  |
+| 1158761 | other | 1 | HousePlacementTool |  |
+| 1158762 | other | 1 | HousePlacementTool |  |
+| 1158850 | other | 1 | HousePlacementTool |  |
+| 1158851 | other | 1 | HousePlacementTool |  |
+| 1158852 | other | 1 | HousePlacementTool |  |
+| 1158853 | other | 1 | HousePlacementTool |  |
+| 1158854 | other | 1 | HousePlacementTool |  |
+| 1158855 | other | 1 | HousePlacementTool |  |
+| 1158960 | other | 1 | HousePlacementTool |  |
+| 1158961 | other | 1 | HousePlacementTool |  |
+| 1158962 | other | 1 | HousePlacementTool |  |
+| 1158963 | other | 1 | HousePlacementTool |  |
+| 1158964 | other | 1 | HousePlacementTool |  |
+| 1158965 | other | 1 | HousePlacementTool |  |
+| 3000085 | other | 1 | DiplomacyGump |  |
+| 3000086 | other | 1 | DiplomacyGump |  |
+| 3000541 | name | 1 | TreasureMapChest |  |
+| 3002013 | other | 1 | BaseWand |  |
+| 3002014 | other | 1 | BaseWand |  |
+| 3002015 | other | 1 | BaseWand |  |
+| 3002018 | other | 1 | BaseWand |  |
+| 3002022 | other | 1 | BaseWand |  |
+| 3002028 | other | 1 | BaseWand |  |
+| 3002039 | other | 1 | BaseWand |  |
+| 3002040 | other | 1 | BaseWand |  |
+| 3002041 | other | 1 | BaseWand |  |
+

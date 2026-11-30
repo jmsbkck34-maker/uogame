@@ -1,0 +1,74 @@
+# The shard's own game text: number, a tab, our wording. The client reads this after EA's Cliloc.enu, so these win.
+# Keep ~1_NAME~ placeholders (the game fills them in) and any <HTML> tags. List of what's used: TEXT-LIST.md.
+# Round A (most seen)
+1019045	That's out of your reach.
+1042001	That needs to be in your backpack first.
+500446	That's too far away.
+1011012	CANCEL
+1000000	<BASEFONT COLOR=#DFDFC0><DIV ALIGN=RIGHT>NEXT
+1042038	Put it in your backpack first.
+1062334	It has to be in your backpack to use it.
+1046260	Your pack is too full to take this on. Make some room and come back.
+1011036	OK
+1061632	Not while you carry the sigil.
+1042664	Put it in your backpack first.
+1060051	CANCEL
+501783	You feel the magic slide off you.
+1049645	You already lead too many followers to call another.
+500447	You can't get at that.
+1005559	That spell is already working on you.
+502092	You need to be inside your house for that.
+1011067	Previous page
+501942	Something is in the way there.
+502391	You can't be brought back to life here!
+1011011	CONTINUE
+1011441	EXIT
+500295	You're too far away for that.
+1005561	Criminals can't slip away that easily...
+1005564	Run away in the middle of a fight? Not like this.
+1042036	That spot isn't inside your house.
+1060174	You need at least ~1_MANA_REQUIREMENT~ mana for that.
+1060397	~1_AMOUNT~ gold has gone into your bank box.
+3000340	None
+500269	You can't build there.
+502440	Your scissors can't make anything from that.
+1005007	Back
+1005385	The spell won't take hold on you right now.
+502359	You're carrying too much to move.
+1019004	You can't travel there.
+1060398	~1_AMOUNT~ gold has been taken from your bank box.
+1061628	Not while you're in another shape.
+1061637	You're not allowed in there.
+1063013	You need ~1_SKILL_REQUIREMENT~ ~2_SKILL_NAME~ to do that.
+500390	Your bank box is full.
+1006044	OK
+1006045	Cancel
+1011066	Next page
+1043353	Next
+1060640	It has to be in your backpack to use it.
+1078837	Your backpack is full. Make some room and try again.
+3000611	That name won't do.
+500461	You destroy it.
+502437	Put what you want to cut in your backpack first.
+502710	You can't steal that.
+1011393	Back
+1011447	BACK
+1045141	Everything has to be of exceptional quality.
+1049543	You're still young: Felucca can wait a little longer.
+1062317	For standing against the fallen beast, you've earned a special reward.
+500015	You don't know that spell!
+501265	Nobody can build a house here.
+501271	You already have a house; you can't place another.
+501666	You can't unlock that!
+502436	You can't get at that.
+502623	You have no hair to dye.
+1005000	You can't heal yourself like this.
+1010058	You've cleansed every poison from them!
+1010059	Every poison has been cleansed from you!
+1011120	Back to the main menu.
+1042010	Put it in your backpack first.
+1042544	It has no charges left.
+1043287	No house fits here: something is in the way, or part of it would stand on bad ground.
+1049372	You can't use that here.
+1049616	You're too busy for that right now.
+1061091	You can't cast that spell in this shape.

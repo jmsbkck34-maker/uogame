@@ -271,6 +271,11 @@ def build(out, uo=None):
     sys.path.insert(0, os.path.join(TOOLS, "fonts"))
     import fontforge  # noqa: E402
     fontforge.build(out)
+    # Game text in our own words (tools/text/Clilocs.txt): the launcher points the client at it.
+    text = os.path.join(TOOLS, "text", "Clilocs.txt")
+    if os.path.exists(text):
+        import shutil
+        shutil.copyfile(text, os.path.join(out, "Clilocs.txt"))
     print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites, {n_snd} sounds -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")

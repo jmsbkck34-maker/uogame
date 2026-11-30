@@ -90,6 +90,8 @@ if exist "%HERE%ClientArt\ShardPack\art.mul" echo shardpack=%HERE%ClientArt\Shar
 rem Our own fonts (tools/fonts) in place of the official ones.
 if exist "%HERE%ClientArt\ShardPack\fonts.mul" echo fonts.mul=%HERE%ClientArt\ShardPack\fonts.mul>> "%OVR%"
 for %%F in ("%HERE%ClientArt\ShardPack\unifont*.mul") do echo %%~nxF=%%~fF>> "%OVR%"
+rem Game text in our own words (read after the official text, so ours wins).
+if exist "%HERE%ClientArt\ShardPack\Clilocs.txt" echo clilocs.txt=%HERE%ClientArt\ShardPack\Clilocs.txt>> "%OVR%"
 
 rem Hosting: show the join codes for friends (and open the router, if it allows it).
 if /i "%MODE%"=="host" start "" powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%HERE%invite.ps1" -HostGame -Port __PORT__ -Name "__SHARD_NAME__"
