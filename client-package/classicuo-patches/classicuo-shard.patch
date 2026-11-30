@@ -560,7 +560,7 @@ index e1730446f..c6d0f998d 100644
                  "info",
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 new file mode 100644
-index 000000000..3d98b5e16
+index 000000000..f6a04ef1f
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 @@ -0,0 +1,52 @@
@@ -601,7 +601,7 @@ index 000000000..3d98b5e16
 +        // Shard: overall size per mobile (companions grow with level), sent as a percent (0xBF sub 0x5EB1).
 +        private static readonly Dictionary<uint, float> _sizes = new Dictionary<uint, float>();
 +
-+        public static void SetSize(uint serial, byte percent)
++        public static void SetSize(uint serial, ushort percent)
 +        {
 +            if (percent == 100 || percent == 0)
 +            {
@@ -609,7 +609,7 @@ index 000000000..3d98b5e16
 +            }
 +            else
 +            {
-+                _sizes[serial] = System.Math.Clamp(percent, (byte)50, (byte)200) / 100f;
++                _sizes[serial] = System.Math.Clamp((int)percent, 25, 1000) / 100f;
 +            }
 +        }
 +
@@ -1436,10 +1436,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..46bf7847b
+index 000000000..becc57a41
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,603 @@
+@@ -0,0 +1,608 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -1880,6 +1880,11 @@ index 000000000..46bf7847b
 +                    x = _world.X + 20;
 +                    y = _world.Y + 20;
 +                    break;
++                case WorldMapGump:
++                    // Bottom right of the world view (placed once; it keeps its own size).
++                    x = _world.Right - g.Width - 12;
++                    y = _world.Bottom - g.Height - 12;
++                    break;
 +                case StandardSkillsGump or SkillGumpAdvanced or SpellbookGump:
 +                    x = _world.Right - g.Width - 20;
 +                    y = _world.Y + 20;
@@ -2045,10 +2050,10 @@ index 000000000..46bf7847b
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..a84966ed0
+index 000000000..81d45b49d
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
-@@ -0,0 +1,203 @@
+@@ -0,0 +1,250 @@
 +// Shard: your own nameplate, in the style of the companion plates: name, health / mana / stamina bars, the info bar's
 +// values (whatever you picked for the info bar in Options), and the buttons of ClassicUO's top menu bar. With the game
 +// frame on, it replaces both the info bar and the top bar, and sits at the top of the left column.
@@ -2072,6 +2077,8 @@ index 000000000..a84966ed0
 +        private readonly (ColorBox Fill, Label Text, ushort Hue)[] _bars = new (ColorBox, Label, ushort)[3];
 +        private readonly List<(Label Text, InfoBarVars Var, string Caption)> _info = new();
 +        private int _infoCount = -1;
++        private readonly Label[] _statText = new Label[3];
++        private readonly GumpPic[] _statLock = new GumpPic[3];
 +        private uint _nextRefresh;
 +
 +        public ShardPlayerBarGump(World world) : base(world, 0, 0)
@@ -2140,7 +2147,34 @@ index 000000000..a84966ed0
 +            }
 +
 +            _infoCount = World.InfoBars.GetInfoBars().Count;
-+            int y = 80;
++            // Str / Dex / Int with their lock (click: up, down, locked), like the status window.
++            string[] stat = { "Str", "Dex", "Int" };
++            for (int i = 0; i < 3; i++)
++            {
++                int x = 12 + i * 84;
++                byte index = (byte)i;
++                var pic = new GumpPic(x, 81, LockArt(StatLock(i)), 0) { AcceptMouseInput = true };
++                pic.MouseUp += (s, e) =>
++                {
++                    var next = (Data.Lock)(((byte)StatLock(index) + 1) % 3);
++                    if (index == 0) World.Player.StrLock = next;
++                    else if (index == 1) World.Player.DexLock = next;
++                    else World.Player.IntLock = next;
++                    GameActions.ChangeStatLock(index, next);
++                    pic.Graphic = LockArt(next);
++                };
++                pic.SetTooltip("Click: raise / lower / lock this stat");
++                Add(pic);
++                _dynamic.Add(pic);
++                _statLock[i] = pic;
++
++                var label = new Label(stat[i], true, 0x0481, 66, 1, FontStyle.BlackBorder) { X = x + 16, Y = 79 };
++                Add(label);
++                _dynamic.Add(label);
++                _statText[i] = label;
++            }
++
++            int y = 100;
 +            for (int i = 0; i < items.Count; i++)
 +            {
 +                int col = i % 2;
@@ -2205,6 +2239,14 @@ index 000000000..a84966ed0
 +            _mode.Text = p.InWarMode ? "War" : "";
 +            _mode.Hue = 0x0026;
 +
++            _statText[0].Text = $"Str {p.Strength}";
++            _statText[1].Text = $"Dex {p.Dexterity}";
++            _statText[2].Text = $"Int {p.Intelligence}";
++            for (int i = 0; i < 3; i++)
++            {
++                _statLock[i].Graphic = LockArt(StatLock(i));
++            }
++
 +            SetBar(0, p.Hits, p.HitsMax, p.IsPoisoned ? (ushort)0x0044 : (ushort)0);
 +            SetBar(1, p.Mana, p.ManaMax, 0);
 +            SetBar(2, p.Stamina, p.StaminaMax, 0);
@@ -2214,6 +2256,16 @@ index 000000000..a84966ed0
 +                text.Text = $"{caption} {Value(p, var)}";
 +            }
 +        }
++
++        private Data.Lock StatLock(int i) =>
++            i == 0 ? World.Player.StrLock : i == 1 ? World.Player.DexLock : World.Player.IntLock;
++
++        private static ushort LockArt(Data.Lock l) => l switch
++        {
++            Data.Lock.Up => 0x0984,
++            Data.Lock.Down => 0x0986,
++            _ => 0x082C
++        };
 +
 +        private void SetBar(int i, int value, int max, ushort overrideHue)
 +        {
@@ -2268,7 +2320,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..28e18b635 100644
+index aa27630c8..22daea792 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
@@ -2324,10 +2376,10 @@ index aa27630c8..28e18b635 100644
 +
 +                    break;
 +
-+                case 0x5EB1: // Shard: overall size (serial, percent)
++                case 0x5EB1: // Shard: overall size (serial, percent as ushort)
 +                    {
 +                        uint sizeSerial = p.ReadUInt32BE();
-+                        ShardBuilds.SetSize(sizeSerial, p.ReadUInt8());
++                        ShardBuilds.SetSize(sizeSerial, p.ReadUInt16BE());
 +                    }
 +
 +                    break;

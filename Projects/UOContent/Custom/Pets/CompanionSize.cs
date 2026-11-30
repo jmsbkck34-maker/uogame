@@ -7,12 +7,19 @@ namespace Server.Custom.Pets;
 
 /// <summary>
 /// A cat or dog companion grows 1% bigger per level, up to level 25 (25% bigger).
-/// Our client draws it scaled (0xBF sub 0x5EB1: serial, size percent).
+/// Some creatures are drawn bigger too (Sizes below: dragons at 400%).
+/// Our client draws it scaled (0xBF sub 0x5EB1: serial, size percent as a ushort).
 /// </summary>
 public static class CompanionSize
 {
     public const ushort PacketSub = 0x5EB1;
     public const int GrowUntilLevel = 25;
+
+    // Creatures drawn at another size (percent of their model).
+    private static readonly System.Collections.Generic.Dictionary<Type, int> Sizes = new()
+    {
+        [typeof(Dragon)] = 400
+    };
 
     public static void Configure()
     {
@@ -25,10 +32,17 @@ public static class CompanionSize
         };
     }
 
-    public static int PercentOf(BaseCreature c) =>
-        c is { Controlled: true } && Companions.IsCompanion(c) && !CompanionEvolution.ShowsForm(c)
+    public static int PercentOf(BaseCreature c)
+    {
+        if (Sizes.TryGetValue(c.GetType(), out var size))
+        {
+            return size;
+        }
+
+        return c is { Controlled: true } && Companions.IsCompanion(c) && !CompanionEvolution.ShowsForm(c)
             ? 100 + Math.Clamp(Companions.LevelOf(c), 0, GrowUntilLevel)
             : 100; // the evolved model is drawn bigger itself
+    }
 
     /// <summary>Tell everyone nearby its new size (after a level up).</summary>
     public static void Broadcast(BaseCreature c)
@@ -55,12 +69,12 @@ public static class CompanionSize
             return;
         }
 
-        var w = new SpanWriter(stackalloc byte[10]);
+        var w = new SpanWriter(stackalloc byte[11]);
         w.Write((byte)0xBF);
-        w.Write((ushort)10);
+        w.Write((ushort)11);
         w.Write(PacketSub);
         w.Write(m.Serial);
-        w.Write((byte)Math.Clamp(pct, 50, 200));
+        w.Write((ushort)Math.Clamp(pct, 25, 1000));
         ns.Send(w.Span);
     }
 }
