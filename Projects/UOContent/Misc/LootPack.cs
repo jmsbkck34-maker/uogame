@@ -785,6 +785,14 @@ namespace Server
                             armor.Durability = (ArmorDurabilityLevel)GetRandomOldBonus();
                         }
                     }
+                    else if (item is Server.Custom.Items.StatRing ring)
+                    {
+                        ring.Bonus = Math.Max(1, GetRandomOldBonus()); // shard: stronger monsters, bigger bonus
+                    }
+                    else if (item is Server.Custom.Items.StatNecklace necklace)
+                    {
+                        necklace.Bonus = Math.Max(1, GetRandomOldBonus());
+                    }
                 }
             }
             else if (item is BaseInstrument instr)
@@ -999,7 +1007,8 @@ namespace Server
 
                 if (Type == typeof(BaseJewel))
                 {
-                    return Core.AOS ? Loot.RandomJewelry() : Loot.RandomArmorOrShieldOrWeapon();
+                    // Shard custom: before AOS the jewellery share drops stat rings and necklaces (+1 to +5).
+                    return Core.AOS ? Loot.RandomJewelry() : Server.Custom.Items.StatJewelry.Random(1);
                 }
 
                 if (Type == typeof(BaseInstrument))

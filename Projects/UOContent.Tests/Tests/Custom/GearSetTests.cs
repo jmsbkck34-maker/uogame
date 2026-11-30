@@ -89,6 +89,30 @@ public class GearSetTests : System.IDisposable
     }
 
     [Fact]
+    public void StatJewelryRaisesItsStatWhileWorn()
+    {
+        var pm = _harness.NewPlayer();
+        pm.MoveToWorld(new Point3D(1500, 1600, 0), Map.Felucca);
+        pm.RawStr = 50; // (a new test character has 0, shown as 1)
+        var before = pm.Str;
+
+        var ring = new Server.Custom.Items.StatRing(StatType.Str, 3);
+        pm.AddItem(ring);
+        Assert.Equal(before + 3, pm.Str);
+        Assert.Equal("ring of strength +3", ring.Name);
+
+        var necklace = new Server.Custom.Items.StatNecklace(StatType.Str, 9); // capped at +5
+        pm.AddItem(necklace);
+        Assert.Equal(before + 8, pm.Str);
+
+        pm.RemoveItem(ring);
+        pm.RemoveItem(necklace);
+        Assert.Equal(before, pm.Str);
+        ring.Delete();
+        necklace.Delete();
+    }
+
+    [Fact]
     public void KeptWeaponsStayAsTheyAre()
     {
         var katana = new Katana();
