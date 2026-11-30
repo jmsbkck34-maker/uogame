@@ -75,7 +75,7 @@ The client's main windows: status bar and health bars, paperdoll, backpack and c
 | PartyGump | interface | 1 | client | 0x0475 |
 | PaperDollInteractable | interface | 1 | client | 0xC72B |
 
-## Round 13: 396 pieces (interface: everything else)
+## Round 13: 397 pieces (interface: everything else)
 
 The other client windows and every server window (the shard's own windows, vendors, quests, houses, boats and the rest): their backgrounds, frames, buttons and pictures.
 
@@ -103,7 +103,7 @@ The other client windows and every server window (the shard's own windows, vendo
 | CreateGuildGump | interface | 9 | server | 0x2422-0x242A |
 | TournamentBracketGump | interface | 9 | server | 0x24A4-0x24AC |
 | ReportMurdererGump | interface | 8 | server | 0x00C9-0x00CF, 0x00E9 |
-| SpawnerGump | interface | 8 | server | 0x082C, 0x0FBB-0x0FBC, 0x2A3A, 0x2A4E, 0x2A62, 0x2C88-0x2C89 |
+| SpawnerGump | interface | 9 | server | 0x082C, 0x0FBA-0x0FBC, 0x2A3A, 0x2A4E, 0x2A62, 0x2C88-0x2C89 |
 | AcceptDuelGump | interface | 7 | server | 0x00F7-0x00F8, 0x2393, 0x23C5, 0x25FF, 0x2602, 0xEE40 |
 | VirtualCheckGump | interface | 7 | server | 0x0060, 0x2EE0, 0x2EE2-0x2EE4, 0x2EE6-0x2EE7 |
 | ColorPickerGump | interface | 7 | client | 0x0906-0x0909, 0x5669-0x566B |
