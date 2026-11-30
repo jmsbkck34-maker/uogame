@@ -3471,3 +3471,2916 @@
 1078028	Welcome to New Haven! Looking for help with a profession? You've come to the right place! To learn a profession here, find these guildmasters:<br><br>Warrior: Alexander Dumas<br>Where: the Warriors' Guild Hall, the first building to the north-east.<br><br>Mage: Pyronarro<br>Where: the Mage School, a few buildings to the north.<br><br>Blacksmith: Tiny DuPont<br>Where: the smithy just north of the New Haven bank.<br><br>Necromancer: Malifnae<br>Where: the Necromancer School, a little way out of New Haven to the north-east.<br><br>Paladin: Brahman<br>Where: the paladin training rooms, upstairs in the building joined to the Warriors' Guild Hall.<br><br>Samurai: Haochi<br>Where: a building a little way north of the Mage School.<br><br>Ninja: Yago<br>Where: a building a little way west of the Mage School.<br><br>Safe travels, and enjoy your stay in New Haven!
 1078029	New Haven Profession Guide
 3000091	Cancel
+# Round D (names, titles, everything else). Plain everyday item and creature names are kept as they are.
+1025360	deed
+1020001	nodraw
+1020002	ankh
+1020003	ankh
+1023649	metal chest
+1016449	a checker board
+1016450	a chessboard
+1020012	wooden wall
+1024161	baked pie
+1024162	unbaked pie
+1060740	communication crystal
+1020150	log wall
+1022540	jar of honey
+1024153	sack of flour
+1024159	cookie mix
+1027163	crossbow bolt
+1041243	a contract of employment
+1062332	a vendor rental contract
+1020006	wooden wall
+1020010	wooden wall
+1022427	fish steak
+1022910	foot stool
+1023633	brazier
+1023762	lap harp
+1023854	empty bottle
+1023903	arrow
+1023934	broadsword
+1024079	book
+1024080	book
+1024081	book
+1024082	book
+1024100	barrel tap
+1024175	clock parts
+1024230	bracelet
+1025365	spyglass
+1025431	kilt
+1027030	heater shield
+1027127	board
+1027180	studded bustier
+1027933	fancy shirt
+1027939	robe
+1029860	hooded shroud of shadows
+1029923	repeating crossbow
+1030291	fancy wind chimes
+1041072	a magical wizard's hat
+1079998	cocoa butter
+1020050	stone wall
+1020051	brick wall
+1020643	gargish stone arms
+1020644	gargish stone arms
+1020645	gargish stone chest
+1020646	gargish stone chest
+1020647	gargish stone kilt
+1020648	gargish stone kilt
+1020649	gargish stone leggings
+1020650	gargish stone leggings
+1022472	metal box
+1022475	metal chest
+1022485	eggs
+1022537	cake
+1023577	bale of cotton
+1023651	wooden chest
+1023703	barrel
+1023718	pickaxe
+1023919	crossbow
+1023922	dagger
+1023938	spear
+1024031	pen and ink
+1024157	dough
+1024179	gears
+1024185	sextant parts
+1024773	tarot
+1024963	rock
+1025077	studded gloves
+1025078	studded gorget
+1025082	studded leggings
+1025083	studded tunic
+1025132	bascinet
+1025199	bone armor
+1025202	bone leggings
+1025397	cloak
+1025907	floppy hat
+1025912	wizard's hat
+1025916	jester hat
+1026157	teleporter
+1026195	flask
+1027026	bronze shield
+1027027	buckler
+1027107	chaos shield
+1027164	crossbow bolts
+1027868	tinker's tools
+1027937	plain dress
+1028965	flower garland
+1029244	small urn
+1029797	dragon helm
+1030248	smoke bomb
+1030288	origami paper
+1035117	frog
+1041205	small ship deed
+1044567	skillet
+1045151	a bulk order deed
+1072865	elven wash basin (south)
+1072875	elven forge
+1072894	jeweled filigree
+1072895	hollow prism
+1079999	cocoa liquor
+1080530	cocoa pulp
+1015230	local map
+1015231	city map
+1015232	sea chart
+1020008	wooden wall
+1020026	stone wall
+1020060	window
+1020100	stone wall
+1020575	protector's essence
+1020769	gargish leather arms
+1020770	gargish leather arms
+1020771	gargish leather chest
+1020772	gargish leather chest
+1020773	gargish leather leggings
+1020774	gargish leather leggings
+1020784	gargish leather kilt
+1020785	gargish leather kilt
+1022426	raw fish steak
+1022430	wheel of cheese
+1022486	fried eggs
+1022487	cooked bird
+1022508	fish
+1022512	apple
+1022519	plate
+1022539	muffins
+1022546	cut of ribs
+1022548	fork
+1022550	knife
+1022552	spoon
+1022597	lantern
+1022599	candelabra
+1022602	stool
+1022711	bookcase
+1022887	large vase
+1022888	vase
+1022890	writing table
+1022965	library
+1023092	ruined bookcase
+1023094	damaged books
+1023095	covered chair
+1023097	broken chair
+1023099	broken chair
+1023108	broken furniture
+1023116	ruined painting
+1023519	fishing pole
+1023553	kindling
+1023570	wand
+1023617	clean bandage
+1023622	bottle
+1023630	crystal ball
+1023645	crate
+1023699	bola balls
+1023702	bag
+1023706	picnic basket
+1023711	keg
+1023712	strong box
+1023713	shepherd's crook
+1023721	quarter staff
+1023739	mortar and pestle
+1023740	drum
+1023741	tambourine
+1023761	standing harp
+1023763	lute
+1023836	bottle
+1023839	bottle
+1023841	bottle
+1023897	shovel
+1023907	hatchet
+1023909	executioner's axe
+1023911	battle axe
+1023913	axe
+1023915	double axe
+1023917	bardiche
+1023932	mace
+1023937	longsword
+1023948	moongate
+1023997	sewing kit
+1024006	game board
+1024015	anvil
+1024021	sledge hammer
+1024030	book
+1024033	paints and brush
+1024084	book
+1024102	full jar
+1024112	iron key
+1024113	key ring
+1024117	spinning wheel
+1024136	dovetail saw
+1024138	hammer
+1024140	moulding planes
+1024144	jointing plane
+1024146	smoothing plane
+1024148	saw
+1024158	flour sifter
+1024160	pizza
+1024163	rolling pin
+1024164	spam
+1024167	globe
+1024173	clock frame
+1024177	axle with gears
+1024181	hinge
+1024187	axle
+1024189	springs
+1024227	uncooked pizza
+1024231	earrings
+1024232	necklace
+1024234	ring
+1024235	beads
+1024324	draw knife
+1024325	froe
+1024326	inshave
+1024327	scorp
+1024650	blood
+1024980	bridle
+1025040	war axe
+1025042	bow
+1025046	scimitar
+1025049	viking sword
+1025051	chainmail coif
+1025054	chainmail leggings
+1025055	chainmail tunic
+1025062	leather gloves
+1025063	leather gorget
+1025067	leather leggings
+1025068	leather tunic
+1025084	studded sleeves
+1025091	smith's hammer
+1025099	ringmail gloves
+1025100	ringmail tunic
+1025104	ringmail leggings
+1025110	butcher knife
+1025112	gnarled staff
+1025115	large battle axe
+1025117	heavy crossbow
+1025119	katana
+1025121	kryss
+1025123	short spear
+1025125	war fork
+1025127	war mace
+1025128	close helmet
+1025130	helmet
+1025134	norse helm
+1025136	platemail arms
+1025137	platemail legs
+1025138	plate helm
+1025139	platemail gorget
+1025140	platemail gloves
+1025177	war hammer
+1025179	maul
+1025181	hammer pick
+1025185	cutlass
+1025187	two handed axe
+1025198	bone arms
+1025200	bone gloves
+1025201	bone helmet
+1025359	deed
+1025398	skirt
+1025399	shirt
+1025422	short pants
+1025433	long pants
+1025435	half apron
+1025437	full apron
+1025440	bandana
+1025441	body sash
+1025444	skullcap
+1025451	tribal mask
+1025624	wooden bowl
+1025629	pewter bowl
+1025633	bowl of peas
+1025640	chicken leg
+1025642	leg of lamb
+1025643	pan of cookies
+1025899	boots
+1025901	sandals
+1025905	thigh boots
+1025908	wide-brim hat
+1025909	cap
+1025910	tall straw hat
+1025911	straw hat
+1025913	bonnet
+1025914	feathered hat
+1025915	tricorne hat
+1025927	bunch of dates
+1026009	rock
+1026160	hourglass
+1026162	hourglass
+1026186	flask
+1026189	flask
+1026190	flask
+1026194	flask
+1026198	flask
+1026200	flask
+1026203	flask
+1026209	flask
+1026215	flask
+1026217	heating stand
+1026232	skull with candle
+1026235	empty vials
+1026237	full vials
+1026249	dark sapphire
+1026367	mandrake
+1026585	ore
+1026812	flax bundle
+1026813	flax bundle
+1027025	hole
+1027028	metal kite shield
+1027034	wooden shield
+1027035	metal shield
+1027108	order shield
+1027124	shaft
+1027133	log
+1027147	gold ingots
+1027151	iron ingot
+1027152	iron ingots
+1027153	iron ingots
+1027162	silver ingots
+1027168	leather shorts
+1027170	studded armor
+1027174	female leather armor
+1027176	leather skirt
+1027178	leather bustier
+1027192	oil flask
+1027608	barrel lid
+1027609	leather cap
+1027717	books
+1027857	barrel staves
+1027888	light
+1027935	fancy dress
+1027947	orc helm
+1027956	recall rune
+1028059	doublet
+1028095	jester suit
+1028097	tunic
+1028189	surcoat
+1028967	fur boots
+1029233	painting
+1029242	tower sculpture
+1029404	shoji lantern
+1029406	paper lantern
+1029418	round paper lantern
+1029451	wasabi clumps
+1029793	dragon breastplate
+1029795	dragon gloves
+1029799	dragon leggings
+1029815	dragon sleeves
+1029908	dragon scales
+1029914	scythe
+1029915	bone harvester
+1029916	scepter
+1029917	bladed staff
+1029918	pike
+1029919	double bladed staff
+1029920	lance
+1029921	crescent blade
+1029922	composite bow
+1030134	waraji and tabi
+1030158	nunchaku
+1030182	leather do
+1030183	studded do
+1030194	studded suneate
+1030246	fukiya dart
+1030249	egg bomb
+1030251	plain wooden chest
+1030253	ornate wooden chest
+1030255	gilded wooden chest
+1030257	wooden footlocker
+1030259	finished wooden chest
+1030261	tall cabinet
+1030263	short cabinet
+1030265	elegant low table
+1030266	plain low table
+1030290	wind chimes
+1030296	a delicate origami butterfly
+1030297	a delicate origami swan
+1030298	a delicate origami frog
+1030300	a delicate origami songbird
+1030301	a delicate origami fish
+1030317	miso soup
+1030318	white miso soup
+1030319	red miso soup
+1030320	awase miso soup
+1030404	goza (east)
+1030405	goza (south)
+1030406	square goza (south)
+1030407	square goza (east)
+1030408	brocade goza (east)
+1030409	brocade goza (south)
+1030410	square brocade goza (south)
+1030411	square brocade goza (east)
+1031111	woodland chest
+1031113	woodland gorget
+1031114	woodland gauntlets
+1031115	woodland leggings
+1031116	woodland arms
+1031121	raven helm
+1031122	vulture helm
+1031123	winged helm
+1031556	diamond mace
+1031557	wild staff
+1031567	war cleaver
+1031570	rune blade
+1031571	radiant scimitar
+1031573	elven machete
+1031737	elven spinning wheel
+1032127	switch
+1032216	elven glasses
+1032420	arcane bookshelf
+1032632	mounted dread horn
+1032657	elven quiver
+1035100	crab
+1035114	fish
+1040000	savage kin paint
+1041002	cake mix
+1041055	a guild deed
+1041206	small dragon ship deed
+1041207	medium ship deed
+1041208	medium dragon ship deed
+1041209	large ship deed
+1041210	large dragon ship deed
+1041279	a taxidermy kit
+1041280	an interior decorator
+1041334	unbaked fruit pie
+1041335	unbaked peach cobbler
+1041336	unbaked apple pie
+1041337	uncooked sausage pizza
+1041338	unbaked meat pie
+1041339	unbaked quiche
+1041340	sweet dough
+1041341	uncooked cheese pizza
+1041342	unbaked pumpkin pie
+1041343	baked apple pie
+1041344	baked peach cobbler
+1041345	baked quiche
+1041346	baked fruit pie
+1041347	baked meat pie
+1041348	baked pumpkin pie
+1041361	a bank check
+1041498	oil cloth
+1044167	mapmaker's pen
+1044168	scribe's pen
+1044258	potion keg
+1044321	small bed (south)
+1044322	small bed (east)
+1044323	large bed (south)
+1044324	large bed (east)
+1044325	dartboard (south)
+1044326	dartboard (east)
+1044327	ballot box
+1044328	pentagram
+1044329	abbatoir
+1044330	small forge
+1044331	large forge (east)
+1044332	large forge (south)
+1044333	anvil (east)
+1044334	anvil (south)
+1044335	training dummy (east)
+1044336	training dummy (south)
+1044337	pickpocket dip (east)
+1044338	pickpocket dip (south)
+1044341	spinning wheel (east)
+1044342	spinning wheel (south)
+1044343	loom (east)
+1044344	loom (south)
+1044345	stone oven (east)
+1044346	stone oven (south)
+1044347	flour mill (east)
+1044348	flour mill (south)
+1044349	water trough (east)
+1044350	water trough (south)
+1044508	medium stone table (east)
+1044509	medium stone table (south)
+1044511	large stone table (east)
+1044512	large stone table (south)
+1044516	cheese pizza
+1044517	sausage pizza
+1044598	faction gas trap
+1044599	faction explosion trap
+1044601	faction spike trap
+1044608	blow pipe
+1046445	faction trap removal kit
+1047016	commodity deed
+1049498	dark moongate
+1053012	dragon barding deed
+1060651	a house placement tool
+1060810	seed
+1060834	a plant bowl
+1062420	bulletin board
+1062421	bulletin board
+1071000	soulstone fragment
+1071202	academic books
+1072617	parrot perch
+1072703	arcane circle
+1072858	tall elven bed (south)
+1072859	tall elven bed (east)
+1072860	elven bed (south)
+1072861	elven bed (east)
+1072862	ornate elven chest (south)
+1072864	elven dresser (south)
+1072867	elven loveseat (south)
+1072869	ornate table (south)
+1072871	arcane bookshelf (south)
+1072878	elven spinning wheel (south)
+1072884	squirrel statue (south)
+1072885	arcanist statue (south)
+1072886	arcanist statue (east)
+1072887	warrior statue (south)
+1072888	warrior statue (east)
+1072889	giant replica acorn
+1072896	runed switch
+1073109	quiver of fire
+1073110	quiver of ice
+1073371	arcane bookshelf (east)
+1073372	elven loveseat (east)
+1073383	ornate elven chest (east)
+1073384	ornate table (east)
+1073385	hardwood table (south)
+1073386	hardwood table (east)
+1073388	elven dresser (east)
+1073393	elven spinning wheel (east)
+1073394	elven oven (south)
+1073395	elven oven (east)
+1073396	alchemist table (south)
+1073397	alchemist table (east)
+1073398	squirrel statue (east)
+1073505	barbed longbow
+1073506	slayer longbow
+1073507	frozen longbow
+1073508	longbow of might
+1073509	ranger's shortbow
+1073510	lightweight shortbow
+1073511	mystical shortbow
+1073512	assassin's shortbow
+1073513	true spellblade
+1073514	icy spellblade
+1073515	fiery spellblade
+1073516	spellblade of defense
+1073517	true assassin spike
+1073518	charged assassin spike
+1073519	magekiller assassin spike
+1073520	wounding assassin spike
+1073521	true leafblade
+1073522	luckblade
+1073523	magekiller leafblade
+1073524	leafblade of ease
+1073525	knight's war cleaver
+1073526	butcher's war cleaver
+1073527	serrated war cleaver
+1073528	true war cleaver
+1073529	ruby mace
+1073530	emerald mace
+1073531	sapphire mace
+1073532	silver-etched mace
+1073533	adventurer's machete
+1073535	machete of defense
+1073537	runesabre
+1073538	mage's rune blade
+1073539	rune blade of knowledge
+1073541	true radiant scimitar
+1073542	darkglow scimitar
+1073543	icy scimitar
+1073544	twinkling scimitar
+1073545	guardian axe
+1073546	singing axe
+1073547	thundering axe
+1073548	heavy ornate axe
+1073549	arcanist's wild staff
+1073550	ancient wild staff
+1073551	thorned wild staff
+1073552	hardened wild staff
+1074999	samples of corrupted water
+1075524	an old ring
+1075525	an old necklace
+1075557	peppercorn fishsteak
+1079994	dark chocolate
+1079995	milk chocolate
+1079996	white chocolate
+1150061	holiday fireflies
+1150866	empty oil flask
+1005578	a pile of snow
+1011228	barrel hoops
+1016474	an obelisk
+1016492	melted wax
+1020004	ankh
+1020005	ankh
+1020007	wooden wall
+1020009	wooden post
+1020011	wooden wall
+1020013	wooden wall
+1020014	window
+1020015	window
+1020016	wooden wall
+1020017	wooden wall
+1020018	wooden wall
+1020019	wooden post
+1020020	wooden wall
+1020021	wooden wall
+1020022	wooden wall
+1020023	wooden post
+1020024	wooden wall
+1020025	wooden wall
+1020027	stone wall
+1020028	stone wall
+1020029	stone wall
+1020030	stone wall
+1020031	stone wall
+1020032	stone wall
+1020033	stone wall
+1020034	window
+1020035	window
+1020036	stone wall
+1020037	stone wall
+1020038	stone wall
+1020039	stone wall
+1020040	stone arch
+1020041	stone arch
+1020042	stone arch
+1020043	stone arch
+1020044	stone arch
+1020045	stone wall
+1020046	stone wall
+1020047	stone wall
+1020048	stone wall
+1020049	stone wall
+1020052	brick wall
+1020053	brick wall
+1020054	brick wall
+1020055	brick wall
+1020056	brick wall
+1020057	brick wall
+1020058	brick wall
+1020059	window
+1020061	brick wall
+1020062	brick wall
+1020063	brick wall
+1020066	brick wall
+1020076	brick wall
+1020086	brick wall
+1020087	stone wall
+1020101	stone wall
+1020102	stone wall
+1020103	stone wall
+1020104	stone wall
+1020105	stone wall
+1020106	stone wall
+1020107	stone wall
+1020108	stone wall
+1020109	stone arch
+1020110	stone arch
+1020111	stone arch
+1020112	stone arch
+1020113	stone arch
+1020114	battlement
+1020115	battlement
+1020116	battlement
+1020122	stone arch
+1020128	stone wall
+1020232	stone wall
+1020450	hide wall
+1020500	tent wall
+1020525	acid proof rope
+1020526	bone machete
+1020572	serpent fang badge
+1020573	tiger claw badge
+1020574	dragon flame badge
+1020587	icy heart
+1020600	sandstone wall
+1020601	sandstone wall
+1020602	sandstone wall
+1020603	sandstone wall
+1020604	cave wall
+1020605	cave wall
+1020606	cave wall
+1020607	cave wall
+1020608	cave wall
+1020609	cave wall
+1020610	cave wall
+1020611	cave wall
+1020612	cave wall
+1020613	cave wall
+1020614	cave wall
+1020615	cave wall
+1020677	marble wall
+1020678	marble wall
+1020679	marble column
+1020680	marble column
+1020681	marble column
+1020682	marble column
+1020683	marble column
+1020684	marble column
+1020685	window
+1020686	window
+1020688	marble arch
+1020689	marble arch
+1020690	marble arch
+1020691	marble arch
+1020692	marble arch
+1020755	patch
+1020788	dungeon wall
+1020804	stone wall
+1020820	wooden wall
+1020836	wooden wall
+1020852	stone wall
+1021027	gargish cloth arms
+1021028	gargish cloth arms
+1021029	gargish cloth chest
+1021030	gargish cloth chest
+1021031	gargish cloth kilt
+1021032	gargish cloth kilt
+1021033	gargish cloth leggings
+1021034	gargish cloth leggings
+1021064	gruesome standard
+1021150	fireplace
+1021173	marble floor
+1021179	floor tile
+1021180	grey slate tile
+1021250	bricks
+1021276	flagstones
+1021280	flagstones
+1021293	marble floor
+1021295	marble floor
+1021297	marble floor
+1021301	cobblestones
+1021305	stone pavers
+1021309	stone pavers
+1021313	stone pavers
+1021317	sandstone floor
+1021321	sandstone floor
+1021327	sandstone floor
+1021331	sandstone floor
+1021335	bricks
+1021339	cave floor
+1021345	cave floor
+1021348	cave floor
+1021354	cave floor
+1021357	cave floor
+1021653	metal door
+1021669	barred metal door
+1021685	rattan door
+1021701	wooden door
+1021717	wooden door
+1021733	metal door
+1021749	wooden door
+1021765	wooden door
+1021781	portcullis
+1021782	portcullis
+1022084	iron gate
+1022105	wooden gate
+1022124	iron gate
+1022150	wooden gate
+1022301	dual short axes
+1022302	bloodblade
+1022303	boomerang
+1022305	cyclone
+1022307	disc mace
+1022308	dual pointed spear
+1022309	glass staff
+1022310	serpentstone staff
+1022312	gargish talwar
+1022314	soul glaive
+1022315	dread sword
+1022316	glass sword
+1022322	dirt patch
+1022323	dirt patch
+1022331	bees
+1022419	stew
+1022422	slab of bacon
+1022425	slice of bacon
+1022428	wedge of cheese
+1022429	wedge of cheese
+1022431	frypan
+1022448	basket
+1022449	tray
+1022451	fruit basket
+1022452	pear
+1022456	mug
+1022458	goblet
+1022462	bottles of liquor
+1022463	bottle of ale
+1022482	backpack
+1022484	eggshells
+1022489	raw bird
+1022491	roast pig
+1022496	sausage
+1022505	ham
+1022513	grape bunch
+1022514	peach
+1022518	pitcher
+1022524	dirty pot
+1022525	dirty pot
+1022526	dirty frypan
+1022527	dirty pot
+1022534	dirty pot
+1022535	dirty pot
+1022536	dirty pan
+1022545	cut of raw ribs
+1022549	fork
+1022551	knife
+1022553	spoon
+1022555	wall sconce
+1022565	wall torch
+1022589	hanging lantern
+1022590	bowl of flour
+1022598	candle
+1022600	candle
+1022601	candelabra
+1022604	chest of drawers
+1022608	chest of drawers
+1022637	armoire
+1022639	armoire
+1022643	armoire
+1022647	bedroll
+1022717	wooden shelf
+1022718	wooden shelf
+1022849	lamp post
+1022851	lamp post
+1022852	lamp post
+1022853	lamp post
+1022854	candelabra
+1022860	wooden bench
+1022861	wooden bench
+1022862	wooden chair
+1022867	magincia-style throne
+1022869	table
+1022885	large vase
+1022886	vase
+1022895	chair
+1022899	chair
+1022903	chair
+1022907	chair
+1022959	table
+1022960	table
+1023088	broken chair
+1023090	broken armoire
+1023091	broken armoire
+1023103	broken clock
+1023117	debris
+1023132	dried flowers
+1023134	dried flowers
+1023136	dried onions
+1023138	dried herbs
+1023164	watermelon
+1023165	watermelon
+1023172	gourd
+1023174	gourd
+1023178	pumpkin
+1023180	pumpkin
+1023181	onion
+1023184	head of lettuce
+1023186	squash
+1023188	honeydew melon
+1023192	carrot
+1023193	canteloupe
+1023195	head of cabbage
+1023201	ear of corn
+1023307	vines
+1023386	turnip
+1023520	fishing pole
+1023530	fishing net
+1023542	small fish
+1023555	campfire
+1023568	black staff
+1023576	pile of wool
+1023578	feathers
+1023589	wig stand
+1023602	chessmen
+1023603	chessmen
+1023604	chessmen
+1023605	cards
+1023606	cards
+1023607	cards
+1023608	cards
+1023609	cards
+1023610	checkers
+1023611	checkers
+1023612	backgammon board
+1023613	ball of yarn
+1023614	ball of yarn
+1023615	ball of yarn
+1023619	bloody water
+1023620	empty vial
+1023624	bottle
+1023626	bottle
+1023627	bottle
+1023631	crystal ball
+1023647	crate
+1023648	metal chest
+1023650	wooden chest
+1023652	empty jars
+1023653	empty jars
+1023654	empty jars
+1023655	empty jars
+1023658	full jars
+1023659	full jars
+1023660	jars
+1023661	jars
+1023662	jars
+1023663	jars
+1023701	backpack
+1023705	pouch
+1023717	pickaxe
+1023719	pitchfork
+1023720	pitchfork
+1023722	quarter staff
+1023742	tambourine (tassel)
+1023743	portrait
+1023744	painting
+1023746	painting
+1023747	painting
+1023750	portrait
+1023751	portrait
+1023754	tapestry
+1023755	tapestry
+1023756	tapestry
+1023757	tapestry
+1023758	tapestry
+1023759	tapestry
+1023766	music stand
+1023771	music stand
+1023773	sheet music
+1023774	sheet music
+1023778	cleaver
+1023779	cleaver
+1023780	skinning knife
+1023781	skinning knife
+1023782	dress form
+1023805	gravestone
+1023815	portrait
+1023821	gold coin
+1023827	blank scroll
+1023835	bottle
+1023837	bottle
+1023838	bottle
+1023842	bottle
+1023843	bottle
+1023844	bottle
+1023865	sapphire
+1023873	star sapphire
+1023885	tourmaline
+1023892	hay
+1023893	hay
+1023894	sheaf of hay
+1023896	saddle
+1023898	shovel
+1023899	horse dung
+1023920	crossbow
+1023921	dagger
+1023941	easel
+1023947	torch
+1023989	bolt of cloth
+1023998	scissors
+1023999	scissors
+1024000	spool of thread
+1024002	playing cards
+1024003	playing cards
+1024007	dice and cup
+1024009	dyes
+1024010	mahjong game
+1024011	dyeing tub
+1024014	barrel
+1024017	forge
+1024020	sledge hammer
+1024022	horse shoes
+1024024	forged metal
+1024027	tongs
+1024028	tongs
+1024039	nautilus
+1024050	string of shells
+1024051	string of shells
+1024053	tapestry
+1024054	tapestry
+1024055	tapestry
+1024056	tapestry
+1024057	tapestry
+1024058	tapestry
+1024059	tapestry
+1024060	tapestry
+1024061	tapestry
+1024062	tapestry
+1024063	tapestry
+1024064	tapestry
+1024065	tapestry
+1024066	tapestry
+1024067	tapestry
+1024068	tapestry
+1024097	pewter mug
+1024099	spittoon
+1024101	empty jar
+1024103	half empty jar
+1024106	archery butte
+1024127	pile of wool
+1024128	feathers
+1024129	feathers
+1024130	arrow fletching
+1024134	chisels
+1024135	chisels
+1024142	nails
+1024155	bread loaf
+1024156	bread loaf
+1024172	clock
+1024183	sextant
+1024184	sextant
+1024203	stretched hide
+1024217	pile of hides
+1024225	cut leather
+1024229	necklace
+1024233	necklace
+1024313	egg case
+1024314	cocoon
+1024321	barrel hoops
+1024328	small wooden spoon
+1024348	stone face
+1024389	mushroom
+1024396	dart trap
+1024484	gravestone
+1024550	flower pot
+1024551	flower pot
+1024552	potted tree
+1024553	potted tree
+1024554	flowerpot
+1024555	flowerpot
+1024556	flowerpot
+1024586	straw pillow
+1024596	fur
+1024632	stone chair
+1024635	stone chair
+1024644	statue
+1024645	statue
+1024646	statue
+1024647	statue
+1024648	statue
+1024652	blood
+1024685	iron maiden
+1024702	guillotine
+1024774	tarot
+1024775	tarot
+1024776	tarot
+1024777	tarot
+1024778	tarot
+1024779	deck of tarot
+1024780	deck of tarot
+1024787	mallet and chisel
+1024810	bust
+1024811	bust
+1024846	lava
+1024962	boulder
+1024967	rocks
+1024973	rocks
+1024981	bridle
+1025018	statue
+1025019	statue
+1025020	statue
+1025021	statue
+1025032	pillow
+1025044	club
+1025048	long sword
+1025061	leather sleeves
+1025066	leather tunic
+1025069	leather sleeves
+1025076	studded sleeves
+1025080	studded leggings
+1025081	studded tunic
+1025101	ringmail tunic
+1025102	ringmail sleeves
+1025103	ringmail sleeves
+1025113	gnarled staff
+1025141	platemail tunic
+1025147	orc mask
+1025182	halberd
+1025183	halberd
+1025203	bone arms
+1025205	bone gloves
+1025206	bone helmet
+1025356	map
+1025358	rolled map
+1025363	ship model
+1025364	ship model
+1025367	anchor
+1025368	rope
+1025371	lockpick
+1025372	lockpick
+1025445	bear mask
+1025447	deer mask
+1025449	tribal mask
+1025453	water barrel
+1025476	decorative weapons
+1025477	decorative weapons
+1025478	decorative weapons
+1025479	decorative weapons
+1025480	decorative weapons
+1025481	decorative weapons
+1025482	decorative weapons
+1025483	decorative weapons
+1025484	decorative shield
+1025486	decorative shield
+1025488	decorative shield
+1025490	decorative shield
+1025492	decorative shield
+1025494	decorative shield
+1025496	decorative shield
+1025498	decorative shield
+1025500	decorative shield
+1025502	decorative shield
+1025504	decorative shield
+1025625	bowl of carrots
+1025626	bowl of corn
+1025627	bowl of lettuce
+1025628	bowl of peas
+1025630	bowl of carrots
+1025631	bowl of corn
+1025632	bowl of lettuce
+1025634	bowl of potatoes
+1025635	large pewter bowl
+1025636	bowl of stew
+1025637	large wooden bowl
+1025638	tomato soup
+1025639	raw chicken leg
+1025641	raw leg of lamb
+1025702	dark source
+1025703	light source
+1025742	whip
+1025903	shoes
+1025904	shoes
+1025906	thigh boots
+1025919	banana
+1025921	bananas
+1025923	coconut
+1025925	coconut
+1025926	coconut
+1025928	lemon
+1025929	lemons
+1025930	lime
+1025931	limes
+1025981	folded cloth
+1025990	cut cloth
+1025991	cloth
+1026008	rock
+1026010	rock
+1026095	teleporter
+1026118	teleporter
+1026147	teleporter
+1026148	teleporter
+1026149	teleporter
+1026150	teleporter
+1026161	hourglass
+1026178	alchemical symbol
+1026187	flask
+1026188	flask
+1026191	flask
+1026192	flask
+1026193	flask
+1026196	flask
+1026197	flask
+1026199	flask
+1026201	flask
+1026202	flask
+1026204	flask
+1026205	flask
+1026206	flask
+1026212	flask
+1026216	flask
+1026225	scales
+1026226	scales
+1026227	skull with candle
+1026231	skull with candle
+1026233	skull with candle
+1026234	skull with candle
+1026236	empty vials
+1026262	iron wire
+1026263	silver wire
+1026264	gold wire
+1026265	copper wire
+1026276	millstone
+1026277	millstone
+1026278	millstone
+1026365	mandrake root
+1026366	mandrake root
+1026368	mandrake
+1026369	garlic
+1026370	garlic
+1026371	garlic bulb
+1026372	garlic bulb
+1026373	nightshade
+1026374	nightshade
+1026375	nightshade
+1026377	ginseng
+1026378	ginseng
+1026379	ginseng root
+1026380	ginseng root
+1026464	keg
+1026522	bellows
+1026526	forge
+1026530	forge
+1026546	bellows
+1026550	forge
+1026554	forge
+1026570	brazier
+1026921	bone pile
+1026935	rib cage
+1027032	tear kite shield
+1027033	tear kite shield
+1027121	feather
+1027145	gold ingot
+1027146	gold ingots
+1027148	gold ingot
+1027149	gold ingots
+1027150	gold ingots
+1027155	iron ingots
+1027156	iron ingots
+1027157	silver ingot
+1027158	silver ingots
+1027159	silver ingots
+1027160	silver ingot
+1027161	silver ingots
+1027172	female plate
+1027199	oil flask
+1027407	entrails
+1027408	brain
+1027583	torso
+1027584	head
+1027585	left arm
+1027586	right arm
+1027587	left leg
+1027588	right leg
+1027607	barrel hoops
+1027695	potted cactus
+1027696	potted cactus
+1027697	potted cactus
+1027698	potted cactus
+1027699	potted cactus
+1027700	potted cactus
+1027713	books
+1027716	books
+1027732	scarecrow
+1027774	bulletin board
+1027816	skinned goat
+1027825	skinned deer
+1027829	rabbit on a spit
+1027843	net
+1027848	winch
+1027861	unfinished barrel
+1027862	empty tool kit
+1027863	empty tool kit
+1027864	tool kit
+1027866	tool kit
+1027869	wheat sheaf
+1027936	fancy dress
+1027940	robe
+1027941	bead necklace
+1027942	bracelet
+1027943	earrings
+1027944	necklace
+1027945	ring
+1027960	statue
+1027961	magical crystal
+1027964	magical crystal
+1027967	head
+1028065	glass
+1028173	barred metal door
+1028198	corpse
+1028442	reaper
+1028448	wisp
+1028610	nodraw
+1028612	no draw
+1028700	skull spikes
+1028708	skull pole
+1028763	broken crystals
+1028782	demon skull
+1028790	bagball
+1028791	bagball
+1028966	flower garland
+1028969	fur cape
+1028970	fur cape
+1028971	fur sarong
+1028972	fur sarong
+1028973	gilded dress
+1028974	gilded dress
+1028975	formal shirt
+1028976	formal shirt
+1029004	wreath
+1029006	snowflake
+1029007	snowflake
+1029008	poinsettia
+1029009	poinsettia
+1029023	serpent pillar
+1029068	kabuto
+1029225	fan
+1029226	fan
+1029227	fan
+1029228	fan
+1029229	painting
+1029230	painting
+1029231	painting
+1029232	painting
+1029234	painting
+1029237	painting
+1029238	painting
+1029239	painting
+1029240	painting
+1029241	sculpture
+1029243	sculpture
+1029245	urn
+1029246	urn
+1029408	tower lantern
+1029410	red hanging lantern
+1029412	red hanging lantern
+1029414	white hanging lantern
+1029416	white hanging lantern
+1029419	shoji screen
+1029423	shoji screen
+1029424	bamboo screen
+1029428	bamboo screen
+1029429	basket
+1029431	basket
+1029432	basket
+1029433	basket
+1029434	basket
+1029435	basket
+1029436	basket
+1029437	basket
+1029438	bowl
+1029439	bowls
+1029440	bowls
+1029441	cups
+1029442	sake
+1029443	zen rock garden
+1029444	zen rock garden
+1029445	zen rock garden
+1029446	teapot
+1029447	teapot
+1029448	wasabi
+1029751	skeletal mount
+1029755	plague beast
+1029900	bolas
+1029911	zoogi fungus
+1029912	powder of translocation
+1030100	chainmail hatsuburi
+1030101	platemail hatsuburi
+1030102	leather jingasa
+1030103	heavy platemail jingasa
+1030104	decorative platemail kabuto
+1030105	platemail mempo
+1030106	leather mempo
+1030109	platemail do
+1030110	leather hiro sode
+1030111	studded hiro sode
+1030112	platemail hiro sode
+1030113	light platemail jingasa
+1030114	male kimono
+1030115	female kimono
+1030116	small platemail jingasa
+1030117	platemail battle kabuto
+1030118	leather suneate
+1030120	platemail suneate
+1030121	standard platemail kabuto
+1030122	leather haidate
+1030123	studded haidate
+1030125	platemail haidate
+1030126	leather ninja hood
+1030127	cloth ninja hood
+1030128	leather ninja belt
+1030129	leather ninja pants
+1030130	leather ninja mitts
+1030131	leather ninja jacket
+1030132	cloth ninja jacket
+1030135	ninja tabi
+1030136	kasa
+1030137	kamishimo
+1030138	hakama
+1030139	tattsuke-hakama
+1030140	hakama-shita
+1030141	studded mempo
+1030144	obi
+1030145	jin-baori
+1030146	no-dachi
+1030147	tessen
+1030148	wakizashi
+1030149	yumi
+1030150	tetsubo
+1030151	lajatang
+1030152	bokuto
+1030153	daisho
+1030154	fukiya
+1030155	tekagi
+1030156	shuriken
+1030157	kama
+1030159	sai
+1030175	chainmail hatsuburi
+1030176	platemail hatsuburi
+1030177	leather jingasa
+1030178	heavy platemail jingasa
+1030179	decorative platemail kabuto
+1030180	platemail mempo
+1030181	leather mempo
+1030184	platemail do
+1030187	platemail hiro sode
+1030188	light platemail jingasa
+1030189	male kimono
+1030190	female kimono
+1030191	small platemail jingasa
+1030192	platemail battle kabuto
+1030195	platemail suneate
+1030196	standard platemail kabuto
+1030200	platemail haidate
+1030202	cloth ninja hood
+1030209	waraji and tabi
+1030210	ninja tabi
+1030211	kasa
+1030212	kamishimo
+1030213	hakama
+1030214	tattsuke-hakama
+1030215	hakama-shita
+1030216	studded mempo
+1030219	obi
+1030220	jin-baori
+1030221	no-dachi
+1030222	tessen
+1030223	wakizashi
+1030224	yumi
+1030225	tetsubo
+1030226	lajatang
+1030227	bokuto
+1030228	daisho
+1030229	fukiya
+1030230	tekagi
+1030231	shuriken
+1030232	kama
+1030234	sai
+1030245	bamboo flute
+1030247	bamboo flute
+1030289	origami paper
+1030292	bento box
+1030294	bento box
+1030302	sushi rolls
+1030304	sushi platter
+1030306	sword display
+1030307	sword display
+1030308	sword display
+1030309	sword display
+1030310	sculpture
+1030311	sculpture
+1030312	sculpture
+1030313	sculpture
+1030314	flowers
+1030321	sword display
+1030322	sword display
+1030323	sword display
+1030324	sword display
+1030325	sword display
+1030326	sword display
+1030327	red armoire
+1030328	red armoire
+1030329	elegant armoire
+1030330	elegant armoire
+1030331	maple armoire
+1030332	maple armoire
+1030333	cherry armoire
+1030334	cherry armoire
+1030899	soulstone
+1031112	woodland belt
+1031117	female elven plate
+1031118	circlet
+1031119	royal circlet
+1031120	gemmed circlet
+1031124	hide tunic
+1031125	hide gloves
+1031126	hide gorget
+1031127	hide pauldrons
+1031128	hide pants
+1031525	simple elven armoire
+1031527	fancy elven armoire
+1031550	elven composite longbow
+1031552	elven spellblade
+1031553	assassin spike
+1031554	leafblade
+1031560	ornate axe
+1031563	magical shortbow
+1031564	elven spellblade
+1031565	assassin spike
+1031566	leafblade
+1031572	ornate axe
+1031594	giant replica acorn
+1031741	elven podium
+1031747	ornate elven chairs
+1031755	cozy elven chair
+1031759	elven bookshelf
+1031761	rarewood chest
+1031764	decorative box
+1031765	reading chair
+1032121	talisman
+1032122	talisman
+1032123	talisman
+1032124	enchanted switch
+1032125	hollow prism
+1032126	jeweled filigree
+1032129	runed switch
+1032217	elven robe
+1032218	female elven robe
+1032227	elven pants
+1032228	elven boots
+1032229	leaf tunic
+1032230	leaf gloves
+1032231	leaf gorget
+1032232	leaf arms
+1032233	leaf leggings
+1032234	leaf tonlet
+1032235	female leaf tunic
+1032512	elven wash basin
+1032514	elven wash basin
+1032516	elven dresser
+1032518	elven dresser
+1032636	horn of dread horn
+1032645	circlet
+1032646	royal circlet
+1032647	gemmed circlet
+1032661	elven shirt
+1032662	elven shirt
+1032813	swamp
+1033422	water
+1033700	game piece
+1033701	game piece
+1033702	game piece
+1033703	game piece
+1033704	game piece
+1033705	game piece
+1033706	game piece
+1033707	game piece
+1033708	game piece
+1033709	game piece
+1033710	game piece
+1033711	game piece
+1033712	game piece
+1033713	game piece
+1033946	heritage token
+1035101	fish
+1035102	fish
+1035103	fish
+1035104	fish
+1035105	fish
+1035106	fish
+1035107	fish
+1035108	fish
+1035109	fish
+1035110	fish
+1035111	fish
+1035112	fish
+1035113	fish
+1035116	fish bones
+1035118	jellyfish
+1035119	island rock
+1035120	sea horse
+1035121	brine shrimp
+1035124	shrimp
+1035125	coral
+1040001	tribal berry
+1041006	a ballot box
+1041007	a banner deed
+1041047	faction saw trap
+1041050	a flaming head deed
+1041054	guildstone teleporter
+1041064	a trash barrel
+1041073	prized fish
+1041074	wondrous fish
+1041075	truly rare fish
+1041076	highly peculiar fish
+1041078	disguise kit
+1041079	a special fishing net
+1041111	a magic staff
+1041112	a big fish
+1041113	a holiday timepiece
+1041118	a tree ornament
+1041222	deed to a tower
+1041224	a castle deed
+1041233	deed to a guildstone
+1041281	a gargoyle's pickaxe
+1041371	daemon bone arms
+1041372	daemon bone armor
+1041373	daemon bone gloves
+1041374	daemon bone helmet
+1041375	daemon bone leggings
+1041421	a wrist watch
+1041424	a fireworks wand
+1041426	coal
+1041429	a guildstone
+1043059	alchemy
+1044158	spoon (left)
+1044159	spoon (right)
+1044160	fork (left)
+1044161	fork (right)
+1044162	knife (left)
+1044163	knife (right)
+1044164	tinker's tools
+1044166	fletcher's tools
+1044256	clock (left)
+1044257	clock (right)
+1044300	straw chair
+1044301	wooden chair
+1044302	vesper-style chair
+1044303	trinsic-style chair
+1044304	wooden throne
+1044305	magincia-style throne
+1044306	small table
+1044307	large table
+1044308	yew-wood table
+1044310	medium crate
+1044311	large crate
+1044312	armoire (red)
+1044313	short music stand (left)
+1044315	tall music stand (left)
+1044317	easel (south)
+1044320	tambourine (tassel)
+1044339	dressform (front)
+1044505	small statue (south)
+1044506	small statue (north)
+1044507	small statue (east)
+1044510	pegasus statuette
+1044538	refresh
+1044540	agility
+1044543	lesser heal
+1044544	heal
+1044545	greater heal
+1044549	poison
+1044552	lesser cure
+1044553	cure
+1044554	greater cure
+1044593	poison trap
+1044602	faction gas trap deed
+1044603	faction explosion trap deed
+1044604	faction saw trap deed
+1044605	faction spike trap deed
+1044607	high quality granite
+1044610	flask (small)
+1044611	flask (medium)
+1044612	flask (curved)
+1044614	flask (bubbling blue)
+1044615	flask (bubbling purple)
+1044616	empty vials
+1044617	full vials
+1044618	spinning hourglass
+1044624	flask (bubbling red)
+1044626	sand
+1045125	sturdy shovel
+1045126	sturdy pickaxe
+1045127	ancient smithy hammer
+1046226	an enchanted sextant
+1046430	platemail (female)
+1046431	platemail (tunic)
+1046441	bola
+1047017	a filled commodity deed
+1049065	prospector's tool
+1049082	powder of fortifying
+1049382	a magical teleporter
+1049470	mace fighting
+1049471	resisting spells
+1049472	animal taming
+1049473	provocation
+1049479	skull of power
+1050018	bell of the dead
+1053123	red leaves
+1053139	dragon scales
+1053140	sea serpent scales
+1054104	a bag of sending
+1055051	magic flute
+1060456	fire horn
+1060837	green thorns
+1060842	necromancy
+1061613	focus
+1061615	chivalry
+1061619	a golden skull
+1061844	sandstone fireplace (east)
+1061845	sandstone fireplace (south)
+1061846	grey brick fireplace (east)
+1061847	grey brick fireplace (south)
+1061848	stone fireplace (east)
+1061849	stone fireplace (south)
+1062094	a young player ticket
+1062837	holiday wreath deed
+1062935	bushido
+1062936	ninjitsu
+1063451	a fabled fishing net
+1070799	indecipherable map
+1070997	a promotional token
+1071213	academic bookcase
+1072866	elven armoire (fancy)
+1072870	ornate elven chair
+1072872	cozy elven chair
+1072873	reading chair
+1072881	hovering wisp
+1073387	elven wash basin (east)
+1073399	elven podium
+1073401	elven armoire (simple)
+1073402	rarewood chest
+1073403	decorative box
+1074269	prismatic crystal
+1074356	gift for arielle
+1074397	spellweaving
+1074560	recipe scroll
+1074997	tainted tree sample
+1095159	an icy patch
+1095253	decorative snow piles
+1095359	boomerang
+1095363	soul glaive
+1095364	cyclone
+1095768	gargish wooden shield
+1096646	snow statue
+1096650	icicles
+1096651	icicles
+1096652	icicles
+1096653	icicles
+1096654	icicles
+1096655	icicles
+1096656	snow statue
+1096658	snow statue
+1096660	snow statue
+1096932	jellybeans
+1096936	nougat swirl
+1096947	pumpkin scarecrow
+1096949	taffy
+1096950	wrapped candy
+1096954	gift box
+1096955	gift box
+1096956	gift box
+1096959	gift box
+1099220	cupid statue
+1112544	mysticism
+1112545	imbuing
+1112553	throwing
+1114296	snow statue deed
+1150423	bag of sending
+1150863	fish oil flask
+1152441	enhanced bandage
+1153759	a healthy gland
+1044037	You don't have enough metal to make that.
+1044351	You don't have enough wood to make that.
+1044253	You don't have the parts needed to make that.
+1044287	You don't have enough cloth to make that.
+1044463	You don't have enough leather to make that.
+1044627	You don't have enough sand to make that.
+1044513	You don't have enough stone to make that.
+1044378	You don't have enough blank scrolls to make that.
+1070739	You've won the war against ~1_val~!
+1060884	You don't have enough dragon scales to make that.
+1044361	You don't have enough black pearl to make that.
+1044364	You don't have enough ginseng to make that.
+1044366	You don't have enough nightshade to make that.
+1044450	You don't have a blank map or scroll.
+1070769	Guild message: your guild is now at war with ~1_GUILDNAME~
+1044363	You don't have enough garlic to make that.
+1044362	You don't have enough blood moss to make that.
+1044561	You don't have any arrow shafts.
+1049363	Your Justice grows.
+1049367	You've taken a new step in Justice!
+1053002	Your Compassion grows.
+1053003	You've reached the highest step of Compassion; it can't grow any further.
+1055126	a painting of:
+1060184	You aren't skilled enough in Poisoning for that attack.
+1063347	You need ~1_SKILL_REQUIREMENT~ Bushido or Ninjitsu for that attack!
+1070740	You've lost the war with ~1_val~.
+1070780	~1_val~ has offered an alliance.
+1073775	Your quest is done. Come back for your reward.
+501035	You can't teleport from here to there.
+502361	You can't teleport into that place from here.
+1018015	Guild message: new guild leader:
+1018018	Guild message: you're now at peace with this guild:
+1018019	Guild message: your guild has offered war to:
+1018020	Guild message: your guild is now at war.
+1018021	Guild message: your guild has been offered war by:
+1041030	Evil in a Can:  Don't delete me!
+1041114	A deed for a potted plant.
+1041428	Maybe you'll get a nicer present next year.
+1042613	You don't have enough bola balls to make that.
+1044465	You don't have any logs.
+1044490	You don't have any wheat.
+1046258	Your quest is done.
+1049534	Your Justice can't grow any further.
+1049786	Happy birthday! Thank you for five years of glorious adventure with us.
+1052051	Humility is seeing your place in the world not by what you have done, but by the worth of every person. Humility grows through Humility Hunts.
+1052053	Sacrifice is the courage to give of yourself out of love. Sacrifice grows when you give your fame to certain monsters to free them from their endless torment.
+1052056	Spirituality is caring for your inner self and how you live with truth, love and courage. Spirituality grows when you heal others.
+1052058	Honour is the courage to stand for truth against any odds. Honour grows when you fight your foes honourably.
+1052059	Justice is devotion to truth, softened by love. Justice grows when you make murderers of innocents pay for their crimes.
+1052060	Honesty is a deep respect for truth: never deceiving yourself or anyone else.
+1052070	Your Humility grows.
+1053000	Compassion is caring for your fellow creatures without judging them. Compassion grows when you escort travellers and prisoners safely to where they're going.
+1054031	You've reached the highest step of Valour; it can't grow any further.
+1054033	Valour is the courage to act on what you believe. Valour grows when you slay creatures that spawn in lands held by the Champions of Evil.
+1063089	You get ready to backstab your foe.
+1063091	You get ready to land a Death Strike.
+1063095	You gather all your skill into your next strike.
+1063099	Finish your Ki Attack within 2 seconds for the damage bonus!
+1063122	Your next hit had better kill them, or you'll be sorry...
+1063128	You get ready to surprise your prey.
+1063167	You get ready to strike fast.
+1063476	Model of the ship H.M.S. Cape
+1070757	You get ready to hit two enemies with one blow.
+1070760	Your guild has joined the ~1_ALLIANCENAME~ alliance.
+1070763	Your guild has been removed from the ~1_ALLIANCENAME~ alliance.
+1070765	~1_GUILDNAME~ now leads your alliance.
+1070976	A soulstone fragment has been made in your bank box.
+1072243	A Fine Feast.
+1072247	Bullfighting... Sort Of
+1072251	Fish Thieves, the Lot of Them...
+1072273	You've finished a quest! Don't forget your reward.
+1072694	The Bigger They Are...
+1072913	Down with the Ninja!
+1073050	How Many Heads?
+1073129	A battered bucket.
+1073480	Your arcane focus vanishes.
+1073967	You've found what you were after. Here's your reward.
+1074396	This special hair dye is made from a rare blend of leaves. It changes your hair colour for good, until you use another dye.
+1074608	One Good Turn
+1075011	A quest to defend a human in need.
+1075133	Good vs. Evil (U9)
+1075168	Good vs. Evil
+1075257	What's in ~1_PETNAME~'s pack.
+1075537	Chop Chop, Look Lively!
+1077732	Hammer Time!
+1078099	Double-Click Me for Help!
+1153771	You've reached the highest step of Honesty; it can't grow any further.
+1155808	Your Humility can't grow any further.
+1155811	You've taken a new step in Humility!
+1155831	Your Spirituality can't grow any further.
+1155832	Your Spirituality grows.
+1044036	Ingots
+1044041	Boards or Logs
+1044286	Cloth
+1044462	Leather or Hides
+1011081	Bladed
+1044292	Containers
+1044566	Weapons
+1015293	Leather Armor
+1044294	Other
+1044050	Miscellaneous
+1044046	Tools
+1044291	Furniture
+1044514	Stones
+1044290	Misc. Add-Ons
+1015283	Miscellaneous
+1015269	Shirts
+1015300	Studded Armor
+1011079	Helmets
+1011375	Hats
+1044497	Baking
+1044298	Tailoring and Cooking
+1044496	Preparations
+1044625	Sand
+1011084	Bashing
+1044049	Jewelry
+1011078	Platemail
+1011082	Axes
+1044048	Utensils
+1044377	Blank Scrolls
+1011083	Polearms
+1032687	Bark Fragment
+1044469	Dough
+1074482	Mounted pixie
+1032696	Blue Diamond
+1044047	Parts
+1011080	Shields
+1032676	Corruption
+1032678	Putrefaction
+1044051	Assemblies
+1044052	Traps
+1044295	Weapons and Armor
+1078872	Add Access
+1015279	Pants
+1015288	Footwear
+1032675	Blight
+1044042	Wooden Items
+1044293	Instruments
+1044476	Raw Fish Steaks
+1044495	Ingredients
+1015306	Female Armor
+1032677	Scourge
+1032679	Taint
+1032690	Dark Sapphire
+1032694	White Pearl
+1032695	Fire Ruby
+1032697	Brilliant Amber
+1044296	Blacksmithing
+1044299	Cooking
+1044353	Black Pearl
+1044498	Barbecue
+1046414	the remains of ~1_NAME~
+1049149	Bone Armor
+1061119	~1_LEATHER_TYPE~ runic sewing kit
+1074634	Tuition Reimbursement
+1032682	Dread Horn Mane
+1032684	Grizzled Bones
+1032691	Turquoise
+1032692	Perfect Emerald
+1032693	Ecru Citrine
+1041267	Runebook
+1044477	Eggs
+1044502	Furniture
+1053114	Dragon Scale Armor
+1060883	Dragon Scales
+1011076	Ringmail
+1023760	A Rose in a Vase
+1024656	Guillotine
+1032680	Muculent
+1032681	Lard of Paroxysmus
+1032683	Diseased Bark
+1032685	Eye of the Travesty
+1032686	Captured Essence
+1041060	Hair Dye
+1044297	Training
+1044356	Ginseng
+1044358	Nightshade
+1044448	Maps
+1044449	Blank Maps or Scrolls
+1044468	Flour
+1044501	Decorations
+1044503	Statues
+1044535	Poison
+1044537	Explosion
+1070933	Pigments of Tokuno
+1070963	Swords of Prosperity
+1070964	Sword of the Stampede
+1070965	Wind's Edge
+1070966	Darkened Sky
+1070967	The Horselord
+1070968	Rune Beetle Carapace
+1070969	Kasa of the Raj-in
+1070970	Stormgrip
+1070971	Tome of Lost Knowledge
+1074479	Disturbing portrait
+1011077	Chainmail
+1023846	Black Potion
+1023978	Pig Iron
+1023983	Grave Dust
+1041602	Owner: ~1_val~
+1044355	Garlic
+1044475	Sweet Dough
+1044533	Heal
+1044536	Cure
+1044565	Ammunition
+1049117	Horn of Retreat
+1060847	~1_val~ ~2_val~
+1070998	Use this to redeem<br>Your ~1_PROMO~
+1072893	Enchanted Switch
+1073465	Runed Prism
+1074027	Vanity
+1074800	Haunted Mirror
+1074801	Bed of Nails
+1075197	Fountain of Life
+1076257	Broken Covered Chair
+1076258	Broken Bookcase
+1076259	Standing Broken Chair
+1076261	Broken Chest of Drawers
+1076262	Broken Armoire
+1076264	Broken Fallen Chair
+1076265	Suit of Gold Armor
+1076266	Suit of Silver Armor
+1076274	Coffin
+1076280	Curtains
+1076282	Wall Torch
+1076285	Large Fish Net
+1076286	Small Fish Net
+1079508	Throwing
+1006008	Black Dye Tub
+1023850	Green Potion
+1023856	Emerald
+1023964	Bloodspawn
+1023965	Daemon Blood
+1023966	Bone
+1023979	Pumice
+1029037	Rose of Trinsic
+1030299	an intricate geometric origami shape
+1030315	Basket of Green Tea
+1030316	Green Tea
+1032634	Pristine Dread Horn
+1041117	a tree for the holidays
+1042884	the tiller man of the ~1_SHIP_NAME~
+1042887	A strongbox owned by ~1_OWNER_NAME~
+1042959	a bottle of Ale
+1042965	a jug of Ale
+1044170	Axles with Gears
+1044174	Clock Frames
+1044354	Blood Moss
+1044457	Materials
+1044472	Honey
+1044530	Refresh
+1044531	Agility
+1044560	Arrow Shafts
+1048128	a Pitcher of Ale
+1049144	the remains of ~1_NAME~ the apprentice
+1049318	the remains of ~1_NAME~ the militia fighter
+1049740	Runebook Dye Tub
+1049741	Reward Statuette Dye Tub
+1049745	Ethereal Unicorn Statuette
+1049746	Ethereal Ki-Rin Statuette
+1049747	Ethereal Ridgeback Statuette
+1049748	Ethereal Beetle Statuette
+1049749	Ethereal Swamp Dragon Statuette
+1054131	a crystal ball of pet summoning: [charges: ~1_charges~] : [linked pet: ~2_petName~]
+1055139	an obsidian statue of ~1_STATUE_NAME~
+1060661	~1_val~: ~2_val~
+1060776	~1_val~, ~2_val~
+1061133	A repair service contract from ~1_SKILL_TITLE~ ~2_SKILL_NAME~
+1061690	Packing Crate
+1062051	Gate Warning
+1062481	Book Name: ~1_val~
+1062913	Rose of Trinsic
+1062915	Shamino’s Best Crossbow
+1062917	The Tapestry of Sosaria
+1062919	Hearth of the Home Fire
+1062921	The Holy Sword
+1062923	Ancient Samurai Helm
+1062963	Ronin
+1070935	Ancient Urn of ~1_name~
+1070936	Honorable Swords of ~1_name~
+1072304	Owned by ~1_name~
+1072797	Needs of the Many - The Heartwood
+1072907	Blight Gripped Longbow
+1072908	Faerie Fire
+1072910	Mischief Maker
+1072912	The Night Reaper
+1072915	Rune Carving Knife
+1072916	Cold Forged Blade
+1072918	Shard Thrasher
+1072919	Phantom Staff
+1072920	Overseer Sundered Blade
+1072922	Luminous Rune Blade
+1072924	Ironwood Crown
+1072925	Bramble Coat
+1072929	Spell Woven Britches
+1072931	Song Woven Mantle
+1072932	Stitcher's Mittens
+1072933	Resilient Bracer
+1072935	Essence of Battle
+1072937	Pendant of the Magi
+1072955	Silvani's Feywood Bow
+1073111	Quiver of Blight
+1073112	Quiver of Lightning
+1073256	Jester Hat of Chuckles - Museum of Vesper Replica
+1073534	Orcish Machete
+1073536	Diseased Machete
+1073540	Corrupted Rune Blade
+1073894	Message in a Bottle
+1074295	Cracking the Whip
+1074476	Bone throne
+1074477	Bone couch
+1074480	Unsettling portrait
+1074481	Creepy portrait
+1074533	Fragment of a Map
+1074886	Acid Proof Rope
+1075196	Dupre’s Shield
+1075198	Dawn’s Music Box
+1075201	Quiver of Infinity
+1075239	Lucky Necklace
+1075304	Mirror of Purification
+1075345	Andros’ Gratitude
+1075375	Bleach
+1075400	Transparent Heart
+1076157	Decorative Cannon
+1076158	Weapon Engraving Tool
+1076159	Rideable Polar Bear Statuette
+1076173	Character Statue Maker
+1076283	Fountain
+1076608	Scarecrow
+1077582	Ember Staff
+1077602	Philosopher's Hat
+1077608	Ring of the Savant
+1077614	Gloves of Safeguarding
+1077620	Hallowed Spellbook
+1077627	Bracelet of Resilience
+1077666	Jockles' Quicksword
+1077675	Arms of Armstrong
+1077684	Healer's Touch
+1077693	Tunic of Guarding
+1077694	Escutcheon de Ariadne
+1077695	Clasp of Concentration
+1077727	Bulwark Leggings
+1077740	Hammer of Hephaestus
+1077749	Amelia’s Toolbox
+1077758	Jacob's Pickaxe
+1078015	The Dragon's Tail
+1078062	Churchill's War Mace
+1078148	Ossian Grimoire
+1078163	Silver Serpent Blade
+1078183	Twilight Jacket
+1078195	Recaro's Riposte
+1078210	Heartseeker
+1078222	Walker's Leggings
+1079931	Salvage Bag
+1080384	Bloody Pentagram
+1080386	Ethereal Cu Sidhe Statuette
+1080397	Deed For An Ankh Of Sacrifice
+1080407	Potted Cactus Deed
+1080409	Minotaur Statue Deed
+1080523	Commodity Deed Box
+1080527	Brazier Deed
+1080549	Wall Banner Deed
+1095375	Dragon's Blood
+1096662	Gargish Leather Wing Armor
+1113813	Ethereal Hiryu Statuette
+503057	Impassable!
+1002070	Evaluate Intelligence
+1002078	Forensic Evaluation
+1002097	Lockpicking
+1016105	Easter Eggs
+1016511	the floor of the cavern seems to have collapsed here - a faint light is visible at the bottom of the pit
+1017413	Glacial Staff
+1022444	French bread
+1023036	Bardic Guild
+1023834	Spellbook
+1023847	Orange Potion
+1023848	Blue Potion
+1023849	White Potion
+1023851	Red Potion
+1023852	Yellow Potion
+1023853	Purple Potion
+1023857	Sapphire
+1023859	Ruby
+1023861	Citrine
+1023862	Amethyst
+1023864	Tourmaline
+1023877	Amber
+1023878	Diamond
+1023960	Batwing
+1023961	Blackmoor
+1023962	Black Pearl
+1023963	Blood Moss
+1023967	Brimstone
+1023968	Daemon Bone
+1023970	Dragon's Blood
+1023971	Executioner's Cap
+1023972	Garlic
+1023973	Ginseng
+1023974	Mandrake Root
+1023975	Eye of Newt
+1023976	Nightshade
+1023977	Obsidian
+1023980	Sulfurous Ash
+1023981	Spiders' Silk
+1023982	Nox Crystal
+1023984	Dead Wood 
+1023985	Wyrm's Heart
+1025154	Beeswax
+1025167	Candle
+1025171	Candle
+1027186	Bell of Courage
+1027772	Ankh of Sacrifice
+1027847	Worldgem bit
+1028793	Bulk Order Book
+1028827	Scroll of Abraxus
+1029035	Rose of Trinsic
+1029036	Rose of Trinsic
+1029038	The Tapestry of Sosaria
+1029863	Hooded Robe
+1031129	Female Hide Chest Armor
+1031677	Mysticism Spellbook
+1032119	Runed Prism
+1032440	ornate elven chest (South)
+1032442	Ornate Elven Chest (East)
+1032629	Arcane Focus
+1032630	mangled head of dread horn
+1032688	Parasitic Plant
+1032689	Luminescent Fungi
+1034732	Field of fire
+1041042	A Faction Sigil Monolith
+1041061	a coupon for a free hair restyling
+1041080	a message in a bottle
+1041087	Special Beard Dye
+1041088	Hair Dye
+1041116	a deed for a holiday tree
+1041211	deed to a stone-and-plaster house
+1041212	deed to a field stone house
+1041213	deed to a small brick house
+1041214	deed to a wooden house
+1041215	deed to a wood-and-plaster house
+1041216	deed to a thatched-roof cottage
+1041219	deed to a brick house
+1041220	deed to a two-story wood-and-plaster house
+1041221	a deed to a two-story stone-and-plaster house
+1041223	a small stone keep deed
+1041231	deed to a large house with patio
+1041236	Deed to a marble house with patio
+1041237	Deed to a small stone tower
+1041238	deed to a two story log cabin
+1041239	Deed to a sandstone house with patio
+1041240	Deed to a two story villa
+1041241	Deed to a small stone workshop
+1041242	Deed to a small marble workshop
+1041246	Furniture Dye Tub
+1041266	Flaming Head
+1041284	Leather Dye Tub
+1041285	Special Dye Tub
+1041298	Ethereal Horse Statuette
+1041299	Ethereal Ostard Statuette
+1041300	Ethereal Llama Statuette
+1041314	Nightsight potion
+1041403	A Faction Town Sigil Monolith
+1041454	a snowy scene of Britain
+1041490	Felucca moonstone
+1041493	studded sleeves, ranger armor
+1041494	studded gloves, ranger armor
+1041495	studded gorget, ranger armor
+1041496	studded leggings, ranger armor
+1041497	studded tunic, ranger armor
+1041507	completed by ~1_val~
+1041508	a faction trap removal kit
+1041601	Pet Name: ~1_val~
+1042733	Commanding Lord of the ~1_FACTION_NAME~
+1042976	a mug of Ale
+1042982	a ceramic mug of Ale
+1042994	a pewter mug with Ale
+1043000	a goblet of Ale
+1044169	Axles
+1044175	Sextant Parts
+1044255	Empty Kegs
+1044288	Barrel Staves
+1044466	Logs
+1044470	Raw Birds
+1044471	Cake Mix
+1044473	Raw Chicken Legs
+1044474	Cookie Mix
+1044478	Raw Legs of Lamb
+1044485	Raw Ribs
+1044489	Wheat
+1044518	Uncooked Quiches
+1044519	Uncooked Meat Pies
+1044522	Uncooked Fruit Pies
+1044524	Uncooked Apple Pies
+1044613	flask (large #1)
+1044623	flask (large #2)
+1045122	leather blacksmith gloves of mining
+1045123	studded leather blacksmith gloves of mining
+1045124	ringmail blacksmith gloves of mining
+1046440	Bola Balls
+1049007	"Uzeraan's Turmoil"
+1049114	Sanctuary Gate
+1049118	a scroll with ancient markings
+1049393	a flower tapestry deed facing east
+1049394	a flower tapestry deed facing south
+1049395	a dark flower tapestry deed facing east
+1049396	a dark flower tapestry deed facing south
+1049397	a brown bear rug deed facing east
+1049398	a brown bear rug deed facing south
+1049399	a polar bear rug deed facing east
+1049400	a polar bear rug deed facing south
+1049401	a small stretched hide deed facing east
+1049402	a small stretched hide deed facing south
+1049403	a medium stretched hide deed facing east
+1049404	a medium stretched hide deed facing south
+1049489	Altar of Rikktor
+1049771	deed for a decorative shield wall hanging
+1049772	deed for a hanging skeleton decoration
+1049773	deed for a stone ankh
+1050025	The Summoning
+1053181	an exceptional dragon barding deed
+1054041	"Study of the Solen Hive"
+1054129	a crystal ball of pet summoning
+1054146	Ambitious Solen Queen Quest
+1054147	Solen Matriarch Quest
+1055042	"The Witch's Apprentice"
+1055060	Grizelda's Extra Strength Hangover Cure
+1055065	a bottle of magical moonfire brew
+1060024	Titan's Hammer
+1060095	Dark Tides
+1060149	Calling of Kronus
+1060206	The Inquisitor's Resolution
+1060801	The Grand Grimoire
+1060846	Guard: ~1_val~
+1060860	Legacy of the Dread Lord
+1061088	Blade of Insanity
+1061090	The Dryad Bow
+1061092	Gauntlets of Nobility
+1061093	Midnight Bracers
+1061094	Voice of the Fallen King
+1061095	Ornate Crown of the Harrower
+1061096	Helm of Insight
+1061097	Holy Knight's Breastplate
+1061098	Armor of Fortune
+1061099	Tunic of Fire
+1061100	Leggings of Bane
+1061101	Arcane Shield 
+1061102	Ring of the Vile
+1061103	Bracelet of Health
+1061104	Ring of the Elements
+1061105	Ornament of the Magician
+1061106	Axe of the Heavens
+1061107	Blade of the Righteous
+1061108	The Berserker's Maul
+1061109	Breath of the Dead
+1061110	The Taskmaster
+1061111	Frostbringer
+1061112	House Name: ~1_val~
+1061248	The Dragon Slayer
+1061289	Divine Countenance
+1061593	Zyronic Claw
+1061594	Jackal's Collar
+1061595	Hunter's Headdress
+1061596	Bone Crusher
+1061597	Hat of the Magi
+1061598	Shadow Dancer Leggings
+1061599	Spirit of the Totem
+1061600	Staff of the Magi
+1061601	Serpent's Fang
+1061602	Ægis
+1061618	Lantern of Souls
+1061638	A House Sign
+1061639	Name: ~1_NAME~
+1061640	Owner: ~1_OWNER~
+1062046	Shrine of Wisdom
+1062096	A Mini House Deed
+1062108	Please verify...
+1062368	Being Offered To ~1_NAME~
+1062449	Shop Name: ~1_NAME~
+1062498	reserved for vendor ~1_NAME~
+1062911	Royal Leggings of Embers
+1062958	<i>Status</i>
+1063022	Haochi's Trials
+1063165	Daimyo Haochi's Katana
+1063173	Emino's Undertaking
+1063186	A Note for Zoel
+1063214	Daimyo Emino’s Katana
+1063314	Terrible Hatchlings
+1063467	Dread Pirate Hat
+1063469	Luna Lance
+1063471	Violet Courage
+1063472	Cavorting Club
+1063473	Burglar's Bandana
+1063474	Captain Quacklebush's Cutlass
+1063475	Night's Kiss
+1063477	The Admiral's Hearty Rum
+1063479	Iolo's Lute
+1063480	Gwenno's Harp
+1063481	Arctic Death Dealer
+1063482	Enchanted Titan Leg Bone
+1063485	Nox Ranger's Heavy Crossbow
+1063486	Blaze of Death
+1063489	Gold Bricks
+1070636	Bow of the Juka King
+1070637	Polar Bear Mask
+1070638	Alchemist's Bauble
+1070690	Gloves of the Pugilist
+1070691	Orcish Visage
+1070692	Staff of Power
+1070693	Shield of Invulnerability
+1070761	A new Guild has joined your Alliance: ~1_GUILDNAME~
+1070764	A Guild has left your Alliance: ~1_GUILDNAME~
+1070816	Ghost Ship Anchor
+1070817	Heart of the Lion
+1070818	Cold Blood
+1070853	Wrath of the Dryad
+1070854	Pixie Swatter
+1070874	a Pile of Glacial Snow
+1070882	Mistletoe Deed
+1070912	Peasant's Bokuto
+1070913	Exiler
+1070914	Dragon Nunchaku
+1070915	The Destroyer
+1070916	Pilfered Dancer Fans
+1070917	Demon Forks
+1070918	Hanzo's Bow
+1070919	Black Lotus Hood
+1070920	Daimyo's Helm
+1070921	Arms of Tactical Excellence
+1070922	Ancient Farmer's Kasa
+1070924	Gloves of the Sun
+1070925	Legs of Stability
+1070926	Ancient Samurai Do
+1070927	Flute of Renewal
+1070934	Tome of Enlightenment
+1070937	Chest of Heirlooms
+1071014	Ancient Urn
+1071015	Honorable Swords
+1071023	Talisman
+1071460	Leurocian's Mempo of Fortune
+1072081	Sweat of Paroxysmus
+1072082	String of Parts of Paroxysmus' Victims
+1072083	Paroxysmus' Corroded Stein
+1072086	Paroxysmus' Dinner
+1072088	The Mangled Head of Dread Horn
+1072089	Horn of the Dread
+1072090	Travesty's Collection of Shells
+1072093	Eternally Corrupt Tree
+1072105	a Confusion Blast potion
+1072108	a Greater Confusion Blast potion
+1072114	Melisande's Fermented Wine
+1072115	Melisande's Corroded Hatchet
+1072116	Grizzled Skull collection
+1072117	Glob of Monsterous Interred Grizzle
+1072123	Tombstone of the Damned
+1072242	Filthy Pests!
+1072244	They're Breeding Like Rabbits
+1072245	Wild Boar Cull
+1072246	A Hero in the Making
+1072248	They'll Eat Anything
+1072249	Thinning the Herd
+1072250	Forced Migration
+1072252	Overpopulation
+1072339	Proof of the Deed
+1072368	Moug-Guur Must Die
+1072369	Brotherly Love
+1072370	Lost and Found
+1072371	Trouble on the Wing
+1072372	A Dish Best Served Cold
+1072374	Marauders
+1072387	~1_NAME~ Protection: +~2_val~%
+1072388	~1_NAME~ Killer: +~2_val~%
+1072560	Leader of the Pack
+1072692	The Brains of the Operation
+1072693	The Brawn
+1072744	Official Sealing Wax
+1072752	Discipline
+1072753	Patience
+1072754	Needs of the Many - Sanctuary
+1072755	Making a Contribution - Sanctuary
+1072756	Supplies for Sanctuary
+1072757	The Human Blight
+1072758	Unnatural Creations
+1072782	Seasons
+1072783	Caretaker of the Land
+1072784	Wisdom of the Sphynx
+1072785	Defending the Herd
+1072786	The Balance of Nature
+1072787	The Joys of Life
+1072798	Making a Contribution - The Heartwood
+1072848	Parasitic Poison
+1072849	Darkglow Poison
+1072905	New Leadership
+1072911	Extinguishing the Flame
+1072914	Crime and Punishment
+1072917	Ex-Assassins
+1072940	Scrapper's Compendium
+1072941	Potion of Invisibility
+1072983	Dead Man Walking
+1072984	Forked Tongues
+1072985	Trolling for Trolls
+1072986	Orc Slaying
+1072987	Creepy Crawlies
+1072988	A Big Job
+1072989	Molten Reptiles
+1072990	Animated Monstrosity
+1072991	Cold Hearted
+1072992	Bloody Nuisance
+1072993	Runaways!
+1072994	Vicious Predator
+1072995	Vermin
+1072996	King of Bears
+1072997	Blood Suckers
+1072998	Squishy
+1072999	Specimens
+1073000	Frightmares
+1073001	Voracious Plants
+1073002	Roll the Bones
+1073003	Mongbat Menace!
+1073004	Gibber Jabber
+1073007	Birds of a Feather
+1073008	It's a Ghastly Job
+1073048	All That Glitters is Not Good
+1073053	Daemonic Prism
+1073055	Glassy Foe
+1073057	Hailstorm
+1073061	Plague Lord
+1073062	Caustic Combo
+1073067	Paroxysmus' Succubi
+1073068	Paroxysmus' Moloch
+1073069	Paroxysmus' Daemons
+1073070	Paroxysmus' Arcane Daemons
+1073071	Something to Wail About
+1073072	Mini Swamp Thing
+1073073	The Afterlife
+1073074	Dust to Dust
+1073075	Unholy Knights
+1073076	Spirits
+1073077	Impish Delights
+1073078	Warrior Caste
+1073079	Arachnophobia
+1073080	Undead Mages
+1073081	Orcish Elite
+1073082	Common Brigands
+1073083	Shaking Things Up
+1073084	Evil Eye
+1073085	Arch Enemies
+1073087	Stirring the Nest
+1073088	Big Worms
+1073089	It's Elemental
+1073128	A personal letter addressed to: Ahie
+1073131	Friends of the Library Application
+1073132	Sealing Wax Order addressed to Petrus
+1073133	Speckled Poison Sac
+1073135	Notarized application
+1073136	Friend of the Library Token (allows donations to be made)
+1073137	A bauble
+1073138	Miniature mushroom
+1073139	Serpent Fang Sect Badge
+1073140	A Tiger Claw Sect Badge
+1073141	Dragon Flame Sect Badge
+1073159	Protector's Essence
+1073160	Crystalline Fragments
+1073162	Icy Heart
+1073362	Reading Glasses of the Trades
+1073363	Reading Glasses of the Arts
+1073364	Maritime Reading Glasses
+1073373	Treasures and Trinkets Reading Glasses
+1073374	Wizard's Crystal Reading Glasses
+1073376	Poisoned Reading Glasses
+1073377	Necromantic Reading Glasses
+1073378	Light of Way Reading Glasses
+1073379	Anthropomorphist Reading Glasses
+1073380	Folded Steel Reading Glasses
+1073381	Mace and Shield Reading Glasses
+1073382	Lyrical Reading Glasses
+1073426	Clockwork Assembly
+1073466	Greater Strength Potion
+1073655	Forked Tongue<br>
+1073656	Circle of Life<br>
+1073658	Gargoyle's Wrath<br>
+1073660	Three Wishes<br>
+1073661	Pixie dust to dust<br>
+1073662	Friendly Neighborhood Spider-killer
+1073663	A Chill in the Air<br>
+1073664	The Perils of Farming<br>
+1073665	Industrious as an Ant Lion
+1073666	Unholy Construct
+1073823	A Purple Frog
+1073824	An Albino Frog
+1073825	A Killer Frog 
+1073826	A Speckled Crab 
+1073827	A Long Claw Crab 
+1073828	A Golden Broadtail
+1073829	A Minoc Blue Fish
+1073830	A Nujel'm Honey Fish
+1073831	A Yellow Fin Bluebelly  
+1073832	A Spined Scratcher Fish 
+1073833	A Spotted Buccaneer
+1073834	A Red Dart Fish 
+1073835	A Makoto Courtesan Fish
+1073836	A Vesper Reef Tiger
+1073876	Lethal Darts
+1073877	A Simple Bow
+1073878	Ingenious Archery, Part I
+1073879	Ingenious Archery, Part II
+1073880	Ingenious Archery, Part III
+1073881	Stop Harping on Me
+1073882	Arch Support
+1073895	Beer Goggles
+1073901	Hâute Couture
+1073902	The King of Clothing
+1073903	The Puffy Shirt
+1073905	From the Gaultier Collection
+1073906	Necessity's Mother
+1073907	Tick Tock
+1073908	The Far Eye
+1073910	The Song of the Wind
+1073911	Nothing Fancy
+1073912	The Bulwark
+1073913	Cuts Both Ways
+1073915	Dragon Protection
+1074018	Broken Shaft
+1074019	Bending the Bow
+1074020	Arms Race
+1074021	Improved Crossbows
+1074022	Building the Better Crossbow
+1074023	Music to my Ears
+1074024	Lazy Humans
+1074036	Waiting to be Filled
+1074037	Tapping the Keg
+1074043	Fey Headgear
+1074044	An Impressive Plaid
+1074045	A Nice Shirt
+1074047	Leather and Lace
+1074048	Inventive Tools
+1074050	The Glass Eye
+1074052	Breeze's Song
+1074054	The Shield
+1074055	Instrument of War
+1074161	Access to Bedlam by invitation only
+1074178	Sap of Sosaria
+1074229	Coil's Fang
+1074230	Thrasher's Tail
+1074231	Abscess' Tail
+1074232	Thorvald's Medallion
+1074233	Tainted Seeds
+1074234	Saliva's Feather
+1074280	Reptilian Dentist
+1074283	Fiendish Friends
+1074284	Friend of the Fey
+1074293	Token of Friendship
+1074294	Alliance
+1074349	Embracing Humanity
+1074350	Ingenuity
+1074351	Heave Ho!
+1074352	Responsibility
+1074353	All Season Adventurer
+1074354	Odds and Ends
+1074363	A toy boat
+1074364	Waterlogged boots
+1074395	<div align=right>Use Permanent Hair Dye</div>
+1074402	Special Hair Dye
+1074414	A sea horse
+1074415	Brine shrimp
+1074431	An aquarium flake sphere
+1074463	An aquarium fishing net
+1074464	mounted Dread Horn
+1074475	Grizzled Mare
+1074497	Large Aquarium (north)
+1074499	A fish bowl
+1074501	Large Aquarium (east)
+1074517	Special Treat for Drithen
+1074520	Crate for Sledge
+1074534	The Ancient World
+1074536	Warriors of the Gemkeeper
+1074543	The Golden Horn
+1074544	Close Enough
+1074550	Bullish
+1074551	Taking the Bull by the Horns
+1074557	Gaman Horns
+1074571	Captain Blackheart's Fishing Pole
+1074572	Crafty's Fishing Hat
+1074573	Mistaken Identity
+1074588	Coral
+1074589	Britain Crown Fish
+1074590	Small Mouth Sucker Fin
+1074591	Fandancer Fish
+1074592	Albino Courtesan Fish
+1074593	Jellyfish
+1074594	Stripped Sosarian Swill
+1074595	Stripped Flake Fish
+1074596	Shrimp
+1074597	A Full Moon Fish  
+1074598	A shell
+1074600	An island statue
+1074601	Fish bones
+1074610	Tuition Reimbursement Form (in triplicate)
+1074611	Unicorn Ribs
+1074612	Ki-Rin Brains
+1074613	Pixie Leg
+1074614	Signed Tuition Reimbursement Form
+1074618	Fooling Aernya
+1074623	Not Quite That Easy
+1074625	Completed Tuition Reimbursement Form
+1074629	Convince Me
+1074639	Orders from Minax
+1074640	Pointy Ears
+1074645	Dreadhorn
+1074675	Primitive Fetish
+1074676	Grobu's Fur
+1074681	A Trog and His Dog
+1074684	New Cloak
+1074688	Troglodytes!
+1074711	Scale Armor
+1074726	A Tale of Tail
+1074738	A Feather in Yer Cap
+1074739	Guile, Irk and Spite
+1074750	Momento!
+1074755	Culinary Crisis
+1074760	A hydra scale
+1074761	Resolve's Bridle
+1074812	Stout Whip
+1074816	Charger of the Fallen Statuette
+1074819	Aquarium food
+1074823	Lost Civilization
+1074824	Emissary to the Minotaur
+1074826	Minotaur Artifact
+1074855	Gone Native
+1074950	Vile Poison
+1074951	A Rock and a Hard Place
+1074952	Sympathetic Magic
+1074953	Already Dead
+1074954	Eureka!
+1074955	Sub Contracting
+1074998	sealed notes for Jamal
+1075029	Talon Bite
+1075030	Bonesmasher
+1075031	Windsong
+1075032	Boomstick
+1075033	Blade Dance
+1075034	Bloodwood Spirit
+1075035	Totem of the Void
+1075036	Raed's Glory
+1075037	Helm of Swiftness
+1075038	Quiver of Rage
+1075039	Brightsight Lenses
+1075040	Quiver of the Elements
+1075041	Fey Leggings
+1075042	Robe of the Equinox
+1075043	Crimson Cincture
+1075044	Wildfire Bow
+1075045	Flesh Ripper
+1075046	Soul Seeker
+1075047	Aegis of Grace
+1075048	Pads of the Cu Sidhe
+1075049	Righteous Anger
+1075082	Robe of the Eclipse
+1075088	Dread Horn Tainted Mushroom
+1075090	Monsterous Interred Grizzle Maggots
+1075093	Travesty's Sushi Preparations
+1075094	Travesty's Fine Teakwood Tray
+1075095	Shimmering Crystals
+1075131	Conversation With Gwenno
+1075132	Good End Game (U9)
+1075134	Great Earth Serpent's Theme
+1075135	Humanoids (U9)
+1075136	Minoc (Negative) (U9)
+1075137	Paws (U9)
+1075138	Selim's Bar (Strike Commander)
+1075139	Ultima VII / Serpent Isle Combat
+1075140	Valoria Ships (U9)
+1075142	Turfin
+1075143	Stones
+1075144	Britain (Positive)
+1075145	Britain
+1075146	Buc's Den
+1075147	Jhelom
+1075148	Lord British's Castle
+1075149	New Magincia
+1075150	Minoc (Positive)
+1075151	Valoria (Positive)
+1075152	Ambrosia
+1075153	Stones (Alternative)
+1075154	Skara Brae (Positive)
+1075155	Trinsic (Positive)
+1075156	Vesper
+1075157	Yew
+1075158	Yew (Positive)
+1075159	Dungeon
+1075160	Dragons (High)
+1075161	City Night
+1075162	Walking
+1075163	Boat Travel
+1075164	Tavern 1
+1075165	Tavern 2
+1075166	Tavern 3
+1075167	Pub Tune
+1075169	Humanoids
+1075170	Gargoyles
+1075171	Death Tune
+1075172	Victory
+1075173	Overlord
+1075174	Nujel'm
+1075175	Dragons (Low)
+1075176	Cove
+1075177	Moonglow (Positive)
+1075178	Zento
+1075179	Tokuno Dungeon
+1075180	Taiko
+1075181	Dread Horn Area
+1075182	Elf City
+1075183	Melisandes Lair
+1075184	Paroxysmus Lair
+1075185	Linelle
+1075186	Grizzle Dungeon
+1075237	Helm of Spirituality (Virtue Armor Set)
+1075238	Gauntlets of Valor (Virtue Armor Set)
+1075283	Spirit bottle
+1075287	A Ghost of Covetous
+1075299	Prismatic Amber
+1075300	Portrait of the Bride
+1075301	Bride's Letter
+1075303	Basin of Crystal-Clear Water
+1075305	Regina's Ring
+1075306	Regina's Letter
+1075319	Dread Spider Silk
+1075321	Aemaeth
+1075327	Aemaeth
+1075337	Save His Dad
+1075343	A Father’s Gratitude
+1075355	Unfading Memories
+1075367	Unfading Memories
+1075373	Unfading Memories
+1075392	Honest Beggar
+1075398	Regina’s Thanks
+1075452	Alchemist's Bandage
+1075478	Baker's Dozen
+1075486	I Shot an Arrow Into the Air...<br>
+1075487	Flee and Fatigue
+1075506	Split Ends
+1075511	Battered Bucklers
+1075517	Comfortable Seating
+1075523	A Stitch in Time
+1075530	More Ore Please
+1075535	A clockwork puzzle
+1075542	The Pen is Mightier
+1075555	Delicious Fishes
+1075659	Blood Oath (caster)
+1075661	Blood Oath (curse)
+1076195	A deed for a cannon
+1076201	Character Statue
+1076202	Sculpted by ~1_Name~
+1076228	~1_DUMMY~ ~2_DUMMY~
+1076231	Statue of ~1_Name~
+1076584	A monk's robe
+1076596	A Heritage Token
+1077394	a Gingerbread House Deed
+1077576	The Mage's Apprentice
+1077596	A Red Velvet Box
+1077597	Stopping the World
+1077603	A Scholarly Task
+1077609	The Rudiments of Self Defense
+1077615	Scribing Arcane Knowledge
+1077621	Defying the Arcane
+1077658	The Way of the Blade
+1077667	The Art of War
+1077676	Bruises, Bandages and Blood
+1077685	Know Thine Enemy
+1077696	The Inner Warrior
+1077704	Thou and Thine Shield
+1077719	Cleansing Old Haven
+1077741	The Right Tool for the Job
+1077750	The Delucian’s Lost Mine
+1078007	The Way of the Samurai
+1078036	The Allure of Dark Magic
+1078044	Channeling the Supernatural
+1078070	Crushing Bones and Taking Names
+1078154	The Art of Stealth
+1078164	Becoming One with the Shadows
+1078174	Walking Silently
+1078186	En Guarde!
+1078201	Swift as an Arrow
+1078211	Eyes of a Ranger
+1078495	No Title
+1078604	Scroll of Alacrity
+1080003	Sack of sugar
+1080005	Cocoa butter
+1080007	Cocoa liquor
+1080009	Vanilla
+1080279	Bloody Pentagram
+1080385	deed for a mining cart decoration
+1080406	a deed for a tree stump decoration
+1094892	Fang of Ractus [Replica]
+1094893	The Most Knowledge Person [Replica]
+1094894	Legendary Detective of the Royal Guard [Replica]
+1094901	Embroidered Oak Leaf Cloak [Replica]
+1094902	Gauntlets of Anger [Replica]
+1094903	Crown of Tal'Keesh [Replica]
+1094909	Brave Knight of The Britannia [Replica]
+1094910	Lieutenant of the Britannian Royal Guard [Replica]
+1094911	Captain John's Hat [Replica]
+1094912	Tattered Ancient Mummy Wrapping [Replica]
+1094913	A Necromancer Shroud [Replica]
+1094914	Shroud of Deceit [Replica]
+1094915	Calm [Replica]
+1094916	Oblivion's Needle [Replica]
+1094917	Gladiator's Collar [Replica]
+1094918	Royal Guard Survival Knife [Replica]
+1094924	Orc Chieftain Helm [Replica]
+1094925	Wind Spirit [Replica]
+1094926	Good Samaritan of Britannia [Replica]
+1094927	Djinni's Ring [Replica]
+1094928	Quell [Replica]
+1094929	Pacify [Replica]
+1094930	Subdue [Replica]
+1094931	The Robe of Britannia "Ari" [Replica]
+1094934	Scroll of Transcendence
+1095236	Acid-Proof Robe [Replica]
+1095237	Evil Idol
+1097278	Dragon Easter Egg
+1112393	Stone Slith Claw
+1112394	Raptor Claw
+1112694	Abyss Reaver
+1113093	Destroyer of the Cold Blood
+1113094	Slaughterer of the Forest Lord
+1113095	Vanquisher of the Arachnid
+1113096	Conqueror of the Abyss
+1113097	Eradicator of the Vermin Horde
+1113098	Nemesis of the Unholy Terror
+1113099	Antagonist of the Sleeping Dragon
+1113100	Depurator of the Corrupt
+1113101	Eradicator of the Glade
+1113102	Despair of the Unliving
+1113103	Agony of the Pit
+1113104	Slayer of the Cold Blood
+1113105	Curse of the Forest Lord
+1113106	Killer of the Arachnid
+1113107	Assassin of the Abyss
+1113108	Subjugator of the Vermin Horde
+1113109	Punisher of the Unholy Terror
+1113110	Challenger of the Sleeping Dragon
+1113111	Expunger of the Corrupt
+1113112	Enforcer of the Glade
+1113113	Curse of the Unliving
+1113114	Torment of the Pit
+1113115	Blight of the Cold Blood
+1113116	Enemy of the Forest Lord
+1113117	Bane of the Arachnid
+1113118	Foe of the Abyss
+1113119	Adversary of the Vermin Horde
+1113120	Scourge of the Unholy Terror
+1113121	Rival of the Sleeping Dragon
+1113122	Cleanser of the Corrupt
+1113123	Banisher of the Glade
+1113124	Woe of the Unliving
+1113125	Havoc of the Pit
+1113529	Banshee's Call
+1113530	Storm Caller
+1113531	Valkyrie's Glaive
+1113812	Ethereal Reptalon Statuette
+1115929	Endless Decanter of Water
+1149900	White Leather Dye Tub
+1149984	White Cloth Dye Tub
+1150358	Wind of Corruption
+1151983	Lucky Dagger
+1152270	Cupid's Arrow 2012
+1152920	Metallic Cloth Dye Tub
+1153495	Metallic Leather Dye Tub
+1153527	Making valuables with Stonecrafting
+1153528	Crafting glass with Glassblowing
+1153530	Mining For Quality Stone
+1153531	Find Glass-Quality Sand
+1153760	a plague beast mutation core
+1155833	"You have gained a path in Spirituality!"
+3000541	Treasure Chest
