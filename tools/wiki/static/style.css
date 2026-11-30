@@ -106,3 +106,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; text-align: center; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .gallery .shot { margin: 0; }
+.shot.placeholder div { aspect-ratio: 16 / 9; border: 2px dashed var(--line); border-radius: 10px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  color: var(--muted); background: repeating-linear-gradient(45deg, #17130e, #17130e 12px, #1b1611 12px, #1b1611 24px); }
+.shot.placeholder span { color: var(--gold); font: 600 18px var(--serif); margin-bottom: 6px; }

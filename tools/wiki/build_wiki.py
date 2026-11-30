@@ -150,20 +150,40 @@ def commands_page(path):
 
 # ---------------------------------------------------------------- bestiary (creature models)
 
+# Player bodies by class (heroes use them too), in the order they're shown.
+CLASS_LOOKS = {
+    'preclass-human': 'Before choosing a class',
+    'archmage-player': 'Archmage (man)', 'archmage-player-female': 'Archmage (woman)',
+    'bulwark-player': 'Bulwark (man)', 'bulwark-player-female': 'Bulwark (woman)',
+    'warlord-player': 'Warlord (man)', 'warlord-player-female': 'Warlord (woman)',
+    'cleric-player-male': 'Cleric (man)', 'cleric-player': 'Cleric (woman)',
+    'hunter-player-male': 'Hunter (man)', 'hunter-player': 'Hunter (woman)',
+    'assassin-player': 'Assassin (man)', 'assassin-player-female': 'Assassin (woman)',
+    'bard-player': 'Bard (man)', 'bard-player-female': 'Bard (woman)',
+    'beastmaster-player': 'Beastmaster (man)', 'beastmaster-player-female': 'Beastmaster (woman)',
+    'shapeshifter-player-male': 'Shapeshifter (man)', 'shapeshifter-player': 'Shapeshifter (woman)',
+    'summoner-player-male': 'Summoner (man)', 'lantern-summoner-people': 'Summoner (woman)',
+}
+COMPANION_LOOKS = {'cat': 'Cat', 'dog': 'Dog', 'warcat': 'Warcat', 'warhound': 'Warhound'}
+
+
 def bestiary(out_dir):
     if not os.path.isdir(MODELS):
         return None
     img_dir = os.path.join(out_dir, 'img', 'bestiary')
     os.makedirs(img_dir, exist_ok=True)
     groups = {}
-    for folder in sorted(os.listdir(MODELS)):
+    order = list(CLASS_LOOKS) + [c for b in COMPANION_LOOKS for c in (b, b + '-saddled')]
+    folders = [f for f in order if os.path.isdir(os.path.join(MODELS, f))] + \
+              [f for f in sorted(os.listdir(MODELS)) if f not in order]
+    for folder in folders:
         meta = os.path.join(MODELS, folder, 'model.json')
         if not os.path.exists(meta):
             continue
         info = json.load(open(meta, encoding='utf-8-sig'))
         kind = info.get('kind', 'monster')
-        if kind == 'people':
-            continue  # townsfolk and player bodies: not creatures
+        if kind == 'people' and folder not in CLASS_LOOKS:
+            continue  # townsfolk: not creatures
         frame = None
         for action in ('stand', 'walk', 'fidget1'):
             for d in ('downleft', 'down', 'left'):
@@ -185,22 +205,69 @@ def bestiary(out_dir):
         scale = 2 if max(im.size) < 90 else 1
         im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
         im.save(os.path.join(img_dir, folder + '.png'), optimize=True)
-        groups.setdefault('Animals' if kind == 'animal' else 'Monsters', []).append((info.get('name', folder), folder))
+        if folder in CLASS_LOOKS:
+            groups.setdefault('Class looks', []).append((CLASS_LOOKS[folder], folder))
+        elif folder.split('-saddled')[0] in COMPANION_LOOKS:
+            base = folder.split('-saddled')[0]
+            label = COMPANION_LOOKS[base] + (' (saddled, level 50)' if folder.endswith('-saddled') else '')
+            groups.setdefault('Companions', []).append((label, folder))
+        else:
+            groups.setdefault('Animals' if kind == 'animal' else 'Monsters', []).append((info.get('name', folder), folder))
 
-    h = ['<p>Every creature in the world has its own model, drawn for this shard. '
+    h = ['<p>Every creature, companion and class in the game has its own model, drawn for this shard. '
          f'{sum(len(v) for v in groups.values())} so far.</p>',
-         '<input id="beast-filter" class="filter" placeholder="Filter creatures..." autocomplete="off">']
-    for group in ('Monsters', 'Animals'):
-        items = sorted(groups.get(group, []))
+         '<input id="beast-filter" class="filter" placeholder="Filter..." autocomplete="off">']
+    intro = {
+        'Class looks': 'Your character takes the look of the class you choose, as a man or a woman. Hero companions '
+                       'wear them too: a Warden is a Bulwark or Warlord, a Lifekeeper a Cleric, a Spellwright an '
+                       'Archmage and a Ranger a Hunter.',
+        'Companions': 'Tame a cat or a dog and it grows with you; after level 25 it awakens into a Warbeast, and from '
+                      'level 50 it carries you into battle (see <a href="warbeasts.html">Warbeasts</a>).',
+    }
+    for group in ('Class looks', 'Companions', 'Monsters', 'Animals'):
+        items = groups.get(group, [])
+        items = items if group in ('Class looks', 'Companions') else sorted(items)
         if not items:
             continue
-        h.append(f'<h2>{group}</h2><div class="beasts">')
+        h.append(f'<h2>{group}</h2>' + (f'<p>{intro[group]}</p>' if group in intro else '') + '<div class="beasts">')
         for name, folder in items:
             h.append(f'<figure class="beast" data-name="{html.escape(name.lower())}"><div class="pic">'
                      f'<img loading="lazy" src="img/bestiary/{folder}.png" alt="{html.escape(name)}"></div>'
                      f'<figcaption>{html.escape(name)}</figcaption></figure>')
         h.append('</div>')
     return '\n'.join(h)
+
+
+# ---------------------------------------------------------------- planned screenshots
+
+# Pages that should have a picture: (page, file name, what it shows). Until the file is in tools/wiki/screenshots,
+# the page shows a placeholder saying what goes there. SHOTLIST.md (written on every build) lists what's missing.
+SHOT_PLAN = [
+    ('start-here', 'start-here-1', "Arriving in Kaelin's Sanctum: Kaelin, the red moongate and the Talisman Shrine"),
+    ('the-game-screen', 'the-game-screen-1', 'The whole game screen: the world in the middle, the panels around it'),
+    ('the-game-screen', 'the-game-screen-2', 'Your player bar up close: bars, stats with their locks, info and buttons'),
+    ('the-game-screen', 'the-game-screen-3', 'Edit layout: moving the panels around'),
+    ('the-shard-hub', 'the-shard-hub-1', 'The Shard Hub buttons and the command bar over the world'),
+    ('the-story-three-acts', 'the-story-three-acts-1', 'Kaelin briefing you on an act, with the quest tracker'),
+    ('the-story-three-acts', 'the-story-three-acts-2', 'An act boss fight'),
+    ('the-eight-virtues', 'the-eight-virtues-1', 'The Virtue Errands window'),
+    ('classes-and-skills', 'classes-and-skills-1', 'Choosing a class at the Talisman Shrine'),
+    ('talismans-sigils-and-class-trials', 'talismans-sigils-and-class-trials-1', 'The Class Trials window'),
+    ('companions', 'companions-1', 'A cat or dog companion following you, with its nameplate'),
+    ('companions', 'companions-2', 'The companion window: level, trait and orders'),
+    ('companions', 'companions-3', 'A hero companion with its window and talents'),
+    ('warbeasts', 'warbeasts-1', 'A Warcat or Warhound in the world'),
+    ('warbeasts', 'warbeasts-2', 'Riding your Warbeast (level 50)'),
+    ('the-built-in-assistant', 'the-built-in-assistant-1', 'The assistant window ([assist)'),
+    ('scripts-and-macros', 'scripts-and-macros-1', 'The scripts window ([scripts)'),
+    ('the-world', 'the-world-1', 'A town in the redrawn world (Britain is a good one)'),
+    ('event-dungeons-rifts', 'event-dungeons-rifts-1', 'Inside a rift or one of the custom dungeons'),
+    ('champions-and-power-scrolls', 'champions-and-power-scrolls-1', 'A champion spawn: the altar and its creatures'),
+    ('town-invasions', 'town-invasions-1', 'A town under invasion'),
+    ('crafting', 'crafting-1', 'A Guild Artisan or a crafting window'),
+    ('playing-with-friends', 'playing-with-friends-1', 'The join-code window when you host a game'),
+    ('playing-with-friends', 'playing-with-friends-2', "Choosing which character to bring when you join"),
+]
 
 
 # ---------------------------------------------------------------- screenshots
@@ -230,11 +297,14 @@ def screenshots(out_dir):
 
 
 def with_shots(body, shots):
-    """Puts a page's screenshots after its first paragraph (the rest at the end)."""
+    """Puts a page's screenshots after its first paragraph (the rest at the end). A shot with no file yet
+    (name None) is a placeholder."""
     if not shots:
         return body
-    figs = [f'<figure class="shot"><a href="img/shots/{n}"><img loading="lazy" src="img/shots/{n}" alt="{html.escape(c or "Screenshot")}"></a>'
-            + (f'<figcaption>{html.escape(c)}</figcaption>' if c else '') + '</figure>' for n, c in shots]
+    figs = [(f'<figure class="shot"><a href="img/shots/{n}"><img loading="lazy" src="img/shots/{n}" alt="{html.escape(c or "Screenshot")}"></a>'
+             + (f'<figcaption>{html.escape(c)}</figcaption>' if c else '') + '</figure>') if n else
+            f'<figure class="shot placeholder"><div><span>Screenshot coming soon</span>{html.escape(c)}</div></figure>'
+            for n, c in shots]
     cut = body.find('</p>')
     if cut < 0:
         return figs[0] + body + ''.join(figs[1:])
@@ -315,14 +385,33 @@ def main():
         pages['bestiary'] = ('Bestiary', beasts)
 
     shots = screenshots(out)
+    # Planned shots not taken yet: placeholders, and a list of what to take.
+    taken = {os.path.splitext(n)[0] for list_ in shots.values() for n, _ in list_}
+    missing = []
+    planned = {}
+    for page_slug, name, what in SHOT_PLAN:
+        if name in taken:
+            # use the plan's caption when the shot has none of its own
+            shots[page_slug] = [(n, c or (what if os.path.splitext(n)[0] == name else c)) for n, c in shots[page_slug]]
+        else:
+            planned.setdefault(page_slug, []).append((None, what))
+            missing.append((name, what))
+    for page_slug, list_ in planned.items():
+        shots.setdefault(page_slug, []).extend(list_)
+    with open(os.path.join(HERE, 'SHOTLIST.md'), 'w', encoding='utf-8') as fh:
+        fh.write('# Screenshots still to take\n\nSave each as tools/wiki/screenshots/<file>.png, then rebuild.\n\n'
+                 '| File | What to show |\n|---|---|\n' + ''.join(f'| {n}.png | {w} |\n' for n, w in missing))
+
     for s_, list_ in shots.items():
         if s_ in pages:
             pages[s_] = (pages[s_][0], with_shots(pages[s_][1], list_))
-    if shots:
+    real = {s_: [(n, c) for n, c in l if n] for s_, l in shots.items()}
+    real = {s_: l for s_, l in real.items() if l}
+    if real:
         gallery = ''.join(
             f'<figure class="shot"><a href="{s_}.html"><img loading="lazy" src="img/shots/{n}" alt="{html.escape(c)}"></a>'
             f'<figcaption>{html.escape(c or pages.get(s_, (s_,))[0])}</figcaption></figure>'
-            for s_, list_ in shots.items() for n, c in list_)
+            for s_, list_ in real.items() for n, c in list_)
         pages['screenshots'] = ('Screenshots', '<p>Pictures from the game. Click one to read about it.</p><div class="gallery">'
                                 + gallery + '</div>')
 
