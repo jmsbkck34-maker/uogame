@@ -45,13 +45,13 @@ def no_cloth(img):
 
 def leather_bottom(img, top):
     """Lowest row (from `top` down) that still holds brown leather, so trousers below are left out."""
-    px = img.load(); last = top
+    px = img.load(); last = None
     for y in range(top, img.height):
         if sum(1 for x in range(img.width) if px[x, y][3] and px[x, y][0] - px[x, y][2] > 25) >= 4:
             last = y
-        elif y > last + 3:
-            break
-    return last
+        elif last is not None and y > last + 3:
+            break  # the leather has ended (skin above it, e.g. a strapless top, is skipped)
+    return last if last is not None else img.height - 1
 
 
 def clean(img, min_px=12):
@@ -128,7 +128,7 @@ for suit, lst in FEMALE_ONLY.items():
         if kind == "top":
             yb = leather_bottom(pc, bb[1]); BOTTOMS[cls] = yb
             pc = clean(no_skin(cut(s, region(parts[13], slot, bb[:3] + [yb], pad=0))))
-            no_cloth(pc); no_white(pc); pc = clean(pc)
+            no_cloth(pc); no_white(pc); pc = clean(pc, 30)
         pcs.append(pc); cuts[(cls, 13)] = pc
         save_gump(pc, gid(cls, 13)); save_gump(pc, gid(cls, 12))
     preview(pcs, parts[13]["mask"], os.path.join(OUT, f"prev_{suit}.png"))
@@ -194,7 +194,10 @@ def big_piece(suit, cls, kind):
     s2 = Image.new("RGBA", im.size); s2.paste(im); full = load_full_alpha(im)
     from PIL import ImageChops
     s2.putalpha(ImageChops.multiply(full, m))
-    return clean(no_skin(s2), 200)
+    out = no_skin(s2)
+    if kind == "top" and "plate" not in suit:  # steel has cool tones too; only leather tops sit over trousers
+        no_cloth(out)
+    return clean(out, 3000)
 
 
 def load_full_alpha(im, white=225):
