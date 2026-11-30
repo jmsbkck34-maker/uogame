@@ -1,0 +1,217 @@
+{
+  "body": 1075,
+  "anchor": [
+    72,
+    82
+  ],
+  "spriteSize": [
+    144,
+    112
+  ],
+  "weaponSize": [
+    64,
+    64
+  ],
+  "grip": [
+    32,
+    45
+  ],
+  "action": "stand",
+  "frame": "01",
+  "placements": {
+    "down": {
+      "main": [
+        52,
+        54
+      ],
+      "off": [
+        92,
+        54
+      ],
+      "offBehindBody": false,
+      "angle": 165
+    },
+    "downleft": {
+      "main": [
+        57,
+        53
+      ],
+      "off": [
+        87,
+        52
+      ],
+      "offBehindBody": false,
+      "angle": 151
+    },
+    "left": {
+      "main": [
+        61,
+        54
+      ],
+      "off": [
+        69,
+        54
+      ],
+      "offBehindBody": false,
+      "angle": 143
+    },
+    "upleft": {
+      "main": [
+        92,
+        54
+      ],
+      "off": [
+        58,
+        53
+      ],
+      "offBehindBody": true,
+      "angle": -165
+    },
+    "up": {
+      "main": [
+        93,
+        54
+      ],
+      "off": [
+        52,
+        54
+      ],
+      "offBehindBody": true,
+      "angle": -172
+    }
+  },
+  "equipment": {
+    "Katana": {
+      "art": "held/Katana.png",
+      "itemGraphics": [
+        "0x13FF",
+        "0x13FE"
+      ],
+      "layer": "weapon",
+      "hands": 1
+    },
+    "Broadsword": {
+      "art": "held/Broadsword.png",
+      "itemGraphics": [
+        "0x0F5E",
+        "0x0F5F"
+      ],
+      "layer": "weapon",
+      "hands": 1
+    },
+    "DoubleAxe": {
+      "art": "held/DoubleAxe.png",
+      "itemGraphics": [
+        "0x0F4B",
+        "0x0F4C"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "QuarterStaff": {
+      "art": "held/QuarterStaff.png",
+      "itemGraphics": [
+        "0x0E89",
+        "0x0E8A"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "Mace": {
+      "art": "held/Mace.png",
+      "itemGraphics": [
+        "0x0F5C",
+        "0x0F5D"
+      ],
+      "layer": "weapon",
+      "hands": 1
+    },
+    "WarHammer": {
+      "art": "held/WarHammer.png",
+      "itemGraphics": [
+        "0x1439",
+        "0x1438"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "Dagger": {
+      "art": "held/Dagger.png",
+      "itemGraphics": [
+        "0x0F52",
+        "0x0F51"
+      ],
+      "layer": "weapon",
+      "hands": 1
+    },
+    "Kryss": {
+      "art": "held/Kryss.png",
+      "itemGraphics": [
+        "0x1401",
+        "0x1400"
+      ],
+      "layer": "weapon",
+      "hands": 1
+    },
+    "Spear": {
+      "art": "held/Spear.png",
+      "itemGraphics": [
+        "0x0F62",
+        "0x0F63"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "Bow": {
+      "art": "held/Bow.png",
+      "itemGraphics": [
+        "0x13B2",
+        "0x13B1"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "Crossbow": {
+      "art": "held/Crossbow.png",
+      "itemGraphics": [
+        "0x0F50",
+        "0x0F4F"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "HeavyCrossbow": {
+      "art": "held/HeavyCrossbow.png",
+      "itemGraphics": [
+        "0x13FD",
+        "0x13FC"
+      ],
+      "layer": "weapon",
+      "hands": 2
+    },
+    "Buckler": {
+      "art": "held/Buckler.png",
+      "itemGraphics": [
+        "0x1B73"
+      ],
+      "layer": "shield",
+      "hands": 0
+    },
+    "MetalKiteShield": {
+      "art": "held/MetalKiteShield.png",
+      "itemGraphics": [
+        "0x1B74"
+      ],
+      "layer": "shield",
+      "hands": 0
+    },
+    "HeaterShield": {
+      "art": "held/HeaterShield.png",
+      "itemGraphics": [
+        "0x1B76"
+      ],
+      "layer": "shield",
+      "hands": 0
+    }
+  }
+}
