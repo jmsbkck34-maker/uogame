@@ -75,7 +75,7 @@ The client's main windows: status bar and health bars, paperdoll, backpack and c
 | PartyGump | interface | 1 | client | 0x0475 |
 | PaperDollInteractable | interface | 1 | client | 0xC72B |
 
-## Round 13: 398 pieces (interface: everything else)
+## Round 13: 395 pieces (interface: everything else)
 
 The other client windows and every server window (the shard's own windows, vendors, quests, houses, boats and the rest): their backgrounds, frames, buttons and pictures.
 
@@ -145,9 +145,6 @@ The other client windows and every server window (the shard's own windows, vendo
 | ShopGump | interface | 2 | client | 0x0037-0x0038 |
 | TipNoticeGump | interface | 2 | client | 0x09CC-0x09CD |
 | ResizableGump | interface | 1 | client | 0x0837 |
-| GearStatus | interface | 1 | server | 0x0007 |
-| CompanionBar | interface | 1 | server | 0x0009 |
-| Companions | interface | 1 | server | 0x0008 |
 | ConfirmHeritageGump | interface | 1 | server | 0x0FB8 |
 | BaseGuildListGump | interface | 1 | server | 0x08AF |
 | GuildMemberInfoGump | interface | 1 | server | 0x2711 |
