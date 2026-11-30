@@ -2956,3 +2956,232 @@
 1071021	You're about to stop insurance renewing automatically.
 1071022	SWITCH IT OFF!
 1071182	The cow nimbly dodges your attempt to milk it.
+1071194	You've failed your escort quest...
+1071218	Are you sure you want to spend honour points on yourself?
+1071242	There's already a gate there.
+1071345	Skill: ~1_val~
+1071346	Lasts: ~1_val~ minutes
+1071895	* You cut the diseased gland out of the organ *
+1071897	You carefully cut into the organ.
+1071898	You've already cut this organ open.
+1071899	You start cutting through the vein.
+1071900	This vein is already cut.
+1071901	* As you cut the vein, a cloud of poison bursts from the plague beast's organ, and the beast melts into a puddle of goo *
+1071905	* The swarm of insects bites and stings you! *
+1071906	* You pull the plague mutation core out of the beast, and it melts into a pile of goo *
+1071913	You put the organ into the fleshy socket by the core.
+1071914	* You tear the organ out of the plague beast's flesh *
+1071916	* You patch up the wound with a bandage *
+1071922	The plague beast is still bleeding. Seal every bleeding wound before the core will open!
+1071924	* ~1_VAL~ is stung by a swarm of insects *
+1071925	* The open flame starts to scatter the insects! *
+1071931	I call a plague of insects to sting you!
+1071932	Creatures of the forest, I call to you! Help me fight all that is evil!
+1071943	You need to be at least a journeyman tinker to build a golem.
+1071944	The clockwork assembly has to be in your backpack to build a golem.
+1071961	This song has been added to the music box.
+1071962	The music box already has this song.
+1071964	Gears can only go in a music box.
+1071967	Your armour is no longer corrupted.
+1071981	Your boots let you ride the cu sidhe.
+1071984	That can't take a rental contract!
+1071990	Remember to collect your vendor's belongings from the house sign!
+1072058	There may be an offer in about ~1_minutes~ minutes.
+1072061	Jarring music saps your strength.
+1072062	Angry music fills your ears and you start to fight.
+1072065	The dryad is so beautiful you forget you were fighting!
+1072069	A clashing din batters you, and you can barely move.
+1072077	You can only cast this on yourself or a bonded pet.
+1072111	This isn't a place where exorcism works.
+1072112	You need grandmaster Spirit Speak to use this spell.
+1072176	That ability isn't available in this world.
+1072197	The creature's beauty sets your blood racing. Your clothes feel far too tight.
+1072203	Only elves can use this.
+1072204	Slay
+1072205	Get
+1072206	Escort to
+1072207	Deliver
+1072210	Weight reduction: ~1_PERCENTAGE~%
+1072223	Something has been put in your backpack.
+1072224	Something has been put in your bank box.
+1072258	You didn't finish a goal in time!
+1072305	Engraved: ~1_INSCRIPTION~
+1072309	This engraving tool can't engrave that.
+1072352	Choose the item to mark or unmark as a quest item. <ESC> to cancel.
+1072353	You mark it as a quest item.
+1072354	You unmark it as a quest item.
+1072355	That doesn't match anything your quests ask for.
+1072357	Choose something to engrave.
+1072359	<CENTER>Engraving Tool</CENTER>
+1072361	You engraved it.
+1072362	You remove the engraving.
+1072363	It wasn't engraved.
+1072375	Sayonara, Szavetra
+1072379	Deliver to
+1072389	Talisman of ~1_name~
+1072394	~1_NAME~ bonus: ~2_val~%
+1072395	~1_NAME~ exceptional bonus: ~2_val~%
+1072402	Your wards are gone!
+1072403	Your target's wards are gone!
+1072405	Your lingering damage effects are gone!
+1072406	Your target's lingering damage effects are gone!
+1072408	Your curses have been lifted.
+1072409	Your target's curses have been lifted.
+1072503	dexterity bonus ~1_val~ (total)
+1072512	Cattle Slayer
+1072515	The ~1_name~ has expired...
+1072517	Lasts: ~1_val~ seconds
+1072519	More Storage
+1072586	You can't cast Ethereal Voyage while fighting.
+1072622	That name isn't very polite.
+1072623	~1_OLDPETNAME~ is now called ~2_NEWPETNAME~.
+1072705	Stand on an arcane circle, pentagram or abattoir to cast this spell.
+1072740	An arcane focus appears in your backpack.
+1072788	Weight: ~1_WEIGHT~ stone
+1072789	Weight: ~1_WEIGHT~ stones
+1072791	That item isn't available in this world.
+1072792	Balanced
+1072793	Velocity ~1_val~%
+1072794	Your arrow strikes home with force!
+1072795	You've been hit by a speeding arrow!
+1072828	Your arcane focus is renewed.
+1072841	You weave your blade into a ~1_attack~.
+1072843	Your reward points:
+1072844	Choose a reward:
+1072850	Darkglow poison makes you hit harder!
+1072854	<div align=right>Next</div>
+1073185	You're already unseen.
+1073186	An invisibility potion is already working on you.
+1073187	The invisibility is broken.
+1073220	Finish the great arcanist quest to use this ability.
+1073427	You already know this recipe.
+1073451	You've learned a new recipe: ~1_RECIPE~
+1073461	You don't have enough dye.
+1073504	You pick up ~1_NUM~ ~2_AMMO~.
+1073632	You add this creature to your aquarium: ~1_FISH~
+1073633	The aquarium can't hold the creature.
+1073635	You add this ornament to your aquarium: ~1_NAME~
+1073636	The ornament won't fit in the aquarium.
+1073642	Are you sure you want to follow the elven ways?
+1073643	Are you sure you want to embrace your humanity?
+1073644	Finish all the tasks before going on...
+1073645	You can try again later...
+1073646	Only the living may go on...
+1073647	You can't go on while riding...
+1073649	You can't go on while wrapped in magic...
+1073650	To go on, you must carry no gear...
+1073651	That isn't available in this world...
+1073652	You must be healthy to go on...
+1073653	You're now fully welcomed into elven life.
+1073654	You're now fully human.
+1073821	You can't use that item in the aquarium.
+1073822	The aquarium can't hold that.
+1073838	Remove
+1073990	Shhhh!
+1073996	ACCEPT
+1074235	Unknown
+1074259	~1_NUM~ portion(s) of food added to the aquarium.
+1074260	~1_NUM~ portion(s) of water added to the aquarium.
+1074276	You press and push on the iron maiden, but nothing happens.
+1074320	*giggle* Nasty reapers all fixed! Pixie friend now! *giggle* When nasty things bother you, a brave pixie will help.
+1074322	You've shown your strength, found a way to control them, and taught the imps to fear you. You're ready to summon them.
+1074361	The reward couldn't be given. Make sure there's room in your pack.
+1074374	You strike your enemy with the force of nature!
+1074375	A great force slams into you!
+1074381	You loose an arrow of pure force.
+1074382	A force arrow hits you!
+1074383	Your shot sends out a wave of psychic energy.
+1074427	The aquarium is in holiday mode.
+1074429	Holiday mode cancelled.
+1074432	Holiday days: ~1_DAYS~
+1074487	The creatures are too quick for you!
+1074488	You couldn't hold on to the creature.
+1074489	A live creature jumps into the fish bowl in your pack!
+1074491	This net only works in water!
+1074492	You plunge the net into the water...
+1074494	Holds: ~1_CREATURE~
+1074495	The creature has been taken out of the fish bowl.
+1074496	There's no room in your pack for the creature.
+1074502	It looks like it might explode.
+1074507	Gasping for air
+1074511	You put the creature in a fish bowl.
+1074512	You put the gasping creature in your pack.
+1074513	You put it in your pack.
+1074563	You haven't made friends with the fey, so you can't call on their help.
+1074564	You haven't proved enough mastery to summon a fiend.
+1074762	Archery damage change: ~1_PERCENT~%
+1074769	An item has to be in your backpack (not in a container inside it) to be marked as a quest item.
+1074770	Ethereal Voyage is working on you.
+1074771	Ethereal Voyage has worn off.
+1074774	You weave powerful magic to guard yourself from death.
+1074775	You weave powerful magic to guard your pet from death.
+1074776	Gift of Life no longer protects you.
+1074813	You didn't finish your delivery.
+1074861	You don't have everything you need!
+1074863	This house can't be redesigned while it holds certain special add-ons, such as aquariums, raised garden beds and seasonal decorations. Turn them back into deeds first.
+1074870	Unlock or unsecure this before turning it back into a deed.
+1074880	Back
+1074883	Fully Charged
+1074884	Time left to charge: ~1_val~
+1074885	You have ~1_val~ item(s) but need ~2_val~
+1074940	You've earned the blessing of Maul! You understand the seasons better. You're one step closer to claiming your elven heritage.
+1074941	You've earned the blessing of Strongroot! One whose roots reach the bones of Sosaria has approved of you. You're one step closer to claiming your elven heritage.
+1074942	You've earned the blessing of Bravehorn! You've glimpsed the nobility of those who give themselves for their people. You're one step closer to claiming your elven heritage.
+1074943	You've earned the blessing of the Huntsman! You've tasted the bittersweet duty of those who guard the balance. You're one step closer to claiming your elven heritage.
+1074944	You've earned the blessing of Arielle! You've learned how much laughter and a light heart matter. You're one step closer to claiming your elven heritage.
+1074945	You've earned the blessing of Enigma! You're wise enough to know how little you know. You're one step closer to claiming your elven heritage.
+1074946	You've shown your cleverness! Humans turn their hand to anything and know a little about a lot. You're one step closer to your humanity.
+1074947	You've shown your toughness! Humans can bear unimaginable hardship for what they want. You're one step closer to your humanity.
+1074948	You've shown your strength! Humans carry huge loads without a word of complaint. You're one step closer to your humanity.
+1074949	You've shown your compassion! Your kindness hasn't gone unnoticed.
+1074974	Confirm Choice
+1075000	You've been given some wooden boards.
+1075001	You've been given some ingots.
+1075002	You've been given some clean bandages.
+1075005	You watch closely but can't follow how to smith a bone-handled machete.
+1075006	You've learned to smith a bone-handled machete!
+1075023	Yes, I want to give up this whole chain of quests!
+1075050	You've killed all the creatures of this kind the quest needs.
+1075051	You've killed a quest creature. ~1_val~ more to go.
+1075071	The Gift of Renewal has faded.
+1075099	Use up all its charges before recharging it.
+1075100	It's been recharged.
+1075101	Choose something to recharge.
+1075126	Your attunement fades.
+1075127	~1_damage~ point(s) of damage absorbed. ~2_remaining~ point(s) of shielding left.
+1075130	Choose a tune to play
+1075200	Talisman of the Fey (~1_FORM~ form)
+1075204	Gear for Dawn's Music Box (Common)
+1075205	Gear for Dawn's Music Box (Uncommon)
+1075206	Gear for Dawn's Music Box (Rare)
+1075207	Stop Song
+1075208	Lower Ammo Cost ~1_Percentage~%
+1075210	More Karma Lost ~1val~%
+1075216	these bandages have been improved
+1075217	~1_val~ charges left
+1075234	~1_NUMBER~ Common Tunes
+1075235	~1_NUMBER~ Uncommon Tunes
+1075236	~1_NUMBER~ Rare Tunes
+1075266	Ammo: ~1_QUANTITY~/~2_CAPACITY~ bolts
+1075268	Your pet can't bond with you until your Animal Taming improves.
+1075269	Destroyed if dropped
+1075464	You already have as many of those as you need.
+1075507	*sighs* I think making bows is a bit beyond me. You look handier with tools, though. Could I talk you into making a few arrows? You can have my satchel in return... it's no use to me! You'll need a fletching kit, some feathers and a few arrow shafts. Just use the fletching kit while you carry the rest and you'll soon work it out.
+1075576	Choose your item from these pages
+1075614	You can't honour other players.
+1075857	You can't use that while paralysed.
+1075858	This only works with melee attacks.
+1076154	This only works in Trammel and Malas.
+1076156	Character Statue Maker
+1076163	This engraving tool has no charges left.
+1076168	Choose Pose
+1076169	Recharging your weapon engraver with 10 charges costs 100,000 gold and a blue diamond.
+1076170	Choose Direction
+1076171	Choose Material
+1076172	Recharge it
+1076174	Sculpt
+1076175	You cracked the diamond trying to fix the engraver.
+1076176	You need a blue diamond to mend the engraver's tip. A good repair gives it 10 charges.
+1076177	Replace the tip.
+1076191	Statues can only go in houses.
+1076192	Statues can only go in a house you own or co-own.

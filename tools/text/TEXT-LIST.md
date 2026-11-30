@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**2954 of 9770 lines in our own words.**
+**3183 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 2469 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 2698 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -2971,236 +2971,236 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1071021 | message | 1 | CancelRenewInventoryInsuranceGump | yes |
 | 1071022 | message | 1 | CancelRenewInventoryInsuranceGump | yes |
 | 1071182 | message | 1 | Cow | yes |
-| 1071194 | message | 1 | EscortObjective |  |
-| 1071218 | message | 1 | HonorSelfGump |  |
-| 1071242 | message | 1 | GateTravel |  |
-| 1071345 | message | 1 | ScrollofAlacrity |  |
-| 1071346 | property | 1 | ScrollofAlacrity |  |
-| 1071895 | message | 1 | PlagueBeastInnard |  |
-| 1071897 | message | 1 | PlagueBeastOrgans |  |
-| 1071898 | message | 1 | PlagueBeastOrgans |  |
-| 1071899 | message | 1 | PlagueBeastVein |  |
-| 1071900 | message | 1 | PlagueBeastVein |  |
-| 1071901 | message | 1 | PlagueBeastOrgans |  |
-| 1071905 | message | 1 | MeerMage |  |
-| 1071906 | message | 1 | PlagueBeastMutationCore |  |
-| 1071913 | message | 1 | PlagueBeastOrgans |  |
-| 1071914 | message | 1 | PlagueBeastInnard |  |
-| 1071916 | message | 1 | PlagueBeastBlood |  |
-| 1071922 | message | 1 | PlagueBeastOrgans |  |
-| 1071924 | message | 1 | MeerMage |  |
-| 1071925 | message | 1 | MeerMage |  |
-| 1071931 | message | 1 | MeerMage |  |
-| 1071932 | message | 1 | MeerMage |  |
-| 1071943 | message | 1 | ClockworkAssembly |  |
-| 1071944 | message | 1 | ClockworkAssembly |  |
-| 1071961 | message | 1 | DawnsMusicGear |  |
-| 1071962 | message | 1 | DawnsMusicGear |  |
-| 1071964 | message | 1 | DawnsMusicGear |  |
-| 1071967 | message | 1 | RuneCorruption |  |
-| 1071981 | message | 1 | CuSidhe |  |
-| 1071984 | message | 1 | VendorRentalGumps |  |
-| 1071990 | message | 1 | VendorRentalGumps |  |
+| 1071194 | message | 1 | EscortObjective | yes |
+| 1071218 | message | 1 | HonorSelfGump | yes |
+| 1071242 | message | 1 | GateTravel | yes |
+| 1071345 | message | 1 | ScrollofAlacrity | yes |
+| 1071346 | property | 1 | ScrollofAlacrity | yes |
+| 1071895 | message | 1 | PlagueBeastInnard | yes |
+| 1071897 | message | 1 | PlagueBeastOrgans | yes |
+| 1071898 | message | 1 | PlagueBeastOrgans | yes |
+| 1071899 | message | 1 | PlagueBeastVein | yes |
+| 1071900 | message | 1 | PlagueBeastVein | yes |
+| 1071901 | message | 1 | PlagueBeastOrgans | yes |
+| 1071905 | message | 1 | MeerMage | yes |
+| 1071906 | message | 1 | PlagueBeastMutationCore | yes |
+| 1071913 | message | 1 | PlagueBeastOrgans | yes |
+| 1071914 | message | 1 | PlagueBeastInnard | yes |
+| 1071916 | message | 1 | PlagueBeastBlood | yes |
+| 1071922 | message | 1 | PlagueBeastOrgans | yes |
+| 1071924 | message | 1 | MeerMage | yes |
+| 1071925 | message | 1 | MeerMage | yes |
+| 1071931 | message | 1 | MeerMage | yes |
+| 1071932 | message | 1 | MeerMage | yes |
+| 1071943 | message | 1 | ClockworkAssembly | yes |
+| 1071944 | message | 1 | ClockworkAssembly | yes |
+| 1071961 | message | 1 | DawnsMusicGear | yes |
+| 1071962 | message | 1 | DawnsMusicGear | yes |
+| 1071964 | message | 1 | DawnsMusicGear | yes |
+| 1071967 | message | 1 | RuneCorruption | yes |
+| 1071981 | message | 1 | CuSidhe | yes |
+| 1071984 | message | 1 | VendorRentalGumps | yes |
+| 1071990 | message | 1 | VendorRentalGumps | yes |
 | 1072000 | message | 1 | BaseTalisman |  |
-| 1072058 | message | 1 | BaseVendor |  |
-| 1072061 | message | 1 | Satyr |  |
-| 1072062 | message | 1 | Satyr |  |
-| 1072065 | message | 1 | MLDryad |  |
-| 1072069 | message | 1 | Ilhenir |  |
-| 1072077 | message | 1 | GiftOfLife |  |
-| 1072111 | message | 1 | Exorcism |  |
-| 1072112 | message | 1 | Exorcism |  |
-| 1072176 | message | 1 | ArcanistSpell |  |
-| 1072197 | message | 1 | MLDryad |  |
-| 1072203 | message | 1 | CuSidhe |  |
-| 1072204 | message | 1 | KillObjective |  |
-| 1072205 | message | 1 | CollectObjective |  |
-| 1072206 | message | 1 | EscortObjective |  |
-| 1072207 | message | 1 | DeliverObjective |  |
-| 1072210 | property | 1 | BaseQuiver |  |
-| 1072223 | message | 1 | MondainsLegacy |  |
-| 1072224 | message | 1 | MondainsLegacy |  |
-| 1072258 | message | 1 | MLQuestEntry |  |
-| 1072305 | property | 1 | Spellbook |  |
-| 1072309 | message | 1 | WeaponEngravingTool |  |
-| 1072352 | message | 1 | PlayerMobile |  |
-| 1072353 | message | 1 | PlayerMobile |  |
-| 1072354 | message | 1 | PlayerMobile |  |
-| 1072355 | message | 1 | PlayerMobile |  |
-| 1072357 | message | 1 | WeaponEngravingTool |  |
-| 1072359 | message | 1 | WeaponEngravingTool |  |
-| 1072361 | message | 1 | WeaponEngravingTool |  |
-| 1072362 | message | 1 | WeaponEngravingTool |  |
-| 1072363 | message | 1 | WeaponEngravingTool |  |
-| 1072375 | message | 1 | Sanctuary |  |
-| 1072379 | message | 1 | DeliverObjective |  |
-| 1072389 | message | 1 | BaseTalisman |  |
-| 1072394 | property | 1 | BaseTalisman |  |
-| 1072395 | property | 1 | BaseTalisman |  |
-| 1072402 | message | 1 | BaseTalisman |  |
-| 1072403 | message | 1 | BaseTalisman |  |
-| 1072405 | message | 1 | BaseTalisman |  |
-| 1072406 | message | 1 | BaseTalisman |  |
-| 1072408 | message | 1 | BaseTalisman |  |
-| 1072409 | message | 1 | BaseTalisman |  |
-| 1072503 | property | 1 | BaseTalisman |  |
-| 1072512 | property | 1 | ButchersWarCleaver |  |
-| 1072515 | message | 1 | TransientItem |  |
-| 1072517 | property | 1 | TransientItem |  |
-| 1072519 | message | 1 | HouseGumpAOS |  |
-| 1072586 | message | 1 | EtherealVoyage |  |
-| 1072622 | message | 1 | RenameRequests |  |
-| 1072623 | message | 1 | RenameRequests |  |
-| 1072705 | message | 1 | ArcaneCircle |  |
-| 1072740 | message | 1 | ArcaneCircle |  |
-| 1072788 | property | 1 | BaseCreature |  |
-| 1072789 | property | 1 | BaseCreature |  |
-| 1072791 | message | 1 | MondainsLegacy |  |
-| 1072792 | property | 1 | BaseWeapon |  |
-| 1072793 | property | 1 | BaseWeapon |  |
-| 1072794 | message | 1 | BaseRanged |  |
-| 1072795 | message | 1 | BaseRanged |  |
-| 1072828 | message | 1 | ArcaneCircle |  |
-| 1072841 | message | 1 | Bladeweave |  |
-| 1072843 | message | 1 | RewardGump |  |
-| 1072844 | message | 1 | RewardGump |  |
-| 1072850 | message | 1 | Poison |  |
-| 1072854 | message | 1 | RewardGump |  |
-| 1073185 | message | 1 | InvisibilityPotion |  |
-| 1073186 | message | 1 | InvisibilityPotion |  |
-| 1073187 | message | 1 | InvisibilityPotion |  |
-| 1073220 | message | 1 | ArcanistSpell |  |
-| 1073427 | message | 1 | RecipeScroll |  |
-| 1073451 | message | 1 | RecipeScroll |  |
-| 1073461 | message | 1 | MelisandesHairDye |  |
-| 1073504 | message | 1 | AmmoRecovery |  |
-| 1073632 | message | 1 | Aquarium |  |
-| 1073633 | message | 1 | Aquarium |  |
-| 1073635 | message | 1 | Aquarium |  |
-| 1073636 | message | 1 | Aquarium |  |
-| 1073642 | message | 1 | RaceChangeGump |  |
-| 1073643 | message | 1 | RaceChangeGump |  |
-| 1073644 | message | 1 | BoonCollector |  |
-| 1073645 | message | 1 | BoonCollector |  |
-| 1073646 | message | 1 | RaceChangeGump |  |
-| 1073647 | message | 1 | RaceChangeGump |  |
-| 1073649 | message | 1 | RaceChangeGump |  |
-| 1073650 | message | 1 | RaceChangeGump |  |
-| 1073651 | message | 1 | RaceChangeGump |  |
-| 1073652 | message | 1 | RaceChangeGump |  |
-| 1073653 | message | 1 | RaceChangeGump |  |
-| 1073654 | message | 1 | RaceChangeGump |  |
-| 1073821 | message | 1 | Aquarium |  |
-| 1073822 | message | 1 | Aquarium |  |
-| 1073838 | message | 1 | AquariumGump |  |
-| 1073990 | message | 1 | Scribe |  |
-| 1073996 | message | 1 | ItemInsuranceMenuConfirmGump |  |
-| 1074235 | message | 1 | SoulStone |  |
-| 1074259 | message | 1 | Aquarium |  |
-| 1074260 | message | 1 | Aquarium |  |
-| 1074276 | message | 1 | BedlamTeleporter |  |
-| 1074320 | message | 1 | Spellweaving |  |
-| 1074322 | message | 1 | Spellweaving |  |
-| 1074361 | message | 1 | Aquarium |  |
-| 1074374 | message | 1 | ForceOfNature |  |
-| 1074375 | message | 1 | ForceOfNature |  |
-| 1074381 | message | 1 | ForceArrow |  |
-| 1074382 | message | 1 | ForceArrow |  |
-| 1074383 | message | 1 | PsychicAttack |  |
-| 1074427 | message | 1 | Aquarium |  |
-| 1074429 | message | 1 | Aquarium |  |
-| 1074432 | message | 1 | VacationWafer |  |
-| 1074487 | message | 1 | AquariumFishingNet |  |
-| 1074488 | message | 1 | AquariumFishingNet |  |
-| 1074489 | message | 1 | AquariumFishingNet |  |
-| 1074491 | message | 1 | SpecialFishingNet |  |
-| 1074492 | message | 1 | SpecialFishingNet |  |
-| 1074494 | message | 1 | FishBowl |  |
-| 1074495 | message | 1 | FishBowl |  |
-| 1074496 | message | 1 | FishBowl |  |
-| 1074502 | property | 1 | MelisandesFermentedWine |  |
-| 1074507 | property | 1 | BaseFish |  |
-| 1074511 | message | 1 | Aquarium |  |
-| 1074512 | message | 1 | Aquarium |  |
-| 1074513 | message | 1 | Aquarium |  |
-| 1074563 | message | 1 | SummonFey |  |
-| 1074564 | message | 1 | SummonFiend |  |
-| 1074762 | property | 1 | BaseQuiver |  |
-| 1074769 | message | 1 | PlayerMobile |  |
-| 1074770 | message | 1 | EtherealVoyage |  |
-| 1074771 | message | 1 | EtherealVoyage |  |
-| 1074774 | message | 1 | GiftOfLife |  |
-| 1074775 | message | 1 | GiftOfLife |  |
-| 1074776 | message | 1 | GiftOfLife |  |
-| 1074813 | message | 1 | DeliverObjective |  |
-| 1074861 | message | 1 | DeliverObjective |  |
-| 1074863 | message | 1 | HouseGumpAOS |  |
-| 1074870 | message | 1 | BaseAddonContainer |  |
-| 1074880 | message | 1 | RewardGump |  |
-| 1074883 | property | 1 | BaseTalisman |  |
-| 1074884 | property | 1 | BaseTalisman |  |
-| 1074885 | message | 1 | DeliverObjective |  |
-| 1074940 | message | 1 | Heritage |  |
-| 1074941 | message | 1 | Heritage |  |
-| 1074942 | message | 1 | Heritage |  |
-| 1074943 | message | 1 | Heritage |  |
-| 1074944 | message | 1 | Heritage |  |
-| 1074945 | message | 1 | Heritage |  |
-| 1074946 | message | 1 | Heritage |  |
-| 1074947 | message | 1 | Heritage |  |
-| 1074948 | message | 1 | Heritage |  |
-| 1074949 | message | 1 | Heritage |  |
-| 1074974 | message | 1 | RewardGump |  |
-| 1075000 | message | 1 | BaseTalisman |  |
-| 1075001 | message | 1 | BaseTalisman |  |
-| 1075002 | message | 1 | BaseTalisman |  |
-| 1075005 | message | 1 | BlightedGrove |  |
-| 1075006 | message | 1 | BlightedGrove |  |
-| 1075023 | message | 1 | QuestCancelConfirmGump |  |
-| 1075050 | message | 1 | KillObjective |  |
-| 1075051 | message | 1 | KillObjective |  |
-| 1075071 | message | 1 | GiftOfRenewal |  |
-| 1075099 | message | 1 | RunedSwitch |  |
-| 1075100 | message | 1 | RunedSwitch |  |
-| 1075101 | message | 1 | RunedSwitch |  |
-| 1075126 | message | 1 | AttuneWeapon |  |
-| 1075127 | message | 1 | AttuneWeapon |  |
-| 1075130 | message | 1 | DawnsMusicBoxGump |  |
-| 1075200 | property | 1 | Talismans |  |
-| 1075204 | property | 1 | DawnsMusicGear |  |
-| 1075205 | property | 1 | DawnsMusicGear |  |
-| 1075206 | property | 1 | DawnsMusicGear |  |
-| 1075207 | message | 1 | DawnsMusicBoxGump |  |
-| 1075208 | property | 1 | BaseQuiver |  |
-| 1075210 | property | 1 | AOS |  |
-| 1075216 | property | 1 | FountainOfLife |  |
-| 1075217 | property | 1 | FountainOfLife |  |
-| 1075234 | property | 1 | DawnsMusicBox |  |
-| 1075235 | property | 1 | DawnsMusicBox |  |
-| 1075236 | property | 1 | DawnsMusicBox |  |
-| 1075266 | property | 1 | BaseQuiver |  |
-| 1075268 | message | 1 | BaseCreature |  |
-| 1075269 | property | 1 | PrismaticAmber |  |
-| 1075464 | message | 1 | PrismaticCrystal |  |
-| 1075507 | message | 1 | NewHavenTraining |  |
-| 1075576 | message | 1 | HeritageTokenGump |  |
-| 1075614 | message | 1 | Honor |  |
-| 1075857 | message | 1 | Firebomb |  |
-| 1075858 | message | 1 | KiAttack |  |
-| 1076154 | message | 1 | HornOfRetreat |  |
-| 1076156 | message | 1 | CharacterStatueGump |  |
-| 1076163 | message | 1 | WeaponEngravingTool |  |
-| 1076168 | message | 1 | CharacterStatueGump |  |
-| 1076169 | message | 1 | WeaponEngravingTool |  |
-| 1076170 | message | 1 | CharacterStatueGump |  |
-| 1076171 | message | 1 | CharacterStatueGump |  |
-| 1076172 | message | 1 | WeaponEngravingTool |  |
-| 1076174 | message | 1 | CharacterStatueGump |  |
-| 1076175 | message | 1 | WeaponEngravingTool |  |
-| 1076176 | message | 1 | WeaponEngravingTool |  |
-| 1076177 | message | 1 | WeaponEngravingTool |  |
-| 1076191 | message | 1 | CharacterStatue |  |
-| 1076192 | message | 1 | CharacterStatue |  |
+| 1072058 | message | 1 | BaseVendor | yes |
+| 1072061 | message | 1 | Satyr | yes |
+| 1072062 | message | 1 | Satyr | yes |
+| 1072065 | message | 1 | MLDryad | yes |
+| 1072069 | message | 1 | Ilhenir | yes |
+| 1072077 | message | 1 | GiftOfLife | yes |
+| 1072111 | message | 1 | Exorcism | yes |
+| 1072112 | message | 1 | Exorcism | yes |
+| 1072176 | message | 1 | ArcanistSpell | yes |
+| 1072197 | message | 1 | MLDryad | yes |
+| 1072203 | message | 1 | CuSidhe | yes |
+| 1072204 | message | 1 | KillObjective | yes |
+| 1072205 | message | 1 | CollectObjective | yes |
+| 1072206 | message | 1 | EscortObjective | yes |
+| 1072207 | message | 1 | DeliverObjective | yes |
+| 1072210 | property | 1 | BaseQuiver | yes |
+| 1072223 | message | 1 | MondainsLegacy | yes |
+| 1072224 | message | 1 | MondainsLegacy | yes |
+| 1072258 | message | 1 | MLQuestEntry | yes |
+| 1072305 | property | 1 | Spellbook | yes |
+| 1072309 | message | 1 | WeaponEngravingTool | yes |
+| 1072352 | message | 1 | PlayerMobile | yes |
+| 1072353 | message | 1 | PlayerMobile | yes |
+| 1072354 | message | 1 | PlayerMobile | yes |
+| 1072355 | message | 1 | PlayerMobile | yes |
+| 1072357 | message | 1 | WeaponEngravingTool | yes |
+| 1072359 | message | 1 | WeaponEngravingTool | yes |
+| 1072361 | message | 1 | WeaponEngravingTool | yes |
+| 1072362 | message | 1 | WeaponEngravingTool | yes |
+| 1072363 | message | 1 | WeaponEngravingTool | yes |
+| 1072375 | message | 1 | Sanctuary | yes |
+| 1072379 | message | 1 | DeliverObjective | yes |
+| 1072389 | message | 1 | BaseTalisman | yes |
+| 1072394 | property | 1 | BaseTalisman | yes |
+| 1072395 | property | 1 | BaseTalisman | yes |
+| 1072402 | message | 1 | BaseTalisman | yes |
+| 1072403 | message | 1 | BaseTalisman | yes |
+| 1072405 | message | 1 | BaseTalisman | yes |
+| 1072406 | message | 1 | BaseTalisman | yes |
+| 1072408 | message | 1 | BaseTalisman | yes |
+| 1072409 | message | 1 | BaseTalisman | yes |
+| 1072503 | property | 1 | BaseTalisman | yes |
+| 1072512 | property | 1 | ButchersWarCleaver | yes |
+| 1072515 | message | 1 | TransientItem | yes |
+| 1072517 | property | 1 | TransientItem | yes |
+| 1072519 | message | 1 | HouseGumpAOS | yes |
+| 1072586 | message | 1 | EtherealVoyage | yes |
+| 1072622 | message | 1 | RenameRequests | yes |
+| 1072623 | message | 1 | RenameRequests | yes |
+| 1072705 | message | 1 | ArcaneCircle | yes |
+| 1072740 | message | 1 | ArcaneCircle | yes |
+| 1072788 | property | 1 | BaseCreature | yes |
+| 1072789 | property | 1 | BaseCreature | yes |
+| 1072791 | message | 1 | MondainsLegacy | yes |
+| 1072792 | property | 1 | BaseWeapon | yes |
+| 1072793 | property | 1 | BaseWeapon | yes |
+| 1072794 | message | 1 | BaseRanged | yes |
+| 1072795 | message | 1 | BaseRanged | yes |
+| 1072828 | message | 1 | ArcaneCircle | yes |
+| 1072841 | message | 1 | Bladeweave | yes |
+| 1072843 | message | 1 | RewardGump | yes |
+| 1072844 | message | 1 | RewardGump | yes |
+| 1072850 | message | 1 | Poison | yes |
+| 1072854 | message | 1 | RewardGump | yes |
+| 1073185 | message | 1 | InvisibilityPotion | yes |
+| 1073186 | message | 1 | InvisibilityPotion | yes |
+| 1073187 | message | 1 | InvisibilityPotion | yes |
+| 1073220 | message | 1 | ArcanistSpell | yes |
+| 1073427 | message | 1 | RecipeScroll | yes |
+| 1073451 | message | 1 | RecipeScroll | yes |
+| 1073461 | message | 1 | MelisandesHairDye | yes |
+| 1073504 | message | 1 | AmmoRecovery | yes |
+| 1073632 | message | 1 | Aquarium | yes |
+| 1073633 | message | 1 | Aquarium | yes |
+| 1073635 | message | 1 | Aquarium | yes |
+| 1073636 | message | 1 | Aquarium | yes |
+| 1073642 | message | 1 | RaceChangeGump | yes |
+| 1073643 | message | 1 | RaceChangeGump | yes |
+| 1073644 | message | 1 | BoonCollector | yes |
+| 1073645 | message | 1 | BoonCollector | yes |
+| 1073646 | message | 1 | RaceChangeGump | yes |
+| 1073647 | message | 1 | RaceChangeGump | yes |
+| 1073649 | message | 1 | RaceChangeGump | yes |
+| 1073650 | message | 1 | RaceChangeGump | yes |
+| 1073651 | message | 1 | RaceChangeGump | yes |
+| 1073652 | message | 1 | RaceChangeGump | yes |
+| 1073653 | message | 1 | RaceChangeGump | yes |
+| 1073654 | message | 1 | RaceChangeGump | yes |
+| 1073821 | message | 1 | Aquarium | yes |
+| 1073822 | message | 1 | Aquarium | yes |
+| 1073838 | message | 1 | AquariumGump | yes |
+| 1073990 | message | 1 | Scribe | yes |
+| 1073996 | message | 1 | ItemInsuranceMenuConfirmGump | yes |
+| 1074235 | message | 1 | SoulStone | yes |
+| 1074259 | message | 1 | Aquarium | yes |
+| 1074260 | message | 1 | Aquarium | yes |
+| 1074276 | message | 1 | BedlamTeleporter | yes |
+| 1074320 | message | 1 | Spellweaving | yes |
+| 1074322 | message | 1 | Spellweaving | yes |
+| 1074361 | message | 1 | Aquarium | yes |
+| 1074374 | message | 1 | ForceOfNature | yes |
+| 1074375 | message | 1 | ForceOfNature | yes |
+| 1074381 | message | 1 | ForceArrow | yes |
+| 1074382 | message | 1 | ForceArrow | yes |
+| 1074383 | message | 1 | PsychicAttack | yes |
+| 1074427 | message | 1 | Aquarium | yes |
+| 1074429 | message | 1 | Aquarium | yes |
+| 1074432 | message | 1 | VacationWafer | yes |
+| 1074487 | message | 1 | AquariumFishingNet | yes |
+| 1074488 | message | 1 | AquariumFishingNet | yes |
+| 1074489 | message | 1 | AquariumFishingNet | yes |
+| 1074491 | message | 1 | SpecialFishingNet | yes |
+| 1074492 | message | 1 | SpecialFishingNet | yes |
+| 1074494 | message | 1 | FishBowl | yes |
+| 1074495 | message | 1 | FishBowl | yes |
+| 1074496 | message | 1 | FishBowl | yes |
+| 1074502 | property | 1 | MelisandesFermentedWine | yes |
+| 1074507 | property | 1 | BaseFish | yes |
+| 1074511 | message | 1 | Aquarium | yes |
+| 1074512 | message | 1 | Aquarium | yes |
+| 1074513 | message | 1 | Aquarium | yes |
+| 1074563 | message | 1 | SummonFey | yes |
+| 1074564 | message | 1 | SummonFiend | yes |
+| 1074762 | property | 1 | BaseQuiver | yes |
+| 1074769 | message | 1 | PlayerMobile | yes |
+| 1074770 | message | 1 | EtherealVoyage | yes |
+| 1074771 | message | 1 | EtherealVoyage | yes |
+| 1074774 | message | 1 | GiftOfLife | yes |
+| 1074775 | message | 1 | GiftOfLife | yes |
+| 1074776 | message | 1 | GiftOfLife | yes |
+| 1074813 | message | 1 | DeliverObjective | yes |
+| 1074861 | message | 1 | DeliverObjective | yes |
+| 1074863 | message | 1 | HouseGumpAOS | yes |
+| 1074870 | message | 1 | BaseAddonContainer | yes |
+| 1074880 | message | 1 | RewardGump | yes |
+| 1074883 | property | 1 | BaseTalisman | yes |
+| 1074884 | property | 1 | BaseTalisman | yes |
+| 1074885 | message | 1 | DeliverObjective | yes |
+| 1074940 | message | 1 | Heritage | yes |
+| 1074941 | message | 1 | Heritage | yes |
+| 1074942 | message | 1 | Heritage | yes |
+| 1074943 | message | 1 | Heritage | yes |
+| 1074944 | message | 1 | Heritage | yes |
+| 1074945 | message | 1 | Heritage | yes |
+| 1074946 | message | 1 | Heritage | yes |
+| 1074947 | message | 1 | Heritage | yes |
+| 1074948 | message | 1 | Heritage | yes |
+| 1074949 | message | 1 | Heritage | yes |
+| 1074974 | message | 1 | RewardGump | yes |
+| 1075000 | message | 1 | BaseTalisman | yes |
+| 1075001 | message | 1 | BaseTalisman | yes |
+| 1075002 | message | 1 | BaseTalisman | yes |
+| 1075005 | message | 1 | BlightedGrove | yes |
+| 1075006 | message | 1 | BlightedGrove | yes |
+| 1075023 | message | 1 | QuestCancelConfirmGump | yes |
+| 1075050 | message | 1 | KillObjective | yes |
+| 1075051 | message | 1 | KillObjective | yes |
+| 1075071 | message | 1 | GiftOfRenewal | yes |
+| 1075099 | message | 1 | RunedSwitch | yes |
+| 1075100 | message | 1 | RunedSwitch | yes |
+| 1075101 | message | 1 | RunedSwitch | yes |
+| 1075126 | message | 1 | AttuneWeapon | yes |
+| 1075127 | message | 1 | AttuneWeapon | yes |
+| 1075130 | message | 1 | DawnsMusicBoxGump | yes |
+| 1075200 | property | 1 | Talismans | yes |
+| 1075204 | property | 1 | DawnsMusicGear | yes |
+| 1075205 | property | 1 | DawnsMusicGear | yes |
+| 1075206 | property | 1 | DawnsMusicGear | yes |
+| 1075207 | message | 1 | DawnsMusicBoxGump | yes |
+| 1075208 | property | 1 | BaseQuiver | yes |
+| 1075210 | property | 1 | AOS | yes |
+| 1075216 | property | 1 | FountainOfLife | yes |
+| 1075217 | property | 1 | FountainOfLife | yes |
+| 1075234 | property | 1 | DawnsMusicBox | yes |
+| 1075235 | property | 1 | DawnsMusicBox | yes |
+| 1075236 | property | 1 | DawnsMusicBox | yes |
+| 1075266 | property | 1 | BaseQuiver | yes |
+| 1075268 | message | 1 | BaseCreature | yes |
+| 1075269 | property | 1 | PrismaticAmber | yes |
+| 1075464 | message | 1 | PrismaticCrystal | yes |
+| 1075507 | message | 1 | NewHavenTraining | yes |
+| 1075576 | message | 1 | HeritageTokenGump | yes |
+| 1075614 | message | 1 | Honor | yes |
+| 1075857 | message | 1 | Firebomb | yes |
+| 1075858 | message | 1 | KiAttack | yes |
+| 1076154 | message | 1 | HornOfRetreat | yes |
+| 1076156 | message | 1 | CharacterStatueGump | yes |
+| 1076163 | message | 1 | WeaponEngravingTool | yes |
+| 1076168 | message | 1 | CharacterStatueGump | yes |
+| 1076169 | message | 1 | WeaponEngravingTool | yes |
+| 1076170 | message | 1 | CharacterStatueGump | yes |
+| 1076171 | message | 1 | CharacterStatueGump | yes |
+| 1076172 | message | 1 | WeaponEngravingTool | yes |
+| 1076174 | message | 1 | CharacterStatueGump | yes |
+| 1076175 | message | 1 | WeaponEngravingTool | yes |
+| 1076176 | message | 1 | WeaponEngravingTool | yes |
+| 1076177 | message | 1 | WeaponEngravingTool | yes |
+| 1076191 | message | 1 | CharacterStatue | yes |
+| 1076192 | message | 1 | CharacterStatue | yes |
 | 1076193 | message | 1 | CharacterStatueGump |  |
 | 1076196 | message | 1 | Cannon |  |
 | 1076197 | message | 1 | Cannon |  |
