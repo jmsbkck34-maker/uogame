@@ -6,7 +6,7 @@ Writes fonts.mul (the 10 ASCII fonts) and unifont.mul .. unifont12.mul (the Unic
 the client at them (shard-files.txt), so EA's fonts aren't used at all. Sizes and colours follow the fonts they
 replace so every window keeps its layout. --preview writes out/preview.png with a line of every font.
 
-Source fonts: ttf/ (Pixel Operator by Jayvee Enaguas, CC0 1.0: see ttf/LICENSE.txt). They're pixel fonts, used
+Source fonts: ttf/ (Jersey 10, SIL OFL 1.1: ttf/Jersey10-OFL.txt; Pixel Operator by Jayvee Enaguas, CC0 1.0: ttf/LICENSE.txt). They're pixel fonts, used
 only at sizes on their own pixel grid (16 px, or 8 px fonts at 16 and 24), so every letter stays crisp.
 
 File formats (as the client reads them):
@@ -28,6 +28,12 @@ TTF = os.path.join(HERE, "ttf")
 TOOLS = os.path.dirname(HERE)
 
 REG, BOLD, R8, B8 = "PixelOperator.ttf", "PixelOperator-Bold.ttf", "PixelOperator8.ttf", "PixelOperator8-Bold.ttf"
+# The game's font: Jersey 10 (The Soft Type Project, SIL OFL 1.1: ttf/Jersey10-OFL.txt), drawn on its own pixel grid at
+# 20 px; Jersey 15 at 15 px (the size the game's windows were laid out for) and 30 px. Pixel Operator fills in letters Jersey 10 doesn't have (Greek, Cyrillic).
+J = "Jersey10-Regular.ttf"
+J15 = "Jersey15-Regular.ttf"  # Jersey 15 (same project and licence: ttf/Jersey15-OFL.txt), drawn at 15 px
+FALLBACK_ALL = True
+FALLBACK = {J: REG, J15: REG}
 
 
 def c16(rgb):
@@ -39,23 +45,23 @@ def c16(rgb):
 # The client tints hued text by each pixel's brightness, so the bodies are kept bright: mid-grey bodies came out
 # dim on the login, server list and character creation screens.
 ASCII = [
-    (B8, 16, (208, 208, 208), (248, 248, 248), (32, 24, 32)),   # 0 big bold (titles, names)
-    (REG, 16, (232, 236, 236), None, None),                      # 1 small
-    (R8, 16, (204, 204, 204), (248, 244, 248), None),            # 2 normal, shaded
-    (R8, 16, (208, 208, 208), (248, 248, 248), (16, 16, 32)),    # 3 normal with outline (most used)
-    (R8, 16, (40, 200, 200), (120, 240, 240), (24, 24, 104)),    # 4 cyan
-    (B8, 16, (208, 188, 140), (248, 228, 170), (48, 48, 48)),    # 5 gold, big
-    (REG, 16, (216, 216, 216), None, (0, 16, 80)),               # 6
-    (REG, 16, (204, 204, 204), (244, 244, 248), None),           # 7
-    (REG, 16, (204, 204, 204), (252, 252, 248), None),           # 8
-    (REG, 16, (224, 224, 224), None, None),                      # 9 small
+    (J15, 15, (208, 208, 208), (248, 248, 248), (32, 24, 32)),   # 0 big bold (titles, names)
+    (J15, 15, (232, 236, 236), None, None),                      # 1 small
+    (J15, 15, (204, 204, 204), (248, 244, 248), None),           # 2 normal, shaded
+    (J15, 15, (208, 208, 208), (248, 248, 248), (16, 16, 32)),   # 3 normal with outline (most used)
+    (J15, 15, (40, 200, 200), (120, 240, 240), (24, 24, 104)),   # 4 cyan
+    (J15, 15, (208, 188, 140), (248, 228, 170), (48, 48, 48)),   # 5 gold, big
+    (J15, 15, (216, 216, 216), None, (0, 16, 80)),               # 6
+    (J15, 15, (204, 204, 204), (244, 244, 248), None),           # 7
+    (J15, 15, (204, 204, 204), (252, 252, 248), None),           # 8
+    (J15, 15, (224, 224, 224), None, None),                      # 9 small
 ]
 CHAR_OFFSET = [2, 0, 2, 2, 0, 0, 2, 2, 0, 0]     # the client's _offsetCharTable (lowercase a-z)
 SYMBOL_OFFSET = [1, 0, 1, 1, -1, 0, 1, 1, 0, 0]  # _offsetSymbolTable (everything else but capitals)
 
 # Unicode fonts 0-12: (ttf, px). 0-2 are the classic small fonts (1 is speech); 3-12 the larger ones.
-UNICODE = [(BOLD, 16), (REG, 16), (REG, 16), (BOLD, 16), (R8, 16), (REG, 16), (R8, 16), (REG, 16), (REG, 16),
-           (B8, 24), (REG, 16), (R8, 24), (REG, 32)]
+UNICODE = [(J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15),
+           (J, 20), (J15, 15), (J, 20), (J15, 30)]
 
 # Characters to include in the Unicode fonts (the source fonts cover Latin, Greek and Cyrillic).
 RANGES = [(0x21, 0x7E), (0xA0, 0x24F), (0x370, 0x3FF), (0x400, 0x4FF), (0x2010, 0x2027), (0x2030, 0x203A),
@@ -145,6 +151,9 @@ def unicode_font(idx):
     ttf, px = UNICODE[idx]
     f = font(ttf, px)
     notdef = mask(f, "")[0].tobytes()
+    # Letters the font does not have come from Pixel Operator at the matching size.
+    fb = font(FALLBACK[ttf], 16 if px < 24 else 32) if ttf in FALLBACK else None
+    fb_notdef = mask(fb, "")[0].tobytes() if fb else None
     table = [0] * 0x10000
     body = bytearray()
     base = 0x10000 * 4
@@ -157,9 +166,14 @@ def unicode_font(idx):
     for lo, hi in RANGES:
         for code in range(lo, hi + 1):
             ch = chr(code)
-            if table[code] or missing(f, ch, notdef):
+            if table[code]:
                 continue
-            m, adv, asc = mask(f, ch)
+            use = f
+            if missing(f, ch, notdef):
+                if not fb or missing(fb, ch, fb_notdef):
+                    continue
+                use = fb
+            m, adv, asc = mask(use, ch)
             bb = m.getbbox()
             if not bb:
                 continue
@@ -209,7 +223,7 @@ def write_preview(out):
             px = struct.unpack_from(f"<{w * h}H", data, p + 3)
             glyphs.append((w, h, px))
             p += 3 + w * h * 2
-        line = Image.new("RGB", (sum(glyphs[ord(c) - 32][0] for c in text) + 20, 34), (30, 26, 20))
+        line = Image.new("RGB", (sum(glyphs[ord(c) - 32][0] for c in text) + 20, 40), (30, 26, 20))
         x = 10
         for c in text:
             w, h, px = glyphs[ord(c) - 32]
@@ -225,7 +239,7 @@ def write_preview(out):
     for i in range(len(UNICODE)):
         name = "unifont" + ("" if i == 0 else str(i)) + ".mul"
         u = open(os.path.join(out, name), "rb").read()
-        line = Image.new("RGB", (len(text) * 30 + 20, 40), (30, 26, 20))
+        line = Image.new("RGB", (len(text) * 40 + 20, 60), (30, 26, 20))
         x = 10
         for c in text:
             off = struct.unpack_from("<i", u, ord(c) * 4)[0]
