@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**735 of 9770 lines in our own words.**
+**985 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 250 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 500 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -751,256 +751,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1011515 | message | 2 | FinanceGump, SheriffGump | yes |
 | 1011516 | message | 2 | FinanceGump, SheriffGump | yes |
 | 1011517 | message | 2 | FinanceGump, SheriffGump | yes |
-| 1011518 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011519 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011520 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011521 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011522 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011523 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011524 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011538 | message | 2 | FinanceGump, SheriffGump |  |
-| 1011539 | message | 2 | FinanceGump |  |
-| 1011540 | message | 2 | FinanceGump |  |
-| 1013009 | message | 2 | CustomHairstylist |  |
-| 1013031 | message | 2 | GuildGump, GuildmasterGump |  |
-| 1013033 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
-| 1013037 | message | 2 | BaseCreature, GuardedRegion |  |
-| 1013055 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
-| 1013060 | message | 2 | GuildDeed, GuildmasterGump |  |
-| 1013071 | message | 2 | GuildInfoGump, GuildmasterGump |  |
-| 1013072 | message | 2 | GuildCharterPrompt, GuildInfoGump |  |
-| 1015234 | message | 2 | PolymorphGump |  |
-| 1015327 | message | 2 | PlayerVendorGumps |  |
-| 1015328 | message | 2 | PlayerVendorGumps |  |
-| 1018012 | message | 2 | GuildWarAdminGump, GuildWarGump |  |
-| 1018031 | message | 2 | Faction |  |
-| 1018032 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 1018035 | message | 2 | HouseGump, HouseGumpAOS |  |
-| 1018036 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1018037 | message, window | 2 | HouseGump, HouseGumpAOS |  |
-| 1018313 | message | 2 | PuzzleChest |  |
-| 1018322 | message, property | 2 | HolidayTreeDeed, InteriorDecorator |  |
-| 1019002 | message | 2 | ArenaGump, PublicMoongate |  |
-| 1019003 | message | 2 | ArenaGump, PublicMoongate |  |
-| 1019068 | message | 2 | PlayerVendorGumps |  |
-| 1019069 | message | 2 | PlayerVendorGumps |  |
-| 1019070 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
-| 1019071 | message | 2 | BODBuyGump, PlayerVendorGumps |  |
-| 1019073 | message | 2 | BaseWand |  |
-| 1024199 | property | 2 | Leathers |  |
-| 1024216 | property | 2 | Hides |  |
-| 1026583 | property | 2 | Ore |  |
-| 1038033 | message | 2 | ElectionGump |  |
-| 1038284 | message | 2 | ArmsLore, TasteID |  |
-| 1038285 | message | 2 | ArmsLore |  |
-| 1038318 | message | 2 | PlayerVendorGumps |  |
-| 1038322 | message | 2 | PlayerVendorGumps |  |
-| 1040015 | message | 2 | Bola |  |
-| 1040016 | message | 2 | Bola |  |
-| 1040019 | message | 2 | Bola |  |
-| 1040023 | message | 2 | Bola, Dismount |  |
-| 1042039 | message | 2 | Banner, HangingSkeleton |  |
-| 1042204 | message | 2 | FactionImbueGump, HorseBreederGump |  |
-| 1042256 | property, other | 2 | Sigil |  |
-| 1042257 | property, other | 2 | Sigil |  |
-| 1042258 | property, other | 2 | Sigil |  |
-| 1042259 | property, other | 2 | Sigil |  |
-| 1042266 | message | 2 | FlamingHead |  |
-| 1042274 | message | 2 | InteriorDecorator |  |
-| 1042275 | message | 2 | InteriorDecorator |  |
-| 1042402 | message | 2 | Incognito |  |
-| 1042495 | message | 2 | BaseHire |  |
-| 1042512 | message | 2 | Polymorph |  |
-| 1042549 | message | 2 | BaseBoatDeed, BaseDockedBoat |  |
-| 1042561 | message | 2 | Polymorph |  |
-| 1042593 | message | 2 | QuestGiverItem |  |
-| 1042672 | message | 2 | BankCheck |  |
-| 1042683 | message | 2 | ArcheryButteAddon |  |
-| 1042736 | message | 2 | BaseFactionTrap, Faction |  |
-| 1042763 | message | 2 | BankCheck, Gold |  |
-| 1042809 | message | 2 | BaseEscortable, EscortObjective |  |
-| 1042886 | property, other | 2 | Spellbook |  |
-| 1042891 | message | 2 | TrashChest |  |
-| 1043304 | property, other | 2 | VendorBackpack |  |
-| 1043306 | property, other | 2 | VendorBackpack |  |
-| 1043307 | property, other | 2 | VendorBackpack |  |
-| 1043310 | message | 2 | PlayerVendorGumps |  |
-| 1043354 | message | 2 | QuestConversation, QuestObjective |  |
-| 1044151 | message | 2 | CraftGumpItem |  |
-| 1044165 | message, other | 2 | CraftGump |  |
-| 1044276 | message | 2 | Repair |  |
-| 1045133 | message | 2 | SmallBODAcceptGump, SmallBODGump |  |
-| 1045134 | message | 2 | LargeBODAcceptGump, LargeBODGump |  |
-| 1045135 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
-| 1045136 | message | 2 | SmallBODAcceptGump, SmallBODGump |  |
-| 1045137 | message | 2 | LargeBODAcceptGump, LargeBODGump |  |
-| 1045139 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
-| 1045150 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump |  |
-| 1045153 | message | 2 | LargeBODGump, SmallBODGump |  |
-| 1045156 | message | 2 | LargeBOD, SmallBOD |  |
-| 1046439 | message | 2 | BaseTalisman, RunedSwitch |  |
-| 1048147 | message | 2 | Banker, Stealing |  |
-| 1049000 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
-| 1049005 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
-| 1049006 | message | 2 | QuestCancelConfirmGump, QuestSystem |  |
-| 1049011 | message | 2 | QuestSystem, VendorRentalGumps |  |
-| 1049069 | message | 2 | Impresario, QuestConversation |  |
-| 1049085 | message | 2 | PowderOfTemperament |  |
-| 1049086 | message | 2 | PowderOfTemperament |  |
-| 1049145 | property, message | 2 | SchmendrickApprenticeCorpse |  |
-| 1049319 | property, message | 2 | MilitiaFighter |  |
-| 1049343 | message | 2 | QuestItem |  |
-| 1049371 | message | 2 | PlayerMobile |  |
-| 1049384 | message | 2 | Mardoth, Uzeraan |  |
-| 1049385 | message | 2 | Mardoth, Uzeraan |  |
-| 1049436 | message | 2 | Justice |  |
-| 1049456 | message | 2 | EggBomb, SmokeBomb |  |
-| 1049463 | message, other | 2 | StatCapScroll |  |
-| 1049476 | message, other | 2 | StatCapScroll |  |
-| 1049487 | message | 2 | ChampionSkullBrazier |  |
-| 1049488 | message | 2 | ChampionSkullBrazier |  |
-| 1049513 | message | 2 | PowerScroll, ScrollofTranscendence |  |
-| 1049528 | message | 2 | Peacemaking |  |
-| 1049535 | message | 2 | Discordance |  |
-| 1049594 | message | 2 | AnimalLore |  |
-| 1049608 | property, other | 2 | BaseCreature |  |
-| 1049609 | message | 2 | VirtueGump |  |
-| 1049624 | message | 2 | Bola |  |
-| 1049639 | message, other | 2 | PowerScroll |  |
-| 1049644 | message, name | 2 | RecipeScroll |  |
-| 1049646 | property, other | 2 | BaseCreature |  |
-| 1049655 | message | 2 | AnimalTaming |  |
-| 1049666 | message | 2 | BaseCreature, ConfirmBreakCrystalGump |  |
-| 1049717 | message | 2 | VendorRentalGumps |  |
-| 1049718 | message | 2 | VendorRentalGumps |  |
-| 1049780 | message | 2 | DecorativeShield, HangingSkeleton |  |
-| 1050010 | message | 2 | BellOfTheDead |  |
-| 1050017 | message | 2 | BellOfTheDead |  |
-| 1050038 | message | 2 | Victoria |  |
-| 1050040 | property, message | 2 | BaseArmor |  |
-| 1050051 | message | 2 | BaseHouse, Chyloth |  |
-| 1052008 | message, name | 2 | Sacrifice, VirtueSystem |  |
-| 1052016 | message | 2 | Sacrifice |  |
-| 1052072 | message | 2 | SoulStone |  |
-| 1053034 | message | 2 | PlagueBeast |  |
-| 1054000 | property, other | 2 | BraceletOfBinding |  |
-| 1054025 | message | 2 | AnimalTaming |  |
-| 1054037 | message | 2 | Valor |  |
-| 1054055 | message | 2 | Objectives |  |
-| 1054076 | message | 2 | AmbitiousQueenQuest, SolenMatriarchQuest |  |
-| 1054139 | message | 2 | PowderOfTranslocation |  |
-| 1055121 | message, other | 2 | GainSkillObjective, Objectives |  |
-| 1055137 | property, other | 2 | Obsidian |  |
-| 1055138 | property, other | 2 | Obsidian |  |
-| 1060014 | message | 2 | BaseDoor, Teleporter |  |
-| 1060090 | message | 2 | BaseBashing, CrushingBlow |  |
-| 1060091 | message | 2 | CrushingBlow, DeathWatchBeetle |  |
-| 1060152 | message | 2 | KronusScroll |  |
-| 1060163 | message | 2 | BaseSpear, ParalyzingBlow |  |
-| 1060173 | message | 2 | PaladinSpell |  |
-| 1060179 | message | 2 | ImmolatingWeapon |  |
-| 1060181 | message | 2 | SpecialMove, WeaponAbility |  |
-| 1060193 | message | 2 | TithingGump |  |
-| 1060203 | message | 2 | CloseWounds, Poison |  |
-| 1060239 | message | 2 | HousePlacementTool |  |
-| 1060403 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1060404 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1060405 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1060406 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1060407 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1060408 | property | 2 | AOS, BaseQuiver |  |
-| 1060409 | property | 2 | AOS, BaseQuiver |  |
-| 1060410 | property | 2 | BaseArmor, BaseClothing |  |
-| 1060411 | property | 2 | AOS, BaseQuiver |  |
-| 1060412 | property | 2 | AOS, BaseQuiver |  |
-| 1060413 | property | 2 | AOS, BaseQuiver |  |
-| 1060415 | property | 2 | AOS, BaseQuiver |  |
-| 1060416 | property | 2 | AOS, ElvenGlasses |  |
-| 1060417 | property | 2 | AOS, ElvenGlasses |  |
-| 1060418 | property | 2 | AOS, ElvenGlasses |  |
-| 1060419 | property | 2 | AOS, ElvenGlasses |  |
-| 1060420 | property | 2 | AOS, ElvenGlasses |  |
-| 1060421 | property | 2 | AOS, ElvenGlasses |  |
-| 1060422 | property | 2 | AOS, ElvenGlasses |  |
-| 1060423 | property | 2 | AOS, ElvenGlasses |  |
-| 1060424 | property | 2 | AOS, ElvenGlasses |  |
-| 1060425 | property | 2 | AOS, ElvenGlasses |  |
-| 1060426 | property | 2 | AOS, ElvenGlasses |  |
-| 1060427 | property | 2 | AOS, ElvenGlasses |  |
-| 1060428 | property | 2 | AOS, ElvenGlasses |  |
-| 1060429 | property | 2 | AOS, ElvenGlasses |  |
-| 1060430 | property | 2 | AOS, ElvenGlasses |  |
-| 1060431 | property | 2 | AOS, BaseQuiver |  |
-| 1060432 | property | 2 | AOS, BaseQuiver |  |
-| 1060433 | property | 2 | AOS, BaseQuiver |  |
-| 1060434 | property | 2 | AOS, BaseQuiver |  |
-| 1060436 | property | 2 | AOS, BaseQuiver |  |
-| 1060439 | property | 2 | AOS, BaseQuiver |  |
-| 1060440 | property | 2 | AOS, BaseQuiver |  |
-| 1060441 | property | 2 | AOS, BaseQuiver |  |
-| 1060442 | property | 2 | AOS, BaseQuiver |  |
-| 1060443 | property | 2 | AOS, BaseQuiver |  |
-| 1060444 | property | 2 | AOS, BaseQuiver |  |
-| 1060450 | property | 2 | AOS |  |
-| 1060451 | property | 2 | AOS, AncientSmithyHammer |  |
-| 1060482 | property | 2 | AOS, TwilightLantern |  |
-| 1060483 | property | 2 | AOS, BaseQuiver |  |
-| 1060484 | property | 2 | AOS, BaseQuiver |  |
-| 1060486 | property | 2 | AOS, BaseQuiver |  |
-| 1060675 | message, window | 2 | HouseGumpAOS, PlayerVendorGumps |  |
-| 1060688 | message | 2 | HouseGumpAOS |  |
-| 1060689 | message | 2 | HouseGumpAOS |  |
-| 1060690 | message | 2 | HouseGumpAOS |  |
-| 1060691 | message | 2 | HouseGumpAOS |  |
-| 1060694 | message, window | 2 | HouseGumpAOS |  |
-| 1060712 | message | 2 | BaseHouse |  |
-| 1060730 | message | 2 | HouseGumpAOS |  |
-| 1060731 | message | 2 | HouseGumpAOS |  |
-| 1060732 | message | 2 | HouseGumpAOS |  |
-| 1060733 | message | 2 | HouseGumpAOS |  |
-| 1060734 | message | 2 | BaseHouse, HouseGumpAOS |  |
-| 1060738 | property | 2 | BankCheck |  |
-| 1060744 | property, other | 2 | CommunicationCrystals |  |
-| 1060745 | property, other | 2 | CommunicationCrystals |  |
-| 1060746 | property, other | 2 | CommunicationCrystals |  |
-| 1060768 | message, property | 2 | EnragedCreatures |  |
-| 1060804 | property, other | 2 | RecallRune |  |
-| 1060805 | property, other | 2 | RecallRune |  |
-| 1060806 | property, other | 2 | RecallRune |  |
-| 1060808 | message | 2 | MainPlantGump |  |
-| 1060830 | property | 2 | PlantItem |  |
-| 1060836 | message, other | 2 | QuestCancelConfirmGump, QuestSystem |  |
-| 1060848 | message | 2 | Dismount, RidingSwipe |  |
-| 1061067 | message | 2 | SoulStone |  |
-| 1061075 | message | 2 | CancelRenewInventoryInsuranceGump, Insurance |  |
-| 1061079 | message | 2 | Insurance |  |
-| 1061114 | property | 2 | BaseHouse |  |
-| 1061122 | message | 2 | HousePlacementTool |  |
-| 1061145 | message | 2 | MovingCrate |  |
-| 1061167 | property | 2 | BaseWeapon |  |
-| 1061169 | property | 2 | BaseSpawner, BaseWeapon |  |
-| 1061282 | message | 2 | SacredJourney |  |
-| 1061283 | message | 2 | Dismount, WeaponAbilityPackets |  |
-| 1061605 | message | 2 | SummonFamiliar |  |
-| 1061620 | message | 2 | BloodOathSpell |  |
-| 1061633 | message | 2 | Polymorph |  |
-| 1061634 | message | 2 | DisguiseKit, TribalPaint |  |
-| 1061646 | message | 2 | AnimalLore |  |
-| 1061647 | message | 2 | AnimalLore |  |
-| 1061648 | message | 2 | AnimalLore |  |
-| 1061649 | message | 2 | AnimalLore |  |
-| 1061650 | message | 2 | AnimalLore |  |
-| 1061687 | message | 2 | Strangle |  |
-| 1061688 | message | 2 | CorpseSkin |  |
-| 1061894 | message | 2 | PlantBowl |  |
-| 1061895 | message | 2 | PlantBowl |  |
-| 1061908 | message | 2 | GreenThorns |  |
-| 1062040 | message | 2 | BaseHouse, PlayerBulletinBoards |  |
-| 1062049 | message | 2 | Moongate |  |
-| 1062071 | message | 2 | BaseHouse |  |
-| 1062214 | message | 2 | BOBGump, ItemInsuranceMenuGump |  |
-| 1062215 | message | 2 | BOBFilterGump, BOBGump |  |
-| 1062217 | message | 2 | BOBFilterGump, BOBGump |  |
+| 1011518 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011519 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011520 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011521 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011522 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011523 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011524 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011538 | message | 2 | FinanceGump, SheriffGump | yes |
+| 1011539 | message | 2 | FinanceGump | yes |
+| 1011540 | message | 2 | FinanceGump | yes |
+| 1013009 | message | 2 | CustomHairstylist | yes |
+| 1013031 | message | 2 | GuildGump, GuildmasterGump | yes |
+| 1013033 | message | 2 | GuildWarAdminGump, GuildWarGump | yes |
+| 1013037 | message | 2 | BaseCreature, GuardedRegion | yes |
+| 1013055 | message | 2 | GuildWarAdminGump, GuildWarGump | yes |
+| 1013060 | message | 2 | GuildDeed, GuildmasterGump | yes |
+| 1013071 | message | 2 | GuildInfoGump, GuildmasterGump | yes |
+| 1013072 | message | 2 | GuildCharterPrompt, GuildInfoGump | yes |
+| 1015234 | message | 2 | PolymorphGump | yes |
+| 1015327 | message | 2 | PlayerVendorGumps | yes |
+| 1015328 | message | 2 | PlayerVendorGumps | yes |
+| 1018012 | message | 2 | GuildWarAdminGump, GuildWarGump | yes |
+| 1018031 | message | 2 | Faction | yes |
+| 1018032 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 1018035 | message | 2 | HouseGump, HouseGumpAOS | yes |
+| 1018036 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1018037 | message, window | 2 | HouseGump, HouseGumpAOS | yes |
+| 1018313 | message | 2 | PuzzleChest | yes |
+| 1018322 | message, property | 2 | HolidayTreeDeed, InteriorDecorator | yes |
+| 1019002 | message | 2 | ArenaGump, PublicMoongate | yes |
+| 1019003 | message | 2 | ArenaGump, PublicMoongate | yes |
+| 1019068 | message | 2 | PlayerVendorGumps | yes |
+| 1019069 | message | 2 | PlayerVendorGumps | yes |
+| 1019070 | message | 2 | BODBuyGump, PlayerVendorGumps | yes |
+| 1019071 | message | 2 | BODBuyGump, PlayerVendorGumps | yes |
+| 1019073 | message | 2 | BaseWand | yes |
+| 1024199 | property | 2 | Leathers | yes |
+| 1024216 | property | 2 | Hides | yes |
+| 1026583 | property | 2 | Ore | yes |
+| 1038033 | message | 2 | ElectionGump | yes |
+| 1038284 | message | 2 | ArmsLore, TasteID | yes |
+| 1038285 | message | 2 | ArmsLore | yes |
+| 1038318 | message | 2 | PlayerVendorGumps | yes |
+| 1038322 | message | 2 | PlayerVendorGumps | yes |
+| 1040015 | message | 2 | Bola | yes |
+| 1040016 | message | 2 | Bola | yes |
+| 1040019 | message | 2 | Bola | yes |
+| 1040023 | message | 2 | Bola, Dismount | yes |
+| 1042039 | message | 2 | Banner, HangingSkeleton | yes |
+| 1042204 | message | 2 | FactionImbueGump, HorseBreederGump | yes |
+| 1042256 | property, other | 2 | Sigil | yes |
+| 1042257 | property, other | 2 | Sigil | yes |
+| 1042258 | property, other | 2 | Sigil | yes |
+| 1042259 | property, other | 2 | Sigil | yes |
+| 1042266 | message | 2 | FlamingHead | yes |
+| 1042274 | message | 2 | InteriorDecorator | yes |
+| 1042275 | message | 2 | InteriorDecorator | yes |
+| 1042402 | message | 2 | Incognito | yes |
+| 1042495 | message | 2 | BaseHire | yes |
+| 1042512 | message | 2 | Polymorph | yes |
+| 1042549 | message | 2 | BaseBoatDeed, BaseDockedBoat | yes |
+| 1042561 | message | 2 | Polymorph | yes |
+| 1042593 | message | 2 | QuestGiverItem | yes |
+| 1042672 | message | 2 | BankCheck | yes |
+| 1042683 | message | 2 | ArcheryButteAddon | yes |
+| 1042736 | message | 2 | BaseFactionTrap, Faction | yes |
+| 1042763 | message | 2 | BankCheck, Gold | yes |
+| 1042809 | message | 2 | BaseEscortable, EscortObjective | yes |
+| 1042886 | property, other | 2 | Spellbook | yes |
+| 1042891 | message | 2 | TrashChest | yes |
+| 1043304 | property, other | 2 | VendorBackpack | yes |
+| 1043306 | property, other | 2 | VendorBackpack | yes |
+| 1043307 | property, other | 2 | VendorBackpack | yes |
+| 1043310 | message | 2 | PlayerVendorGumps | yes |
+| 1043354 | message | 2 | QuestConversation, QuestObjective | yes |
+| 1044151 | message | 2 | CraftGumpItem | yes |
+| 1044165 | message, other | 2 | CraftGump | yes |
+| 1044276 | message | 2 | Repair | yes |
+| 1045133 | message | 2 | SmallBODAcceptGump, SmallBODGump | yes |
+| 1045134 | message | 2 | LargeBODAcceptGump, LargeBODGump | yes |
+| 1045135 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1045136 | message | 2 | SmallBODAcceptGump, SmallBODGump | yes |
+| 1045137 | message | 2 | LargeBODAcceptGump, LargeBODGump | yes |
+| 1045139 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1045150 | message | 2 | LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1045153 | message | 2 | LargeBODGump, SmallBODGump | yes |
+| 1045156 | message | 2 | LargeBOD, SmallBOD | yes |
+| 1046439 | message | 2 | BaseTalisman, RunedSwitch | yes |
+| 1048147 | message | 2 | Banker, Stealing | yes |
+| 1049000 | message | 2 | QuestCancelConfirmGump, QuestSystem | yes |
+| 1049005 | message | 2 | QuestCancelConfirmGump, QuestSystem | yes |
+| 1049006 | message | 2 | QuestCancelConfirmGump, QuestSystem | yes |
+| 1049011 | message | 2 | QuestSystem, VendorRentalGumps | yes |
+| 1049069 | message | 2 | Impresario, QuestConversation | yes |
+| 1049085 | message | 2 | PowderOfTemperament | yes |
+| 1049086 | message | 2 | PowderOfTemperament | yes |
+| 1049145 | property, message | 2 | SchmendrickApprenticeCorpse | yes |
+| 1049319 | property, message | 2 | MilitiaFighter | yes |
+| 1049343 | message | 2 | QuestItem | yes |
+| 1049371 | message | 2 | PlayerMobile | yes |
+| 1049384 | message | 2 | Mardoth, Uzeraan | yes |
+| 1049385 | message | 2 | Mardoth, Uzeraan | yes |
+| 1049436 | message | 2 | Justice | yes |
+| 1049456 | message | 2 | EggBomb, SmokeBomb | yes |
+| 1049463 | message, other | 2 | StatCapScroll | yes |
+| 1049476 | message, other | 2 | StatCapScroll | yes |
+| 1049487 | message | 2 | ChampionSkullBrazier | yes |
+| 1049488 | message | 2 | ChampionSkullBrazier | yes |
+| 1049513 | message | 2 | PowerScroll, ScrollofTranscendence | yes |
+| 1049528 | message | 2 | Peacemaking | yes |
+| 1049535 | message | 2 | Discordance | yes |
+| 1049594 | message | 2 | AnimalLore | yes |
+| 1049608 | property, other | 2 | BaseCreature | yes |
+| 1049609 | message | 2 | VirtueGump | yes |
+| 1049624 | message | 2 | Bola | yes |
+| 1049639 | message, other | 2 | PowerScroll | yes |
+| 1049644 | message, name | 2 | RecipeScroll | yes |
+| 1049646 | property, other | 2 | BaseCreature | yes |
+| 1049655 | message | 2 | AnimalTaming | yes |
+| 1049666 | message | 2 | BaseCreature, ConfirmBreakCrystalGump | yes |
+| 1049717 | message | 2 | VendorRentalGumps | yes |
+| 1049718 | message | 2 | VendorRentalGumps | yes |
+| 1049780 | message | 2 | DecorativeShield, HangingSkeleton | yes |
+| 1050010 | message | 2 | BellOfTheDead | yes |
+| 1050017 | message | 2 | BellOfTheDead | yes |
+| 1050038 | message | 2 | Victoria | yes |
+| 1050040 | property, message | 2 | BaseArmor | yes |
+| 1050051 | message | 2 | BaseHouse, Chyloth | yes |
+| 1052008 | message, name | 2 | Sacrifice, VirtueSystem | yes |
+| 1052016 | message | 2 | Sacrifice | yes |
+| 1052072 | message | 2 | SoulStone | yes |
+| 1053034 | message | 2 | PlagueBeast | yes |
+| 1054000 | property, other | 2 | BraceletOfBinding | yes |
+| 1054025 | message | 2 | AnimalTaming | yes |
+| 1054037 | message | 2 | Valor | yes |
+| 1054055 | message | 2 | Objectives | yes |
+| 1054076 | message | 2 | AmbitiousQueenQuest, SolenMatriarchQuest | yes |
+| 1054139 | message | 2 | PowderOfTranslocation | yes |
+| 1055121 | message, other | 2 | GainSkillObjective, Objectives | yes |
+| 1055137 | property, other | 2 | Obsidian | yes |
+| 1055138 | property, other | 2 | Obsidian | yes |
+| 1060014 | message | 2 | BaseDoor, Teleporter | yes |
+| 1060090 | message | 2 | BaseBashing, CrushingBlow | yes |
+| 1060091 | message | 2 | CrushingBlow, DeathWatchBeetle | yes |
+| 1060152 | message | 2 | KronusScroll | yes |
+| 1060163 | message | 2 | BaseSpear, ParalyzingBlow | yes |
+| 1060173 | message | 2 | PaladinSpell | yes |
+| 1060179 | message | 2 | ImmolatingWeapon | yes |
+| 1060181 | message | 2 | SpecialMove, WeaponAbility | yes |
+| 1060193 | message | 2 | TithingGump | yes |
+| 1060203 | message | 2 | CloseWounds, Poison | yes |
+| 1060239 | message | 2 | HousePlacementTool | yes |
+| 1060403 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1060404 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1060405 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1060406 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1060407 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1060408 | property | 2 | AOS, BaseQuiver | yes |
+| 1060409 | property | 2 | AOS, BaseQuiver | yes |
+| 1060410 | property | 2 | BaseArmor, BaseClothing | yes |
+| 1060411 | property | 2 | AOS, BaseQuiver | yes |
+| 1060412 | property | 2 | AOS, BaseQuiver | yes |
+| 1060413 | property | 2 | AOS, BaseQuiver | yes |
+| 1060415 | property | 2 | AOS, BaseQuiver | yes |
+| 1060416 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060417 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060418 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060419 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060420 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060421 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060422 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060423 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060424 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060425 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060426 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060427 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060428 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060429 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060430 | property | 2 | AOS, ElvenGlasses | yes |
+| 1060431 | property | 2 | AOS, BaseQuiver | yes |
+| 1060432 | property | 2 | AOS, BaseQuiver | yes |
+| 1060433 | property | 2 | AOS, BaseQuiver | yes |
+| 1060434 | property | 2 | AOS, BaseQuiver | yes |
+| 1060436 | property | 2 | AOS, BaseQuiver | yes |
+| 1060439 | property | 2 | AOS, BaseQuiver | yes |
+| 1060440 | property | 2 | AOS, BaseQuiver | yes |
+| 1060441 | property | 2 | AOS, BaseQuiver | yes |
+| 1060442 | property | 2 | AOS, BaseQuiver | yes |
+| 1060443 | property | 2 | AOS, BaseQuiver | yes |
+| 1060444 | property | 2 | AOS, BaseQuiver | yes |
+| 1060450 | property | 2 | AOS | yes |
+| 1060451 | property | 2 | AOS, AncientSmithyHammer | yes |
+| 1060482 | property | 2 | AOS, TwilightLantern | yes |
+| 1060483 | property | 2 | AOS, BaseQuiver | yes |
+| 1060484 | property | 2 | AOS, BaseQuiver | yes |
+| 1060486 | property | 2 | AOS, BaseQuiver | yes |
+| 1060675 | message, window | 2 | HouseGumpAOS, PlayerVendorGumps | yes |
+| 1060688 | message | 2 | HouseGumpAOS | yes |
+| 1060689 | message | 2 | HouseGumpAOS | yes |
+| 1060690 | message | 2 | HouseGumpAOS | yes |
+| 1060691 | message | 2 | HouseGumpAOS | yes |
+| 1060694 | message, window | 2 | HouseGumpAOS | yes |
+| 1060712 | message | 2 | BaseHouse | yes |
+| 1060730 | message | 2 | HouseGumpAOS | yes |
+| 1060731 | message | 2 | HouseGumpAOS | yes |
+| 1060732 | message | 2 | HouseGumpAOS | yes |
+| 1060733 | message | 2 | HouseGumpAOS | yes |
+| 1060734 | message | 2 | BaseHouse, HouseGumpAOS | yes |
+| 1060738 | property | 2 | BankCheck | yes |
+| 1060744 | property, other | 2 | CommunicationCrystals | yes |
+| 1060745 | property, other | 2 | CommunicationCrystals | yes |
+| 1060746 | property, other | 2 | CommunicationCrystals | yes |
+| 1060768 | message, property | 2 | EnragedCreatures | yes |
+| 1060804 | property, other | 2 | RecallRune | yes |
+| 1060805 | property, other | 2 | RecallRune | yes |
+| 1060806 | property, other | 2 | RecallRune | yes |
+| 1060808 | message | 2 | MainPlantGump | yes |
+| 1060830 | property | 2 | PlantItem | yes |
+| 1060836 | message, other | 2 | QuestCancelConfirmGump, QuestSystem | yes |
+| 1060848 | message | 2 | Dismount, RidingSwipe | yes |
+| 1061067 | message | 2 | SoulStone | yes |
+| 1061075 | message | 2 | CancelRenewInventoryInsuranceGump, Insurance | yes |
+| 1061079 | message | 2 | Insurance | yes |
+| 1061114 | property | 2 | BaseHouse | yes |
+| 1061122 | message | 2 | HousePlacementTool | yes |
+| 1061145 | message | 2 | MovingCrate | yes |
+| 1061167 | property | 2 | BaseWeapon | yes |
+| 1061169 | property | 2 | BaseSpawner, BaseWeapon | yes |
+| 1061282 | message | 2 | SacredJourney | yes |
+| 1061283 | message | 2 | Dismount, WeaponAbilityPackets | yes |
+| 1061605 | message | 2 | SummonFamiliar | yes |
+| 1061620 | message | 2 | BloodOathSpell | yes |
+| 1061633 | message | 2 | Polymorph | yes |
+| 1061634 | message | 2 | DisguiseKit, TribalPaint | yes |
+| 1061646 | message | 2 | AnimalLore | yes |
+| 1061647 | message | 2 | AnimalLore | yes |
+| 1061648 | message | 2 | AnimalLore | yes |
+| 1061649 | message | 2 | AnimalLore | yes |
+| 1061650 | message | 2 | AnimalLore | yes |
+| 1061687 | message | 2 | Strangle | yes |
+| 1061688 | message | 2 | CorpseSkin | yes |
+| 1061894 | message | 2 | PlantBowl | yes |
+| 1061895 | message | 2 | PlantBowl | yes |
+| 1061908 | message | 2 | GreenThorns | yes |
+| 1062040 | message | 2 | BaseHouse, PlayerBulletinBoards | yes |
+| 1062049 | message | 2 | Moongate | yes |
+| 1062071 | message | 2 | BaseHouse | yes |
+| 1062214 | message | 2 | BOBGump, ItemInsuranceMenuGump | yes |
+| 1062215 | message | 2 | BOBFilterGump, BOBGump | yes |
+| 1062217 | message | 2 | BOBFilterGump, BOBGump | yes |
 | 1062298 | message | 2 | SoulStone |  |
 | 1062299 | message | 2 | SoulStone |  |
 | 1062300 | message | 2 | SoulStone |  |

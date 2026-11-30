@@ -737,3 +737,253 @@
 1011515	Most:
 1011516	Cost:
 1011517	Daily pay:
+1011518	Silver now:
+1011519	Wages now:
+1011520	Treasurer's upkeep:
+1011521	Sheriff's upkeep:
+1011522	Town income:
+1011523	Money in or out per day:
+1011524	ACCOUNTS
+1011538	Town's money in total:
+1011539	CHANGE PRICES
+1011540	BUY SHOPKEEPERS
+1013009	You keep your hair as it is.
+1013031	Nobody is asking to join right now.
+1013033	No wars right now
+1013037	You scum! Guards!
+1013055	No declarations of war right now
+1013060	New guild name (up to 40 letters):
+1013071	New guild charter (up to 50 letters):
+1013072	New guild website or Discord (up to 50 letters):
+1015234	<center>Choose a Shape</center>
+1015327	Male
+1015328	Female
+1018012	No offers of war received.
+1018031	This faction isn't taking new members for now.
+1018032	This house sits where it should.
+1018035	This house is a custom design.
+1018036	Remove a Co-owner
+1018037	Remove a Friend
+1018313	Used in unknown slot:
+1018322	Classic
+1019002	You're too far away to use the gate.
+1019003	You're already there.
+1019068	See goods
+1019069	Customise
+1019070	You've agreed to buy:
+1019071	for:
+1019073	It has no charges left.
+1024199	cut leather
+1024216	pile of hides
+1026583	ore
+1038033	Days left:
+1038284	It looks like poison has been smeared on it.
+1038285	It looks ready to fall apart.
+1038318	Days of vendor wages paid:
+1038322	Gold in my account:
+1040015	Your hands have to be free to use this.
+1040016	You can't use this while riding.
+1040019	The bola has to be in your pack to use it.
+1040023	You've been knocked off your mount!
+1042039	The banner has to go next to a wall.
+1042204	You don't have enough silver.
+1042256	This sigil isn't corrupted.
+1042257	This sigil is being corrupted.
+1042258	This sigil was corrupted recently and is being cleansed.
+1042259	This sigil isn't being corrupted.
+1042266	The head has to go next to a wall.
+1042274	It won't go any higher.
+1042275	It won't go any lower.
+1042402	You can't go incognito while wearing body paint.
+1042495	I've already been hired.
+1042512	You can't transform while wearing body paint.
+1042549	You can't put a boat here.
+1042561	Get off your mount first.
+1042593	That isn't in your backpack.
+1042672	Gold went into your account:
+1042683	Score: ~1_score~ after ~2_shotcount~ shots
+1042736	You've earned ~1_SILVER_AMOUNT~ silver for defeating ~2_PLAYER_NAME~!
+1042763	~1_AMOUNT~ gold went into your account.
+1042809	We're here! Thank you, ~1_PLAYER_NAME~. I won't need you any more. Here's your pay.
+1042886	~1_NUMBERS_OF_SPELLS~ Spells
+1042891	mmm. . .
+1043304	Price: ~1_COST~
+1043306	Price: FREE!
+1043307	Price: Not for sale.
+1043310	I'm here to serve you.
+1043354	Back
+1044151	MAKE NOW
+1044165	You haven't made anything yet.
+1044276	Choose an item to repair.
+1045133	A bulk order
+1045134	A large bulk order
+1045135	Ah! Thanks for the goods! Could you help me out?
+1045136	Item wanted:
+1045137	Items wanted:
+1045139	Do you want to take this order?
+1045150	There's no room in your backpack for the deed.
+1045153	Done so far:
+1045156	The deed has to be in your backpack to use it.
+1046439	That isn't a valid target.
+1048147	Your backpack can't hold anything more.
+1049000	Give Up This Quest?
+1049005	Yes, I really want to give up this quest!
+1049006	No, I'll keep going.
+1049011	I'll do it!
+1049069	<STRONG>Conversation</STRONG>
+1049085	It can't be improved any further.
+1049086	Your powder of fortifying is used up.
+1049145	the remains of a wizard's apprentice
+1049319	the remains of a militia fighter
+1049343	While your quest needs them, quest items can only go in the top level of your backpack.
+1049371	~1_PLAYER1~ is no longer protecting ~2_PLAYER2~.
+1049384	I've recharged it for you.
+1049385	That doesn't need recharging yet.
+1049436	They can't be protected.
+1049456	You don't have enough mana for that.
+1049463	a wondrous scroll of ~1_type~ (+5 highest stats)
+1049476	power
+1049487	I already have my champion's awakening skull!
+1049488	That isn't my champion's awakening skull!
+1049513	Magic surges through you as the scroll strengthens your ~1_type~!
+1049528	You can't calm that!
+1049535	A song of discord would do nothing to that.
+1049594	Loyalty
+1049608	(bonded)
+1049609	Murderers can't call on this virtue.
+1049624	Wait a moment before throwing another bola!
+1049639	a wondrous scroll of ~1_type~ (105 skill)
+1049644	[~1_stuff~]
+1049646	(summoned)
+1049655	That creature can't be tamed.
+1049666	Your pet has bonded with you!
+1049717	YES
+1049718	NO
+1049780	Where do you want to put this decoration?
+1050010	The ferryman is already on his way. No need to ring again.
+1050017	The ferryman was called only moments ago. You decide not to ring again so soon.
+1050038	You've already given me all the daemon bones the spell needs. Keep these for later.
+1050040	exceptional ~1_ITEMNAME~
+1050051	The invitation has been withdrawn.
+1052008	You've taken a new step in Sacrifice!
+1052016	Wait about a day before sacrificing again.
+1052072	Continue
+1053034	* The plague beast tears another beast from its own flesh! *
+1054000	a bracelet of binding: ~1_val~ ~2_val~
+1054025	Subdue this creature before you try to tame it!
+1054037	This land's champion has heard your challenge! Beware its fury!
+1054055	Solen nests studied:
+1054076	You've been given some gold.
+1054139	The ~1_translocationItem~ glows green and drinks the powder's magic.
+1055121	Complete
+1055137	a piece of an obsidian statue
+1055138	a partly rebuilt obsidian statue
+1060014	Only the dead may pass.
+1060090	You land a crushing blow!
+1060091	The crushing blow hurts you badly!
+1060152	Use this scroll at the Well of Tears in the necromancers' city.
+1060163	You land a paralysing blow!
+1060173	You need at least ~1_TITHE_REQUIREMENT~ tithing points to use this ability,
+1060179	You need a weapon in hand to use this ability!
+1060181	That attack needs ~1_MANA_REQUIREMENT~ mana.
+1060193	You decide to give no gold to the shrine.
+1060203	~1_HEALED_AMOUNT~ hit points of your wounds have been healed.
+1060239	<CENTER>HOUSE PLACEMENT</CENTER>
+1060403	physical damage ~1_val~%
+1060404	cold damage ~1_val~%
+1060405	fire damage ~1_val~%
+1060406	poison damage ~1_val~%
+1060407	energy damage ~1_val~%
+1060408	defence chance increase ~1_val~%
+1060409	dexterity bonus ~1_val~
+1060410	durability ~1_val~%
+1060411	stronger potions ~1_val~%
+1060412	faster cast recovery ~1_val~
+1060413	faster casting ~1_val~
+1060415	hit chance increase ~1_val~%
+1060416	hit cold area ~1_val~%
+1060417	hit dispel ~1_val~%
+1060418	hit energy area ~1_val~%
+1060419	hit fire area ~1_val~%
+1060420	hit fireball ~1_val~%
+1060421	hit harm ~1_val~%
+1060422	hit life drain ~1_val~%
+1060423	hit lightning ~1_val~%
+1060424	hit lower attack ~1_val~%
+1060425	hit lower defence ~1_val~%
+1060426	hit magic arrow ~1_val~%
+1060427	hit mana drain ~1_val~%
+1060428	hit physical area ~1_val~%
+1060429	hit poison area ~1_val~%
+1060430	hit stamina drain ~1_val~%
+1060431	hit point increase ~1_val~
+1060432	intelligence bonus ~1_val~
+1060433	lower mana cost ~1_val~%
+1060434	lower reagent cost ~1_val~%
+1060436	luck ~1_val~
+1060439	mana increase ~1_val~
+1060440	mana regeneration ~1_val~
+1060441	night sight
+1060442	reflect physical damage ~1_val~%
+1060443	stamina regeneration ~1_val~
+1060444	hit point regeneration ~1_val~
+1060450	self repair ~1_val~
+1060451	~1_skillname~ +~2_val~
+1060482	spell channelling
+1060483	spell damage increase ~1_val~%
+1060484	stamina increase ~1_val~
+1060486	swing speed increase ~1_val~%
+1060675	CLOSE
+1060688	Used by secure containers
+1060689	Storage free
+1060690	Most lockdowns
+1060691	Lockdowns free
+1060694	Make Public
+1060712	That isn't a player.
+1060730	<CENTER>CO-OWNERS</CENTER>
+1060731	<CENTER>FRIENDS</CENTER>
+1060732	<CENTER>ACCESS</CENTER>
+1060733	<CENTER>BANNED</CENTER>
+1060734	You can no longer enter this house.
+1060738	value: ~1_val~
+1060744	receiver
+1060745	broadcast
+1060746	links: ~1_val~
+1060768	enraged
+1060804	~1_val~ (Malas)
+1060805	~1_val~ (Felucca)
+1060806	~1_val~ (Trammel)
+1060808	Choose what to water the ~1_val~ with.
+1060830	a ~1_val~ of ~2_val~ dirt
+1060836	This quest teaches you skills and gives you information and gear that help you get ahead faster.<BR><BR>Are you sure you want to give it up now?
+1060848	This attack only works on targets that are riding or flying.
+1061067	<CENTER>Soulstone</CENTER><BR>This soulstone can take skill points from your character and keep them safe in the stone, to take back later. To use it, set the lock for that skill to point down: open the skill list with the "Skills" button on your paperdoll and check its lock.<BR><BR>When you use the stone, every point in that skill leaves your character and goes into the stone. You can take them back later. IMPORTANT: taking points back from a soulstone REPLACES whatever you have in that skill at the time!<BR><BR>This soulstone belongs to your account: any character on the same account can take back the points stored in it.
+1061075	Insured items will no longer be reinsured automatically when you die.
+1061079	You can't afford the insurance.
+1061114	Location: ~1_val~
+1061122	You can't build a castle or keep here.
+1061145	You can't put things into a house moving crate.
+1061167	weapon speed ~1_val~
+1061169	range ~1_val~
+1061282	You can't use Sacred Journey to run from a fight.
+1061283	You can't do that attack while riding or flying!
+1061605	You already have a familiar.
+1061620	Your Blood Oath is broken.
+1061633	You can't transform while in that form.
+1061634	You can't disguise yourself while in that form.
+1061646	Physical
+1061647	Fire
+1061648	Cold
+1061649	Poison
+1061650	Energy
+1061687	You can breathe easily again.
+1061688	Your skin goes back to normal.
+1061894	There's no room in your backpack for a bowl of dirt!
+1061895	You fill the bowl with fresh dirt.
+1061908	* Wait a while before planting another thorn. *
+1062040	You can't ban that.
+1062049	Step into the moongate? Continue to go through, Cancel to stay here.
+1062071	Finish your other trades before trading a house.
+1062214	Item
+1062215	Quality
+1062217	Amount
