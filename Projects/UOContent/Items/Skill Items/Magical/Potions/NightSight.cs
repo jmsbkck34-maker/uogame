@@ -30,6 +30,7 @@ public partial class NightSightPotion : BasePotion
     {
         new LightCycle.NightSightTimer(from).Start();
         from.LightLevel = LightCycle.DungeonLevel / 2;
+        (from as Mobiles.PlayerMobile)?.AddBuff(new Server.Engines.BuffIcons.BuffInfo(Server.Engines.BuffIcons.BuffIcon.NightSight, 1075643)); // shard: buffs panel
 
         from.FixedParticles(0x376A, 9, 32, 5007, EffectLayer.Waist);
         from.PlaySound(0x1E3);

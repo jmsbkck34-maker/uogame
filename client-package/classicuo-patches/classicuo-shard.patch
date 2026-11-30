@@ -1436,10 +1436,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..becc57a41
+index 000000000..5c5b448b3
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,608 @@
+@@ -0,0 +1,609 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -1881,7 +1881,8 @@ index 000000000..becc57a41
 +                    y = _world.Y + 20;
 +                    break;
 +                case WorldMapGump:
-+                    // Bottom right of the world view (placed once; it keeps its own size).
++                    // Bottom right of the world view (placed once; it keeps its own size), above the panels.
++                    g.LayerOrder = UILayer.Over;
 +                    x = _world.Right - g.Width - 12;
 +                    y = _world.Bottom - g.Height - 12;
 +                    break;

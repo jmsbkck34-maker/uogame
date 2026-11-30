@@ -27,6 +27,7 @@ public static class CompanionMovement
     private static readonly Dictionary<BaseCreature, FleeState> _fleeing = new();
     private static readonly Dictionary<BaseCreature, long> _cooldown = new();
     private static readonly Dictionary<BaseCreature, long> _nextKite = new();
+    private static readonly Dictionary<BaseCreature, long> _nextAggro = new();
 
     private static readonly (int X, int Y)[] Offsets =
         { (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1) };
@@ -61,10 +62,18 @@ public static class CompanionMovement
             _fleeing.Remove(c);
             _nextKite.Remove(c);
             _cooldown.Remove(c);
+            _nextAggro.Remove(c);
             return false;
         }
 
         var now = Core.TickCount;
+
+        // Cats and dogs never hold aggro: whatever targets them turns on their owner instead.
+        if (Companions.IsCompanion(c) && now >= _nextAggro.GetValueOrDefault(c))
+        {
+            _nextAggro[c] = now + 400;
+            PassAggro(c, owner);
+        }
 
         if (_fleeing.TryGetValue(c, out var st))
         {
@@ -135,6 +144,35 @@ public static class CompanionMovement
         }
 
         return false;
+    }
+
+    /// <summary>Monsters fighting the pet (because it attacked first, or they picked it) go for the owner.</summary>
+    private static void PassAggro(BaseCreature pet, Mobile owner)
+    {
+        if (!owner.Alive || owner.Deleted || owner.Hidden || owner.Map != pet.Map || owner.Blessed)
+        {
+            return;
+        }
+
+        void Redirect(Mobile m)
+        {
+            if (m is BaseCreature { Controlled: false, Summoned: false, Deleted: false, Alive: true } bc && bc.Combatant == pet &&
+                bc.Map == owner.Map && bc.InRange(owner, 18) && bc.CanBeHarmful(owner, false))
+            {
+                bc.Combatant = owner;
+                bc.Warmode = true;
+            }
+        }
+
+        foreach (var info in pet.Aggressors)
+        {
+            Redirect(info.Attacker);
+        }
+
+        foreach (var info in pet.Aggressed)
+        {
+            Redirect(info.Defender);
+        }
     }
 
     private static bool ShouldStartFlee(BaseCreature c, long now)

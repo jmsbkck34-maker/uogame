@@ -45,7 +45,7 @@ public class BuffInfo
 
     public static void Configure()
     {
-        Enabled = ServerConfiguration.GetOrUpdateSetting("buffIcons.enable", Core.ML);
+        Enabled = ServerConfiguration.GetOrUpdateSetting("buffIcons.enable", true); // shard: on (the frame has a buffs panel)
     }
 
     public void StartTimer(PlayerMobile m)
