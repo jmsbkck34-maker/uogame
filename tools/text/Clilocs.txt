@@ -1237,3 +1237,253 @@
 500963	You didn't stay close enough to heal them!
 500966	You can't bring them back to life.
 500967	You heal what little harm they had.
+500972	You're already fishing.
+500974	Which water do you want to fish in?
+500979	You can't see that spot.
+501000	Choose what you want to examine.
+501002	This corpse hasn't been defiled.
+501004	This one is a thief!
+501015	There's no room in your backpack for the fruit.
+501016	You pick some fruit and put it in your backpack.
+501017	There's no fruit left on this tree.
+501022	Lock the furniture down before painting it.
+501023	Only the owner can use this.
+501024	You open a magic gate to somewhere else.
+501029	Choose the marked item.
+501039	You can't bring yourself back to life.
+501041	They aren't dead.
+501043	They aren't close enough.
+501050	This guild is for cunning thieves, not clumsy cutthroats.
+501051	You need to be at least a journeyman pickpocket to join us.
+501052	You don't belong to my guild!
+501053	You've only just joined! Wait at least seven days before leaving.
+501054	I accept your resignation.
+501129	guarded
+501133	Use the teleporting item in your backpack to move this guildstone.
+501145	Guildstone placement cancelled.
+501153	That abbreviation is taken.
+501158	You aren't in this guild! To join, ask a member to invite you.
+501161	You can only recruit players into the guild.
+501162	Only the living can be recruited.
+501163	They're already in the guild!
+501164	They're already a candidate.
+501166	You can only recruit people who aren't in a guild.
+501178	That title is too long.
+501179	That title isn't allowed.
+501183	You're already at war with that guild.
+501184	You can't declare war on yourself!
+501197	This teleporting item can't tell which guildstone to move.
+501201	There wasn't enough left to do anything.
+501204	You're sober now!
+501206	A horrible taste fills your mouth.
+501228	I can't do any more for you right now.
+501229	You look like you need some healing, child.
+501237	You can't seem to hide right now.
+501238	You're busy with something else and can't hide.
+501240	You've hidden yourself well.
+501241	You fail to hide.
+501263	That mount doesn't look broken in! You'd have to tame it to ride it.
+501264	This isn't your mount; it won't let you ride.
+501280	It's locked, but it can be used from inside.
+501282	You quickly unlock the door, open it and lock it again.
+501293	Welcome back, friend!
+501297	The ban is lifted.
+501298	Friend removed.
+501299	Co-owner removed.
+501300	You're no longer a co-owner of this house.
+501303	Only the owner can change the locks.
+501310	Only the owner of the house can do that.
+501311	This option is switched off while we check it for balance.
+501316	Only the owner can add friends.
+501318	Only the owner can remove friends.
+501319	Only the owner can remove friends.
+501327	Only the owner can add co-owners.
+501329	Only the owner can remove co-owners.
+501330	Only the owner can remove co-owners.
+501337	You're now a friend of this house.
+501338	You've handed the house over.
+501339	This house is yours now. Its co-owner, friends, ban and access lists have been cleared. Check the security on its doors and teleporters.
+501340	You've been banned from this house.
+501341	You've been thrown out of this house. Keep coming back and you may be banned.
+501343	You're now a co-owner of this house.
+501346	Uh oh... you'll need a bigger boot.
+501360	They already own this house!
+501361	They're a friend of the house. Remove them first.
+501364	They already own a house.
+501368	Your co-owner list is full!
+501370	They already own this house!
+501374	They're banned! Lift the ban first.
+501375	Your friends list is full!
+501376	They're already on your friends list!
+501384	Only a player can own a house!
+501423	Can't turn, captain.
+501443	Er, the ship isn't moving, captain.
+501444	Anchor's down, captain.
+501445	The anchor's already down, captain.
+501446	Anchor's up, captain.
+501447	The anchor isn't down, captain.
+501487	You're standing too close. Back off.
+501505	Sorry, there's nothing I can teach you.
+501508	I can't teach you: you know more than I do!
+501509	I can't teach you: you already know all I could teach!
+501510	Make sure this skill is set to go up. If you're near your total skill limit (700 points), you may need to lower another skill first.
+501516	Excuse me?
+501539	Let me show you a little of how it's done.
+501540	Your skill goes up.
+501548	Thank you.
+501562	The Thieves' Guild has suspended you.
+501587	Who do you want to stir up?
+501590	They're too loyal to their master to be stirred up.
+501591	Don't think I can't see what you're doing!
+501593	You can't tell someone to attack themselves!
+501599	Your music doesn't stir up enough anger.
+501602	Your music works: a fight breaks out.
+501605	You're already in disguise.
+501614	You can't write in that book.
+501616	You can't copy a book onto itself.
+501617	You don't manage to copy the book.
+501618	You copy the book.
+501647	That's secure.
+501656	(no longer secure)
+501657	(no longer locked down)
+501669	Public houses are never locked.
+501672	You switch the trap off for now. Lock it again to switch it back on.
+501673	You switch the trap back on.
+501680	What do you want to unlock?
+501685	You open the key ring.
+501689	Only keys that have been cut can go on a key ring.
+501691	You put the key on the key ring.
+501693	They aren't worth any kill points.
+501695	There's nowhere nearby to put your campfire.
+501696	You can't get the campfire lit.
+501698	You can't disguise yourself while incognito.
+501702	Only members of the Thieves' Guild know how to use this.
+501703	You're suspended from the Thieves' Guild. They wouldn't approve.
+501704	You can't disguise yourself while incognito.
+501705	You can't disguise yourself while transformed.
+501706	Disguises wear off after 2 hours.
+501707	Looking good.
+501717	This isn't secure...
+501727	You can't lock that down!
+501736	Lock the container down first!
+501737	Things in a secure container don't need locking down.
+501761	You can't cast this on something locked down.
+501763	The chest is locked!
+501774	You swallow the fish whole!
+501800	You can't mark anything there.
+501808	You mark it.
+501809	Marking cancelled.
+501822	You can't practise ranged weapons on this.
+501830	Practising on a dummy won't improve your stealing any further.
+501831	You bump the dummy and set it swinging.
+501834	You search the dummy without setting it swinging.
+501838	I don't know what you mean.
+501839	That one costs 700 gold.
+501845	You're busy with something else and can't focus.
+501846	You're at peace.
+501849	The mind is willing, but the body is weak.
+501850	You can't concentrate.
+501851	You sink into a meditative trance.
+501862	You can't mine there.
+501863	You can't mine that.
+501891	You take the message out of the bottle.
+501926	This isn't your ticket! Shame on you! Use YOUR ticket.
+501927	Choose another ticket marked NEW PLAYER to win a prize.
+501928	You can't choose the same ticket!
+501929	Choose a ticket.
+501930	That isn't a valid ticket.
+501931	Find another ticket marked NEW PLAYER.
+501943	You can't see that. Try again.
+501947	Choose a lantern to refuel.
+501971	Choose a forge to smelt the ore on, or another pile of ore to add it to.
+501972	Choose another pile of ore to add this to.
+501978	That's too heavy to combine in a container.
+501979	You can't combine ores of different metals.
+501986	You've no idea how to smelt this strange ore!
+501988	You smelt the ore and put the metal in your backpack.
+501990	You burn off the impurities, but lose some of the metal.
+502020	Choose the player to make a co-owner.
+502038	Choose who to hand ownership to.
+502051	New players can't hand pets to older players.
+502052	Older players can't hand pets to new players.
+502060	Your pet looks happier.
+502068	What do you want to pick?
+502069	That doesn't seem to be locked.
+502072	You can't see how to work that lock.
+502073	This lock can't be picked the usual way...
+502074	You broke the lockpick.
+502075	You can't pick the lock.
+502076	The lock quickly gives way.
+502077	You aren't nimble enough to wear this.
+502079	The instrument has played its last tune.
+502086	You've decided to keep your new player status.
+502089	New players can't join the Thieves' Guild.
+502090	Choose the player you want to honour.
+502097	Lock what down?
+502100	Choose the item to release.
+502103	Choose the item to secure.
+502106	Choose the item to unsecure.
+502112	You already have a strongbox!
+502113	A strongbox can't go near a door or steps.
+502117	You already have a rubbish barrel!
+502120	A rubbish barrel can't go near a door or steps.
+502121	You have a new rubbish barrel. Three minutes after you put something in, it's emptied for good. Be careful!
+502122	Don't worry, you haven't killed any innocents.
+502123	You're known across the land as a murderer and bandit.
+502124	Don't worry, you haven't killed an innocent in some time...
+502125	You've killed innocents, but it won't come back to haunt you when you return to life.
+502126	If you return to the living, the innocents you killed will make you pay for it.
+502131	Guild message: your guild has been disbanded!
+502134	You're now known as a murderer!
+502136	The poison seems to have worn off.
+502137	Choose the poison to use.
+502138	That's too far away to use.
+502139	That isn't a poison potion.
+502142	What do you want to put the poison on?
+502148	You make a bad mistake putting on the poison.
+502172	You need a free hand to drink a potion.
+502218	You can't use that.
+502228	There's nothing in the keg to taste!
+502229	You already know what's in this keg.
+502233	The keg won't hold any more!
+502236	Mixing different kinds of potion seems like a bad idea.
+502242	You pour some from the keg into an empty bottle...
+502243	...and put it in your backpack.
+502244	...but there's no room for the bottle in your backpack.
+502245	The keg is empty now.
+502275	The guards can now be called on you!
+502354	That isn't marked.
+502366	You don't know enough about locks. Get better at lockpicking.
+502367	You don't notice enough. Get better at Detecting Hidden.
+502377	You make the trap harmless.
+502385	Your pack can't hold this.
+502401	This runebook is full.
+502402	You can't get to that.
+502406	This book needs time to recharge.
+502409	This rune isn't marked.
+502410	This book already has as many charges as it can hold.
+502414	Name the runebook:
+502415	Request cancelled.
+502416	You can't do that while the book is locked down.
+502417	New default location set.
+502421	You've removed the rune.
+502431	What do you want to weigh?
+502432	That's too heavy for these scales!
+502434	What should I use these scissors on?
+502444	You reach the netherworld.
+502445	Your link to the netherworld fades.
+502464	Choose the animal to herd.
+502468	That animal can't be herded.
+502469	That can't be tamed.
+502475	Click where you want the animal to go.
+502479	The animal walks where you told it to.
+502483	The ship's key is at my feet.
+502484	The ship's key is in my bank box.
+502485	The ship's key is in my backpack.
+502490	You need to be aboard to open the hold.
+502491	I can't open the hold while we're moving.
+502507	Legend says these pillars are dead! Nobody knows how to wake them!
+502508	I won't take that one through here, mate!
+502515	Course complete, captain.
+502531	Yes, captain.
+502575	That's no map, it's a blank sheet of paper!

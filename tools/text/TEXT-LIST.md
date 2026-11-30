@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**1235 of 9770 lines in our own words.**
+**1485 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 750 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 1000 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -1251,256 +1251,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 500963 | message | 1 | Bandage | yes |
 | 500966 | message | 1 | Bandage | yes |
 | 500967 | message | 1 | Bandage | yes |
-| 500972 | message | 1 | Fishing |  |
-| 500974 | message | 1 | Fishing |  |
-| 500979 | message | 1 | SpecialFishingNet |  |
-| 501000 | message | 1 | ForensicEval |  |
-| 501002 | message | 1 | ForensicEval |  |
-| 501004 | message | 1 | ForensicEval |  |
-| 501015 | message | 1 | FruitTrees |  |
-| 501016 | message | 1 | FruitTrees |  |
-| 501017 | message | 1 | FruitTrees |  |
-| 501022 | message | 1 | DyeTub |  |
-| 501023 | message | 1 | DyeTub |  |
-| 501024 | message | 1 | GateTravel |  |
-| 501029 | message | 1 | RecallSpellTarget |  |
-| 501039 | message | 1 | Resurrection |  |
-| 501041 | message | 1 | Resurrection |  |
-| 501043 | message | 1 | Resurrection |  |
-| 501050 | message | 1 | ThiefGuildmaster |  |
-| 501051 | message | 1 | ThiefGuildmaster |  |
-| 501052 | message | 1 | BaseGuildmaster |  |
-| 501053 | message | 1 | BaseGuildmaster |  |
-| 501054 | message | 1 | BaseGuildmaster |  |
-| 501129 | property | 1 | PlayerMobile |  |
-| 501133 | message | 1 | GuildmasterGump |  |
-| 501145 | message | 1 | GuildDeed |  |
-| 501153 | message | 1 | CreateGuildGump |  |
-| 501158 | message | 1 | Guildstone |  |
-| 501161 | message | 1 | RecruitTarget |  |
-| 501162 | message | 1 | RecruitTarget |  |
-| 501163 | message | 1 | RecruitTarget |  |
-| 501164 | message | 1 | RecruitTarget |  |
-| 501166 | message | 1 | RecruitTarget |  |
-| 501178 | message | 1 | GuildMemberInfoGump |  |
-| 501179 | message | 1 | GuildMemberInfoGump |  |
-| 501183 | message | 1 | GuildDeclareWarGump |  |
-| 501184 | message | 1 | GuildDeclareWarGump |  |
-| 501197 | message | 1 | GuildTeleporter |  |
-| 501201 | message | 1 | HangoverCure |  |
-| 501204 | message | 1 | HangoverCure |  |
-| 501206 | message | 1 | HangoverCure |  |
-| 501228 | message | 1 | BaseHealer |  |
-| 501229 | message | 1 | BaseHealer |  |
-| 501237 | message | 1 | Hiding |  |
-| 501238 | message | 1 | Hiding |  |
-| 501240 | message | 1 | Hiding |  |
-| 501241 | message | 1 | Hiding |  |
-| 501263 | message | 1 | BaseMount |  |
-| 501264 | message | 1 | BaseMount |  |
-| 501280 | message | 1 | BaseDoor |  |
-| 501282 | message | 1 | BaseDoor |  |
-| 501293 | message | 1 | HouseSign |  |
-| 501297 | message | 1 | BaseHouse |  |
-| 501298 | message | 1 | BaseHouse |  |
-| 501299 | message | 1 | BaseHouse |  |
-| 501300 | message | 1 | BaseHouse |  |
-| 501303 | message | 1 | HouseGump |  |
-| 501310 | message | 1 | HouseGump |  |
-| 501311 | message | 1 | HeritageTokenGump |  |
-| 501316 | message | 1 | HouseGump |  |
-| 501318 | message | 1 | HouseGump |  |
-| 501319 | message | 1 | HouseGump |  |
-| 501327 | message | 1 | HouseGump |  |
-| 501329 | message | 1 | HouseGump |  |
-| 501330 | message | 1 | HouseGump |  |
-| 501337 | message | 1 | BaseHouse |  |
-| 501338 | message | 1 | BaseHouse |  |
-| 501339 | message | 1 | BaseHouse |  |
-| 501340 | message | 1 | BaseHouse |  |
-| 501341 | message | 1 | BaseHouse |  |
-| 501343 | message | 1 | BaseHouse |  |
-| 501346 | message | 1 | BaseHouse |  |
-| 501360 | message | 1 | BaseHouse |  |
-| 501361 | message | 1 | BaseHouse |  |
-| 501364 | message | 1 | BaseHouse |  |
-| 501368 | message | 1 | BaseHouse |  |
-| 501370 | message | 1 | BaseHouse |  |
-| 501374 | message | 1 | BaseHouse |  |
-| 501375 | message | 1 | BaseHouse |  |
-| 501376 | message | 1 | BaseHouse |  |
-| 501384 | message | 1 | BaseHouse |  |
-| 501423 | message | 1 | BaseBoat |  |
-| 501443 | message | 1 | BaseBoat |  |
-| 501444 | message | 1 | BaseBoat |  |
-| 501445 | message | 1 | BaseBoat |  |
-| 501446 | message | 1 | BaseBoat |  |
-| 501447 | message | 1 | BaseBoat |  |
-| 501487 | message | 1 | OnSpeech |  |
-| 501505 | message | 1 | OnSpeech |  |
-| 501508 | message | 1 | BaseCreature |  |
-| 501509 | message | 1 | BaseCreature |  |
-| 501510 | message | 1 | BaseCreature |  |
-| 501516 | message | 1 | OnSpeech |  |
-| 501539 | message | 1 | BaseCreature |  |
-| 501540 | message | 1 | BaseCreature |  |
-| 501548 | message | 1 | BaseCreature |  |
-| 501562 | message | 1 | PlayerMurderSystem |  |
-| 501587 | message | 1 | Provocation |  |
-| 501590 | message | 1 | Provocation |  |
-| 501591 | message | 1 | Provocation |  |
-| 501593 | message | 1 | Provocation |  |
-| 501599 | message | 1 | Provocation |  |
-| 501602 | message | 1 | Provocation |  |
-| 501605 | message | 1 | TribalPaint |  |
-| 501614 | message | 1 | Inscribe |  |
-| 501616 | message | 1 | Inscribe |  |
-| 501617 | message | 1 | Inscribe |  |
-| 501618 | message | 1 | Inscribe |  |
-| 501647 | message | 1 | HouseRegion |  |
-| 501656 | message | 1 | BaseHouse |  |
-| 501657 | message | 1 | BaseHouse |  |
-| 501669 | message | 1 | HouseGump |  |
-| 501672 | message | 1 | Key |  |
-| 501673 | message | 1 | Key |  |
-| 501680 | message | 1 | KeyRing |  |
-| 501685 | message | 1 | KeyRing |  |
-| 501689 | message | 1 | KeyRing |  |
-| 501691 | message | 1 | KeyRing |  |
-| 501693 | message | 1 | Faction |  |
-| 501695 | message | 1 | Kindling |  |
-| 501696 | message | 1 | Kindling |  |
-| 501698 | message | 1 | TribalPaint |  |
-| 501702 | message | 1 | DisguiseKit |  |
-| 501703 | message | 1 | DisguiseKit |  |
-| 501704 | message | 1 | DisguiseKit |  |
-| 501705 | message | 1 | DisguiseKit |  |
-| 501706 | message | 1 | DisguiseKit |  |
-| 501707 | message | 1 | DisguiseKit |  |
-| 501717 | message | 1 | BaseHouse |  |
-| 501727 | message | 1 | BaseHouse |  |
-| 501736 | message | 1 | BaseHouse |  |
-| 501737 | message | 1 | BaseHouse |  |
-| 501761 | message | 1 | MagicLock |  |
-| 501763 | message | 1 | MagicLock |  |
-| 501774 | message | 1 | MagicFish |  |
-| 501800 | message | 1 | HouseRaffleRegion |  |
-| 501808 | message | 1 | QueryMakersMarkGump |  |
-| 501809 | message | 1 | QueryMakersMarkGump |  |
-| 501822 | message | 1 | TrainingDummies |  |
-| 501830 | message | 1 | PickpocketDips |  |
-| 501831 | message | 1 | PickpocketDips |  |
-| 501834 | message | 1 | PickpocketDips |  |
-| 501838 | message | 1 | ThiefGuildmaster |  |
-| 501839 | message | 1 | ThiefGuildmaster |  |
-| 501845 | message | 1 | Meditation |  |
-| 501846 | message | 1 | Meditation |  |
-| 501849 | message | 1 | Meditation |  |
-| 501850 | message | 1 | Meditation |  |
-| 501851 | message | 1 | Meditation |  |
-| 501862 | message | 1 | Mining |  |
-| 501863 | message | 1 | Mining |  |
-| 501891 | message | 1 | MessageInABottle |  |
-| 501926 | message | 1 | NewPlayerTicket |  |
-| 501927 | message | 1 | NewPlayerTicket |  |
-| 501928 | message | 1 | NewPlayerTicket |  |
-| 501929 | message | 1 | NewPlayerTicket |  |
-| 501930 | message | 1 | NewPlayerTicket |  |
-| 501931 | message | 1 | NewPlayerTicket |  |
-| 501943 | message | 1 | SpellTarget |  |
-| 501947 | message | 1 | OilFlask |  |
-| 501971 | message | 1 | Ore |  |
-| 501972 | message | 1 | Ore |  |
-| 501978 | message | 1 | Ore |  |
-| 501979 | message | 1 | Ore |  |
-| 501986 | message | 1 | Ore |  |
-| 501988 | message | 1 | Ore |  |
-| 501990 | message | 1 | Ore |  |
-| 502020 | message | 1 | BaseAI |  |
-| 502038 | message | 1 | BaseAI |  |
-| 502051 | message | 1 | TransferItem |  |
-| 502052 | message | 1 | TransferItem |  |
-| 502060 | message | 1 | BaseCreature |  |
-| 502068 | message | 1 | LockPick |  |
-| 502069 | message | 1 | LockPick |  |
-| 502072 | message | 1 | LockPick |  |
-| 502073 | message | 1 | LockPick |  |
-| 502074 | message | 1 | LockPick |  |
-| 502075 | message | 1 | LockPick |  |
-| 502076 | message | 1 | LockPick |  |
-| 502077 | message | 1 | BaseArmor |  |
-| 502079 | message | 1 | BaseInstrument |  |
-| 502086 | message | 1 | YoungGumps |  |
-| 502089 | message | 1 | ThiefGuildmaster |  |
-| 502090 | message | 1 | Faction |  |
-| 502097 | message | 1 | HouseRegion |  |
-| 502100 | message | 1 | HouseRegion |  |
-| 502103 | message | 1 | HouseRegion |  |
-| 502106 | message | 1 | HouseRegion |  |
-| 502112 | message | 1 | BaseHouse |  |
-| 502113 | message | 1 | BaseHouse |  |
-| 502117 | message | 1 | BaseHouse |  |
-| 502120 | message | 1 | BaseHouse |  |
-| 502121 | message | 1 | BaseHouse |  |
-| 502122 | message | 1 | PlayerMurderSystem |  |
-| 502123 | message | 1 | PlayerMurderSystem |  |
-| 502124 | message | 1 | PlayerMurderSystem |  |
-| 502125 | message | 1 | PlayerMurderSystem |  |
-| 502126 | message | 1 | PlayerMurderSystem |  |
-| 502131 | message | 1 | Guild |  |
-| 502134 | message | 1 | PlayerMurderSystem |  |
-| 502136 | message | 1 | Poison |  |
-| 502137 | message | 1 | Poisoning |  |
-| 502138 | message | 1 | BasePotion |  |
-| 502139 | message | 1 | Poisoning |  |
-| 502142 | message | 1 | Poisoning |  |
-| 502148 | message | 1 | Poisoning |  |
-| 502172 | message | 1 | BasePotion |  |
-| 502218 | message | 1 | OilFlask |  |
-| 502228 | message | 1 | TasteID |  |
-| 502229 | message | 1 | TasteID |  |
-| 502233 | message | 1 | PotionKeg |  |
-| 502236 | message | 1 | PotionKeg |  |
-| 502242 | message | 1 | PotionKeg |  |
-| 502243 | message | 1 | PotionKeg |  |
-| 502244 | message | 1 | PotionKeg |  |
-| 502245 | message | 1 | PotionKeg |  |
-| 502275 | message | 1 | GuardedRegion |  |
-| 502354 | message | 1 | RecallSpellTarget |  |
-| 502366 | message | 1 | RemoveTrap |  |
-| 502367 | message | 1 | RemoveTrap |  |
-| 502377 | message | 1 | RemoveTrap |  |
-| 502385 | message | 1 | PrismaticCrystal |  |
-| 502401 | message | 1 | Runebook |  |
-| 502402 | message | 1 | Runebook |  |
-| 502406 | message | 1 | Runebook |  |
-| 502409 | message | 1 | Runebook |  |
-| 502410 | message | 1 | Runebook |  |
-| 502414 | message | 1 | RunebookGump |  |
-| 502415 | message | 1 | RunebookGump |  |
-| 502416 | message | 1 | RunebookGump |  |
-| 502417 | message | 1 | RunebookGump |  |
-| 502421 | message | 1 | Runebook |  |
-| 502431 | message | 1 | Scales |  |
-| 502432 | message | 1 | Scales |  |
-| 502434 | message | 1 | Scissors |  |
-| 502444 | message | 1 | SpiritSpeak |  |
-| 502445 | message | 1 | SpiritSpeak |  |
-| 502464 | message | 1 | ShepherdsCrook |  |
-| 502468 | message | 1 | ShepherdsCrook |  |
-| 502469 | message | 1 | AnimalTaming |  |
-| 502475 | message | 1 | ShepherdsCrook |  |
-| 502479 | message | 1 | ShepherdsCrook |  |
-| 502483 | message | 1 | BaseBoat |  |
-| 502484 | message | 1 | BaseBoat |  |
-| 502485 | message | 1 | BaseBoat |  |
-| 502490 | message | 1 | Hold |  |
-| 502491 | message | 1 | Hold |  |
-| 502507 | message | 1 | SerpentPillar |  |
-| 502508 | message | 1 | SerpentPillar |  |
-| 502515 | message | 1 | BaseBoat |  |
-| 502531 | message | 1 | BaseBoat |  |
-| 502575 | message | 1 | BaseBoat |  |
+| 500972 | message | 1 | Fishing | yes |
+| 500974 | message | 1 | Fishing | yes |
+| 500979 | message | 1 | SpecialFishingNet | yes |
+| 501000 | message | 1 | ForensicEval | yes |
+| 501002 | message | 1 | ForensicEval | yes |
+| 501004 | message | 1 | ForensicEval | yes |
+| 501015 | message | 1 | FruitTrees | yes |
+| 501016 | message | 1 | FruitTrees | yes |
+| 501017 | message | 1 | FruitTrees | yes |
+| 501022 | message | 1 | DyeTub | yes |
+| 501023 | message | 1 | DyeTub | yes |
+| 501024 | message | 1 | GateTravel | yes |
+| 501029 | message | 1 | RecallSpellTarget | yes |
+| 501039 | message | 1 | Resurrection | yes |
+| 501041 | message | 1 | Resurrection | yes |
+| 501043 | message | 1 | Resurrection | yes |
+| 501050 | message | 1 | ThiefGuildmaster | yes |
+| 501051 | message | 1 | ThiefGuildmaster | yes |
+| 501052 | message | 1 | BaseGuildmaster | yes |
+| 501053 | message | 1 | BaseGuildmaster | yes |
+| 501054 | message | 1 | BaseGuildmaster | yes |
+| 501129 | property | 1 | PlayerMobile | yes |
+| 501133 | message | 1 | GuildmasterGump | yes |
+| 501145 | message | 1 | GuildDeed | yes |
+| 501153 | message | 1 | CreateGuildGump | yes |
+| 501158 | message | 1 | Guildstone | yes |
+| 501161 | message | 1 | RecruitTarget | yes |
+| 501162 | message | 1 | RecruitTarget | yes |
+| 501163 | message | 1 | RecruitTarget | yes |
+| 501164 | message | 1 | RecruitTarget | yes |
+| 501166 | message | 1 | RecruitTarget | yes |
+| 501178 | message | 1 | GuildMemberInfoGump | yes |
+| 501179 | message | 1 | GuildMemberInfoGump | yes |
+| 501183 | message | 1 | GuildDeclareWarGump | yes |
+| 501184 | message | 1 | GuildDeclareWarGump | yes |
+| 501197 | message | 1 | GuildTeleporter | yes |
+| 501201 | message | 1 | HangoverCure | yes |
+| 501204 | message | 1 | HangoverCure | yes |
+| 501206 | message | 1 | HangoverCure | yes |
+| 501228 | message | 1 | BaseHealer | yes |
+| 501229 | message | 1 | BaseHealer | yes |
+| 501237 | message | 1 | Hiding | yes |
+| 501238 | message | 1 | Hiding | yes |
+| 501240 | message | 1 | Hiding | yes |
+| 501241 | message | 1 | Hiding | yes |
+| 501263 | message | 1 | BaseMount | yes |
+| 501264 | message | 1 | BaseMount | yes |
+| 501280 | message | 1 | BaseDoor | yes |
+| 501282 | message | 1 | BaseDoor | yes |
+| 501293 | message | 1 | HouseSign | yes |
+| 501297 | message | 1 | BaseHouse | yes |
+| 501298 | message | 1 | BaseHouse | yes |
+| 501299 | message | 1 | BaseHouse | yes |
+| 501300 | message | 1 | BaseHouse | yes |
+| 501303 | message | 1 | HouseGump | yes |
+| 501310 | message | 1 | HouseGump | yes |
+| 501311 | message | 1 | HeritageTokenGump | yes |
+| 501316 | message | 1 | HouseGump | yes |
+| 501318 | message | 1 | HouseGump | yes |
+| 501319 | message | 1 | HouseGump | yes |
+| 501327 | message | 1 | HouseGump | yes |
+| 501329 | message | 1 | HouseGump | yes |
+| 501330 | message | 1 | HouseGump | yes |
+| 501337 | message | 1 | BaseHouse | yes |
+| 501338 | message | 1 | BaseHouse | yes |
+| 501339 | message | 1 | BaseHouse | yes |
+| 501340 | message | 1 | BaseHouse | yes |
+| 501341 | message | 1 | BaseHouse | yes |
+| 501343 | message | 1 | BaseHouse | yes |
+| 501346 | message | 1 | BaseHouse | yes |
+| 501360 | message | 1 | BaseHouse | yes |
+| 501361 | message | 1 | BaseHouse | yes |
+| 501364 | message | 1 | BaseHouse | yes |
+| 501368 | message | 1 | BaseHouse | yes |
+| 501370 | message | 1 | BaseHouse | yes |
+| 501374 | message | 1 | BaseHouse | yes |
+| 501375 | message | 1 | BaseHouse | yes |
+| 501376 | message | 1 | BaseHouse | yes |
+| 501384 | message | 1 | BaseHouse | yes |
+| 501423 | message | 1 | BaseBoat | yes |
+| 501443 | message | 1 | BaseBoat | yes |
+| 501444 | message | 1 | BaseBoat | yes |
+| 501445 | message | 1 | BaseBoat | yes |
+| 501446 | message | 1 | BaseBoat | yes |
+| 501447 | message | 1 | BaseBoat | yes |
+| 501487 | message | 1 | OnSpeech | yes |
+| 501505 | message | 1 | OnSpeech | yes |
+| 501508 | message | 1 | BaseCreature | yes |
+| 501509 | message | 1 | BaseCreature | yes |
+| 501510 | message | 1 | BaseCreature | yes |
+| 501516 | message | 1 | OnSpeech | yes |
+| 501539 | message | 1 | BaseCreature | yes |
+| 501540 | message | 1 | BaseCreature | yes |
+| 501548 | message | 1 | BaseCreature | yes |
+| 501562 | message | 1 | PlayerMurderSystem | yes |
+| 501587 | message | 1 | Provocation | yes |
+| 501590 | message | 1 | Provocation | yes |
+| 501591 | message | 1 | Provocation | yes |
+| 501593 | message | 1 | Provocation | yes |
+| 501599 | message | 1 | Provocation | yes |
+| 501602 | message | 1 | Provocation | yes |
+| 501605 | message | 1 | TribalPaint | yes |
+| 501614 | message | 1 | Inscribe | yes |
+| 501616 | message | 1 | Inscribe | yes |
+| 501617 | message | 1 | Inscribe | yes |
+| 501618 | message | 1 | Inscribe | yes |
+| 501647 | message | 1 | HouseRegion | yes |
+| 501656 | message | 1 | BaseHouse | yes |
+| 501657 | message | 1 | BaseHouse | yes |
+| 501669 | message | 1 | HouseGump | yes |
+| 501672 | message | 1 | Key | yes |
+| 501673 | message | 1 | Key | yes |
+| 501680 | message | 1 | KeyRing | yes |
+| 501685 | message | 1 | KeyRing | yes |
+| 501689 | message | 1 | KeyRing | yes |
+| 501691 | message | 1 | KeyRing | yes |
+| 501693 | message | 1 | Faction | yes |
+| 501695 | message | 1 | Kindling | yes |
+| 501696 | message | 1 | Kindling | yes |
+| 501698 | message | 1 | TribalPaint | yes |
+| 501702 | message | 1 | DisguiseKit | yes |
+| 501703 | message | 1 | DisguiseKit | yes |
+| 501704 | message | 1 | DisguiseKit | yes |
+| 501705 | message | 1 | DisguiseKit | yes |
+| 501706 | message | 1 | DisguiseKit | yes |
+| 501707 | message | 1 | DisguiseKit | yes |
+| 501717 | message | 1 | BaseHouse | yes |
+| 501727 | message | 1 | BaseHouse | yes |
+| 501736 | message | 1 | BaseHouse | yes |
+| 501737 | message | 1 | BaseHouse | yes |
+| 501761 | message | 1 | MagicLock | yes |
+| 501763 | message | 1 | MagicLock | yes |
+| 501774 | message | 1 | MagicFish | yes |
+| 501800 | message | 1 | HouseRaffleRegion | yes |
+| 501808 | message | 1 | QueryMakersMarkGump | yes |
+| 501809 | message | 1 | QueryMakersMarkGump | yes |
+| 501822 | message | 1 | TrainingDummies | yes |
+| 501830 | message | 1 | PickpocketDips | yes |
+| 501831 | message | 1 | PickpocketDips | yes |
+| 501834 | message | 1 | PickpocketDips | yes |
+| 501838 | message | 1 | ThiefGuildmaster | yes |
+| 501839 | message | 1 | ThiefGuildmaster | yes |
+| 501845 | message | 1 | Meditation | yes |
+| 501846 | message | 1 | Meditation | yes |
+| 501849 | message | 1 | Meditation | yes |
+| 501850 | message | 1 | Meditation | yes |
+| 501851 | message | 1 | Meditation | yes |
+| 501862 | message | 1 | Mining | yes |
+| 501863 | message | 1 | Mining | yes |
+| 501891 | message | 1 | MessageInABottle | yes |
+| 501926 | message | 1 | NewPlayerTicket | yes |
+| 501927 | message | 1 | NewPlayerTicket | yes |
+| 501928 | message | 1 | NewPlayerTicket | yes |
+| 501929 | message | 1 | NewPlayerTicket | yes |
+| 501930 | message | 1 | NewPlayerTicket | yes |
+| 501931 | message | 1 | NewPlayerTicket | yes |
+| 501943 | message | 1 | SpellTarget | yes |
+| 501947 | message | 1 | OilFlask | yes |
+| 501971 | message | 1 | Ore | yes |
+| 501972 | message | 1 | Ore | yes |
+| 501978 | message | 1 | Ore | yes |
+| 501979 | message | 1 | Ore | yes |
+| 501986 | message | 1 | Ore | yes |
+| 501988 | message | 1 | Ore | yes |
+| 501990 | message | 1 | Ore | yes |
+| 502020 | message | 1 | BaseAI | yes |
+| 502038 | message | 1 | BaseAI | yes |
+| 502051 | message | 1 | TransferItem | yes |
+| 502052 | message | 1 | TransferItem | yes |
+| 502060 | message | 1 | BaseCreature | yes |
+| 502068 | message | 1 | LockPick | yes |
+| 502069 | message | 1 | LockPick | yes |
+| 502072 | message | 1 | LockPick | yes |
+| 502073 | message | 1 | LockPick | yes |
+| 502074 | message | 1 | LockPick | yes |
+| 502075 | message | 1 | LockPick | yes |
+| 502076 | message | 1 | LockPick | yes |
+| 502077 | message | 1 | BaseArmor | yes |
+| 502079 | message | 1 | BaseInstrument | yes |
+| 502086 | message | 1 | YoungGumps | yes |
+| 502089 | message | 1 | ThiefGuildmaster | yes |
+| 502090 | message | 1 | Faction | yes |
+| 502097 | message | 1 | HouseRegion | yes |
+| 502100 | message | 1 | HouseRegion | yes |
+| 502103 | message | 1 | HouseRegion | yes |
+| 502106 | message | 1 | HouseRegion | yes |
+| 502112 | message | 1 | BaseHouse | yes |
+| 502113 | message | 1 | BaseHouse | yes |
+| 502117 | message | 1 | BaseHouse | yes |
+| 502120 | message | 1 | BaseHouse | yes |
+| 502121 | message | 1 | BaseHouse | yes |
+| 502122 | message | 1 | PlayerMurderSystem | yes |
+| 502123 | message | 1 | PlayerMurderSystem | yes |
+| 502124 | message | 1 | PlayerMurderSystem | yes |
+| 502125 | message | 1 | PlayerMurderSystem | yes |
+| 502126 | message | 1 | PlayerMurderSystem | yes |
+| 502131 | message | 1 | Guild | yes |
+| 502134 | message | 1 | PlayerMurderSystem | yes |
+| 502136 | message | 1 | Poison | yes |
+| 502137 | message | 1 | Poisoning | yes |
+| 502138 | message | 1 | BasePotion | yes |
+| 502139 | message | 1 | Poisoning | yes |
+| 502142 | message | 1 | Poisoning | yes |
+| 502148 | message | 1 | Poisoning | yes |
+| 502172 | message | 1 | BasePotion | yes |
+| 502218 | message | 1 | OilFlask | yes |
+| 502228 | message | 1 | TasteID | yes |
+| 502229 | message | 1 | TasteID | yes |
+| 502233 | message | 1 | PotionKeg | yes |
+| 502236 | message | 1 | PotionKeg | yes |
+| 502242 | message | 1 | PotionKeg | yes |
+| 502243 | message | 1 | PotionKeg | yes |
+| 502244 | message | 1 | PotionKeg | yes |
+| 502245 | message | 1 | PotionKeg | yes |
+| 502275 | message | 1 | GuardedRegion | yes |
+| 502354 | message | 1 | RecallSpellTarget | yes |
+| 502366 | message | 1 | RemoveTrap | yes |
+| 502367 | message | 1 | RemoveTrap | yes |
+| 502377 | message | 1 | RemoveTrap | yes |
+| 502385 | message | 1 | PrismaticCrystal | yes |
+| 502401 | message | 1 | Runebook | yes |
+| 502402 | message | 1 | Runebook | yes |
+| 502406 | message | 1 | Runebook | yes |
+| 502409 | message | 1 | Runebook | yes |
+| 502410 | message | 1 | Runebook | yes |
+| 502414 | message | 1 | RunebookGump | yes |
+| 502415 | message | 1 | RunebookGump | yes |
+| 502416 | message | 1 | RunebookGump | yes |
+| 502417 | message | 1 | RunebookGump | yes |
+| 502421 | message | 1 | Runebook | yes |
+| 502431 | message | 1 | Scales | yes |
+| 502432 | message | 1 | Scales | yes |
+| 502434 | message | 1 | Scissors | yes |
+| 502444 | message | 1 | SpiritSpeak | yes |
+| 502445 | message | 1 | SpiritSpeak | yes |
+| 502464 | message | 1 | ShepherdsCrook | yes |
+| 502468 | message | 1 | ShepherdsCrook | yes |
+| 502469 | message | 1 | AnimalTaming | yes |
+| 502475 | message | 1 | ShepherdsCrook | yes |
+| 502479 | message | 1 | ShepherdsCrook | yes |
+| 502483 | message | 1 | BaseBoat | yes |
+| 502484 | message | 1 | BaseBoat | yes |
+| 502485 | message | 1 | BaseBoat | yes |
+| 502490 | message | 1 | Hold | yes |
+| 502491 | message | 1 | Hold | yes |
+| 502507 | message | 1 | SerpentPillar | yes |
+| 502508 | message | 1 | SerpentPillar | yes |
+| 502515 | message | 1 | BaseBoat | yes |
+| 502531 | message | 1 | BaseBoat | yes |
+| 502575 | message | 1 | BaseBoat | yes |
 | 502576 | message | 1 | BaseBoat |  |
 | 502577 | message | 1 | BaseBoat |  |
 | 502580 | message | 1 | BaseBoat |  |
