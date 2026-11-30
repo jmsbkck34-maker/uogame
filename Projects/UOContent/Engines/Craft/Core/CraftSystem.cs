@@ -33,11 +33,11 @@ namespace Server.Engines.Craft
 
             InitCraftList();
 
-            // Shard custom: only the game's 12 weapons are on the craft menus (Custom/Combat/WeaponSet.cs).
-            CraftItems.RemoveAll(c => Server.Custom.Combat.WeaponSet.ReplacementFor(c.ItemType) != null);
+            // Shard custom: only the game's own weapons, armour and shields are on the craft menus (Custom/Combat/GearSet.cs).
+            CraftItems.RemoveAll(c => Server.Custom.Combat.GearSet.ReplacementFor(c.ItemType) != null);
             foreach (var group in CraftGroups)
             {
-                group.CraftItems.RemoveAll(c => Server.Custom.Combat.WeaponSet.ReplacementFor(c.ItemType) != null);
+                group.CraftItems.RemoveAll(c => Server.Custom.Combat.GearSet.ReplacementFor(c.ItemType) != null);
             }
 
             CraftGroups.RemoveAll(g => g.CraftItems.Count == 0);

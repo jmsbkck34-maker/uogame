@@ -71,7 +71,7 @@ these (same material, quality, magic and colour). Tools and artifacts stay as th
 | HeavyOrnateAxe | Swords | 2H | 26 | **DoubleAxe** | Axes |
 | IcyScimitar | Swords | 1H | 43 | **Broadsword** | Swords |
 | IcySpellblade | Swords | 1H | 44 | **Broadsword** | Swords |
-| JukaBow | Archery | 2H | 20 | **Bow** | Ranged |
+| JukaBow | Archery | 2H | 25 | **Bow** | Ranged |
 | Kama | Fencing | 1H | 55 | **Dagger** | SE Weapons |
 | KnightsWarCleaver | Fencing | 1H | 48 | **Kryss** | Swords |
 | Lajatang | Fencing | 1H | 55 | **Dagger** | SE Weapons |

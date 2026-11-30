@@ -211,7 +211,7 @@ public abstract partial class BaseWeapon
 
         // Shard custom: the game has 12 weapons; any other kind (loot, crafting, vendors, creature gear) becomes
         // its replacement as soon as it exists.
-        Server.Custom.Combat.WeaponSet.OnCreated(this);
+        Server.Custom.Combat.GearSet.OnCreated(this);
     }
 
     public virtual bool UseSkillMod => !Core.AOS;
@@ -1344,6 +1344,8 @@ public abstract partial class BaseWeapon
             chance = 0.02;
         }
 
+        chance = Server.Custom.Combat.CombatTuning.ClampHitChance(chance); // shard: combat dials
+
         return attacker.CheckSkill(atkSkill.SkillName, chance);
     }
 
@@ -1489,7 +1491,7 @@ public abstract partial class BaseWeapon
                 v = 1;
             }
 
-            delayInSeconds = 15000.0 / v;
+            delayInSeconds = 15000.0 / v / Server.Custom.Combat.CombatTuning.SpeedFactor; // shard: combat dials
         }
 
         return TimeSpan.FromSeconds(delayInSeconds);
@@ -2711,7 +2713,7 @@ public abstract partial class BaseWeapon
             damage /= 2;
         }
 
-        return damage;
+        return Server.Custom.Combat.CombatTuning.ScaleDamage(attacker, damage); // shard: combat dials
     }
 
     public virtual void PlayHurtAnimation(Mobile from)

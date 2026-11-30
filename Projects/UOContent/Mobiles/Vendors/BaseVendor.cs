@@ -654,8 +654,8 @@ namespace Server.Mobiles
                 var sbInfo = SBInfos[i];
                 foreach (var info in sbInfo.BuyInfo)
                 {
-                    // Shard custom: vendors sell only the game's 12 weapons (Custom/Combat/WeaponSet.cs).
-                    if (info is not GenericBuyInfo g || Server.Custom.Combat.WeaponSet.ReplacementFor(g.Type) == null)
+                    // Shard custom: vendors sell only the game's own weapons, armour and shields (Custom/Combat/GearSet.cs).
+                    if (info is not GenericBuyInfo g || Server.Custom.Combat.GearSet.ReplacementFor(g.Type) == null)
                     {
                         _buyInfo.Add(info);
                     }

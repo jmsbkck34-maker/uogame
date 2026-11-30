@@ -96,10 +96,10 @@ def main():
 
     os.makedirs(os.path.dirname(OUT_CS), exist_ok=True)
     cs = ["// Made by tools/design/weapon_set.py: old weapon -> one of the shard's 12. Edit the script, not this file.",
-          "namespace Server.Custom.Combat;", "", "public static partial class WeaponSet", "{",
-          "    private static readonly (string Old, string New)[] Replacements =", "    ["]
+          "namespace Server.Custom.Combat;", "", "public static partial class GearSet", "{",
+          "    private static readonly (string Old, string New)[] WeaponReplacements =", "    ["]
     cs += [f'        ("{c}", "{t}"),' for c, _, _, _, t, _ in rows]
-    cs += ["    ];", "", "    private static readonly string[] Kept =", "    ["]
+    cs += ["    ];", "", "    private static readonly string[] WeaponKept =", "    ["]
     cs += [f'        "{k}",' for k in sorted(kept)]
     cs += ["    ];", "}", ""]
     open(OUT_CS, "w", encoding="utf-8").write("\n".join(cs))

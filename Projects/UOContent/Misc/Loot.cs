@@ -64,7 +64,7 @@ namespace Server
             typeof(Lance), typeof(CrescentBlade)
         };
 
-        // Shard custom: the game's melee weapons (Custom/Combat/WeaponSet.cs); bows are in RangedWeaponTypes.
+        // Shard custom: the game's melee weapons (Custom/Combat/GearSet.cs); bows are in RangedWeaponTypes.
         public static Type[] WeaponTypes { get; } =
         {
             typeof(Katana), typeof(Broadsword), typeof(DoubleAxe),
@@ -101,22 +101,18 @@ namespace Server
             typeof(StuddedSuneate)
         };
 
+        // Shard custom: leather, studded, chainmail (ringmail sleeves/gloves are its arms and gloves) and plate.
         public static Type[] ArmorTypes { get; } =
         {
-            typeof(BoneArms), typeof(BoneChest), typeof(BoneGloves),
-            typeof(BoneLegs), typeof(BoneHelm), typeof(ChainChest),
-            typeof(ChainLegs), typeof(ChainCoif), typeof(Bascinet),
-            typeof(CloseHelm), typeof(Helmet), typeof(NorseHelm),
-            typeof(OrcHelm), typeof(FemaleLeatherChest), typeof(LeatherArms),
-            typeof(LeatherBustierArms), typeof(LeatherChest), typeof(LeatherGloves),
-            typeof(LeatherGorget), typeof(LeatherLegs), typeof(LeatherShorts),
-            typeof(LeatherSkirt), typeof(LeatherCap), typeof(FemalePlateChest),
-            typeof(PlateArms), typeof(PlateChest), typeof(PlateGloves),
-            typeof(PlateGorget), typeof(PlateHelm), typeof(PlateLegs),
-            typeof(RingmailArms), typeof(RingmailChest), typeof(RingmailGloves),
-            typeof(RingmailLegs), typeof(FemaleStuddedChest), typeof(StuddedArms),
-            typeof(StuddedBustierArms), typeof(StuddedChest), typeof(StuddedGloves),
-            typeof(StuddedGorget), typeof(StuddedLegs)
+            typeof(LeatherCap), typeof(LeatherGorget), typeof(LeatherGloves),
+            typeof(LeatherArms), typeof(LeatherLegs), typeof(LeatherChest),
+            typeof(FemaleLeatherChest), typeof(LeatherBustierArms), typeof(LeatherShorts), typeof(LeatherSkirt),
+            typeof(StuddedGorget), typeof(StuddedGloves), typeof(StuddedArms),
+            typeof(StuddedLegs), typeof(StuddedChest), typeof(FemaleStuddedChest), typeof(StuddedBustierArms),
+            typeof(ChainCoif), typeof(RingmailGloves), typeof(RingmailArms),
+            typeof(ChainLegs), typeof(ChainChest),
+            typeof(PlateHelm), typeof(PlateGorget), typeof(PlateGloves),
+            typeof(PlateArms), typeof(PlateLegs), typeof(PlateChest), typeof(FemalePlateChest)
         };
 
         public static Type[] AosShieldTypes { get; } =
@@ -124,11 +120,10 @@ namespace Server
             typeof(ChaosShield), typeof(OrderShield)
         };
 
+        // Shard custom: three shields, light to heavy.
         public static Type[] ShieldTypes { get; } =
         {
-            typeof(BronzeShield), typeof(Buckler), typeof(HeaterShield),
-            typeof(MetalShield), typeof(MetalKiteShield), typeof(WoodenKiteShield),
-            typeof(WoodenShield)
+            typeof(Buckler), typeof(MetalKiteShield), typeof(HeaterShield)
         };
 
         public static Type[] GemTypes { get; } =

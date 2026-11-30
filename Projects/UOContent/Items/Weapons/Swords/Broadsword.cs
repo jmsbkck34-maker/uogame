@@ -23,9 +23,9 @@ namespace Server.Items
         public override float MlSpeed => 3.25f;
 
         public override int OldStrengthReq => 25;
-        public override int OldMinDamage => 5;
-        public override int OldMaxDamage => 29;
-        public override int OldSpeed => 45;
+        public override int OldMinDamage => 7; // shard: retuned
+        public override int OldMaxDamage => 31; // shard: retuned
+        public override int OldSpeed => 45; // shard: retuned
 
         public override int DefHitSound => 0x237;
         public override int DefMissSound => 0x23A;

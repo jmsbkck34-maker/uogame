@@ -11,11 +11,11 @@ namespace UOContent.Tests.Custom;
 
 /// <summary>The game's 12 weapons: other kinds turn into their replacement and keep what made them that weapon.</summary>
 [Collection("Sequential UOContent Tests")]
-public class WeaponSetTests : System.IDisposable
+public class GearSetTests : System.IDisposable
 {
     private readonly MobileTestHarness _harness = new();
 
-    public WeaponSetTests() => WeaponSet.Configure();
+    public GearSetTests() => GearSet.Configure();
 
     public void Dispose() => _harness.Dispose();
 
@@ -38,7 +38,7 @@ public class WeaponSetTests : System.IDisposable
         halberd.Hue = 0x481;
         pm.Backpack.DropItem(halberd);
 
-        var axe = WeaponSet.Convert(halberd) as DoubleAxe;
+        var axe = GearSet.Convert(halberd) as DoubleAxe;
 
         Assert.NotNull(axe);
         Assert.True(halberd.Deleted);
@@ -54,12 +54,47 @@ public class WeaponSetTests : System.IDisposable
     }
 
     [Fact]
+    public void BoneBecomesStuddedLeatherAndDragonBecomesPlate()
+    {
+        var pm = _harness.NewPlayer();
+        if (pm.Backpack == null)
+        {
+            pm.AddItem(new Backpack());
+        }
+
+        pm.MoveToWorld(new Point3D(1500, 1600, 0), Map.Felucca);
+
+        var bone = new BoneChest { Quality = ArmorQuality.Exceptional, ProtectionLevel = ArmorProtectionLevel.Fortification };
+        pm.Backpack.DropItem(bone);
+        var studded = GearSet.Convert(bone) as StuddedChest;
+        Assert.NotNull(studded);
+        Assert.Equal(ArmorQuality.Exceptional, studded.Quality);
+        Assert.Equal(ArmorProtectionLevel.Fortification, studded.ProtectionLevel);
+        Assert.Equal(CraftResourceType.Leather, CraftResources.GetType(studded.Resource)); // not "iron" leather
+
+        var dragon = new DragonLegs();
+        pm.Backpack.DropItem(dragon);
+        Assert.IsType<PlateLegs>(GearSet.Convert(dragon));
+
+        var shield = new WoodenShield();
+        pm.Backpack.DropItem(shield);
+        Assert.IsType<Buckler>(GearSet.Convert(shield));
+
+        // the protection order: leather < studded < chain < plate
+        Assert.True(new LeatherChest().ArmorBase < new StuddedChest().ArmorBase);
+        Assert.True(new StuddedChest().ArmorBase < new ChainChest().ArmorBase);
+        Assert.True(new ChainChest().ArmorBase < new PlateChest().ArmorBase);
+        Assert.Equal(new ChainChest().ArmorBase, new RingmailArms().ArmorBase);
+        Assert.Equal("chainmail gloves", new RingmailGloves().Name);
+    }
+
+    [Fact]
     public void KeptWeaponsStayAsTheyAre()
     {
         var katana = new Katana();
-        Assert.Null(WeaponSet.ReplacementFor(typeof(Katana)));
-        Assert.Null(WeaponSet.Convert(katana));
-        Assert.Null(WeaponSet.ReplacementFor(typeof(Hatchet))); // tools too
+        Assert.Null(GearSet.ReplacementFor(typeof(Katana)));
+        Assert.Null(GearSet.Convert(katana));
+        Assert.Null(GearSet.ReplacementFor(typeof(Hatchet))); // tools too
         katana.Delete();
     }
 
@@ -73,7 +108,7 @@ public class WeaponSetTests : System.IDisposable
 
         Assert.Contains(DefBlacksmithy.CraftSystem.CraftItems, c => c.ItemType == typeof(Katana));
         var old = DefBlacksmithy.CraftSystem.CraftItems.Where(c => typeof(BaseWeapon).IsAssignableFrom(c.ItemType))
-            .Where(c => WeaponSet.ReplacementFor(c.ItemType) != null).Select(c => c.ItemType.Name).ToList();
+            .Where(c => GearSet.ReplacementFor(c.ItemType) != null).Select(c => c.ItemType.Name).ToList();
         Assert.Empty(old);
     }
 }

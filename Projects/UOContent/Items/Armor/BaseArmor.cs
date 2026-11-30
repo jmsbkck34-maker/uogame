@@ -157,6 +157,9 @@ namespace Server.Items
             Attributes = new AosAttributes(this);
             ArmorAttributes = new AosArmorAttributes(this);
             SkillBonuses = new AosSkillBonuses(this);
+
+            // Shard custom: the game's own armour and shields; any other kind becomes its replacement once placed.
+            Server.Custom.Combat.GearSet.OnCreated(this);
         }
 
         public virtual bool AllowMaleWearer => true;

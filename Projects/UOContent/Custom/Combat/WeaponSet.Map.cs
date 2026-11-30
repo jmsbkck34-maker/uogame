@@ -1,9 +1,9 @@
 // Made by tools/design/weapon_set.py: old weapon -> one of the shard's 12. Edit the script, not this file.
 namespace Server.Custom.Combat;
 
-public static partial class WeaponSet
+public static partial class GearSet
 {
-    private static readonly (string Old, string New)[] Replacements =
+    private static readonly (string Old, string New)[] WeaponReplacements =
     [
         ("AbyssReaver", "Dagger"),
         ("AdventurersMachete", "Broadsword"),
@@ -145,7 +145,7 @@ public static partial class WeaponSet
         ("Yumi", "Bow"),
     ];
 
-    private static readonly string[] Kept =
+    private static readonly string[] WeaponKept =
     [
         "Bow",
         "Broadsword",

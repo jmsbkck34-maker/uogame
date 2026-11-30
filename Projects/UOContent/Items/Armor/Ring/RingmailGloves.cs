@@ -13,6 +13,9 @@ namespace Server.Items
 
         public override double DefaultWeight => 2.0;
 
+        // Shard custom: there is no ringmail; these are the chainmail set\'s sleeves and gloves.
+        public override string DefaultName => "chainmail gloves";
+
         public override int BasePhysicalResistance => 3;
         public override int BaseFireResistance => 3;
         public override int BaseColdResistance => 1;
@@ -27,8 +30,8 @@ namespace Server.Items
 
         public override int OldDexBonus => -1;
 
-        public override int ArmorBase => 22;
+        public override int ArmorBase => 28; // shard: the chain tier's sleeves and gloves
 
-        public override ArmorMaterialType MaterialType => ArmorMaterialType.Ringmail;
+        public override ArmorMaterialType MaterialType => ArmorMaterialType.Chainmail;
     }
 }

@@ -20,9 +20,9 @@ namespace Server.Items
         public override float MlSpeed => 3.75f;
 
         public override int OldStrengthReq => 40;
-        public override int OldMinDamage => 8;
-        public override int OldMaxDamage => 36;
-        public override int OldSpeed => 31;
+        public override int OldMinDamage => 10; // shard: retuned
+        public override int OldMaxDamage => 40; // shard: retuned
+        public override int OldSpeed => 36; // shard: retuned
 
         public override int InitMinHits => 31;
         public override int InitMaxHits => 110;
