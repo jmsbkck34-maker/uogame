@@ -253,10 +253,10 @@ index 0dfac5283..92686e081 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
-index e3f3b55d0..c5e4552c4 100644
+index e3f3b55d0..b34ccfe99 100644
 --- a/src/ClassicUO.Client/Configuration/Profile.cs
 +++ b/src/ClassicUO.Client/Configuration/Profile.cs
-@@ -249,6 +249,14 @@ namespace ClassicUO.Configuration
+@@ -249,6 +249,18 @@ namespace ClassicUO.Configuration
          public bool HideChatGradient { get; set; } = false;
  
          public bool StandardSkillsGump { get; set; } = true;
@@ -268,6 +268,10 @@ index e3f3b55d0..c5e4552c4 100644
 +        public Point GridBackpackPosition { get; set; } = new Point(600, 300);
 +        // Shard: where each server window (by gump type id, hex) was last dragged, as "x,y". Reopened windows go back there.
 +        public Dictionary<string, string> ShardGumpPositions { get; set; } = new Dictionary<string, string>();
++        // Shard: the one-UI game frame (ShardFrameGump): on/off, edit mode, and your nudges per piece ("dx,dy").
++        public bool ShardFrameEnabled { get; set; } = true;
++        public bool ShardFrameEdit { get; set; }
++        public Dictionary<string, string> ShardFrameOffsets { get; set; } = new Dictionary<string, string>();
  
          public bool ShowNewMobileNameIncoming { get; set; } = true;
          public bool ShowNewCorpseNameIncoming { get; set; } = true;
@@ -532,6 +536,27 @@ index 3fe3530f7..705dd554e 100644
                          || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
                          || IsCovered(this, layer)
                      )
+diff --git a/src/ClassicUO.Client/Game/Managers/CommandManager.cs b/src/ClassicUO.Client/Game/Managers/CommandManager.cs
+index e1730446f..c6d0f998d 100644
+--- a/src/ClassicUO.Client/Game/Managers/CommandManager.cs
++++ b/src/ClassicUO.Client/Game/Managers/CommandManager.cs
+@@ -2,6 +2,7 @@
+ 
+ using System;
+ using System.Collections.Generic;
++using ClassicUO.Game.UI.Gumps;
+ using ClassicUO.Game.GameObjects;
+ using ClassicUO.Game.Scenes;
+ using ClassicUO.Input;
+@@ -22,6 +23,8 @@ namespace ClassicUO.Game.Managers
+ 
+         public void Initialize()
+         {
++            Register("frame", s => ShardFrame.Toggle(_world)); // shard: game frame on/off
++
+             Register
+             (
+                 "info",
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 new file mode 100644
 index 000000000..3d98b5e16
@@ -631,6 +656,19 @@ index 6cc60a9d8..f72d9a6f3 100644
          public static bool GetGumpCachePosition(uint id, out Point pos)
          {
              return _gumpPositionCache.TryGetValue(id, out pos);
+diff --git a/src/ClassicUO.Client/Game/Scenes/GameScene.cs b/src/ClassicUO.Client/Game/Scenes/GameScene.cs
+index 0f6fe42c7..bd6168da8 100644
+--- a/src/ClassicUO.Client/Game/Scenes/GameScene.cs
++++ b/src/ClassicUO.Client/Game/Scenes/GameScene.cs
+@@ -123,6 +123,8 @@ namespace ClassicUO.Game.Scenes
+                 TopBarGump.Create(_world);
+             }
+ 
++            ShardFrame.Open(_world); // shard: the one-UI game frame
++
+             NetClient.Socket.Disconnected += SocketOnDisconnected;
+             _world.MessageManager.MessageReceived += ChatOnMessageReceived;
+             UIManager.ContainerScale = ProfileManager.CurrentProfile.ContainersScale / 100f;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 index 813d1ec8c..7482cf4ad 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
@@ -1221,6 +1259,525 @@ index dff3b7402..305b119fe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
+new file mode 100644
+index 000000000..9c1ba3099
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
+@@ -0,0 +1,513 @@
++// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
++// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
++//
++// Panels:
++//   Left   - a column: your status, companion and hero plates, buffs, then other health bars (targets).
++//   Right  - a column: minimap, quest tracker, skill tracker... and the backpack filling the rest.
++//   Bottom - the journal on the left; the hotbar, hub and command bars flow along the rest.
++// Server windows are placed by the slot the server assigns to their gump type (0xBF sub 0x5EB2), so new server
++// windows dock without a client change. Locked by default; "Edit layout" lets you nudge pieces (remembered per
++// piece), "Lock" saves, "Reset" puts everything back. "-frame" in chat turns the whole frame on or off.
++
++using System;
++using System.Collections.Generic;
++using ClassicUO.Configuration;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.GameObjects;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Network;
++using ClassicUO.Utility;
++using Microsoft.Xna.Framework;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal enum ShardPanel : byte
++    {
++        None = 0,
++        Left = 1,
++        Right = 2,
++        Bottom = 3,
++        Popup = 4
++    }
++
++    internal static class ShardFrame
++    {
++        // Server-assigned slots: gump type id -> (panel, order).
++        private static readonly Dictionary<uint, (ShardPanel Panel, byte Order)> _serverSlots = new();
++
++        public static void SetServerSlots(IEnumerable<(uint TypeId, ShardPanel Panel, byte Order)> slots)
++        {
++            _serverSlots.Clear();
++            foreach (var (id, panel, order) in slots)
++            {
++                _serverSlots[id] = (panel, order);
++            }
++        }
++
++        public static bool TryServerSlot(uint typeId, out ShardPanel panel, out byte order)
++        {
++            if (_serverSlots.TryGetValue(typeId, out var s))
++            {
++                panel = s.Panel;
++                order = s.Order;
++                return true;
++            }
++
++            panel = ShardPanel.None;
++            order = 0;
++            return false;
++        }
++
++        public static bool Enabled => ProfileManager.CurrentProfile?.ShardFrameEnabled == true;
++
++        public static void Open(World world)
++        {
++            if (Enabled && UIManager.GetGump<ShardFrameGump>() == null)
++            {
++                UIManager.Add(new ShardFrameGump(world));
++            }
++        }
++
++        public static void Toggle(World world)
++        {
++            var profile = ProfileManager.CurrentProfile;
++            profile.ShardFrameEnabled = !profile.ShardFrameEnabled;
++            if (profile.ShardFrameEnabled)
++            {
++                Open(world);
++                GameActions.Print(world, "Game frame on.");
++            }
++            else
++            {
++                UIManager.GetGump<ShardFrameGump>()?.Dispose();
++                GameActions.Print(world, "Game frame off: windows move freely again. Type -frame to turn it back on.");
++            }
++        }
++    }
++
++    internal class ShardFrameGump : Gump
++    {
++        private const int LeftW = 280;
++        private const int RightW = 300;
++        private const int BottomH = 210;
++        private const int Pad = 8;
++        private const int Gap = 4;
++        private const ushort PanelArt = 9270;
++
++        private readonly ResizePic _left, _right, _bottom;
++        private readonly NiceButton _editButton, _resetButton;
++        private Point _screen;
++        private Rectangle _world, _leftArea, _rightArea, _bottomArea;
++        private readonly HashSet<Gump> _placedPopups = new();
++        private int _popupCascade;
++
++        public ShardFrameGump(World world) : base(world, 0, 0)
++        {
++            CanMove = false;
++            CanCloseWithRightClick = false;
++            CanCloseWithEsc = false;
++            AcceptMouseInput = true;
++            LayerOrder = UILayer.Under;
++
++            Add(_left = new ResizePic(PanelArt) { AcceptMouseInput = false });
++            Add(_right = new ResizePic(PanelArt) { AcceptMouseInput = false });
++            Add(_bottom = new ResizePic(PanelArt) { AcceptMouseInput = false });
++
++            Add(_editButton = new NiceButton(0, 0, 90, 20, ButtonAction.Activate, "Edit layout"));
++            _editButton.MouseUp += (s, e) => ToggleEdit();
++            Add(_resetButton = new NiceButton(0, 0, 60, 20, ButtonAction.Activate, "Reset"));
++            _resetButton.MouseUp += (s, e) => ResetLayout();
++
++            var profile = ProfileManager.CurrentProfile;
++            profile.ShardFrameEdit = false;
++            profile.GameWindowFullSize = false;
++            profile.GameWindowLock = true;
++            RefreshButtons();
++        }
++
++        private static Profile P => ProfileManager.CurrentProfile;
++
++        private bool Editing => P.ShardFrameEdit;
++
++        // Only the two buttons take the mouse: the panels and the world area let clicks through.
++        public override bool Contains(int x, int y)
++        {
++            bool In(Control c) => x >= c.X && x < c.X + c.Width && y >= c.Y && y < c.Y + c.Height;
++            return In(_editButton) || In(_resetButton);
++        }
++
++        public override void Update()
++        {
++            base.Update();
++            if (IsDisposed || World?.Player == null)
++            {
++                return;
++            }
++
++            var bounds = Client.Game.ClientBounds;
++            var screen = new Point(bounds.Width, bounds.Height);
++            if (screen != _screen)
++            {
++                _screen = screen;
++                Layout();
++            }
++
++            Dock();
++        }
++
++        // ------------------------------------------------------------------ the frame
++
++        private void Layout()
++        {
++            int w = _screen.X, h = _screen.Y;
++            X = 0;
++            Y = 0;
++            Width = w;
++            Height = h;
++
++            var worldW = Math.Max(640, w - LeftW - RightW);
++            var worldH = Math.Max(480, h - BottomH);
++            _world = new Rectangle(LeftW, 0, worldW, worldH);
++            _leftArea = new Rectangle(0, 0, LeftW, h - BottomH);
++            _rightArea = new Rectangle(LeftW + worldW, 0, w - LeftW - worldW, h - BottomH);
++            _bottomArea = new Rectangle(0, h - BottomH, w, BottomH);
++
++            Place(_left, _leftArea);
++            Place(_right, _rightArea);
++            Place(_bottom, _bottomArea);
++
++            _resetButton.X = w - _resetButton.Width - Pad;
++            _resetButton.Y = h - _resetButton.Height - 4;
++            _editButton.X = _resetButton.X - _editButton.Width - 4;
++            _editButton.Y = _resetButton.Y;
++
++            var viewport = UIManager.GetGump<WorldViewportGump>();
++            if (viewport != null)
++            {
++                const int b = WorldViewportGump.BORDER_WIDTH;
++                var size = viewport.ResizeGameWindow(new Point(
++                    Client.Game.ScaleWithDpi(_world.Width - b * 2), Client.Game.ScaleWithDpi(_world.Height - b * 2)));
++                viewport.SetGameWindowPosition(new Point(_world.X, _world.Y));
++                P.GameWindowPosition = new Point(_world.X, _world.Y);
++                P.GameWindowSize = size;
++                if (Client.Game.UO.Version >= ClientVersion.CV_200)
++                {
++                    NetClient.Socket.Send_GameWindowSize((uint)size.X, (uint)size.Y);
++                }
++            }
++
++            _placedPopups.Clear();
++        }
++
++        private static void Place(Control c, Rectangle r)
++        {
++            c.X = r.X;
++            c.Y = r.Y;
++            c.Width = r.Width;
++            c.Height = r.Height;
++        }
++
++        // ------------------------------------------------------------------ docking
++
++        private struct Docked
++        {
++            public Gump Gump;
++            public ShardPanel Panel;
++            public int Order;
++            public bool Fill; // backpack (right) and journal (bottom): sized to the space left
++        }
++
++        private readonly List<Docked> _docked = new();
++
++        private void Dock()
++        {
++            _docked.Clear();
++            var backpack = World.Player.FindItemByLayer(Layer.Backpack);
++
++            foreach (var g in UIManager.Gumps)
++            {
++                if (g == this || g.IsDisposed || g is WorldViewportGump)
++                {
++                    continue;
++                }
++
++                var d = Classify(g, backpack?.Serial ?? 0);
++                if (d.Panel == ShardPanel.None)
++                {
++                    continue;
++                }
++
++                if (d.Panel == ShardPanel.Popup)
++                {
++                    PlacePopup(g);
++                    continue;
++                }
++
++                d.Gump = g;
++                _docked.Add(d);
++            }
++
++            _docked.Sort((a, b) => a.Panel != b.Panel ? a.Panel.CompareTo(b.Panel) : a.Order.CompareTo(b.Order));
++
++            int leftY = _leftArea.Y + Pad, rightY = _rightArea.Y + Pad;
++            int flowX = _bottomArea.X + Pad + JournalWidth + Pad, flowY = _bottomArea.Y + Pad, rowH = 0;
++
++            foreach (var d in _docked)
++            {
++                var g = d.Gump;
++                Point at;
++                switch (d.Panel)
++                {
++                    case ShardPanel.Left:
++                        at = new Point(_leftArea.X + Pad, leftY);
++                        leftY += g.Height + Gap;
++                        break;
++                    case ShardPanel.Right when d.Fill:
++                        {
++                            var top = Math.Max(rightY, _rightArea.Y + _rightArea.Height / 2);
++                            Fit(g, new Point(_rightArea.Width - Pad * 2, _rightArea.Bottom - Pad - top));
++                            at = new Point(_rightArea.X + Pad, top);
++                            break;
++                        }
++                    case ShardPanel.Right:
++                        at = new Point(_rightArea.X + Pad, rightY);
++                        rightY += g.Height + Gap;
++                        break;
++                    case ShardPanel.Bottom when d.Fill:
++                        Fit(g, new Point(JournalWidth, _bottomArea.Height - Pad * 2));
++                        at = new Point(_bottomArea.X + Pad, _bottomArea.Y + Pad);
++                        break;
++                    default: // bottom flow, left to right, wrapping
++                        if (flowX + g.Width > _bottomArea.Right - Pad && flowX > _bottomArea.X + JournalWidth + Pad * 2)
++                        {
++                            flowX = _bottomArea.X + Pad + JournalWidth + Pad;
++                            flowY += rowH + Gap;
++                            rowH = 0;
++                        }
++
++                        at = new Point(flowX, flowY);
++                        flowX += g.Width + Gap;
++                        rowH = Math.Max(rowH, g.Height);
++                        break;
++                }
++
++                Hold(g, at);
++            }
++        }
++
++        private int JournalWidth => Math.Min(520, _screen.X * 2 / 5);
++
++        private void Hold(Gump g, Point slot)
++        {
++            if (g is AnchorableGump a && UIManager.AnchorManager[a] != null)
++            {
++                UIManager.AnchorManager.DetachControl(a);
++            }
++
++            if (Editing)
++            {
++                g.CanMove = true;
++                return; // you're placing things: the frame doesn't pull them back until you lock
++            }
++
++            g.CanMove = false;
++            var off = Offset(Key(g));
++            var x = slot.X + off.X;
++            var y = slot.Y + off.Y;
++            if (g.X != x || g.Y != y)
++            {
++                g.X = x;
++                g.Y = y;
++            }
++        }
++
++        private static void Fit(Gump g, Point size)
++        {
++            if (size.X <= 0 || size.Y <= 0)
++            {
++                return;
++            }
++
++            if (g is ResizableGump r && (g.Width != size.X || g.Height != size.Y))
++            {
++                r.ResizeWindow(size);
++            }
++        }
++
++        // Windows you open over the world (paperdoll, skills, books, other bags...) open at fixed spots inside it.
++        private void PlacePopup(Gump g)
++        {
++            if (_placedPopups.Contains(g))
++            {
++                if (!Editing)
++                {
++                    g.CanMove = false;
++                }
++
++                return;
++            }
++
++            _placedPopups.Add(g);
++            _placedPopups.RemoveWhere(x => x.IsDisposed);
++            int x, y;
++            switch (g)
++            {
++                case PaperDollGump:
++                    x = _world.X + 20;
++                    y = _world.Y + 20;
++                    break;
++                case StandardSkillsGump or SkillGumpAdvanced or SpellbookGump:
++                    x = _world.Right - g.Width - 20;
++                    y = _world.Y + 20;
++                    break;
++                case { ServerSerial: not 0 }:
++                    // Server windows: their usual spot, measured from the world area's corner instead of the
++                    // screen's (so a window that refreshes stays put).
++                    x = _world.X + g.X;
++                    y = _world.Y + g.Y;
++                    break;
++                default:
++                    // Other bags and windows: cascade from the middle of the world.
++                    _popupCascade = (_popupCascade + 1) % 8;
++                    x = _world.X + _world.Width / 2 - g.Width / 2 + _popupCascade * 24 - 84;
++                    y = _world.Y + _world.Height / 3 - g.Height / 3 + _popupCascade * 24 - 84;
++                    break;
++            }
++
++            var off = Offset(Key(g));
++            g.X = Math.Clamp(x + off.X, _world.X, Math.Max(_world.X, _world.Right - g.Width));
++            g.Y = Math.Clamp(y + off.Y, _world.Y, Math.Max(_world.Y, _world.Bottom - g.Height));
++        }
++
++        private static Docked Classify(Gump g, uint backpack)
++        {
++            Docked D(ShardPanel p, int order, bool fill = false) => new Docked { Panel = p, Order = order, Fill = fill };
++
++            if (g.ServerSerial != 0 && ShardFrame.TryServerSlot(g.ServerSerial, out var panel, out var order))
++            {
++                return D(panel, order);
++            }
++
++            switch (g)
++            {
++                case StatusGumpBase:
++                    return D(ShardPanel.Left, 0);
++                case BaseHealthBarGump hb when hb.LocalSerial == g.World.Player.Serial:
++                    return D(ShardPanel.Left, 1);
++                case BuffGump:
++                    return D(ShardPanel.Left, 40);
++                case BaseHealthBarGump:
++                    return D(ShardPanel.Left, 60); // targets and others, stacked below
++                case MiniMapGump:
++                    return D(ShardPanel.Right, 0);
++                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
++                    return D(ShardPanel.Right, 200, true);
++                case ResizableJournal or JournalGump:
++                    return D(ShardPanel.Bottom, 0, true);
++                case CounterBarGump:
++                    return D(ShardPanel.Bottom, 5);
++                case TopBarGump:
++                    return D(ShardPanel.Bottom, 90);
++                case PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
++                    or GridContainerGump or ProfileGump or WorldMapGump or MapGump:
++                    return D(ShardPanel.Popup, 0);
++            }
++
++            // Any other server window: a popup over the world (dialogs, vendors, books...).
++            return g.ServerSerial != 0 ? D(ShardPanel.Popup, 0) : default;
++        }
++
++        // ------------------------------------------------------------------ edit / lock / reset
++
++        private static string Key(Gump g) => g.ServerSerial != 0 ? "s" + g.ServerSerial.ToString("X8") : g.GetType().Name;
++
++        private static Point Offset(string key)
++        {
++            if (P.ShardFrameOffsets != null && P.ShardFrameOffsets.TryGetValue(key, out var text))
++            {
++                var parts = text.Split(',');
++                if (parts.Length == 2 && int.TryParse(parts[0], out var x) && int.TryParse(parts[1], out var y))
++                {
++                    return new Point(x, y);
++                }
++            }
++
++            return Point.Zero;
++        }
++
++        private void ToggleEdit()
++        {
++            if (!Editing)
++            {
++                P.ShardFrameEdit = true;
++                GameActions.Print(World, "Edit layout: drag the pieces where you like, then press Lock.");
++            }
++            else
++            {
++                // Remember where each docked piece was moved, relative to its slot.
++                P.ShardFrameEdit = false;
++                var placed = new List<(Gump G, Point Slot)>();
++                SnapshotSlots(placed);
++                P.ShardFrameOffsets ??= new Dictionary<string, string>();
++                foreach (var (g, slot) in placed)
++                {
++                    var dx = g.X - slot.X;
++                    var dy = g.Y - slot.Y;
++                    if (dx == 0 && dy == 0)
++                    {
++                        P.ShardFrameOffsets.Remove(Key(g));
++                    }
++                    else
++                    {
++                        P.ShardFrameOffsets[Key(g)] = $"{dx},{dy}";
++                    }
++                }
++
++                GameActions.Print(World, "Layout locked.");
++            }
++
++            RefreshButtons();
++        }
++
++        // Where each docked piece's slot is, without moving anything (offsets ignored).
++        private void SnapshotSlots(List<(Gump, Point)> into)
++        {
++            var saved = P.ShardFrameOffsets;
++            P.ShardFrameOffsets = null;
++            var positions = new Dictionary<Gump, Point>();
++            foreach (var d in _docked)
++            {
++                positions[d.Gump] = new Point(d.Gump.X, d.Gump.Y);
++            }
++
++            Dock(); // with no offsets and not editing: puts each docked piece on its bare slot
++            foreach (var d in _docked)
++            {
++                if (positions.TryGetValue(d.Gump, out var was))
++                {
++                    into.Add((d.Gump, new Point(d.Gump.X, d.Gump.Y)));
++                    d.Gump.X = was.X;
++                    d.Gump.Y = was.Y;
++                }
++            }
++
++            P.ShardFrameOffsets = saved;
++        }
++
++        private void ResetLayout()
++        {
++            P.ShardFrameOffsets?.Clear();
++            P.ShardFrameEdit = false;
++            _placedPopups.Clear();
++            RefreshButtons();
++            GameActions.Print(World, "Layout reset.");
++        }
++
++        private void RefreshButtons()
++        {
++            _editButton.TextLabel.Text = Editing ? "Lock layout" : "Edit layout";
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
 index a66807fad..f153d8df2 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs
@@ -1237,7 +1794,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..aad1164c5 100644
+index aa27630c8..28e18b635 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
@@ -1265,7 +1822,7 @@ index aa27630c8..aad1164c5 100644
                  }
                  else
                  {
-@@ -4721,6 +4739,22 @@ namespace ClassicUO.Network
+@@ -4721,6 +4739,38 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -1273,6 +1830,22 @@ index aa27630c8..aad1164c5 100644
 +                    {
 +                        uint buildSerial = p.ReadUInt32BE();
 +                        ShardBuilds.Set(buildSerial, p.ReadUInt8());
++                    }
++
++                    break;
++
++                case 0x5EB2: // Shard: game frame slots for server windows (count, then type id, panel, order)
++                    {
++                        int slotCount = p.ReadUInt16BE();
++                        var slots = new List<(uint, ShardPanel, byte)>(slotCount);
++                        for (int i = 0; i < slotCount; i++)
++                        {
++                            uint typeId = p.ReadUInt32BE();
++                            var panel = (ShardPanel)p.ReadUInt8();
++                            slots.Add((typeId, panel, p.ReadUInt8()));
++                        }
++
++                        ShardFrame.SetServerSlots(slots);
 +                    }
 +
 +                    break;
@@ -1288,13 +1861,13 @@ index aa27630c8..aad1164c5 100644
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6573,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6589,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  
 -            if (UIManager.GetGumpCachePosition(gumpID, out Point pos))
 +            // Shard: fall back to the spot saved in the profile from an earlier session.
-+            if (!UIManager.GetGumpCachePosition(gumpID, out Point pos) && UIManager.GetShardGumpPosition(gumpID, out pos))
++            if (!ShardFrame.Enabled && !UIManager.GetGumpCachePosition(gumpID, out Point pos) && UIManager.GetShardGumpPosition(gumpID, out pos))
 +            {
 +                UIManager.SavePosition(gumpID, pos);
 +            }
