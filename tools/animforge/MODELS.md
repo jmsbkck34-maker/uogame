@@ -225,8 +225,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1808 | unfrozen-mummy | monster | zombie |
 | 1395 | bone-knight | monster | skeleton |
 | 1654 | skeletal-knight | monster | skeleton |
-| 1360 | drake | monster | thorn-drake |
-| 1381 | dragon | monster | thorn-drake |
+| 1360 | drake | monster | Compact green drake with swept wings |
+| 1381 | dragon | monster | Broad-winged copper dragon drawn at native scale |
 | 1814 | white-wyrm | monster | thorn-drake |
 | 1803 | shadow-wyrm | monster | thorn-drake |
 | 1813 | ancient-wyrm | monster | thorn-drake |

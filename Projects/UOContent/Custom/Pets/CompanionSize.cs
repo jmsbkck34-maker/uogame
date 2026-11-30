@@ -7,7 +7,7 @@ namespace Server.Custom.Pets;
 
 /// <summary>
 /// A cat or dog companion grows 1% bigger per level, up to level 25 (25% bigger).
-/// Some creatures are drawn bigger too (Sizes below: dragons at 200%).
+/// Creatures with a fixed size override use that size regardless of companion level.
 /// Our client draws it scaled (0xBF sub 0x5EB1: serial, size percent as a ushort).
 /// </summary>
 public static class CompanionSize
@@ -18,7 +18,7 @@ public static class CompanionSize
     // Creatures drawn at another size (percent of their model).
     private static readonly System.Collections.Generic.Dictionary<Type, int> Sizes = new()
     {
-        [typeof(Dragon)] = 200 // halved from 400; drakes and wyverns back to normal size
+        [typeof(Dragon)] = 100 // The dragon sprite is drawn at its intended in-game size.
     };
 
     public static void Configure()
