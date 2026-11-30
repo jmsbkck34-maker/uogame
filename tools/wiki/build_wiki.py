@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 GUIDE = os.path.join(REPO, 'Projects', 'UOContent', 'Custom', 'Misc', 'ShardGuide.cs')
 MODELS = os.path.join(REPO, 'tools', 'animforge', 'models')
+SHOTS = os.path.join(HERE, 'screenshots')
 DEFAULT_COMMANDS = os.path.join(os.path.expanduser('~'), 'OneDrive', 'Documents', 'UO Shard Docs', 'In-Game Commands.md')
 
 # Sidebar sections: guide topics by title (anything not listed goes under "More").
@@ -34,7 +35,7 @@ SECTIONS = [
                         'Boosts and skill gains', 'Crafting', 'PvP and murderers', 'Fun and trade']),
     ('Companions', ['Companions', 'Warbeasts', 'Other pets and mounts']),
     ('Tools', ['The built-in assistant', 'Scripts and macros', 'commands']),
-    ('Reference', ['bestiary']),
+    ('Reference', ['screenshots', 'bestiary']),
 ]
 
 
@@ -202,6 +203,45 @@ def bestiary(out_dir):
     return '\n'.join(h)
 
 
+# ---------------------------------------------------------------- screenshots
+
+def screenshots(out_dir):
+    """tools/wiki/screenshots/<page-slug>[-N].png (or .jpg): shown on that page. A <same name>.txt next to an image
+    is its caption. Returns {slug: [(file, caption)]}."""
+    shots = {}
+    if not os.path.isdir(SHOTS):
+        return shots
+    dst = os.path.join(out_dir, 'img', 'shots')
+    for f in sorted(os.listdir(SHOTS)):
+        base, ext = os.path.splitext(f)
+        if ext.lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
+            continue
+        page_slug = re.sub(r'-\d+$', '', base)
+        cap_file = os.path.join(SHOTS, base + '.txt')
+        caption = open(cap_file, encoding='utf-8').read().strip() if os.path.exists(cap_file) else ''
+        os.makedirs(dst, exist_ok=True)
+        im = Image.open(os.path.join(SHOTS, f)).convert('RGB')
+        if im.width > 1600:  # keep pages light
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        name = base + '.jpg'
+        im.save(os.path.join(dst, name), quality=86, optimize=True)
+        shots.setdefault(page_slug, []).append((name, caption))
+    return shots
+
+
+def with_shots(body, shots):
+    """Puts a page's screenshots after its first paragraph (the rest at the end)."""
+    if not shots:
+        return body
+    figs = [f'<figure class="shot"><a href="img/shots/{n}"><img loading="lazy" src="img/shots/{n}" alt="{html.escape(c or "Screenshot")}"></a>'
+            + (f'<figcaption>{html.escape(c)}</figcaption>' if c else '') + '</figure>' for n, c in shots]
+    cut = body.find('</p>')
+    if cut < 0:
+        return figs[0] + body + ''.join(figs[1:])
+    cut += 4
+    return body[:cut] + figs[0] + body[cut:] + ''.join(figs[1:])
+
+
 # ---------------------------------------------------------------- site
 
 def page(site, title, slug_, body, nav, description=''):
@@ -273,6 +313,18 @@ def main():
     beasts = bestiary(out)
     if beasts:
         pages['bestiary'] = ('Bestiary', beasts)
+
+    shots = screenshots(out)
+    for s_, list_ in shots.items():
+        if s_ in pages:
+            pages[s_] = (pages[s_][0], with_shots(pages[s_][1], list_))
+    if shots:
+        gallery = ''.join(
+            f'<figure class="shot"><a href="{s_}.html"><img loading="lazy" src="img/shots/{n}" alt="{html.escape(c)}"></a>'
+            f'<figcaption>{html.escape(c or pages.get(s_, (s_,))[0])}</figcaption></figure>'
+            for s_, list_ in shots.items() for n, c in list_)
+        pages['screenshots'] = ('Screenshots', '<p>Pictures from the game. Click one to read about it.</p><div class="gallery">'
+                                + gallery + '</div>')
 
     # Sidebar
     by_title = {t: s for s, (t, _) in pages.items()}

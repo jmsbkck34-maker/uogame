@@ -99,3 +99,10 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   h1 { font-size: 30px; }
   .brand small { display: none; }
 }
+
+/* screenshots */
+.shot { margin: 18px 0; }
+.shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 8px 24px #0008; display: block; }
+.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; text-align: center; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.gallery .shot { margin: 0; }
