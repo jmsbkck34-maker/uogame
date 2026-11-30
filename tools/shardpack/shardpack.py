@@ -267,6 +267,10 @@ def build(out, uo=None):
     for sid, data in soundforge.pack_entries():
         sounds.add(sid, data)
     n_snd = sounds.write(out, "sound")
+    # Fonts: tools/fonts makes fonts.mul and unifont*.mul (the launcher points the client at them).
+    sys.path.insert(0, os.path.join(TOOLS, "fonts"))
+    import fontforge  # noqa: E402
+    fontforge.build(out)
     print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites, {n_snd} sounds -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")
