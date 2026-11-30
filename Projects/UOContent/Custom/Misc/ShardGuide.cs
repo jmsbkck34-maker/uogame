@@ -30,13 +30,38 @@ public static class ShardGuide
             "The <B>quest tracker</B> shows your objective, and <B>Point the way</B> puts an arrow on it ([tracker). " +
             "The <B>Shard Hub</B> bar at the top of your screen opens everything else."),
         new("The Shard Hub",
-            "The bar at the top of the screen is the <B>Shard Hub</B>: one place for everything this shard adds.<BR><BR>" +
+            "The <B>Shard Hub</B> is the row of buttons along the bottom of the world view: one place for everything this " +
+            "shard adds.<BR><BR>" +
             "<B>Guide</B> this book · <B>Journey</B> your story, Virtues and Class Trials · <B>Companion</B> your cat or dog · " +
-            "<B>Skills</B> your skills · <B>Gear</B> gear condition · <B>Assist</B> the built-in assistant · " +
-            "<B>Scripts</B> your macros · <B>Shop</B> the Shard Shop · <B>Events</B> rifts, invasions and the dungeon " +
-            "adventure · <B>Commands</B> every command as buttons.<BR><BR>" +
-            "Drag it anywhere: windows reopen where you last left them. The small button on its left folds it to a tab. " +
-            "<B>[hub</B> hides or shows it, <B>[journey</B> opens your journey."),
+            "<B>Hero</B> your hero companion · <B>Skills</B> your skills · <B>Gear</B> gear condition · <B>Assist</B> the " +
+            "built-in assistant · <B>Scripts</B> your macros · <B>Shop</B> the Shard Shop · <B>Events</B> rifts, invasions " +
+            "and the dungeon adventure · <B>Commands</B> every command as buttons.<BR><BR>" +
+            "The <B>command bar</B> (top right of the world view) has the same commands in tabs. <B>[hub</B> hides or shows " +
+            "the Hub, <B>[journey</B> opens your journey, <B>[cmdbar</B> the command bar."),
+        new("The game screen",
+            "The game is one screen: the world in the middle, with panels around it that hold everything in a fixed place.<BR><BR>" +
+            "<B>Left:</B> your portrait, your <B>player bar</B> (health, mana and stamina, Str/Dex/Int with their locks, your " +
+            "gold, weight and the rest of the info bar, and buttons for the paperdoll, backpack, skills, journal, maps, " +
+            "options and help), then your companion and hero plates and any party members.<BR>" +
+            "<B>Right:</B> the minimap, quest tracker, skill tracker and the assistant, then target health bars.<BR>" +
+            "<B>Bottom:</B> your backpack, your <B>buffs</B> (with time left), your gear's condition, the journal and your " +
+            "hotbar.<BR><BR>" +
+            "Windows you open (paperdoll, skills, books, other bags, the world map) open at fixed spots over the world. " +
+            "<B>Edit layout</B> (bottom corner of the right panel) lets you nudge pieces; <B>Lock layout</B> keeps them, " +
+            "<B>Reset</B> puts everything back. Type <B>-frame</B> to turn the frame off or on.<BR><BR>" +
+            "Handy: double-click gear in your backpack to put it on; double-click your own corpse to take everything back."),
+        new("Playing with friends",
+            "Everyone installs the game. One player <B>hosts</B>: \"Host a game for friends\" opens their world to others and " +
+            "shows a <B>join code</B> (copied to the clipboard). Friends use \"Join a friend's game\", paste the code and " +
+            "choose which of their characters to bring.<BR><BR>" +
+            "<B>Your character travels with you.</B> In a friend's world you make a new character and your traveller takes its " +
+            "place: stats, skills, class, story and Virtues, everything you wear and carry, your cat or dog and your hero. " +
+            "Progress made there comes home with you: the world you play in keeps sending your character back to your " +
+            "computer, and your own world picks it up next time. Bank boxes stay in each world. <B>[travelsave</B> " +
+            "refreshes your character's travel copy now.<BR><BR>" +
+            "While other players are in the world, hero companions wait with Kaelin and come back when you're alone.<BR><BR>" +
+            "Can't connect? The host's router must let friends in: the game asks it automatically, but some routers refuse. " +
+            "Then forward port 2595 (TCP) to the host's computer, or all use a free VPN such as Tailscale."),
         new("The story: three acts",
             "After the prologue, Kaelin carries the story on: <B>Act I: Mondain's Remnant</B> (Covetous, Shame), " +
             "<B>Act II: Minax and the Time Doors</B> (Deceit, Destard, Hythloth) and <B>Act III: Exodus</B> (Fire, Ice).<BR><BR>" +

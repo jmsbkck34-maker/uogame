@@ -1,0 +1,334 @@
+"""Builds the shard's wiki: a static website (HTML, CSS, JS, images) for Cloudflare Pages or any static host.
+
+Content comes from the game itself, so the wiki stays in step with it:
+  - the in-game guide's topics   (Projects/UOContent/Custom/Misc/ShardGuide.cs)
+  - player commands and hotkeys  (the "In-Game Commands.md" doc, player sections only; optional)
+  - the bestiary                 (tools/animforge/models: every creature model, with a picture)
+  - hand-written pages           (tools/wiki/pages/*.html, e.g. download and install)
+
+Usage (from tools/wiki):
+    ..\\.venv\\Scripts\\python.exe build_wiki.py [--out dist] [--name "My Shard"] [--download URL] [--commands PATH]
+Then upload the dist folder to Cloudflare Pages (see README.md).
+"""
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+GUIDE = os.path.join(REPO, 'Projects', 'UOContent', 'Custom', 'Misc', 'ShardGuide.cs')
+MODELS = os.path.join(REPO, 'tools', 'animforge', 'models')
+DEFAULT_COMMANDS = os.path.join(os.path.expanduser('~'), 'OneDrive', 'Documents', 'UO Shard Docs', 'In-Game Commands.md')
+
+# Sidebar sections: guide topics by title (anything not listed goes under "More").
+SECTIONS = [
+    ('Getting started', ['Start here', 'download', 'Playing with friends', 'The game screen', 'The Shard Hub']),
+    ('Story and world', ['The story: three acts', 'The Eight Virtues', 'The world', 'Event dungeons (rifts)',
+                         'Champions and power scrolls', 'Bosses and adventures', 'Town invasions', 'Paragons and contracts']),
+    ('Your character', ['Classes and skills', 'Talismans, sigils and Class Trials', 'Your character',
+                        'Boosts and skill gains', 'Crafting', 'PvP and murderers', 'Fun and trade']),
+    ('Companions', ['Companions', 'Warbeasts', 'Other pets and mounts']),
+    ('Tools', ['The built-in assistant', 'Scripts and macros', 'commands']),
+    ('Reference', ['bestiary']),
+]
+
+
+def slug(title):
+    return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+
+
+# ---------------------------------------------------------------- guide topics (from the game code)
+
+def guide_topics():
+    src = open(GUIDE, encoding='utf-8-sig').read()
+    body = src[src.index('Topics ='):]
+    body = body[body.index('{') + 1:body.index('\n    };')]
+    topics = []
+    for chunk in re.split(r'\n        new\(', '\n' + body)[1:]:
+        literals = [l.replace('\\"', '"').replace('\\\\', '\\') for l in re.findall(r'"((?:[^"\\]|\\.)*)"', chunk)]
+        if len(literals) >= 2:
+            topics.append((literals[0], ''.join(literals[1:])))
+    return topics
+
+
+def uo_html(text):
+    """The game's gump HTML to web HTML."""
+    t = text
+    t = re.sub(r'(?i)<BASEFONT[^>]*>|</BASEFONT>|</?CENTER>|</?DIV[^>]*>', '', t)
+    t = re.sub(r'(?i)<BR>', '<br>', t)
+    t = re.sub(r'(?i)<(/?)B>', r'<\1strong>', t)
+    t = re.sub(r'(?i)<(/?)I>', r'<\1em>', t)
+    # [command and -command words as code
+    t = re.sub(r'(?<![\w>])(\[[a-z][a-z0-9]*(?: [a-z0-9<>\-]+)?)', lambda m: f'<code>{m.group(1)}</code>', t)
+    t = re.sub(r'(?<=\s)(-frame)\b', r'<code>\1</code>', t)
+    paras = [p.strip() for p in re.split(r'(?:<br>\s*){2,}', t) if p.strip()]
+    out = []
+    for p in paras:
+        lines = [l.strip() for l in p.split('<br>') if l.strip()]
+        if len(lines) > 1 and all(re.match(r'^\d+\.\s', l) for l in lines[1:] if l):
+            head, items = (lines[0], lines[1:]) if not re.match(r'^\d+\.', lines[0]) else ('', lines)
+            if head:
+                out.append(f'<p>{head}</p>')
+            out.append('<ol>' + ''.join(f'<li>{re.sub(r"^\d+\.\s*", "", l)}</li>' for l in items) + '</ol>')
+        else:
+            out.append('<p>' + '<br>'.join(lines) + '</p>')
+    return '\n'.join(out)
+
+
+# ---------------------------------------------------------------- commands (from the commands doc, player parts only)
+
+PLAYER_SECTIONS = ('Player commands', 'Assist hotkeys', 'Hero orders')
+
+
+def md_inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
+    return t
+
+
+def md_to_html(md):
+    out, table, para = [], [], []
+
+    def flush():
+        if table:
+            rows = [r for r in table if not re.match(r'^\|\s*-', r)]
+            cells = [[c.strip() for c in r.strip().strip('|').split('|')] for r in rows]
+            h = '<table><thead><tr>' + ''.join(f'<th>{md_inline(c)}</th>' for c in cells[0]) + '</tr></thead><tbody>'
+            h += ''.join('<tr>' + ''.join(f'<td>{md_inline(c)}</td>' for c in r) + '</tr>' for r in cells[1:])
+            out.append(h + '</tbody></table>')
+            table.clear()
+        if para:
+            out.append('<p>' + md_inline(' '.join(para)) + '</p>')
+            para.clear()
+
+    lists = []
+    for line in md.splitlines():
+        if line.startswith('|'):
+            if para:
+                flush()
+            table.append(line)
+            continue
+        if table:
+            flush()
+        if not line.strip():
+            flush()
+            if lists:
+                out.append('<ul>' + ''.join(lists) + '</ul>')
+                lists = []
+            continue
+        m = re.match(r'^(#{2,4})\s+(.*)', line)
+        if m:
+            flush()
+            level = len(m.group(1))
+            out.append(f'<h{level}>{md_inline(m.group(2))}</h{level}>')
+        elif re.match(r'^\s*[-*]\s+', line):
+            flush()
+            lists.append('<li>' + md_inline(re.sub(r'^\s*[-*]\s+', '', line)) + '</li>')
+        else:
+            para.append(line.strip())
+    flush()
+    if lists:
+        out.append('<ul>' + ''.join(lists) + '</ul>')
+    return '\n'.join(out)
+
+
+def commands_page(path):
+    if not path or not os.path.exists(path):
+        return None
+    md = open(path, encoding='utf-8-sig').read()
+    parts = re.split(r'(?m)^(?=## )', md)
+    keep = [p for p in parts if p.startswith('## ') and p[3:].strip().startswith(PLAYER_SECTIONS)]
+    return md_to_html('\n'.join(keep)) if keep else None
+
+
+# ---------------------------------------------------------------- bestiary (creature models)
+
+def bestiary(out_dir):
+    if not os.path.isdir(MODELS):
+        return None
+    img_dir = os.path.join(out_dir, 'img', 'bestiary')
+    os.makedirs(img_dir, exist_ok=True)
+    groups = {}
+    for folder in sorted(os.listdir(MODELS)):
+        meta = os.path.join(MODELS, folder, 'model.json')
+        if not os.path.exists(meta):
+            continue
+        info = json.load(open(meta, encoding='utf-8-sig'))
+        kind = info.get('kind', 'monster')
+        if kind == 'people':
+            continue  # townsfolk and player bodies: not creatures
+        frame = None
+        for action in ('stand', 'walk', 'fidget1'):
+            for d in ('downleft', 'down', 'left'):
+                p = os.path.join(MODELS, folder, action, d)
+                if os.path.isdir(p):
+                    pngs = sorted(f for f in os.listdir(p) if f.endswith('.png'))
+                    if pngs:
+                        frame = os.path.join(p, pngs[0])
+                        break
+            if frame:
+                break
+        if not frame:
+            continue
+        im = Image.open(frame).convert('RGBA')
+        box = im.getbbox()
+        if not box:
+            continue
+        im = im.crop(box)
+        scale = 2 if max(im.size) < 90 else 1
+        im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+        im.save(os.path.join(img_dir, folder + '.png'), optimize=True)
+        groups.setdefault('Animals' if kind == 'animal' else 'Monsters', []).append((info.get('name', folder), folder))
+
+    h = ['<p>Every creature in the world has its own model, drawn for this shard. '
+         f'{sum(len(v) for v in groups.values())} so far.</p>',
+         '<input id="beast-filter" class="filter" placeholder="Filter creatures..." autocomplete="off">']
+    for group in ('Monsters', 'Animals'):
+        items = sorted(groups.get(group, []))
+        if not items:
+            continue
+        h.append(f'<h2>{group}</h2><div class="beasts">')
+        for name, folder in items:
+            h.append(f'<figure class="beast" data-name="{html.escape(name.lower())}"><div class="pic">'
+                     f'<img loading="lazy" src="img/bestiary/{folder}.png" alt="{html.escape(name)}"></div>'
+                     f'<figcaption>{html.escape(name)}</figcaption></figure>')
+        h.append('</div>')
+    return '\n'.join(h)
+
+
+# ---------------------------------------------------------------- site
+
+def page(site, title, slug_, body, nav, description=''):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} - {html.escape(site)} Wiki</title>
+<meta name="description" content="{html.escape(description or title)}">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html"><span class="gem">&#9670;</span> {html.escape(site)} <small>Wiki</small></a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki..." autocomplete="off"><div id="results"></div></div>
+</header>
+<div class="wrap">
+<nav class="side">{nav(slug_)}</nav>
+<main>
+<article>
+<h1>{html.escape(title)}</h1>
+{body}
+</article>
+<footer>{html.escape(site)} is a fan-made game built on ModernUO and ClassicUO. Ultima Online is a trademark of
+Electronic Arts; this project is not affiliated with or endorsed by EA.</footer>
+</main>
+</div>
+<script src="search.js"></script>
+</body>
+</html>
+'''
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(HERE, 'dist'))
+    ap.add_argument('--name', default='My Shard')
+    ap.add_argument('--download', default='', help='where players download the installer (shown on the install page)')
+    ap.add_argument('--commands', default=DEFAULT_COMMANDS)
+    a = ap.parse_args()
+
+    out = a.out
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    for f in ('style.css', 'search.js', 'favicon.svg', '_headers'):
+        shutil.copy(os.path.join(HERE, 'static', f), os.path.join(out, f))
+
+    pages = {}  # slug -> (title, html body, plain text)
+    for title, raw in guide_topics():
+        if title == 'Player commands':
+            continue  # the Commands page covers it
+        pages[slug(title)] = (title, uo_html(raw))
+
+    for f in sorted(os.listdir(os.path.join(HERE, 'pages'))):
+        if f.endswith('.html'):
+            text = open(os.path.join(HERE, 'pages', f), encoding='utf-8').read()
+            m = re.match(r'<!--\s*title:\s*(.*?)\s*-->', text)
+            body = text.replace('{{SITE}}', html.escape(a.name)).replace(
+                '{{DOWNLOAD}}', html.escape(a.download) if a.download else '#download-link-coming-soon')
+            pages[f[:-5]] = (m.group(1) if m else f[:-5], body)
+
+    cmds = commands_page(a.commands)
+    if cmds:
+        pages['commands'] = ('Commands', cmds)
+    beasts = bestiary(out)
+    if beasts:
+        pages['bestiary'] = ('Bestiary', beasts)
+
+    # Sidebar
+    by_title = {t: s for s, (t, _) in pages.items()}
+    placed = set()
+    groups = []
+    for name, entries in SECTIONS:
+        links = []
+        for e in entries:
+            s = e if e in pages else by_title.get(e)
+            if s and s in pages:
+                links.append(s)
+                placed.add(s)
+        groups.append((name, links))
+    rest = [s for s in pages if s not in placed and s != 'index']
+    if rest:
+        groups.append(('More', rest))
+
+    def nav(current):
+        h = []
+        for name, links in groups:
+            if not links:
+                continue
+            h.append(f'<h4>{html.escape(name)}</h4><ul>')
+            for s in links:
+                cls = ' class="on"' if s == current else ''
+                h.append(f'<li><a{cls} href="{s}.html">{html.escape(pages[s][0])}</a></li>')
+            h.append('</ul>')
+        return ''.join(h)
+
+    # Home
+    cards = []
+    for name, links in groups:
+        if links:
+            cards.append(f'<section class="card"><h3>{html.escape(name)}</h3><ul>' +
+                         ''.join(f'<li><a href="{s}.html">{html.escape(pages[s][0])}</a></li>' for s in links) + '</ul></section>')
+    home = f'''<p class="lead">Mondain is dead and his Gem of Immortality lies shattered. Each world is one shard of it,
+and you are a <strong>Shardwalker</strong>. {html.escape(a.name)} is a single-player Ultima Online-style adventure you can
+share with friends: a story in three acts, classes and talismans, companions who grow into Warbeasts, and a world
+redrawn from the ground up.</p>
+<p><a class="button" href="download.html">Download and install</a> <a class="button ghost" href="start-here.html">Start here</a></p>
+<div class="cards">{''.join(cards)}</div>'''
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(a.name, 'Welcome', 'index', home, nav))
+
+    index = []
+    for s, (title, body) in pages.items():
+        open(os.path.join(out, s + '.html'), 'w', encoding='utf-8').write(page(a.name, title, s, body, nav))
+        text = re.sub(r'<[^>]+>', ' ', body)
+        index.append({'t': title, 'u': s + '.html', 'x': re.sub(r'\s+', ' ', html.unescape(text)).strip()[:4000]})
+    json.dump(index, open(os.path.join(out, 'search-index.json'), 'w', encoding='utf-8'))
+
+    notfound = '<p>That page isn\'t here. Try the search, or go back to the <a href="index.html">front page</a>.</p>'
+    open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(page(a.name, 'Page not found', '404', notfound, nav))
+
+    total = sum(len(fs) for _, _, fs in os.walk(out))
+    print(f'Wiki: {len(pages) + 1} pages, {total} files -> {out}')
+
+
+if __name__ == '__main__':
+    main()

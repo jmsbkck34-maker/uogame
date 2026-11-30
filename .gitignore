@@ -70,6 +70,7 @@
 !/tools/worldart/
 !/tools/shardpack/
 !/tools/HELPER-START-HERE.md
+!/tools/wiki/
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/
@@ -86,3 +87,4 @@
 
 # Players' own imported scripts
 /Scripts/
+/tools/wiki/dist/
