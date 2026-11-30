@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**2714 of 9770 lines in our own words.**
+**2954 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 2229 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 2469 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -2731,246 +2731,246 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1062482 | message | 1 | VendorRentalGumps | yes |
 | 1062483 | message | 1 | VendorRentalGumps | yes |
 | 1062487 | message | 1 | BaseHouse | yes |
-| 1062491 | message | 1 | InteriorDecorator |  |
-| 1062494 | message | 1 | PlayerVendor |  |
-| 1062496 | message | 1 | PlayerVendor |  |
-| 1062497 | property | 1 | HouseSign |  |
-| 1062499 | message | 1 | VendorRentalGumps |  |
-| 1062500 | message | 1 | VendorRentalGumps |  |
-| 1062501 | message | 1 | VendorRentalGumps |  |
-| 1062503 | message | 1 | RentedVendor |  |
-| 1062504 | message | 1 | RentedVendor |  |
-| 1062506 | message | 1 | RentedVendor |  |
-| 1062508 | message | 1 | VendorRentalGumps |  |
-| 1062510 | message | 1 | VendorRentalGumps |  |
-| 1062511 | message | 1 | VendorRentalGumps |  |
-| 1062512 | message | 1 | VendorRentalGumps |  |
-| 1062513 | message | 1 | VendorRentalGumps |  |
-| 1062524 | message | 1 | PagePromptGump |  |
-| 1062610 | message | 1 | PageResponseGump |  |
-| 1062611 | message | 1 | PageResponseGump |  |
-| 1062638 | message | 1 | PagePromptGump |  |
-| 1062695 | message | 1 | MahjongDices |  |
-| 1062696 | message | 1 | MahjongGame |  |
-| 1062697 | message | 1 | MahjongPlayers |  |
-| 1062698 | message | 1 | MahjongPlayers |  |
-| 1062699 | message | 1 | MahjongPlayers |  |
-| 1062715 | message | 1 | MahjongGame |  |
-| 1062716 | message | 1 | MahjongGame |  |
-| 1062717 | property | 1 | MahjongGame |  |
-| 1062718 | property | 1 | MahjongGame |  |
-| 1062722 | message | 1 | RunebookGump |  |
-| 1062723 | message | 1 | RunebookGump |  |
-| 1062724 | message | 1 | RunebookGump |  |
-| 1062762 | message | 1 | MahjongPlayers |  |
-| 1062771 | message | 1 | MahjongGame |  |
-| 1062772 | message | 1 | MahjongPlayers |  |
-| 1062773 | message | 1 | MahjongPlayers |  |
-| 1062774 | message | 1 | MahjongPlayers |  |
-| 1062775 | message | 1 | MahjongPlayers |  |
-| 1062776 | message | 1 | MahjongPlayers |  |
-| 1062777 | message | 1 | MahjongGame |  |
-| 1062778 | message | 1 | MahjongGame |  |
-| 1062840 | message | 1 | Wreath |  |
-| 1062841 | property | 1 | Snowman |  |
-| 1062844 | message | 1 | Ore |  |
-| 1062845 | message | 1 | Scissors |  |
-| 1062925 | property | 1 | RoseOfTrinsic |  |
-| 1062939 | message | 1 | CreateGuildGump |  |
-| 1062940 | message | 1 | CreateGuildGump |  |
-| 1062941 | message | 1 | CreateGuildGump |  |
-| 1062946 | message | 1 | GuildInvitationRequest |  |
-| 1062966 | message | 1 | OtherGuildInfo |  |
-| 1062967 | message | 1 | OtherGuildInfo |  |
-| 1062968 | message | 1 | OtherGuildInfo |  |
-| 1062975 | message | 1 | OtherGuildInfo |  |
-| 1062979 | message | 1 | WarDeclarationGump |  |
-| 1062992 | message | 1 | GuildRosterGump |  |
-| 1062993 | message | 1 | GuildMemberInfoGump |  |
-| 1062994 | message | 1 | GuildMemberInfoGump |  |
-| 1062995 | message | 1 | GuildMemberInfoGump |  |
-| 1062997 | message | 1 | GuildMemberInfoGump |  |
-| 1063000 | message | 1 | CreateGuildGump |  |
-| 1063001 | message | 1 | CreateGuildGump |  |
-| 1063005 | message | 1 | AdvancedSearch |  |
-| 1063006 | message | 1 | AdvancedSearch |  |
-| 1063007 | message | 1 | AdvancedSearch |  |
-| 1063009 | message | 1 | WarDeclarationGump |  |
-| 1063010 | message | 1 | WarDeclarationGump |  |
-| 1063011 | message | 1 | WarDeclarationGump |  |
-| 1063012 | message | 1 | WarDeclarationGump |  |
-| 1063018 | message | 1 | GuildMemberInfoGump |  |
-| 1063035 | message | 1 | CreateGuildGump |  |
-| 1063036 | message | 1 | CreateGuildGump |  |
-| 1063037 | message | 1 | CreateGuildGump |  |
-| 1063038 | message | 1 | Objectives |  |
-| 1063039 | message | 1 | Objectives |  |
-| 1063048 | message | 1 | GuildRosterGump |  |
-| 1063049 | message | 1 | GuildRosterGump |  |
-| 1063050 | message | 1 | GuildRosterGump |  |
-| 1063051 | message | 1 | GuildRosterGump |  |
-| 1063052 | message | 1 | GuildRosterGump |  |
-| 1063053 | message | 1 | GuildRosterGump |  |
-| 1063056 | message | 1 | GuildInvitationRequest |  |
-| 1063083 | message | 1 | DiplomacyGump |  |
-| 1063084 | message | 1 | GuildInfoGump |  |
-| 1063085 | message | 1 | GuildInfoGump |  |
-| 1063086 | message | 1 | Stealth |  |
-| 1063088 | message | 1 | ShadowJump |  |
-| 1063090 | message | 1 | Backstab |  |
-| 1063092 | message | 1 | DeathStrike |  |
-| 1063093 | message | 1 | DeathStrike |  |
-| 1063094 | message | 1 | DeathStrike |  |
-| 1063096 | message | 1 | FocusAttack |  |
-| 1063097 | message | 1 | FocusAttack |  |
-| 1063098 | message | 1 | FocusAttack |  |
-| 1063100 | message | 1 | KiAttack |  |
-| 1063101 | message | 1 | KiAttack |  |
-| 1063102 | message | 1 | KiAttack |  |
-| 1063106 | message | 1 | BaseAI |  |
-| 1063108 | message | 1 | AnimalForm |  |
-| 1063115 | message | 1 | Confidence |  |
-| 1063116 | message | 1 | Confidence |  |
-| 1063117 | message | 1 | BaseWeapon |  |
-| 1063118 | message | 1 | CounterAttack |  |
-| 1063119 | message | 1 | CounterAttack |  |
-| 1063120 | message | 1 | Evasion |  |
-| 1063121 | message | 1 | Evasion |  |
-| 1063123 | message | 1 | MomentumStrike |  |
-| 1063124 | message | 1 | AdvancedSearch |  |
-| 1063127 | message | 1 | KiAttack |  |
-| 1063129 | message | 1 | SurpriseAttack |  |
-| 1063130 | message | 1 | SurpriseAttack |  |
-| 1063134 | message | 1 | MirrorImage |  |
-| 1063139 | message | 1 | OtherGuildInfo |  |
-| 1063140 | message | 1 | BaseWeapon |  |
-| 1063141 | message | 1 | BaseWeapon |  |
-| 1063142 | message | 1 | PlayerMobile |  |
-| 1063143 | message | 1 | GuildMemberInfoGump |  |
-| 1063144 | message | 1 | GuildMemberInfoGump |  |
-| 1063146 | message | 1 | GuildMemberInfoGump |  |
-| 1063149 | message | 1 | GuildMemberInfoGump |  |
-| 1063151 | message | 1 | GuildMemberInfoGump |  |
-| 1063152 | message | 1 | GuildMemberInfoGump |  |
-| 1063157 | message | 1 | GuildMemberInfoGump |  |
-| 1063158 | message | 1 | GuildMemberInfoGump |  |
-| 1063159 | message | 1 | GuildMemberInfoGump |  |
-| 1063160 | message | 1 | Honor |  |
-| 1063166 | message | 1 | Honor |  |
-| 1063168 | message | 1 | LightningStrike |  |
-| 1063169 | message | 1 | LightningStrike |  |
-| 1063171 | message | 1 | MomentumStrike |  |
-| 1063172 | message | 1 | MomentumStrike |  |
-| 1063207 | message | 1 | Objectives |  |
-| 1063222 | message | 1 | Stealing |  |
-| 1063230 | message | 1 | Honor |  |
-| 1063232 | message | 1 | Honor |  |
-| 1063233 | message | 1 | Honor |  |
-| 1063234 | message | 1 | Honor |  |
-| 1063235 | message | 1 | Honor |  |
-| 1063236 | message | 1 | Honor |  |
-| 1063238 | message | 1 | CreateGuildGump |  |
-| 1063240 | message | 1 | Honor |  |
-| 1063241 | message | 1 | Relnia |  |
-| 1063249 | message | 1 | GuildInvitationRequest |  |
-| 1063250 | message | 1 | GuildInvitationRequest |  |
-| 1063251 | message | 1 | HonorCandle |  |
-| 1063254 | message | 1 | HonorContext |  |
-| 1063255 | message | 1 | HonorContext |  |
-| 1063257 | message | 1 | HonorContext |  |
-| 1063303 | message | 1 | NinjaWeapons |  |
-| 1063305 | message | 1 | Scissors |  |
-| 1063322 | message | 1 | AnsellaGryen |  |
-| 1063332 | message | 1 | GuildInfoGump |  |
-| 1063333 | message | 1 | GuildMemberInfoGump |  |
-| 1063334 | message | 1 | GuildRosterGump |  |
-| 1063345 | message | 1 | Block |  |
-| 1063346 | message | 1 | Block |  |
-| 1063348 | message | 1 | DoubleShot |  |
-| 1063349 | message | 1 | DoubleShot |  |
-| 1063350 | message | 1 | ArmorPierce |  |
-| 1063351 | message | 1 | ArmorPierce |  |
-| 1063352 | message | 1 | NinjaSpell |  |
-| 1063353 | message | 1 | DefenseMastery |  |
-| 1063356 | message | 1 | NerveStrike |  |
-| 1063357 | message | 1 | NerveStrike |  |
-| 1063358 | message | 1 | TalonStrike |  |
-| 1063359 | message | 1 | TalonStrike |  |
-| 1063360 | message | 1 | Feint |  |
-| 1063361 | message | 1 | Feint |  |
-| 1063362 | message | 1 | DualWield |  |
-| 1063394 | message | 1 | AnimalForm |  |
-| 1063424 | message | 1 | GuildMemberInfoGump |  |
-| 1063425 | message | 1 | GuildMemberInfoGump |  |
-| 1063428 | message | 1 | OtherGuildInfo |  |
-| 1063434 | message | 1 | OtherGuildInfo |  |
-| 1063439 | message | 1 | OtherGuildInfo |  |
-| 1063455 | message | 1 | SetSecureLevelGump |  |
-| 1063483 | property | 1 | BaseSpawner |  |
-| 1070699 | message | 1 | CreateGuildGump |  |
-| 1070712 | message | 1 | SoulStone |  |
-| 1070713 | message | 1 | SoulStone |  |
-| 1070714 | message | 1 | SoulStone |  |
-| 1070718 | message | 1 | SoulStone |  |
-| 1070719 | message | 1 | SoulStone |  |
-| 1070720 | message | 1 | SoulStone |  |
-| 1070721 | property | 1 | SoulStone |  |
-| 1070723 | message | 1 | SoulStone |  |
-| 1070724 | message | 1 | SoulStone |  |
-| 1070725 | message | 1 | SoulStone |  |
-| 1070726 | message | 1 | SoulStone |  |
-| 1070727 | message | 1 | SoulStone |  |
-| 1070728 | message | 1 | SoulStone |  |
-| 1070729 | message | 1 | SoulStone |  |
-| 1070730 | message | 1 | SoulStone |  |
-| 1070731 | message | 1 | SoulStone |  |
-| 1070733 | message | 1 | SoulStone |  |
-| 1070734 | message | 1 | SoulStone |  |
-| 1070735 | message | 1 | SoulStone |  |
-| 1070766 | message | 1 | GuildRosterGump |  |
-| 1070767 | message | 1 | NinjaWeapons |  |
-| 1070768 | message | 1 | SamuraiSpell |  |
-| 1070770 | message | 1 | DoubleShot |  |
-| 1070771 | message | 1 | PlayerMobile |  |
-| 1070774 | message | 1 | GuildInfoGump |  |
-| 1070775 | message | 1 | GuildInfoGump |  |
-| 1070777 | message | 1 | GuildInfoGump |  |
-| 1070778 | message | 1 | GuildInfoGump |  |
-| 1070779 | message | 1 | DeathStrike |  |
-| 1070785 | message | 1 | LeatherNinjaBelt |  |
-| 1070793 | message | 1 | AnimalLore |  |
-| 1070800 | message | 1 | CraftItem |  |
-| 1070801 | message | 1 | IndecipherableMap |  |
-| 1070821 | message | 1 | DeathWatchBeetle |  |
-| 1070822 | message | 1 | Origami |  |
-| 1070824 | message | 1 | BloodBathAttack |  |
-| 1070825 | message | 1 | BloodBathAttack |  |
-| 1070826 | message | 1 | BloodBathAttack |  |
-| 1070828 | message | 1 | KazeKemono |  |
-| 1070844 | message | 1 | AOS |  |
-| 1070845 | message | 1 | RuneCorruption |  |
-| 1070847 | message | 1 | DrainLifeAttack |  |
-| 1070848 | message | 1 | DrainLifeAttack |  |
-| 1070851 | message | 1 | KazeKemono |  |
-| 1070860 | message | 1 | BaseWand |  |
-| 1070883 | message | 1 | Mistletoe |  |
-| 1070884 | message | 1 | CreateGuildGump |  |
-| 1070885 | message | 1 | CreateGuildGump |  |
-| 1070886 | message | 1 | OtherGuildInfo |  |
-| 1070887 | message | 1 | OtherGuildInfo |  |
-| 1070929 | message | 1 | BasePigmentsOfTokuno |  |
-| 1070930 | message | 1 | BasePigmentsOfTokuno |  |
-| 1070932 | message | 1 | BasePigmentsOfTokuno |  |
-| 1070948 | message | 1 | BaseAI |  |
-| 1070951 | message | 1 | PetOrders |  |
-| 1070952 | message | 1 | PetOrders |  |
-| 1070953 | message | 1 | PetOrders |  |
-| 1070974 | message | 1 | SoulStone |  |
-| 1070975 | message | 1 | SoulStone |  |
-| 1071020 | message | 1 | PlayerMobile |  |
-| 1071021 | message | 1 | CancelRenewInventoryInsuranceGump |  |
-| 1071022 | message | 1 | CancelRenewInventoryInsuranceGump |  |
-| 1071182 | message | 1 | Cow |  |
+| 1062491 | message | 1 | InteriorDecorator | yes |
+| 1062494 | message | 1 | PlayerVendor | yes |
+| 1062496 | message | 1 | PlayerVendor | yes |
+| 1062497 | property | 1 | HouseSign | yes |
+| 1062499 | message | 1 | VendorRentalGumps | yes |
+| 1062500 | message | 1 | VendorRentalGumps | yes |
+| 1062501 | message | 1 | VendorRentalGumps | yes |
+| 1062503 | message | 1 | RentedVendor | yes |
+| 1062504 | message | 1 | RentedVendor | yes |
+| 1062506 | message | 1 | RentedVendor | yes |
+| 1062508 | message | 1 | VendorRentalGumps | yes |
+| 1062510 | message | 1 | VendorRentalGumps | yes |
+| 1062511 | message | 1 | VendorRentalGumps | yes |
+| 1062512 | message | 1 | VendorRentalGumps | yes |
+| 1062513 | message | 1 | VendorRentalGumps | yes |
+| 1062524 | message | 1 | PagePromptGump | yes |
+| 1062610 | message | 1 | PageResponseGump | yes |
+| 1062611 | message | 1 | PageResponseGump | yes |
+| 1062638 | message | 1 | PagePromptGump | yes |
+| 1062695 | message | 1 | MahjongDices | yes |
+| 1062696 | message | 1 | MahjongGame | yes |
+| 1062697 | message | 1 | MahjongPlayers | yes |
+| 1062698 | message | 1 | MahjongPlayers | yes |
+| 1062699 | message | 1 | MahjongPlayers | yes |
+| 1062715 | message | 1 | MahjongGame | yes |
+| 1062716 | message | 1 | MahjongGame | yes |
+| 1062717 | property | 1 | MahjongGame | yes |
+| 1062718 | property | 1 | MahjongGame | yes |
+| 1062722 | message | 1 | RunebookGump | yes |
+| 1062723 | message | 1 | RunebookGump | yes |
+| 1062724 | message | 1 | RunebookGump | yes |
+| 1062762 | message | 1 | MahjongPlayers | yes |
+| 1062771 | message | 1 | MahjongGame | yes |
+| 1062772 | message | 1 | MahjongPlayers | yes |
+| 1062773 | message | 1 | MahjongPlayers | yes |
+| 1062774 | message | 1 | MahjongPlayers | yes |
+| 1062775 | message | 1 | MahjongPlayers | yes |
+| 1062776 | message | 1 | MahjongPlayers | yes |
+| 1062777 | message | 1 | MahjongGame | yes |
+| 1062778 | message | 1 | MahjongGame | yes |
+| 1062840 | message | 1 | Wreath | yes |
+| 1062841 | property | 1 | Snowman | yes |
+| 1062844 | message | 1 | Ore | yes |
+| 1062845 | message | 1 | Scissors | yes |
+| 1062925 | property | 1 | RoseOfTrinsic | yes |
+| 1062939 | message | 1 | CreateGuildGump | yes |
+| 1062940 | message | 1 | CreateGuildGump | yes |
+| 1062941 | message | 1 | CreateGuildGump | yes |
+| 1062946 | message | 1 | GuildInvitationRequest | yes |
+| 1062966 | message | 1 | OtherGuildInfo | yes |
+| 1062967 | message | 1 | OtherGuildInfo | yes |
+| 1062968 | message | 1 | OtherGuildInfo | yes |
+| 1062975 | message | 1 | OtherGuildInfo | yes |
+| 1062979 | message | 1 | WarDeclarationGump | yes |
+| 1062992 | message | 1 | GuildRosterGump | yes |
+| 1062993 | message | 1 | GuildMemberInfoGump | yes |
+| 1062994 | message | 1 | GuildMemberInfoGump | yes |
+| 1062995 | message | 1 | GuildMemberInfoGump | yes |
+| 1062997 | message | 1 | GuildMemberInfoGump | yes |
+| 1063000 | message | 1 | CreateGuildGump | yes |
+| 1063001 | message | 1 | CreateGuildGump | yes |
+| 1063005 | message | 1 | AdvancedSearch | yes |
+| 1063006 | message | 1 | AdvancedSearch | yes |
+| 1063007 | message | 1 | AdvancedSearch | yes |
+| 1063009 | message | 1 | WarDeclarationGump | yes |
+| 1063010 | message | 1 | WarDeclarationGump | yes |
+| 1063011 | message | 1 | WarDeclarationGump | yes |
+| 1063012 | message | 1 | WarDeclarationGump | yes |
+| 1063018 | message | 1 | GuildMemberInfoGump | yes |
+| 1063035 | message | 1 | CreateGuildGump | yes |
+| 1063036 | message | 1 | CreateGuildGump | yes |
+| 1063037 | message | 1 | CreateGuildGump | yes |
+| 1063038 | message | 1 | Objectives | yes |
+| 1063039 | message | 1 | Objectives | yes |
+| 1063048 | message | 1 | GuildRosterGump | yes |
+| 1063049 | message | 1 | GuildRosterGump | yes |
+| 1063050 | message | 1 | GuildRosterGump | yes |
+| 1063051 | message | 1 | GuildRosterGump | yes |
+| 1063052 | message | 1 | GuildRosterGump | yes |
+| 1063053 | message | 1 | GuildRosterGump | yes |
+| 1063056 | message | 1 | GuildInvitationRequest | yes |
+| 1063083 | message | 1 | DiplomacyGump | yes |
+| 1063084 | message | 1 | GuildInfoGump | yes |
+| 1063085 | message | 1 | GuildInfoGump | yes |
+| 1063086 | message | 1 | Stealth | yes |
+| 1063088 | message | 1 | ShadowJump | yes |
+| 1063090 | message | 1 | Backstab | yes |
+| 1063092 | message | 1 | DeathStrike | yes |
+| 1063093 | message | 1 | DeathStrike | yes |
+| 1063094 | message | 1 | DeathStrike | yes |
+| 1063096 | message | 1 | FocusAttack | yes |
+| 1063097 | message | 1 | FocusAttack | yes |
+| 1063098 | message | 1 | FocusAttack | yes |
+| 1063100 | message | 1 | KiAttack | yes |
+| 1063101 | message | 1 | KiAttack | yes |
+| 1063102 | message | 1 | KiAttack | yes |
+| 1063106 | message | 1 | BaseAI | yes |
+| 1063108 | message | 1 | AnimalForm | yes |
+| 1063115 | message | 1 | Confidence | yes |
+| 1063116 | message | 1 | Confidence | yes |
+| 1063117 | message | 1 | BaseWeapon | yes |
+| 1063118 | message | 1 | CounterAttack | yes |
+| 1063119 | message | 1 | CounterAttack | yes |
+| 1063120 | message | 1 | Evasion | yes |
+| 1063121 | message | 1 | Evasion | yes |
+| 1063123 | message | 1 | MomentumStrike | yes |
+| 1063124 | message | 1 | AdvancedSearch | yes |
+| 1063127 | message | 1 | KiAttack | yes |
+| 1063129 | message | 1 | SurpriseAttack | yes |
+| 1063130 | message | 1 | SurpriseAttack | yes |
+| 1063134 | message | 1 | MirrorImage | yes |
+| 1063139 | message | 1 | OtherGuildInfo | yes |
+| 1063140 | message | 1 | BaseWeapon | yes |
+| 1063141 | message | 1 | BaseWeapon | yes |
+| 1063142 | message | 1 | PlayerMobile | yes |
+| 1063143 | message | 1 | GuildMemberInfoGump | yes |
+| 1063144 | message | 1 | GuildMemberInfoGump | yes |
+| 1063146 | message | 1 | GuildMemberInfoGump | yes |
+| 1063149 | message | 1 | GuildMemberInfoGump | yes |
+| 1063151 | message | 1 | GuildMemberInfoGump | yes |
+| 1063152 | message | 1 | GuildMemberInfoGump | yes |
+| 1063157 | message | 1 | GuildMemberInfoGump | yes |
+| 1063158 | message | 1 | GuildMemberInfoGump | yes |
+| 1063159 | message | 1 | GuildMemberInfoGump | yes |
+| 1063160 | message | 1 | Honor | yes |
+| 1063166 | message | 1 | Honor | yes |
+| 1063168 | message | 1 | LightningStrike | yes |
+| 1063169 | message | 1 | LightningStrike | yes |
+| 1063171 | message | 1 | MomentumStrike | yes |
+| 1063172 | message | 1 | MomentumStrike | yes |
+| 1063207 | message | 1 | Objectives | yes |
+| 1063222 | message | 1 | Stealing | yes |
+| 1063230 | message | 1 | Honor | yes |
+| 1063232 | message | 1 | Honor | yes |
+| 1063233 | message | 1 | Honor | yes |
+| 1063234 | message | 1 | Honor | yes |
+| 1063235 | message | 1 | Honor | yes |
+| 1063236 | message | 1 | Honor | yes |
+| 1063238 | message | 1 | CreateGuildGump | yes |
+| 1063240 | message | 1 | Honor | yes |
+| 1063241 | message | 1 | Relnia | yes |
+| 1063249 | message | 1 | GuildInvitationRequest | yes |
+| 1063250 | message | 1 | GuildInvitationRequest | yes |
+| 1063251 | message | 1 | HonorCandle | yes |
+| 1063254 | message | 1 | HonorContext | yes |
+| 1063255 | message | 1 | HonorContext | yes |
+| 1063257 | message | 1 | HonorContext | yes |
+| 1063303 | message | 1 | NinjaWeapons | yes |
+| 1063305 | message | 1 | Scissors | yes |
+| 1063322 | message | 1 | AnsellaGryen | yes |
+| 1063332 | message | 1 | GuildInfoGump | yes |
+| 1063333 | message | 1 | GuildMemberInfoGump | yes |
+| 1063334 | message | 1 | GuildRosterGump | yes |
+| 1063345 | message | 1 | Block | yes |
+| 1063346 | message | 1 | Block | yes |
+| 1063348 | message | 1 | DoubleShot | yes |
+| 1063349 | message | 1 | DoubleShot | yes |
+| 1063350 | message | 1 | ArmorPierce | yes |
+| 1063351 | message | 1 | ArmorPierce | yes |
+| 1063352 | message | 1 | NinjaSpell | yes |
+| 1063353 | message | 1 | DefenseMastery | yes |
+| 1063356 | message | 1 | NerveStrike | yes |
+| 1063357 | message | 1 | NerveStrike | yes |
+| 1063358 | message | 1 | TalonStrike | yes |
+| 1063359 | message | 1 | TalonStrike | yes |
+| 1063360 | message | 1 | Feint | yes |
+| 1063361 | message | 1 | Feint | yes |
+| 1063362 | message | 1 | DualWield | yes |
+| 1063394 | message | 1 | AnimalForm | yes |
+| 1063424 | message | 1 | GuildMemberInfoGump | yes |
+| 1063425 | message | 1 | GuildMemberInfoGump | yes |
+| 1063428 | message | 1 | OtherGuildInfo | yes |
+| 1063434 | message | 1 | OtherGuildInfo | yes |
+| 1063439 | message | 1 | OtherGuildInfo | yes |
+| 1063455 | message | 1 | SetSecureLevelGump | yes |
+| 1063483 | property | 1 | BaseSpawner | yes |
+| 1070699 | message | 1 | CreateGuildGump | yes |
+| 1070712 | message | 1 | SoulStone | yes |
+| 1070713 | message | 1 | SoulStone | yes |
+| 1070714 | message | 1 | SoulStone | yes |
+| 1070718 | message | 1 | SoulStone | yes |
+| 1070719 | message | 1 | SoulStone | yes |
+| 1070720 | message | 1 | SoulStone | yes |
+| 1070721 | property | 1 | SoulStone | yes |
+| 1070723 | message | 1 | SoulStone | yes |
+| 1070724 | message | 1 | SoulStone | yes |
+| 1070725 | message | 1 | SoulStone | yes |
+| 1070726 | message | 1 | SoulStone | yes |
+| 1070727 | message | 1 | SoulStone | yes |
+| 1070728 | message | 1 | SoulStone | yes |
+| 1070729 | message | 1 | SoulStone | yes |
+| 1070730 | message | 1 | SoulStone | yes |
+| 1070731 | message | 1 | SoulStone | yes |
+| 1070733 | message | 1 | SoulStone | yes |
+| 1070734 | message | 1 | SoulStone | yes |
+| 1070735 | message | 1 | SoulStone | yes |
+| 1070766 | message | 1 | GuildRosterGump | yes |
+| 1070767 | message | 1 | NinjaWeapons | yes |
+| 1070768 | message | 1 | SamuraiSpell | yes |
+| 1070770 | message | 1 | DoubleShot | yes |
+| 1070771 | message | 1 | PlayerMobile | yes |
+| 1070774 | message | 1 | GuildInfoGump | yes |
+| 1070775 | message | 1 | GuildInfoGump | yes |
+| 1070777 | message | 1 | GuildInfoGump | yes |
+| 1070778 | message | 1 | GuildInfoGump | yes |
+| 1070779 | message | 1 | DeathStrike | yes |
+| 1070785 | message | 1 | LeatherNinjaBelt | yes |
+| 1070793 | message | 1 | AnimalLore | yes |
+| 1070800 | message | 1 | CraftItem | yes |
+| 1070801 | message | 1 | IndecipherableMap | yes |
+| 1070821 | message | 1 | DeathWatchBeetle | yes |
+| 1070822 | message | 1 | Origami | yes |
+| 1070824 | message | 1 | BloodBathAttack | yes |
+| 1070825 | message | 1 | BloodBathAttack | yes |
+| 1070826 | message | 1 | BloodBathAttack | yes |
+| 1070828 | message | 1 | KazeKemono | yes |
+| 1070844 | message | 1 | AOS | yes |
+| 1070845 | message | 1 | RuneCorruption | yes |
+| 1070847 | message | 1 | DrainLifeAttack | yes |
+| 1070848 | message | 1 | DrainLifeAttack | yes |
+| 1070851 | message | 1 | KazeKemono | yes |
+| 1070860 | message | 1 | BaseWand | yes |
+| 1070883 | message | 1 | Mistletoe | yes |
+| 1070884 | message | 1 | CreateGuildGump | yes |
+| 1070885 | message | 1 | CreateGuildGump | yes |
+| 1070886 | message | 1 | OtherGuildInfo | yes |
+| 1070887 | message | 1 | OtherGuildInfo | yes |
+| 1070929 | message | 1 | BasePigmentsOfTokuno | yes |
+| 1070930 | message | 1 | BasePigmentsOfTokuno | yes |
+| 1070932 | message | 1 | BasePigmentsOfTokuno | yes |
+| 1070948 | message | 1 | BaseAI | yes |
+| 1070951 | message | 1 | PetOrders | yes |
+| 1070952 | message | 1 | PetOrders | yes |
+| 1070953 | message | 1 | PetOrders | yes |
+| 1070974 | message | 1 | SoulStone | yes |
+| 1070975 | message | 1 | SoulStone | yes |
+| 1071020 | message | 1 | PlayerMobile | yes |
+| 1071021 | message | 1 | CancelRenewInventoryInsuranceGump | yes |
+| 1071022 | message | 1 | CancelRenewInventoryInsuranceGump | yes |
+| 1071182 | message | 1 | Cow | yes |
 | 1071194 | message | 1 | EscortObjective |  |
 | 1071218 | message | 1 | HonorSelfGump |  |
 | 1071242 | message | 1 | GateTravel |  |

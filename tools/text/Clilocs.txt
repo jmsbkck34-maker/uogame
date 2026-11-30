@@ -2716,3 +2716,243 @@
 1062482	Contract WILL renew
 1062483	Contract will NOT renew
 1062487	You're about to receive a home with active vendor contracts. While they're active, you <strong>can't</strong> tear the house down <strong>OR</strong> redesign it. Taking the house makes you landlord to every contract vendor in it.
+1062491	The house decorator won't work on that.
+1062494	New vendor name (up to 20 letters):
+1062496	Your vendor has been renamed.
+1062497	To Be Torn Down
+1062499	Renewal Price
+1062500	Renewal price:
+1062501	This vendor's landlord is offering you part of your rent back if you end your rental contract right now.<BR><BR>If you accept, the vendor is dismissed at once. You can then collect its goods and any money it holds for you from the menu on this house's sign.
+1062503	How much gold do you want to offer the renter to end this contract right now?
+1062504	Please wait while the renter thinks it over.
+1062506	That amount didn't work. Offer cancelled.
+1062508	Vendor name:
+1062510	Refund:
+1062511	Agree, and <strong>dismiss the vendor</strong>
+1062512	No, I want to <strong>keep my vendor</strong>
+1062513	The renter turned down your offer.
+1062524	Description
+1062610	<CENTER><U>Reply to Your Help Request</U></CENTER>
+1062611	Click OKAY to clear the reply you received.
+1062638	Describe your problem briefly (up to 200 letters):
+1062695	~1_name~ rolls the dice: a ~2_number~ and a ~3_number~!
+1062696	The dealer builds the wall again.
+1062697	The dealer shares out the score sticks evenly.
+1062698	~1_name~ is now the dealer.
+1062699	The dealer takes ~1_name~ out of the game.
+1062715	The dealer has turned on spectator view.
+1062716	The dealer has turned off spectator view.
+1062717	Spectator View On
+1062718	Spectator View Off
+1062722	Recall
+1062723	Gate Travel
+1062724	Sacred Journey
+1062762	~1_name~ has left the game.
+1062771	~1_name~ has reset the game.
+1062772	~1_name~ has joined the game as a player.
+1062773	~1_name~ has joined the game as dealer.
+1062774	~1_giver~ gives ~2_reciever~ ~3_number~ points.
+1062775	Everyone can see your hand.
+1062776	Nobody else can see your hand.
+1062777	The dealer has turned on the scores.
+1062778	The dealer has turned off the scores.
+1062840	The decoration has to go next to a wall.
+1062841	~1_NAME~ the Snowman
+1062844	There's too much ore to combine.
+1062845	That doesn't seem very wise.
+1062925	Petals:  ~1_COUNT~
+1062939	<center>GUILD MENU</center>
+1062940	You aren't in a guild, so you can found your own: choose a name nobody else has and pay the usual registration fee.
+1062941	Registration fee:
+1062946	<center>You've been invited to join a guild! (Careful: accepting means others can attack you!)</center>
+1062966	<i>Your Kills</i>
+1062967	<i>Their Kills</i>
+1062968	<i>Time Left</i>
+1062975	<div align=center><i>Guild Relations</i></div>
+1062979	<div align=center><i>Declaration of War</i></div>
+1062992	Invite Player
+1062993	Promote
+1062994	Demote
+1062995	Set Guild Title
+1062997	Kick
+1063000	That guild name is taken.
+1063001	You don't have the ~1_val~ gold it costs to found a guild.
+1063005	Show Guilds Waiting on You
+1063006	Show Guilds We Deal With
+1063007	Show All Guilds
+1063009	<i>Length of War</i>
+1063010	How many hours will the war last?
+1063011	<i>How to Win</i>
+1063012	How many kills wins?
+1063018	<div align=center><i>Member Details</i></div>
+1063035	Abbreviation:
+1063036	A guild name can't be longer than ~1_val~ letters.
+1063037	An abbreviation can't be longer than ~1_val~ letters.
+1063038	Cursed souls slain:  ~1_COUNT~
+1063039	Young ronin slain:  ~1_COUNT~
+1063048	Who do you want to invite into your guild?
+1063049	~1_val~ isn't taking guild invitations.
+1063050	~1_val~ is already in your guild!
+1063051	~1_val~ is already in a guild.
+1063052	~1_val~ is already weighing up another guild invitation.
+1063053	You invite ~1_val~ to join your guild.
+1063056	You've joined ~1_val~.
+1063083	Advanced Search
+1063084	<i>Guild Faction</i>
+1063085	Show Guild Title
+1063086	You can't use this skill right now.
+1063088	You get ready to Shadowjump.
+1063090	You stab them quickly as you step out of hiding!
+1063092	Your foe lands another Death Strike!
+1063093	You've been hit by a Death Strike! Move carefully!
+1063094	You land a Death Strike!
+1063096	You can't use this ability while holding a shield.
+1063097	You need a melee weapon and no shield for this ability.
+1063098	You gather all your skill and strike with deadly force!
+1063100	Your rush at the target adds extra damage to your strike!
+1063101	You were too close to the target to do any extra damage.
+1063102	You didn't finish your Ki Attack in time.
+1063106	You can't send your pet against a creature you're protected from.
+1063108	You can't use this ability right now.
+1063115	You radiate confidence.
+1063116	Your confidence fades.
+1063117	Your confidence steadies you as you block their blow.
+1063118	You get ready to strike back the moment you block.
+1063119	You go back to your usual stance.
+1063120	You feel you could turn aside any attack!
+1063121	You no longer feel you could turn aside any attack.
+1063123	There's nothing here to attack!
+1063124	<i>Advanced Search Options</i>
+1063127	You can't use this ability while sneaking.
+1063129	Your Surprise Attack catches them off guard!
+1063130	They take you by surprise and your defences drop!
+1063134	You start summoning a mirror image of yourself.
+1063139	<i>Abbreviation</i>
+1063140	You turn the attack onto one of your mirror images.
+1063141	Your attack hits a mirror image of your target instead!
+1063142	You aren't in a guild!
+1063143	You aren't allowed to promote this member.
+1063144	Are you sure you want to make this member the new guild leader?
+1063146	You aren't allowed to demote this member.
+1063149	You aren't allowed to vote.
+1063151	You aren't allowed to remove this member.
+1063152	Are you sure you want to kick this member out of the guild?
+1063157	The member has been removed from your guild.
+1063158	You've withdrawn your vote for guild leader.
+1063159	You vote for ~1_val~ as guild leader.
+1063160	Choose what you want to honour.
+1063166	You can't honour this monster: it's too badly hurt.
+1063168	You attack with lightning precision!
+1063169	Their quick strike hurts you all the more!
+1063171	You carry your weapon's momentum into another enemy!
+1063172	The momentum of a samurai's weapon hits you!
+1063207	Henchmen slain:
+1063222	You can't steal the sigil while copying an animal.
+1063230	Wait a while before embracing honour again.
+1063232	You're too far away to honour them.
+1063233	Someone else is honouring them.
+1063234	You don't have enough honour to do that.
+1063235	You embrace your honour.
+1063236	You no longer embrace your honour.
+1063238	Your new guild has been founded.
+1063240	Wait ~1_HONOR_WAIT~ minutes before embracing honour again.
+1063241	Thank you. This gold will mean a great deal to me and mine!
+1063249	~1_val~ has accepted your invitation to join ~2_val~.
+1063250	~1_val~ has turned down your invitation to join ~2_val~.
+1063251	You light a candle in honour.
+1063254	You've reached Perfection in hurting this foe!
+1063255	Your precise strike adds to your Perfection.
+1063257	You've lost some Perfection against this foe.
+1063303	They're too close!
+1063305	Didn't anyone ever tell you not to run with scissors?!
+1063322	Finish the quest you've already taken before helping me with the terrible hatchlings!
+1063332	Are you sure you want to leave your guild?
+1063333	You can't demote a ronin.
+1063334	That isn't a valid player.
+1063345	You block an attack!
+1063346	Your attack was blocked!
+1063348	You loose two shots at once!
+1063349	A hail of shots comes at you!
+1063350	You pierce their armour!
+1063351	Your attacker pierced your armour!
+1063352	You need ~1_SKILL_REQUIREMENT~ Ninjitsu for that attack!
+1063353	You pull off a masterful defence!
+1063356	Your nerve strike cripples them!
+1063357	Your attacker landed a crippling nerve strike!
+1063358	You land a talon strike!
+1063359	Your attacker lands a talon strike!
+1063360	Your feint leaves them confused!
+1063361	You fell for your attacker's feint!
+1063362	You fight with two weapons for extra speed!
+1063394	<center>Choose an Animal Form</center>
+1063424	You can't vote for the current guild leader.
+1063425	You can't vote for an inactive member.
+1063428	That alliance name is taken.
+1063434	~1_val~ now leads ~2_val~.
+1063439	Name the new alliance:
+1063455	Guild Members
+1063483	~1_MATERIAL~ ~2_ITEMNAME~
+1070699	You're now taking guild invitations.
+1070712	Your skill points are now in the soulstone.
+1070713	You've taken the soulstone's skill points into yourself.
+1070714	This soulstone belongs to another account's characters. You can't use it.
+1070718	Skill stored:
+1070719	Use the stone. I'm ready to take the skill points back from it.
+1070720	Use the stone. I'm ready to move the skill points into it.
+1070721	Skill stored: ~1_skillname~ ~2_skillamount~
+1070723	Empty this stone and DON'T take the skill points.
+1070724	CAREFUL!<BR><BR>You're about to remove every skill point stored in this soulstone for good. You WON'T get them back. They'll be GONE.<BR><BR>Are you sure? If not, press Cancel.
+1070725	<CENTER>Empty the Soulstone?</CENTER>
+1070726	The soulstone's skill points have been deleted.
+1070727	Wait two minutes after fighting before using a soulstone.
+1070728	Wait two minutes after a crime before using a soulstone.
+1070729	You need to be somewhere safe to log out before using your soulstone.
+1070730	You can't use a soulstone while dead.
+1070731	You can't use a soulstone while carrying a faction town sigil.
+1070733	You can't use a soulstone while casting a spell.
+1070734	You can't use a soulstone while poisoned.
+1070735	You can't use a soulstone while paralysed.
+1070766	You can't invite a new player into a guild tied to a faction.
+1070767	What's loaded is stronger. Unload it first.
+1070768	You need ~1_SKILL_REQUIREMENT~ Bushido for that attack!
+1070770	You can only do this attack while riding or flying!
+1070771	You can't use that skill in this form.
+1070774	Your guild charter can't be longer than ~1_val~ letters.
+1070775	You set a new guild charter.
+1070777	That can't be longer than ~1_val~ letters.
+1070778	You set a new guild website or Discord.
+1070779	Your Death Strike missed.
+1070785	Double-click this each time you want to throw a shuriken.
+1070793	Barding Difficulty
+1070800	The map you draw somehow becomes impossible to read.
+1070801	You can't make sense of this ruined map.
+1070821	~1_CREATURE~ spits poison at you!
+1070822	You fold the paper into a curious shape.
+1070824	The creature's rage fades.
+1070825	The creature is still raging!
+1070826	The creature flies into a rage and hits hard!
+1070828	The creature keeps weakening your energy resistance!
+1070844	The creature turns the attack back on you.
+1070845	The creature keeps eating into your armour!
+1070847	The creature keeps draining your life!
+1070848	You feel your life being drained away!
+1070851	The creature strikes you again while you're weakened.
+1070860	Wait a moment for the wand to recharge.
+1070883	The mistletoe has to go next to a wall.
+1070884	The guild name can't be blank.
+1070885	Give the guild an abbreviation.
+1070886	That alliance name isn't allowed.
+1070887	An alliance name can't be longer than ~1_val~ letters.
+1070929	Choose the artifact or enhanced magic item to dye.
+1070930	You can't dye artifacts or enhanced magic items while they're being worn.
+1070932	You can't dye artifacts or enhanced magic items that are locked down.
+1070948	Choose the player to remove as a friend.
+1070951	~1_NAME~ will no longer go where ~2_NAME~ tells it.
+1070952	~1_NAME~ no longer lets you give orders to their pet ~2_PET_NAME~. It no longer sees you as a friend.
+1070953	They aren't a friend.
+1070974	Your soulstone fragment is used up.
+1070975	That soulstone fragment has no uses left.
+1071020	You aren't in an alliance!
+1071021	You're about to stop insurance renewing automatically.
+1071022	SWITCH IT OFF!
+1071182	The cow nimbly dodges your attempt to milk it.
