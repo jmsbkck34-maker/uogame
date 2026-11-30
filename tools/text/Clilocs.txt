@@ -72,3 +72,417 @@
 1049372	You can't use that here.
 1049616	You're too busy for that right now.
 1061091	You can't cast that spell in this shape.
+1030688	woven floor mat
+1062760	Armour
+1076791	Tower Ladder
+1063239	~1_val~ doesn't lead the ~2_val~ alliance.
+1076273	Blue patterned rug
+1076585	Plain blue rug
+1076586	Gold trimmed rug
+1076587	Cinnamon patterned rug
+1076588	Plain red rug
+1076589	Blue trimmed rug
+1076590	Pink patterned rug
+1020000	(unused)
+1051000	Humility
+1076263	Broken bed
+1076279	Unmade bed
+1070707	You'll have to talk terms through ~1_val~.
+1076284	Statue
+1063436	You aren't allowed to arrange alliances.
+1042160	Your faction window is already open.
+1062382	That deed isn't available.
+1063427	~1_val~ is at war with another guild right now.
+1063440	You aren't allowed to arrange wars.
+1074818	Altar of Offering
+1076260	Broken dressing table
+1076271	Wall of axes
+1076272	Wall of swords
+1076287	Ladder
+1080388	gem cart
+501270	Building is on hold across the realm for now; you can't put up a house just yet.
+501419	Anchor's down, captain!
+501429	Aye, captain.
+1010339	The city is no longer yours to command.
+1010507	Finish your trade before handing over a pet.
+1011060	Short beard
+1011061	Long beard
+1049048	Your prospecting tool won't work on that.
+1049784	Only the owner, or whoever placed it, can turn this decoration back into a deed.
+1060635	<CENTER>CAREFUL</CENTER>
+1062381	There's nothing written in this book.
+1062398	You can't post on this board.
+1063156	~1_val~'s guild details have been updated.
+1070752	The offer has been updated.
+1076267	Bubbling cauldron
+1114345	That won't get you out of here. Try something smarter.
+1150493	You need the deed for this plot before you can build on it.
+500119	Wait a moment before doing something else.
+500271	You can't build that close to the door.
+500309	Nothing happens.
+500353	You can't quite tell...
+500612	Your playing falls flat and nothing comes of it.
+501042	They can't be brought back to life here.
+501222	You've broken the law. I won't bring you back.
+501284	You can't go in there.
+501320	Only the owner of the house can do that.
+501389	Take the guildstone out before turning the house back into a deed.
+501522	I don't deal with the likes of you!
+501661	You can't reach that key.
+501747	It looks locked.
+501775	That spell is already working.
+501777	Something tells you using this again so soon would hurt.
+501857	That spell won't work on that.
+502412	It has no charges left.
+1005444	The creature isn't interested in what you're offering.
+1010388	Only women can wear this.
+1010395	Death holds this place too tightly. You can't bring anyone back to life here.
+1010398	You can't heal them the way they are now.
+1010587	You aren't a co-owner of this house.
+1011013	<center>Choose a Hair Colour</center>
+1011480	0% (most to players)
+1022474	wooden box
+1028838	Armour Pierce
+1042317	You can't ride right now.
+1044044	BACK
+1044045	MORE
+1045138	How many to make:
+1045140	Also needed:
+1045152	The bulk order is in your backpack.
+1049357	That's all I have for you for now.
+1049607	You have too many followers to take on that one.
+1053004	Give it about a day before your compassion can grow again.
+1060508	You can't curse that.
+1060595	Honourable Execution
+1061121	Your gear is badly damaged.
+1061170	needs ~1_val~ strength
+1062396	Lock this board down in a house before using it.
+1062429	Stand within five steps of the house sign to do that.
+1063024	You can't use that special move right now.
+1063087	You have to be sneaking to do that.
+1063343	Only men can wear this.
+1063416	~1_val~ is already weighing up another alliance offer.
+1070947	Finish your trade before befriending a pet.
+1073648	You can only go on in your own form...
+1074386	Long feather
+1074387	Short
+1074388	Mullet
+1074391	Topknot
+1074392	Long braid
+1074394	Spiked
+1075387	East
+1076268	Cherry blossom tree
+1076269	Apple tree
+1076270	Peach tree
+1080038	The solen's acid sac bursts!
+1080060	* Acid sprays from the solen's torn sac! *
+1080066	You already know this.
+3000211	You aren't in a party.
+500213	You aren't strong enough to wear that.
+500268	This has to be fixed to something.
+500274	You can only put this in a house you own.
+500389	I don't trade with criminals!
+500404	They don't look like they'll give you anything.
+500485	There's nothing worth carving from this corpse.
+500616	The music is so lovely you forget you were fighting!
+500814	You've been spotted!
+500846	You can't pour it there.
+500951	You can't heal that.
+501138	A guildstone has to go in a house.
+501141	A guildstone has to go in a house you own.
+501142	A house can only hold one guildstone.
+501199	You dye your hair.
+501200	You leave your hair as it is.
+501234	Your request is in. Someone will answer as soon as they can; keep an eye on your journal.
+501235	Help request cancelled.
+501325	Choose the person to ban from this house.
+501347	You can't throw that out of the house!
+501351	You can't throw out a vendor.
+501388	You can't hand the house to someone who already owns or co-owns one.
+501611	There's nothing in that book to copy.
+501619	You took too long to choose, so the inscription was called off.
+501621	Someone else is already writing on that.
+501732	I can't lock this down!
+501789	Wait a moment before trying again.
+501853	That's too far away.
+502173	Something like that is already working on you.
+502276	The guards won't come for you any more.
+502373	That doesn't look trapped.
+502413	You can't do that while the book is locked down.
+502482	Where do you want to put the ship?
+502503	That's locked.
+502582	You seem to be dead.
+502625	Not enough mana. This spell needs at least ~1_MANA_REQUIREMENT~ mana.
+502641	Equip it first, then use it.
+502655	Which spinning wheel do you want to use?
+502656	Someone is using that spinning wheel.
+502658	Use that on a spinning wheel.
+502691	Only the owner can use this.
+502831	You can't teleport there.
+503020	You're already digging for treasure.
+503031	You didn't decode this map, so you have no idea where the treasure is.
+503204	There's no room in your backpack for this.
+503212	It's your shop. Take what you like.
+1004001	You can't disarm them.
+1004014	You're stunned!
+1005306	Your help request is unchanged.
+1005321	This house is set to be torn down and can't change hands.
+1005377	You can't lock that down!
+1005379	That would go over this house's lockdown limit.
+1005443	No. I'd rather stay right here.
+1005453	You aren't allowed to invite people to the party.
+1005525	That isn't in your house.
+1005574	The snow isn't ready to pack yet. Keep at it.
+1005583	Get off your mount first.
+1005628	Stats go from 10 to 125.
+1005630	Your stats have been changed.
+1005631	That isn't a skill that can be set.
+1008095	A party holds 10 at most, counting those invited.
+1010018	What do you want to use this on?
+1010060	The cure didn't work!
+1010342	Dismiss your sheriff before choosing a new one.
+1011014	Dye my hair this colour!
+1011104	Go back to the last menu.
+1011402	Colour
+1011403	Remove
+1011428	VOTE FOR A LEADER
+1011457	Tithe rate: 
+1013026	They need to join a faction before joining this guild.
+1013027	They can't join a guild without a faction.
+1013028	They belong to a different faction.
+1015233	world map
+1022473	small crate
+1040008	The tribal paint burns away, scorching your skin!
+1042021	Cancelled.
+1042293	You can't afford that style.
+1042417	You can't dye that.
+1042551	I can't find that waypoint, captain.
+1042880	Arr! Only the ship's owner can rename her!
+1043284	You can't put a ship here.
+1045166	This deed already holds as many as it needs.
+1046296	That isn't a book.
+1046362	Yes
+1046363	No
+1046447	Only a new player can use this treasure map.
+1048053	You can't stable that!
+1049012	No thank you.
+1049019	You've taken on the quest.
+1049073	Goal:
+1049083	The powder won't work on that.
+1049368	Your devotion to Justice has been rewarded!
+1049369	You can't protect them right now.
+1049370	Wait a while before offering your protection again.
+1049446	You have no chance of turning those creatures against each other.
+1049524	You've received a scroll of power!
+1049542	You can't protect someone while you're under protection yourself.
+1049610	Reach the first step of this virtue before calling on it.
+1049612	~1_NAME~ stayed in the stables: you have too many followers.
+1052015	You can't do that while hiding.
+1054030	Your Valour grows!
+1054032	You've taken a new step in Valour!
+1054160	Your Sacrifice grows.
+1060167	Your wounds close up and stop bleeding.
+1060177	You can't heal a creature that's already dead!
+1060868	Choose the item to insure or uninsure. <ESC> to cancel.
+1061152	Highest Stats
+1061156	Gold
+1061631	You can't do that in disguise.
+1061654	You can't heal something that isn't alive.
+1061839	That would go over this house's secure storage limit.
+1061923	It's already frozen.
+1062002	You can't wear your ~1_ARMOR~ any more.
+1062467	Remove your vendors before trading this house away.
+1062613	"~1_NAME~"
+1062677	You can't put a vendor or barkeep here.
+1062678	You can't put a vendor or barkeep on a rental contract!
+1062725	You can't drink that potion while paralysed.
+1062838	Where do you want to put this decoration?
+1062954	<i>Guild Name</i>
+1062978	Diplomacy
+1063318	Deathwatch beetle hatchlings slain:
+1063426	~1_val~ is already in an alliance.
+1063456	That ability isn't available in this world.
+1070758	You can't offer an alliance to a guild from another faction.
+1070804	They shake off the paralysis.
+1070813	You shake off the paralysis.
+1070836	The creature's claws leave you open to physical blows.
+1070837	The creature strikes you again while you're weakened.
+1070838	You can take physical blows again as well as before.
+1070982	Come back to me when you're ready to choose your reward.
+1071013	Bring me 10 of the lost treasures of the eastern isles and I'll give you something valuable.
+1074393	Buns
+1080063	Put it in your backpack first.
+1112198	Humans can carry more than their strength alone would allow.
+1112310	Horn style 1
+1112311	Horn style 2
+1112312	Horn style 3
+1112313	Horn style 4
+1005445	You've joined the party.
+1008092	You let them know you won't join the party.
+1023709	wooden box
+1031678	Nether Bolt
+1044309	small crate
+1053122	orange petals
+1060509	Animate Dead
+1061150	Stamina
+1061151	Mana
+1061154	Weight
+1061157	Followers
+1061693	Ignores the target's resistances, but hits a little below the weapon's best.
+1062926	Rose petal of Trinsic
+1072095	fire potion
+1072098	greater fire potion
+1074385	Mid length
+1074389	Flower
+1074390	Long
+1080032	Choose three different skills!
+1112309	Horn style
+1112314	Horn style 5
+1112315	Horn style 6
+1112316	Horn style 7
+1112317	Horn style 8
+1112322	Horn colour
+1112511	Face horn style
+1112512	Face horn colour
+3000000	Leave the game?
+3000007	Wrong password.
+3000112	Intelligence
+3000113	Dexterity
+3000121	Hair style
+3000122	Facial hair
+3000183	Skin tone
+3000184	Hair colour
+3000326	Choose a Trade for Your Character
+3000341	Short
+3000342	Long
+3000343	Ponytail
+3000344	Mohawk
+3000345	Pageboy
+3000346	Topknot
+3000347	Curly
+3000349	Pigtails
+3000446	Facial hair colour
+3002011	Clumsy
+1015093	Small Crate
+1027808	wooden box
+1027809	wooden box
+1032248	enchanted apple
+1041315	Lesser Cure potion
+1041316	Cure potion
+1041317	Greater Cure potion
+1041318	Agility potion
+1041319	Greater Agility potion
+1041320	Strength potion
+1041321	Greater Strength potion
+1041326	Refresh potion
+1041327	Greater Refresh potion
+1041328	Lesser Heal potion
+1041329	Heal potion
+1041330	Greater Heal potion
+1041331	Lesser Explosion potion
+1041332	Explosion potion
+1041333	Greater Explosion potion
+1042237	Debug
+1042295	That colour won't work.
+1044577	Lag:
+1044578	Lost packets:
+1044579	Choose a world to play in:
+1044580	Sort by:
+1060585	Cleansing Fire
+1060610	Focused Strike
+1061039	Components | Fixtures<BR>Most components: ~1_val~<BR>Most fixtures: ~2_val~<BR>Fixtures are doors and teleporters.
+1061146	Strength
+1061147	Dexterity
+1061148	Intelligence
+1061149	Hit Points
+1061153	Luck
+1061155	Damage
+1061158	Physical Resistance
+1061159	Fire Resistance
+1061160	Cold Resistance
+1061161	Poison Resistance
+1061162	Energy Resistance
+1061290	Lowers the target's dexterity for a while.
+1061390	Raises the chosen corpse as a mindless, wandering undead. The more famous the creature was in life, the stronger it rises.
+1061490	Burns the poison out of the target, scorching the caster with fire. Good karma softens the burn.
+1062113	Inside stairs:
+1063016	That profession isn't available in this world.
+1063263	Goes for the kill; if it lands, your next swings come faster. If they survive, your resistances drop sharply for a short time.
+1063279	One attack with more damage and a better chance for your weapon's "hit" effects to fire.
+1071026	Arcane Circle
+1072042	The caster and up to four other arcanists (each within 20 Spellweaving skill of the caster) stand inside an arcane circle, pentagram or abattoir. When the caster speaks the spell, each of them receives a charged emerald, an arcane focus, which makes their Spellweaving spells last longer, hit harder, heal more and reach further.
+1075616	Hit Chance Increase
+1075617	Faster Casting
+1075618	Faster Cast Recovery
+1075619	Weapon Damage Increase
+1075620	Defence Chance Increase
+1075621	Lower Mana Cost
+1075625	Lower Reagent Cost
+1075628	Spell Damage Increase
+1075629	Swing Speed Increase
+1079449	Info
+1080418	(Imbued)
+1095193	Hurls a bolt of nether energy at the target for chaos damage.
+1095376	Healing Stone
+1095377	Spell Stone
+1112202	Elves always see in the dark as if under a full-strength Night Sight.
+1112208	A gargoyle's strong wings carry it over land as fast as a galloping horse, and into places only gargoyles can reach.
+1115612	Inspire
+1115689	A battle song woven with magic that fills your party with confidence and focus: up to 15% better chance to hit, up to 40% more melee damage and up to 15% more spell damage.
+1155896	Death Ray
+1155938	The mage locks a death ray onto a foe, rooting themselves in place. It keeps hurting while the mage has mana and the foe stays in range; Magery, Evaluating Intelligence and mastery level decide how hard.
+1158008	Store
+1158390	World Chat
+1159561	Transformed
+1161061	Lots of people are logging in right now. Your place in line is held, and you should be in within an hour of first trying: expect about ~1_TIME~ to ~2_TIME~ minutes. After that your place may not be kept. Thanks for waiting.
+1161062	Lots of people are logging in right now. Your place in line is held, but it may take an hour or more from when you first tried: expect about ~1_TIME~ to ~2_TIME~ minutes. After that your place may not be kept. Thanks for waiting.
+3000001	Entering the world...
+3000002	Connecting...
+3000003	Checking your account...
+3000005	You've been idle a long time. Do something in the next minute or you'll be logged out.
+3000006	This character already exists. Entering the world with them.
+3000009	This character no longer exists. You'll need to make it again.
+3000012	Another character from this account is already playing here. Log in as them, or wait for them to time out.
+3000013	The login and the world fell out of step. Close the game and try again.
+3000016	Couldn't connect. Try again in a moment.
+3000017	The world is down right now. Try again in a moment.
+3000018	That character's password is wrong.
+3000019	That character doesn't exist.
+3000020	That character is being played right now.
+3000021	That character is too new to delete. Characters must be 7 days old before they can be deleted.
+3000022	That character is being backed up and can't be deleted right now.
+3000023	That couldn't be done.
+3000034	Someone is already using this account.
+3000035	This account can't log in. It may be locked, expired, or not set up on this world. Ask the world's host.
+3000036	That account name or password is wrong. Check them and try again.
+3000037	Couldn't reach the login service. Restart the game and try again.
+3000050	Choose a Character
+3000053	Entering the world
+3000076	Sex
+3000077	Str
+3000078	Dex
+3000079	Int
+3000080	HP
+3000111	Strength
+3000129	Journal
+3000131	Chat
+3000133	Character
+3000134	Help
+3000169	Connection
+3000267	You can't pick that up.
+3000268	That's too far away.
+3000269	You can't see that from here.
+3000270	That isn't yours. You'd have to steal it.
+3000271	You're already holding something.
+3000348	Receding
+3000350	Buns
+3000351	Goatee
+3000352	Long beard
+3000353	Short beard
+3000354	Moustache
+3000357	Vandyke
+3000430	Map
+3000431	Backpack
+3000440	Shirt colour
+3000441	Trouser colour
+3000612	That name is too short.

@@ -5,9 +5,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**71 of 9770 lines in our own words.**
+**485 of 9770 lines in our own words.**
 
-## Round A: 485 lines, 71 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
+## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -30,30 +30,30 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 502092 | message | 14 | FireFliesDeed, HouseGumpAOS, Mistletoe | yes |
 | 1011067 | message | 14 | BOBGump, FinanceGump, SheriffGump | yes |
 | 501942 | message | 13 | EnergyVortex, SacredJourney, SpellHelper | yes |
-| 1030688 | message, name | 13 | GozaMats |  |
+| 1030688 | message, name | 13 | GozaMats | yes |
 | 502391 | message | 12 | Emino, Mardoth, Zoel | yes |
 | 1011011 | message | 12 | FactionImbueGump, HorseBreederGump, QueryMakersMarkGump | yes |
-| 1062760 | name, window | 12 | DefCarpentry, StatusGump |  |
-| 1076791 | message | 12 | HouseLadder |  |
+| 1062760 | name, window | 12 | DefCarpentry, StatusGump | yes |
+| 1076791 | message | 12 | HouseLadder | yes |
 | 1011441 | message | 11 | BOBGump, LargeBODGump, SmallBODGump | yes |
-| 1063239 | message | 11 | OtherGuildInfo, WarDeclarationGump |  |
-| 1076273 | message, other | 11 | BlueFancyRug, HeritageTokenGump |  |
-| 1076585 | message, other | 11 | BluePlainRug, HeritageTokenGump |  |
-| 1076586 | message, other | 11 | GoldenDecorativeRug, HeritageTokenGump |  |
-| 1076587 | message, other | 11 | CinnamonFancyRug, HeritageTokenGump |  |
-| 1076588 | message, other | 11 | HeritageTokenGump, RedPlainRug |  |
-| 1076589 | message, other | 11 | BlueDecorativeRug, HeritageTokenGump |  |
-| 1076590 | message, other | 11 | HeritageTokenGump, PinkFancyRug |  |
+| 1063239 | message | 11 | OtherGuildInfo, WarDeclarationGump | yes |
+| 1076273 | message, other | 11 | BlueFancyRug, HeritageTokenGump | yes |
+| 1076585 | message, other | 11 | BluePlainRug, HeritageTokenGump | yes |
+| 1076586 | message, other | 11 | GoldenDecorativeRug, HeritageTokenGump | yes |
+| 1076587 | message, other | 11 | CinnamonFancyRug, HeritageTokenGump | yes |
+| 1076588 | message, other | 11 | HeritageTokenGump, RedPlainRug | yes |
+| 1076589 | message, other | 11 | BlueDecorativeRug, HeritageTokenGump | yes |
+| 1076590 | message, other | 11 | HeritageTokenGump, PinkFancyRug | yes |
 | 500295 | message | 10 | EndlessDecanter, Mistletoe, TaxidermyKit | yes |
 | 1005561 | message | 10 | BraceletOfBinding, PublicMoongate, Teleporter | yes |
 | 1005564 | message | 10 | LeverPuzzleItems, PublicMoongate, Teleporter | yes |
-| 1020000 | other, name | 10 | CollectObjective, CraftItem, SmallBulkEntry |  |
+| 1020000 | other, name | 10 | CollectObjective, CraftItem, SmallBulkEntry | yes |
 | 1042036 | message | 10 | FireFliesDeed, Guildstone, Mistletoe | yes |
-| 1051000 | other, message | 10 | PacketHandlers, VirtueInfoGump, VirtueStatusGump |  |
+| 1051000 | other, message | 10 | PacketHandlers, VirtueInfoGump, VirtueStatusGump | yes |
 | 1060174 | message | 10 | MysticSpell, PaladinSpell, SamuraiSpell | yes |
 | 1060397 | message, other | 10 | Insurance, VendorInventoryGump, VendorRentalGumps | yes |
-| 1076263 | message, other | 10 | BrokenBed, HeritageTokenGump |  |
-| 1076279 | message, other | 10 | HeritageTokenGump, UnmadeBed |  |
+| 1076263 | message, other | 10 | BrokenBed, HeritageTokenGump | yes |
+| 1076279 | message, other | 10 | HeritageTokenGump, UnmadeBed | yes |
 | 3000340 | other | 10 | AnimalLore, CharacterCreationValues | yes |
 | 500269 | message | 9 | BaseAddonContainerDeed, CharacterStatue, FireFliesDeed | yes |
 | 502440 | message | 9 | BaseArmor, BaseClothing, OuterTorso | yes |
@@ -65,15 +65,15 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1061628 | message | 8 | BaseMount, Ethereals, SpellHelper | yes |
 | 1061637 | message | 8 | HouseDoors, MiningCart, TreeStump | yes |
 | 1063013 | message | 8 | EggBomb, SmokeBomb, SpecialMove | yes |
-| 1070707 | message | 8 | OtherGuildInfo, WarDeclarationGump |  |
-| 1076284 | message, other | 8 | HeritageTokenGump, Statue |  |
+| 1070707 | message | 8 | OtherGuildInfo, WarDeclarationGump | yes |
+| 1076284 | message, other | 8 | HeritageTokenGump, Statue | yes |
 | 500390 | message | 7 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, VendorRentalGumps | yes |
 | 1006044 | message | 7 | ItemInsuranceMenuGump, LargeBODAcceptGump, SmallBODAcceptGump | yes |
 | 1006045 | message | 7 | CharacterStatueGump, RewardConfirmGump, RewardNoticeGump | yes |
 | 1011066 | message | 7 | BOBGump, GuildListGump, RewardChoiceGump | yes |
 | 1043353 | message | 7 | AddDoorGump, QuestConversation, QuestObjective | yes |
 | 1060640 | message | 7 | DragonBardingDeed, EggBomb, KeyRing | yes |
-| 1063436 | message | 7 | OtherGuildInfo |  |
+| 1063436 | message | 7 | OtherGuildInfo | yes |
 | 1078837 | message | 7 | Brazier, HolidayPottedPlant, SnowStatue | yes |
 | 3000611 | other | 7 | CreateCharAppearanceGump | yes |
 | 500461 | message | 6 | BaseAddon, BaseAddonContainer, HarvestTarget | yes |
@@ -81,421 +81,421 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 502710 | message | 6 | Stealing | yes |
 | 1011393 | message, other | 6 | AddDoorGump, BaseImageTileButtonsGump, HeritageTokenGump | yes |
 | 1011447 | message | 6 | FactionStoneGump | yes |
-| 1042160 | message | 6 | FactionStone, JoinStone, Keywords |  |
+| 1042160 | message | 6 | FactionStone, JoinStone, Keywords | yes |
 | 1045141 | message, property | 6 | LargeBOD, LargeBODAcceptGump, LargeBODGump | yes |
 | 1049543 | message | 6 | BraceletOfBinding, Moongate, Moonstone | yes |
 | 1062317 | message, other | 6 | ChampionSpawn, MondainsLegacy, TreasuresOfTokuno | yes |
-| 1062382 | message | 6 | BOBGump, BODBuyGump |  |
-| 1063427 | message | 6 | OtherGuildInfo |  |
-| 1063440 | message | 6 | OtherGuildInfo, WarDeclarationGump |  |
-| 1074818 | message, name | 6 | HeritageTokenGump, SacrificialAltar |  |
-| 1076260 | message, other | 6 | BrokenVanity, HeritageTokenGump |  |
-| 1076271 | message, other | 6 | HangingAxes, HeritageTokenGump |  |
-| 1076272 | message, other | 6 | HangingSwords, HeritageTokenGump |  |
-| 1076287 | message, other | 6 | HeritageTokenGump, HouseLadder |  |
-| 1080388 | message | 6 | MiningCart |  |
+| 1062382 | message | 6 | BOBGump, BODBuyGump | yes |
+| 1063427 | message | 6 | OtherGuildInfo | yes |
+| 1063440 | message | 6 | OtherGuildInfo, WarDeclarationGump | yes |
+| 1074818 | message, name | 6 | HeritageTokenGump, SacrificialAltar | yes |
+| 1076260 | message, other | 6 | BrokenVanity, HeritageTokenGump | yes |
+| 1076271 | message, other | 6 | HangingAxes, HeritageTokenGump | yes |
+| 1076272 | message, other | 6 | HangingSwords, HeritageTokenGump | yes |
+| 1076287 | message, other | 6 | HeritageTokenGump, HouseLadder | yes |
+| 1080388 | message | 6 | MiningCart | yes |
 | 500015 | message | 5 | RunebookGump, Spellbook | yes |
 | 501265 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
-| 501270 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool |  |
+| 501270 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
 | 501271 | message | 5 | HouseDeed, HousePlacementTool | yes |
-| 501419 | message | 5 | BaseBoat |  |
-| 501429 | message | 5 | BaseBoat |  |
+| 501419 | message | 5 | BaseBoat | yes |
+| 501429 | message | 5 | BaseBoat | yes |
 | 501666 | message, other | 5 | Key, KeyRing, LockPick | yes |
 | 502436 | message | 5 | BasePigmentsOfTokuno, DawnsMusicBox, FishBowl | yes |
 | 502623 | message | 5 | HairDye, SpecialBeardDye, SpecialHairDye | yes |
 | 1005000 | message | 5 | Bandage, BaseHealPotion, CloseWounds | yes |
 | 1010058 | message, other | 5 | Bandage, CleanseByFire, NobleSacrifice | yes |
 | 1010059 | message, other | 5 | Bandage, BaseCreature, CleanseByFire | yes |
-| 1010339 | message | 5 | FinanceGump, SheriffGump, TownStoneGump |  |
-| 1010507 | message, other | 5 | InternalEntry, OnSpeech, PetOrders |  |
-| 1011060 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps |  |
-| 1011061 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps |  |
+| 1010339 | message | 5 | FinanceGump, SheriffGump, TownStoneGump | yes |
+| 1010507 | message, other | 5 | InternalEntry, OnSpeech, PetOrders | yes |
+| 1011060 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps | yes |
+| 1011061 | other | 5 | CharacterCreationValues, DisguiseKit, PlayerVendorGumps | yes |
 | 1011120 | message | 5 | GuildCandidatesGump, GuildCharterGump, GuildmasterGump | yes |
 | 1042010 | message | 5 | HairDye, PileOfGlacialSnow, SnowPile | yes |
 | 1042544 | message | 5 | BagOfSending, BaseTalisman, HornOfRetreat | yes |
 | 1043287 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
-| 1049048 | message | 5 | ProspectorsTool |  |
+| 1049048 | message | 5 | ProspectorsTool | yes |
 | 1049372 | message | 5 | Justice | yes |
 | 1049616 | message | 5 | ArenaGump, Moongate, PublicMoongate | yes |
-| 1049784 | message | 5 | DecorativeShield, FireFliesDeed, RewardDemolitionGump |  |
-| 1060635 | message, other | 5 | AcceptHouseTransferGump, StaticWarningGump, WarningGump |  |
+| 1049784 | message | 5 | DecorativeShield, FireFliesDeed, RewardDemolitionGump | yes |
+| 1060635 | message, other | 5 | AcceptHouseTransferGump, StaticWarningGump, WarningGump | yes |
 | 1061091 | message | 5 | MirrorImage, Spell, SpellHelper | yes |
-| 1062381 | message | 5 | BOBGump, BODBuyGump, BulkOrderBook |  |
-| 1062398 | message | 5 | BountyBoard, PlayerBulletinBoards |  |
-| 1063156 | message | 5 | GuildMemberInfoGump |  |
-| 1070752 | message | 5 | OtherGuildInfo, WarDeclarationGump |  |
-| 1076267 | message, name | 5 | BoilingCauldron, HeritageTokenGump |  |
-| 1114345 | message, name | 5 | BraceletOfBinding, HelpGump, HornOfRetreat |  |
-| 1150493 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool |  |
-| 500119 | message | 4 | BaseInstrument, CraftItem, T2ACooking |  |
-| 500271 | message | 4 | BaseAddonContainerDeed, BaseAddonDeed, CharacterStatue |  |
-| 500309 | message, other | 4 | DynamicTeleporter, HornOfRetreat, Obsidian |  |
-| 500353 | message | 4 | ArmsLore, ItemIdentification |  |
-| 500612 | message | 4 | Discordance, Peacemaking, Provocation |  |
-| 501042 | message | 4 | Bandage, Resurrection |  |
-| 501222 | message | 4 | EvilHealer, EvilWanderingHealer, Healer |  |
-| 501284 | message | 4 | HouseRegion |  |
-| 501320 | message | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump |  |
-| 501389 | message, other | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump |  |
-| 501522 | message | 4 | BaseVendor |  |
-| 501661 | message | 4 | Key |  |
-| 501747 | message, other | 4 | LockableContainer, Stealing |  |
-| 501775 | message | 4 | AttuneWeapon, EtherealVoyage, GiftOfLife |  |
-| 501777 | message | 4 | Guillotine, IronMaiden |  |
-| 501857 | message | 4 | Invisibility, Spell, Telekinesis |  |
-| 502412 | message | 4 | FireworksWand, RunebookGump, SacredJourney |  |
-| 1005444 | message | 4 | AddToParty, ConfirmSignupGump, ParticipantGump |  |
-| 1010388 | message | 4 | BaseArmor, BaseClothing |  |
-| 1010395 | message | 4 | Bandage, NobleSacrifice, PetResurrectGump |  |
-| 1010398 | message | 4 | Bandage, CloseWounds, Heal |  |
-| 1010587 | message | 4 | HouseRegion |  |
-| 1011013 | message | 4 | HairDye, SpecialBeardDye, SpecialHairDye |  |
-| 1011480 | message | 4 | FactionStoneGump, JoinStoneGump |  |
-| 1022474 | item name, other | 4 | FillableWoodenBox, MacroManager, WoodenBox |  |
-| 1028838 | other | 4 | Bladeweave, CombatBookGump, UseAbilityButtonGump |  |
-| 1042317 | message | 4 | BaseMount, Ethereals |  |
-| 1044044 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump |  |
-| 1044045 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump |  |
-| 1045138 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
-| 1045140 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump |  |
-| 1045152 | message | 4 | BOBGump, LargeBODAcceptGump, SmallBODAcceptGump |  |
-| 1049357 | message | 4 | AnsellaGryen, Dryad, Schmendrick |  |
-| 1049607 | message | 4 | BaseCreature, ClockworkAssembly, HorseBreederGump |  |
-| 1053004 | message | 4 | BaseEscortable, VirtueSystem |  |
-| 1060508 | message | 4 | BloodOathSpell, EvilOmen, MindRot |  |
-| 1060595 | other | 4 | HonorableExecution, UseSpellButtonGump |  |
-| 1061121 | message, other | 4 | BaseArmor, BaseClothing, BaseShield |  |
-| 1061170 | property, other | 4 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 1062396 | message | 4 | PlayerBulletinBoards |  |
-| 1062429 | message, other | 4 | HouseGumpAOS, HouseSign, VendorInventoryGump |  |
-| 1063024 | message | 4 | SpecialMove, WeaponAbility |  |
-| 1063087 | message | 4 | Backstab, ShadowJump, SurpriseAttack |  |
-| 1063343 | message | 4 | BaseArmor, BaseClothing |  |
-| 1063416 | message | 4 | OtherGuildInfo |  |
-| 1070947 | message, other | 4 | InternalEntry, OnSpeech, PetOrders |  |
-| 1073648 | message | 4 | CharacterStatue, CharacterStatueMaker, RaceChangeGump |  |
-| 1074386 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074387 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074388 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074391 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074392 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074394 | other | 4 | CharacterCreationValues, HairRestylingDeed |  |
-| 1075387 | message, other | 4 | CharacterStatueGump, HouseLadder, SelectAddonDirectionGump |  |
-| 1076268 | message, other | 4 | CherryBlossomTree, HeritageTokenGump |  |
-| 1076269 | message, other | 4 | FruitTrees, HeritageTokenGump |  |
-| 1076270 | message, other | 4 | FruitTrees, HeritageTokenGump |  |
-| 1080038 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen |  |
-| 1080060 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen |  |
-| 1080066 | message | 4 | GlassblowingBook, MasonryBook, SandMiningBook |  |
-| 3000211 | message | 4 | PartyCommands |  |
-| 500213 | message | 3 | BaseArmor, BaseClothing, BaseWeapon |  |
-| 500268 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute |  |
-| 500274 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute |  |
-| 500389 | message | 3 | Banker |  |
-| 500404 | message | 3 | Begging |  |
-| 500485 | message | 3 | BaseCreature, Corpse |  |
-| 500616 | message | 3 | Peacemaking, Satyr |  |
-| 500814 | message | 3 | BaseAI, DetectHidden |  |
-| 500846 | message | 3 | Beverage |  |
-| 500951 | message | 3 | Bandage, GreaterHeal, Heal |  |
-| 501138 | message | 3 | GuildDeed, GuildTeleporter |  |
-| 501141 | message | 3 | GuildDeed, GuildTeleporter |  |
-| 501142 | message | 3 | GuildDeed, GuildTeleporter |  |
-| 501199 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye |  |
-| 501200 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye |  |
-| 501234 | message | 3 | AccountHandler, PagePrompt, PagePromptGump |  |
-| 501235 | message | 3 | HelpGump, PagePrompt, PagePromptGump |  |
-| 501325 | message | 3 | HouseGump, HouseGumpAOS, HouseRegion |  |
-| 501347 | message | 3 | BaseHouse |  |
-| 501351 | message | 3 | BaseHouse, PlayerBulletinBoards |  |
-| 501388 | message | 3 | BaseHouse |  |
-| 501611 | message | 3 | Inscribe |  |
-| 501619 | message | 3 | Inscribe |  |
-| 501621 | message | 3 | Inscribe |  |
-| 501732 | message | 3 | BaseHouse |  |
-| 501789 | message, other | 3 | Evasion, GiftOfRenewal, Repair |  |
-| 501853 | message | 3 | VendorRentalContract, VendorRentalGumps |  |
-| 502173 | message | 3 | BaseAgilityPotion, BaseStrengthPotion, MagicFish |  |
-| 502276 | message | 3 | GuardedRegion |  |
-| 502373 | message | 3 | RemoveTrap |  |
-| 502413 | message | 3 | Runebook, RunebookGump |  |
-| 502482 | message | 3 | BaseBoatDeed, BaseDockedBoat |  |
-| 502503 | message | 3 | BaseDoor, Plank |  |
-| 502582 | message | 3 | BaseBoat |  |
-| 502625 | message | 3 | Spell |  |
-| 502641 | message | 3 | BaseTalisman, BaseWand |  |
-| 502655 | message | 3 | Cotton, Flax, Wool |  |
-| 502656 | message | 3 | Cotton, Flax, Wool |  |
-| 502658 | message | 3 | Cotton, Flax, Wool |  |
-| 502691 | message | 3 | DawnsMusicBoxGump, MonsterStatuette, WindChimes |  |
-| 502831 | message | 3 | ShadowJump, Teleport |  |
-| 503020 | message | 3 | TreasureMap |  |
-| 503031 | message | 3 | TreasureMap |  |
-| 503204 | message | 3 | BOBGump, BODBuyGump, PlayerVendorGumps |  |
-| 503212 | message | 3 | PlayerVendor, PlayerVendorGumps |  |
-| 1004001 | message | 3 | Disarm, Fists |  |
-| 1004014 | message | 3 | Fists, ForceOfNature, JukaWarrior |  |
-| 1005306 | message | 3 | HelpGump |  |
-| 1005321 | message, other | 3 | BaseHouse, HouseGumpAOS |  |
-| 1005377 | message | 3 | BaseHouse |  |
-| 1005379 | message | 3 | BaseHouse |  |
-| 1005443 | message | 3 | AddPartyTarget, ConfirmSignupGump, ParticipantGump |  |
-| 1005453 | message | 3 | AddPartyTarget, AddToParty, PartyCommands |  |
-| 1005525 | message | 3 | BaseHouse |  |
-| 1005574 | message | 3 | PileOfGlacialSnow, SnowPile, SnowTarget |  |
-| 1005583 | message | 3 | BaseMount, CompanionRide, Ethereals |  |
-| 1005628 | message | 3 | TestCenter |  |
-| 1005630 | message | 3 | TestCenter |  |
-| 1005631 | message | 3 | Skills, TestCenter |  |
-| 1008095 | message | 3 | AddPartyTarget, AddToParty, PartyCommands |  |
-| 1010018 | message | 3 | BaseAxe, BaseKnife, BaseSword |  |
-| 1010060 | message | 3 | Bandage, CleanseByFire, Cure |  |
-| 1010342 | message | 3 | TownStoneGump |  |
-| 1011014 | message | 3 | CustomHairstylist, HairDye, SpecialHairDye |  |
-| 1011104 | message | 3 | GuildWarAdminGump, HouseGump |  |
-| 1011402 | message | 3 | PlayerVendorGumps |  |
-| 1011403 | message | 3 | PlayerVendorGumps |  |
-| 1011428 | message | 3 | ElectionGump, FactionStoneGump, VoteGump |  |
-| 1011457 | message | 3 | FactionStoneGump, JoinStoneGump |  |
-| 1013026 | message, other | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
-| 1013027 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
-| 1013028 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget |  |
-| 1015233 | name, window | 3 | DefCartography, TopBarGump, WorldMap |  |
-| 1022473 | item name, other | 3 | FillableSmallCrate, MacroManager, SmallCrate |  |
-| 1040008 | message | 3 | Savage, SavageRider, SavageShaman |  |
-| 1042021 | message | 3 | CancelRenewInventoryInsuranceGump, ItemInsuranceMenuConfirmGump, SolenMatriarch |  |
-| 1042293 | message | 3 | CustomHairstylist |  |
-| 1042417 | message | 3 | BasePigmentsOfTokuno |  |
-| 1042551 | message | 3 | BaseBoat |  |
-| 1042880 | message | 3 | BaseBoat |  |
-| 1043284 | message | 3 | BaseBoatDeed, BaseDockedBoat |  |
-| 1045166 | message | 3 | BaseBOD, LargeBOD, SmallBOD |  |
-| 1046296 | message | 3 | Inscribe |  |
-| 1046362 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll |  |
-| 1046363 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll |  |
-| 1046447 | message | 3 | TreasureMap |  |
-| 1048053 | message | 3 | AnimalTrainer |  |
-| 1049012 | message | 3 | Impresario, QuestSystem, VendorRentalGumps |  |
-| 1049019 | message, other | 3 | MLQuest, QuestSystem, RunicHammer |  |
-| 1049073 | message | 3 | BaseQuestGump, QuestObjective |  |
-| 1049083 | message | 3 | PowderOfTemperament |  |
-| 1049368 | message | 3 | BaseChampion, ChampionSpawn, Harrower |  |
-| 1049369 | message | 3 | Justice |  |
-| 1049370 | message | 3 | Justice |  |
-| 1049446 | message | 3 | Provocation |  |
-| 1049524 | message | 3 | BaseChampion, ChampionSpawn, Harrower |  |
-| 1049542 | message | 3 | Justice |  |
-| 1049610 | message | 3 | Justice |  |
-| 1049612 | message | 3 | AnimalTrainer, PlayerMobile |  |
-| 1052015 | message | 3 | Sacrifice, Valor |  |
-| 1054030 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem |  |
-| 1054032 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem |  |
-| 1054160 | message, name | 3 | Grizelda, Sacrifice, VirtueSystem |  |
-| 1060167 | message | 3 | Bandage, BaseCreature, BleedAttack |  |
-| 1060177 | message | 3 | CloseWounds, GreaterHeal, Heal |  |
-| 1060868 | message | 3 | Insurance |  |
-| 1061152 | window | 3 | StatusGump |  |
-| 1061156 | window | 3 | StatusGump |  |
-| 1061631 | message | 3 | AnimalForm, Incognito, SpellHelper |  |
-| 1061654 | message | 3 | CloseWounds, GreaterHeal, Heal |  |
-| 1061839 | message | 3 | BaseHouse, VendorBackpack |  |
-| 1061923 | message | 3 | NerveStrike, Paralyze, ParalyzingBlow |  |
-| 1062002 | message, other | 3 | DuelContext, PlayerMobile |  |
-| 1062467 | message, other | 3 | BaseHouse, HouseGumpAOS |  |
-| 1062613 | property, other | 3 | BaseWeapon, PacketHandlers |  |
-| 1062677 | message | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump |  |
-| 1062678 | message, other | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump |  |
-| 1062725 | message | 3 | BaseConflagrationPotion, BaseConfusionBlastPotion, BaseExplosionPotion |  |
-| 1062838 | message | 3 | Guildstone, Mistletoe, Wreath |  |
-| 1062954 | message, name | 3 | DiplomacyGump, GuildInfoGump, OtherGuildInfo |  |
-| 1062978 | message | 3 | AdvancedSearch, BaseGuildGump, DiplomacyGump |  |
-| 1063318 | message | 3 | Objectives |  |
-| 1063426 | message | 3 | OtherGuildInfo |  |
-| 1063456 | message | 3 | NinjaSpell, SamuraiSpell, WeaponAbility |  |
-| 1070758 | message | 3 | OtherGuildInfo |  |
-| 1070804 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe |  |
-| 1070813 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe |  |
-| 1070836 | message, other | 3 | GraspingClaw, Swoop |  |
-| 1070837 | message, other | 3 | GraspingClaw, Swoop |  |
-| 1070838 | message, other | 3 | GraspingClaw, Swoop |  |
-| 1070982 | message | 3 | TreasuresOfTokuno |  |
-| 1071013 | message | 3 | TreasuresOfTokuno |  |
-| 1074393 | other | 3 | CharacterCreationValues, HairRestylingDeed |  |
-| 1080063 | message | 3 | CupidsArrow, StValentinesBears, ValentinesCard |  |
-| 1112198 | other | 3 | RacialAbilitiesBookGump, RacialAbilityButton |  |
-| 1112310 | other | 3 | CharacterCreationValues |  |
-| 1112311 | other | 3 | CharacterCreationValues |  |
-| 1112312 | other | 3 | CharacterCreationValues |  |
-| 1112313 | other | 3 | CharacterCreationValues |  |
-| 1005445 | message, other | 2 | PacketHandlers, Party |  |
-| 1008092 | message, other | 2 | PacketHandlers, Party |  |
-| 1023709 | name, other | 2 | DefCarpentry, MacroManager |  |
-| 1031678 | other | 2 | DefInscription, UseSpellButtonGump |  |
-| 1044309 | name, other | 2 | DefCarpentry, MacroManager |  |
-| 1053122 | name, other | 2 | MacroManager, OrangePetals |  |
-| 1060509 | other | 2 | DefInscription, UseSpellButtonGump |  |
-| 1061150 | window | 2 | StatusGump |  |
-| 1061151 | other | 2 | StatusGump |  |
-| 1061154 | other | 2 | StatusGump |  |
-| 1061157 | window | 2 | StatusGump |  |
-| 1061693 | other | 2 | CombatBookGump |  |
-| 1062926 | name, other | 2 | MacroManager, RoseOfTrinsic |  |
-| 1072095 | name, other | 2 | ConflagrationPotion, MacroManager |  |
-| 1072098 | name, other | 2 | GreaterConflagrationPotion, MacroManager |  |
-| 1074385 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074389 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
-| 1074390 | other | 2 | CharacterCreationValues, HairRestylingDeed |  |
-| 1080032 | window | 2 | CreateCharTradeGump |  |
-| 1112309 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 1112314 | other | 2 | CharacterCreationValues |  |
-| 1112315 | other | 2 | CharacterCreationValues |  |
-| 1112316 | other | 2 | CharacterCreationValues |  |
-| 1112317 | other | 2 | CharacterCreationValues |  |
-| 1112322 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 1112511 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 1112512 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3000000 | other | 2 | ContextMenuSystem, PopupMenuData |  |
-| 3000007 | name, other | 2 | ServerErrorMessages |  |
-| 3000112 | message, other | 2 | AnimalLore, CreateCharTradeGump |  |
-| 3000113 | message, other | 2 | AnimalLore, CreateCharTradeGump |  |
-| 3000121 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3000122 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3000183 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3000184 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3000326 | other | 2 | CreateCharProfessionGump, CreateCharTradeGump |  |
-| 3000341 | other | 2 | CharacterCreationValues |  |
-| 3000342 | other | 2 | CharacterCreationValues |  |
-| 3000343 | other | 2 | CharacterCreationValues |  |
-| 3000344 | other | 2 | CharacterCreationValues |  |
-| 3000345 | other | 2 | CharacterCreationValues |  |
-| 3000346 | other | 2 | CharacterCreationValues |  |
-| 3000347 | other | 2 | CharacterCreationValues |  |
-| 3000349 | other | 2 | CharacterCreationValues |  |
-| 3000446 | other | 2 | CreateCharAppearanceGump, RaceChangeGump |  |
-| 3002011 | other | 2 | BaseWand, UseSpellButtonGump |  |
-| 1015093 | other | 1 | MacroManager |  |
-| 1027808 | other | 1 | MacroManager |  |
-| 1027809 | other | 1 | MacroManager |  |
-| 1032248 | other | 1 | MacroManager |  |
-| 1041315 | other | 1 | MacroManager |  |
-| 1041316 | other | 1 | MacroManager |  |
-| 1041317 | other | 1 | MacroManager |  |
-| 1041318 | other | 1 | MacroManager |  |
-| 1041319 | other | 1 | MacroManager |  |
-| 1041320 | other | 1 | MacroManager |  |
-| 1041321 | other | 1 | MacroManager |  |
-| 1041326 | other | 1 | MacroManager |  |
-| 1041327 | other | 1 | MacroManager |  |
-| 1041328 | other | 1 | MacroManager |  |
-| 1041329 | other | 1 | MacroManager |  |
-| 1041330 | other | 1 | MacroManager |  |
-| 1041331 | other | 1 | MacroManager |  |
-| 1041332 | other | 1 | MacroManager |  |
-| 1041333 | other | 1 | MacroManager |  |
-| 1042237 | window | 1 | TopBarGump |  |
-| 1042295 | other | 1 | ColorPickerGump |  |
-| 1044577 | other | 1 | ServerSelectionGump |  |
-| 1044578 | other | 1 | ServerSelectionGump |  |
-| 1044579 | other | 1 | ServerSelectionGump |  |
-| 1044580 | other | 1 | ServerSelectionGump |  |
-| 1060585 | other | 1 | UseSpellButtonGump |  |
-| 1060610 | other | 1 | UseSpellButtonGump |  |
-| 1061039 | other | 1 | HouseCustomizationGump |  |
-| 1061146 | window | 1 | StatusGump |  |
-| 1061147 | window | 1 | StatusGump |  |
-| 1061148 | window | 1 | StatusGump |  |
-| 1061149 | window | 1 | StatusGump |  |
-| 1061153 | window | 1 | StatusGump |  |
-| 1061155 | window | 1 | StatusGump |  |
-| 1061158 | window | 1 | StatusGump |  |
-| 1061159 | window | 1 | StatusGump |  |
-| 1061160 | window | 1 | StatusGump |  |
-| 1061161 | window | 1 | StatusGump |  |
-| 1061162 | window | 1 | StatusGump |  |
-| 1061290 | other | 1 | SpellbookGump |  |
-| 1061390 | other | 1 | SpellbookGump |  |
-| 1061490 | other | 1 | SpellbookGump |  |
-| 1062113 | other | 1 | HouseCustomizationGump |  |
-| 1063016 | other | 1 | CharCreationGump |  |
-| 1063263 | other | 1 | SpellbookGump |  |
-| 1063279 | other | 1 | SpellbookGump |  |
-| 1071026 | other | 1 | UseSpellButtonGump |  |
-| 1072042 | other | 1 | SpellbookGump |  |
-| 1075616 | window | 1 | StatusGump |  |
-| 1075617 | window | 1 | StatusGump |  |
-| 1075618 | window | 1 | StatusGump |  |
-| 1075619 | window | 1 | StatusGump |  |
-| 1075620 | window | 1 | StatusGump |  |
-| 1075621 | window | 1 | StatusGump |  |
-| 1075625 | window | 1 | StatusGump |  |
-| 1075628 | window | 1 | StatusGump |  |
-| 1075629 | window | 1 | StatusGump |  |
-| 1079449 | window | 1 | TopBarGump |  |
-| 1080418 | other | 1 | PacketHandlers |  |
-| 1095193 | other | 1 | SpellbookGump |  |
-| 1095376 | other | 1 | MacroManager |  |
-| 1095377 | other | 1 | MacroManager |  |
-| 1112202 | other | 1 | RacialAbilitiesBookGump |  |
-| 1112208 | other | 1 | RacialAbilitiesBookGump |  |
-| 1115612 | other | 1 | UseSpellButtonGump |  |
-| 1115689 | other | 1 | SpellbookGump |  |
-| 1155896 | other | 1 | UseSpellButtonGump |  |
-| 1155938 | other | 1 | SpellbookGump |  |
-| 1158008 | window | 1 | TopBarGump |  |
-| 1158390 | window | 1 | TopBarGump |  |
-| 1159561 | other | 1 | PacketHandlers |  |
-| 1161061 | other | 1 | ServerErrorMessages |  |
-| 1161062 | other | 1 | ServerErrorMessages |  |
-| 3000001 | other | 1 | LoginScene |  |
-| 3000002 | other | 1 | LoginScene |  |
-| 3000003 | other | 1 | LoginScene |  |
-| 3000005 | other | 1 | ServerErrorMessages |  |
-| 3000006 | other | 1 | ServerErrorMessages |  |
-| 3000009 | other | 1 | ServerErrorMessages |  |
-| 3000012 | other | 1 | ServerErrorMessages |  |
-| 3000013 | other | 1 | ServerErrorMessages |  |
-| 3000016 | other | 1 | ServerErrorMessages |  |
-| 3000017 | other | 1 | ServerErrorMessages |  |
-| 3000018 | other | 1 | ServerErrorMessages |  |
-| 3000019 | other | 1 | ServerErrorMessages |  |
-| 3000020 | other | 1 | ServerErrorMessages |  |
-| 3000021 | other | 1 | ServerErrorMessages |  |
-| 3000022 | other | 1 | ServerErrorMessages |  |
-| 3000023 | other | 1 | ServerErrorMessages |  |
-| 3000034 | other | 1 | ServerErrorMessages |  |
-| 3000035 | other | 1 | ServerErrorMessages |  |
-| 3000036 | other | 1 | ServerErrorMessages |  |
-| 3000037 | other | 1 | ServerErrorMessages |  |
-| 3000050 | other | 1 | CharacterSelectionGump |  |
-| 3000053 | other | 1 | LoginScene |  |
-| 3000076 | window | 1 | StatusGump |  |
-| 3000077 | window | 1 | StatusGump |  |
-| 3000078 | window | 1 | StatusGump |  |
-| 3000079 | window | 1 | StatusGump |  |
-| 3000080 | other | 1 | StatusGump |  |
-| 3000111 | other | 1 | CreateCharTradeGump |  |
-| 3000129 | window | 1 | TopBarGump |  |
-| 3000131 | window | 1 | TopBarGump |  |
-| 3000133 | window | 1 | TopBarGump |  |
-| 3000134 | window | 1 | TopBarGump |  |
-| 3000169 | window | 1 | TopBarGump |  |
-| 3000267 | other | 1 | ServerErrorMessages |  |
-| 3000268 | other | 1 | ServerErrorMessages |  |
-| 3000269 | other | 1 | ServerErrorMessages |  |
-| 3000270 | other | 1 | ServerErrorMessages |  |
-| 3000271 | other | 1 | ServerErrorMessages |  |
-| 3000348 | other | 1 | CharacterCreationValues |  |
-| 3000350 | other | 1 | CharacterCreationValues |  |
-| 3000351 | other | 1 | CharacterCreationValues |  |
-| 3000352 | other | 1 | CharacterCreationValues |  |
-| 3000353 | other | 1 | CharacterCreationValues |  |
-| 3000354 | other | 1 | CharacterCreationValues |  |
-| 3000357 | other | 1 | CharacterCreationValues |  |
-| 3000430 | window | 1 | TopBarGump |  |
-| 3000431 | window | 1 | TopBarGump |  |
-| 3000440 | other | 1 | CreateCharAppearanceGump |  |
-| 3000441 | other | 1 | CreateCharAppearanceGump |  |
-| 3000612 | other | 1 | CreateCharAppearanceGump |  |
+| 1062381 | message | 5 | BOBGump, BODBuyGump, BulkOrderBook | yes |
+| 1062398 | message | 5 | BountyBoard, PlayerBulletinBoards | yes |
+| 1063156 | message | 5 | GuildMemberInfoGump | yes |
+| 1070752 | message | 5 | OtherGuildInfo, WarDeclarationGump | yes |
+| 1076267 | message, name | 5 | BoilingCauldron, HeritageTokenGump | yes |
+| 1114345 | message, name | 5 | BraceletOfBinding, HelpGump, HornOfRetreat | yes |
+| 1150493 | message | 5 | HouseDeed, HousePlacementTarget, HousePlacementTool | yes |
+| 500119 | message | 4 | BaseInstrument, CraftItem, T2ACooking | yes |
+| 500271 | message | 4 | BaseAddonContainerDeed, BaseAddonDeed, CharacterStatue | yes |
+| 500309 | message, other | 4 | DynamicTeleporter, HornOfRetreat, Obsidian | yes |
+| 500353 | message | 4 | ArmsLore, ItemIdentification | yes |
+| 500612 | message | 4 | Discordance, Peacemaking, Provocation | yes |
+| 501042 | message | 4 | Bandage, Resurrection | yes |
+| 501222 | message | 4 | EvilHealer, EvilWanderingHealer, Healer | yes |
+| 501284 | message | 4 | HouseRegion | yes |
+| 501320 | message | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump | yes |
+| 501389 | message, other | 4 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump, HouseGump | yes |
+| 501522 | message | 4 | BaseVendor | yes |
+| 501661 | message | 4 | Key | yes |
+| 501747 | message, other | 4 | LockableContainer, Stealing | yes |
+| 501775 | message | 4 | AttuneWeapon, EtherealVoyage, GiftOfLife | yes |
+| 501777 | message | 4 | Guillotine, IronMaiden | yes |
+| 501857 | message | 4 | Invisibility, Spell, Telekinesis | yes |
+| 502412 | message | 4 | FireworksWand, RunebookGump, SacredJourney | yes |
+| 1005444 | message | 4 | AddToParty, ConfirmSignupGump, ParticipantGump | yes |
+| 1010388 | message | 4 | BaseArmor, BaseClothing | yes |
+| 1010395 | message | 4 | Bandage, NobleSacrifice, PetResurrectGump | yes |
+| 1010398 | message | 4 | Bandage, CloseWounds, Heal | yes |
+| 1010587 | message | 4 | HouseRegion | yes |
+| 1011013 | message | 4 | HairDye, SpecialBeardDye, SpecialHairDye | yes |
+| 1011480 | message | 4 | FactionStoneGump, JoinStoneGump | yes |
+| 1022474 | item name, other | 4 | FillableWoodenBox, MacroManager, WoodenBox | yes |
+| 1028838 | other | 4 | Bladeweave, CombatBookGump, UseAbilityButtonGump | yes |
+| 1042317 | message | 4 | BaseMount, Ethereals | yes |
+| 1044044 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump | yes |
+| 1044045 | message | 4 | AquariumGump, CraftGump, ItemInsuranceMenuGump | yes |
+| 1045138 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump | yes |
+| 1045140 | message | 4 | LargeBODAcceptGump, LargeBODGump, SmallBODAcceptGump | yes |
+| 1045152 | message | 4 | BOBGump, LargeBODAcceptGump, SmallBODAcceptGump | yes |
+| 1049357 | message | 4 | AnsellaGryen, Dryad, Schmendrick | yes |
+| 1049607 | message | 4 | BaseCreature, ClockworkAssembly, HorseBreederGump | yes |
+| 1053004 | message | 4 | BaseEscortable, VirtueSystem | yes |
+| 1060508 | message | 4 | BloodOathSpell, EvilOmen, MindRot | yes |
+| 1060595 | other | 4 | HonorableExecution, UseSpellButtonGump | yes |
+| 1061121 | message, other | 4 | BaseArmor, BaseClothing, BaseShield | yes |
+| 1061170 | property, other | 4 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 1062396 | message | 4 | PlayerBulletinBoards | yes |
+| 1062429 | message, other | 4 | HouseGumpAOS, HouseSign, VendorInventoryGump | yes |
+| 1063024 | message | 4 | SpecialMove, WeaponAbility | yes |
+| 1063087 | message | 4 | Backstab, ShadowJump, SurpriseAttack | yes |
+| 1063343 | message | 4 | BaseArmor, BaseClothing | yes |
+| 1063416 | message | 4 | OtherGuildInfo | yes |
+| 1070947 | message, other | 4 | InternalEntry, OnSpeech, PetOrders | yes |
+| 1073648 | message | 4 | CharacterStatue, CharacterStatueMaker, RaceChangeGump | yes |
+| 1074386 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074387 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074388 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074391 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074392 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074394 | other | 4 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1075387 | message, other | 4 | CharacterStatueGump, HouseLadder, SelectAddonDirectionGump | yes |
+| 1076268 | message, other | 4 | CherryBlossomTree, HeritageTokenGump | yes |
+| 1076269 | message, other | 4 | FruitTrees, HeritageTokenGump | yes |
+| 1076270 | message, other | 4 | FruitTrees, HeritageTokenGump | yes |
+| 1080038 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen | yes |
+| 1080060 | message | 4 | BlackSolenQueen, BlackSolenWarrior, RedSolenQueen | yes |
+| 1080066 | message | 4 | GlassblowingBook, MasonryBook, SandMiningBook | yes |
+| 3000211 | message | 4 | PartyCommands | yes |
+| 500213 | message | 3 | BaseArmor, BaseClothing, BaseWeapon | yes |
+| 500268 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute | yes |
+| 500274 | message | 3 | BaseAddonContainerDeed, BaseAddonDeed, FlippableAddonAttribute | yes |
+| 500389 | message | 3 | Banker | yes |
+| 500404 | message | 3 | Begging | yes |
+| 500485 | message | 3 | BaseCreature, Corpse | yes |
+| 500616 | message | 3 | Peacemaking, Satyr | yes |
+| 500814 | message | 3 | BaseAI, DetectHidden | yes |
+| 500846 | message | 3 | Beverage | yes |
+| 500951 | message | 3 | Bandage, GreaterHeal, Heal | yes |
+| 501138 | message | 3 | GuildDeed, GuildTeleporter | yes |
+| 501141 | message | 3 | GuildDeed, GuildTeleporter | yes |
+| 501142 | message | 3 | GuildDeed, GuildTeleporter | yes |
+| 501199 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye | yes |
+| 501200 | message | 3 | HairDye, SpecialBeardDye, SpecialHairDye | yes |
+| 501234 | message | 3 | AccountHandler, PagePrompt, PagePromptGump | yes |
+| 501235 | message | 3 | HelpGump, PagePrompt, PagePromptGump | yes |
+| 501325 | message | 3 | HouseGump, HouseGumpAOS, HouseRegion | yes |
+| 501347 | message | 3 | BaseHouse | yes |
+| 501351 | message | 3 | BaseHouse, PlayerBulletinBoards | yes |
+| 501388 | message | 3 | BaseHouse | yes |
+| 501611 | message | 3 | Inscribe | yes |
+| 501619 | message | 3 | Inscribe | yes |
+| 501621 | message | 3 | Inscribe | yes |
+| 501732 | message | 3 | BaseHouse | yes |
+| 501789 | message, other | 3 | Evasion, GiftOfRenewal, Repair | yes |
+| 501853 | message | 3 | VendorRentalContract, VendorRentalGumps | yes |
+| 502173 | message | 3 | BaseAgilityPotion, BaseStrengthPotion, MagicFish | yes |
+| 502276 | message | 3 | GuardedRegion | yes |
+| 502373 | message | 3 | RemoveTrap | yes |
+| 502413 | message | 3 | Runebook, RunebookGump | yes |
+| 502482 | message | 3 | BaseBoatDeed, BaseDockedBoat | yes |
+| 502503 | message | 3 | BaseDoor, Plank | yes |
+| 502582 | message | 3 | BaseBoat | yes |
+| 502625 | message | 3 | Spell | yes |
+| 502641 | message | 3 | BaseTalisman, BaseWand | yes |
+| 502655 | message | 3 | Cotton, Flax, Wool | yes |
+| 502656 | message | 3 | Cotton, Flax, Wool | yes |
+| 502658 | message | 3 | Cotton, Flax, Wool | yes |
+| 502691 | message | 3 | DawnsMusicBoxGump, MonsterStatuette, WindChimes | yes |
+| 502831 | message | 3 | ShadowJump, Teleport | yes |
+| 503020 | message | 3 | TreasureMap | yes |
+| 503031 | message | 3 | TreasureMap | yes |
+| 503204 | message | 3 | BOBGump, BODBuyGump, PlayerVendorGumps | yes |
+| 503212 | message | 3 | PlayerVendor, PlayerVendorGumps | yes |
+| 1004001 | message | 3 | Disarm, Fists | yes |
+| 1004014 | message | 3 | Fists, ForceOfNature, JukaWarrior | yes |
+| 1005306 | message | 3 | HelpGump | yes |
+| 1005321 | message, other | 3 | BaseHouse, HouseGumpAOS | yes |
+| 1005377 | message | 3 | BaseHouse | yes |
+| 1005379 | message | 3 | BaseHouse | yes |
+| 1005443 | message | 3 | AddPartyTarget, ConfirmSignupGump, ParticipantGump | yes |
+| 1005453 | message | 3 | AddPartyTarget, AddToParty, PartyCommands | yes |
+| 1005525 | message | 3 | BaseHouse | yes |
+| 1005574 | message | 3 | PileOfGlacialSnow, SnowPile, SnowTarget | yes |
+| 1005583 | message | 3 | BaseMount, CompanionRide, Ethereals | yes |
+| 1005628 | message | 3 | TestCenter | yes |
+| 1005630 | message | 3 | TestCenter | yes |
+| 1005631 | message | 3 | Skills, TestCenter | yes |
+| 1008095 | message | 3 | AddPartyTarget, AddToParty, PartyCommands | yes |
+| 1010018 | message | 3 | BaseAxe, BaseKnife, BaseSword | yes |
+| 1010060 | message | 3 | Bandage, CleanseByFire, Cure | yes |
+| 1010342 | message | 3 | TownStoneGump | yes |
+| 1011014 | message | 3 | CustomHairstylist, HairDye, SpecialHairDye | yes |
+| 1011104 | message | 3 | GuildWarAdminGump, HouseGump | yes |
+| 1011402 | message | 3 | PlayerVendorGumps | yes |
+| 1011403 | message | 3 | PlayerVendorGumps | yes |
+| 1011428 | message | 3 | ElectionGump, FactionStoneGump, VoteGump | yes |
+| 1011457 | message | 3 | FactionStoneGump, JoinStoneGump | yes |
+| 1013026 | message, other | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget | yes |
+| 1013027 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget | yes |
+| 1013028 | message | 3 | GuildAdminCandidatesGump, GuildRosterGump, RecruitTarget | yes |
+| 1015233 | name, window | 3 | DefCartography, TopBarGump, WorldMap | yes |
+| 1022473 | item name, other | 3 | FillableSmallCrate, MacroManager, SmallCrate | yes |
+| 1040008 | message | 3 | Savage, SavageRider, SavageShaman | yes |
+| 1042021 | message | 3 | CancelRenewInventoryInsuranceGump, ItemInsuranceMenuConfirmGump, SolenMatriarch | yes |
+| 1042293 | message | 3 | CustomHairstylist | yes |
+| 1042417 | message | 3 | BasePigmentsOfTokuno | yes |
+| 1042551 | message | 3 | BaseBoat | yes |
+| 1042880 | message | 3 | BaseBoat | yes |
+| 1043284 | message | 3 | BaseBoatDeed, BaseDockedBoat | yes |
+| 1045166 | message | 3 | BaseBOD, LargeBOD, SmallBOD | yes |
+| 1046296 | message | 3 | Inscribe | yes |
+| 1046362 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll | yes |
+| 1046363 | message | 3 | BarkeeperGump, ReportMurdererGump, SpecialScroll | yes |
+| 1046447 | message | 3 | TreasureMap | yes |
+| 1048053 | message | 3 | AnimalTrainer | yes |
+| 1049012 | message | 3 | Impresario, QuestSystem, VendorRentalGumps | yes |
+| 1049019 | message, other | 3 | MLQuest, QuestSystem, RunicHammer | yes |
+| 1049073 | message | 3 | BaseQuestGump, QuestObjective | yes |
+| 1049083 | message | 3 | PowderOfTemperament | yes |
+| 1049368 | message | 3 | BaseChampion, ChampionSpawn, Harrower | yes |
+| 1049369 | message | 3 | Justice | yes |
+| 1049370 | message | 3 | Justice | yes |
+| 1049446 | message | 3 | Provocation | yes |
+| 1049524 | message | 3 | BaseChampion, ChampionSpawn, Harrower | yes |
+| 1049542 | message | 3 | Justice | yes |
+| 1049610 | message | 3 | Justice | yes |
+| 1049612 | message | 3 | AnimalTrainer, PlayerMobile | yes |
+| 1052015 | message | 3 | Sacrifice, Valor | yes |
+| 1054030 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem | yes |
+| 1054032 | message, name | 3 | BaseChampion, ChampionSpawn, VirtueSystem | yes |
+| 1054160 | message, name | 3 | Grizelda, Sacrifice, VirtueSystem | yes |
+| 1060167 | message | 3 | Bandage, BaseCreature, BleedAttack | yes |
+| 1060177 | message | 3 | CloseWounds, GreaterHeal, Heal | yes |
+| 1060868 | message | 3 | Insurance | yes |
+| 1061152 | window | 3 | StatusGump | yes |
+| 1061156 | window | 3 | StatusGump | yes |
+| 1061631 | message | 3 | AnimalForm, Incognito, SpellHelper | yes |
+| 1061654 | message | 3 | CloseWounds, GreaterHeal, Heal | yes |
+| 1061839 | message | 3 | BaseHouse, VendorBackpack | yes |
+| 1061923 | message | 3 | NerveStrike, Paralyze, ParalyzingBlow | yes |
+| 1062002 | message, other | 3 | DuelContext, PlayerMobile | yes |
+| 1062467 | message, other | 3 | BaseHouse, HouseGumpAOS | yes |
+| 1062613 | property, other | 3 | BaseWeapon, PacketHandlers | yes |
+| 1062677 | message | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump | yes |
+| 1062678 | message, other | 3 | BarkeepContract, PlayerVendorDeed, ReclaimVendorGump | yes |
+| 1062725 | message | 3 | BaseConflagrationPotion, BaseConfusionBlastPotion, BaseExplosionPotion | yes |
+| 1062838 | message | 3 | Guildstone, Mistletoe, Wreath | yes |
+| 1062954 | message, name | 3 | DiplomacyGump, GuildInfoGump, OtherGuildInfo | yes |
+| 1062978 | message | 3 | AdvancedSearch, BaseGuildGump, DiplomacyGump | yes |
+| 1063318 | message | 3 | Objectives | yes |
+| 1063426 | message | 3 | OtherGuildInfo | yes |
+| 1063456 | message | 3 | NinjaSpell, SamuraiSpell, WeaponAbility | yes |
+| 1070758 | message | 3 | OtherGuildInfo | yes |
+| 1070804 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe | yes |
+| 1070813 | message | 3 | NerveStrike, ParalyzingBlow, RidingSwipe | yes |
+| 1070836 | message, other | 3 | GraspingClaw, Swoop | yes |
+| 1070837 | message, other | 3 | GraspingClaw, Swoop | yes |
+| 1070838 | message, other | 3 | GraspingClaw, Swoop | yes |
+| 1070982 | message | 3 | TreasuresOfTokuno | yes |
+| 1071013 | message | 3 | TreasuresOfTokuno | yes |
+| 1074393 | other | 3 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1080063 | message | 3 | CupidsArrow, StValentinesBears, ValentinesCard | yes |
+| 1112198 | other | 3 | RacialAbilitiesBookGump, RacialAbilityButton | yes |
+| 1112310 | other | 3 | CharacterCreationValues | yes |
+| 1112311 | other | 3 | CharacterCreationValues | yes |
+| 1112312 | other | 3 | CharacterCreationValues | yes |
+| 1112313 | other | 3 | CharacterCreationValues | yes |
+| 1005445 | message, other | 2 | PacketHandlers, Party | yes |
+| 1008092 | message, other | 2 | PacketHandlers, Party | yes |
+| 1023709 | name, other | 2 | DefCarpentry, MacroManager | yes |
+| 1031678 | other | 2 | DefInscription, UseSpellButtonGump | yes |
+| 1044309 | name, other | 2 | DefCarpentry, MacroManager | yes |
+| 1053122 | name, other | 2 | MacroManager, OrangePetals | yes |
+| 1060509 | other | 2 | DefInscription, UseSpellButtonGump | yes |
+| 1061150 | window | 2 | StatusGump | yes |
+| 1061151 | other | 2 | StatusGump | yes |
+| 1061154 | other | 2 | StatusGump | yes |
+| 1061157 | window | 2 | StatusGump | yes |
+| 1061693 | other | 2 | CombatBookGump | yes |
+| 1062926 | name, other | 2 | MacroManager, RoseOfTrinsic | yes |
+| 1072095 | name, other | 2 | ConflagrationPotion, MacroManager | yes |
+| 1072098 | name, other | 2 | GreaterConflagrationPotion, MacroManager | yes |
+| 1074385 | other | 2 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074389 | other | 2 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1074390 | other | 2 | CharacterCreationValues, HairRestylingDeed | yes |
+| 1080032 | window | 2 | CreateCharTradeGump | yes |
+| 1112309 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 1112314 | other | 2 | CharacterCreationValues | yes |
+| 1112315 | other | 2 | CharacterCreationValues | yes |
+| 1112316 | other | 2 | CharacterCreationValues | yes |
+| 1112317 | other | 2 | CharacterCreationValues | yes |
+| 1112322 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 1112511 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 1112512 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3000000 | other | 2 | ContextMenuSystem, PopupMenuData | yes |
+| 3000007 | name, other | 2 | ServerErrorMessages | yes |
+| 3000112 | message, other | 2 | AnimalLore, CreateCharTradeGump | yes |
+| 3000113 | message, other | 2 | AnimalLore, CreateCharTradeGump | yes |
+| 3000121 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3000122 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3000183 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3000184 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3000326 | other | 2 | CreateCharProfessionGump, CreateCharTradeGump | yes |
+| 3000341 | other | 2 | CharacterCreationValues | yes |
+| 3000342 | other | 2 | CharacterCreationValues | yes |
+| 3000343 | other | 2 | CharacterCreationValues | yes |
+| 3000344 | other | 2 | CharacterCreationValues | yes |
+| 3000345 | other | 2 | CharacterCreationValues | yes |
+| 3000346 | other | 2 | CharacterCreationValues | yes |
+| 3000347 | other | 2 | CharacterCreationValues | yes |
+| 3000349 | other | 2 | CharacterCreationValues | yes |
+| 3000446 | other | 2 | CreateCharAppearanceGump, RaceChangeGump | yes |
+| 3002011 | other | 2 | BaseWand, UseSpellButtonGump | yes |
+| 1015093 | other | 1 | MacroManager | yes |
+| 1027808 | other | 1 | MacroManager | yes |
+| 1027809 | other | 1 | MacroManager | yes |
+| 1032248 | other | 1 | MacroManager | yes |
+| 1041315 | other | 1 | MacroManager | yes |
+| 1041316 | other | 1 | MacroManager | yes |
+| 1041317 | other | 1 | MacroManager | yes |
+| 1041318 | other | 1 | MacroManager | yes |
+| 1041319 | other | 1 | MacroManager | yes |
+| 1041320 | other | 1 | MacroManager | yes |
+| 1041321 | other | 1 | MacroManager | yes |
+| 1041326 | other | 1 | MacroManager | yes |
+| 1041327 | other | 1 | MacroManager | yes |
+| 1041328 | other | 1 | MacroManager | yes |
+| 1041329 | other | 1 | MacroManager | yes |
+| 1041330 | other | 1 | MacroManager | yes |
+| 1041331 | other | 1 | MacroManager | yes |
+| 1041332 | other | 1 | MacroManager | yes |
+| 1041333 | other | 1 | MacroManager | yes |
+| 1042237 | window | 1 | TopBarGump | yes |
+| 1042295 | other | 1 | ColorPickerGump | yes |
+| 1044577 | other | 1 | ServerSelectionGump | yes |
+| 1044578 | other | 1 | ServerSelectionGump | yes |
+| 1044579 | other | 1 | ServerSelectionGump | yes |
+| 1044580 | other | 1 | ServerSelectionGump | yes |
+| 1060585 | other | 1 | UseSpellButtonGump | yes |
+| 1060610 | other | 1 | UseSpellButtonGump | yes |
+| 1061039 | other | 1 | HouseCustomizationGump | yes |
+| 1061146 | window | 1 | StatusGump | yes |
+| 1061147 | window | 1 | StatusGump | yes |
+| 1061148 | window | 1 | StatusGump | yes |
+| 1061149 | window | 1 | StatusGump | yes |
+| 1061153 | window | 1 | StatusGump | yes |
+| 1061155 | window | 1 | StatusGump | yes |
+| 1061158 | window | 1 | StatusGump | yes |
+| 1061159 | window | 1 | StatusGump | yes |
+| 1061160 | window | 1 | StatusGump | yes |
+| 1061161 | window | 1 | StatusGump | yes |
+| 1061162 | window | 1 | StatusGump | yes |
+| 1061290 | other | 1 | SpellbookGump | yes |
+| 1061390 | other | 1 | SpellbookGump | yes |
+| 1061490 | other | 1 | SpellbookGump | yes |
+| 1062113 | other | 1 | HouseCustomizationGump | yes |
+| 1063016 | other | 1 | CharCreationGump | yes |
+| 1063263 | other | 1 | SpellbookGump | yes |
+| 1063279 | other | 1 | SpellbookGump | yes |
+| 1071026 | other | 1 | UseSpellButtonGump | yes |
+| 1072042 | other | 1 | SpellbookGump | yes |
+| 1075616 | window | 1 | StatusGump | yes |
+| 1075617 | window | 1 | StatusGump | yes |
+| 1075618 | window | 1 | StatusGump | yes |
+| 1075619 | window | 1 | StatusGump | yes |
+| 1075620 | window | 1 | StatusGump | yes |
+| 1075621 | window | 1 | StatusGump | yes |
+| 1075625 | window | 1 | StatusGump | yes |
+| 1075628 | window | 1 | StatusGump | yes |
+| 1075629 | window | 1 | StatusGump | yes |
+| 1079449 | window | 1 | TopBarGump | yes |
+| 1080418 | other | 1 | PacketHandlers | yes |
+| 1095193 | other | 1 | SpellbookGump | yes |
+| 1095376 | other | 1 | MacroManager | yes |
+| 1095377 | other | 1 | MacroManager | yes |
+| 1112202 | other | 1 | RacialAbilitiesBookGump | yes |
+| 1112208 | other | 1 | RacialAbilitiesBookGump | yes |
+| 1115612 | other | 1 | UseSpellButtonGump | yes |
+| 1115689 | other | 1 | SpellbookGump | yes |
+| 1155896 | other | 1 | UseSpellButtonGump | yes |
+| 1155938 | other | 1 | SpellbookGump | yes |
+| 1158008 | window | 1 | TopBarGump | yes |
+| 1158390 | window | 1 | TopBarGump | yes |
+| 1159561 | other | 1 | PacketHandlers | yes |
+| 1161061 | other | 1 | ServerErrorMessages | yes |
+| 1161062 | other | 1 | ServerErrorMessages | yes |
+| 3000001 | other | 1 | LoginScene | yes |
+| 3000002 | other | 1 | LoginScene | yes |
+| 3000003 | other | 1 | LoginScene | yes |
+| 3000005 | other | 1 | ServerErrorMessages | yes |
+| 3000006 | other | 1 | ServerErrorMessages | yes |
+| 3000009 | other | 1 | ServerErrorMessages | yes |
+| 3000012 | other | 1 | ServerErrorMessages | yes |
+| 3000013 | other | 1 | ServerErrorMessages | yes |
+| 3000016 | other | 1 | ServerErrorMessages | yes |
+| 3000017 | other | 1 | ServerErrorMessages | yes |
+| 3000018 | other | 1 | ServerErrorMessages | yes |
+| 3000019 | other | 1 | ServerErrorMessages | yes |
+| 3000020 | other | 1 | ServerErrorMessages | yes |
+| 3000021 | other | 1 | ServerErrorMessages | yes |
+| 3000022 | other | 1 | ServerErrorMessages | yes |
+| 3000023 | other | 1 | ServerErrorMessages | yes |
+| 3000034 | other | 1 | ServerErrorMessages | yes |
+| 3000035 | other | 1 | ServerErrorMessages | yes |
+| 3000036 | other | 1 | ServerErrorMessages | yes |
+| 3000037 | other | 1 | ServerErrorMessages | yes |
+| 3000050 | other | 1 | CharacterSelectionGump | yes |
+| 3000053 | other | 1 | LoginScene | yes |
+| 3000076 | window | 1 | StatusGump | yes |
+| 3000077 | window | 1 | StatusGump | yes |
+| 3000078 | window | 1 | StatusGump | yes |
+| 3000079 | window | 1 | StatusGump | yes |
+| 3000080 | other | 1 | StatusGump | yes |
+| 3000111 | other | 1 | CreateCharTradeGump | yes |
+| 3000129 | window | 1 | TopBarGump | yes |
+| 3000131 | window | 1 | TopBarGump | yes |
+| 3000133 | window | 1 | TopBarGump | yes |
+| 3000134 | window | 1 | TopBarGump | yes |
+| 3000169 | window | 1 | TopBarGump | yes |
+| 3000267 | other | 1 | ServerErrorMessages | yes |
+| 3000268 | other | 1 | ServerErrorMessages | yes |
+| 3000269 | other | 1 | ServerErrorMessages | yes |
+| 3000270 | other | 1 | ServerErrorMessages | yes |
+| 3000271 | other | 1 | ServerErrorMessages | yes |
+| 3000348 | other | 1 | CharacterCreationValues | yes |
+| 3000350 | other | 1 | CharacterCreationValues | yes |
+| 3000351 | other | 1 | CharacterCreationValues | yes |
+| 3000352 | other | 1 | CharacterCreationValues | yes |
+| 3000353 | other | 1 | CharacterCreationValues | yes |
+| 3000354 | other | 1 | CharacterCreationValues | yes |
+| 3000357 | other | 1 | CharacterCreationValues | yes |
+| 3000430 | window | 1 | TopBarGump | yes |
+| 3000431 | window | 1 | TopBarGump | yes |
+| 3000440 | other | 1 | CreateCharAppearanceGump | yes |
+| 3000441 | other | 1 | CreateCharAppearanceGump | yes |
+| 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
 ## Round B: 2922 lines, 0 done (other messages, menu entries and item properties)
 
