@@ -175,6 +175,68 @@ public static class CompanionMovement
         }
     }
 
+    // ------------------------------------------------------------------ invisibility while it runs
+
+    private static readonly HashSet<BaseCreature> _veiled = new();
+
+    public static bool IsVeiled(BaseCreature c) => _veiled.Contains(c);
+    private static readonly Dictionary<HeroCompanion, long> _nextVeil = new();
+    private const int VeilCooldownMs = 45000;
+    private const int VeilMs = 20000;
+
+    private static void CoverRetreat(BaseCreature fleeing, Mobile owner)
+    {
+        if (fleeing.Deleted || !_fleeing.ContainsKey(fleeing) || owner is not PlayerMobile pm ||
+            HeroCompanion.Of(pm) is not { Role: HeroRole.Healer or HeroRole.Mage } hero ||
+            hero.Deleted || hero.IsDeadPet || !hero.Alive || hero.Map != fleeing.Map || !hero.InRange(fleeing, 12) ||
+            hero.Paralyzed || hero.Frozen || Core.TickCount < _nextVeil.GetValueOrDefault(hero))
+        {
+            return;
+        }
+
+        _nextVeil[hero] = Core.TickCount + VeilCooldownMs;
+        hero.Direction = hero.GetDirectionTo(fleeing);
+        hero.Say("An Lor Xen");
+        hero.Animate(17, 7, 1, true, false, 0); // casting
+
+        Timer.DelayCall(TimeSpan.FromSeconds(1.0), () =>
+        {
+            if (fleeing.Deleted || !fleeing.Alive || fleeing.IsDeadPet)
+            {
+                return;
+            }
+
+            Effects.SendLocationParticles(
+                Server.Items.EffectItem.Create(new Point3D(fleeing.X, fleeing.Y, fleeing.Z + 16), fleeing.Map, Server.Items.EffectItem.DefaultDuration),
+                0x376A, 10, 15, 5045);
+            fleeing.PlaySound(0x3C4);
+            fleeing.Combatant = null;
+            fleeing.Warmode = false;
+            fleeing.Hidden = true;
+            _veiled.Add(fleeing);
+            owner.SendMessage(0x3F, fleeing == hero
+                ? $"{hero.Name} vanishes to catch their breath."
+                : $"{hero.Name} turns {fleeing.Name} invisible while it recovers.");
+
+            // Monsters that were on it lose it.
+            foreach (var info in fleeing.Aggressors)
+            {
+                if (info.Attacker is BaseCreature { Controlled: false } m && m.Combatant == fleeing)
+                {
+                    m.Combatant = null;
+                }
+            }
+
+            Timer.DelayCall(TimeSpan.FromMilliseconds(VeilMs), () =>
+            {
+                if (_veiled.Remove(fleeing) && fleeing.Hidden && !fleeing.Deleted)
+                {
+                    fleeing.RevealingAction();
+                }
+            });
+        });
+    }
+
     private static bool ShouldStartFlee(BaseCreature c, long now)
     {
         if (c.Hits >= c.HitsMax * FleeBelow || c.ControlOrder == OrderType.Stay || now < _cooldown.GetValueOrDefault(c))
@@ -200,11 +262,19 @@ public static class CompanionMovement
             : $"*{c.Name} runs off, badly hurt*";
         c.PublicOverheadMessage(MessageType.Emote, 0x22, false, line);
         owner.SendMessage(0x22, $"{c.Name} is badly hurt and runs from the fight. Heal it, or it comes back once it recovers.");
+
+        // A healer or mage hero hides it (or itself) with an invisibility spell.
+        Timer.DelayCall(TimeSpan.FromSeconds(0.5), () => CoverRetreat(c, owner));
     }
 
     private static void EndFlee(BaseCreature c, Mobile owner, long now)
     {
         _fleeing.Remove(c);
+        if (_veiled.Remove(c) && c.Hidden && !c.Deleted)
+        {
+            c.RevealingAction(); // out of hiding once it's ready again
+        }
+
         _cooldown[c] = now + FleeCooldownMs;
         if (c.ControlOrder != OrderType.Stay)
         {

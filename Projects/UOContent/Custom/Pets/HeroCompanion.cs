@@ -877,6 +877,9 @@ public partial class HeroCompanion : BaseCreature
         h.MarkDirty();
     }
 
+    // Veiled by its own invisibility while it runs off hurt: moving doesn't reveal it.
+    protected override bool OnMove(Direction d) => CompanionMovement.IsVeiled(this) || base.OnMove(d);
+
     public void Dismiss()
     {
         Unsummon();

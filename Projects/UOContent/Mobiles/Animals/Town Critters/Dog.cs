@@ -48,6 +48,9 @@ namespace Server.Mobiles
         // Shard: companions keep up with you: running pace, or a horse's pace while you ride.
         public override double FollowMoveSpeed => Server.Custom.Pets.Companions.FollowSpeed(this);
 
+        // Shard: veiled by a hero's invisibility while it runs off hurt: moving doesn't reveal it.
+        protected override bool OnMove(Direction d) => Server.Custom.Pets.CompanionMovement.IsVeiled(this) || base.OnMove(d);
+
         // Shard: from level 50 an evolved companion can be ridden by its owner.
         public override void OnDoubleClick(Mobile from)
         {
