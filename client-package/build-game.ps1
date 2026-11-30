@@ -150,6 +150,7 @@ $play = [IO.File]::ReadAllText((Join-Path $template "PlayGame.cmd"))
 $play = $play.Replace("__SHARD_NAME__", $ShardName).Replace("__CLIENT_VERSION__", $ClientVersion).Replace("__PORT__", "$Port") -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText((Join-Path $staging "Play.cmd"), $play, (New-Object System.Text.ASCIIEncoding))
 Copy-Item (Join-Path $template "invite.ps1") $staging   # hosting and joining friends
+Copy-Item (Join-Path $template "find-uo.ps1") $staging  # finds the Ultima Online files wherever EA put them
 $readme = @"
 $ShardName
 

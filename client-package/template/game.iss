@@ -1,7 +1,7 @@
 ; Single-player installer: game client + the game's own server (with a private .NET runtime) + the
 ; starting world + the shard's art. Built by build-game.ps1 (passes ShardName, AppKey, SourceDir,
-; OutputDir, OutputName, AppVersion). The official UO game files are NOT included; the player installs
-; the free client from uo.com and Play finds it.
+; OutputDir, OutputName, AppVersion). The official UO game files are NOT included: if they're missing,
+; Setup downloads EA's own free installer from EA's server and runs it, then finds where it put them.
 
 #ifndef ShardName
   #error Run build-game.ps1 instead of compiling this file directly.
@@ -36,6 +36,8 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\
 ; The starting world: only on a first install, and never removed (it's the player's progress).
 Source: "{#SourceDir}\Server\Saves\*"; DestDir: "{app}\Server\Saves"; Flags: recursesubdirs createallsubdirs onlyifdoesntexist uninsneveruninstall
 Source: "{#SourceDir}\ClassicUO\settings.json"; DestDir: "{app}\ClassicUO"; Flags: onlyifdoesntexist
+; The finder, for Setup itself to look for Ultima Online before and after EA's installer runs.
+Source: "{#SourceDir}\find-uo.ps1"; Flags: dontcopy
 
 [Icons]
 Name: "{group}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"
@@ -50,6 +52,8 @@ Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postins
 [Code]
 // The game needs EA's free Ultima Online Classic files. If they aren't on this computer, Setup downloads EA's own
 // installer from EA's server and runs it, so players don't have to find it themselves. We never host EA files.
+// EA's installer doesn't always use the same folder, so find-uo.ps1 looks everywhere and remembers what it finds
+// in uo-path.txt (Play.cmd reads it); if it still can't find it, it asks the player to point at the folder.
 const
   UOPage = 'https://uo.com/client-download/';
   UOFallback = 'https://downloads.eamythic.com/uo/installers/UOClassicSetup_7_0_24_0.exe';
@@ -57,16 +61,25 @@ const
 var
   DownloadPage: TDownloadWizardPage;
   HaveEASetup: Boolean;
+  UOFound: Boolean;
 
-function UOInstalled: Boolean;
+// Quick: registry and usual folders only. Otherwise every drive too; Ask adds a folder picker if all else fails.
+function FindUO(OutFile: String; Quick, Ask: Boolean): Boolean;
 var
-  Dir: String;
+  Args: String;
+  Code: Integer;
 begin
-  Result := False;
-  if RegQueryStringValue(HKLM32, 'SOFTWARE\Electronic Arts\EA Games\Ultima Online Classic', 'InstallDir', Dir) then
-    Result := FileExists(AddBackslash(Dir) + 'tiledata.mul');
-  if not Result then
-    Result := FileExists(ExpandConstant('{commonpf32}\Electronic Arts\Ultima Online Classic\tiledata.mul'));
+  ExtractTemporaryFile('find-uo.ps1');
+  Args := '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ExpandConstant('{tmp}\find-uo.ps1') + '" -Out "' + OutFile + '"';
+  if Quick then Args := Args + ' -Quick';
+  if Ask then Args := Args + ' -Ask';
+  Result := Exec('powershell.exe', Args, '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
+end;
+
+// Used by [Run]: only offer "Play now" once the files have been found.
+function UOInstalled: Boolean;
+begin
+  Result := UOFound;
 end;
 
 // EA's page names the newest Classic installer; use it, or the last known one if the page can't be read.
@@ -104,42 +117,48 @@ end;
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
   Result := True;
-  if (CurPageID = wpReady) and not UOInstalled then
-  begin
-    DownloadPage.Clear;
-    DownloadPage.Add(ClassicSetupUrl, 'UOClassicSetup.exe', '');
-    DownloadPage.Show;
+  if CurPageID <> wpReady then Exit;
+  UOFound := FindUO(ExpandConstant('{tmp}\uo-path-check.txt'), True, False);
+  if UOFound then Exit;
+  DownloadPage.Clear;
+  DownloadPage.Add(ClassicSetupUrl, 'UOClassicSetup.exe', '');
+  DownloadPage.Show;
+  try
     try
-      try
-        DownloadPage.Download;
-        HaveEASetup := True;
-      except
-        HaveEASetup := False;
-        SuppressibleMsgBox('Setup couldn''t download the Ultima Online game files right now (' + GetExceptionMessage + ').' + #13#10#13#10 +
-          '{#ShardName} will still install. Before playing, get the free "Ultima Online Classic Client" from ' + UOPage,
-          mbInformation, MB_OK, IDOK);
-      end;
-    finally
-      DownloadPage.Hide;
+      DownloadPage.Download;
+      HaveEASetup := True;
+    except
+      HaveEASetup := False;
+      SuppressibleMsgBox('Setup couldn''t download the Ultima Online game files right now (' + GetExceptionMessage + ').' + #13#10#13#10 +
+        '{#ShardName} will still install. Before playing, get the free "Ultima Online Classic Client" from ' + UOPage,
+        mbInformation, MB_OK, IDOK);
     end;
+  finally
+    DownloadPage.Hide;
   end;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
+  PathFile: String;
 begin
-  if (CurStep = ssPostInstall) and HaveEASetup and not UOInstalled then
+  if CurStep <> ssPostInstall then Exit;
+  PathFile := ExpandConstant('{app}\uo-path.txt');
+  UOFound := FindUO(PathFile, False, False);
+  if UOFound then Exit;
+  if HaveEASetup then
   begin
     SuppressibleMsgBox('Last step: EA''s installer for the free Ultima Online files opens next.' + #13#10#13#10 +
       'Keep its suggested choices and click through to the end. It takes a few minutes. If it offers to start ' +
       'Ultima Online when it''s done, let it finish updating, then close it.', mbInformation, MB_OK, IDOK);
     if not Exec(ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
-      SuppressibleMsgBox('EA''s installer didn''t start (' + SysErrorMessage(Code) + '). Get the free "Ultima Online Classic Client" from ' + UOPage + ', then play.',
-        mbError, MB_OK, IDOK)
-    else if not UOInstalled then
-      if SuppressibleMsgBox('The Ultima Online files still aren''t on this computer. Open EA''s download page to try again?',
-        mbConfirmation, MB_YESNO, IDNO) = IDYES then
-        ShellExec('open', UOPage, '', '', SW_SHOWNORMAL, ewNoWait, Code);
+      SuppressibleMsgBox('EA''s installer didn''t start (' + SysErrorMessage(Code) + ').', mbError, MB_OK, IDOK);
   end;
+  // Look everywhere (EA's installer may have used any folder); if it's still hiding, ask the player to show us.
+  UOFound := FindUO(PathFile, False, True);
+  if not UOFound then
+    if SuppressibleMsgBox('The Ultima Online files still weren''t found. Open EA''s download page? Once it''s installed, ' +
+      'start {#ShardName} and it will look again (or ask you where it went).', mbConfirmation, MB_YESNO, IDNO) = IDYES then
+      ShellExec('open', UOPage, '', '', SW_SHOWNORMAL, ewNoWait, Code);
 end;
