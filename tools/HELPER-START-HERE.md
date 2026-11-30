@@ -19,7 +19,9 @@ Then, in this order (section 4, `tools/worldart/GAME-ART-LIST.md`):
 2. **Round 11: other effects** (monster breath and abilities, potions, traps, quest effects)
 3. **Round 12: the interface you always see** (status, paperdoll, menus, skills, login)
 4. **Round 13: the rest of the interface** (other client windows and every server window)
-5. **Round 14: gear** (weapons, armor, shields, clothing, jewelry, and their paperdoll pictures)
+5. **Round 14: gear**: weapons, armour and shields now come from **`tools/worldart/GEAR-ART-LIST.md`** instead
+   (the game has only 12 weapons, leather/studded/chain/plate armour and 3 shields; everything else turns into
+   one of them, so don't draw the rest). Then clothing and jewelry from round 14 as listed.
 6. **Round 15: everything else you carry** (resources, reagents, food, tools, bags, books)
 
 Push as you go. A partly finished round is fine; each piece shows up in game on its own.
