@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**1985 of 9770 lines in our own words.**
+**2234 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 1500 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 1749 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -2001,256 +2001,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1019053 | message | 1 | Titles | yes |
 | 1019054 | message | 1 | Titles | yes |
 | 1019055 | message | 1 | Titles | yes |
-| 1019056 | message | 1 | Titles |  |
-| 1019057 | message | 1 | Titles |  |
-| 1019058 | message | 1 | Titles |  |
-| 1019067 | message | 1 | PlayerMobile |  |
-| 1019077 | message | 1 | BaseCreature |  |
-| 1023823 | message | 1 | ResurrectGump |  |
-| 1028335 | message | 1 | AnimalLore |  |
+| 1019056 | message | 1 | Titles | yes |
+| 1019057 | message | 1 | Titles | yes |
+| 1019058 | message | 1 | Titles | yes |
+| 1019067 | message | 1 | PlayerMobile | yes |
+| 1019077 | message | 1 | BaseCreature | yes |
+| 1023823 | message | 1 | ResurrectGump | yes |
+| 1028335 | message | 1 | AnimalLore | yes |
 | 1031760 | message | 1 | ArcaneBookshelfSouthAddon |  |
-| 1038032 | message | 1 | VoteGump |  |
-| 1038034 | message | 1 | ElectionGump |  |
-| 1038216 | message | 1 | ArmsLore |  |
-| 1038218 | message | 1 | ArmsLore |  |
-| 1038220 | message | 1 | ArmsLore |  |
-| 1038222 | message | 1 | ArmsLore |  |
-| 1038224 | message | 1 | ArmsLore |  |
-| 1038295 | message | 1 | ArmsLore |  |
-| 1038319 | message | 1 | PlayerVendorGumps |  |
-| 1038320 | message | 1 | PlayerVendorGumps |  |
-| 1038321 | message | 1 | PlayerVendorGumps |  |
-| 1038325 | message | 1 | PlayerVendor |  |
-| 1040002 | message | 1 | DisguiseKit |  |
-| 1040006 | message | 1 | OilCloth |  |
-| 1041474 | message | 1 | SetSecureLevelGump |  |
-| 1041492 | property | 1 | NewPlayerTicket |  |
-| 1041529 | message | 1 | HelpGump |  |
-| 1041603 | property | 1 | TransferItem |  |
-| 1042000 | message | 1 | BaseCurePotion |  |
-| 1042037 | message | 1 | Banner |  |
-| 1042047 | message | 1 | Bola |  |
-| 1042144 | message | 1 | HornOfRetreat |  |
-| 1042153 | message | 1 | LordOaks |  |
-| 1042155 | message | 1 | CrystalLatticeSeeker |  |
-| 1042156 | message | 1 | CrystalLatticeSeeker |  |
-| 1042157 | message | 1 | CrystalLatticeSeeker |  |
-| 1042161 | message | 1 | Faction |  |
-| 1042165 | message | 1 | FinanceGump |  |
-| 1042166 | message | 1 | FinanceGump |  |
-| 1042167 | message | 1 | FinanceGump |  |
-| 1042168 | message | 1 | FinanceGump |  |
-| 1042169 | message | 1 | FinanceGump |  |
-| 1042180 | message | 1 | BaseFactionGuard |  |
-| 1042183 | message | 1 | BaseFactionGuard |  |
-| 1042189 | message | 1 | BaseFactionGuard |  |
-| 1042205 | message | 1 | HorseBreederGump |  |
-| 1042227 | message | 1 | FactionState |  |
-| 1042230 | message | 1 | Faction |  |
-| 1042231 | message | 1 | Faction |  |
-| 1042233 | message | 1 | Keywords |  |
-| 1042244 | message | 1 | Sigil |  |
-| 1042245 | message | 1 | Sigil |  |
-| 1042246 | message | 1 | Sigil |  |
-| 1042247 | message | 1 | Sigil |  |
-| 1042248 | message | 1 | Sigil |  |
-| 1042251 | message | 1 | Sigil |  |
-| 1042264 | message | 1 | FlamingHead |  |
-| 1042270 | message | 1 | InteriorDecorator |  |
-| 1042271 | message | 1 | InteriorDecorator |  |
-| 1042272 | message | 1 | InteriorDecorator |  |
-| 1042273 | message | 1 | InteriorDecorator |  |
-| 1042278 | message | 1 | TaxidermyKit |  |
-| 1042283 | message | 1 | Faction |  |
-| 1042285 | message | 1 | LeaveFactionGump |  |
-| 1042292 | message | 1 | MagicFlute |  |
-| 1042318 | message | 1 | Unicorn |  |
-| 1042319 | message | 1 | Kirin |  |
-| 1042354 | property | 1 | AncientSmithyHammer |  |
-| 1042419 | message | 1 | DyeTub |  |
-| 1042473 | message | 1 | BaseEscortable |  |
-| 1042496 | message | 1 | Faction |  |
-| 1042497 | message | 1 | Faction |  |
-| 1042499 | message | 1 | Faction |  |
-| 1042500 | message | 1 | Faction |  |
-| 1042511 | message | 1 | Titles |  |
-| 1042530 | message | 1 | RemoveTrap |  |
-| 1042531 | message | 1 | FactionTrapRemovalKit |  |
-| 1042534 | message | 1 | Kirin |  |
-| 1042537 | message | 1 | TribalPaint |  |
-| 1042556 | message | 1 | AnimalTrainer |  |
-| 1042558 | message | 1 | AnimalTrainer |  |
-| 1042559 | message | 1 | AnimalTrainer |  |
-| 1042562 | message | 1 | AnimalTrainer |  |
-| 1042563 | message | 1 | AnimalTrainer |  |
-| 1042564 | message | 1 | AnimalTrainer |  |
-| 1042565 | message | 1 | AnimalTrainer |  |
-| 1042590 | message | 1 | AnimalTaming |  |
-| 1042594 | message | 1 | TaxidermyKit |  |
-| 1042595 | message | 1 | TaxidermyKit |  |
-| 1042596 | message | 1 | TaxidermyKit |  |
-| 1042598 | message | 1 | TaxidermyKit |  |
-| 1042599 | message | 1 | TaxidermyKit |  |
-| 1042600 | message | 1 | TaxidermyKit |  |
-| 1042602 | message | 1 | TaxidermyKit |  |
-| 1042603 | message | 1 | TaxidermyKit |  |
-| 1042626 | message | 1 | TaxidermyKit |  |
-| 1042635 | message | 1 | Fishing |  |
-| 1042639 | message | 1 | PlayerVendor |  |
-| 1042695 | message | 1 | CreateFood |  |
-| 1042726 | message | 1 | FactionStoneGump |  |
-| 1042737 | message | 1 | Faction |  |
-| 1042738 | message | 1 | Faction |  |
-| 1042741 | message | 1 | Keywords |  |
-| 1042742 | message | 1 | Keywords |  |
-| 1042743 | message | 1 | Keywords |  |
-| 1042748 | message | 1 | Faction |  |
-| 1042749 | message | 1 | ForensicEval |  |
-| 1042750 | message | 1 | ForensicEval |  |
-| 1042751 | message | 1 | ForensicEval |  |
-| 1042752 | message | 1 | ForensicEval |  |
-| 1042756 | message | 1 | Faction |  |
-| 1042759 | message | 1 | Banker |  |
-| 1042806 | message | 1 | BaseEscortable |  |
-| 1042807 | message | 1 | BaseEscortable |  |
-| 1042839 | message | 1 | BaseHouse |  |
-| 1042840 | message | 1 | BaseHouse |  |
-| 1042854 | message | 1 | BaseGuard |  |
-| 1042855 | message | 1 | BaseGuard |  |
-| 1042881 | message | 1 | BaseBoat |  |
-| 1042882 | message | 1 | BaseBoat |  |
-| 1042885 | message | 1 | BaseBoat |  |
-| 1042958 | message | 1 | Clocks |  |
-| 1043009 | message | 1 | HouseSign |  |
-| 1043058 | message | 1 | OnSpeech |  |
-| 1043108 | message | 1 | BaseCreature |  |
-| 1043246 | message | 1 | PetOrders |  |
-| 1043252 | message | 1 | TransferItem |  |
-| 1043253 | message | 1 | TransferItem |  |
-| 1043255 | message | 1 | BaseCreature |  |
-| 1043256 | message | 1 | BaseHire |  |
-| 1043257 | message | 1 | BaseCreature |  |
-| 1043258 | message | 1 | BaseHire |  |
-| 1043268 | message | 1 | BaseHire |  |
-| 1043270 | message | 1 | BaseCreature |  |
-| 1043283 | message | 1 | BaseHire |  |
-| 1043293 | message | 1 | HouseDoors |  |
-| 1043298 | message | 1 | PlayerVendor |  |
-| 1043299 | message | 1 | PlayerVendor |  |
-| 1043303 | message | 1 | PlayerVendor |  |
-| 1043305 | property | 1 | VendorBackpack |  |
-| 1044010 | message | 1 | CraftGump |  |
-| 1044011 | message | 1 | CraftGump |  |
-| 1044012 | message | 1 | CraftGump |  |
-| 1044013 | message | 1 | CraftGump |  |
-| 1044014 | message | 1 | CraftGump |  |
-| 1044053 | message | 1 | CraftGumpItem |  |
-| 1044054 | message | 1 | CraftGumpItem |  |
-| 1044055 | message | 1 | CraftGumpItem |  |
-| 1044056 | message | 1 | CraftGumpItem |  |
-| 1044057 | message | 1 | CraftGumpItem |  |
-| 1044058 | message | 1 | CraftGumpItem |  |
-| 1044061 | message | 1 | AnimalLore |  |
-| 1044076 | message | 1 | AnimalLore |  |
-| 1044077 | message | 1 | AnimalLore |  |
-| 1044085 | message | 1 | AnimalLore |  |
-| 1044086 | message | 1 | AnimalLore |  |
-| 1044087 | message | 1 | AnimalLore |  |
-| 1044090 | message | 1 | AnimalLore |  |
-| 1044103 | message | 1 | AnimalLore |  |
-| 1044106 | message | 1 | AnimalLore |  |
-| 1044114 | message | 1 | ArcanistSpell |  |
-| 1044150 | message | 1 | CraftGumpItem |  |
-| 1044259 | message | 1 | CraftGump |  |
-| 1044260 | message | 1 | CraftGump |  |
-| 1044273 | message | 1 | Resmelt |  |
-| 1044447 | message | 1 | CraftGumpItem |  |
-| 1044606 | message | 1 | Mining |  |
-| 1045113 | message | 1 | ClothingBlessDeed |  |
-| 1045114 | message | 1 | ClothingBlessDeed |  |
-| 1045130 | message | 1 | BaseVendor |  |
-| 1045131 | message | 1 | BaseVendor |  |
-| 1045132 | message | 1 | BaseVendor |  |
-| 1045154 | message | 1 | SmallBODGump |  |
-| 1045158 | message | 1 | BODTarget |  |
-| 1045159 | message | 1 | LargeBOD |  |
-| 1045160 | message | 1 | LargeBOD |  |
-| 1045161 | message | 1 | LargeBOD |  |
-| 1045162 | message | 1 | LargeBOD |  |
-| 1045163 | message | 1 | LargeBOD |  |
-| 1045164 | message | 1 | LargeBOD |  |
-| 1045165 | message | 1 | LargeBOD |  |
-| 1045167 | message | 1 | SmallBOD |  |
-| 1045168 | message | 1 | SmallBOD |  |
-| 1045169 | message | 1 | SmallBOD |  |
-| 1045170 | message | 1 | SmallBOD |  |
-| 1046257 | message | 1 | ConfirmReleaseGump |  |
-| 1046287 | message | 1 | YoungGumps |  |
-| 1046288 | message | 1 | YoungGumps |  |
-| 1046289 | message | 1 | YoungGumps |  |
-| 1046291 | message | 1 | YoungGumps |  |
-| 1046292 | message | 1 | YoungGumps |  |
-| 1046293 | message | 1 | YoungGumps |  |
-| 1046294 | message | 1 | YoungGumps |  |
-| 1046295 | message | 1 | Inscribe |  |
-| 1046444 | message | 1 | Cartography |  |
-| 1046446 | message | 1 | TreasureMap |  |
-| 1046448 | message | 1 | TreasureMapChest |  |
-| 1047012 | message | 1 | RepairDeed |  |
-| 1048000 | message | 1 | Key |  |
-| 1048001 | message | 1 | Key |  |
-| 1048122 | message | 1 | TreasureMapChest |  |
-| 1048124 | message | 1 | TreasureMapChest |  |
-| 1048125 | message | 1 | TreasureMapChest |  |
-| 1048126 | message | 1 | TreasureMapChest |  |
-| 1048127 | message | 1 | TreasureMapChest |  |
-| 1049001 | message | 1 | QuestSystem |  |
-| 1049002 | message | 1 | QuestSystem |  |
-| 1049014 | message | 1 | QuestSystem |  |
-| 1049015 | message | 1 | QuestSystem |  |
-| 1049018 | message | 1 | QuestSystem |  |
-| 1049038 | message | 1 | BaseVendor |  |
-| 1049039 | message | 1 | BaseVendor |  |
-| 1049049 | message | 1 | ProspectorsTool |  |
-| 1049050 | message | 1 | ProspectorsTool |  |
-| 1049061 | message | 1 | ProspectorsTool |  |
-| 1049062 | message | 1 | ProspectorsTool |  |
-| 1049066 | message | 1 | ReportMurdererGump |  |
-| 1049067 | message | 1 | PlayerMurderSystem |  |
-| 1049076 | message | 1 | QuestObjective |  |
-| 1049079 | message | 1 | QuestObjective |  |
-| 1049084 | message | 1 | PowderOfTemperament |  |
-| 1049102 | message | 1 | HornOfRetreat |  |
-| 1049115 | message | 1 | HornOfRetreat |  |
-| 1049143 | message | 1 | SchmendrickApprenticeCorpse |  |
-| 1049146 | message | 1 | SchmendrickApprenticeCorpse |  |
-| 1049147 | message | 1 | SchmendrickApprenticeCorpse |  |
-| 1049331 | message | 1 | DaemonBloodChest |  |
-| 1049338 | message | 1 | DaemonBloodChest |  |
-| 1049341 | message | 1 | Corpse |  |
-| 1049342 | message | 1 | Corpse |  |
-| 1049344 | message | 1 | QuestItem |  |
-| 1049346 | message | 1 | Schmendrick |  |
-| 1049351 | message | 1 | LargeBOD |  |
-| 1049352 | message | 1 | SmallBOD |  |
-| 1049365 | message | 1 | Justice |  |
-| 1049366 | message | 1 | Justice |  |
-| 1049373 | message | 1 | Justice |  |
-| 1049378 | message | 1 | Uzeraan |  |
-| 1049379 | message | 1 | Uzeraan |  |
-| 1049380 | message | 1 | Uzeraan |  |
-| 1049381 | message | 1 | Uzeraan |  |
-| 1049383 | message | 1 | DuelContext |  |
-| 1049444 | message | 1 | Justice |  |
-| 1049445 | message | 1 | Justice |  |
-| 1049450 | message | 1 | Provocation |  |
-| 1049451 | message | 1 | Justice |  |
-| 1049452 | message | 1 | Justice |  |
-| 1049453 | message | 1 | Justice |  |
-| 1049454 | message | 1 | Justice |  |
-| 1049478 | message | 1 | SpecialScroll |  |
-| 1049485 | message | 1 | ChampionSkullBrazier |  |
-| 1049486 | message | 1 | ChampionSkullBrazier |  |
+| 1038032 | message | 1 | VoteGump | yes |
+| 1038034 | message | 1 | ElectionGump | yes |
+| 1038216 | message | 1 | ArmsLore | yes |
+| 1038218 | message | 1 | ArmsLore | yes |
+| 1038220 | message | 1 | ArmsLore | yes |
+| 1038222 | message | 1 | ArmsLore | yes |
+| 1038224 | message | 1 | ArmsLore | yes |
+| 1038295 | message | 1 | ArmsLore | yes |
+| 1038319 | message | 1 | PlayerVendorGumps | yes |
+| 1038320 | message | 1 | PlayerVendorGumps | yes |
+| 1038321 | message | 1 | PlayerVendorGumps | yes |
+| 1038325 | message | 1 | PlayerVendor | yes |
+| 1040002 | message | 1 | DisguiseKit | yes |
+| 1040006 | message | 1 | OilCloth | yes |
+| 1041474 | message | 1 | SetSecureLevelGump | yes |
+| 1041492 | property | 1 | NewPlayerTicket | yes |
+| 1041529 | message | 1 | HelpGump | yes |
+| 1041603 | property | 1 | TransferItem | yes |
+| 1042000 | message | 1 | BaseCurePotion | yes |
+| 1042037 | message | 1 | Banner | yes |
+| 1042047 | message | 1 | Bola | yes |
+| 1042144 | message | 1 | HornOfRetreat | yes |
+| 1042153 | message | 1 | LordOaks | yes |
+| 1042155 | message | 1 | CrystalLatticeSeeker | yes |
+| 1042156 | message | 1 | CrystalLatticeSeeker | yes |
+| 1042157 | message | 1 | CrystalLatticeSeeker | yes |
+| 1042161 | message | 1 | Faction | yes |
+| 1042165 | message | 1 | FinanceGump | yes |
+| 1042166 | message | 1 | FinanceGump | yes |
+| 1042167 | message | 1 | FinanceGump | yes |
+| 1042168 | message | 1 | FinanceGump | yes |
+| 1042169 | message | 1 | FinanceGump | yes |
+| 1042180 | message | 1 | BaseFactionGuard | yes |
+| 1042183 | message | 1 | BaseFactionGuard | yes |
+| 1042189 | message | 1 | BaseFactionGuard | yes |
+| 1042205 | message | 1 | HorseBreederGump | yes |
+| 1042227 | message | 1 | FactionState | yes |
+| 1042230 | message | 1 | Faction | yes |
+| 1042231 | message | 1 | Faction | yes |
+| 1042233 | message | 1 | Keywords | yes |
+| 1042244 | message | 1 | Sigil | yes |
+| 1042245 | message | 1 | Sigil | yes |
+| 1042246 | message | 1 | Sigil | yes |
+| 1042247 | message | 1 | Sigil | yes |
+| 1042248 | message | 1 | Sigil | yes |
+| 1042251 | message | 1 | Sigil | yes |
+| 1042264 | message | 1 | FlamingHead | yes |
+| 1042270 | message | 1 | InteriorDecorator | yes |
+| 1042271 | message | 1 | InteriorDecorator | yes |
+| 1042272 | message | 1 | InteriorDecorator | yes |
+| 1042273 | message | 1 | InteriorDecorator | yes |
+| 1042278 | message | 1 | TaxidermyKit | yes |
+| 1042283 | message | 1 | Faction | yes |
+| 1042285 | message | 1 | LeaveFactionGump | yes |
+| 1042292 | message | 1 | MagicFlute | yes |
+| 1042318 | message | 1 | Unicorn | yes |
+| 1042319 | message | 1 | Kirin | yes |
+| 1042354 | property | 1 | AncientSmithyHammer | yes |
+| 1042419 | message | 1 | DyeTub | yes |
+| 1042473 | message | 1 | BaseEscortable | yes |
+| 1042496 | message | 1 | Faction | yes |
+| 1042497 | message | 1 | Faction | yes |
+| 1042499 | message | 1 | Faction | yes |
+| 1042500 | message | 1 | Faction | yes |
+| 1042511 | message | 1 | Titles | yes |
+| 1042530 | message | 1 | RemoveTrap | yes |
+| 1042531 | message | 1 | FactionTrapRemovalKit | yes |
+| 1042534 | message | 1 | Kirin | yes |
+| 1042537 | message | 1 | TribalPaint | yes |
+| 1042556 | message | 1 | AnimalTrainer | yes |
+| 1042558 | message | 1 | AnimalTrainer | yes |
+| 1042559 | message | 1 | AnimalTrainer | yes |
+| 1042562 | message | 1 | AnimalTrainer | yes |
+| 1042563 | message | 1 | AnimalTrainer | yes |
+| 1042564 | message | 1 | AnimalTrainer | yes |
+| 1042565 | message | 1 | AnimalTrainer | yes |
+| 1042590 | message | 1 | AnimalTaming | yes |
+| 1042594 | message | 1 | TaxidermyKit | yes |
+| 1042595 | message | 1 | TaxidermyKit | yes |
+| 1042596 | message | 1 | TaxidermyKit | yes |
+| 1042598 | message | 1 | TaxidermyKit | yes |
+| 1042599 | message | 1 | TaxidermyKit | yes |
+| 1042600 | message | 1 | TaxidermyKit | yes |
+| 1042602 | message | 1 | TaxidermyKit | yes |
+| 1042603 | message | 1 | TaxidermyKit | yes |
+| 1042626 | message | 1 | TaxidermyKit | yes |
+| 1042635 | message | 1 | Fishing | yes |
+| 1042639 | message | 1 | PlayerVendor | yes |
+| 1042695 | message | 1 | CreateFood | yes |
+| 1042726 | message | 1 | FactionStoneGump | yes |
+| 1042737 | message | 1 | Faction | yes |
+| 1042738 | message | 1 | Faction | yes |
+| 1042741 | message | 1 | Keywords | yes |
+| 1042742 | message | 1 | Keywords | yes |
+| 1042743 | message | 1 | Keywords | yes |
+| 1042748 | message | 1 | Faction | yes |
+| 1042749 | message | 1 | ForensicEval | yes |
+| 1042750 | message | 1 | ForensicEval | yes |
+| 1042751 | message | 1 | ForensicEval | yes |
+| 1042752 | message | 1 | ForensicEval | yes |
+| 1042756 | message | 1 | Faction | yes |
+| 1042759 | message | 1 | Banker | yes |
+| 1042806 | message | 1 | BaseEscortable | yes |
+| 1042807 | message | 1 | BaseEscortable | yes |
+| 1042839 | message | 1 | BaseHouse | yes |
+| 1042840 | message | 1 | BaseHouse | yes |
+| 1042854 | message | 1 | BaseGuard | yes |
+| 1042855 | message | 1 | BaseGuard | yes |
+| 1042881 | message | 1 | BaseBoat | yes |
+| 1042882 | message | 1 | BaseBoat | yes |
+| 1042885 | message | 1 | BaseBoat | yes |
+| 1042958 | message | 1 | Clocks | yes |
+| 1043009 | message | 1 | HouseSign | yes |
+| 1043058 | message | 1 | OnSpeech | yes |
+| 1043108 | message | 1 | BaseCreature | yes |
+| 1043246 | message | 1 | PetOrders | yes |
+| 1043252 | message | 1 | TransferItem | yes |
+| 1043253 | message | 1 | TransferItem | yes |
+| 1043255 | message | 1 | BaseCreature | yes |
+| 1043256 | message | 1 | BaseHire | yes |
+| 1043257 | message | 1 | BaseCreature | yes |
+| 1043258 | message | 1 | BaseHire | yes |
+| 1043268 | message | 1 | BaseHire | yes |
+| 1043270 | message | 1 | BaseCreature | yes |
+| 1043283 | message | 1 | BaseHire | yes |
+| 1043293 | message | 1 | HouseDoors | yes |
+| 1043298 | message | 1 | PlayerVendor | yes |
+| 1043299 | message | 1 | PlayerVendor | yes |
+| 1043303 | message | 1 | PlayerVendor | yes |
+| 1043305 | property | 1 | VendorBackpack | yes |
+| 1044010 | message | 1 | CraftGump | yes |
+| 1044011 | message | 1 | CraftGump | yes |
+| 1044012 | message | 1 | CraftGump | yes |
+| 1044013 | message | 1 | CraftGump | yes |
+| 1044014 | message | 1 | CraftGump | yes |
+| 1044053 | message | 1 | CraftGumpItem | yes |
+| 1044054 | message | 1 | CraftGumpItem | yes |
+| 1044055 | message | 1 | CraftGumpItem | yes |
+| 1044056 | message | 1 | CraftGumpItem | yes |
+| 1044057 | message | 1 | CraftGumpItem | yes |
+| 1044058 | message | 1 | CraftGumpItem | yes |
+| 1044061 | message | 1 | AnimalLore | yes |
+| 1044076 | message | 1 | AnimalLore | yes |
+| 1044077 | message | 1 | AnimalLore | yes |
+| 1044085 | message | 1 | AnimalLore | yes |
+| 1044086 | message | 1 | AnimalLore | yes |
+| 1044087 | message | 1 | AnimalLore | yes |
+| 1044090 | message | 1 | AnimalLore | yes |
+| 1044103 | message | 1 | AnimalLore | yes |
+| 1044106 | message | 1 | AnimalLore | yes |
+| 1044114 | message | 1 | ArcanistSpell | yes |
+| 1044150 | message | 1 | CraftGumpItem | yes |
+| 1044259 | message | 1 | CraftGump | yes |
+| 1044260 | message | 1 | CraftGump | yes |
+| 1044273 | message | 1 | Resmelt | yes |
+| 1044447 | message | 1 | CraftGumpItem | yes |
+| 1044606 | message | 1 | Mining | yes |
+| 1045113 | message | 1 | ClothingBlessDeed | yes |
+| 1045114 | message | 1 | ClothingBlessDeed | yes |
+| 1045130 | message | 1 | BaseVendor | yes |
+| 1045131 | message | 1 | BaseVendor | yes |
+| 1045132 | message | 1 | BaseVendor | yes |
+| 1045154 | message | 1 | SmallBODGump | yes |
+| 1045158 | message | 1 | BODTarget | yes |
+| 1045159 | message | 1 | LargeBOD | yes |
+| 1045160 | message | 1 | LargeBOD | yes |
+| 1045161 | message | 1 | LargeBOD | yes |
+| 1045162 | message | 1 | LargeBOD | yes |
+| 1045163 | message | 1 | LargeBOD | yes |
+| 1045164 | message | 1 | LargeBOD | yes |
+| 1045165 | message | 1 | LargeBOD | yes |
+| 1045167 | message | 1 | SmallBOD | yes |
+| 1045168 | message | 1 | SmallBOD | yes |
+| 1045169 | message | 1 | SmallBOD | yes |
+| 1045170 | message | 1 | SmallBOD | yes |
+| 1046257 | message | 1 | ConfirmReleaseGump | yes |
+| 1046287 | message | 1 | YoungGumps | yes |
+| 1046288 | message | 1 | YoungGumps | yes |
+| 1046289 | message | 1 | YoungGumps | yes |
+| 1046291 | message | 1 | YoungGumps | yes |
+| 1046292 | message | 1 | YoungGumps | yes |
+| 1046293 | message | 1 | YoungGumps | yes |
+| 1046294 | message | 1 | YoungGumps | yes |
+| 1046295 | message | 1 | Inscribe | yes |
+| 1046444 | message | 1 | Cartography | yes |
+| 1046446 | message | 1 | TreasureMap | yes |
+| 1046448 | message | 1 | TreasureMapChest | yes |
+| 1047012 | message | 1 | RepairDeed | yes |
+| 1048000 | message | 1 | Key | yes |
+| 1048001 | message | 1 | Key | yes |
+| 1048122 | message | 1 | TreasureMapChest | yes |
+| 1048124 | message | 1 | TreasureMapChest | yes |
+| 1048125 | message | 1 | TreasureMapChest | yes |
+| 1048126 | message | 1 | TreasureMapChest | yes |
+| 1048127 | message | 1 | TreasureMapChest | yes |
+| 1049001 | message | 1 | QuestSystem | yes |
+| 1049002 | message | 1 | QuestSystem | yes |
+| 1049014 | message | 1 | QuestSystem | yes |
+| 1049015 | message | 1 | QuestSystem | yes |
+| 1049018 | message | 1 | QuestSystem | yes |
+| 1049038 | message | 1 | BaseVendor | yes |
+| 1049039 | message | 1 | BaseVendor | yes |
+| 1049049 | message | 1 | ProspectorsTool | yes |
+| 1049050 | message | 1 | ProspectorsTool | yes |
+| 1049061 | message | 1 | ProspectorsTool | yes |
+| 1049062 | message | 1 | ProspectorsTool | yes |
+| 1049066 | message | 1 | ReportMurdererGump | yes |
+| 1049067 | message | 1 | PlayerMurderSystem | yes |
+| 1049076 | message | 1 | QuestObjective | yes |
+| 1049079 | message | 1 | QuestObjective | yes |
+| 1049084 | message | 1 | PowderOfTemperament | yes |
+| 1049102 | message | 1 | HornOfRetreat | yes |
+| 1049115 | message | 1 | HornOfRetreat | yes |
+| 1049143 | message | 1 | SchmendrickApprenticeCorpse | yes |
+| 1049146 | message | 1 | SchmendrickApprenticeCorpse | yes |
+| 1049147 | message | 1 | SchmendrickApprenticeCorpse | yes |
+| 1049331 | message | 1 | DaemonBloodChest | yes |
+| 1049338 | message | 1 | DaemonBloodChest | yes |
+| 1049341 | message | 1 | Corpse | yes |
+| 1049342 | message | 1 | Corpse | yes |
+| 1049344 | message | 1 | QuestItem | yes |
+| 1049346 | message | 1 | Schmendrick | yes |
+| 1049351 | message | 1 | LargeBOD | yes |
+| 1049352 | message | 1 | SmallBOD | yes |
+| 1049365 | message | 1 | Justice | yes |
+| 1049366 | message | 1 | Justice | yes |
+| 1049373 | message | 1 | Justice | yes |
+| 1049378 | message | 1 | Uzeraan | yes |
+| 1049379 | message | 1 | Uzeraan | yes |
+| 1049380 | message | 1 | Uzeraan | yes |
+| 1049381 | message | 1 | Uzeraan | yes |
+| 1049383 | message | 1 | DuelContext | yes |
+| 1049444 | message | 1 | Justice | yes |
+| 1049445 | message | 1 | Justice | yes |
+| 1049450 | message | 1 | Provocation | yes |
+| 1049451 | message | 1 | Justice | yes |
+| 1049452 | message | 1 | Justice | yes |
+| 1049453 | message | 1 | Justice | yes |
+| 1049454 | message | 1 | Justice | yes |
+| 1049478 | message | 1 | SpecialScroll | yes |
+| 1049485 | message | 1 | ChampionSkullBrazier | yes |
+| 1049486 | message | 1 | ChampionSkullBrazier | yes |
 | 1049495 | message | 1 | ChampionSkullPlatform |  |
 | 1049496 | message | 1 | ChampionSkullPlatform |  |
 | 1049497 | message | 1 | ChampionSkullPlatform |  |

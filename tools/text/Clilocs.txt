@@ -1987,3 +1987,252 @@
 1019053	You've gained a good deal of fame.
 1019054	You've gained a lot of fame.
 1019055	You've lost a little fame.
+1019056	You've lost some fame.
+1019057	You've lost a good deal of fame.
+1019058	You've lost a lot of fame.
+1019067	A monster glares at you but holds back. As a newcomer to these lands, you're spared its attack for now.
+1019077	I'll teach you all I know if you pay in full. The price is:
+1023823	gold coins
+1028335	Strength
+1038032	You've already voted in this election.
+1038034	A new election campaign is coming up.
+1038216	This weapon may graze your foe a little when you hit them up close.
+1038218	This weapon may graze your foe a little when you stab them up close.
+1038220	This weapon may graze your foe a little when you slash them up close.
+1038222	This weapon may graze your foe a little when you bash them up close.
+1038224	This weapon may graze your foe a little when you shoot them from afar.
+1038295	This armour gives no protection at all.
+1038319	Real days:
+1038320	Gold for 1 day of vendor wages:
+1038321	Gold kept for you:
+1038325	You can't dismiss me while I'm holding your goods.
+1040002	You can't disguise yourself while wearing body paint.
+1040006	You wipe off all your body paint.
+1041474	Owner:
+1041492	This is half a prize ticket! Double-click it and choose any other ticket marked NEW PLAYER to win a prize! It only works for YOU, so don't give it away!
+1041529	You're already in New Haven.
+1041603	This stands for a pet being offered in a trade.
+1042000	You aren't poisoned.
+1042037	Where do you want to put this banner?
+1042047	You fail to knock the rider off.
+1042144	This is being used right now.
+1042153	Come forth, my queen!
+1042155	Your power is mine to use as I please.
+1042156	I can give life, and take it just as easily.
+1042157	You'll go nowhere unless I say so.
+1042161	You can't join a faction while your guild is Order or Chaos.
+1042165	Wait a little before changing prices again.
+1042166	Wait several minutes before changing prices again.
+1042167	Wait up to an hour before changing prices again.
+1042168	Wait a few hours before changing prices again.
+1042169	Wait several hours before changing prices again.
+1042180	Your orders, my lord?
+1042183	Sorry, I don't understand your orders...
+1042189	I don't work for you!
+1042205	You don't have enough gold.
+1042227	You've been elected commander of your faction.
+1042230	The sigil has gone back home.
+1042231	You beat this enemy not long ago, so their death earns you no honour.
+1042233	You aren't leaving the faction.
+1042244	Your faction didn't corrupt this sigil. Take it to your stronghold.
+1042245	This is the wrong town sigil monolith.
+1042246	You can't place that on an enemy monolith.
+1042247	That's the wrong faction monolith.
+1042248	You can't give a sigil to someone who's dead.
+1042251	Click a sigil monolith or a player.
+1042264	Where do you want to put this head?
+1042270	That isn't in your house.
+1042271	That isn't locked down.
+1042272	That's too heavy.
+1042273	You can't turn that.
+1042278	You look the corpse over and judge it worth a trophy.
+1042283	You've been removed from your guild! New players can't stay in a guild tied to a faction.
+1042285	Your guild is leaving the faction.
+1042292	It needs to be in your backpack to use it.
+1042318	The unicorn won't let you ride it.
+1042319	The ki-rin won't let you mount it.
+1042354	blacksmithing
+1042419	You can't dye leather items that are locked down.
+1042473	You've lost the person you were escorting.
+1042496	You can only honour another player.
+1042497	Only members of your faction can be honoured this way.
+1042499	You need at least five kill points to honour them.
+1042500	You've been honoured with four kill points.
+1042511	Your karma is locked. Speak a mantra at a shrine to unlock it.
+1042530	You need a trap removal kit in the top level of your pack to disarm a faction trap.
+1042531	Your trap removal kit has no parts left.
+1042534	Your mount calls the forces of nature down on your foe.
+1042537	You now wear the markings of the savage tribe. The paint lasts about a week, or you can wipe it off with an oil cloth.
+1042556	You don't have enough gold, not even in the bank.
+1042558	I charge 30 gold per pet, taken from your bank. Which animal do you want to stable?
+1042559	Here you are... and good day!
+1042562	That isn't your pet!
+1042563	Unload your pet first.
+1042564	Sorry, your pet seems busy.
+1042565	You have too many pets stabled!
+1042590	You can't tame this creature.
+1042594	You don't know how to use this.
+1042595	Choose the corpse to make into a trophy.
+1042596	A taxidermist seems to have been at that corpse already.
+1042598	There aren't enough boards in your main backpack.
+1042599	That's not something you'd want hanging on a wall.
+1042600	That isn't a corpse!
+1042602	Making the trophy uses up your kit.
+1042603	You wouldn't know how to use the kit.
+1042626	The trophy has to go next to a wall.
+1042635	Your rod bends as you haul a big fish up from the depths!
+1042639	Your gold has been moved.
+1042695	You conjure food into your backpack:
+1042726	10k in silver received by:
+1042737	You've been honoured with ~1_KILL_POINTS~ kill points for defeating ~2_DEAD_PLAYER~!
+1042738	You lost ~1_KILL_POINTS~ kill points to ~3_ATTACKER_NAME~ when they defeated you!
+1042741	Your service ends in ~1_HOURS~ hours.
+1042742	Your service ends in less than an hour.
+1042743	Your service ends in ~1_DAYS~ days.
+1042748	You've earned ~1_AMOUNT~ silver for defeating the foul creature.
+1042749	~1_PICKER_NAME~ opened this lock.
+1042750	The investigator ~1_NAME~ has already found that:
+1042751	~1_KILLER_NAME~ killed this person.
+1042752	~1_PLAYERS~ have disturbed this body.
+1042756	You're joining a faction:
+1042759	You have ~1_AMOUNT~ gold in the bank.
+1042806	Lead the way! I'll pay you when we reach ~1_DESTINATION~!
+1042807	I'm looking to go somewhere:
+1042839	~1_PLAYER_NAME~ has been banned from this house.
+1042840	~1_PLAYER NAME~ has been thrown out of this house.
+1042854	There was no bounty on ~1_PLAYER_NAME~.
+1042855	The bounty on ~1_PLAYER_NAME~ was ~2_AMOUNT~ gold. It's gone into your account.
+1042881	This is the ~1_BOAT_NAME~.
+1042882	I have no waypoint right now.
+1042885	This ship is now the ~1_NEW_SHIP_NAME~.
+1042958	~1_TIME~ to be exact
+1043009	This building doesn't age.
+1043058	I can teach:
+1043108	For less, I'll teach you less.
+1043246	~1_NAME~ has let you give orders to their pet ~2_PET_NAME~. It now sees you as a friend.
+1043252	~1_NAME~ has handed ~2_PET_NAME~ over to you.
+1043253	You've handed your pet over to ~3_GETTER~.
+1043255	~1_NAME~ seems to have decided it's better off without a master!
+1043256	You can hire me for ~1_AMOUNT~ gold a day. Give me gold and I'll work for you.
+1043257	The animal shies away.
+1043258	Thanks for paying me. I'll work for you for ~1_NUMBER~ days.
+1043268	It's crude of me, but I want gold.
+1043270	* ~1_NAME~ looks around in a panic *
+1043283	I'm following ~1_NAME~.
+1043293	Your house's age and contents have been refreshed.
+1043298	Locked items can't be taken off sale.
+1043299	To take a container off sale, everything in it must be for sale.
+1043303	Type a price and description for ~1_ITEM~: (ESC = not for sale)
+1043305	<br>From the seller:<br>"~1_DESC~"
+1044010	<CENTER>CATEGORIES</CENTER>
+1044011	<CENTER>ITEMS</CENTER>
+1044012	<CENTER>NOTES</CENTER>
+1044013	MAKE AGAIN
+1044014	LAST TEN
+1044053	ITEM
+1044054	<CENTER>SKILLS</CENTER>
+1044055	<CENTER>MATERIALS</CENTER>
+1044056	<CENTER>OTHER</CENTER>
+1044057	Chance of success:
+1044058	Chance of exceptional:
+1044061	Anatomy
+1044076	Evaluating Intelligence
+1044077	Healing
+1044085	Magery
+1044086	Resisting Spells
+1044087	Tactics
+1044090	Poisoning
+1044103	Wrestling
+1044106	Meditation
+1044114	Spellweaving
+1044150	BACK
+1044259	SMELT ITEM
+1044260	REPAIR ITEM
+1044273	Choose an item to recycle.
+1044447	Unmarked Runes
+1044606	You carefully chip some workable stone from the vein!
+1045113	That's already blessed.
+1045114	You can't bless that.
+1045130	That order is for a different shopkeeper.
+1045131	You haven't finished the order yet.
+1045132	Thank you so much! Choose a reward for your work.
+1045154	Add the requested item to this deed.
+1045158	It has to be in your backpack to choose it.
+1045159	That isn't a bulk order.
+1045160	That isn't a bulk order for this large request.
+1045161	Both orders must be exceptional.
+1045162	Both orders must use the same ore.
+1045163	The two orders ask for different amounts and can't be combined.
+1045164	The order you're adding isn't finished.
+1045165	The orders have been combined.
+1045167	It has to be exceptional.
+1045168	It isn't made from the ore asked for.
+1045169	That item isn't part of the order.
+1045170	The item has been added to the deed.
+1046257	Are you sure you want to release your pet? Summoned pets vanish for good!
+1046287	You have died.
+1046288	As a ghost you can't touch or use anything in the world.
+1046289	You can drift through doors as if they weren't there, but not through walls.
+1046291	As a new player, everything you were carrying when you died will be in your backpack when you come back to life.
+1046292	To come back to life, find a healer in town or out in the wilds. Some powerful players can also bring you back.
+1046293	While you're a new player, you're taken to the nearest healer (with your belongings) when you die.
+1046294	To return to life, just walk up to a healer and they'll bring you back, as long as you aren't flagged as a criminal.
+1046295	Choose the book to copy.
+1046444	Use a mapmaker's pen to draw maps.
+1046446	This is now a first-level treasure map.
+1046448	Kill the guardians before opening this chest.
+1047012	The contract has to be in your backpack to use it.
+1048000	You lock it.
+1048001	You unlock it.
+1048122	The chest won't fill with treasure again.
+1048124	The old chest crumbles when you hit it.
+1048125	When this treasure chest is removed, anything still inside is lost.
+1048126	Are you sure you're ready to remove this chest?
+1048127	Remove the Treasure Chest
+1049001	You've chosen to give up your quest:
+1049002	Can this quest be started again after giving it up?
+1049014	You've decided to keep your quest.
+1049015	You've given up your quest.
+1049018	You've turned down the quest.
+1049038	You can take an order now.
+1049039	There may be an offer in about ~1_hours~ hours.
+1049049	That ore looks like it's been prospected already.
+1049050	You sift through the ore and find that dull copper can be mined here.
+1049061	Prospecting can't improve valorite ore.
+1049062	Your prospecting tool is used up.
+1049066	Report this character as a murderer?
+1049067	You've been reported for murder!
+1049076	Progress:
+1049079	Quest Log Updated
+1049084	You use the powder on it.
+1049102	Quick, ~1_NAME~! Through the gate!
+1049115	You blow the horn and a sense of peace washes over you...
+1049143	This is the corpse of a wizard's apprentice. You can't bring yourself to search it without good reason.
+1049146	You find the scroll, but your pack is too full to take it. Come back when you have more room.
+1049147	You find the scroll and put it in your pack.
+1049331	You take a vial of blood from the chest and put it in your pack.
+1049338	You find a vial of blood, but your pack is too full to take it. Come back when you have more room.
+1049341	You dig through the bones and find a daemon bone! You quickly put it in your pack.
+1049342	You dig through the bones and find a daemon bone, but your pack is too full to take it. Come back when you have more room.
+1049344	You decide not to trade it. You still need it for your quest.
+1049346	Schmendrick scribbles on the scroll for a moment and hands it back to you, finished.
+1049351	Both orders must use the same leather.
+1049352	It isn't made from the leather asked for.
+1049365	Another player is offering you their <a href="?ForceTopic88">protection</a>:
+1049366	Choose the player you want to protect.
+1049373	You've lost some Justice.
+1049378	Hand me the scroll, if you have it.
+1049379	Hand me the vial of blood, if you have it.
+1049380	Hand me the daemon bone, if you have it.
+1049381	Hand me the fertile dirt, if you have it.
+1049383	The teleporter doesn't seem to work for you.
+1049444	Yes, I'd like their protection.
+1049445	No thanks, I can look after myself.
+1049450	The creatures you're trying to stir up are too far apart for your music to reach both.
+1049451	~1_NAME~ is protecting you now.
+1049452	You're protecting ~2_NAME~ now.
+1049453	You've turned down ~1_NAME~'s protection.
+1049454	~2_NAME~ has turned down your protection.
+1049478	Use this scroll?
+1049485	What do you want to sacrifice?
+1049486	You can only sacrifice things in your backpack!
