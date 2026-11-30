@@ -34,13 +34,15 @@ if ($HostGame) {
 
     # Ask the router to forward the port to this computer (UPnP). Many home routers allow it; some don't.
     $upnp = $false
+    $routerOutside = $null
     try {
         $nat = New-Object -ComObject HNetCfg.NATUPnP
         $maps = $nat.StaticPortMappingCollection
         if ($maps -and $lan) {
             try { $maps.Remove($Port, "TCP") | Out-Null } catch {}
-            $maps.Add($Port, "TCP", $Port, $lan, $true, $Name) | Out-Null
+            $map = $maps.Add($Port, "TCP", $Port, $lan, $true, $Name)
             $upnp = $true
+            try { $routerOutside = $map.ExternalIPAddress } catch {}
         }
     } catch {}
 
@@ -73,11 +75,74 @@ if ($HostGame) {
         $lines += "Your router didn't open the way in by itself. For friends over the internet, forward port"
         $lines += "$Port (TCP) to this computer ($lan) in your router's settings, or all use a free VPN like Tailscale."
     }
+
+    # Shared internet address (CGNAT): the router's outside address isn't the one the internet sees, so nobody
+    # outside can reach this computer whatever the router does.
+    $shared = $false
+    if ($routerOutside -and $public -and $routerOutside -ne $public) {
+        $o = $routerOutside.Split(".") | ForEach-Object { [int]$_ }
+        $shared = ($o[0] -eq 100 -and $o[1] -ge 64 -and $o[1] -le 127) -or $o[0] -eq 10 -or
+                  ($o[0] -eq 172 -and $o[1] -ge 16 -and $o[1] -le 31) -or ($o[0] -eq 192 -and $o[1] -eq 168)
+    }
+
     $lines += ""
     $lines += "If Windows asks whether to allow the game through the firewall, choose Allow."
     $lines += "Friends: install $Name, then use 'Join a friend's game' and paste the code."
     $lines += "Your world stays open while you play; it closes a couple of minutes after you leave."
-    [System.Windows.Forms.MessageBox]::Show(($lines -join "`r`n"), "$Name - hosting for friends") | Out-Null
+
+    # Can friends actually get in? Ask an outside service to try the port (over IPv4, which the world uses).
+    function Test-Reachable {
+        try {
+            $req = [System.Net.HttpWebRequest]::Create("https://ifconfig.co/port/$Port")
+            $req.Accept = "application/json"
+            $req.Timeout = 15000
+            $req.ServicePoint.BindIPEndPointDelegate = {
+                param($sp, $remote, $retry)
+                if ($remote.AddressFamily -ne "InterNetwork") { throw "IPv4 only" }
+                New-Object System.Net.IPEndPoint ([System.Net.IPAddress]::Any), 0
+            }
+            $resp = $req.GetResponse()
+            $json = (New-Object IO.StreamReader $resp.GetResponseStream()).ReadToEnd() | ConvertFrom-Json
+            $resp.Close()
+            return [bool]$json.reachable
+        } catch {
+            return $null
+        }
+    }
+
+    while ($true) {
+        $reach = Test-Reachable
+        if ($reach -eq $false) {
+            Start-Sleep -Seconds 4   # a router can take a moment to open the port: one more try
+            $reach = Test-Reachable
+        }
+
+        $status = @()
+        if ($reach -eq $true) {
+            $status += "CHECKED: friends can reach your world over the internet."
+        } elseif ($reach -eq $false) {
+            $status += "CHECKED: friends CAN'T reach your world over the internet yet."
+            if ($shared) {
+                $status += "Your internet provider shares one address between many homes (CGNAT), so nobody outside"
+                $status += "can connect to you. Friends in your house still can; for others, all use a free VPN like Tailscale."
+            } else {
+                $status += "Usually: Windows asked about the firewall and wasn't allowed (allow it, then check again),"
+                $status += "or the router needs port $Port (TCP) forwarded to this computer ($lan)."
+            }
+        } else {
+            $status += "(Couldn't check from here whether friends can reach you.)"
+        }
+
+        $text = (($status + "" + $lines) -join "`r`n")
+        if ($reach -ne $false) {
+            [System.Windows.Forms.MessageBox]::Show($text, "$Name - hosting for friends") | Out-Null
+            break
+        }
+
+        $answer = [System.Windows.Forms.MessageBox]::Show($text + "`r`n`r`nCheck again now?", "$Name - hosting for friends",
+            [System.Windows.Forms.MessageBoxButtons]::YesNo)
+        if ($answer -ne [System.Windows.Forms.DialogResult]::Yes) { break }
+    }
     exit 0
 }
 
