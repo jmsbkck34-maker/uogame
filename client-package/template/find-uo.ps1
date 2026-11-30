@@ -128,7 +128,7 @@ if ($script:Launchers.Count -gt 0) {
         "EA's updater opens next and downloads them. This can take a while. When it has finished (it shows a Play button), just close it. You don't need to log in or play there.",
         "Downloading the Ultima Online files", 'OK', 'Information') | Out-Null
     $owner.Close()
-    Start-Process -FilePath (Join-Path $dir "UO.exe") -WorkingDirectory $dir | Out-Null
+    Start-Process -FilePath (Join-Path $dir "UO.exe") -WorkingDirectory $dir -Verb RunAs | Out-Null  # needs permission to write into Program Files
     # Wait for the updater (and anything it starts from that folder) to finish, up to 3 hours.
     $deadline = (Get-Date).AddHours(3)
     Start-Sleep -Seconds 5

@@ -304,7 +304,8 @@ begin
   SuppressibleMsgBox('EA''s launcher is installed. Now its updater downloads the Ultima Online game files.' + #13#10#13#10 +
     'Click OK to start it. It can take a while. When it has finished (it shows a Play button), close it ' +
     '(no need to log in), then come back here.', mbInformation, MB_OK, IDOK);
-  if not ShellExec('open', AddBackslash(LauncherDir) + 'UO.exe', '', LauncherDir, SW_SHOWNORMAL, ewNoWait, Code) then
+  // 'runas': EA's updater writes into Program Files, so it needs Windows' permission prompt.
+  if not ShellExec('runas', AddBackslash(LauncherDir) + 'UO.exe', '', LauncherDir, SW_SHOWNORMAL, ewNoWait, Code) then
     Note('EA''s updater didn''t start: ' + SysErrorMessage(Code));
   SuppressibleMsgBox('Click OK once EA''s updater has finished downloading and you''ve closed it.', mbInformation, MB_OK, IDOK);
 end;
