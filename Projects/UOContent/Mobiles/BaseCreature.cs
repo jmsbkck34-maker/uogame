@@ -3116,6 +3116,13 @@ namespace Server.Mobiles
             CheckAIActive();
 
             base.OnMapChange(oldMap);
+
+            // Shard: entering the world (from nowhere or the internal map), it gets its shard model. Covers spawners that
+            // skip OnAfterSpawn, like champion spawns and their champion. Applying is a no-op if it already has one.
+            if ((oldMap == null || oldMap == Map.Internal) && Map != null && Map != Map.Internal && !World.Loading)
+            {
+                Server.Custom.Creatures.CreatureModels.Apply(this);
+            }
         }
 
         protected override void OnLocationChange(Point3D oldLocation)

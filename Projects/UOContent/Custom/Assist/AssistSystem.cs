@@ -262,23 +262,95 @@ public class AssistSystem : GenericPersistence
 
     // ------------------------------------------------------------------ auto-attack
 
+    // Per player: the target we're on, when we last saw progress on it (it lost hits or stood next to us), and
+    // targets we gave up on for a while (can't reach, can't hurt).
+    private sealed class AttackState
+    {
+        public Mobile Target;
+        public int TargetHits;
+        public long Progress;
+        public readonly Dictionary<Mobile, long> Skip = new();
+    }
+
+    private static readonly Dictionary<PlayerMobile, AttackState> _attack = new();
+    private const int StuckMs = 10000;
+    private const int SkipMs = 20000;
+
     private static void AutoAttack(PlayerMobile pm)
     {
-        var current = pm.Combatant;
-        if (current is { Deleted: false, Alive: true } && current.Map == pm.Map && pm.InRange(current, 12))
+        if (!pm.Alive || pm.Paralyzed || pm.Frozen)
         {
             return;
         }
 
-        var enemy = AssistActions.NearestEnemy(pm, 10);
-        if (enemy == null)
+        var now = Core.TickCount;
+        if (!_attack.TryGetValue(pm, out var st))
         {
-            return;
+            _attack[pm] = st = new AttackState();
         }
 
-        pm.Warmode = true;
-        pm.Attack(enemy);
-        pm.SendMessage(0x59, $"Attacking {enemy.Name}.");
+        foreach (var gone in new List<Mobile>(st.Skip.Keys))
+        {
+            if (st.Skip[gone] <= now || gone.Deleted)
+            {
+                st.Skip.Remove(gone);
+            }
+        }
+
+        bool Good(Mobile m) =>
+            m is { Deleted: false, Alive: true, Hidden: false, Blessed: false } && m.Map == pm.Map && pm.InRange(m, 12) &&
+            pm.CanSee(m) && pm.InLOS(m) && pm.CanBeHarmful(m, false) && !st.Skip.ContainsKey(m);
+
+        var current = st.Target != null && Good(st.Target) ? st.Target :
+            pm.Combatant is { } c && Good(c) ? c : null;
+
+        // Stuck on it? (no hits lost and not next to us for a while): give up on it for a bit.
+        if (current != null)
+        {
+            if (current != st.Target)
+            {
+                st.Target = current;
+                st.TargetHits = current.Hits;
+                st.Progress = now;
+            }
+            else if (current.Hits < st.TargetHits || pm.InRange(current, 1))
+            {
+                st.TargetHits = current.Hits;
+                st.Progress = now;
+            }
+            else if (now - st.Progress > StuckMs)
+            {
+                st.Skip[current] = now + SkipMs;
+                pm.SendMessage(0x59, $"Can't get at {current.Name}; looking for another target.");
+                current = null;
+            }
+        }
+
+        if (current == null)
+        {
+            current = AssistActions.NearestEnemy(pm, 10, m => st.Skip.ContainsKey(m));
+            if (current == null)
+            {
+                st.Target = null;
+                return;
+            }
+
+            st.Target = current;
+            st.TargetHits = current.Hits;
+            st.Progress = now;
+            pm.SendMessage(0x59, $"Attacking {current.Name}.");
+        }
+
+        // Keep at it: war mode on, and the target set (it slips when you peace out or something else grabs it).
+        if (!pm.Warmode)
+        {
+            pm.Warmode = true;
+        }
+
+        if (pm.Combatant != current)
+        {
+            pm.Attack(current);
+        }
     }
 
     // ------------------------------------------------------------------ bandage timer

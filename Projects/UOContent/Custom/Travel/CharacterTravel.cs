@@ -324,6 +324,11 @@ public static class CharacterTravel
         Timer.DelayCall(TimeSpan.FromSeconds(5), () => SafeSend(pm));
     }
 
+    // For tests: a travel copy of the character, and rebuilding a character from one.
+    internal static JsonObject ExportForTest(PlayerMobile pm) => Export(pm, new Tag { Id = Guid.NewGuid(), Stamp = 1 });
+
+    internal static void ImportForTest(PlayerMobile pm, JsonObject o) => Import(pm, o);
+
     // ------------------------------------------------------------------ export
 
     private static JsonObject Export(PlayerMobile pm, Tag tag)

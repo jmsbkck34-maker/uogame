@@ -197,13 +197,14 @@ public static class AssistActions
         potion.OnDoubleClick(pm);
     }
 
-    public static Mobile NearestEnemy(PlayerMobile pm, int range = 12)
+    public static Mobile NearestEnemy(PlayerMobile pm, int range = 12, System.Func<Mobile, bool> skip = null)
     {
         Mobile best = null;
         var bestDist = int.MaxValue;
         foreach (var m in pm.GetMobilesInRange(range))
         {
-            if (m == pm || !m.Alive || m.Blessed || m.Hidden || !pm.CanSee(m) || !pm.InLOS(m) ||
+            if (m == pm || !m.Alive || m.Blessed || m.Hidden || !pm.CanSee(m) || !pm.InLOS(m) || skip?.Invoke(m) == true ||
+                !pm.CanBeHarmful(m, false) ||
                 m is BaseCreature { Controlled: true } or BaseCreature { Summoned: true } || m is BaseVendor ||
                 m.Player)
             {
