@@ -2236,3 +2236,253 @@
 1049478	Use this scroll?
 1049485	What do you want to sacrifice?
 1049486	You can only sacrifice things in your backpack!
+1049495	an evil statue
+1049496	Champions must be sacrificed to call down enlightenment...
+1049497	The altars must be used to fulfil the prophecy...
+1049499	See my true form!
+1049510	Your stats are too high for this power scroll.
+1049511	Your ~1_type~ is too high for this power scroll.
+1049512	Magic surges through you as the scroll strengthens your powers!
+1049525	Who do you want to calm?
+1049526	You have no chance of calming that creature.
+1049527	That creature is already being calmed.
+1049531	You try to calm them, but fail.
+1049532	Your spellbinding music calms them.
+1049537	That creature is already in discord.
+1049539	Your jarring music saps their strength.
+1049540	You try to unsettle them, but fail.
+1049541	Choose who to play your song of discord at.
+1049547	You're already at full health.
+1049563	Favourite Foods
+1049569	Pack Instincts
+1049578	Hits
+1049579	Stamina
+1049580	Mana
+1049581	Armour Rating
+1049583	You're about to place a new house. Doing so will <a href = "?ForceTopic97">condemn</a> every other house you own, on <U>all shards</U>.<BR><BR>You also won't be able to place another house, or be given one, for one real-life week.<BR><BR>Once you accept, this can't be undone. Turning the new house back into a deed or handing it over will <U>not</U> save your other houses, nor end the one-week wait.<BR><BR>If you're completely sure, click the button next to OKAY. If you don't want to trade for this house, click CANCEL.
+1049593	Attributes
+1049611	You have too many followers to tame that creature.
+1049615	Take a moment to catch your breath.
+1049617	You don't have enough sulphurous ash.
+1049618	The horn lets out a feeble squeak.
+1049619	The fire horn crumbles in your hands.
+1049620	Choose an area to set ablaze.
+1049621	You catch your breath.
+1049628	There's no reason to throw a bola at that.
+1049629	You can't throw a bola at that.
+1049630	You can't see that!
+1049631	This bola is already in use.
+1049632	* You start swinging the bola...*
+1049633	~1_NAME~ starts swinging a bola menacingly...
+1049648	You play your spellbinding music, but there's nothing nearby to calm.
+1049652	Only women can tame that creature.
+1049653	Only men can tame that creature.
+1049654	You lose sight of the animal you're taming and have to stop.
+1049661	Thinking of his sacrifice, you can't bring yourself to loot this militia fighter's body.
+1049665	<div align=center>Will you bless the return to life of:</div>
+1049668	Living pets only, please.
+1049671	~1_PETNAME~ is guarding you now.
+1049674	At your skill, you can only study tamed creatures.
+1049675	At your skill, you can only study creatures that are tamed or can be tamed.
+1049676	~1_NAME~ will now go where ~2_NAME~ tells it.
+1049677	Your pet is stabled.
+1049678	Only players can be protected.
+1049679	You have too many followers to call your mount.
+1049690	Arcane gems won't work on that kind of leather.
+1049691	They're already a friend.
+1049692	This mount is too sick to ride.
+1049719	This account owns no house anywhere, and this house has no owner. You can claim it and become its rightful owner if you like. It would become your main house and refresh automatically. If you claim it, you won't be able to place or be given another house for the next 7 days. Do you want to claim this house?
+1049755	Main Menu
+1049776	You can't dye runes or runebooks that are locked down.
+1049779	You can't dye statuettes that are locked down.
+1049781	This decoration has to go next to a wall.
+1050013	You called me for nothing, ~1_NAME~! Only the dead may cross!
+1050014	Why have you disturbed me, mortal?!?
+1050015	Feel the fury of my legions!!!
+1050022	For your courage against the devourer, you've been given a golden skull.
+1050023	You find a golden skull, but your backpack is too full to carry it.
+1050030	The daemon bones you'd given Victoria so far have been handed back to you.
+1050033	The devourer is dead, and so are you. You can't claim your reward while dead; you'll have to face him again.
+1050034	The devourer is dead, but you didn't do enough in the fight to earn the reward. Victoria will call the devourer back to the circle of stones. Try again, brave adventurer.
+1050035	The devourer is dead. Search his corpse for your prize!
+1050046	Very well, ~1_NAME~, I accept your token. You may cross.
+1050047	Another player has paid Chyloth to carry you across Lake Mortis:
+1050048	Do you want to accept their invitation now?
+1050049	No thanks, I'll stay here.
+1050050	Yes, let's go!
+1050052	You've turned down their invitation.
+1050053	~1_NAME~ turned down your invitation to cross Lake Mortis.
+1050054	~1_NAME~ accepted your invitation to cross Lake Mortis.
+1051001	Sacrifice
+1051002	Compassion
+1051003	Spirituality
+1051004	Valour
+1051005	Honour
+1051006	Justice
+1051007	Honesty
+1052004	You can't use this ability.
+1052005	You have no returns to life left.
+1052007	You can't use this ability while flagged as a criminal.
+1052009	I see now how wrong I was!
+1052010	You've set the creature free.
+1052013	You can't sacrifice for this monster: it's too badly hurt.
+1052014	You can't sacrifice your fame for that creature.
+1052017	You don't have enough fame to sacrifice.
+1052041	You've lost some Sacrifice.
+1052052	-click to learn more (opens a web page)
+1052055	This virtue isn't defined yet.
+1052062	Click a blue gem to see where you stand in that virtue.
+1052066	That virtue isn't active yet.
+1052068	You've already reached the highest step of this virtue.
+1053001	This virtue isn't used from the virtue menu.
+1053005	You've taken a new step in Compassion!
+1053021	The dragon's barding is badly damaged and will need replacing soon.
+1053022	You can't take barding off a swamp dragon that isn't yours.
+1053024	Choose the swamp dragon to put the barding on.
+1053025	That isn't an unarmoured swamp dragon.
+1053026	You can only put barding on a tame swamp dragon you own.
+1053027	You put the barding on your swamp dragon. Use a blade on your dragon to take it off.
+1053031	Your dragon's barding has been destroyed!
+1053032	* The plague beast tries to absorb the remains, but can't! *
+1053054	Choose the plant to cross-pollinate with.
+1053091	* You feel your poison resistance wearing off *
+1054001	Choose the bracelet of binding to bind this one to.
+1054002	This bracelet can only be bound to another bracelet of binding!
+1054003	You bind the bracelet to its twin. Both glow with power.
+1054004	Wear the bracelet to use its power.
+1054005	The bracelet glows black. It needs charging before it can be used again.
+1054006	The bracelet glows red. Its twin can't be reached right now.
+1054009	Text to engrave on the bracelet:
+1054010	You decide not to engrave the bracelet for now.
+1054011	You engrave the bracelet.
+1054012	You can't bind a bracelet of binding to itself!
+1054013	The bracelet is already reaching out. You decide to wait a moment.
+1054014	The bracelet glows black. Its twin is on another facet.
+1054015	The bracelet's twin can be reached.
+1054020	You'll now mine ore only.
+1054021	You're already mining ore only!
+1054022	You'll now mine both ore and stone.
+1054023	You're already mining both ore and stone!
+1054024	You haven't learned to mine stone, or your skill isn't high enough!
+1054034	Choose the idol of the champion you want to challenge!
+1054035	Choose a champion idol to challenge the champion's spawn!
+1054036	Only a Knight of Valour can call up the champion's spawn this way!
+1054038	This land's champion has already been challenged!
+1054039	This land's champion ignores your challenge. Prove your valour further.
+1054040	You've lost some Valour.
+1054045	You start studying the solen egg nest.
+1054046	You stop studying the solen egg nest before learning what you need.
+1054047	You glance at the egg nest and realise you've already studied this one.
+1054054	You've finished studying this solen egg nest. You put your notes away.
+1054057	You finish examining this strange egg nest. The naturalist will surely want to see these notes!
+1054058	You start writing up your notes on a scrap of parchment.
+1054072	We agreed on 50 zoogi fungus. Come back when you have that many.
+1054074	You've been given a bag of sending.
+1054075	You've been given some powder of translocation.
+1054080	Thanks for the plant seed. They taste wonderful.
+1054093	Gallons of water gathered:
+1054100	You receive some powder of translocation.
+1054108	The bag of sending refuses the cursed item.
+1054109	The bag of sending refuses that.
+1054110	Your bank box is full.
+1054114	Choose the pet to link to this crystal ball of pet summoning.
+1054115	The crystal ball can't summon itself.
+1054116	Only pets can be linked to this crystal ball.
+1054117	You can only link your own pets to a crystal ball of pet summoning.
+1054118	Bond with your pet before linking it to a crystal ball of pet summoning.
+1054119	Your pet is now linked to this crystal ball.
+1054120	This crystal ball is no longer linked to a pet.
+1054122	The crystal ball darkens. It needs charging before it can be used again.
+1054124	The crystal ball fills with yellow mist. Why summon your pet while you're riding it?
+1054125	The crystal ball fills with blue mist. Your pet isn't answering.
+1054126	The crystal ball fills with grey mist. That pet isn't yours.
+1054127	The crystal ball fills with red mist. Your bond with your pet seems to have faded.
+1054128	The crystal ball fills with green mist. Your pet has been summoned.
+1054137	This can't take any more powder of translocation.
+1054138	This has soaked up too much powder of translocation and can't be recharged any more.
+1054140	Powder of translocation does nothing to this.
+1054150	It's been put in your bank box.
+1054152	You can only send things from your backpack to your bank box.
+1055035	You dip the container into the foul swamp water and collect enough for the hag's vile stew.
+1055036	You slice a red cap mushroom from its stem.
+1055037	You finish your grim work and find some of the bones the hag's recipe calls for.
+1055039	You look up at the sky, but it isn't dark enough to see the stars.
+1055040	You gaze up at the glittering night sky and carefully chart the brightest star patterns.
+1055041	The drunken pirate shakes his fist at you and goes back to his drink.
+1055043	You take a ~1_INGREDIENT_NAME~ from the corpse.
+1055047	You look the corpse over, but it doesn't match the apprentice the hag sent you to find.
+1055048	You look the corpse over but find nothing of interest.
+1055049	* You spot a strange imp stealing a scrap of paper from the bloody corpse *
+1055052	The flute sparkles. Zeefzorpul must be hiding somewhere close by.
+1055053	Nothing happens. Zeefzorpul can't be hiding around here.
+1055061	You've received a map and a magic flute.
+1055062	You've received the recipe for the magic brew.
+1055086	You pull a shellfish out of the water and find a rainbow pearl inside!
+1055087	You pull a shellfish out of the water, but there's no rainbow pearl in it.
+1055107	Sure, I have sheet music for a Gabriel Piete song. I'll sell you a copy for 10 gold.
+1055108	You don't have enough gold for the sheet music.
+1055124	You've no interest in painting this creature.
+1055125	The enchanted paints swirl for a moment, then a picture starts to form. *Click*
+1060001	You throw the switch, but the mechanism can't work again so soon.
+1060002	I guard the Tomb of Sektu. Feel my fury!
+1060003	You try to pry the box open and find it has no opening. It's a fake.
+1060012	Your old house has been swapped for the new one, and its value has gone into your bank. Everything from the old house is in a moving crate in the new one. House add-ons have been turned back into deeds. Any vendors and barkeeps are stored in the moving crate too: use <B>Get Vendor</B> on your character's menu to get them back, and use those containers to set the vendor up somewhere new. Barkeeps have been turned into deeds.
+1060013	You're about to turn your house into one you can design yourself. You'll be refunded or charged the difference between this house and an equal empty plot. Everything in the house will go into a moving crate, house add-ons will turn back into deeds, and vendors and barkeeps will be stored in the crate as well. The house will be cleared down to its foundation, ready for new walls, windows, doors and stairs. Are you sure you want to go ahead?
+1060015	Pay up, grudgingly
+1060016	I'd rather stay dead, you crook!!!
+1060017	Want to rejoin the living, do you? I can restore your body... for a price, of course...
+1060018	Will you pay the fee? It comes out of your bank.
+1060020	Sorry, there isn't enough in your bank to pay for the healing.
+1060021	~1_AMOUNT~ gold has been taken from your bank to pay for the healing.
+1060022	You have ~1_AMOUNT~ gold left in your bank box.
+1060025	You aren't skilled enough to try stealing that.
+1060034	Cost
+1060076	Your attack gets through their armour!
+1060077	The blow got through your armour!
+1060078	You strike and slip into the shadows!
+1060079	The attack dazes you, and your attacker vanishes!
+1060080	Your precise strike makes the poison one level stronger.
+1060081	The poison seems extra strong!
+1060082	The force of your attack knocks them off their mount!
+1060083	You fall off your mount and get hurt!
+1060084	You attack as fast as lightning!
+1060085	Your attacker strikes as fast as lightning!
+1060086	You deal a mortal wound!
+1060087	You've been mortally wounded!
+1060088	You bind the wound and stop the bleeding.
+1060089	You fail to pull off your special move.
+1060092	You knock their weapon away!
+1060093	Your weapon has been knocked away!
+1060116	Guarding the Crystal Cave<BR><BR>We have gone to great lengths to keep the Scroll of Calling safe, ever since we bravely took it from the necromancer Maabus in the battle of the wood nearly 200 years ago.<BR><BR>The necromancers must never get the scroll back, or they will use it to summon the ancient daemon Kronus. The Scroll of Calling is needed for the dark rites they must perform to wake Kronus again.<BR><BR>If Kronus ever rises again, the days of the paladins, and of all humankind as we know it, will be numbered.<BR><BR>That is why we have set the honourable Horus, once general of the Northern Legions, to guard the way into the Crystal Cave where the scroll is kept. In his last battle, Horus was filled with magical life from the tree Urywen. It gave him eternal life, but sadly it also took his sight.<BR><BR>Since Horus can't see who he lets into the Crystal Cave, he only admits those who know the secret password. Say this word to Horus and he will let you through:<BR><BR><I>Urywen</I><BR><BR>Never say this password anywhere except when asking to enter the Crystal Cave. Our enemies are lurking in the shadows, and they are everywhere.<BR><BR>Go with the light, friend.<BR><BR><I>- Brother Melkeer</I>
+1060120	You search through the scrolls until you find the Scroll of Calling, and quickly put it in your pack.
+1060122	STOP, WICKED ONE!
+1060123	I'll kill you before I let you finish your evil rites!
+1060139	You've made my work easy, ~1_NAME~. My task here is done.
+1060140	You can't escape me, evil wretch!
+1060147	Choose your familiar...
+1060148	You couldn't take the scroll.
+1060150	A strange terror grips your heart as you start to read the scroll. Reading it aloud seems like a very bad idea.
+1060151	You read the scroll, but decide not to perform the calling until Mardoth tells you to.
+1060159	They're bleeding!
+1060160	You're bleeding!
+1060161	The whirling attack hits someone!
+1060162	The whirling attack hits you!
+1060164	The attack has paralysed you for a moment!
+1060165	You've given them a concussion!
+1060166	You feel dazed!
+1060176	That creature isn't poisoned!
+1060178	You're too far away to do that!
+1060182	You need ~1_SKILL_REQUIREMENT~ weapon skill for that attack.
+1060183	You aren't stealthy enough for that attack.
+1060185	Horus ignores you.
+1060188	The wicked may not enter!
+1060191	Your karma is unlocked. It can rise again.
+1060192	Your karma is locked. It can't rise any more.
+1060194	You don't have that much gold to give!
+1060195	You give gold to the shrine as a sign of devotion.
+1060197	You aren't dead, so you can't be brought back to life!
+1060198	Give your wealth at this sacred place, and may it bless those in need.
+1060208	You're no longer mortally wounded.
+1060216	Your shot hit.
+1060235	About the House
+1060236	Storage

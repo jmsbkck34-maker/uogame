@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**2234 of 9770 lines in our own words.**
+**2484 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 1749 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 1999 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -2251,256 +2251,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049478 | message | 1 | SpecialScroll | yes |
 | 1049485 | message | 1 | ChampionSkullBrazier | yes |
 | 1049486 | message | 1 | ChampionSkullBrazier | yes |
-| 1049495 | message | 1 | ChampionSkullPlatform |  |
-| 1049496 | message | 1 | ChampionSkullPlatform |  |
-| 1049497 | message | 1 | ChampionSkullPlatform |  |
-| 1049499 | message | 1 | Harrower |  |
-| 1049510 | message | 1 | StatCapScroll |  |
-| 1049511 | message | 1 | PowerScroll |  |
-| 1049512 | message | 1 | StatCapScroll |  |
-| 1049525 | message | 1 | Peacemaking |  |
-| 1049526 | message | 1 | Peacemaking |  |
-| 1049527 | message | 1 | Peacemaking |  |
-| 1049531 | message | 1 | Peacemaking |  |
-| 1049532 | message | 1 | Peacemaking |  |
-| 1049537 | message | 1 | Discordance |  |
-| 1049539 | message | 1 | Discordance |  |
-| 1049540 | message | 1 | Discordance |  |
-| 1049541 | message | 1 | Discordance |  |
-| 1049547 | message | 1 | BaseHealPotion |  |
-| 1049563 | message | 1 | AnimalLore |  |
-| 1049569 | message | 1 | AnimalLore |  |
-| 1049578 | message | 1 | AnimalLore |  |
-| 1049579 | message | 1 | AnimalLore |  |
-| 1049580 | message | 1 | AnimalLore |  |
-| 1049581 | message | 1 | AnimalLore |  |
-| 1049583 | message | 1 | HousePlacementTool |  |
-| 1049593 | message | 1 | AnimalLore |  |
-| 1049611 | message | 1 | AnimalTaming |  |
-| 1049615 | message | 1 | FireHorn |  |
-| 1049617 | message | 1 | FireHorn |  |
-| 1049618 | message | 1 | FireHorn |  |
-| 1049619 | message | 1 | FireHorn |  |
-| 1049620 | message | 1 | FireHorn |  |
-| 1049621 | message | 1 | FireHorn |  |
-| 1049628 | message | 1 | Bola |  |
-| 1049629 | message | 1 | Bola |  |
-| 1049630 | message | 1 | Cannon |  |
-| 1049631 | message | 1 | Bola |  |
-| 1049632 | message | 1 | Bola |  |
-| 1049633 | message | 1 | Bola |  |
-| 1049648 | message | 1 | Peacemaking |  |
-| 1049652 | message | 1 | AnimalTaming |  |
-| 1049653 | message | 1 | AnimalTaming |  |
-| 1049654 | message | 1 | AnimalTaming |  |
-| 1049661 | message | 1 | MilitiaFighter |  |
-| 1049665 | message | 1 | PetResurrectGump |  |
-| 1049668 | message | 1 | AnimalTrainer |  |
-| 1049671 | message | 1 | PetOrders |  |
-| 1049674 | message | 1 | AnimalLore |  |
-| 1049675 | message | 1 | AnimalLore |  |
-| 1049676 | message | 1 | PetOrders |  |
-| 1049677 | message | 1 | AnimalTrainer |  |
-| 1049678 | message | 1 | Justice |  |
-| 1049679 | message | 1 | Ethereals |  |
-| 1049690 | message | 1 | ArcaneGem |  |
-| 1049691 | message | 1 | PetOrders |  |
-| 1049692 | message | 1 | BaseMount |  |
-| 1049719 | message | 1 | HouseSign |  |
-| 1049755 | message | 1 | RewardChoiceGump |  |
-| 1049776 | message | 1 | DyeTub |  |
-| 1049779 | message | 1 | DyeTub |  |
-| 1049781 | message | 1 | DecorativeShield |  |
-| 1050013 | message | 1 | Chyloth |  |
-| 1050014 | message | 1 | Chyloth |  |
-| 1050015 | message | 1 | Chyloth |  |
-| 1050022 | message | 1 | Corpse |  |
-| 1050023 | message | 1 | Corpse |  |
-| 1050030 | message | 1 | TheSummoningQuest |  |
-| 1050033 | message | 1 | Objectives |  |
-| 1050034 | message | 1 | Objectives |  |
-| 1050035 | message | 1 | Objectives |  |
-| 1050046 | message | 1 | Chyloth |  |
-| 1050047 | message | 1 | Chyloth |  |
-| 1050048 | message | 1 | Chyloth |  |
-| 1050049 | message | 1 | Chyloth |  |
-| 1050050 | message | 1 | Chyloth |  |
-| 1050052 | message | 1 | Chyloth |  |
-| 1050053 | message | 1 | Chyloth |  |
-| 1050054 | message | 1 | Chyloth |  |
-| 1051001 | message | 1 | VirtueStatusGump |  |
-| 1051002 | message | 1 | VirtueStatusGump |  |
-| 1051003 | message | 1 | VirtueStatusGump |  |
-| 1051004 | message | 1 | VirtueStatusGump |  |
-| 1051005 | message | 1 | VirtueStatusGump |  |
-| 1051006 | message | 1 | VirtueStatusGump |  |
-| 1051007 | message | 1 | VirtueStatusGump |  |
-| 1052004 | message | 1 | Sacrifice |  |
-| 1052005 | message | 1 | Sacrifice |  |
-| 1052007 | message | 1 | Sacrifice |  |
-| 1052009 | message | 1 | Sacrifice |  |
-| 1052010 | message | 1 | Sacrifice |  |
-| 1052013 | message | 1 | Sacrifice |  |
-| 1052014 | message | 1 | Sacrifice |  |
-| 1052017 | message | 1 | Sacrifice |  |
-| 1052041 | message | 1 | Sacrifice |  |
-| 1052052 | message | 1 | VirtueInfoGump |  |
-| 1052055 | message | 1 | VirtueInfoGump |  |
-| 1052062 | message | 1 | VirtueStatusGump |  |
-| 1052066 | message | 1 | VirtueGump |  |
-| 1052068 | message | 1 | Sacrifice |  |
-| 1053001 | message | 1 | Compassion |  |
-| 1053005 | message | 1 | BaseEscortable |  |
-| 1053021 | message | 1 | ArmsLore |  |
-| 1053022 | message | 1 | BladedItemTarget |  |
-| 1053024 | message | 1 | DragonBardingDeed |  |
-| 1053025 | message | 1 | DragonBardingDeed |  |
-| 1053026 | message | 1 | DragonBardingDeed |  |
-| 1053027 | message | 1 | DragonBardingDeed |  |
-| 1053031 | message | 1 | AOS |  |
-| 1053032 | message | 1 | PlagueBeast |  |
-| 1053054 | message | 1 | ReproductionGump |  |
-| 1053091 | message | 1 | OrangePetals |  |
-| 1054001 | message | 1 | BraceletOfBinding |  |
-| 1054002 | message | 1 | BraceletOfBinding |  |
-| 1054003 | message | 1 | BraceletOfBinding |  |
-| 1054004 | message | 1 | BraceletOfBinding |  |
-| 1054005 | message | 1 | BraceletOfBinding |  |
-| 1054006 | message | 1 | BraceletOfBinding |  |
-| 1054009 | message | 1 | BraceletOfBinding |  |
-| 1054010 | message | 1 | BraceletOfBinding |  |
-| 1054011 | message | 1 | BraceletOfBinding |  |
-| 1054012 | message | 1 | BraceletOfBinding |  |
-| 1054013 | message | 1 | BraceletOfBinding |  |
-| 1054014 | message | 1 | BraceletOfBinding |  |
-| 1054015 | message | 1 | BraceletOfBinding |  |
-| 1054020 | message | 1 | BaseHarvestTool |  |
-| 1054021 | message | 1 | BaseHarvestTool |  |
-| 1054022 | message | 1 | BaseHarvestTool |  |
-| 1054023 | message | 1 | BaseHarvestTool |  |
-| 1054024 | message | 1 | BaseHarvestTool |  |
-| 1054034 | message | 1 | Valor |  |
-| 1054035 | message | 1 | Valor |  |
-| 1054036 | message | 1 | Valor |  |
-| 1054038 | message | 1 | Valor |  |
-| 1054039 | message | 1 | Valor |  |
-| 1054040 | message | 1 | Valor |  |
-| 1054045 | message | 1 | Objectives |  |
-| 1054046 | message | 1 | Objectives |  |
-| 1054047 | message | 1 | Objectives |  |
-| 1054054 | message | 1 | Objectives |  |
-| 1054057 | message | 1 | Objectives |  |
-| 1054058 | message | 1 | Objectives |  |
-| 1054072 | message | 1 | AmbitiousSolenQueen |  |
-| 1054074 | message | 1 | AmbitiousQueenQuest |  |
-| 1054075 | message | 1 | AmbitiousQueenQuest |  |
-| 1054080 | message | 1 | SolenMatriarch |  |
-| 1054093 | message | 1 | Objectives |  |
-| 1054100 | message | 1 | SolenMatriarch |  |
-| 1054108 | message | 1 | BagOfSending |  |
-| 1054109 | message | 1 | BagOfSending |  |
-| 1054110 | message | 1 | BagOfSending |  |
-| 1054114 | message | 1 | BallOfSummoning |  |
-| 1054115 | message | 1 | BallOfSummoning |  |
-| 1054116 | message | 1 | BallOfSummoning |  |
-| 1054117 | message | 1 | BallOfSummoning |  |
-| 1054118 | message | 1 | BallOfSummoning |  |
-| 1054119 | message | 1 | BallOfSummoning |  |
-| 1054120 | message | 1 | BallOfSummoning |  |
-| 1054122 | message | 1 | BallOfSummoning |  |
-| 1054124 | message | 1 | BallOfSummoning |  |
-| 1054125 | message | 1 | BallOfSummoning |  |
-| 1054126 | message | 1 | BallOfSummoning |  |
-| 1054127 | message | 1 | BallOfSummoning |  |
-| 1054128 | message | 1 | BallOfSummoning |  |
-| 1054137 | message | 1 | PowderOfTranslocation |  |
-| 1054138 | message | 1 | PowderOfTranslocation |  |
-| 1054140 | message | 1 | PowderOfTranslocation |  |
-| 1054150 | message | 1 | BagOfSending |  |
-| 1054152 | message | 1 | BagOfSending |  |
-| 1055035 | message | 1 | Beverage |  |
-| 1055036 | message | 1 | BladedItemTarget |  |
-| 1055037 | message | 1 | HarvestTarget |  |
-| 1055039 | message | 1 | Spyglass |  |
-| 1055040 | message | 1 | Spyglass |  |
-| 1055041 | message | 1 | Blackheart |  |
-| 1055043 | message | 1 | Objectives |  |
-| 1055047 | message | 1 | HagApprenticeCorpse |  |
-| 1055048 | message | 1 | HagApprenticeCorpse |  |
-| 1055049 | message | 1 | Objectives |  |
-| 1055052 | message | 1 | MagicFlute |  |
-| 1055053 | message | 1 | MagicFlute |  |
-| 1055061 | message | 1 | Objectives |  |
-| 1055062 | message | 1 | Objectives |  |
-| 1055086 | message | 1 | Fishing |  |
-| 1055087 | message | 1 | Fishing |  |
-| 1055107 | message | 1 | Impresario |  |
-| 1055108 | message | 1 | Impresario |  |
-| 1055124 | message | 1 | EnchantedPaints |  |
-| 1055125 | message | 1 | EnchantedPaints |  |
-| 1060001 | message | 1 | LeverPuzzleItems |  |
-| 1060002 | message | 1 | LeverPuzzleItems |  |
-| 1060003 | message | 1 | LeverPuzzleItems |  |
-| 1060012 | message | 1 | HouseGumpAOS |  |
-| 1060013 | message | 1 | HouseGumpAOS |  |
-| 1060015 | message | 1 | ResurrectGump |  |
-| 1060016 | message | 1 | ResurrectGump |  |
-| 1060017 | message | 1 | ResurrectGump |  |
-| 1060018 | message | 1 | ResurrectGump |  |
-| 1060020 | message | 1 | ResurrectGump |  |
-| 1060021 | message | 1 | ResurrectGump |  |
-| 1060022 | message | 1 | ResurrectGump |  |
-| 1060025 | message | 1 | Stealing |  |
-| 1060034 | message | 1 | HousePlacementTool |  |
-| 1060076 | message | 1 | ArmorIgnore |  |
-| 1060077 | message | 1 | ArmorIgnore |  |
-| 1060078 | message | 1 | ShadowStrike |  |
-| 1060079 | message | 1 | ShadowStrike |  |
-| 1060080 | message | 1 | InfectiousStrike |  |
-| 1060081 | message | 1 | InfectiousStrike |  |
-| 1060082 | message | 1 | Dismount |  |
-| 1060083 | message | 1 | Dismount |  |
-| 1060084 | message | 1 | DoubleStrike |  |
-| 1060085 | message | 1 | DoubleStrike |  |
-| 1060086 | message | 1 | MortalStrike |  |
-| 1060087 | message | 1 | MortalStrike |  |
-| 1060088 | message | 1 | Bandage |  |
-| 1060089 | message | 1 | MovingShot |  |
-| 1060092 | message | 1 | Disarm |  |
-| 1060093 | message | 1 | Disarm |  |
-| 1060116 | message | 1 | ScrollOfAbraxus |  |
-| 1060120 | message | 1 | KronusScrollBox |  |
-| 1060122 | message | 1 | SummonedPaladin |  |
-| 1060123 | message | 1 | SummonedPaladin |  |
-| 1060139 | message | 1 | SummonedPaladin |  |
-| 1060140 | message | 1 | SummonedPaladin |  |
-| 1060147 | message | 1 | SummonFamiliar |  |
-| 1060148 | message | 1 | KronusScrollBox |  |
-| 1060150 | message | 1 | KronusScroll |  |
-| 1060151 | message | 1 | KronusScroll |  |
-| 1060159 | message | 1 | BleedAttack |  |
-| 1060160 | message | 1 | BleedAttack |  |
-| 1060161 | message | 1 | WhirlwindAttack |  |
-| 1060162 | message | 1 | WhirlwindAttack |  |
-| 1060164 | message | 1 | ParalyzingBlow |  |
-| 1060165 | message | 1 | ConcussionBlow |  |
-| 1060166 | message | 1 | ConcussionBlow |  |
-| 1060176 | message | 1 | CleanseByFire |  |
-| 1060178 | message | 1 | CloseWounds |  |
-| 1060182 | message | 1 | WeaponAbility |  |
-| 1060183 | message | 1 | ShadowStrike |  |
-| 1060185 | message | 1 | Horus |  |
-| 1060188 | message | 1 | VaultOfSecretsBarrier |  |
-| 1060191 | message | 1 | Ankhs |  |
-| 1060192 | message | 1 | Ankhs |  |
-| 1060194 | message | 1 | TithingGump |  |
-| 1060195 | message | 1 | TithingGump |  |
-| 1060197 | message | 1 | AnkhOfSacrifice |  |
-| 1060198 | message | 1 | TithingGump |  |
-| 1060208 | message | 1 | MortalStrike |  |
-| 1060216 | message | 1 | MovingShot |  |
-| 1060235 | message | 1 | HousePlacementTool |  |
-| 1060236 | message | 1 | HousePlacementTool |  |
+| 1049495 | message | 1 | ChampionSkullPlatform | yes |
+| 1049496 | message | 1 | ChampionSkullPlatform | yes |
+| 1049497 | message | 1 | ChampionSkullPlatform | yes |
+| 1049499 | message | 1 | Harrower | yes |
+| 1049510 | message | 1 | StatCapScroll | yes |
+| 1049511 | message | 1 | PowerScroll | yes |
+| 1049512 | message | 1 | StatCapScroll | yes |
+| 1049525 | message | 1 | Peacemaking | yes |
+| 1049526 | message | 1 | Peacemaking | yes |
+| 1049527 | message | 1 | Peacemaking | yes |
+| 1049531 | message | 1 | Peacemaking | yes |
+| 1049532 | message | 1 | Peacemaking | yes |
+| 1049537 | message | 1 | Discordance | yes |
+| 1049539 | message | 1 | Discordance | yes |
+| 1049540 | message | 1 | Discordance | yes |
+| 1049541 | message | 1 | Discordance | yes |
+| 1049547 | message | 1 | BaseHealPotion | yes |
+| 1049563 | message | 1 | AnimalLore | yes |
+| 1049569 | message | 1 | AnimalLore | yes |
+| 1049578 | message | 1 | AnimalLore | yes |
+| 1049579 | message | 1 | AnimalLore | yes |
+| 1049580 | message | 1 | AnimalLore | yes |
+| 1049581 | message | 1 | AnimalLore | yes |
+| 1049583 | message | 1 | HousePlacementTool | yes |
+| 1049593 | message | 1 | AnimalLore | yes |
+| 1049611 | message | 1 | AnimalTaming | yes |
+| 1049615 | message | 1 | FireHorn | yes |
+| 1049617 | message | 1 | FireHorn | yes |
+| 1049618 | message | 1 | FireHorn | yes |
+| 1049619 | message | 1 | FireHorn | yes |
+| 1049620 | message | 1 | FireHorn | yes |
+| 1049621 | message | 1 | FireHorn | yes |
+| 1049628 | message | 1 | Bola | yes |
+| 1049629 | message | 1 | Bola | yes |
+| 1049630 | message | 1 | Cannon | yes |
+| 1049631 | message | 1 | Bola | yes |
+| 1049632 | message | 1 | Bola | yes |
+| 1049633 | message | 1 | Bola | yes |
+| 1049648 | message | 1 | Peacemaking | yes |
+| 1049652 | message | 1 | AnimalTaming | yes |
+| 1049653 | message | 1 | AnimalTaming | yes |
+| 1049654 | message | 1 | AnimalTaming | yes |
+| 1049661 | message | 1 | MilitiaFighter | yes |
+| 1049665 | message | 1 | PetResurrectGump | yes |
+| 1049668 | message | 1 | AnimalTrainer | yes |
+| 1049671 | message | 1 | PetOrders | yes |
+| 1049674 | message | 1 | AnimalLore | yes |
+| 1049675 | message | 1 | AnimalLore | yes |
+| 1049676 | message | 1 | PetOrders | yes |
+| 1049677 | message | 1 | AnimalTrainer | yes |
+| 1049678 | message | 1 | Justice | yes |
+| 1049679 | message | 1 | Ethereals | yes |
+| 1049690 | message | 1 | ArcaneGem | yes |
+| 1049691 | message | 1 | PetOrders | yes |
+| 1049692 | message | 1 | BaseMount | yes |
+| 1049719 | message | 1 | HouseSign | yes |
+| 1049755 | message | 1 | RewardChoiceGump | yes |
+| 1049776 | message | 1 | DyeTub | yes |
+| 1049779 | message | 1 | DyeTub | yes |
+| 1049781 | message | 1 | DecorativeShield | yes |
+| 1050013 | message | 1 | Chyloth | yes |
+| 1050014 | message | 1 | Chyloth | yes |
+| 1050015 | message | 1 | Chyloth | yes |
+| 1050022 | message | 1 | Corpse | yes |
+| 1050023 | message | 1 | Corpse | yes |
+| 1050030 | message | 1 | TheSummoningQuest | yes |
+| 1050033 | message | 1 | Objectives | yes |
+| 1050034 | message | 1 | Objectives | yes |
+| 1050035 | message | 1 | Objectives | yes |
+| 1050046 | message | 1 | Chyloth | yes |
+| 1050047 | message | 1 | Chyloth | yes |
+| 1050048 | message | 1 | Chyloth | yes |
+| 1050049 | message | 1 | Chyloth | yes |
+| 1050050 | message | 1 | Chyloth | yes |
+| 1050052 | message | 1 | Chyloth | yes |
+| 1050053 | message | 1 | Chyloth | yes |
+| 1050054 | message | 1 | Chyloth | yes |
+| 1051001 | message | 1 | VirtueStatusGump | yes |
+| 1051002 | message | 1 | VirtueStatusGump | yes |
+| 1051003 | message | 1 | VirtueStatusGump | yes |
+| 1051004 | message | 1 | VirtueStatusGump | yes |
+| 1051005 | message | 1 | VirtueStatusGump | yes |
+| 1051006 | message | 1 | VirtueStatusGump | yes |
+| 1051007 | message | 1 | VirtueStatusGump | yes |
+| 1052004 | message | 1 | Sacrifice | yes |
+| 1052005 | message | 1 | Sacrifice | yes |
+| 1052007 | message | 1 | Sacrifice | yes |
+| 1052009 | message | 1 | Sacrifice | yes |
+| 1052010 | message | 1 | Sacrifice | yes |
+| 1052013 | message | 1 | Sacrifice | yes |
+| 1052014 | message | 1 | Sacrifice | yes |
+| 1052017 | message | 1 | Sacrifice | yes |
+| 1052041 | message | 1 | Sacrifice | yes |
+| 1052052 | message | 1 | VirtueInfoGump | yes |
+| 1052055 | message | 1 | VirtueInfoGump | yes |
+| 1052062 | message | 1 | VirtueStatusGump | yes |
+| 1052066 | message | 1 | VirtueGump | yes |
+| 1052068 | message | 1 | Sacrifice | yes |
+| 1053001 | message | 1 | Compassion | yes |
+| 1053005 | message | 1 | BaseEscortable | yes |
+| 1053021 | message | 1 | ArmsLore | yes |
+| 1053022 | message | 1 | BladedItemTarget | yes |
+| 1053024 | message | 1 | DragonBardingDeed | yes |
+| 1053025 | message | 1 | DragonBardingDeed | yes |
+| 1053026 | message | 1 | DragonBardingDeed | yes |
+| 1053027 | message | 1 | DragonBardingDeed | yes |
+| 1053031 | message | 1 | AOS | yes |
+| 1053032 | message | 1 | PlagueBeast | yes |
+| 1053054 | message | 1 | ReproductionGump | yes |
+| 1053091 | message | 1 | OrangePetals | yes |
+| 1054001 | message | 1 | BraceletOfBinding | yes |
+| 1054002 | message | 1 | BraceletOfBinding | yes |
+| 1054003 | message | 1 | BraceletOfBinding | yes |
+| 1054004 | message | 1 | BraceletOfBinding | yes |
+| 1054005 | message | 1 | BraceletOfBinding | yes |
+| 1054006 | message | 1 | BraceletOfBinding | yes |
+| 1054009 | message | 1 | BraceletOfBinding | yes |
+| 1054010 | message | 1 | BraceletOfBinding | yes |
+| 1054011 | message | 1 | BraceletOfBinding | yes |
+| 1054012 | message | 1 | BraceletOfBinding | yes |
+| 1054013 | message | 1 | BraceletOfBinding | yes |
+| 1054014 | message | 1 | BraceletOfBinding | yes |
+| 1054015 | message | 1 | BraceletOfBinding | yes |
+| 1054020 | message | 1 | BaseHarvestTool | yes |
+| 1054021 | message | 1 | BaseHarvestTool | yes |
+| 1054022 | message | 1 | BaseHarvestTool | yes |
+| 1054023 | message | 1 | BaseHarvestTool | yes |
+| 1054024 | message | 1 | BaseHarvestTool | yes |
+| 1054034 | message | 1 | Valor | yes |
+| 1054035 | message | 1 | Valor | yes |
+| 1054036 | message | 1 | Valor | yes |
+| 1054038 | message | 1 | Valor | yes |
+| 1054039 | message | 1 | Valor | yes |
+| 1054040 | message | 1 | Valor | yes |
+| 1054045 | message | 1 | Objectives | yes |
+| 1054046 | message | 1 | Objectives | yes |
+| 1054047 | message | 1 | Objectives | yes |
+| 1054054 | message | 1 | Objectives | yes |
+| 1054057 | message | 1 | Objectives | yes |
+| 1054058 | message | 1 | Objectives | yes |
+| 1054072 | message | 1 | AmbitiousSolenQueen | yes |
+| 1054074 | message | 1 | AmbitiousQueenQuest | yes |
+| 1054075 | message | 1 | AmbitiousQueenQuest | yes |
+| 1054080 | message | 1 | SolenMatriarch | yes |
+| 1054093 | message | 1 | Objectives | yes |
+| 1054100 | message | 1 | SolenMatriarch | yes |
+| 1054108 | message | 1 | BagOfSending | yes |
+| 1054109 | message | 1 | BagOfSending | yes |
+| 1054110 | message | 1 | BagOfSending | yes |
+| 1054114 | message | 1 | BallOfSummoning | yes |
+| 1054115 | message | 1 | BallOfSummoning | yes |
+| 1054116 | message | 1 | BallOfSummoning | yes |
+| 1054117 | message | 1 | BallOfSummoning | yes |
+| 1054118 | message | 1 | BallOfSummoning | yes |
+| 1054119 | message | 1 | BallOfSummoning | yes |
+| 1054120 | message | 1 | BallOfSummoning | yes |
+| 1054122 | message | 1 | BallOfSummoning | yes |
+| 1054124 | message | 1 | BallOfSummoning | yes |
+| 1054125 | message | 1 | BallOfSummoning | yes |
+| 1054126 | message | 1 | BallOfSummoning | yes |
+| 1054127 | message | 1 | BallOfSummoning | yes |
+| 1054128 | message | 1 | BallOfSummoning | yes |
+| 1054137 | message | 1 | PowderOfTranslocation | yes |
+| 1054138 | message | 1 | PowderOfTranslocation | yes |
+| 1054140 | message | 1 | PowderOfTranslocation | yes |
+| 1054150 | message | 1 | BagOfSending | yes |
+| 1054152 | message | 1 | BagOfSending | yes |
+| 1055035 | message | 1 | Beverage | yes |
+| 1055036 | message | 1 | BladedItemTarget | yes |
+| 1055037 | message | 1 | HarvestTarget | yes |
+| 1055039 | message | 1 | Spyglass | yes |
+| 1055040 | message | 1 | Spyglass | yes |
+| 1055041 | message | 1 | Blackheart | yes |
+| 1055043 | message | 1 | Objectives | yes |
+| 1055047 | message | 1 | HagApprenticeCorpse | yes |
+| 1055048 | message | 1 | HagApprenticeCorpse | yes |
+| 1055049 | message | 1 | Objectives | yes |
+| 1055052 | message | 1 | MagicFlute | yes |
+| 1055053 | message | 1 | MagicFlute | yes |
+| 1055061 | message | 1 | Objectives | yes |
+| 1055062 | message | 1 | Objectives | yes |
+| 1055086 | message | 1 | Fishing | yes |
+| 1055087 | message | 1 | Fishing | yes |
+| 1055107 | message | 1 | Impresario | yes |
+| 1055108 | message | 1 | Impresario | yes |
+| 1055124 | message | 1 | EnchantedPaints | yes |
+| 1055125 | message | 1 | EnchantedPaints | yes |
+| 1060001 | message | 1 | LeverPuzzleItems | yes |
+| 1060002 | message | 1 | LeverPuzzleItems | yes |
+| 1060003 | message | 1 | LeverPuzzleItems | yes |
+| 1060012 | message | 1 | HouseGumpAOS | yes |
+| 1060013 | message | 1 | HouseGumpAOS | yes |
+| 1060015 | message | 1 | ResurrectGump | yes |
+| 1060016 | message | 1 | ResurrectGump | yes |
+| 1060017 | message | 1 | ResurrectGump | yes |
+| 1060018 | message | 1 | ResurrectGump | yes |
+| 1060020 | message | 1 | ResurrectGump | yes |
+| 1060021 | message | 1 | ResurrectGump | yes |
+| 1060022 | message | 1 | ResurrectGump | yes |
+| 1060025 | message | 1 | Stealing | yes |
+| 1060034 | message | 1 | HousePlacementTool | yes |
+| 1060076 | message | 1 | ArmorIgnore | yes |
+| 1060077 | message | 1 | ArmorIgnore | yes |
+| 1060078 | message | 1 | ShadowStrike | yes |
+| 1060079 | message | 1 | ShadowStrike | yes |
+| 1060080 | message | 1 | InfectiousStrike | yes |
+| 1060081 | message | 1 | InfectiousStrike | yes |
+| 1060082 | message | 1 | Dismount | yes |
+| 1060083 | message | 1 | Dismount | yes |
+| 1060084 | message | 1 | DoubleStrike | yes |
+| 1060085 | message | 1 | DoubleStrike | yes |
+| 1060086 | message | 1 | MortalStrike | yes |
+| 1060087 | message | 1 | MortalStrike | yes |
+| 1060088 | message | 1 | Bandage | yes |
+| 1060089 | message | 1 | MovingShot | yes |
+| 1060092 | message | 1 | Disarm | yes |
+| 1060093 | message | 1 | Disarm | yes |
+| 1060116 | message | 1 | ScrollOfAbraxus | yes |
+| 1060120 | message | 1 | KronusScrollBox | yes |
+| 1060122 | message | 1 | SummonedPaladin | yes |
+| 1060123 | message | 1 | SummonedPaladin | yes |
+| 1060139 | message | 1 | SummonedPaladin | yes |
+| 1060140 | message | 1 | SummonedPaladin | yes |
+| 1060147 | message | 1 | SummonFamiliar | yes |
+| 1060148 | message | 1 | KronusScrollBox | yes |
+| 1060150 | message | 1 | KronusScroll | yes |
+| 1060151 | message | 1 | KronusScroll | yes |
+| 1060159 | message | 1 | BleedAttack | yes |
+| 1060160 | message | 1 | BleedAttack | yes |
+| 1060161 | message | 1 | WhirlwindAttack | yes |
+| 1060162 | message | 1 | WhirlwindAttack | yes |
+| 1060164 | message | 1 | ParalyzingBlow | yes |
+| 1060165 | message | 1 | ConcussionBlow | yes |
+| 1060166 | message | 1 | ConcussionBlow | yes |
+| 1060176 | message | 1 | CleanseByFire | yes |
+| 1060178 | message | 1 | CloseWounds | yes |
+| 1060182 | message | 1 | WeaponAbility | yes |
+| 1060183 | message | 1 | ShadowStrike | yes |
+| 1060185 | message | 1 | Horus | yes |
+| 1060188 | message | 1 | VaultOfSecretsBarrier | yes |
+| 1060191 | message | 1 | Ankhs | yes |
+| 1060192 | message | 1 | Ankhs | yes |
+| 1060194 | message | 1 | TithingGump | yes |
+| 1060195 | message | 1 | TithingGump | yes |
+| 1060197 | message | 1 | AnkhOfSacrifice | yes |
+| 1060198 | message | 1 | TithingGump | yes |
+| 1060208 | message | 1 | MortalStrike | yes |
+| 1060216 | message | 1 | MovingShot | yes |
+| 1060235 | message | 1 | HousePlacementTool | yes |
+| 1060236 | message | 1 | HousePlacementTool | yes |
 | 1060237 | message | 1 | HousePlacementTool |  |
 | 1060390 | message | 1 | HousePlacementTool |  |
 | 1060391 | message | 1 | HousePlacementTool |  |
