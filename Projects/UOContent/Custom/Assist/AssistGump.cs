@@ -37,7 +37,7 @@ public class AssistBarGump : DynamicGump
     {
         var s = AssistSystem.Get(_pm);
         var tabName = AssistActions.Tabs[_tab];
-        const int width = 330;
+        const int width = 280; // fits a column of the game frame
 
         // Rows for this tab, to size the window.
         var rows = tabName switch
@@ -47,7 +47,7 @@ public class AssistBarGump : DynamicGump
             "Keys"  => (AssistActions.All.Count + _toggleKeys.Length) / 2 + 4,
             _       => AssistActions.All.FindAll(a => a.Tab == tabName).Count
         };
-        var height = 96 + rows * 22;
+        var height = 88 + rows * 20;
 
         b.AddPage();
         b.AddBackground(0, 0, width, height, 9270);
@@ -58,11 +58,11 @@ public class AssistBarGump : DynamicGump
         // Tabs: two rows.
         for (var i = 0; i < AssistActions.Tabs.Length; i++)
         {
-            var x = 15 + i % 5 * 61;
+            var x = 12 + i % 5 * 52;
             var y = 34 + i / 5 * 20;
             var on = i == _tab;
             b.AddButton(x, y + 2, on ? 0x939 : 0x938, 0x939, 200 + i);
-            b.AddHtml(x + 14, y, 50, 18,
+            b.AddHtml(x + 13, y, 40, 18,
                 $"<BASEFONT COLOR={(on ? "#FFD700" : "#BBBBBB")}>{AssistActions.Tabs[i]}</BASEFONT>");
         }
 
@@ -74,11 +74,11 @@ public class AssistBarGump : DynamicGump
                     for (var i = 0; i < _toggles.Length; i++)
                     {
                         var on = (s.On & _toggles[i]) != 0;
-                        b.AddButton(15, row, on ? 0x2C88 : 0x2C92, 0x2C89, 1 + i);
-                        b.AddHtml(42, row + 1, 200, 20,
+                        b.AddButton(12, row, on ? 0x2C88 : 0x2C92, 0x2C89, 1 + i);
+                        b.AddHtml(38, row + 1, 150, 20,
                             $"<BASEFONT COLOR={(on ? "#66FF66" : "#BBBBBB")}>{AssistSystem.Label(_toggles[i], s)}</BASEFONT>");
-                        b.AddHtml(240, row + 1, 85, 20, $"<BASEFONT COLOR=#777777>[a {_toggleKeys[i]}</BASEFONT>");
-                        row += 22;
+                        b.AddHtml(188, row + 1, 85, 20, $"<BASEFONT COLOR=#777777>[a {_toggleKeys[i]}</BASEFONT>");
+                        row += 20;
                     }
 
                     break;
@@ -86,19 +86,19 @@ public class AssistBarGump : DynamicGump
             case "Train":
                 {
                     var on = (s.On & AssistToggle.Train) != 0;
-                    b.AddButton(15, row, on ? 0x2C88 : 0x2C92, 0x2C89, 1 + Array.IndexOf(_toggles, AssistToggle.Train));
-                    b.AddHtml(42, row + 1, 270, 20,
+                    b.AddButton(12, row, on ? 0x2C88 : 0x2C92, 0x2C89, 1 + Array.IndexOf(_toggles, AssistToggle.Train));
+                    b.AddHtml(38, row + 1, 235, 20,
                         $"<BASEFONT COLOR={(on ? "#66FF66" : "#BBBBBB")}>Training {SkillInfo.Table[(int)s.TrainSkill].Name} " +
                         $"({_pm.Skills[s.TrainSkill].Base:0.0})  <BASEFONT COLOR=#777777>[a train</BASEFONT></BASEFONT>");
-                    row += 26;
+                    row += 24;
                     for (var i = 0; i < AssistSystem.TrainableSkills.Length; i++)
                     {
                         var sk = AssistSystem.TrainableSkills[i];
-                        var x = 15 + i % 2 * 155;
-                        var y = row + i / 2 * 22;
+                        var x = 12 + i % 2 * 130;
+                        var y = row + i / 2 * 20;
                         var picked = sk == s.TrainSkill;
                         b.AddButton(x, y + 2, picked ? 0x939 : 0x938, 0x939, 300 + i);
-                        b.AddHtml(x + 16, y, 135, 20,
+                        b.AddHtml(x + 16, y, 112, 20,
                             $"<BASEFONT COLOR={(picked ? "#FFD700" : "#FFFFFF")}>{SkillInfo.Table[(int)sk].Name} {_pm.Skills[sk].Base:0}</BASEFONT>");
                     }
 
@@ -106,7 +106,7 @@ public class AssistBarGump : DynamicGump
                 }
             case "Keys":
                 {
-                    b.AddHtml(15, row, width - 30, 54,
+                    b.AddHtml(12, row, width - 24, 54,
                         "<BASEFONT COLOR=#AAAAAA>Hotkeys: ClassicUO Options > Macros > add a macro, press a key, action <B>Say</B>, " +
                         "text <B>[a attack</B> (or any key below).</BASEFONT>");
                     row += 56;
@@ -118,7 +118,7 @@ public class AssistBarGump : DynamicGump
 
                     for (var i = 0; i < keys.Count; i++)
                     {
-                        b.AddHtml(15 + i % 2 * 155, row + i / 2 * 20, 150, 20, $"<BASEFONT COLOR=#FFFFFF>[a {keys[i]}</BASEFONT>");
+                        b.AddHtml(12 + i % 2 * 130, row + i / 2 * 18, 128, 18, $"<BASEFONT COLOR=#FFFFFF>[a {keys[i]}</BASEFONT>");
                     }
 
                     break;
@@ -133,10 +133,10 @@ public class AssistBarGump : DynamicGump
                             continue;
                         }
 
-                        b.AddButton(15, row, 0xFA5, 0xFA7, 1000 + i);
-                        b.AddHtml(48, row + 1, 195, 20, $"<BASEFONT COLOR=#FFFFFF>{a.Label}</BASEFONT>");
-                        b.AddHtml(245, row + 1, 80, 20, $"<BASEFONT COLOR=#777777>[a {a.Key}</BASEFONT>");
-                        row += 22;
+                        b.AddButton(12, row, 0xFA5, 0xFA7, 1000 + i);
+                        b.AddHtml(45, row + 1, 145, 20, $"<BASEFONT COLOR=#FFFFFF>{a.Label}</BASEFONT>");
+                        b.AddHtml(190, row + 1, 85, 20, $"<BASEFONT COLOR=#777777>[a {a.Key}</BASEFONT>");
+                        row += 20;
                     }
 
                     break;

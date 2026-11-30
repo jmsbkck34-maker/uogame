@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using ModernUO.CodeGeneratedEvents;
 using Server.Gumps;
 using Server.Mobiles;
@@ -78,12 +79,18 @@ public class ShardCommandBar : DynamicGump
         new("Staff", "Admin menu", "Admin", AccessLevel.Administrator)
     };
 
+    // Sideways: a row of section tabs, and the chosen section's commands in a short grid below (fits the
+    // bottom panel of the game frame).
     private const int RowHeight = 20;
-    private const int ColumnWidth = 160;
+    private const int ColumnWidth = 130;
+    private const int Rows = 3;
+    private const int TabWidth = 84;
     private const int ShardButton = 1000;
     private const int CollapseButton = 1001;
+    private const int TabButton = 2000;
 
     private static readonly HashSet<PlayerMobile> _collapsed = new();
+    private static readonly Dictionary<PlayerMobile, string> _tab = new();
 
     private readonly PlayerMobile _pm;
 
@@ -127,90 +134,81 @@ public class ShardCommandBar : DynamicGump
         }
     }
 
-    protected override void BuildLayout(ref DynamicGumpBuilder builder)
+    private List<string> Sections()
     {
-        var collapsed = _collapsed.Contains(_pm);
-        var width = 20 + ColumnWidth * 2;
-
-        // Lay out sections: a header row, then the section's buttons in two columns.
-        var placed = new List<(int Index, int X, int Y)>();
-        var headers = new List<(string Text, int Y)>();
-        var y = 36;
-        var owner = ShardControlPanel.IsShardOwner(_pm);
-        if (!collapsed)
+        var list = new List<string>();
+        foreach (var c in _commands)
         {
-            if (owner)
+            if (_pm.AccessLevel >= c.Level && !list.Contains(c.Section))
             {
-                y += RowHeight;
-            }
-
-            string section = null;
-            var col = 0;
-            for (var i = 0; i < _commands.Length; i++)
-            {
-                var c = _commands[i];
-                if (_pm.AccessLevel < c.Level)
-                {
-                    continue;
-                }
-
-                if (c.Section != section)
-                {
-                    if (col == 1)
-                    {
-                        y += RowHeight;
-                    }
-
-                    section = c.Section;
-                    col = 0;
-                    headers.Add((section, y + 2));
-                    y += RowHeight;
-                }
-
-                placed.Add((i, 12 + col * ColumnWidth, y));
-                if (++col == 2)
-                {
-                    col = 0;
-                    y += RowHeight;
-                }
-            }
-
-            if (col == 1)
-            {
-                y += RowHeight;
+                list.Add(c.Section);
             }
         }
 
-        var height = collapsed ? 36 : y + 10;
+        return list;
+    }
+
+    protected override void BuildLayout(ref DynamicGumpBuilder builder)
+    {
+        var collapsed = _collapsed.Contains(_pm);
+        var sections = Sections();
+        if (!_tab.TryGetValue(_pm, out var tab) || !sections.Contains(tab))
+        {
+            tab = sections.Count > 0 ? sections[0] : null;
+        }
+
+        var shown = new List<int>();
+        for (var i = 0; i < _commands.Length; i++)
+        {
+            if (_commands[i].Section == tab && _pm.AccessLevel >= _commands[i].Level)
+            {
+                shown.Add(i);
+            }
+        }
+
+        var owner = ShardControlPanel.IsShardOwner(_pm);
+        var cols = Math.Max(1, (shown.Count + Rows - 1) / Rows);
+        var tabsWidth = 100 + sections.Count * TabWidth + (owner ? 110 : 0) + 36;
+        var width = Math.Max(tabsWidth, 20 + cols * ColumnWidth);
+        var height = collapsed ? 36 : 40 + Rows * RowHeight + 8;
 
         builder.AddPage();
         builder.AddBackground(0, 0, width, height, 9270);
         builder.AddAlphaRegion(8, 8, width - 16, height - 16);
-        builder.AddHtml(10, 11, width - 20, 18, "<BASEFONT COLOR=#FFD700><CENTER>Commands</CENTER></BASEFONT>");
+        builder.AddHtml(12, 11, 90, 18, "<BASEFONT COLOR=#FFD700><B>Commands</B></BASEFONT>");
         builder.AddButton(width - 30, 10, collapsed ? 0x15E2 : 0x15E0, collapsed ? 0x15E6 : 0x15E4, CollapseButton);
+
+        // Tabs, left to right.
+        for (var t = 0; t < sections.Count; t++)
+        {
+            var x = 100 + t * TabWidth;
+            var on = sections[t] == tab && !collapsed;
+            builder.AddButton(x, 10, on ? 0xFA7 : 0xFA5, 0xFA7, TabButton + t);
+            builder.AddHtml(x + 32, 11, TabWidth - 34, 18,
+                $"<BASEFONT COLOR={(on ? "#FFD700" : "#C8A24A")}>{sections[t]}</BASEFONT>");
+        }
+
+        if (owner)
+        {
+            var x = 100 + sections.Count * TabWidth + 6;
+            builder.AddButton(x, 12, 2117, 2118, ShardButton);
+            builder.AddHtml(x + 20, 10, 90, 18, "<BASEFONT COLOR=#FF9933>Shard panel</BASEFONT>");
+        }
 
         if (collapsed)
         {
             return;
         }
 
-        if (owner)
+        // The section's commands: three rows, as many columns as needed.
+        for (var k = 0; k < shown.Count; k++)
         {
-            builder.AddButton(14, 36, 2117, 2118, ShardButton);
-            builder.AddHtml(34, 34, 130, 18, "<BASEFONT COLOR=#FF9933>Shard panel</BASEFONT>");
-        }
-
-        foreach (var (text, hy) in headers)
-        {
-            builder.AddHtml(12, hy - 2, width - 24, 18, $"<BASEFONT COLOR=#C8A24A><B>{text}</B></BASEFONT>");
-        }
-
-        foreach (var (index, x, by) in placed)
-        {
-            var c = _commands[index];
+            var c = _commands[shown[k]];
+            var x = 12 + k / Rows * ColumnWidth;
+            var y = 40 + k % Rows * RowHeight;
             var color = c.Level == AccessLevel.Player ? "#FFFFFF" : "#88CCFF";
-            builder.AddButton(x + 2, by, 2117, 2118, index + 1);
-            builder.AddHtml(x + 22, by - 2, ColumnWidth - 24, 18, $"<BASEFONT COLOR={color}>{c.Label}</BASEFONT>");
+            builder.AddButton(x + 2, y, 2117, 2118, shown[k] + 1);
+            builder.AddHtml(x + 22, y - 2, ColumnWidth - 24, 18, $"<BASEFONT COLOR={color}>{c.Label}</BASEFONT>");
         }
     }
 
@@ -226,6 +224,16 @@ public class ShardCommandBar : DynamicGump
             if (!_collapsed.Remove(_pm))
             {
                 _collapsed.Add(_pm);
+            }
+        }
+        else if (info.ButtonID >= TabButton)
+        {
+            var sections = Sections();
+            var t = info.ButtonID - TabButton;
+            if (t < sections.Count)
+            {
+                _tab[_pm] = sections[t];
+                _collapsed.Remove(_pm);
             }
         }
         else if (info.ButtonID == ShardButton)
