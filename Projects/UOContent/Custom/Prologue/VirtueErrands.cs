@@ -647,12 +647,49 @@ public partial class VirtueTome : Item
         }
 
         var skill = pm.Skills[name];
-        var room = Math.Min(skill.CapFixedPoint - skill.BaseFixedPoint, pm.SkillsCap - pm.SkillsTotal);
-        var gain = Math.Min((int)Math.Round(_points * 10), room);
+        var want = Math.Min((int)Math.Round(_points * 10), skill.CapFixedPoint - skill.BaseFixedPoint);
+        if (skill.Lock != SkillLock.Up)
+        {
+            pm.SendMessage(0x22, $"{skill.Name} is set not to rise: click its arrow in your skills window to point it up first.");
+            return;
+        }
+
+        // Room in the skill's own pool (combat 700 / profession 300), plus what skills set to go down in that
+        // pool can give up, like a normal gain. (It used to count trades against the combat cap.)
+        var free = Trades.FreePoints(pm, skill);
+        var fromDown = 0;
+        foreach (var other in pm.Skills)
+        {
+            if (other != skill && other.Lock == SkillLock.Down && Trades.SamePool(other, skill))
+            {
+                fromDown += other.BaseFixedPoint;
+            }
+        }
+
+        var gain = Math.Min(want, free + fromDown);
         if (gain <= 0)
         {
-            pm.SendMessage(0x22, $"You can't learn any more {skill.Name} right now (skill or total cap).");
+            pm.SendMessage(0x22, want <= 0
+                ? $"{skill.Name} is already at its cap."
+                : $"Your skills are at their total cap: set a skill you don't need to go down (its arrow) to make room for {skill.Name}.");
             return;
+        }
+
+        // Take what the pool can't hold from the skills set to go down.
+        var needed = gain - free;
+        foreach (var other in pm.Skills)
+        {
+            if (needed <= 0)
+            {
+                break;
+            }
+
+            if (other != skill && other.Lock == SkillLock.Down && Trades.SamePool(other, skill) && other.BaseFixedPoint > 0)
+            {
+                var take = Math.Min(needed, other.BaseFixedPoint);
+                other.BaseFixedPoint -= take;
+                needed -= take;
+            }
         }
 
         skill.BaseFixedPoint += gain;
