@@ -2690,6 +2690,11 @@ namespace Server.Mobiles
         public override void Use(Item item)
         {
             Server.Custom.Assist.ScriptRecorder.OnUse(this, item);
+            if (Server.Custom.Misc.QuickEquip.TryEquip(this, item))
+            {
+                return; // shard: double-clicking gear in your pack puts it on
+            }
+
             base.Use(item);
         }
 

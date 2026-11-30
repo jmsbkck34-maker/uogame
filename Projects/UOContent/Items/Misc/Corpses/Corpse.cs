@@ -663,7 +663,7 @@ public partial class Corpse : Container, ICarvable
         {
             c.AssignInstancedLoot();
         }
-        else if (Core.AOS && owner is PlayerMobile pm)
+        else if (owner is PlayerMobile pm) // shard: in every era, so your corpse can re-dress you
         {
             c.RestoreEquip = pm.EquipSnapshot;
         }
@@ -1093,7 +1093,7 @@ public partial class Corpse : Container, ICarvable
 
     public override void OnDoubleClick(Mobile from)
     {
-        Open(from, Core.AOS);
+        Open(from, Core.AOS || from == Owner); // shard: double-click your own corpse to take everything back
     }
 
     public override bool CheckContentDisplay(Mobile from) => false;
