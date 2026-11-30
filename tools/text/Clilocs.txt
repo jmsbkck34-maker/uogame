@@ -3406,3 +3406,68 @@
 3006123	Open Paperdoll
 3006217	Rename Vendor
 3010005	Search
+# Round C (window text)
+1049783	Turn this decoration back into a deed?
+1070717	<CENTER>Can't Take This Skill From the Soulstone</CENTER>
+1063164	Show Alliance Members
+1001006	<U>Other</U>: Use this if you have a problem in the game that needs help and doesn't fit any other choice here, and isn't covered on the support page (<A HREF="https://help.ea.com/en/ultima-online/">https://help.ea.com/en/ultima-online/</A>).
+1060695	Make Private
+1062989	Declare War!
+1001005	<U>Another player is harassing me</U>: Someone is harassing you in words or deeds, or breaking the rules. For what counts as harassment, see <A HREF="https://help.ea.com/article/how-do-i-report-someone-for-harassment-in-uo">- How do I report someone for Harassment in UO? -</A>.
+1011269	Lift a ban
+1011271	Banned from the house
+1011272	Remove a friend
+1011273	Friends of the house
+1011274	Remove a co-owner
+1011275	Co-owners of the house
+1018318	Turn this banner back into a deed?
+1018329	Turn this skull back into a deed?
+1044001	<CENTER>ALCHEMY</CENTER>
+1044002	<CENTER>BLACKSMITHING</CENTER>
+1044003	<CENTER>COOKING</CENTER>
+1044004	<CENTER>CARPENTRY</CENTER>
+1044005	<CENTER>TAILORING</CENTER>
+1044006	<CENTER>BOWCRAFT AND FLETCHING</CENTER>
+1044007	<CENTER>TINKERING</CENTER>
+1044008	<CENTER>CARTOGRAPHY</CENTER>
+1044009	<CENTER>INSCRIPTION</CENTER>
+1044500	<CENTER>MASONRY</CENTER>
+1044622	<CENTER>GLASSBLOWING</CENTER>
+1049090	Horde minions slain:
+1050019	Bones collected:
+1050028	Victoria has taken the daemon bones, but you don't have enough yet.
+1055085	Rainbow pearls collected:
+1060669	SECURITY
+1060670	STORAGE
+1060671	DESIGN
+1060672	OWNERSHIP
+1060674	Ban
+1060676	Give Access
+1060677	Take Away Access
+1060698	Clear Banned List
+1060699	See Access List
+1060700	Reset Security
+1060761	Change House Sign
+1060764	Rename House
+1061797	Trade House
+1061798	Make Main House
+1062980	Surrender
+1062981	Accept Challenge
+1062982	Ignore Challenge
+1062983	Change Terms
+1062984	Remove Guild from Alliance
+1062985	Leave Alliance
+1062986	Withdraw Request
+1062987	Accept Request
+1062988	Turn Down Request
+1062990	Ask for Alliance
+1063433	Make Alliance Leader
+1070710	<CENTER>Can't Move This Skill Into the Soulstone</CENTER>
+1070711	This skill can't go into the soulstone right now. It may be locked or set to go up in your skill list. Click "Skills" on your paperdoll to check its up/locked/down setting and your total skills. Fix anything needed, then click "Continue". If you don't want to move it now, click "Cancel".
+1070715	This stone holds more of that skill than your limit for it allows. To take these points back you'll need a power scroll of the right kind and level to raise that limit. You can't take them back yet.
+1070716	This skill can't come out of the soulstone right now. It may be locked or set to go down in your skill list, or you may be at your total skill limit. Click "Skills" on your paperdoll to check its up/locked/down setting and your total skills. Fix anything needed, then click "Continue". If you don't want to move it now, click "Cancel".
+1070802	This skill can't go into the soulstone right now: you have more of it than the stone holds.
+1070999	<center>Soulstone Fragment</center>
+1078028	Welcome to New Haven! Looking for help with a profession? You've come to the right place! To learn a profession here, find these guildmasters:<br><br>Warrior: Alexander Dumas<br>Where: the Warriors' Guild Hall, the first building to the north-east.<br><br>Mage: Pyronarro<br>Where: the Mage School, a few buildings to the north.<br><br>Blacksmith: Tiny DuPont<br>Where: the smithy just north of the New Haven bank.<br><br>Necromancer: Malifnae<br>Where: the Necromancer School, a little way out of New Haven to the north-east.<br><br>Paladin: Brahman<br>Where: the paladin training rooms, upstairs in the building joined to the Warriors' Guild Hall.<br><br>Samurai: Haochi<br>Where: a building a little way north of the Mage School.<br><br>Ninja: Yago<br>Where: a building a little way west of the Mage School.<br><br>Safe travels, and enjoy your stay in New Haven!
+1078029	New Haven Profession Guide
+3000091	Cancel

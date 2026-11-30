@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**3404 of 9770 lines in our own words.**
+**3468 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -3424,74 +3424,74 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3006217 | message | 1 | PlayerVendorGumps | yes |
 | 3010005 | message | 1 | AddGump | yes |
 
-## Round C: 64 lines, 0 done (text in windows (gumps))
+## Round C: 64 lines, 64 done (text in windows (gumps))
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
-| 1049783 | window | 4 | DecorativeShield, FireFliesDeed, HangingSkeleton |  |
-| 1070717 | window | 4 | SoulStone |  |
-| 1063164 | window | 3 | OtherGuildInfo |  |
-| 1001006 | window, other | 2 | HelpGump |  |
-| 1060695 | window, message | 2 | HouseGumpAOS |  |
-| 1062989 | window, message | 2 | OtherGuildInfo, WarDeclarationGump |  |
-| 1001005 | window | 1 | HelpGump |  |
-| 1011269 | window | 1 | HouseGump |  |
-| 1011271 | window | 1 | HouseGump |  |
-| 1011272 | window | 1 | HouseGump |  |
-| 1011273 | window | 1 | HouseGump |  |
-| 1011274 | window | 1 | HouseGump |  |
-| 1011275 | window | 1 | HouseGump |  |
-| 1018318 | window | 1 | Banner |  |
-| 1018329 | window | 1 | FlamingHead |  |
-| 1044001 | window | 1 | DefAlchemy |  |
-| 1044002 | window | 1 | DefBlacksmithy |  |
-| 1044003 | window | 1 | DefCooking |  |
-| 1044004 | window | 1 | DefCarpentry |  |
-| 1044005 | window | 1 | DefTailoring |  |
-| 1044006 | window | 1 | DefBowFletching |  |
-| 1044007 | window | 1 | DefTinkering |  |
-| 1044008 | window | 1 | DefCartography |  |
-| 1044009 | window | 1 | DefInscription |  |
-| 1044500 | window | 1 | DefMasonry |  |
-| 1044622 | window | 1 | DefGlassblowing |  |
-| 1049090 | window | 1 | Objectives |  |
-| 1050019 | window | 1 | Objectives |  |
-| 1050028 | window | 1 | Objectives |  |
-| 1055085 | window | 1 | Objectives |  |
-| 1060669 | window | 1 | HouseGumpAOS |  |
-| 1060670 | window | 1 | HouseGumpAOS |  |
-| 1060671 | window | 1 | HouseGumpAOS |  |
-| 1060672 | window | 1 | HouseGumpAOS |  |
-| 1060674 | window | 1 | HouseGumpAOS |  |
-| 1060676 | window | 1 | HouseGumpAOS |  |
-| 1060677 | window | 1 | HouseGumpAOS |  |
-| 1060698 | window | 1 | HouseGumpAOS |  |
-| 1060699 | window | 1 | HouseGumpAOS |  |
-| 1060700 | window | 1 | HouseGumpAOS |  |
-| 1060761 | window | 1 | HouseGumpAOS |  |
-| 1060764 | window | 1 | HouseGumpAOS |  |
-| 1061797 | window | 1 | HouseGumpAOS |  |
-| 1061798 | window | 1 | HouseGumpAOS |  |
-| 1062980 | window | 1 | OtherGuildInfo |  |
-| 1062981 | window | 1 | OtherGuildInfo |  |
-| 1062982 | window | 1 | OtherGuildInfo |  |
-| 1062983 | window | 1 | OtherGuildInfo |  |
-| 1062984 | window | 1 | OtherGuildInfo |  |
-| 1062985 | window | 1 | OtherGuildInfo |  |
-| 1062986 | window | 1 | OtherGuildInfo |  |
-| 1062987 | window | 1 | OtherGuildInfo |  |
-| 1062988 | window | 1 | OtherGuildInfo |  |
-| 1062990 | window | 1 | OtherGuildInfo |  |
-| 1063433 | window | 1 | OtherGuildInfo |  |
-| 1070710 | window | 1 | SoulStone |  |
-| 1070711 | window | 1 | SoulStone |  |
-| 1070715 | window | 1 | SoulStone |  |
-| 1070716 | window | 1 | SoulStone |  |
-| 1070802 | window | 1 | SoulStone |  |
-| 1070999 | window | 1 | PromotionalToken |  |
-| 1078028 | window | 1 | SirHelper |  |
-| 1078029 | window | 1 | SirHelper |  |
-| 3000091 | window | 1 | OtherGuildInfo |  |
+| 1049783 | window | 4 | DecorativeShield, FireFliesDeed, HangingSkeleton | yes |
+| 1070717 | window | 4 | SoulStone | yes |
+| 1063164 | window | 3 | OtherGuildInfo | yes |
+| 1001006 | window, other | 2 | HelpGump | yes |
+| 1060695 | window, message | 2 | HouseGumpAOS | yes |
+| 1062989 | window, message | 2 | OtherGuildInfo, WarDeclarationGump | yes |
+| 1001005 | window | 1 | HelpGump | yes |
+| 1011269 | window | 1 | HouseGump | yes |
+| 1011271 | window | 1 | HouseGump | yes |
+| 1011272 | window | 1 | HouseGump | yes |
+| 1011273 | window | 1 | HouseGump | yes |
+| 1011274 | window | 1 | HouseGump | yes |
+| 1011275 | window | 1 | HouseGump | yes |
+| 1018318 | window | 1 | Banner | yes |
+| 1018329 | window | 1 | FlamingHead | yes |
+| 1044001 | window | 1 | DefAlchemy | yes |
+| 1044002 | window | 1 | DefBlacksmithy | yes |
+| 1044003 | window | 1 | DefCooking | yes |
+| 1044004 | window | 1 | DefCarpentry | yes |
+| 1044005 | window | 1 | DefTailoring | yes |
+| 1044006 | window | 1 | DefBowFletching | yes |
+| 1044007 | window | 1 | DefTinkering | yes |
+| 1044008 | window | 1 | DefCartography | yes |
+| 1044009 | window | 1 | DefInscription | yes |
+| 1044500 | window | 1 | DefMasonry | yes |
+| 1044622 | window | 1 | DefGlassblowing | yes |
+| 1049090 | window | 1 | Objectives | yes |
+| 1050019 | window | 1 | Objectives | yes |
+| 1050028 | window | 1 | Objectives | yes |
+| 1055085 | window | 1 | Objectives | yes |
+| 1060669 | window | 1 | HouseGumpAOS | yes |
+| 1060670 | window | 1 | HouseGumpAOS | yes |
+| 1060671 | window | 1 | HouseGumpAOS | yes |
+| 1060672 | window | 1 | HouseGumpAOS | yes |
+| 1060674 | window | 1 | HouseGumpAOS | yes |
+| 1060676 | window | 1 | HouseGumpAOS | yes |
+| 1060677 | window | 1 | HouseGumpAOS | yes |
+| 1060698 | window | 1 | HouseGumpAOS | yes |
+| 1060699 | window | 1 | HouseGumpAOS | yes |
+| 1060700 | window | 1 | HouseGumpAOS | yes |
+| 1060761 | window | 1 | HouseGumpAOS | yes |
+| 1060764 | window | 1 | HouseGumpAOS | yes |
+| 1061797 | window | 1 | HouseGumpAOS | yes |
+| 1061798 | window | 1 | HouseGumpAOS | yes |
+| 1062980 | window | 1 | OtherGuildInfo | yes |
+| 1062981 | window | 1 | OtherGuildInfo | yes |
+| 1062982 | window | 1 | OtherGuildInfo | yes |
+| 1062983 | window | 1 | OtherGuildInfo | yes |
+| 1062984 | window | 1 | OtherGuildInfo | yes |
+| 1062985 | window | 1 | OtherGuildInfo | yes |
+| 1062986 | window | 1 | OtherGuildInfo | yes |
+| 1062987 | window | 1 | OtherGuildInfo | yes |
+| 1062988 | window | 1 | OtherGuildInfo | yes |
+| 1062990 | window | 1 | OtherGuildInfo | yes |
+| 1063433 | window | 1 | OtherGuildInfo | yes |
+| 1070710 | window | 1 | SoulStone | yes |
+| 1070711 | window | 1 | SoulStone | yes |
+| 1070715 | window | 1 | SoulStone | yes |
+| 1070716 | window | 1 | SoulStone | yes |
+| 1070802 | window | 1 | SoulStone | yes |
+| 1070999 | window | 1 | PromotionalToken | yes |
+| 1078028 | window | 1 | SirHelper | yes |
+| 1078029 | window | 1 | SirHelper | yes |
+| 3000091 | window | 1 | OtherGuildInfo | yes |
 
 ## Round D: 6299 lines, 0 done (item and creature names, titles, everything else)
 
