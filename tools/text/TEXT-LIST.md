@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**985 of 9770 lines in our own words.**
+**1235 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 500 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 750 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -1001,256 +1001,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1062214 | message | 2 | BOBGump, ItemInsuranceMenuGump | yes |
 | 1062215 | message | 2 | BOBFilterGump, BOBGump | yes |
 | 1062217 | message | 2 | BOBFilterGump, BOBGump | yes |
-| 1062298 | message | 2 | SoulStone |  |
-| 1062299 | message | 2 | SoulStone |  |
-| 1062300 | message | 2 | SoulStone |  |
-| 1062335 | message | 2 | VendorRentalContract |  |
-| 1062343 | message | 2 | VendorRentalContract |  |
-| 1062344 | property, other | 2 | BulkOrderBook |  |
-| 1062352 | message | 2 | VendorRentalContract |  |
-| 1062374 | message | 2 | VendorRentalGumps |  |
-| 1062392 | message | 2 | BaseHouse |  |
-| 1062452 | property, other | 2 | RecallRune |  |
-| 1062453 | property, other | 2 | RecallRune |  |
-| 1062454 | property, other | 2 | RecallRune |  |
-| 1062471 | message | 2 | Corpse, DuelContext |  |
-| 1062472 | message | 2 | Corpse, DuelContext |  |
-| 1062485 | message | 2 | VendorRentalGumps |  |
-| 1062486 | message | 2 | VendorRentalContract, VendorRentalGumps |  |
-| 1062492 | message | 2 | Container |  |
-| 1062507 | message | 2 | RentedVendor, VendorRentalGumps |  |
-| 1062509 | message | 2 | PlayerVendorGumps, VendorRentalGumps |  |
-| 1062521 | message, other | 2 | BaseHouse, HouseRegion |  |
-| 1062679 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
-| 1062680 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
-| 1062681 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump |  |
-| 1062719 | message | 2 | ArcheryButteAddon |  |
-| 1062839 | message | 2 | Mistletoe, Wreath |  |
-| 1062927 | message | 2 | BloodRose, RoseOfTrinsic |  |
-| 1062943 | message | 2 | CreateGuildGump, GuildInvitationRequest |  |
-| 1062944 | message | 2 | CounterAttack, Evasion |  |
-| 1062953 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump |  |
-| 1062955 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump |  |
-| 1062956 | message, other | 2 | GuildMemberInfoGump, GuildRosterGump |  |
-| 1062974 | message | 2 | BaseGuildGump, GuildRosterGump |  |
-| 1063014 | message | 2 | BaseGuildGump, GuildInfoGump |  |
-| 1063025 | message | 2 | GuildInfoGump, OtherGuildInfo |  |
-| 1063131 | message | 2 | SurpriseAttack |  |
-| 1063132 | message | 2 | MirrorImage |  |
-| 1063133 | message | 2 | MirrorImage |  |
-| 1063148 | message | 2 | GuildMemberInfoGump |  |
-| 1063161 | message | 2 | Backstab, SurpriseAttack |  |
-| 1063218 | message | 2 | StoneFormSpell |  |
-| 1063219 | message | 2 | AnimalForm |  |
-| 1063225 | message, name | 2 | HonorContext, VirtueSystem |  |
-| 1063226 | message, name | 2 | HonorContext, VirtueSystem |  |
-| 1063228 | message, name | 2 | HonorContext, VirtueSystem |  |
-| 1063247 | message | 2 | EminosKatanaChest, HaochisTreasureChest |  |
-| 1063256 | message | 2 | HonorContext |  |
-| 1063259 | property, other | 2 | RecallRune |  |
-| 1063260 | property, other | 2 | RecallRune |  |
-| 1063487 | message | 2 | CharacterCreation |  |
-| 1070698 | message | 2 | CreateGuildGump, GuildInvitationRequest |  |
-| 1070709 | message | 2 | SoulStone |  |
-| 1070746 | message | 2 | GuildMemberInfoGump |  |
-| 1070747 | message | 2 | OtherGuildInfo |  |
-| 1070750 | message | 2 | OtherGuildInfo |  |
-| 1070772 | message | 2 | EggBomb, SmokeBomb |  |
-| 1070833 | message, other | 2 | FanningFire |  |
-| 1070846 | message, other | 2 | RuneCorruption |  |
-| 1070849 | message | 2 | DrainLifeAttack |  |
-| 1070902 | message | 2 | Bola |  |
-| 1070928 | property, other | 2 | BaseInstrument |  |
-| 1070931 | message | 2 | BasePigmentsOfTokuno |  |
-| 1070972 | message | 2 | ConfirmHeritageGump, PromotionalToken |  |
-| 1070980 | message | 2 | TreasuresOfTokuno |  |
-| 1071896 | message | 2 | PlagueBeastOrgans |  |
-| 1072060 | message | 2 | Spell |  |
-| 1072071 | message | 2 | Ilhenir, InterredGrizzle  |  |
-| 1072072 | message | 2 | Ilhenir, InterredGrizzle  |  |
-| 1072201 | message, other | 2 | BaseQuestGump, QuestRewardGump |  |
-| 1072221 | message | 2 | BaseSpear, JukaWarrior |  |
-| 1072400 | message, property | 2 | BaseTalisman |  |
-| 1072523 | message | 2 | MondainsLegacy, TreasuresOfTokuno |  |
-| 1072529 | message | 2 | BaseConflagrationPotion, BaseConfusionBlastPotion |  |
-| 1072846 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1074017 | message | 2 | BoonCollector |  |
-| 1074270 | message | 2 | ArcaneSummon, BaseTalisman |  |
-| 1074360 | message | 2 | Aquarium, MLQuestEntry |  |
-| 1074384 | message | 2 | MindRot, PsychicAttack |  |
-| 1074478 | message, name | 2 | BoneTable |  |
-| 1074514 | message | 2 | Aquarium |  |
-| 1074782 | message | 2 | CollectObjective, KillObjective |  |
-| 1074836 | message | 2 | BaseQuiver, FishBowl |  |
-| 1074882 | message, other | 2 | BaseTalisman |  |
-| 1074976 | message | 2 | BaseConfirmGump, RewardGump |  |
-| 1074977 | message | 2 | BaseConfirmGump, RewardGump |  |
-| 1075124 | message | 2 | AttuneWeapon, EtherealVoyage |  |
-| 1075209 | message | 2 | FountainOfLife |  |
-| 1075265 | property | 2 | BaseQuiver |  |
-| 1076164 | message | 2 | TinkerGuildmaster, WeaponEngravingTool |  |
-| 1076165 | message | 2 | WeaponEngravingTool |  |
-| 1076166 | message | 2 | WeaponEngravingTool |  |
-| 1076167 | message | 2 | TinkerGuildmaster, WeaponEngravingTool |  |
-| 1076178 | message | 2 | WeaponEngravingTool |  |
-| 1076179 | message | 2 | WeaponEngravingTool |  |
-| 1076194 | message | 2 | CharacterStatue, CharacterStatueMaker |  |
-| 1076198 | message | 2 | Cannon |  |
-| 1076203 | message | 2 | Cannon |  |
-| 1076207 | property | 2 | Cannon |  |
-| 1076275 | message, name | 2 | TableWithPurpleCloth |  |
-| 1076276 | message, name | 2 | TableWithBlueCloth |  |
-| 1076277 | message, name | 2 | TableWithRedCloth |  |
-| 1076278 | message, name | 2 | TableWithOrangeCloth |  |
-| 1077951 | message | 2 | ScrollofAlacrity, ScrollofTranscendence |  |
-| 1078115 | message, window | 2 | SoulStone |  |
-| 1078361 | message | 2 | BarkeeperGump |  |
-| 1078366 | message | 2 | BarkeeperGump, BarkeeperTitleGump |  |
-| 1079978 | property | 2 | BaseQuiver, BaseWeapon |  |
-| 1080041 | message | 2 | SandMiningBook, StoneMiningBook |  |
-| 1080457 | property | 2 | AnkhOfSacrifice, MiningCart |  |
-| 1094725 | message | 2 | MiningCart |  |
-| 1094935 | message | 2 | ScrollofAlacrity, ScrollofTranscendence |  |
-| 1112567 | message, other | 2 | FlySpell |  |
-| 1114066 | message | 2 | Bola, Dismount |  |
-| 1114333 | message | 2 | Mardoth, Uzeraan |  |
-| 1114416 | message | 2 | TreasureMap |  |
-| 1114443 | message | 2 | PowerGenerator |  |
-| 1114444 | message | 2 | PowerGenerator |  |
-| 1114450 | message | 2 | TalismanSummons, VorpalBunny |  |
-| 1115900 | message | 2 | EndlessDecanter |  |
-| 1150065 | message | 2 | FireFliesDeed |  |
-| 1150294 | property, message | 2 | StValentinesBears |  |
-| 1151836 | message | 2 | BasePigmentsOfTokuno, DyeTub |  |
-| 1152273 | property, other | 2 | CupidsArrow |  |
-| 3000087 | message | 2 | CollectObjective, KillObjective |  |
-| 3000222 | message | 2 | PartyCommands |  |
-| 3000363 | message | 2 | HousePlacementTool |  |
-| 3006108 | property | 2 | ContextMenu |  |
-| 3006112 | property | 2 | ContextMenu |  |
-| 3006114 | property | 2 | ContextMenu |  |
-| 500024 | message | 1 | BaseDoor |  |
-| 500039 | message | 1 | QuestLogDetailedGump |  |
-| 500108 | message | 1 | StaminaSystem |  |
-| 500109 | message | 1 | StaminaSystem |  |
-| 500112 | message | 1 | PlayerMobile |  |
-| 500113 | message | 1 | PlayerMobile |  |
-| 500135 | message | 1 | Meditation |  |
-| 500182 | message | 1 | PageQueue |  |
-| 500186 | message | 1 | BaseVendor |  |
-| 500187 | message | 1 | BaseVendor |  |
-| 500190 | message | 1 | BaseVendor |  |
-| 500192 | message | 1 | BaseVendor |  |
-| 500200 | message | 1 | BaseHire |  |
-| 500208 | message | 1 | BlankMap |  |
-| 500210 | message | 1 | Snooping |  |
-| 500215 | message | 1 | BaseWeapon |  |
-| 500231 | message | 1 | BaseCurePotion |  |
-| 500232 | message | 1 | BaseCurePotion |  |
-| 500235 | message | 1 | BaseHealPotion |  |
-| 500236 | message | 1 | BaseExplosionPotion |  |
-| 500263 | message | 1 | BaseWeapon |  |
-| 500278 | message | 1 | Spell |  |
-| 500318 | message | 1 | OilFlask |  |
-| 500321 | message | 1 | Anatomy |  |
-| 500323 | message | 1 | Anatomy |  |
-| 500328 | message | 1 | AnimalLore |  |
-| 500334 | message | 1 | AnimalLore |  |
-| 500343 | message | 1 | ItemIdentification |  |
-| 500349 | message | 1 | ArmsLore |  |
-| 500352 | message | 1 | ArmsLore |  |
-| 500366 | message | 1 | YarnsAndThreads |  |
-| 500367 | message | 1 | YarnsAndThreads |  |
-| 500368 | message | 1 | YarnsAndThreads |  |
-| 500369 | message | 1 | BallotBox |  |
-| 500371 | message | 1 | BallotBox |  |
-| 500377 | message | 1 | BallotBox |  |
-| 500381 | message | 1 | Banker |  |
-| 500386 | message | 1 | Banker |  |
-| 500397 | message | 1 | Begging |  |
-| 500398 | message | 1 | Begging |  |
-| 500401 | message | 1 | Begging |  |
-| 500402 | message | 1 | Begging |  |
-| 500405 | message | 1 | Begging |  |
-| 500406 | message | 1 | Begging |  |
-| 500424 | message | 1 | PrismaticAmber |  |
-| 500449 | message | 1 | Sheep |  |
-| 500450 | message | 1 | Lumberjacking |  |
-| 500452 | message | 1 | Sheep |  |
-| 500462 | message | 1 | HarvestTarget |  |
-| 500467 | message | 1 | BaseCreature |  |
-| 500479 | message | 1 | BaseCreature |  |
-| 500483 | message | 1 | BaseCreature |  |
-| 500490 | message | 1 | BladedItemTarget |  |
-| 500491 | message | 1 | BladedItemTarget |  |
-| 500492 | message | 1 | BladedItemTarget |  |
-| 500494 | message | 1 | BladedItemTarget |  |
-| 500592 | message | 1 | ArcheryButteAddon |  |
-| 500599 | message | 1 | ArcheryButteAddon |  |
-| 500604 | message | 1 | ArcheryButteAddon |  |
-| 500605 | message | 1 | RealEstateBroker |  |
-| 500606 | message | 1 | RealEstateBroker |  |
-| 500608 | message | 1 | RealEstateBroker |  |
-| 500609 | message | 1 | RealEstateBroker |  |
-| 500613 | message | 1 | Peacemaking |  |
-| 500615 | message | 1 | Peacemaking |  |
-| 500617 | message | 1 | BaseInstrument |  |
-| 500619 | message | 1 | BaseInstrument |  |
-| 500620 | message | 1 | Campfire |  |
-| 500621 | message | 1 | Campfire |  |
-| 500636 | message | 1 | LockableContainer |  |
-| 500637 | message | 1 | LockableContainer |  |
-| 500641 | message | 1 | Spell |  |
-| 500647 | message | 1 | PlayerMobile |  |
-| 500660 | message | 1 | BaseGuard |  |
-| 500669 | message | 1 | BaseGuard |  |
-| 500670 | message | 1 | BaseGuard |  |
-| 500674 | message | 1 | CommunicationCrystals |  |
-| 500675 | message | 1 | CommunicationCrystals |  |
-| 500676 | message | 1 | CommunicationCrystals |  |
-| 500677 | message | 1 | CommunicationCrystals |  |
-| 500678 | message | 1 | CommunicationCrystals |  |
-| 500679 | message | 1 | CommunicationCrystals |  |
-| 500680 | message | 1 | CommunicationCrystals |  |
-| 500685 | message | 1 | OilFlask |  |
-| 500722 | message | 1 | TreasuresOfTokuno |  |
-| 500737 | message | 1 | LeaveFactionGump |  |
-| 500751 | message | 1 | DartBoard |  |
-| 500760 | message | 1 | DeceitBrazier |  |
-| 500761 | message | 1 | DeceitBrazier |  |
-| 500801 | message | 1 | RejuvinationAnkhs |  |
-| 500802 | message | 1 | RejuvinationAnkhs |  |
-| 500803 | message | 1 | RejuvinationAnkhs |  |
-| 500807 | message | 1 | RejuvinationAnkhs |  |
-| 500817 | message | 1 | DetectHidden |  |
-| 500819 | message | 1 | DetectHidden |  |
-| 500837 | message | 1 | Beverage |  |
-| 500840 | message | 1 | Aquarium |  |
-| 500841 | message | 1 | Beverage |  |
-| 500842 | message | 1 | Beverage |  |
-| 500848 | message | 1 | Beverage |  |
-| 500852 | message | 1 | SpikeTrap |  |
-| 500853 | message | 1 | SawTrap |  |
-| 500855 | message | 1 | GasTrap |  |
-| 500856 | message | 1 | Dyes |  |
-| 500857 | message | 1 | Dyes |  |
-| 500867 | message | 1 | Food |  |
-| 500868 | message | 1 | Food |  |
-| 500869 | message | 1 | Food |  |
-| 500870 | message | 1 | Food |  |
-| 500871 | message | 1 | Food |  |
-| 500872 | message | 1 | Food |  |
-| 500901 | message | 1 | EscortObjective |  |
-| 500902 | message | 1 | EscortObjective |  |
-| 500906 | message | 1 | EvalInt |  |
-| 500910 | message | 1 | EvalInt |  |
-| 500952 | message | 1 | Bandage |  |
-| 500956 | message | 1 | Bandage |  |
-| 500961 | message | 1 | Bandage |  |
-| 500962 | message | 1 | Bandage |  |
-| 500963 | message | 1 | Bandage |  |
-| 500966 | message | 1 | Bandage |  |
-| 500967 | message | 1 | Bandage |  |
+| 1062298 | message | 2 | SoulStone | yes |
+| 1062299 | message | 2 | SoulStone | yes |
+| 1062300 | message | 2 | SoulStone | yes |
+| 1062335 | message | 2 | VendorRentalContract | yes |
+| 1062343 | message | 2 | VendorRentalContract | yes |
+| 1062344 | property, other | 2 | BulkOrderBook | yes |
+| 1062352 | message | 2 | VendorRentalContract | yes |
+| 1062374 | message | 2 | VendorRentalGumps | yes |
+| 1062392 | message | 2 | BaseHouse | yes |
+| 1062452 | property, other | 2 | RecallRune | yes |
+| 1062453 | property, other | 2 | RecallRune | yes |
+| 1062454 | property, other | 2 | RecallRune | yes |
+| 1062471 | message | 2 | Corpse, DuelContext | yes |
+| 1062472 | message | 2 | Corpse, DuelContext | yes |
+| 1062485 | message | 2 | VendorRentalGumps | yes |
+| 1062486 | message | 2 | VendorRentalContract, VendorRentalGumps | yes |
+| 1062492 | message | 2 | Container | yes |
+| 1062507 | message | 2 | RentedVendor, VendorRentalGumps | yes |
+| 1062509 | message | 2 | PlayerVendorGumps, VendorRentalGumps | yes |
+| 1062521 | message, other | 2 | BaseHouse, HouseRegion | yes |
+| 1062679 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump | yes |
+| 1062680 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump | yes |
+| 1062681 | message | 2 | ConfirmDemolishHouseGump, ConfirmResizeHouseGump | yes |
+| 1062719 | message | 2 | ArcheryButteAddon | yes |
+| 1062839 | message | 2 | Mistletoe, Wreath | yes |
+| 1062927 | message | 2 | BloodRose, RoseOfTrinsic | yes |
+| 1062943 | message | 2 | CreateGuildGump, GuildInvitationRequest | yes |
+| 1062944 | message | 2 | CounterAttack, Evasion | yes |
+| 1062953 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump | yes |
+| 1062955 | message, name | 2 | GuildMemberInfoGump, GuildRosterGump | yes |
+| 1062956 | message, other | 2 | GuildMemberInfoGump, GuildRosterGump | yes |
+| 1062974 | message | 2 | BaseGuildGump, GuildRosterGump | yes |
+| 1063014 | message | 2 | BaseGuildGump, GuildInfoGump | yes |
+| 1063025 | message | 2 | GuildInfoGump, OtherGuildInfo | yes |
+| 1063131 | message | 2 | SurpriseAttack | yes |
+| 1063132 | message | 2 | MirrorImage | yes |
+| 1063133 | message | 2 | MirrorImage | yes |
+| 1063148 | message | 2 | GuildMemberInfoGump | yes |
+| 1063161 | message | 2 | Backstab, SurpriseAttack | yes |
+| 1063218 | message | 2 | StoneFormSpell | yes |
+| 1063219 | message | 2 | AnimalForm | yes |
+| 1063225 | message, name | 2 | HonorContext, VirtueSystem | yes |
+| 1063226 | message, name | 2 | HonorContext, VirtueSystem | yes |
+| 1063228 | message, name | 2 | HonorContext, VirtueSystem | yes |
+| 1063247 | message | 2 | EminosKatanaChest, HaochisTreasureChest | yes |
+| 1063256 | message | 2 | HonorContext | yes |
+| 1063259 | property, other | 2 | RecallRune | yes |
+| 1063260 | property, other | 2 | RecallRune | yes |
+| 1063487 | message | 2 | CharacterCreation | yes |
+| 1070698 | message | 2 | CreateGuildGump, GuildInvitationRequest | yes |
+| 1070709 | message | 2 | SoulStone | yes |
+| 1070746 | message | 2 | GuildMemberInfoGump | yes |
+| 1070747 | message | 2 | OtherGuildInfo | yes |
+| 1070750 | message | 2 | OtherGuildInfo | yes |
+| 1070772 | message | 2 | EggBomb, SmokeBomb | yes |
+| 1070833 | message, other | 2 | FanningFire | yes |
+| 1070846 | message, other | 2 | RuneCorruption | yes |
+| 1070849 | message | 2 | DrainLifeAttack | yes |
+| 1070902 | message | 2 | Bola | yes |
+| 1070928 | property, other | 2 | BaseInstrument | yes |
+| 1070931 | message | 2 | BasePigmentsOfTokuno | yes |
+| 1070972 | message | 2 | ConfirmHeritageGump, PromotionalToken | yes |
+| 1070980 | message | 2 | TreasuresOfTokuno | yes |
+| 1071896 | message | 2 | PlagueBeastOrgans | yes |
+| 1072060 | message | 2 | Spell | yes |
+| 1072071 | message | 2 | Ilhenir, InterredGrizzle  | yes |
+| 1072072 | message | 2 | Ilhenir, InterredGrizzle  | yes |
+| 1072201 | message, other | 2 | BaseQuestGump, QuestRewardGump | yes |
+| 1072221 | message | 2 | BaseSpear, JukaWarrior | yes |
+| 1072400 | message, property | 2 | BaseTalisman | yes |
+| 1072523 | message | 2 | MondainsLegacy, TreasuresOfTokuno | yes |
+| 1072529 | message | 2 | BaseConflagrationPotion, BaseConfusionBlastPotion | yes |
+| 1072846 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1074017 | message | 2 | BoonCollector | yes |
+| 1074270 | message | 2 | ArcaneSummon, BaseTalisman | yes |
+| 1074360 | message | 2 | Aquarium, MLQuestEntry | yes |
+| 1074384 | message | 2 | MindRot, PsychicAttack | yes |
+| 1074478 | message, name | 2 | BoneTable | yes |
+| 1074514 | message | 2 | Aquarium | yes |
+| 1074782 | message | 2 | CollectObjective, KillObjective | yes |
+| 1074836 | message | 2 | BaseQuiver, FishBowl | yes |
+| 1074882 | message, other | 2 | BaseTalisman | yes |
+| 1074976 | message | 2 | BaseConfirmGump, RewardGump | yes |
+| 1074977 | message | 2 | BaseConfirmGump, RewardGump | yes |
+| 1075124 | message | 2 | AttuneWeapon, EtherealVoyage | yes |
+| 1075209 | message | 2 | FountainOfLife | yes |
+| 1075265 | property | 2 | BaseQuiver | yes |
+| 1076164 | message | 2 | TinkerGuildmaster, WeaponEngravingTool | yes |
+| 1076165 | message | 2 | WeaponEngravingTool | yes |
+| 1076166 | message | 2 | WeaponEngravingTool | yes |
+| 1076167 | message | 2 | TinkerGuildmaster, WeaponEngravingTool | yes |
+| 1076178 | message | 2 | WeaponEngravingTool | yes |
+| 1076179 | message | 2 | WeaponEngravingTool | yes |
+| 1076194 | message | 2 | CharacterStatue, CharacterStatueMaker | yes |
+| 1076198 | message | 2 | Cannon | yes |
+| 1076203 | message | 2 | Cannon | yes |
+| 1076207 | property | 2 | Cannon | yes |
+| 1076275 | message, name | 2 | TableWithPurpleCloth | yes |
+| 1076276 | message, name | 2 | TableWithBlueCloth | yes |
+| 1076277 | message, name | 2 | TableWithRedCloth | yes |
+| 1076278 | message, name | 2 | TableWithOrangeCloth | yes |
+| 1077951 | message | 2 | ScrollofAlacrity, ScrollofTranscendence | yes |
+| 1078115 | message, window | 2 | SoulStone | yes |
+| 1078361 | message | 2 | BarkeeperGump | yes |
+| 1078366 | message | 2 | BarkeeperGump, BarkeeperTitleGump | yes |
+| 1079978 | property | 2 | BaseQuiver, BaseWeapon | yes |
+| 1080041 | message | 2 | SandMiningBook, StoneMiningBook | yes |
+| 1080457 | property | 2 | AnkhOfSacrifice, MiningCart | yes |
+| 1094725 | message | 2 | MiningCart | yes |
+| 1094935 | message | 2 | ScrollofAlacrity, ScrollofTranscendence | yes |
+| 1112567 | message, other | 2 | FlySpell | yes |
+| 1114066 | message | 2 | Bola, Dismount | yes |
+| 1114333 | message | 2 | Mardoth, Uzeraan | yes |
+| 1114416 | message | 2 | TreasureMap | yes |
+| 1114443 | message | 2 | PowerGenerator | yes |
+| 1114444 | message | 2 | PowerGenerator | yes |
+| 1114450 | message | 2 | TalismanSummons, VorpalBunny | yes |
+| 1115900 | message | 2 | EndlessDecanter | yes |
+| 1150065 | message | 2 | FireFliesDeed | yes |
+| 1150294 | property, message | 2 | StValentinesBears | yes |
+| 1151836 | message | 2 | BasePigmentsOfTokuno, DyeTub | yes |
+| 1152273 | property, other | 2 | CupidsArrow | yes |
+| 3000087 | message | 2 | CollectObjective, KillObjective | yes |
+| 3000222 | message | 2 | PartyCommands | yes |
+| 3000363 | message | 2 | HousePlacementTool | yes |
+| 3006108 | property | 2 | ContextMenu | yes |
+| 3006112 | property | 2 | ContextMenu | yes |
+| 3006114 | property | 2 | ContextMenu | yes |
+| 500024 | message | 1 | BaseDoor | yes |
+| 500039 | message | 1 | QuestLogDetailedGump | yes |
+| 500108 | message | 1 | StaminaSystem | yes |
+| 500109 | message | 1 | StaminaSystem | yes |
+| 500112 | message | 1 | PlayerMobile | yes |
+| 500113 | message | 1 | PlayerMobile | yes |
+| 500135 | message | 1 | Meditation | yes |
+| 500182 | message | 1 | PageQueue | yes |
+| 500186 | message | 1 | BaseVendor | yes |
+| 500187 | message | 1 | BaseVendor | yes |
+| 500190 | message | 1 | BaseVendor | yes |
+| 500192 | message | 1 | BaseVendor | yes |
+| 500200 | message | 1 | BaseHire | yes |
+| 500208 | message | 1 | BlankMap | yes |
+| 500210 | message | 1 | Snooping | yes |
+| 500215 | message | 1 | BaseWeapon | yes |
+| 500231 | message | 1 | BaseCurePotion | yes |
+| 500232 | message | 1 | BaseCurePotion | yes |
+| 500235 | message | 1 | BaseHealPotion | yes |
+| 500236 | message | 1 | BaseExplosionPotion | yes |
+| 500263 | message | 1 | BaseWeapon | yes |
+| 500278 | message | 1 | Spell | yes |
+| 500318 | message | 1 | OilFlask | yes |
+| 500321 | message | 1 | Anatomy | yes |
+| 500323 | message | 1 | Anatomy | yes |
+| 500328 | message | 1 | AnimalLore | yes |
+| 500334 | message | 1 | AnimalLore | yes |
+| 500343 | message | 1 | ItemIdentification | yes |
+| 500349 | message | 1 | ArmsLore | yes |
+| 500352 | message | 1 | ArmsLore | yes |
+| 500366 | message | 1 | YarnsAndThreads | yes |
+| 500367 | message | 1 | YarnsAndThreads | yes |
+| 500368 | message | 1 | YarnsAndThreads | yes |
+| 500369 | message | 1 | BallotBox | yes |
+| 500371 | message | 1 | BallotBox | yes |
+| 500377 | message | 1 | BallotBox | yes |
+| 500381 | message | 1 | Banker | yes |
+| 500386 | message | 1 | Banker | yes |
+| 500397 | message | 1 | Begging | yes |
+| 500398 | message | 1 | Begging | yes |
+| 500401 | message | 1 | Begging | yes |
+| 500402 | message | 1 | Begging | yes |
+| 500405 | message | 1 | Begging | yes |
+| 500406 | message | 1 | Begging | yes |
+| 500424 | message | 1 | PrismaticAmber | yes |
+| 500449 | message | 1 | Sheep | yes |
+| 500450 | message | 1 | Lumberjacking | yes |
+| 500452 | message | 1 | Sheep | yes |
+| 500462 | message | 1 | HarvestTarget | yes |
+| 500467 | message | 1 | BaseCreature | yes |
+| 500479 | message | 1 | BaseCreature | yes |
+| 500483 | message | 1 | BaseCreature | yes |
+| 500490 | message | 1 | BladedItemTarget | yes |
+| 500491 | message | 1 | BladedItemTarget | yes |
+| 500492 | message | 1 | BladedItemTarget | yes |
+| 500494 | message | 1 | BladedItemTarget | yes |
+| 500592 | message | 1 | ArcheryButteAddon | yes |
+| 500599 | message | 1 | ArcheryButteAddon | yes |
+| 500604 | message | 1 | ArcheryButteAddon | yes |
+| 500605 | message | 1 | RealEstateBroker | yes |
+| 500606 | message | 1 | RealEstateBroker | yes |
+| 500608 | message | 1 | RealEstateBroker | yes |
+| 500609 | message | 1 | RealEstateBroker | yes |
+| 500613 | message | 1 | Peacemaking | yes |
+| 500615 | message | 1 | Peacemaking | yes |
+| 500617 | message | 1 | BaseInstrument | yes |
+| 500619 | message | 1 | BaseInstrument | yes |
+| 500620 | message | 1 | Campfire | yes |
+| 500621 | message | 1 | Campfire | yes |
+| 500636 | message | 1 | LockableContainer | yes |
+| 500637 | message | 1 | LockableContainer | yes |
+| 500641 | message | 1 | Spell | yes |
+| 500647 | message | 1 | PlayerMobile | yes |
+| 500660 | message | 1 | BaseGuard | yes |
+| 500669 | message | 1 | BaseGuard | yes |
+| 500670 | message | 1 | BaseGuard | yes |
+| 500674 | message | 1 | CommunicationCrystals | yes |
+| 500675 | message | 1 | CommunicationCrystals | yes |
+| 500676 | message | 1 | CommunicationCrystals | yes |
+| 500677 | message | 1 | CommunicationCrystals | yes |
+| 500678 | message | 1 | CommunicationCrystals | yes |
+| 500679 | message | 1 | CommunicationCrystals | yes |
+| 500680 | message | 1 | CommunicationCrystals | yes |
+| 500685 | message | 1 | OilFlask | yes |
+| 500722 | message | 1 | TreasuresOfTokuno | yes |
+| 500737 | message | 1 | LeaveFactionGump | yes |
+| 500751 | message | 1 | DartBoard | yes |
+| 500760 | message | 1 | DeceitBrazier | yes |
+| 500761 | message | 1 | DeceitBrazier | yes |
+| 500801 | message | 1 | RejuvinationAnkhs | yes |
+| 500802 | message | 1 | RejuvinationAnkhs | yes |
+| 500803 | message | 1 | RejuvinationAnkhs | yes |
+| 500807 | message | 1 | RejuvinationAnkhs | yes |
+| 500817 | message | 1 | DetectHidden | yes |
+| 500819 | message | 1 | DetectHidden | yes |
+| 500837 | message | 1 | Beverage | yes |
+| 500840 | message | 1 | Aquarium | yes |
+| 500841 | message | 1 | Beverage | yes |
+| 500842 | message | 1 | Beverage | yes |
+| 500848 | message | 1 | Beverage | yes |
+| 500852 | message | 1 | SpikeTrap | yes |
+| 500853 | message | 1 | SawTrap | yes |
+| 500855 | message | 1 | GasTrap | yes |
+| 500856 | message | 1 | Dyes | yes |
+| 500857 | message | 1 | Dyes | yes |
+| 500867 | message | 1 | Food | yes |
+| 500868 | message | 1 | Food | yes |
+| 500869 | message | 1 | Food | yes |
+| 500870 | message | 1 | Food | yes |
+| 500871 | message | 1 | Food | yes |
+| 500872 | message | 1 | Food | yes |
+| 500901 | message | 1 | EscortObjective | yes |
+| 500902 | message | 1 | EscortObjective | yes |
+| 500906 | message | 1 | EvalInt | yes |
+| 500910 | message | 1 | EvalInt | yes |
+| 500952 | message | 1 | Bandage | yes |
+| 500956 | message | 1 | Bandage | yes |
+| 500961 | message | 1 | Bandage | yes |
+| 500962 | message | 1 | Bandage | yes |
+| 500963 | message | 1 | Bandage | yes |
+| 500966 | message | 1 | Bandage | yes |
+| 500967 | message | 1 | Bandage | yes |
 | 500972 | message | 1 | Fishing |  |
 | 500974 | message | 1 | Fishing |  |
 | 500979 | message | 1 | SpecialFishingNet |  |

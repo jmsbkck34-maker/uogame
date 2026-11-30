@@ -987,3 +987,253 @@
 1062214	Item
 1062215	Quality
 1062217	Amount
+1062298	Now:
+1062299	Limit now:
+1062300	New value:
+1062335	Rental contracts can only go in public houses.
+1062343	That's being used right now.
+1062344	Deeds in book: ~1_val~
+1062352	You don't have enough storage free to place this contract.
+1062374	~1_NAME~ turned down your vendor rental offer.
+1062392	Double-click the contract in your pack to lock it down.
+1062452	~1_val~ (Felucca)(House)
+1062453	~1_val~ (Trammel)(House)
+1062454	~1_val~ (Malas)(House)
+1062471	You quickly gather up all your belongings.
+1062472	You gather up some of your belongings. The rest stay on the corpse.
+1062485	That entry didn't work. Rent set to 0.
+1062486	A vendor can't stand there. Try again.
+1062492	You can't put a rental contract in a locked-down container.
+1062507	You don't have that much in the bank.
+1062509	Shop name:
+1062521	You can't ban anyone from a private house. Take away their access instead.
+1062679	Not while you still have contract vendors, or their unclaimed goods, in your house.
+1062680	Not while you still have contract vendors in your house.
+1062681	Not while contract vendors' unclaimed goods are still in your house.
+1062719	Score: ~1_score~ after the first shot
+1062839	Turn this decoration back into a deed?
+1062927	You ate one of these not long ago. Another won't do you any good yet.
+1062943	<i>Ignore Guild Invitations</i>
+1062944	You need a weapon or a shield equipped to use this ability!
+1062953	<i>Guild Title</i>
+1062955	<i>Name</i>
+1062956	<i>Rank</i>
+1062974	Guild Members
+1063014	My Guild
+1063025	<i>Alliance</i>
+1063131	Your defences are back to normal.
+1063132	You can't use this ability while riding.
+1063133	You have too many followers to call up a mirror image.
+1063148	You aren't allowed to change this member's guild title.
+1063161	You didn't catch them by surprise.
+1063218	You can't use that ability in this form.
+1063219	You can't copy an animal while in that form.
+1063225	Your Honour grows.
+1063226	You've taken a new step in Honour!
+1063228	Your Honour can't grow any further.
+1063247	The guard is watching you closely! Taking anything else would be unwise.
+1063256	You've lost all your Perfection against this foe.
+1063259	~1_val~ (Tokuno Islands)
+1063260	~1_val~ (Tokuno Islands)(House)
+1063487	This world can't take you to the eastern isles, so the new-player quest there isn't open to you. You're being taken to the town of Haven instead.
+1070698	You're now ignoring guild invitations.
+1070709	<CENTER>Confirm Soulstone Transfer</CENTER>
+1070746	You aren't allowed to set that member's guild title.
+1070747	You aren't allowed to form an alliance.
+1070750	An invitation to your alliance has gone to ~1_val~.
+1070772	Wait a few seconds before using that again.
+1070833	The creature fans you with flame, weakening your fire resistance.
+1070846	The creature's magic eats into your armour!
+1070849	The drain on your life has stopped.
+1070902	You can't use this in animal form!
+1070928	Refill Charges
+1070931	This tub only dyes artifacts and enhanced magic items.
+1070972	Click "OKAY" to claim:
+1070980	Well done! You've handed in enough minor treasures for a greater reward.
+1071896	That tool is too crude for the job.
+1072060	You can't cast while calmed.
+1072071	A burning gas seeps from your enemy's skin!
+1072072	A poisonous gas seeps from your enemy's skin!
+1072201	Reward
+1072221	You've been hit by a paralysing blow!
+1072400	Talisman of ~1_name~ Summoning
+1072523	You find an artifact, but your backpack and bank are too full to take it.
+1072529	You can't use that for another ~1_NUM~ ~2_TIMEUNITS~
+1072846	chaos damage ~1_val~%
+1074017	He's too busy to talk right now.
+1074270	You have too many followers to call another.
+1074360	You receive a reward: ~1_REWARD~
+1074384	A psychic force strikes at your mind!
+1074478	Bone table
+1074514	There's nowhere to put it.
+1074782	Return to
+1074836	That container can't hold that.
+1074882	This needs ~1_val~ seconds to recharge.
+1074976	Yes
+1074977	No
+1075124	Wait before casting that spell again.
+1075209	Only bandages can go in the fountain.
+1075265	Ammo: ~1_QUANTITY~/~2_CAPACITY~ arrows
+1076164	I can only help if you're carrying an engraving tool that needs fixing.
+1076165	Your engraver is as good as new!
+1076166	You need a blue diamond to recharge the engraving tool.
+1076167	Recharging the weapon engraver takes 100,000 gold and a blue diamond.
+1076178	Your tinkering isn't good enough to fix this yourself. A tinker in town can repair it for a fee.
+1076179	You don't know tinkering, so you'll need a tinker in town to repair this for you.
+1076194	Choose where to put your statue.
+1076198	You need a full keg of explosion potions to recharge the cannon.
+1076203	Out of range.
+1076207	Charges left: ~1_val~
+1076275	Table with a purple cloth
+1076276	Table with a blue cloth
+1076277	Table with a red cloth
+1076278	Table with an orange cloth
+1077951	A faster-learning scroll is already working on you.
+1078115	You can't use a soulstone while a Scroll of Alacrity is working on you.
+1078361	Keyword
+1078366	BARKEEP SETUP
+1079978	Direct damage: ~1_PERCENT~%
+1080041	Only a grandmaster miner can learn from this book.
+1080457	10th Year Veteran Reward
+1094725	There's nothing more to gather here for now.
+1094935	This skill can't go up right now. It may be locked or set to go down in your skill list. If you've reached your total skill limit, use a power scroll to raise it.
+1112567	You're flying.
+1114066	~1_NAME~ knocked you out of animal form!
+1114333	Only new players can have this recharged.
+1114416	You need a digging tool to dig for treasure.
+1114443	* Your body jolts with an electric shock *
+1114444	* ~1_NAME~ jolts with an electric shock *
+1114450	* The bunny starts digging a tunnel back to its burrow *
+1115900	That won't work. Choose a water trough.
+1150065	Holiday fireflies have to go next to a wall.
+1150294	Valentine's Bear
+1151836	You can't dye quest items that have been marked.
+1152273	~1_val~ is head over heels for ~2_val~
+3000087	Total
+3000222	Nobody has invited you to a party.
+3000363	Close
+3006108	Command: Follow
+3006112	Command: Stop
+3006114	Command: Stay
+500024	Opening the door...
+500039	Failed!
+500108	Your mount is too tired to move.
+500109	You're carrying too much and are too tired to move!
+500112	The town guards are watching over you now.
+500113	You've left the town guards' protection.
+500135	Healing magic can't get through your armour.
+500182	You can't ask for help while building a house, moving a character, or on the guided tour.
+500186	Hello. Have a look around.
+500187	I couldn't fill that order. Please try again.
+500190	You haven't bought anything!
+500192	Sorry, but you can't afford that.
+500200	I don't need that.
+500208	It looks blank.
+500210	You don't manage to peek inside.
+500215	You can only hold one weapon at a time.
+500231	The poison is gone!
+500232	That potion wasn't strong enough to cure you!
+500235	Wait a few seconds before drinking another healing potion.
+500236	Throw it now!
+500263	*Splashing acid blood scars your weapon!*
+500278	New players can't cast helpful spells on older players.
+500318	This flask is empty.
+500321	Who should I examine?
+500323	Only living things have an anatomy!
+500328	Which animal should I look at?
+500334	Nothing comes to mind.
+500343	What do you want to appraise and identify?
+500349	What do you want to know about?
+500352	That's neither a weapon nor armour.
+500366	Choose a loom to use that on.
+500367	Try using that on a loom.
+500368	You weave some cloth and put it in your backpack.
+500369	I'm a ballot box, not a container!
+500371	Votes reset to zero.
+500377	Next line, or Esc to finish:
+500381	You can't take out that much at once!
+500386	There's no room in your bank box for the cheque!
+500397	Who do you want to beg from?
+500398	Maybe just asking would work better.
+500401	You're too far away to beg from him.
+500402	You're too far away to beg from her.
+500405	I feel sorry for you...
+500406	You don't look trustworthy... no gold for you today!
+500424	You destroyed it.
+500449	This sheep isn't ready to be shorn yet.
+500450	You can only skin dead creatures.
+500452	You put the wool in your backpack.
+500462	You can't destroy that while it's here.
+500467	You carve some meat. It's in the corpse.
+500479	You pluck the bird. The feathers are in the corpse.
+500483	You shear it. The wool is in the corpse.
+500490	There's no room in your backpack for kindling!
+500491	You put some kindling in your backpack.
+500492	An axe would probably get you more wood.
+500494	You can't use a blade on that.
+500592	You gather up the arrows and bolts.
+500599	You're too close to the target.
+500604	~1_name~ misses the target completely.
+500605	If you have a deed, I can value it or buy it from you...
+500606	Just hand me a deed to sell it.
+500608	Which deed do you want valued?
+500609	I can't value things I know nothing about...
+500613	You try to calm everyone, but fail.
+500615	Your spellbinding music stops the fight.
+500617	Which instrument will you play?
+500619	That isn't a musical instrument.
+500620	It'll take a few moments to make your camp safe.
+500621	Your camp is safe now.
+500636	Your tinkering was good enough to add a lock.
+500637	Your tinkering wasn't good enough to add a lock.
+500641	You lose your concentration and the spell is ruined.
+500647	Some of your gear has been moved to your backpack.
+500660	If this were a murderer's head, I'd check for a bounty.
+500669	My family will eat well tonight!
+500670	Ah, a head! Let me see if there's a bounty on it.
+500674	These crystals are already linked.
+500675	The crystals are now linked.
+500676	This crystal has no charges left.
+500677	This crystal can't be recharged.
+500678	This crystal is already full.
+500679	You fully recharge the crystal.
+500680	You recharge the crystal.
+500685	That belongs to someone else. You can't use it.
+500722	There isn't enough room in your backpack!
+500737	You've decided to stay.
+500751	Try holding a knife...
+500760	The brazier fizzes and pops, but nothing seems to happen.
+500761	Take this warning to heart: use this brazier at your own risk.
+500801	Warmth spreads through your body!
+500802	Power surges through your veins!
+500803	You feel as if you've slept for days!
+500807	You feel completely refreshed!
+500817	You find nothing hidden there.
+500819	Where do you want to search?
+500837	Fill it from what?
+500840	You can't pour that in there.
+500841	There's already something in it.
+500842	You can't pour that in there.
+500848	You couldn't pour it there. It was already full.
+500852	You stepped on a spike trap!
+500853	You stepped on a blade trap!
+500855	A cloud of foul gas swallows you!
+500856	Choose the dye tub to use the dyes on.
+500857	Use that on a dye tub.
+500867	You're too full to eat another bite!
+500868	You eat, but you're still very hungry.
+500869	You eat and start to feel less hungry.
+500870	After eating, you feel much less hungry.
+500871	You feel quite full after eating.
+500872	You manage to eat it, but you're stuffed!
+500901	Argh! The one I was escorting has come back to haunt me!
+500902	My escort seems to have left me!
+500906	What do you want to size up?
+500910	Hmm, that person looks really silly.
+500952	New players can't use helpful skills on older players.
+500956	You start putting on the bandages.
+500961	Your fingers slip!
+500962	You died before you could finish.
+500963	You didn't stay close enough to heal them!
+500966	You can't bring them back to life.
+500967	You heal what little harm they had.
