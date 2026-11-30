@@ -1,0 +1,345 @@
+creature,class,folder,ai,fight,str,hits_min,hits_max,dmg_min,dmg_max,dex,int,armor,fame,karma,magery,skills,tamable,spawned,where
+Damage Store,DamageStore,.,Use_Default,Closest,,,,,,,,,,,False,,True,0,
+Black Bear,BlackBear,Animals\Bears,Animal,Aggressor,76-100,46,60,4,10,56-75,11-14,24,450,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 40.0,True,2306,"LostLands, Outdoors, South, Towns"
+Brown Bear,BrownBear,Animals\Bears,Animal,Aggressor,76-100,46,60,6,12,26-45,23-47,24,450,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 35.0,True,2195,"LostLands, Outdoors, South, WildLife"
+Grizzly Bear,GrizzlyBear,Animals\Bears,Animal,Aggressor,126-155,76,93,8,13,81-105,16-40,24,1000,0,False,Tactics 100.0 Wrestling 70.0 MagicResist 40.0,True,1998,"LostLands, Outdoors, South, WildLife"
+Polar Bear,PolarBear,Animals\Bears,Animal,Aggressor,116-140,70,84,7,12,81-105,26-50,18,1500,0,False,Tactics 90.0 Wrestling 70.0 MagicResist 60.0,True,222,"LostLands, North, Outdoors, WildLife"
+Chicken,Chicken,Animals\Birds,Animal,Aggressor,5-5,3,3,1,1,15-15,5-5,2,150,0,False,Tactics 5.0 Wrestling 5.0 MagicResist 4.0,True,238,"LostLands, Outdoors, Sanctuary, TownsLife"
+Crane,Crane,Animals\Birds,Animal,Aggressor,26-35,26,35,1,1,16-25,11-15,5,0,200,False,Tactics 11.0 Wrestling 11.0 MagicResist 5.0,False,291,"TownsLife, WildLife"
+Eagle,Eagle,Animals\Birds,Animal,Aggressor,31-47,20,27,5,10,36-60,8-20,22,300,0,False,Tactics 37.0 MagicResist 30.0 Wrestling 30.0,True,1033,"Labyrinth, Outdoors, South, TerMur"
+Phoenix,Phoenix,Animals\Birds,Mage,Aggressor,504-700,340,383,25,25,202-300,504-700,60,15000,0,True,MagicResist 135.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,2,Towns
+Dire Wolf,DireWolf,Animals\Canines,Melee,Closest (default),96-120,58,72,11,17,81-105,36-60,22,2500,-2500,False,Wrestling 80.0 MagicResist 75.0 Tactics 70.0,True,980,"OrcCaves, Outdoors, South, Towns"
+Grey Wolf,GreyWolf,Animals\Canines,Animal,Aggressor,56-80,34,48,3,7,56-75,31-55,16,450,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 35.0,True,2122,"Outdoors, South, WildLife"
+Timber Wolf,TimberWolf,Animals\Canines,Animal,Aggressor,56-80,34,48,5,9,56-75,11-25,16,450,0,False,Wrestling 60.0 Tactics 50.0 MagicResist 45.0,True,2503,"LostLands, Outdoors, South, TerMur"
+White Wolf,WhiteWolf,Animals\Canines,Animal,Aggressor,56-80,34,48,3,7,56-75,31-55,16,450,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 35.0,True,177,"LostLands, North, Outdoors"
+Bull,Bull,Animals\Cows,Animal,Aggressor,77-111,50,64,4,9,56-75,47-75,28,600,0,False,Tactics 85.0 Wrestling 57.5 MagicResist 25.0,True,1119,"LostLands, Outdoors, Sanctuary, TownsLife"
+Cow,Cow,Animals\Cows,Animal,Aggressor,30-30,18,18,1,4,15-15,5-5,10,300,0,False,MagicResist 5.5 Tactics 5.5 Wrestling 5.5,True,918,"LostLands, Sanctuary, TownsLife, WildLife"
+Cougar,Cougar,Animals\Felines,Animal,Aggressor,56-80,34,48,4,10,66-85,26-50,16,450,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 30.0,True,2622,"LostLands, Outdoors, South, WildLife"
+Hell Cat,HellCat,Animals\Felines,Melee,Closest (default),51-100,48,67,6,12,52-150,13-85,30,1000,-1000,False,MagicResist 60.0 Tactics 55.0 Wrestling 40.0,True,104,"Abyss, Blood, FanDancersDojo, Fire"
+Panther,Panther,Animals\Felines,Animal,Aggressor,61-85,37,51,4,12,86-105,26-50,16,450,0,False,Tactics 65.0 Wrestling 65.0 MagicResist 30.0,True,2653,"LostLands, Outdoors, South, WildLife"
+Predator Hell Cat,PredatorHellCat,Animals\Felines,Melee,Closest (default),161-185,97,131,5,17,96-115,76-100,30,2500,-2500,False,MagicResist 90.0 Tactics 65.0 Wrestling 65.0,True,0,
+Snow Leopard,SnowLeopard,Animals\Felines,Animal,Aggressor,56-80,34,48,3,9,66-85,26-50,24,450,0,False,Tactics 60.0 Wrestling 50.0 MagicResist 35.0,True,174,"North, Outdoors, WildLife"
+Boar,Boar,Animals\Misc,Animal,Aggressor,25-25,15,15,3,6,15-15,5-5,10,300,0,False,MagicResist 9.0 Tactics 9.0 Wrestling 9.0,True,2575,"Outdoors, Sanctuary, WildLife"
+Bull Frog,BullFrog,Animals\Misc,Animal,Aggressor,46-70,28,42,1,2,6-25,11-20,6,350,0,False,Tactics 60.0 Wrestling 60.0 MagicResist 40.0,True,128,"BritainSewer, LostLands, Outdoors, WildLife"
+Dolphin,Dolphin,Animals\Misc,Animal,Aggressor,21-49,15,27,3,6,66-85,96-110,16,500,2000,False,Tactics 29.0 Wrestling 29.0 MagicResist 20.0,False,1022,SeaLife
+Gaman,Gaman,Animals\Misc,Animal,Aggressor,146-175,131,160,6,11,111-150,46-60,,2000,-2000,False,Tactics 83.0 Wrestling 57.5 MagicResist 42.5,True,273,"Outdoors, WildLife"
+Giant Toad,GiantToad,Animals\Misc,Melee,Closest (default),76-100,46,60,5,17,6-25,11-20,24,750,-750,False,Tactics 60.0 Wrestling 60.0 MagicResist 40.0,True,137,"BlightedGrove, LostLands, Outdoors, WildLife"
+Goat,Goat,Animals\Misc,Animal,Aggressor,19-19,12,12,3,4,15-15,5-5,10,150,0,False,MagicResist 5.0 Tactics 5.0 Wrestling 5.0,True,2869,"LostLands, Outdoors, Sanctuary, TownsLife"
+Gorilla,Gorilla,Animals\Misc,Animal,Aggressor,53-95,38,51,4,10,36-55,36-60,20,450,0,False,MagicResist 60.0 Tactics 58.0 Wrestling 58.0,True,215,"LostLands, Outdoors, South"
+Great Hart,GreatHart,Animals\Misc,Animal,Aggressor,41-71,27,41,5,9,47-77,27-57,24,300,0,False,Tactics 47.5 Wrestling 47.5 MagicResist 44.5,True,1195,"LostLands, North, Outdoors, South"
+Hind,Hind,Animals\Misc,Animal,Aggressor,21-51,15,29,4,4,47-77,17-47,8,300,0,False,Wrestling 26.0 Tactics 19.0 MagicResist 15.0,True,1629,"LostLands, North, Outdoors, South"
+Llama,Llama,Animals\Misc,Animal,Aggressor,21-49,15,27,3,5,36-55,16-30,16,300,0,False,Tactics 29.0 Wrestling 29.0 MagicResist 20.0,True,641,"LostLands, Outdoors, WildLife"
+Mountain Goat,MountainGoat,Animals\Misc,Animal,Aggressor,22-64,20,33,3,7,56-75,16-30,10,300,0,False,Tactics 44.0 Wrestling 44.0 MagicResist 30.0,True,66,"Outdoors, WildLife"
+Pack Horse,PackHorse,Animals\Misc,Animal,Aggressor,44-120,61,80,5,11,36-55,6-10,16,0,200,False,Tactics 44.0 Wrestling 44.0 MagicResist 30.0,True,0,
+Pack Llama,PackLlama,Animals\Misc,Animal,Aggressor,52-80,50,50,2,6,36-55,16-30,16,0,200,False,Tactics 29.0 Wrestling 29.0 MagicResist 20.0,True,0,
+Pig,Pig,Animals\Misc,Animal,Aggressor,20-20,12,12,2,4,20-20,5-5,12,150,0,False,MagicResist 5.0 Tactics 5.0 Wrestling 5.0,True,2612,"Outdoors, Sanctuary, TownsLife, WildLife"
+Sheep,Sheep,Animals\Misc,Animal,Aggressor,19-19,12,12,1,2,25-25,5-5,6,300,0,False,Tactics 6.0 MagicResist 5.0 Wrestling 5.0,True,2856,"FelCropsLS, LostLands, Outdoors, South"
+Walrus,Walrus,Animals\Misc,Animal,Aggressor,21-29,14,17,4,10,46-55,16-20,18,150,0,False,Tactics 29.0 Wrestling 29.0 MagicResist 20.0,True,220,"LostLands, North, Outdoors, WildLife"
+Beetle,Beetle,Animals\Mounts,Melee,Closest (default),300-300,200,200,7,20,100-100,500-500,,4000,-4000,False,Tactics 100.0 Wrestling 100.0 MagicResist 80.0,True,8,SolenHive
+Desert Ostard,DesertOstard,Animals\Mounts,Animal,Aggressor,94-170,71,88,5,11,56-75,6-10,,450,0,False,Wrestling 44.0 Tactics 40.0 MagicResist 30.0,True,58,"LostLands, Outdoors, South, TerMur"
+Fire Steed,FireSteed,Animals\Mounts,Melee,Closest (default),376-400,226,240,11,30,91-120,291-300,,20000,-20000,False,MagicResist 120.0 Tactics 100.0 Wrestling 100.0,True,0,
+Forest Ostard,ForestOstard,Animals\Mounts,Animal,Aggressor,94-170,71,88,8,14,56-75,6-10,,450,0,False,Tactics 44.0 Wrestling 44.0 MagicResist 32.0,True,149,"LostLands, Outdoors"
+Frenzied Ostard,FrenziedOstard,Animals\Mounts,Melee,Closest (default),94-170,71,110,11,17,96-115,6-10,,1500,-1500,False,Tactics 94.0 Wrestling 94.0 MagicResist 80.0,True,16,LostLands
+Hell Steed,HellSteed,Animals\Mounts,Animal,Aggressor,201-210,201,220,20,24,101-110,101-115,,0,0,False,MagicResist 110.0 Wrestling 110.0 Tactics 50.0,False,0,
+Hiryu,Hiryu,Animals\Mounts,Melee,Closest (default),1201-1410,901,1100,20,30,171-270,301-325,,18000,-18000,False,Wrestling 120.0 Tactics 110.0 MagicResist 100.0 Anatomy 80.0,True,3,Outdoors
+Horse,Horse,Animals\Mounts,Animal,Aggressor,22-98,28,45,3,4,56-75,6-10,,300,300,False,Tactics 44.0 Wrestling 44.0 MagicResist 30.0,True,3279,"LostLands, Outdoors, South, TerMur"
+Kirin,Kirin,Animals\Mounts,Mage,Evil,296-325,191,210,16,22,86-105,186-225,,9000,9000,True,Magery 100.0 Meditation 100.0 MagicResist 100.0 Wrestling 92.5,True,1,Ankh
+Lesser Hiryu,LesserHiryu,Animals\Mounts,Melee,Closest (default),301-410,401,600,18,23,171-270,301-325,,10000,-10000,False,Wrestling 120.0 Tactics 110.0 MagicResist 100.0 Anatomy 80.0,True,20,Outdoors
+Nightmare,Nightmare,Animals\Mounts,Mage,Closest (default),296-315,298,315,16,22,86-105,86-125,60,14000,-14000,True,MagicResist 100.0 Tactics 100.0 Wrestling 92.5 EvalInt 50.0,True,22,"Ankh, South, TerathanKeep"
+Ridable Llama,RidableLlama,Animals\Mounts,Animal,Aggressor,21-49,15,27,3,5,56-75,16-30,,300,0,False,Tactics 29.0 Wrestling 29.0 MagicResist 20.0,True,508,"LostLands, TerMur, WildLife"
+Ridgeback,Ridgeback,Animals\Mounts,Animal,Aggressor,58-100,41,54,3,5,56-75,16-30,,300,0,False,Wrestling 45.0 Tactics 44.0 MagicResist 40.0,True,3,"Outdoors, Towns"
+Savage Ridgeback,SavageRidgeback,Animals\Mounts,Melee,Aggressor,58-100,41,54,3,5,56-75,16-30,,300,0,False,Wrestling 45.0 Tactics 44.0 MagicResist 40.0,True,1,Towns
+Scaled Swamp Dragon,ScaledSwampDragon,Animals\Mounts,Melee,Aggressor,201-300,121,180,3,4,66-85,61-100,,2000,-2000,False,Anatomy 55.0 MagicResist 55.0 Tactics 55.0 Wrestling 55.0,True,0,
+Sea Horse,SeaHorse,Animals\Mounts,Animal,Aggressor,,,,,,,,,,,False,,False,229,SeaLife
+Silver Steed,SilverSteed,Animals\Mounts,Animal,Aggressor,,,,,,,,,,,False,,True,0,
+Skeletal Mount,SkeletalMount,Animals\Mounts,Animal,Aggressor,91-100,41,50,5,12,46-55,46-60,,0,0,False,MagicResist 100.0 Wrestling 80.0 Tactics 50.0,False,0,
+Swamp Dragon,SwampDragon,Animals\Mounts,Melee,Aggressor,201-300,121,180,3,4,66-85,61-100,,2000,-2000,False,Anatomy 55.0 MagicResist 55.0 Tactics 55.0 Wrestling 55.0,True,24,LostLands
+Unicorn,Unicorn,Animals\Mounts,Mage,Evil,296-325,191,210,16,22,96-115,186-225,,9000,9000,True,Wrestling 92.5 EvalInt 90.0 MagicResist 90.0 Magery 80.0,True,5,"North, Outdoors"
+Alligator,Alligator,Animals\Reptiles,Melee,Closest (default),76-100,46,60,5,15,6-25,11-20,30,600,-600,False,Tactics 60.0 Wrestling 60.0 MagicResist 40.0,True,550,"BlightedGrove, BritainSewer, LostLands, Outdoors"
+Giant Serpent,GiantSerpent,Animals\Reptiles,Melee,Closest (default),186-215,112,129,7,17,56-80,66-85,32,2500,-2500,False,Poisoning 100.0 Wrestling 80.0 Tactics 70.0 MagicResist 40.0,False,707,"Abyss, BlightedGrove, Destard, Fire"
+Ice Serpent,IceSerpent,Animals\Reptiles,Melee,Closest (default),216-245,130,147,7,17,26-50,66-85,32,3500,-3500,False,Tactics 80.0 Wrestling 80.0 Anatomy 50.0 MagicResist 40.0,False,108,"Ice, LostLands, Outdoors"
+Ice Snake,IceSnake,Animals\Reptiles,Melee,Closest (default),42-54,,,4,12,36-45,26-30,30,900,-900,False,Tactics 54.0 Wrestling 54.0 MagicResist 20.0,False,125,"Ice, LostLands, North, Outdoors"
+Lava Lizard,LavaLizard,Animals\Reptiles,Melee,Closest (default),126-150,76,90,6,24,56-75,11-20,40,3000,-3000,False,Tactics 80.0 Wrestling 80.0 MagicResist 70.0,True,151,"Abyss, Ancientlair, Fire, LostLands"
+Lava Serpent,LavaSerpent,Animals\Reptiles,Melee,Closest (default),386-415,232,249,10,22,56-80,66-85,40,4500,-4500,False,Wrestling 80.0 MagicResist 70.0 Tactics 70.0,False,112,"Abyss, Fire, LostLands, Outdoors"
+Lava Snake,LavaSnake,Animals\Reptiles,Melee,Closest (default),43-55,28,32,1,8,16-25,6-10,24,600,-600,False,Tactics 34.0 Wrestling 34.0 MagicResist 20.0,False,157,"Abyss, Fire, LostLands, TrinsicPassage"
+Silver Serpent,SilverSerpent,Animals\Reptiles,Melee,Closest (default),161-360,97,216,5,21,151-300,21-40,40,7000,-7000,False,Poisoning 100.0 MagicResist 100.0 Wrestling 100.0 Tactics 95.0,False,451,"BlightedGrove, Deceit, LostLands, Outdoors"
+Snake,Snake,Animals\Reptiles,Melee,Closest (default),22-34,15,19,1,4,16-25,6-10,16,300,-300,False,Poisoning 70.0 Tactics 34.0 Wrestling 34.0 MagicResist 20.0,True,792,"Abyss, BlightedGrove, Labyrinth, Outdoors"
+Giant Rat,GiantRat,Animals\Rodents,Melee,Closest (default),32-74,26,39,4,8,46-65,16-30,18,300,-300,False,Tactics 44.0 Wrestling 44.0 MagicResist 30.0,True,194,"Fire, LostLands, OrcCaves, Outdoors"
+Jack Rabbit,JackRabbit,Animals\Rodents,Animal,Aggressor,15-15,9,9,1,2,25-25,5-5,4,150,0,False,MagicResist 5.0 Tactics 5.0 Wrestling 5.0,True,678,"LostLands, North, Outdoors, South"
+Rabbit,Rabbit,Animals\Rodents,Animal,Aggressor,6-10,4,6,1,1,26-38,6-14,6,150,0,False,MagicResist 5.0 Tactics 5.0 Wrestling 5.0,True,966,"LostLands, North, Outdoors, South"
+Sewer Rat,SewerRat,Animals\Rodents,Melee,Closest (default),9-9,6,6,1,2,25-25,6-10,6,300,-300,False,MagicResist 5.0 Tactics 5.0 Wrestling 5.0,True,322,"BritainSewer, LostLands, Outdoors, TerMur"
+Jwilson,Jwilson,Animals\Slimes,Melee,Closest (default),,,,,,,,8,,,False,,False,5,Outdoors
+Parrot,Parrot,Animals\Town Critters,Animal,Aggressor,,,,,,,,,,,False,,True,0,
+Bird,Bird,Animals\Town Critters,Animal,Aggressor,10-10,,,0,0,25-35,10-10,,150,0,False,Wrestling 6.4 Tactics 6.0 MagicResist 5.0,True,3157,"Labyrinth, LostLands, North, Outdoors"
+Tropical Bird,TropicalBird,Animals\Town Critters,Animal,Aggressor,10-10,,,0,0,25-35,10-10,,150,0,False,Wrestling 6.4 Tactics 6.0 MagicResist 5.0,True,237,"Labyrinth, Outdoors"
+Cat,Cat,Animals\Town Critters,Animal,Aggressor,9-9,6,6,1,1,35-35,5-5,8,0,150,False,MagicResist 5.0 Wrestling 5.0 Tactics 4.0,True,609,"Labyrinth, Outdoors, PaintedCaves, Sanctuary"
+Dog,Dog,Animals\Town Critters,Animal,Aggressor,27-37,17,22,4,7,28-43,29-37,12,0,300,False,MagicResist 47.0 Tactics 31.0 Wrestling 31.0,True,643,"Outdoors, PaintedCaves, Sanctuary, South"
+Rat,Rat,Animals\Town Critters,Animal,Aggressor,9-9,6,6,1,2,35-35,5-5,6,150,-150,False,MagicResist 4.0 Tactics 4.0 Wrestling 4.0,True,1233,"BritainSewer, Labyrinth, LostLands, Outdoors"
+Hire Bard Archer,HireBardArcher,Hireables,Archer,Closest (default),16-16,,,5,10,26-26,26-26,,100,100,False,Musicianship 97.5 Peacemaking 87.5 Swords 67 Archery 67,False,10,TownsPeople
+Hire Mage,HireMage,Hireables,Mage,Closest (default),61-75,,,10,23,81-95,86-100,,100,100,True,EvalInt 125 Magery 125 Meditation 125 MagicResist 125,False,10,TownsPeople
+Hire Ranger Archer,HireRangerArcher,Hireables,Archer,Closest (default),91-91,,,13,24,76-76,61-61,,100,125,True,Archery 97 Tactics 87 Magery 62 Parry 60,False,10,TownsPeople
+Ant Lion,AntLion,Monsters\Ants,Melee,Closest (default),296-320,151,162,7,21,81-105,36-60,45,4500,-4500,False,Tactics 90.0 Wrestling 90.0 MagicResist 70.0,False,14,SolenHive
+Black Solen Infiltrator Queen,BlackSolenInfiltratorQueen,Monsters\Ants,Melee,Closest (default),326-350,151,162,10,15,141-165,96-120,50,6500,-6500,False,MagicResist 90.0 Tactics 90.0 Wrestling 90.0,False,3,SolenHive
+Black Solen Infiltrator Warrior,BlackSolenInfiltratorWarrior,Monsters\Ants,Melee,Closest (default),206-230,96,107,5,15,121-145,66-90,40,3000,-3000,False,MagicResist 80.0 Tactics 80.0 Wrestling 80.0,False,5,SolenHive
+Black Solen Queen,BlackSolenQueen,Monsters\Ants,Melee,Closest (default),296-320,151,162,10,15,121-145,76-100,45,4500,-4500,False,Tactics 90.0 Wrestling 90.0 MagicResist 70.0,False,2,SolenHive
+Black Solen Warrior,BlackSolenWarrior,Monsters\Ants,Melee,Closest (default),196-220,96,107,5,15,101-125,36-60,35,3000,-3000,False,Tactics 80.0 Wrestling 80.0 MagicResist 60.0,False,17,SolenHive
+Black Solen Worker,BlackSolenWorker,Monsters\Ants,Melee,Closest (default),96-120,58,72,5,7,81-105,36-60,28,1500,-1500,False,Tactics 65.0 MagicResist 60.0 Wrestling 60.0,False,29,SolenHive
+Red Solen Infiltrator Queen,RedSolenInfiltratorQueen,Monsters\Ants,Melee,Closest (default),326-350,151,162,10,15,141-165,96-120,50,6500,-6500,False,MagicResist 90.0 Tactics 90.0 Wrestling 90.0,False,3,SolenHive
+Red Solen Infiltrator Warrior,RedSolenInfiltratorWarrior,Monsters\Ants,Melee,Closest (default),206-230,96,107,5,15,121-145,66-90,40,3000,-3000,False,MagicResist 80.0 Tactics 80.0 Wrestling 80.0,False,5,SolenHive
+Red Solen Queen,RedSolenQueen,Monsters\Ants,Melee,Closest (default),296-320,151,162,10,15,121-145,76-100,45,4500,-4500,False,Tactics 90.0 Wrestling 90.0 MagicResist 70.0,False,2,SolenHive
+Red Solen Warrior,RedSolenWarrior,Monsters\Ants,Melee,Closest (default),196-220,96,107,5,15,101-125,36-60,35,3000,-3000,False,Tactics 80.0 Wrestling 80.0 MagicResist 60.0,False,17,SolenHive
+Red Solen Worker,RedSolenWorker,Monsters\Ants,Melee,Closest (default),96-120,58,72,5,7,81-105,36-60,28,1500,-1500,False,Tactics 65.0 MagicResist 60.0 Wrestling 60.0,False,29,SolenHive
+Abysmal Horror,AbysmalHorror,Monsters\AOS,Mage,Closest (default),401-420,6000,6000,13,17,81-90,401-420,54,26000,-26000,True,EvalInt 200.0 Meditation 200.0 MagicResist 120.0 Magery 117.5,False,0,
+Bone Demon,BoneDemon,Monsters\AOS,Mage,Closest (default),1000-1000,3600,3600,34,36,151-175,171-220,44,20000,-20000,True,Meditation 100.0 Tactics 100.0 Wrestling 100.0 EvalInt 87.5,False,1,Doom
+Crystal Elemental,CrystalElemental,Monsters\AOS,Mage,Closest (default),136-160,150,150,10,15,51-65,86-110,54,6500,-6500,True,MagicResist 90.0 Tactics 85.0 EvalInt 75.0 Magery 75.0,False,28,North
+Darknight Creeper,DarknightCreeper,Monsters\AOS,Mage,Closest (default),301-330,4000,4000,22,26,101-110,301-330,34,22000,-22000,True,Meditation 150.0 Necromancy 130.0 SpiritSpeak 130.0 EvalInt 120.0,False,0,
+Demon Knight,DemonKnight,Monsters\AOS,Mage,Closest (default),500-500,30000,30000,17,21,100-100,1000-1000,64,28000,-28000,True,MagicResist 150.0 Necromancy 120.0 SpiritSpeak 120.0 Meditation 120.0,False,0,
+Devourer,Devourer,Monsters\AOS,Mage,Closest (default),801-950,650,650,22,26,126-175,201-250,44,9500,-9500,True,MagicResist 105.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,17,Doom
+Flesh Golem,FleshGolem,Monsters\AOS,Melee,Closest (default),176-200,106,120,18,22,51-75,46-70,34,1000,-1800,False,Tactics 80.0 MagicResist 75.0 Wrestling 70.0,False,6,Doom
+Flesh Renderer,FleshRenderer,Monsters\AOS,Melee,Closest (default),401-460,4500,4500,16,20,201-210,221-260,24,23000,-23000,False,MagicResist 160.0 Meditation 100.0 Tactics 100.0 Wrestling 100.0,False,0,
+Gibberling,Gibberling,Monsters\AOS,Melee,Closest (default),141-165,85,99,12,17,101-125,56-80,27,1500,-1500,False,Tactics 92.5 Wrestling 80.0 MagicResist 70.0,False,4,Doom
+Gore Fiend,GoreFiend,Monsters\AOS,Melee,Closest (default),161-185,97,111,15,21,41-65,46-70,24,1500,-1500,False,Tactics 70.0 Wrestling 70.0 MagicResist 55.0,False,14,"Bedlam, Doom, North"
+Impaler,Impaler,Monsters\AOS,Melee,Closest (default),190-190,5000,5000,31,35,45-45,190-190,49,24000,-24000,False,Poisoning 160.0 Meditation 120.0 MagicResist 100.0 Tactics 100.0,False,0,
+Mound Of Maggots,MoundOfMaggots,Monsters\AOS,Melee,Closest (default),61-70,,,3,9,61-70,10-10,24,1000,-1000,False,Wrestling 60.0 Tactics 50.0,False,0,
+Patchwork Skeleton,PatchworkSkeleton,Monsters\AOS,Melee,Closest (default),96-120,58,72,18,22,71-95,16-40,54,500,-500,False,MagicResist 95.0 Tactics 80.0 Wrestling 70.0,False,78,"Abyss, Bedlam, Doom"
+Ravager,Ravager,Monsters\AOS,Melee,Closest (default),251-275,161,175,15,20,101-125,66-90,54,3500,-3500,False,Tactics 100.0 Wrestling 90.0 MagicResist 75.0,False,0,
+Revenant,Revenant,Monsters\AOS,Melee,Closest (default),200-200,,,16,17,150-150,150-150,32,0,0,False,MagicResist 100.0 Tactics 100.0 Swords 100.0 DetectHidden 75.0,False,0,
+Shadow Knight,ShadowKnight,Monsters\AOS,Mage,Closest (default),250-250,2000,2000,20,30,100-100,100-100,54,25000,-25000,True,Chivalry 120.0 MagicResist 120.0 EvalInt 100.0 Magery 100.0,False,0,
+Skittering Hopper,SkitteringHopper,Monsters\AOS,Melee,Aggressor,41-65,31,45,3,5,91-115,26-50,12,300,0,False,Tactics 70.0 Wrestling 60.0 MagicResist 45.0,True,59,"North, South"
+Treefellow,Treefellow,Monsters\AOS,Melee,Evil,196-220,118,132,12,16,31-55,66-90,24,500,1500,False,Tactics 90.0 Wrestling 85.0 MagicResist 55.0,False,25,"South, TerMur"
+Vampire Bat,VampireBat,Monsters\AOS,Melee,Closest (default),91-110,55,66,7,9,91-115,26-50,14,1000,-1000,False,MagicResist 95.0 Tactics 80.0 Wrestling 55.0,False,85,"Doom, South"
+Wailing Banshee,WailingBanshee,Monsters\AOS,Melee,Closest (default),126-150,76,90,10,14,76-100,86-110,19,1500,-1500,False,MagicResist 95.0 Tactics 70.0 Wrestling 70.0,False,35,Abyss
+Wanderer Of The Void,WandererOfTheVoid,Monsters\AOS,Mage,Closest (default),111-200,351,400,11,13,101-125,301-390,44,20000,-20000,True,MagicResist 75.0 EvalInt 70.0 Magery 70.0 Meditation 70.0,False,0,
+Dread Spider,DreadSpider,Monsters\Arachnid\Magic,Mage,Closest (default),196-220,118,132,5,17,126-145,286-310,36,5000,-5000,True,EvalInt 80.0 Magery 80.0 Meditation 80.0 Wrestling 75.0,False,60,"Covetous, Outdoors, SolenHive, Sorcerers"
+Terathan Avenger,TerathanAvenger,Monsters\Arachnid\Magic,Mage,Closest (default),467-645,296,372,18,22,77-95,126-150,50,15000,-15000,True,EvalInt 100.0 Magery 100.0 Tactics 100.0 Wrestling 100.0,False,28,"LostLands, TerathanKeep"
+Terathan Matriarch,TerathanMatriarch,Monsters\Arachnid\Magic,Mage,Closest (default),316-405,190,243,11,14,96-115,366-455,,10000,-10000,True,EvalInt 100.0 Magery 100.0 MagicResist 100.0 Wrestling 80.0,False,24,"LostLands, TerathanKeep"
+Frost Spider,FrostSpider,Monsters\Arachnid\Melee,Melee,Closest (default),76-100,46,60,6,16,126-145,36-60,28,775,-775,False,Wrestling 65.0 Tactics 50.0 MagicResist 40.0,True,12,"Ice, Outdoors"
+Giant Black Widow,GiantBlackWidow,Monsters\Arachnid\Melee,Melee,Closest (default),76-100,46,60,5,17,96-115,36-60,24,3500,-3500,False,Wrestling 85.0 Poisoning 80.0 Tactics 80.0 Anatomy 75.0,False,42,"Outdoors, TerMur, TwistedWeald"
+Giant Spider,GiantSpider,Monsters\Arachnid\Melee,Melee,Closest (default),76-100,46,60,5,13,76-95,36-60,16,600,-600,False,Poisoning 80.0 Wrestling 65.0 Tactics 50.0 MagicResist 40.0,True,1251,"Covetous, LostLands, Outdoors, TerMur"
+Terathan Drone,TerathanDrone,Monsters\Arachnid\Melee,Melee,Closest (default),36-65,22,39,6,12,96-145,21-45,24,2000,-2000,False,Poisoning 60.0 Tactics 50.0 Wrestling 50.0 MagicResist 45.0,False,40,"LostLands, TerathanKeep"
+Terathan Warrior,TerathanWarrior,Monsters\Arachnid\Melee,Melee,Closest (default),166-215,100,129,7,17,96-145,41-65,30,4000,-4000,False,Tactics 100.0 Wrestling 90.0 Poisoning 80.0 MagicResist 75.0,False,40,"LostLands, TerathanKeep"
+Acid Elemental,AcidElemental,Monsters\Elemental\Magic,Mage,Closest (default),326-355,196,213,9,15,66-85,271-295,40,10000,-10000,True,Tactics 90.0 Wrestling 90.0 EvalInt 85.0 Magery 85.0,False,240,"Abyss, Ankh, Despise, Outdoors"
+Air Elemental,AirElemental,Monsters\Elemental\Magic,Mage,Closest (default),126-155,76,93,8,10,166-185,101-125,40,4500,-4500,True,Tactics 80.0 Wrestling 80.0 EvalInt 75.0 Magery 75.0,False,425,"Labyrinth, Outdoors, Shame"
+Blood Elemental,BloodElemental,Monsters\Elemental\Magic,Mage,Closest (default),526-615,316,369,17,27,66-85,226-350,60,12500,-12500,True,EvalInt 100.0 Magery 100.0 Tactics 100.0 Wrestling 100.0,False,41,"Ankh, Blood, Shame, Sorcerers"
+Efreet,Efreet,Monsters\Elemental\Magic,Mage,Closest (default),326-355,196,213,11,13,266-285,171-195,56,10000,-10000,True,Tactics 80.0 Wrestling 80.0 EvalInt 75.0 Magery 75.0,False,44,"Abyss, Fire, LostLands, Outdoors"
+Fire Elemental,FireElemental,Monsters\Elemental\Magic,Mage,Closest (default),126-155,76,93,7,9,166-185,101-125,40,4500,-4500,True,MagicResist 105.0 Tactics 100.0 Wrestling 100.0 EvalInt 75.0,False,159,"Ancientlair, Ankh, Deceit, Destard"
+Ice Elemental,IceElemental,Monsters\Elemental\Magic,Mage,Closest (default),156-185,94,111,10,21,96-115,171-192,40,4000,-4000,True,Tactics 100.0 Wrestling 100.0 MagicResist 80.0 EvalInt 60.0,False,66,"Ice, Outdoors, PrismOfLight"
+Poison Elemental,PoisonElemental,Monsters\Elemental\Magic,Mage,Closest (default),426-515,256,309,12,18,166-185,361-435,70,12500,-12500,True,Meditation 120.0 MagicResist 115.0 Poisoning 100.0 Tactics 100.0,False,101,"Ankh, Deceit, Outdoors, PalaceOfParoxysmus"
+Water Elemental,WaterElemental,Monsters\Elemental\Magic,Mage,Closest (default),126-155,76,93,7,9,66-85,101-125,40,4500,-4500,True,MagicResist 115.0 EvalInt 75.0 Magery 75.0 Tactics 70.0,False,3422,"Covetous, Deceit, Destard, Outdoors"
+Earth Elemental,EarthElemental,Monsters\Elemental\Melee,Melee,Closest (default),126-155,76,93,9,16,66-85,71-92,34,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,299,"Ankh, Despise, OrcCaves, Outdoors"
+Snow Elemental,SnowElemental,Monsters\Elemental\Melee,Melee,Closest (default),326-355,196,213,11,17,166-185,71-95,50,5000,-5000,False,Tactics 100.0 Wrestling 100.0 MagicResist 65.0,False,97,"Ice, LostLands, Outdoors"
+Ancient Lich,AncientLich,Monsters\Humanoid\Magic,Mage,Closest (default),216-305,560,595,15,27,96-115,966-1045,60,23000,-23000,True,MagicResist 200.0 EvalInt 130.0 Magery 130.0 Necromancy 130.0,False,2,Khaldun
+Arcane Daemon,ArcaneDaemon,Monsters\Humanoid\Magic,Mage,Closest (default),131-150,101,115,12,16,126-145,301-350,55,7000,-10000,True,MagicResist 95.0 Magery 90.0 Tactics 80.0 Wrestling 80.0,False,1,Outdoors
+Balron,Balron,Monsters\Humanoid\Magic,Mage,Closest (default),986-1185,592,711,22,29,177-255,151-250,90,24000,-24000,True,MagicResist 150.0 EvalInt 100.0 Magery 100.0 Tactics 100.0,False,74,"Blood, FanDancersDojo, Hythloth, PalaceOfParoxysmus"
+Betrayer,Betrayer,Monsters\Humanoid\Magic,Mage,Closest (default),401-500,241,300,16,22,81-100,151-200,65,15000,-15000,True,MagicResist 130.0 Anatomy 100.0 EvalInt 100.0 Magery 100.0,False,4,Outdoors
+Bogle,Bogle,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,7,11,76-95,36-60,28,4000,-4000,True,EvalInt 70.0 Magery 70.0 MagicResist 70.0 Tactics 60.0,False,0,
+Bone Magi,BoneMagi,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,3,7,56-75,186-210,38,3000,-3000,True,Necromancy 99.1 SpiritSpeak 99.0 EvalInt 70.0 Magery 70.0,False,154,"Abyss, Bedlam, Deceit, Doom"
+Daemon,Daemon,Monsters\Humanoid\Magic,Mage,Closest (default),476-505,286,303,7,14,76-95,301-325,58,15000,-15000,True,MagicResist 95.0 EvalInt 80.0 Magery 80.0 Tactics 80.0,False,162,"Abyss, Ankh, Blood, Destard"
+Elder Gazer,ElderGazer,Monsters\Humanoid\Magic,Mage,Closest (default),296-325,178,195,8,19,86-105,291-385,50,12500,-12500,True,MagicResist 130.0 Anatomy 100.0 EvalInt 100.0 Magery 100.0,False,18,"Covetous, Hythloth, Outdoors, Rock"
+Evil Mage,EvilMage,Monsters\Humanoid\Magic,Mage,Closest (default),81-105,49,63,5,10,91-115,96-120,16,2500,-2500,True,EvalInt 100.0 Magery 100.0 MagicResist 97.5 Tactics 87.5,False,114,"Ankh, Destard, Fire, Outdoors"
+Evil Mage Lord,EvilMageLord,Monsters\Humanoid\Magic,Mage,Closest (default),81-105,49,63,5,10,191-215,126-150,16,10500,-10500,True,EvalInt 100.0 Magery 100.0 MagicResist 100.0 Tactics 87.5,False,55,"Fire, Outdoors, Rock, Shame"
+Fire Gargoyle,FireGargoyle,Monsters\Humanoid\Magic,Mage,Closest (default),351-400,211,240,7,14,126-145,226-250,32,3500,-3500,True,EvalInt 105.0 Magery 105.0 Meditation 105.0 MagicResist 105.0,False,26,"Abyss, Hythloth"
+Gargoyle,Gargoyle,Monsters\Humanoid\Magic,Mage,Closest (default),146-175,88,105,7,14,76-95,81-105,32,3500,-3500,True,EvalInt 85.0 Magery 85.0 MagicResist 85.0 Wrestling 80.0,False,866,"Hythloth, Outdoors, Sanctuary, Sorcerers"
+Gargoyle Destroyer,GargoyleDestroyer,Monsters\Humanoid\Magic,Mage,Closest (default),760-850,482,485,7,14,102-150,152-200,50,10000,-10000,True,MagicResist 160.0 Wrestling 100.0 Tactics 100.0 Anatomy 100.0,False,23,"Exodus, Sanctuary"
+Gargoyle Enforcer,GargoyleEnforcer,Monsters\Humanoid\Magic,Mage,Closest (default),760-850,482,485,7,14,102-150,152-200,50,5000,-5000,True,MagicResist 130.0 EvalInt 100.0 Meditation 100.0 Wrestling 90.0,False,23,"Exodus, Sanctuary"
+Gazer,Gazer,Monsters\Humanoid\Magic,Mage,Closest (default),96-125,58,75,5,10,86-105,141-165,36,3500,-3500,True,MagicResist 75.0 Tactics 70.0 Wrestling 70.0 EvalInt 65.0,False,850,"Covetous, Hythloth, LostLands, Outdoors"
+Golem Controller,GolemController,Monsters\Humanoid\Magic,Mage,Closest (default),126-150,76,90,6,12,96-120,151-175,16,4000,-4000,True,MagicResist 125.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,47,"Exodus, Outdoors, Wrong"
+Ice Fiend,IceFiend,Monsters\Humanoid\Magic,Mage,Closest (default),376-405,226,243,8,19,176-195,201-225,60,18000,-18000,True,Wrestling 100.0 EvalInt 90.0 Magery 90.0 Tactics 90.0,False,4,Ice
+Imp,Imp,Monsters\Humanoid\Magic,Mage,Closest (default),91-115,55,70,10,14,61-80,86-105,30,2500,-2500,True,Magery 100.0 MagicResist 50.0 Tactics 50.0 Wrestling 44.0,True,310,"Abyss, Ankh, Blood, Hythloth"
+Lich,Lich,Monsters\Humanoid\Magic,Mage,Closest (default),171-200,103,120,24,26,126-145,276-305,50,8000,-8000,True,EvalInt 100.0 MagicResist 100.0 Necromancy 99.1 SpiritSpeak 99.0,False,145,"Ankh, Covetous, Deceit, Doom"
+Lich Lord,LichLord,Monsters\Humanoid\Magic,Mage,Closest (default),416-505,250,303,11,13,146-165,566-655,50,18000,-18000,True,MagicResist 200.0 Necromancy 110.0 SpiritSpeak 110.0 EvalInt 100.0,False,40,"Ankh, Deceit, Doom, Fire"
+Orcish Mage,OrcishMage,Monsters\Humanoid\Magic,Mage,Closest (default),116-150,70,90,4,14,91-115,161-185,30,3000,-3000,True,MagicResist 75.0 EvalInt 72.5 Magery 72.5 Tactics 65.0,False,261,"OrcCaves, OrcForts, Outdoors, Sanctuary"
+Ratman Mage,RatmanMage,Monsters\Humanoid\Magic,Mage,Closest (default),146-180,88,108,7,14,101-130,186-210,44,7500,-7500,True,MagicResist 90.0 EvalInt 80.0 Magery 80.0 Tactics 75.0,False,95,"Ankh, Ice, Outdoors, Ratmancave"
+Savage Shaman,SavageShaman,Monsters\Humanoid\Magic,Mage,Closest (default),126-145,,,4,10,91-110,161-185,,1000,-1000,True,EvalInt 100.0 Meditation 100.0 MagicResist 100.0 Magery 95.0,False,23,"LostLands, Outdoors, Towns"
+Shade,Shade,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,7,11,76-95,36-60,28,4000,-4000,True,EvalInt 70.0 Magery 70.0 MagicResist 70.0 Tactics 60.0,False,144,"Covetous, Deceit, Graveyards, Outdoors"
+Skeletal Mage,SkeletalMage,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,3,7,56-75,186-210,38,3000,-3000,True,Necromancy 99.1 SpiritSpeak 99.0 EvalInt 70.0 Magery 70.0,False,197,"Abyss, Ankh, Bedlam, Fire"
+Spectre,Spectre,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,7,11,76-95,36-60,28,4000,-4000,True,EvalInt 70.0 Magery 70.0 MagicResist 70.0 Tactics 60.0,False,293,"Covetous, Deceit, Graveyards, Outdoors"
+Spellbinder,Spellbinder,Monsters\Humanoid\Magic,Mage,Aggressor,46-70,36,50,3,6,47-65,187-210,28,2500,-2500,False,MagicResist 50.0 Tactics 50.0 Wrestling 45.0,False,24,Outdoors
+Succubus,Succubus,Monsters\Humanoid\Magic,Mage,Closest (default),488-620,312,353,18,28,121-170,498-657,80,24000,-24000,True,MagicResist 150.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,64,"Blood, FanDancersDojo, PalaceOfParoxysmus, Towns"
+Titan,Titan,Monsters\Humanoid\Magic,Mage,Closest (default),536-585,322,351,13,16,126-145,281-305,40,11500,-11500,True,MagicResist 110.0 EvalInt 100.0 Magery 100.0 Tactics 80.0,False,161,"LostLands, Outdoors, Sanctuary, South"
+Wraith,Wraith,Monsters\Humanoid\Magic,Mage,Closest (default),76-100,46,60,7,11,76-95,36-60,28,4000,-4000,True,EvalInt 70.0 Magery 70.0 MagicResist 70.0 Tactics 60.0,False,195,"Abyss, Covetous, Deceit, Graveyards"
+Arctic Ogre Lord,ArcticOgreLord,Monsters\Humanoid\Melee,Melee,Closest (default),767-945,476,552,20,25,66-75,46-70,50,15000,-15000,False,MagicResist 140.0 Tactics 100.0 Wrestling 100.0,False,4,Ice
+Bone Knight,BoneKnight,Monsters\Humanoid\Melee,Melee,Closest (default),196-250,118,150,8,18,76-95,36-60,40,3000,-3000,False,Tactics 100.0 Wrestling 95.0 MagicResist 80.0,False,156,"Abyss, Bedlam, Covetous, Deceit"
+Brigand,Brigand,Monsters\Humanoid\Melee,Melee,Closest (default),86-100,,,10,23,81-95,61-75,,1000,-1000,False,Fencing 97.5 Macing 87.5 Swords 87.5 Tactics 87.5,False,97,"Outdoors, South, Wrong"
+Chaos Daemon,ChaosDaemon,Monsters\Humanoid\Melee,Melee,Closest (default),106-130,91,110,12,17,171-200,56-80,15,3000,-4000,False,Wrestling 100.0 MagicResist 95.0 Tactics 80.0,False,18,"Outdoors, PalaceOfParoxysmus"
+Cursed,Cursed,Monsters\Humanoid\Melee,Melee,Closest (default),91-100,91,120,5,13,86-95,61-70,,1000,-2000,False,Tactics 82.5 Poisoning 82.5 Fencing 77.5 Swords 77.5,False,11,Khaldun
+Cyclops,Cyclops,Monsters\Humanoid\Melee,Melee,Closest (default),336-385,202,231,7,23,96-115,31-55,48,4500,-4500,False,MagicResist 105.0 Tactics 100.0 Wrestling 90.0,False,75,"Despise, LostLands, Outdoors, Sanctuary"
+Doppleganger,Doppleganger,Monsters\Humanoid\Melee,Melee,Closest (default),81-110,101,120,8,12,56-75,81-105,55,1000,-1000,False,Wrestling 90.0 MagicResist 85.0 Tactics 80.0,False,94,"Outdoors, Sanctuary"
+Elf Brigand,ElfBrigand,Monsters\Humanoid\Melee,Melee,Closest (default),86-100,,,10,23,81-95,61-75,,1000,-1000,False,Fencing 97.5 Macing 87.5 Swords 87.5 Tactics 87.5,False,0,
+Enslaved Gargoyle,EnslavedGargoyle,Monsters\Humanoid\Melee,Melee,Closest (default),302-360,186,212,7,14,76-95,81-105,35,3500,0,False,MagicResist 85.0 Wrestling 80.0 Tactics 70.0,False,2,Exodus
+Ettin,Ettin,Monsters\Humanoid\Melee,Melee,Closest (default),136-165,82,99,7,17,56-75,31-55,38,3000,-3000,False,Tactics 70.0 Wrestling 60.0 MagicResist 55.0,False,3087,"Despise, LostLands, Outdoors, Sanctuary"
+Executioner,Executioner,Monsters\Humanoid\Melee,Melee,Closest (default),386-400,,,8,10,151-165,161-175,40,5000,-5000,False,Anatomy 125.0 Swords 125.0 Tactics 125.0 Lumberjacking 125.0,False,5,Rock
+Frost Troll,FrostTroll,Monsters\Humanoid\Melee,Melee,Closest (default),227-265,140,156,14,20,66-85,46-70,50,4000,-4000,False,Tactics 100.0 Wrestling 100.0 MagicResist 80.0,False,67,"Ice, LostLands, Outdoors"
+Gazer Larva,GazerLarva,Monsters\Humanoid\Melee,Melee,Closest (default),76-100,36,47,2,9,51-75,56-80,25,900,-900,False,MagicResist 70.0 Tactics 70.0 Wrestling 70.0,False,30,"Covetous, Hythloth, Sorcerers"
+Ghoul,Ghoul,Monsters\Humanoid\Melee,Melee,Closest (default),76-100,46,60,7,9,76-95,36-60,28,2500,-2500,False,MagicResist 60.0 Tactics 60.0 Wrestling 55.0,False,1135,"Deceit, LostLands, Outdoors, South"
+Greater Mongbat,GreaterMongbat,Monsters\Humanoid\Melee,Melee,Closest (default),56-80,34,48,5,7,61-80,26-50,10,450,-450,False,Tactics 50.0 Wrestling 35.0 MagicResist 30.0,True,182,"Abyss, TerMur"
+Guardian,Guardian,Monsters\Humanoid\Melee,Archer,Aggressor,,,,,,,,,,,False,,False,0,
+Headless One,HeadlessOne,Monsters\Humanoid\Melee,Melee,Closest (default),26-50,16,30,5,10,36-55,16-30,18,450,-450,False,Tactics 40.0 Wrestling 40.0 MagicResist 20.0,False,629,"Covetous, FanDancersDojo, LostLands, Outdoors"
+Horde Minion,HordeMinion,Monsters\Humanoid\Melee,Melee,Closest (default),16-40,10,24,5,10,31-60,11-25,18,500,-500,False,Wrestling 40.0 Tactics 15.0 MagicResist 10.0,False,50,"FanDancersDojo, Outdoors"
+Juggernaut,Juggernaut,Monsters\Humanoid\Melee,Melee,Closest (default),301-400,181,240,12,19,51-70,51-100,70,12000,-12000,False,MagicResist 150.0 Anatomy 100.0 Tactics 100.0 Wrestling 100.0,False,4,Outdoors
+Khaldun Revenant,KhaldunRevenant,Monsters\Humanoid\Melee,Melee,Closest (default),401-500,241,300,20,30,296-315,101-200,60,0,0,False,MagicResist 150.0 Swords 150.0 Tactics 100.0 Wrestling 100.0,False,0,
+Khaldun Summoner,KhaldunSummoner,Monsters\Humanoid\Melee,Mage,Closest (default),351-400,421,480,5,15,101-150,502-700,36,10000,-10000,True,Meditation 130.0 Wrestling 100.0 Tactics 100.0 MagicResist 100.0,False,3,Khaldun
+Khaldun Zealot,KhaldunZealot,Monsters\Humanoid\Melee,Melee,Closest (default),351-400,448,470,15,25,151-165,76-100,40,10000,-10000,False,Swords 130.0 Anatomy 130.0 MagicResist 100.0 Tactics 100.0,False,3,Khaldun
+Moloch,Moloch,Monsters\Humanoid\Melee,Melee,Closest (default),331-360,171,200,15,23,66-85,41-65,32,7500,-7500,False,Tactics 90.0 Wrestling 90.0 MagicResist 75.0,False,16,"Outdoors, PalaceOfParoxysmus"
+Mongbat,Mongbat,Monsters\Humanoid\Melee,Melee,Closest (default),6-10,4,6,1,2,26-38,6-14,10,150,-150,False,MagicResist 14.0 Tactics 10.0 Wrestling 10.0,True,1055,"Ankh, LostLands, Outdoors, Sorcerers"
+Mummy,Mummy,Monsters\Humanoid\Melee,Melee,Closest (default),346-370,208,222,13,23,71-90,26-40,50,4000,-4000,False,Tactics 50.0 Wrestling 50.0 MagicResist 40.0,False,76,"Ankh, Covetous, Deceit, Doom"
+Ogre,Ogre,Monsters\Humanoid\Melee,Melee,Closest (default),166-195,100,117,9,11,46-65,46-70,32,3000,-3000,False,Wrestling 80.0 MagicResist 70.0 Tactics 70.0,False,1879,"Despise, Outdoors, Sanctuary, South"
+Ogre Lord,OgreLord,Monsters\Humanoid\Melee,Melee,Closest (default),767-945,476,552,20,25,66-75,46-70,50,15000,-15000,False,MagicResist 140.0 Tactics 100.0 Wrestling 100.0,False,36,"Despise, Sanctuary, Towns"
+Orc,Orc,Monsters\Humanoid\Melee,Melee,Closest (default),96-120,58,72,5,7,81-105,36-60,28,1500,-1500,False,Tactics 80.0 MagicResist 75.0 Wrestling 70.0,False,3367,"LostLands, OrcCaves, OrcForts, Outdoors"
+Orc Bomber,OrcBomber,Monsters\Humanoid\Melee,Melee,Closest (default),147-215,95,123,1,8,91-115,61-85,30,2500,-2500,False,Tactics 90.0 MagicResist 85.0 Swords 85.0 Wrestling 85.0,False,30,"OrcCaves, OrcForts, Outdoors, Sanctuary"
+Orc Brute,OrcBrute,Monsters\Humanoid\Melee,Melee,Closest (default),767-945,476,552,20,25,66-75,46-70,50,15000,-15000,False,MagicResist 140.0 Macing 100.0 Tactics 100.0 Wrestling 100.0,False,18,"OrcCaves, OrcForts, Sanctuary"
+Orc Captain,OrcCaptain,Monsters\Humanoid\Melee,Melee,Closest (default),111-145,67,87,5,15,101-135,86-110,34,2500,-2500,False,Tactics 100.0 Swords 95.0 MagicResist 85.0,False,51,"OrcCaves, Outdoors, Sanctuary"
+Orcish Lord,OrcishLord,Monsters\Humanoid\Melee,Melee,Closest (default),147-215,95,123,4,14,91-115,61-85,,2500,-2500,False,Tactics 90.0 MagicResist 85.0 Swords 85.0 Wrestling 85.0,False,130,"LostLands, OrcCaves, OrcForts, Outdoors"
+Ratman,Ratman,Monsters\Humanoid\Melee,Melee,Closest (default),96-120,58,72,4,5,81-100,36-60,28,1500,-1500,False,Tactics 75.0 Wrestling 75.0 MagicResist 60.0,False,1433,"Ankh, Ice, LostLands, Outdoors"
+Ratman Archer,RatmanArcher,Monsters\Humanoid\Melee,Archer,Closest (default),146-180,88,108,4,10,101-130,116-140,56,6500,-6500,False,Anatomy 100.0 Archery 90.0 MagicResist 90.0 Tactics 75.0,False,135,"Ankh, Ice, Outdoors, Sanctuary"
+Restless Soul,RestlessSoul,Monsters\Humanoid\Melee,Melee,Closest (default),26-40,16,24,1,10,26-40,26-40,6,500,-500,False,MagicResist 30.0 Swords 30.0 Tactics 30.0 Wrestling 30.0,False,3,Doom
+Rotting Corpse,RottingCorpse,Monsters\Humanoid\Melee,Melee,Closest (default),301-350,1200,1200,8,10,75-75,151-200,40,6000,-6000,False,MagicResist 250.0 Poisoning 120.0 Tactics 100.0 Wrestling 100.0,False,62,"Abyss, Ankh, Bedlam, Covetous"
+Savage,Savage,Monsters\Humanoid\Melee,Melee,Closest (default),96-115,,,23,27,86-105,51-65,,1000,-1000,False,Fencing 82.5 Macing 82.5 Poisoning 82.5 Swords 82.5,False,70,"LostLands, Outdoors, Towns"
+Savage Rider,SavageRider,Monsters\Humanoid\Melee,Melee,Closest (default),151-170,,,29,34,92-130,51-65,,1000,-1000,False,Fencing 95.0 Macing 95.0 MagicResist 95.0 Swords 95.0,False,24,"LostLands, Outdoors, Towns"
+Shadow Fiend,ShadowFiend,Monsters\Humanoid\Melee,Melee,Closest (default),46-55,28,33,10,22,121-130,46-55,,1000,-1000,False,MagicResist 30.0 Tactics 30.0 Wrestling 30.0,False,15,Khaldun
+Skeletal Knight,SkeletalKnight,Monsters\Humanoid\Melee,Melee,Closest (default),196-250,118,150,8,18,76-95,36-60,40,3000,-3000,False,Tactics 100.0 Wrestling 95.0 MagicResist 80.0,False,167,"Abyss, Ankh, Covetous, Deceit"
+Skeleton,Skeleton,Monsters\Humanoid\Melee,Melee,Closest (default),56-80,34,48,3,7,56-75,16-40,16,450,-450,False,MagicResist 60.0 Tactics 60.0 Wrestling 55.0,False,1866,"Abyss, Ankh, Bedlam, Covetous"
+Spectral Armour,SpectralArmour,Monsters\Humanoid\Melee,Melee,Closest (default),101-110,178,201,10,22,101-110,101-110,40,7000,-7000,False,Wrestling 100.0 Tactics 100.0 MagicResist 100,False,3,Khaldun
+Stone Gargoyle,StoneGargoyle,Monsters\Humanoid\Melee,Melee,Closest (default),246-275,148,165,11,17,76-95,81-105,50,4000,-4000,False,MagicResist 100.0 Tactics 100.0 Wrestling 100.0,False,32,"Hythloth, LostLands, Outdoors, Rock"
+Strong Mongbat,StrongMongbat,Monsters\Humanoid\Melee,Melee,Closest (default),6-10,4,6,5,7,26-38,6-14,10,150,-150,False,Tactics 50.0 Wrestling 35.0 MagicResist 30.0,True,114,Outdoors
+Troll,Troll,Monsters\Humanoid\Melee,Melee,Closest (default),176-205,106,123,8,14,46-65,46-70,40,3500,-3500,False,Tactics 70.0 Wrestling 70.0 MagicResist 60.0,False,2399,"Despise, LostLands, Outdoors, South"
+Zombie,Zombie,Monsters\Humanoid\Melee,Melee,Closest (default),46-70,28,42,3,7,31-50,26-40,18,600,-600,False,Tactics 50.0 Wrestling 50.0 MagicResist 40.0,False,1361,"Ankh, Bedlam, Covetous, Deceit"
+Exodus Minion,ExodusMinion,Monsters\LBR\Exodus,Melee,Closest (default),851-950,511,570,16,22,71-80,61-90,65,18000,-18000,False,MagicResist 100.0 Tactics 100.0 Wrestling 100.0,False,11,Exodus
+Exodus Overseer,ExodusOverseer,Monsters\LBR\Exodus,Melee,Closest (default),561-650,331,390,13,19,76-95,61-90,50,10000,-10000,False,MagicResist 98.0 Tactics 98.0 Wrestling 98.0,False,10,"Exodus, Outdoors"
+Chaos Dragoon,ChaosDragoon,Monsters\LBR\Jukas,Melee,Closest (default),176-225,176,225,24,26,81-95,61-85,,5000,-5000,False,MagicResist 97.5 Fencing 92.5 Macing 92.5 Swords 92.5,False,0,
+Chaos Dragoon Elite,ChaosDragoonElite,Monsters\LBR\Jukas,Mage,Closest (default),276-350,276,350,29,34,66-90,126-150,,8000,-8000,True,MagicResist 110.0 Tactics 100.0 Anatomy 100.0 Magery 100.0,False,0,
+Juka Lord,JukaLord,Monsters\LBR\Jukas,Archer,Closest,401-500,241,300,10,12,81-100,151-200,28,15000,-15000,False,MagicResist 130.0 Anatomy 100.0 Archery 100.0 Healing 100.0,False,18,"Outdoors, Wrong"
+Juka Mage,JukaMage,Monsters\LBR\Jukas,Mage,Closest (default),201-300,121,180,4,10,71-90,451-500,16,15000,-15000,True,MagicResist 150.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,22,"Outdoors, Wrong"
+Juka Warrior,JukaWarrior,Monsters\LBR\Jukas,Melee,Closest (default),251-350,151,210,7,9,61-80,101-150,22,10000,-10000,False,MagicResist 130.0 Anatomy 90.0 Fencing 90.0 Macing 90.0,False,60,"Outdoors, Wrong"
+Meer Captain,MeerCaptain,Monsters\LBR\Meers,Archer,Evil,96-110,58,66,5,15,186-200,96-110,28,2000,5000,False,Archery 100.0 MagicResist 100.0 Swords 100.0 Tactics 100.0,False,19,"Outdoors, Towns"
+Meer Eternal,MeerEternal,Monsters\LBR\Meers,Mage,Evil,416-505,250,303,11,13,146-165,566-655,34,18000,18000,True,MagicResist 200.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,18,"Outdoors, Towns"
+Meer Mage,MeerMage,Monsters\LBR\Meers,Mage,Evil,171-200,103,120,24,26,126-145,276-305,16,8000,8000,True,EvalInt 100.0 MagicResist 100.0 Meditation 95.0 Tactics 90.0,False,20,"Outdoors, Towns"
+Meer Warrior,MeerWarrior,Monsters\LBR\Meers,Melee,Evil,86-100,52,60,12,19,186-200,86-100,22,2000,5000,False,MagicResist 100.0 Tactics 100.0 Wrestling 100.0,False,23,"Outdoors, Towns"
+Hell Hound,HellHound,Monsters\Mammal\Melee,Melee,Closest (default),102-150,66,125,11,17,81-105,36-60,30,3400,-3400,False,,True,203,"Abyss, Ankh, FanDancersDojo, Fire"
+Vorpal Bunny,VorpalBunny,Monsters\Mammal\Melee,Melee,Closest (default),15-15,2000,2000,1,1,2000-2000,1000-1000,4,1000,0,False,MagicResist 200.0 Tactics 5.0 Wrestling 5.0,False,0,
+Dark Wisp,DarkWisp,Monsters\Misc\Magic,Mage,Aggressor,196-225,118,135,17,18,196-225,196-225,40,4000,-4000,True,EvalInt 80.0 Magery 80.0 MagicResist 80.0 Tactics 80.0,False,30,Abyss
+Ethereal Warrior,EtherealWarrior,Monsters\Misc\Magic,Mage,Evil,586-785,352,471,13,19,177-255,351-450,120,7000,7000,True,EvalInt 100.0 Magery 100.0 Meditation 100.0 MagicResist 100.0,False,4,Towns
+Pixie,Pixie,Monsters\Misc\Magic,Mage,Evil,21-30,13,18,9,15,301-400,201-250,100,7000,7000,True,MagicResist 150.0 EvalInt 100.0 Magery 100.0 Meditation 100.0,False,95,"Abyss, Ankh, Outdoors, South"
+Shadow Wisp,ShadowWisp,Monsters\Misc\Magic,Mage,Aggressor,16-40,10,24,5,10,16-45,11-25,18,500,,True,Magery 50.0 EvalInt 40.0 Meditation 40.0 Wrestling 40.0,False,10,PrismOfLight
+Wisp,Wisp,Monsters\Misc\Magic,Mage,Aggressor,196-225,118,135,17,18,196-225,196-225,40,4000,0,True,EvalInt 80.0 Magery 80.0 MagicResist 80.0 Tactics 80.0,False,291,"Abyss, Ankh, Outdoors, PrismOfLight"
+Animated Weapon,AnimatedWeapon,Monsters\Misc\Melee,Melee,Closest (default),,,,14,18,,10-10,,0,0,False,,False,0,
+Blade Spirits,BladeSpirits,Monsters\Misc\Melee,Melee,Closest (default),150-150,,,10,14,150-150,100-100,40,0,0,False,Tactics 90.0 Wrestling 90.0 MagicResist 70.0,False,0,
+Centaur,Centaur,Monsters\Misc\Melee,Melee,Aggressor,202-300,130,172,13,24,104-260,91-100,50,6500,0,False,Anatomy 115.0 Archery 100.0 Tactics 100.0 Wrestling 100.0,False,0,
+Energy Vortex,EnergyVortex,Monsters\Misc\Melee,Melee,Closest (default),200-200,,,14,17,200-200,100-100,40,0,0,False,Wrestling 120.0 Tactics 100.0 MagicResist 99.9,False,0,
+Frost Ooze,FrostOoze,Monsters\Misc\Melee,Melee,Closest (default),18-30,13,17,3,9,16-21,16-20,38,450,-450,False,Wrestling 40.0 Tactics 34.0 MagicResist 10.0,False,10,"Ice, Outdoors"
+Golem,Golem,Monsters\Misc\Melee,Melee,Closest (default),,,,,,,,,10,10,False,MagicResist 150.1 Tactics 60.1 Wrestling 60.1,False,28,"Exodus, Outdoors, Wrong"
+Plague Beast,PlagueBeast,Monsters\Misc\Melee,Melee,Closest (default),302-500,318,404,20,24,80-80,16-20,30,13000,-13000,False,Tactics 100.0 Wrestling 100.0 MagicResist 35.0,False,225,"LostLands, Outdoors, PalaceOfParoxysmus"
+Plague Beast Lord,PlagueBeastLord,Monsters\Misc\Melee,Melee,None,500-500,1800,1800,20,25,100-100,30-30,50,2000,-2000,False,Tactics 100 Wrestling 100,False,44,PalaceOfParoxysmus
+Plague Spawn,PlagueSpawn,Monsters\Misc\Melee,Melee,Closest (default),201-300,121,180,11,17,80-80,16-20,20,1000,-1000,False,Wrestling 50.0 MagicResist 25.0 Tactics 25.0,False,234,"Outdoors, PalaceOfParoxysmus"
+Sand Vortex,SandVortex,Monsters\Misc\Melee,Melee,Closest (default),96-120,51,62,3,16,171-195,76-100,28,4500,-4500,False,MagicResist 150.0 Wrestling 80.0 Tactics 70.0,False,39,"Outdoors, South, TerMur"
+Slime,Slime,Monsters\Misc\Melee,Melee,Closest (default),22-34,15,19,1,5,16-21,16-20,8,300,-300,False,Poisoning 50.0 Tactics 34.0 Wrestling 34.0 MagicResist 20.0,True,226,"Covetous, Fire, Outdoors, Underworld"
+Cu Sidhe,CuSidhe,Monsters\ML\Animal,Animal,Aggressor,1200-1225,1010,1275,21,28,150-170,250-285,,5000,5000,False,Tactics 99.3 Healing 98.9 Wrestling 96.8 MagicResist 90.0,True,22,TwistedWeald
+Ferret,Ferret,Monsters\ML\Animal,Animal,Aggressor,41-48,45,50,7,9,55-55,75-75,,,,False,MagicResist 4.0 Tactics 4.0 Wrestling 4.0,True,4,PrismOfLight
+Raging Grizzly Bear,RagingGrizzlyBear,Monsters\ML\Animal,Animal,Aggressor,1251-1550,751,930,18,23,801-1050,151-400,24,10000,10000,False,Tactics 110.5 Wrestling 88.1 MagicResist 54.6 Anatomy 0,False,0,
+Squirrel,Squirrel,Monsters\ML\Animal,Animal,Aggressor,44-50,42,50,1,2,35-35,5-5,,,,False,MagicResist 4.0 Tactics 4.0 Wrestling 4.0,True,13,Labyrinth
+Red Death,RedDeath,Monsters\ML\Bedlam,Melee,Closest,319-324,1540,1605,25,29,241-244,242-255,,28000,-28000,False,Anatomy 144.0 Wrestling 143.7 MagicResist 142.3 Tactics 142.2,False,1,Bedlam
+Hydra,Hydra,Monsters\ML\Blighted Grove,Melee,Closest (default),801-828,1480,1500,21,26,102-118,102-120,,,,False,Wrestling 117.4 Tactics 109.8 MagicResist 98.5 Anatomy 79.8,False,16,"Abyss, BlightedGrove"
+Fetid Essence,FetidEssence,Monsters\ML\Humanoid\Magic,Mage,Closest (default),101-150,551,650,21,25,210-250,451-550,,3700,-3700,True,MagicResist 108.8 Magery 101.7 Poisoning 100 Meditation 99.4,False,0,
+Interred Grizzle,InterredGrizzle,Monsters\ML\Humanoid\Magic,Mage,Closest (default),451-500,1500,1500,16,19,201-250,801-850,,3700,-3700,True,Wrestling 109.4 Tactics 105.1 Magery 89.6 MagicResist 87.3,False,62,"Abyss, PalaceOfParoxysmus"
+M L Dryad,MLDryad,Monsters\ML\Humanoid\Magic,Mage,Evil,132-149,304,321,11,20,152-168,251-280,28,5000,5000,True,MagicResist 120.0 Meditation 90.0 EvalInt 80.0 Magery 80.0,False,0,
+Satyr,Satyr,Monsters\ML\Humanoid\Magic,Animal,Aggressor,177-195,350,400,13,24,251-269,153-170,28,5000,0,False,Tactics 100.0 Wrestling 100.0 MagicResist 65.0,False,20,TwistedWeald
+Corrupted Soul,CorruptedSoul,Monsters\ML\Humanoid\Melee,Melee,Closest (default),102-115,61,69,4,40,101-115,203-215,6,5000,-5000,False,Tactics 89.9 MagicResist 89.4 Wrestling 88.7,False,0,
+Feral Treefellow,FeralTreefellow,Monsters\ML\Humanoid\Melee,Melee,Evil,1351-1600,1170,1320,26,35,301-550,651-900,24,12500,12500,False,Tactics 90.0 Wrestling 85.0 MagicResist 55.0,False,60,TerMur
+Minotaur,Minotaur,Monsters\ML\Humanoid\Melee,Melee,Closest (default),301-340,301,340,11,20,91-110,31-50,28,5000,-5000,False,Tactics 97.8 Wrestling 92.1 MagicResist 64.0 Meditation 0,False,31,Labyrinth
+Minotaur Captain,MinotaurCaptain,Monsters\ML\Humanoid\Melee,Melee,Closest (default),401-425,401,440,11,20,91-110,31-50,28,7000,-7000,False,Tactics 109.9 Wrestling 107.2 MagicResist 73.6 Anatomy 6.3,False,17,Labyrinth
+Minotaur Scout,MinotaurScout,Monsters\ML\Humanoid\Melee,Melee,Closest (default),353-375,354,383,11,20,111-130,34-50,28,5000,-5000,False,Wrestling 104.5 Tactics 103.6 MagicResist 67.5 Anatomy 0,False,26,Labyrinth
+Pestilent Bandage,PestilentBandage,Monsters\ML\Humanoid\Melee,Melee,Closest (default),691-740,415,445,13,23,141-180,51-80,28,20000,-20000,False,Tactics 85.0 MagicResist 80.0 Wrestling 75.0 Poisoning 10.0,False,0,
+Tormented Minotaur,TormentedMinotaur,Monsters\ML\Humanoid\Melee,Melee,Closest (default),822-930,4000,4200,16,30,401-415,128-138,,20000,-20000,False,MagicResist 116.3 Wrestling 111.0 Tactics 102.8,False,0,
+Troglodyte,Troglodyte,Monsters\ML\Humanoid\Melee,Melee,Closest (default),148-217,302,340,11,14,91-120,51-70,28,5000,-5000,False,Healing 95.0 Anatomy 94.8 Tactics 94.7 Wrestling 93.5,False,6,PaintedCaves
+Greater Dragon,GreaterDragon,Monsters\ML\Misc\Magic,Mage,Closest (default),1025-1425,1000,2000,24,33,81-148,475-675,60,22000,-15000,True,Wrestling 145.0 EvalInt 140.0 Magery 140.0 MagicResist 140.0,True,0,
+Corrosive Slime,CorrosiveSlime,Monsters\ML\Misc\Melee,Melee,Closest (default),22-34,15,19,1,5,16-21,16-20,8,300,-300,False,Poisoning 49.1 Tactics 26.1 Wrestling 26.1 MagicResist 18.9,True,142,"Abyss, PalaceOfParoxysmus"
+Reptalon,Reptalon,Monsters\ML\Misc\Melee,Melee,Closest (default),1001-1025,833,931,21,28,152-164,251-289,,,,False,Wrestling 118.2 Tactics 108.2 MagicResist 89.9 Anatomy 59.7,True,6,Labyrinth
+Grobu,Grobu,Monsters\ML\Painted Caves,Melee,Closest,192-210,1235,1299,15,18,132-150,50-52,,1000,1000,False,Wrestling 119.0 Tactics 116.5 MagicResist 83.7,False,6,PaintedCaves
+Corporeal Brume,CorporealBrume,Monsters\ML\Prism of Light,Melee,Closest (default),400-450,1150,1250,21,25,100-150,50-60,,12000,-12000,False,Wrestling 115.0 Tactics 115.0 Anatomy 110.0 MagicResist 95.0,False,0,
+Crystal Daemon,CrystalDaemon,Monsters\ML\Prism of Light,Mage,Closest (default),140-200,200,220,16,20,120-150,800-850,,15000,-15000,True,Magery 130.0 MagicResist 110.0 EvalInt 110.0 Meditation 110.0,False,6,PrismOfLight
+Crystal Lattice Seeker,CrystalLatticeSeeker,Monsters\ML\Prism of Light,Mage,Closest (default),550-850,350,550,13,19,190-250,350-450,,17000,-17000,True,EvalInt 100.0 Magery 100.0 Meditation 100.0 MagicResist 100.0,False,16,PrismOfLight
+Crystal Vortex,CrystalVortex,Monsters\ML\Prism of Light,Melee,Closest (default),800-900,350,400,15,20,500-600,200-200,,17000,-17000,False,MagicResist 120.0 Tactics 120.0 Wrestling 120.0,False,14,PrismOfLight
+Mantra Effervescence,MantraEffervescence,Monsters\ML\Prism of Light,Mage,Closest (default),130-150,150,250,21,25,120-130,150-230,,6500,-6500,True,MagicResist 115.0 Magery 110.0 Meditation 100.0 EvalInt 90.0,False,0,
+Protector,Protector,Monsters\ML\Prism of Light,Melee,Closest (default),700-800,350,450,6,12,100-150,50-75,,10000,-10000,False,Wrestling 100.0 Tactics 100.0 Anatomy 100.0 MagicResist 70.0,False,12,PrismOfLight
+Unfrozen Mummy,UnfrozenMummy,Monsters\ML\Prism of Light,Mage,Closest (default),450-500,1500,1500,16,20,200-250,800-850,,25000,-25000,True,MagicResist 250.0 Wrestling 100.0 Tactics 100.0 Meditation 80.0,False,4,PrismOfLight
+Ilhenir,Ilhenir,Monsters\ML\Special,Mage,Closest (default),1105-1350,9000,9000,21,28,82-160,505-750,44,50000,-50000,True,MagicResist 120.0 Tactics 119.9 Wrestling 119.9 Anatomy 117.5,False,0,
+Meraktus,Meraktus,Monsters\ML\Special,Melee,Closest (default),1419-1438,4100,4200,16,30,309-413,129-131,28,70000,-70000,False,Tactics 117.0 MagicResist 111.3 Wrestling 105.0 Anatomy 0,False,0,Labyrinth
+Twaulo,Twaulo,Monsters\ML\Special,Melee,Closest (default),1751-1950,7500,7500,19,24,251-450,801-1000,50,50000,50000,False,Anatomy 115.0 Archery 100.0 Tactics 100.0 Wrestling 100.0,False,0,
+Changeling,Changeling,Monsters\ML\Twisted Weald,Mage,Closest (default),36-105,201,211,9,15,212-262,317-399,,15000,-15000,True,MagicResist 132.2 Tactics 108.3 Magery 99.5 EvalInt 98.8,False,110,"BlightedGrove, Sanctuary, TwistedWeald"
+Swoop,Swoop,Monsters\ML\Twisted Weald,Melee,Closest (default),100-150,1500,2000,20,30,400-500,80-90,,18000,0,False,Wrestling 140.0 Tactics 140.0 MagicResist 105.0,False,1,TwistedWeald
+Agapite Elemental,AgapiteElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,28,28,126-145,71-92,32,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Bronze Elemental,BronzeElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,29,5000,-5000,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Copper Elemental,CopperElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,26,4800,-4800,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Dull Copper Elemental,DullCopperElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,20,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,49,"Shame, Sorcerers, YomutsoMines"
+Golden Elemental,GoldenElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,60,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Shadow Iron Elemental,ShadowIronElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,23,4500,-4500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Valorite Elemental,ValoriteElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,28,28,126-145,71-92,38,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Verite Elemental,VeriteElemental,Monsters\Ore Elementals,Melee,Closest (default),226-255,136,153,9,16,126-145,71-92,35,3500,-3500,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Reaper,Reaper,Monsters\Plant\Magic,Mage,Closest (default),66-215,40,129,9,11,66-75,101-250,40,3500,-3500,True,MagicResist 125.0 EvalInt 100.0 Magery 100.0 Tactics 60.0,False,1497,"BlightedGrove, LostLands, Outdoors, South"
+Bogling,Bogling,Monsters\Plant\Melee,Melee,Closest (default),96-120,58,72,5,7,91-115,21-45,28,450,-450,False,MagicResist 100.0 Tactics 80.0 Wrestling 75.0,False,339,"BlightedGrove, LostLands, Outdoors"
+Bog Thing,BogThing,Monsters\Plant\Melee,Melee,Closest (default),801-900,481,540,10,23,46-65,36-50,28,8000,-8000,False,MagicResist 95.0 Tactics 85.0 Wrestling 80.0,False,129,"BlightedGrove, LostLands, Outdoors"
+Corpser,Corpser,Monsters\Plant\Melee,Melee,Closest (default),156-180,94,108,10,23,26-45,26-40,18,1000,-1000,False,Tactics 60.0 Wrestling 60.0 MagicResist 20.0,False,1478,"BlightedGrove, Covetous, LostLands, OrcCaves"
+Quagmire,Quagmire,Monsters\Plant\Melee,Melee,Closest (default),101-130,91,105,10,14,66-85,31-55,32,1500,-1500,False,Wrestling 80.0 MagicResist 75.0 Tactics 60.0,False,12,"Outdoors, TwistedWeald"
+Swamp Tentacle,SwampTentacle,Monsters\Plant\Melee,Melee,Closest (default),96-120,58,72,6,12,66-85,16-30,28,3000,-3000,False,Tactics 80.0 Wrestling 80.0 MagicResist 20.0,False,121,"BlightedGrove, LostLands, Outdoors"
+Whipping Vine,WhippingVine,Monsters\Plant\Melee,Melee,Closest (default),251-300,,,7,25,76-100,26-40,45,1000,-1000,False,MagicResist 70.0 Tactics 70.0 Wrestling 70.0,False,152,"BlightedGrove, Outdoors, TwistedWeald"
+Raptor,Raptor,Monsters\Reptile,Melee,Closest (default),404-471,343,400,11,17,132-155,105-145,,7500,-7500,False,Tactics 100.0 Wrestling 95.1 MagicResist 90.0,True,108,TerMur
+Slith,Slith,Monsters\Reptile,Melee,Closest (default),129-136,84,85,6,24,72-75,12-13,,,,False,Wrestling 77.1 Tactics 76.4 MagicResist 63.5,True,184,TerMur
+Stone Slith,StoneSlith,Monsters\Reptile,Melee,Closest (default),250-300,154,166,6,24,76-90,34-69,,,,False,MagicResist 95.1 Tactics 88.6 Wrestling 87.4 Anatomy 2.9,True,113,TerMur
+Toxic Slith,ToxicSlith,Monsters\Reptile,Melee,Closest (default),223-306,197,215,6,24,231-258,30-35,,,,False,Poisoning 110.0 MagicResist 98.3 Wrestling 95.1 Tactics 90.9,False,80,TerMur
+Ancient Wyrm,AncientWyrm,Monsters\Reptile\Magic,Mage,Closest (default),1096-1185,658,711,29,35,86-175,686-775,70,22500,-22500,True,MagicResist 150.0 EvalInt 100.0 Magery 100.0 Tactics 100.0,False,5,"Ancientlair, Destard, Outdoors"
+Deep Sea Serpent,DeepSeaSerpent,Monsters\Reptile\Magic,Mage,Closest (default),251-425,151,255,6,14,87-135,87-155,60,6000,-6000,False,MagicResist 75.0 Tactics 70.0 Wrestling 70.0,False,2999,SeaLife
+Dragon,Dragon,Monsters\Reptile\Magic,Mage,Closest (default),796-825,478,495,16,22,86-105,436-475,60,15000,-15000,False,MagicResist 100.0 Tactics 100.0 Wrestling 92.5 EvalInt 40.0,True,51,"Ankh, Covetous, Destard, Outdoors"
+Leviathan,Leviathan,Monsters\Reptile\Magic,Mage,Closest (default),1000-1000,1500,1500,25,33,501-520,501-515,50,24000,-24000,True,EvalInt 107.5 Magery 107.5 MagicResist 107.5 Meditation 107.5,False,0,
+Ophidian Archmage,OphidianArchmage,Monsters\Reptile\Magic,Mage,Closest (default),281-305,169,183,5,10,191-215,226-250,44,11500,-11500,True,EvalInt 100.0 Magery 100.0 MagicResist 97.5 Tactics 87.5,False,36,"LostLands, TerathanKeep"
+Ophidian Mage,OphidianMage,Monsters\Reptile\Magic,Mage,Closest (default),181-205,109,123,5,10,191-215,96-120,30,4000,-4000,True,EvalInt 100.0 Magery 100.0 MagicResist 97.5 Tactics 87.5,False,42,"LostLands, TerathanKeep"
+Ophidian Matriarch,OphidianMatriarch,Monsters\Reptile\Magic,Mage,Closest (default),416-505,250,303,11,13,96-115,366-455,50,16000,-16000,True,EvalInt 100.0 Magery 100.0 MagicResist 100.0 Wrestling 80.0,False,36,"LostLands, TerathanKeep"
+Sea Serpent,SeaSerpent,Monsters\Reptile\Magic,Mage,Closest (default),168-225,110,127,7,13,58-85,53-95,30,6000,-6000,False,MagicResist 75.0 Tactics 70.0 Wrestling 70.0,False,3015,"SeaLife, Shame"
+Serpentine Dragon,SerpentineDragon,Monsters\Reptile\Magic,Mage,Evil,111-140,480,480,5,12,201-220,1001-1040,36,15000,15000,True,Magery 120.0 EvalInt 110.0 Meditation 100.0 MagicResist 100.0,False,1,Ankh
+Shadow Wyrm,ShadowWyrm,Monsters\Reptile\Magic,Mage,Closest (default),898-1030,558,599,29,35,68-200,488-620,70,22500,-22500,True,MagicResist 130.0 EvalInt 100.0 Magery 100.0 Tactics 100.0,False,4,Destard
+Skeletal Dragon,SkeletalDragon,Monsters\Reptile\Magic,Mage,Closest (default),898-1030,558,599,29,35,68-200,488-620,80,22500,-22500,True,MagicResist 130.0 Necromancy 130.0 SpiritSpeak 130.0 EvalInt 100.0,False,1,Ratmancave
+White Wyrm,WhiteWyrm,Monsters\Reptile\Magic,Mage,Closest (default),721-760,433,456,17,25,101-130,386-425,64,18000,-18000,True,EvalInt 100.0 Magery 100.0 MagicResist 100.0 Tactics 100.0,True,2,Ice
+Drake,Drake,Monsters\Reptile\Melee,Melee,Closest (default),401-430,241,258,11,17,133-152,101-140,46,5500,-5500,False,Tactics 90.0 MagicResist 80.0 Wrestling 80.0,True,99,"Ankh, Covetous, Destard, Labyrinth"
+Harpy,Harpy,Monsters\Reptile\Melee,Melee,Closest (default),96-120,58,72,5,7,86-110,51-75,28,2500,-2500,False,Tactics 100.0 Wrestling 90.0 MagicResist 65.0,False,1333,"BlightedGrove, Covetous, LostLands, Outdoors"
+Kraken,Kraken,Monsters\Reptile\Melee,Melee,Closest (default),756-780,454,468,19,33,226-245,26-40,50,11000,-11000,False,Tactics 60.0 Wrestling 60.0 MagicResist 20.0,False,3021,"SeaLife, Shame, Underworld"
+Lizardman,Lizardman,Monsters\Reptile\Melee,Melee,Closest (default),96-120,58,72,5,7,86-105,36-60,28,1500,-1500,False,Tactics 80.0 Wrestling 70.0 MagicResist 60.0,False,2518,"Despise, LostLands, Outdoors"
+Ophidian Knight,OphidianKnight,Monsters\Reptile\Melee,Melee,Closest (default),417-595,266,342,16,19,166-175,46-70,40,10000,-10000,False,Tactics 100.0 Wrestling 100.0 Poisoning 80.0 MagicResist 80.0,False,48,"LostLands, TerathanKeep"
+Ophidian Warrior,OphidianWarrior,Monsters\Reptile\Melee,Melee,Closest (default),150-320,128,155,5,11,94-190,64-160,36,4500,-4500,False,Tactics 90.0 MagicResist 85.0 Swords 85.0,False,62,"LostLands, Outdoors, TerathanKeep"
+Scorpion,Scorpion,Monsters\Reptile\Melee,Melee,Closest (default),73-115,50,63,5,10,76-95,16-30,28,2000,-2000,False,Poisoning 100.0 Tactics 75.0 Wrestling 65.0 MagicResist 35.0,True,270,"Labyrinth, LostLands, Outdoors, Shame"
+Stone Harpy,StoneHarpy,Monsters\Reptile\Melee,Melee,Closest (default),296-320,178,192,8,16,86-110,51-75,50,4500,-4500,False,Tactics 100.0 Wrestling 100.0 MagicResist 65.0,False,33,"Covetous, LostLands, Outdoors, Towns"
+Wyvern,Wyvern,Monsters\Reptile\Melee,Melee,Closest (default),202-240,125,141,8,19,153-172,51-90,40,4000,-4000,False,Tactics 90.0 Poisoning 80.0 MagicResist 80.0 Wrestling 80.0,False,133,"Abyss, Destard, LostLands, Outdoors"
+Bake Kitsune,BakeKitsune,Monsters\SE,Mage,Closest (default),171-220,301,350,15,22,126-145,376-425,,8000,-8000,True,MagicResist 100.0 EvalInt 90.0 Magery 90.0 Tactics 90.0,True,56,Outdoors
+Deathwatch Beetle,DeathwatchBeetle,Monsters\SE,Melee,Aggressor,136-160,121,145,5,10,41-52,31-40,,1400,-1400,False,Tactics 77.0 Wrestling 60.0 MagicResist 58.0 Anatomy 34.0,True,264,Outdoors
+Deathwatch Beetle Hatchling,DeathwatchBeetleHatchling,Monsters\SE,Melee,Aggressor,26-50,51,60,2,8,41-52,21-30,,700,-700,False,Tactics 57.0 Wrestling 40.0 MagicResist 38.0 Anatomy 24.0,False,180,Outdoors
+Elite Ninja,EliteNinja,Monsters\SE,Melee,Closest (default),126-225,251,350,12,20,175-275,151-165,,8500,-8500,False,Tactics 130.0 Anatomy 120.0 Wrestling 120.0 Fencing 120.0,False,29,Outdoors
+Fan Dancer,FanDancer,Monsters\SE,Melee,Closest (default),301-375,351,430,12,17,201-255,21-25,,9000,-9000,False,MagicResist 110.0 Tactics 95.0 Wrestling 95.0 Anatomy 95.0,False,67,"FanDancersDojo, Outdoors"
+Fire Beetle,FireBeetle,Monsters\SE,Melee,Closest (default),300-300,200,200,7,20,65-100,500-500,,4000,-4000,False,Tactics 100.0 Wrestling 100.0 MagicResist 90.0,True,1,YomutsoMines
+Kappa,Kappa,Monsters\SE,Melee,Closest (default),186-230,151,180,6,12,51-75,41-55,,1700,-1700,False,Tactics 89.0 MagicResist 70.0 Wrestling 70.0,False,178,Outdoors
+Kaze Kemono,KazeKemono,Monsters\SE,Mage,Closest (default),201-275,251,330,15,20,101-155,101-105,,8000,-8000,True,MagicResist 125.0 Magery 105.0 Wrestling 95.0 Tactics 65.0,False,92,Outdoors
+Lady Of The Snow,LadyOfTheSnow,Monsters\SE,Mage,Closest (default),276-305,596,625,13,20,106-125,471-495,,15200,-15200,True,Magery 110.0 Necromancy 110.0 SpiritSpeak 110.0 MagicResist 105.0,False,10,Outdoors
+Oni,Oni,Monsters\SE,Mage,Closest (default),801-910,401,530,14,20,151-300,171-195,,12000,-12000,True,EvalInt 125.0 Magery 106.0 Tactics 101.0 MagicResist 100.0,False,15,"FanDancersDojo, Outdoors"
+Rai Ju,RaiJu,Monsters\SE,Melee,Closest (default),151-225,201,280,12,15,81-135,176-180,,8000,-8000,False,MagicResist 125.0 Wrestling 95.0 Tactics 65.0 Anatomy 35.0,False,5,Outdoors
+Revenant Lion,RevenantLion,Monsters\SE,Mage,Closest (default),276-325,251,280,18,24,156-175,76-105,,4000,-4000,True,Poisoning 130.0 EvalInt 90.0 Magery 90.0 MagicResist 90.0,False,58,Outdoors
+Ronin,Ronin,Monsters\SE,Melee,Closest (default),326-375,301,400,17,25,31-45,101-110,,8500,-8500,False,Tactics 130.0 Anatomy 125.0 Wrestling 107.5 Fencing 107.5,False,137,"FanDancersDojo, Outdoors"
+Rune Beetle,RuneBeetle,Monsters\SE,Mage,Closest (default),401-460,301,360,15,22,121-170,376-450,,15000,-15000,True,Poisoning 140.0 EvalInt 125.0 Magery 110.0 MagicResist 110.0,True,50,Outdoors
+Tsuki Wolf,TsukiWolf,Monsters\SE,Melee,Closest (default),401-450,376,450,14,18,151-200,66-76,,8500,-8500,False,Tactics 110.0 Wrestling 107.5 Anatomy 72.0 MagicResist 70.0,False,100,Outdoors
+Yamandon,Yamandon,Monsters\SE,Melee,Closest (default),786-930,1601,1800,19,35,251-365,101-115,,22000,-22000,False,Poisoning 140.0 MagicResist 132.5 Wrestling 132.5 Tactics 132.0,False,3,Outdoors
+Yomotsu Elder,YomotsuElder,Monsters\SE,Melee,Closest (default),686-830,801,900,19,27,251-365,17-31,,12000,-12000,False,Anatomy 130.0 Tactics 130.0 Wrestling 130.0 MagicResist 120.0,False,0,
+Yomotsu Priest,YomotsuPriest,Monsters\SE,Mage,Closest (default),486-530,486,530,8,10,101-115,601-670,,9000,-9000,True,MagicResist 122.5 Magery 115.0 Meditation 110.0 EvalInt 107.5,False,12,YomutsoMines
+Yomotsu Warrior,YomotsuWarrior,Monsters\SE,Melee,Closest (default),486-530,486,530,8,10,151-165,17-31,,4200,-4200,False,Wrestling 107.5 Tactics 105.0 Anatomy 95.0 MagicResist 90.5,False,64,"Outdoors, YomutsoMines"
+Summoned Air Elemental,SummonedAirElemental,Monsters\Summons,Mage,Closest (default),200-200,150,150,6,9,200-200,100-100,40,,,True,Meditation 90.0 Tactics 80.0 Wrestling 80.0 EvalInt 75.0,False,0,
+Summoned Daemon,SummonedDaemon,Monsters\Summons,Mage,Closest (default),200-200,286,303,14,21,110-110,150-150,58,,,True,Meditation 100.0 MagicResist 95.0 EvalInt 80.0 Magery 80.0,False,0,
+Summoned Earth Elemental,SummonedEarthElemental,Monsters\Summons,Melee,Closest (default),200-200,180,180,14,21,70-70,70-70,34,,,False,Tactics 100.0 Wrestling 100.0 MagicResist 95.0,False,0,
+Summoned Fire Elemental,SummonedFireElemental,Monsters\Summons,Mage,Closest (default),200-200,76,93,9,14,200-200,100-100,40,,,True,MagicResist 105.0 Tactics 100.0 Wrestling 100.0 EvalInt 75.0,False,0,
+Summoned Water Elemental,SummonedWaterElemental,Monsters\Summons,Mage,Closest (default),200-200,165,165,12,16,70-70,100-100,40,,,True,MagicResist 115.0 Meditation 90.0 EvalInt 75.0 Magery 75.0,False,0,
+Barracoon,Barracoon,Special,Melee,Closest (default),305-425,4200,4200,25,35,72-150,505-750,70,22500,-22500,False,MagicResist 100.0 Tactics 100.0 Wrestling 100.0,False,0,
+Dark Guardian,DarkGuardian,Special,Mage,Closest (default),125-150,150,180,43,48,100-120,200-235,50,5000,-5000,True,Meditation 95.0 MagicResist 70.0 Tactics 70.0 Magery 60.0,False,0,
+Harrower,Harrower,Special,Mage,Closest,900-1000,,,,,125-135,1000-1200,60,22500,-22500,True,MagicResist 160.0 Magery 120.0 EvalInt 120.0 Meditation 120.0,False,0,
+Harrower Tentacles,HarrowerTentacles,Special,Melee,Closest (default),901-1000,541,600,13,20,126-140,1001-1200,60,15000,-15000,False,MagicResist 140.0 Meditation 100.0 Swords 100.0 Tactics 100.0,False,1,Khaldun
+Lord Oaks,LordOaks,Special,Mage,Evil,403-850,3000,3000,21,33,101-150,503-800,100,22500,22500,True,MagicResist 150.0 EvalInt 130.0 Meditation 130.0 Magery 120.0,False,0,
+Mephitis,Mephitis,Special,Melee,Closest (default),505-1000,3000,3000,21,33,102-300,402-600,80,22500,-22500,False,MagicResist 140.0 Tactics 100.0 Wrestling 100.0,False,0,
+Neira,Neira,Special,Mage,Closest (default),305-425,4800,4800,25,35,72-150,505-750,30,22500,-22500,True,MagicResist 150.0 EvalInt 120.0 Magery 120.0 Meditation 120.0,False,0,
+Rikktor,Rikktor,Special,Melee,Closest (default),701-900,3000,3000,28,55,201-350,51-100,130,22500,-22500,False,MagicResist 160.0 Anatomy 100.0 Tactics 100.0,False,0,
+Semidar,Semidar,Special,Mage,Closest (default),502-600,1500,1500,29,35,102-200,601-750,20,24000,-24000,True,MagicResist 140.0 Magery 105.0 Tactics 105.0 Wrestling 105.0,False,0,
+Serado,Serado,Special,Melee,Closest (default),1000-1000,9000,9000,29,35,150-150,300-300,,22500,-22500,False,Poisoning 150.0 MagicResist 120.0 Tactics 120.0 Wrestling 70.0,False,0,
+Servant Of Semidar,ServantOfSemidar,Special,Melee,None,,,,,,,,,,,False,,False,0,
+Silvani,Silvani,Special,Mage,Evil,253-400,600,600,27,38,157-850,503-800,50,20000,20000,True,MagicResist 150.0 Magery 107.5 EvalInt 100.0 Meditation 100.0,False,0,

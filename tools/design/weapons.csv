@@ -1,0 +1,174 @@
+weapon,class,group,skill,type,hands,str,min,max,speed,avg_dmg,dps_index,range,era,crafted_by,in_loot,spawned,ability1,ability2
+Abyss Reaver,AbyssReaver,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Adventurers Machete,AdventurersMachete,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Ancient Wild Staff,AncientWildStaff,Wooden,Macing,Staff,2,,,,,,,,classic,Carpentry,False,0,,
+Arcanists Wild Staff,ArcanistsWildStaff,Wooden,Macing,Staff,2,,,,,,,,classic,Carpentry,False,0,,
+Assassin Spike,AssassinSpike,ML Weapons,Fencing,Slashing,1,15,10,12,50,11.0,5.5,,ML,Blacksmithy,True,0,InfectiousStrike,ShadowStrike
+Assassins Shortbow,AssassinsShortbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Axe,Axe,Axes,Swords,Axe,2,35,6,33,37,19.5,7.2,,classic,Blacksmithy,True,0,CrushingBlow,Dismount
+Axe Of The Heavens,AxeOfTheHeavens,Artifacts,Swords,Axe,2,,,,,,,,artifact,,False,0,,
+Banshees Call,BansheesCall,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Barbed Longbow,BarbedLongbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Bardiche,Bardiche,PoleArms,Swords,Polearm,2,40,5,43,26,24.0,6.2,,classic,Blacksmithy,True,0,ParalyzingBlow,Dismount
+Battle Axe,BattleAxe,Axes,Swords,Axe,2,40,6,38,30,22.0,6.6,,classic,Blacksmithy,True,0,BleedAttack,ConcussionBlow
+Black Staff,BlackStaff,Staves,Macing,Staff,2,35,8,33,35,20.5,7.2,,classic,,True,0,WhirlwindAttack,ParalyzingBlow
+Blade Of Insanity,BladeOfInsanity,Artifacts,Swords,Slashing,1,,,,,,,,artifact,,False,0,,
+Blade Of The Righteous,BladeOfTheRighteous,Artifacts,Swords,Slashing,1,,,,,,,,artifact,,False,0,,
+Bladed Staff,BladedStaff,SpearsAndForks,Swords,Piercing,2,40,14,16,37,15.0,5.5,,classic,Blacksmithy,True,0,ArmorIgnore,Dismount
+Blight Gripped Longbow,BlightGrippedLongbow,ML Weapons,Archery,Ranged,2,,,,,,,10,ML,BowFletching,False,0,,
+Blood Blade,BloodBlade,Swords,Fencing,Slashing,1,,,,,,,,classic,,False,0,BleedAttack,ParalyzingBlow
+Bokuto,Bokuto,SE Weapons,Swords,Slashing,1,20,9,11,53,10.0,5.3,,SE,Carpentry,True,0,Feint,NerveStrike
+Bone Crusher,BoneCrusher,Artifacts,Macing,Bashing,1,,,,,,,,artifact,,False,0,,
+Bone Harvester,BoneHarvester,Swords,Swords,Slashing,1,25,13,15,36,14.0,5.0,,classic,Blacksmithy,True,0,ParalyzingBlow,MortalStrike
+Bone Machete,BoneMachete,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Boomerang,Boomerang,Throwing,Throwing,Thrown,1,,,,,,,,classic,Blacksmithy,True,0,MysticArc,ConcussionBlow
+Bow,Bow,Ranged,Archery,Ranged,2,20,9,41,20,25.0,5.0,10,classic,BowFletching,True,0,ParalyzingBlow,MortalStrike
+Breath Of The Dead,BreathOfTheDead,Artifacts,Swords,Slashing,1,,,,,,,,artifact,,False,0,,
+Broadsword,Broadsword,Swords,Swords,Slashing,1,25,5,29,45,17.0,7.7,,classic,Blacksmithy,True,0,CrushingBlow,ArmorIgnore
+Butcher Knife,ButcherKnife,Knives,Swords,Slashing,1,5,2,14,40,8.0,3.2,,classic,Tinkering,True,0,InfectiousStrike,Disarm
+Butchers War Cleaver,ButchersWarCleaver,ML Weapons,Swords,Slashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Charged Assassin Spike,ChargedAssassinSpike,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Cleaver,Cleaver,Knives,Swords,Slashing,1,10,2,13,40,7.5,3.0,,classic,Tinkering,True,0,BleedAttack,InfectiousStrike
+Club,Club,Maces,Macing,Bashing,1,10,8,24,40,16.0,6.4,,classic,,True,0,ShadowStrike,Dismount
+Cold Forged Blade,ColdForgedBlade,ML Weapons,Swords,Slashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Composite Bow,CompositeBow,Ranged,Archery,Ranged,2,45,15,17,25,16.0,4.0,10,classic,BowFletching,True,0,ArmorIgnore,MovingShot
+Corrupted Rune Blade,CorruptedRuneBlade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Crescent Blade,CrescentBlade,Swords,Swords,Slashing,1,55,11,14,47,12.5,5.9,,classic,Blacksmithy,True,0,DoubleStrike,MortalStrike
+Crossbow,Crossbow,Ranged,Archery,Ranged,2,30,8,43,18,25.5,4.6,8,classic,BowFletching,True,0,ConcussionBlow,MortalStrike
+Cutlass,Cutlass,Swords,Swords,Slashing,1,10,6,28,45,17.0,7.7,,classic,Blacksmithy,True,0,BleedAttack,ShadowStrike
+Cyclone,Cyclone,Throwing,Throwing,Thrown,1,,,,,,,,classic,Blacksmithy,True,0,MovingShot,InfusedThrow
+Dagger,Dagger,Knives,Fencing,Slashing,1,1,3,15,55,9.0,5.0,,classic,Blacksmithy,True,0,InfectiousStrike,ShadowStrike
+Daisho,Daisho,SE Weapons,Swords,Slashing,1,40,13,15,40,14.0,5.6,,SE,Blacksmithy,True,0,Feint,DoubleStrike
+Darkglow Scimitar,DarkglowScimitar,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Diamond Mace,DiamondMace,ML Weapons,Macing,Bashing,1,35,14,17,37,15.5,5.7,,ML,Blacksmithy,True,0,ConcussionBlow,CrushingBlow
+Disc Mace,DiscMace,Maces,Macing,Bashing,1,,,,,,,,classic,,True,0,ArmorIgnore,Disarm
+Diseased Machete,DiseasedMachete,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Double Axe,DoubleAxe,Axes,Swords,Axe,2,45,5,35,37,20.0,7.4,,classic,Blacksmithy,True,0,DoubleStrike,WhirlwindAttack
+Double Bladed Staff,DoubleBladedStaff,SpearsAndForks,Fencing,Piercing,2,50,12,13,49,12.5,6.1,,classic,Blacksmithy,True,0,DoubleStrike,InfectiousStrike
+Dread Sword,DreadSword,Swords,Swords,Slashing,1,,,,,,,,classic,,False,0,CrushingBlow,ConcussionBlow
+Dual Pointed Spear,DualPointedSpear,SpearsAndForks,Fencing,Piercing,2,,,,,,,,classic,,True,0,DoubleStrike,Disarm
+Dual Short Axes,DualShortAxes,Axes,Swords,Axe,2,,,,,,,,classic,,True,0,DoubleStrike,InfectiousStrike
+Elven Composite Longbow,ElvenCompositeLongbow,ML Weapons,Archery,Ranged,2,45,12,16,27,14.0,3.8,10,ML,,True,0,ForceArrow,SerpentArrow
+Elven Machete,ElvenMachete,ML Weapons,Swords,Slashing,1,20,13,15,41,14.0,5.7,,ML,Blacksmithy,True,0,DefenseMastery,Bladeweave
+Elven Spellblade,ElvenSpellblade,ML Weapons,Swords,Slashing,1,35,12,14,44,13.0,5.7,,ML,Blacksmithy,True,0,PsychicAttack,BleedAttack
+Emerald Mace,EmeraldMace,Maces,Macing,Bashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Executioners Axe,ExecutionersAxe,Axes,Swords,Axe,2,35,6,33,37,19.5,7.2,,classic,Blacksmithy,True,0,BleedAttack,MortalStrike
+Faerie Fire,FaerieFire,ML Weapons,Archery,Ranged,2,,,,,,,10,ML,,False,0,,
+Fiery Spellblade,FierySpellblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Fireworks Wand,FireworksWand,Maces,Macing,Bashing,1,,,,,,,,classic,,False,0,,
+Frostbringer,Frostbringer,Artifacts,Archery,Ranged,2,,,,,,,10,artifact,,False,0,,
+Frozen Longbow,FrozenLongbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Gargish Talwar,GargishTalwar,Swords,Swords,Slashing,1,,,,,,,,classic,,True,0,WhirlwindAttack,Dismount
+Glacial Staff,GlacialStaff,Staves,Macing,Staff,2,,,,,,,,classic,,False,0,,
+Glass Staff,GlassStaff,Staves,Macing,Staff,2,,,,,,,,classic,,True,0,DoubleStrike,MortalStrike
+Glass Sword,GlassSword,Swords,Swords,Slashing,1,,,,,,,,classic,,True,0,BleedAttack,MortalStrike
+Gnarled Staff,GnarledStaff,Staves,Macing,Staff,2,20,10,30,33,20.0,6.6,,classic,Carpentry,True,0,ConcussionBlow,ForceOfNature
+Guardian Axe,GuardianAxe,Axes,Swords,Axe,2,,,,,,,,classic,Blacksmithy,False,0,,
+Halberd,Halberd,PoleArms,Swords,Polearm,2,45,5,49,25,27.0,6.8,,classic,Blacksmithy,True,0,WhirlwindAttack,ConcussionBlow
+Hammer Pick,HammerPick,Maces,Macing,Bashing,1,35,6,33,30,19.5,5.8,,classic,Blacksmithy,True,0,ArmorIgnore,MortalStrike
+Hardened Wild Staff,HardenedWildStaff,Wooden,Macing,Staff,2,,,,,,,,classic,Carpentry,False,0,,
+Hatchet,Hatchet,Axes,Swords,Axe,2,15,2,17,40,9.5,3.8,,classic,Tinkering,True,0,ArmorIgnore,Disarm
+Heavy Crossbow,HeavyCrossbow,Ranged,Archery,Ranged,2,40,11,56,10,33.5,3.4,8,classic,BowFletching,True,0,MovingShot,Dismount
+Heavy Ornate Axe,HeavyOrnateAxe,Axes,Swords,Axe,2,,,,,,,,classic,Blacksmithy,False,0,,
+Icy Scimitar,IcyScimitar,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Icy Spellblade,IcySpellblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Juka Bow,JukaBow,Ranged,Archery,Ranged,2,80,,,,,,10,classic,,False,0,,
+Kama,Kama,SE Weapons,Fencing,Slashing,1,15,9,11,55,10.0,5.5,,SE,Blacksmithy,True,0,WhirlwindAttack,DefenseMastery
+Katana,Katana,Swords,Swords,Slashing,1,10,5,26,58,15.5,9.0,,classic,Blacksmithy,True,0,DoubleStrike,ArmorIgnore
+Knights War Cleaver,KnightsWarCleaver,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Kryss,Kryss,Swords,Fencing,Slashing,1,10,3,28,53,15.5,8.2,,classic,Blacksmithy,True,0,ArmorIgnore,InfectiousStrike
+Lajatang,Lajatang,SE Weapons,Fencing,Slashing,1,65,16,18,55,17.0,9.3,,SE,Blacksmithy,True,0,DefenseMastery,FrenziedWhirlwind
+Lance,Lance,Swords,Fencing,Slashing,1,95,17,18,24,17.5,4.2,,classic,Blacksmithy,True,0,Dismount,ConcussionBlow
+Large Battle Axe,LargeBattleAxe,Axes,Swords,Axe,2,40,6,38,30,22.0,6.6,,classic,Blacksmithy,True,0,WhirlwindAttack,BleedAttack
+Leafblade,Leafblade,ML Weapons,Fencing,Slashing,1,20,13,15,42,14.0,5.9,,ML,Blacksmithy,True,0,Feint,ArmorIgnore
+Leafblade Of Ease,LeafbladeOfEase,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Legacy Of The Dread Lord,LegacyOfTheDreadLord,Artifacts,Swords,Polearm,2,,,,,,,,artifact,,False,0,,
+Lightweight Shortbow,LightweightShortbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Longbow Of Might,LongbowOfMight,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Longsword,Longsword,Swords,Swords,Slashing,1,25,5,33,35,19.0,6.7,,classic,Blacksmithy,True,0,ArmorIgnore,ConcussionBlow
+Luckblade,Luckblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Luminous Rune Blade,LuminousRuneBlade,ML Weapons,Swords,Slashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Mace,Mace,Maces,Macing,Bashing,1,20,8,32,30,20.0,6.0,,classic,Blacksmithy,True,0,ConcussionBlow,Disarm
+Machete Of Defense,MacheteOfDefense,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Magekiller Assassin Spike,MagekillerAssassinSpike,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Magekiller Leafblade,MagekillerLeafblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Mages Rune Blade,MagesRuneBlade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Magic Wand,MagicWand,Maces,Macing,Bashing,1,0,2,6,35,4.0,1.4,,classic,,False,0,Dismount,Disarm
+Magical Shortbow,MagicalShortbow,ML Weapons,Archery,Ranged,2,45,9,13,38,11.0,4.2,10,ML,,True,0,LightningArrow,PsychicAttack
+Maul,Maul,Maces,Macing,Bashing,1,20,10,30,30,20.0,6.0,,classic,Blacksmithy,True,0,CrushingBlow,ConcussionBlow
+Mischief Maker,MischiefMaker,ML Weapons,Archery,Ranged,2,,,,,,,10,ML,,False,0,,
+Mystical Shortbow,MysticalShortbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+No Dachi,NoDachi,SE Weapons,Swords,Slashing,1,40,16,18,35,17.0,6.0,,SE,Blacksmithy,True,0,CrushingBlow,RidingSwipe
+Nunchaku,Nunchaku,SE Weapons,Macing,Bashing,1,15,11,13,47,12.0,5.6,,SE,Tinkering,True,0,Block,Feint
+Orcish Machete,OrcishMachete,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Ornate Axe,OrnateAxe,ML Weapons,Swords,Axe,2,45,18,20,26,19.0,4.9,,ML,Blacksmithy,True,0,Disarm,CrushingBlow
+Overseer Sundered Blade,OverseerSunderedBlade,ML Weapons,Swords,Slashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Phantom Staff,PhantomStaff,ML Weapons,Macing,Staff,2,,,,,,,,ML,Carpentry,False,0,,
+Pickaxe,Pickaxe,Axes,Swords,Axe,1,25,1,15,35,8.0,2.8,,classic,Tinkering,True,0,DoubleStrike,Disarm
+Pike,Pike,SpearsAndForks,Fencing,Piercing,2,50,14,16,37,15.0,5.5,,classic,Blacksmithy,True,0,ParalyzingBlow,InfectiousStrike
+Pitchfork,Pitchfork,SpearsAndForks,Fencing,Piercing,2,15,4,16,45,10.0,4.5,,classic,,True,0,BleedAttack,Dismount
+Quarter Staff,QuarterStaff,Staves,Macing,Staff,2,30,8,28,48,18.0,8.6,,classic,Carpentry,True,0,DoubleStrike,ConcussionBlow
+Radiant Scimitar,RadiantScimitar,ML Weapons,Swords,Slashing,1,20,12,14,43,13.0,5.6,,ML,Blacksmithy,True,0,WhirlwindAttack,Bladeweave
+Rangers Shortbow,RangersShortbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Raptor Claw,RaptorClaw,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Repeating Crossbow,RepeatingCrossbow,Ranged,Archery,Ranged,2,30,10,12,41,11.0,4.5,7,classic,BowFletching,True,0,DoubleStrike,MovingShot
+Ruby Mace,RubyMace,Maces,Macing,Bashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Rune Blade,RuneBlade,ML Weapons,Swords,Slashing,1,30,15,17,35,16.0,5.6,,ML,Blacksmithy,True,0,Disarm,Bladeweave
+Rune Blade Of Knowledge,RuneBladeOfKnowledge,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Rune Carving Knife,RuneCarvingKnife,ML Weapons,Swords,Slashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Runesabre,Runesabre,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Sai,Sai,SE Weapons,Fencing,Slashing,1,15,9,11,55,10.0,5.5,,SE,Blacksmithy,True,0,Block,ArmorPierce
+Sapphire Mace,SapphireMace,Maces,Macing,Bashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Scepter,Scepter,Maces,Macing,Bashing,1,40,14,17,30,15.5,4.7,,classic,Blacksmithy,True,0,CrushingBlow,MortalStrike
+Scimitar,Scimitar,Swords,Swords,Slashing,1,10,4,30,43,17.0,7.3,,classic,Blacksmithy,True,0,DoubleStrike,ParalyzingBlow
+Scythe,Scythe,PoleArms,Swords,Polearm,2,45,15,18,32,16.5,5.3,,classic,Blacksmithy,True,0,BleedAttack,ParalyzingBlow
+Serpents Fang,SerpentsFang,Artifacts,Swords,Slashing,1,,,,,,,,artifact,,False,0,,
+Serpentstone Staff,SerpentstoneStaff,Staves,Macing,Staff,2,,,,,,,,classic,,False,0,CrushingBlow,Dismount
+Serrated War Cleaver,SerratedWarCleaver,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Shard Thrasher,ShardThrasher,ML Weapons,Macing,Bashing,1,,,,,,,,ML,Blacksmithy,False,0,,
+Shepherds Crook,ShepherdsCrook,Staves,Macing,Staff,2,10,3,12,30,7.5,2.2,,classic,Carpentry,True,0,CrushingBlow,Disarm
+Short Spear,ShortSpear,SpearsAndForks,Fencing,Piercing,1,15,4,32,50,18.0,9.0,,classic,Blacksmithy,True,0,ShadowStrike,MortalStrike
+Silvanis Feywood Bow,SilvanisFeywoodBow,ML Weapons,Archery,Ranged,2,,,,,,,10,ML,BowFletching,False,0,,
+Silver Etched Mace,SilverEtchedMace,Maces,Macing,Bashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Singing Axe,SingingAxe,Axes,Swords,Axe,2,,,,,,,,classic,Blacksmithy,False,0,,
+Skinning Knife,SkinningKnife,Knives,Swords,Slashing,1,5,1,10,40,5.5,2.2,,classic,Tinkering,True,0,ShadowStrike,Disarm
+Slayer Longbow,SlayerLongbow,Ranged,Archery,Ranged,2,,,,,,,10,classic,BowFletching,False,0,,
+Soul Glaive,SoulGlaive,Throwing,Throwing,Thrown,1,,,,,,,,classic,Blacksmithy,True,0,ArmorIgnore,MortalStrike
+Spear,Spear,SpearsAndForks,Fencing,Piercing,2,30,2,36,46,19.0,8.7,,classic,Blacksmithy,True,0,ArmorIgnore,ParalyzingBlow
+Spellblade Of Defense,SpellbladeOfDefense,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Staff Of The Magi,StaffOfTheMagi,Artifacts,Macing,Staff,2,,,,,,,,artifact,,False,0,,
+Stone Slith Claw,StoneSlithClaw,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Storm Caller,StormCaller,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Tekagi,Tekagi,SE Weapons,Fencing,Slashing,1,10,10,12,53,11.0,5.8,,SE,Blacksmithy,True,0,DualWield,TalonStrike
+Tessen,Tessen,SE Weapons,Macing,Bashing,2,10,10,12,50,11.0,5.5,,SE,Blacksmithy,True,0,Feint,Block
+Tetsubo,Tetsubo,SE Weapons,Macing,Bashing,2,35,12,14,45,13.0,5.8,,SE,Carpentry,True,0,FrenziedWhirlwind,CrushingBlow
+The Beserkers Maul,TheBeserkersMaul,Artifacts,Macing,Bashing,1,,,,,,,,artifact,,False,0,,
+The Dragon Slayer,TheDragonSlayer,Artifacts,Swords,Slashing,1,,,,,,,,artifact,,False,0,,
+The Dryad Bow,TheDryadBow,Artifacts,Archery,Ranged,2,,,,,,,10,artifact,,False,0,,
+The Night Reaper,TheNightReaper,ML Weapons,Archery,Ranged,2,,,,,,,10,ML,BowFletching,False,0,,
+The Taskmaster,TheTaskmaster,Artifacts,Fencing,Piercing,2,,,,,,,,artifact,,False,0,,
+Thin Longsword,ThinLongsword,Swords,Swords,Slashing,1,25,5,33,35,19.0,6.7,,classic,,False,0,,
+Thorned Wild Staff,ThornedWildStaff,Wooden,Macing,Staff,2,,,,,,,,classic,Carpentry,False,0,,
+Thundering Axe,ThunderingAxe,Axes,Swords,Axe,2,,,,,,,,classic,Blacksmithy,False,0,,
+Titans Hammer,TitansHammer,Artifacts,Macing,Bashing,1,,,,,,,,artifact,,False,0,,
+Tribal Spear,TribalSpear,SpearsAndForks,Fencing,Piercing,2,30,2,36,46,19.0,8.7,,classic,,False,0,ArmorIgnore,ParalyzingBlow
+True Assassin Spike,TrueAssassinSpike,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+True Leafblade,TrueLeafblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+True Radiant Scimitar,TrueRadiantScimitar,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+True Spellblade,TrueSpellblade,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+True War Cleaver,TrueWarCleaver,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Twinkling Scimitar,TwinklingScimitar,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Two Handed Axe,TwoHandedAxe,Axes,Swords,Axe,2,35,5,39,30,22.0,6.6,,classic,Blacksmithy,True,0,DoubleStrike,ShadowStrike
+Valkyries Glaive,ValkyriesGlaive,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Viking Sword,VikingSword,Swords,Swords,Slashing,1,40,6,34,30,20.0,6.0,,classic,Blacksmithy,True,0,CrushingBlow,ParalyzingBlow
+Wakizashi,Wakizashi,SE Weapons,Swords,Slashing,1,20,11,13,44,12.0,5.3,,SE,Blacksmithy,True,0,FrenziedWhirlwind,DoubleStrike
+War Axe,WarAxe,Axes,Macing,Axe,1,35,9,27,40,18.0,7.2,,classic,Blacksmithy,True,0,ArmorIgnore,BleedAttack
+War Cleaver,WarCleaver,ML Weapons,Fencing,Slashing,1,15,9,11,48,10.0,4.8,,ML,Blacksmithy,True,0,Disarm,Bladeweave
+War Fork,WarFork,SpearsAndForks,Fencing,Piercing,1,35,4,32,45,18.0,8.1,,classic,Blacksmithy,True,0,BleedAttack,Disarm
+War Hammer,WarHammer,Maces,Macing,Bashing,2,40,8,36,31,22.0,6.8,,classic,Blacksmithy,True,0,WhirlwindAttack,CrushingBlow
+War Mace,WarMace,Maces,Macing,Bashing,1,30,10,30,32,20.0,6.4,,classic,Blacksmithy,True,0,CrushingBlow,MortalStrike
+Wild Staff,WildStaff,ML Weapons,Macing,Staff,2,15,10,12,48,11.0,5.3,,ML,Carpentry,True,0,Block,ForceOfNature
+Wind Of Corruption,WindOfCorruption,Throwing,Throwing,Thrown,1,,,,,,,,classic,,False,0,,
+Wounding Assassin Spike,WoundingAssassinSpike,Swords,Swords,Slashing,1,,,,,,,,classic,Blacksmithy,False,0,,
+Yumi,Yumi,SE Weapons,Archery,Ranged,2,35,18,20,25,19.0,4.8,10,SE,BowFletching,True,0,ArmorPierce,DoubleShot
+Zyronic Claw,ZyronicClaw,Artifacts,Swords,Axe,2,,,,,,,,artifact,,False,0,,

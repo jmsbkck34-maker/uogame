@@ -74,6 +74,7 @@
 !/tools/traveltest/
 !/tools/audio/
 !/tools/fonts/
+!/tools/design/
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/
@@ -94,3 +95,4 @@
 # Sounds rendered to listen to (made again from the recipes).
 /tools/audio/out/
 /tools/fonts/out/
+/tools/design/out/
