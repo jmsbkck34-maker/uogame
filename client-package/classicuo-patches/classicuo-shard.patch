@@ -1261,16 +1261,17 @@ index dff3b7402..305b119fe 100644
  
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..9c1ba3099
+index 000000000..1c2892ea8
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,513 @@
+@@ -0,0 +1,551 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
 +// Panels:
-+//   Left   - a column: your status, companion and hero plates, buffs, then other health bars (targets).
-+//   Right  - a column: minimap, quest tracker, skill tracker... and the backpack filling the rest.
++//   Left   - your nameplate (ShardPlayerBarGump), status, buffs, then the backpack filling the rest of the column.
++//   Right  - a column: minimap, quest tracker, skill tracker, the group (companion, hero, party), targets...
++//            and the world map filling the lower half.
 +//   Bottom - the journal on the left; the hotbar, hub and command bars flow along the rest.
 +// Server windows are placed by the slot the server assigns to their gump type (0xBF sub 0x5EB2), so new server
 +// windows dock without a client change. Locked by default; "Edit layout" lets you nudge pieces (remembered per
@@ -1331,10 +1332,31 @@ index 000000000..9c1ba3099
 +
 +        public static void Open(World world)
 +        {
-+            if (Enabled && UIManager.GetGump<ShardFrameGump>() == null)
++            if (!Enabled)
++            {
++                return;
++            }
++
++            if (UIManager.GetGump<ShardFrameGump>() == null)
 +            {
 +                UIManager.Add(new ShardFrameGump(world));
 +            }
++
++            // Your nameplate replaces ClassicUO's info bar and top menu bar; buffs always have their spot.
++            if (UIManager.GetGump<ShardPlayerBarGump>() == null)
++            {
++                UIManager.Add(new ShardPlayerBarGump(world));
++            }
++
++            if (UIManager.GetGump<BuffGump>() == null)
++            {
++                UIManager.Add(new BuffGump(world, 0, 0));
++            }
++
++            ProfileManager.CurrentProfile.TopbarGumpIsDisabled = true;
++            ProfileManager.CurrentProfile.ShowInfoBar = false;
++            UIManager.GetGump<TopBarGump>()?.Dispose();
++            UIManager.GetGump<InfoBarGump>()?.Dispose();
 +        }
 +
 +        public static void Toggle(World world)
@@ -1349,6 +1371,9 @@ index 000000000..9c1ba3099
 +            else
 +            {
 +                UIManager.GetGump<ShardFrameGump>()?.Dispose();
++                UIManager.GetGump<ShardPlayerBarGump>()?.Dispose();
++                profile.TopbarGumpIsDisabled = false;
++                TopBarGump.Create(world);
 +                GameActions.Print(world, "Game frame off: windows move freely again. Type -frame to turn it back on.");
 +            }
 +        }
@@ -1527,6 +1552,12 @@ index 000000000..9c1ba3099
 +                Point at;
 +                switch (d.Panel)
 +                {
++                    case ShardPanel.Left when d.Fill:
++                        // The backpack: under your portrait, filling the rest of the column.
++                        Fit(g, new Point(_leftArea.Width - Pad * 2, _leftArea.Bottom - Pad - leftY));
++                        at = new Point(_leftArea.X + Pad, leftY);
++                        leftY = _leftArea.Bottom;
++                        break;
 +                    case ShardPanel.Left:
 +                        at = new Point(_leftArea.X + Pad, leftY);
 +                        leftY += g.Height + Gap;
@@ -1659,26 +1690,33 @@ index 000000000..9c1ba3099
 +
 +            switch (g)
 +            {
-+                case StatusGumpBase:
++                case TopBarGump or InfoBarGump:
++                    g.Dispose(); // replaced by your nameplate (ShardPlayerBarGump)
++                    return default;
++                case ShardPlayerBarGump:
 +                    return D(ShardPanel.Left, 0);
-+                case BaseHealthBarGump hb when hb.LocalSerial == g.World.Player.Serial:
++                case StatusGumpBase:
 +                    return D(ShardPanel.Left, 1);
++                case BaseHealthBarGump hb when hb.LocalSerial == g.World.Player.Serial:
++                    return D(ShardPanel.Left, 2);
 +                case BuffGump:
-+                    return D(ShardPanel.Left, 40);
++                    return D(ShardPanel.Left, 3);
++                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
++                    return D(ShardPanel.Left, 5, true); // the backpack, under your portrait, maxed
++                case BaseHealthBarGump party when g.World.Party.Contains(party.LocalSerial):
++                    return D(ShardPanel.Right, 32); // party members, with your companions (30, 31)
 +                case BaseHealthBarGump:
-+                    return D(ShardPanel.Left, 60); // targets and others, stacked below
++                    return D(ShardPanel.Right, 60); // targets and others, stacked
 +                case MiniMapGump:
 +                    return D(ShardPanel.Right, 0);
-+                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
-+                    return D(ShardPanel.Right, 200, true);
++                case WorldMapGump:
++                    return D(ShardPanel.Right, 200, true); // bottom right, filling the lower half
 +                case ResizableJournal or JournalGump:
 +                    return D(ShardPanel.Bottom, 0, true);
 +                case CounterBarGump:
 +                    return D(ShardPanel.Bottom, 5);
-+                case TopBarGump:
-+                    return D(ShardPanel.Bottom, 90);
 +                case PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
-+                    or GridContainerGump or ProfileGump or WorldMapGump or MapGump:
++                    or GridContainerGump or ProfileGump or MapGump:
 +                    return D(ShardPanel.Popup, 0);
 +            }
 +
@@ -1776,6 +1814,215 @@ index 000000000..9c1ba3099
 +        {
 +            _editButton.TextLabel.Text = Editing ? "Lock layout" : "Edit layout";
 +        }
++    }
++}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
+new file mode 100644
+index 000000000..cf88a53b6
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
+@@ -0,0 +1,203 @@
++// Shard: your own nameplate, in the style of the companion plates: name, health / mana / stamina bars, the info bar's
++// values (whatever you picked for the info bar in Options), and the buttons of ClassicUO's top menu bar. With the game
++// frame on, it replaces both the info bar and the top bar, and sits at the top of the left column.
++
++using System;
++using System.Collections.Generic;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Assets;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal class ShardPlayerBarGump : Gump
++    {
++        private const int W = 264;
++        private const int BarW = 186;
++
++        private readonly ResizePic _back;
++        private readonly AlphaBlendControl _shade;
++        private readonly Label _name, _mode;
++        private readonly (ColorBox Fill, Label Text, ushort Hue)[] _bars = new (ColorBox, Label, ushort)[3];
++        private readonly List<(Label Text, InfoBarVars Var, string Caption)> _info = new();
++        private int _infoCount = -1;
++        private uint _nextRefresh;
++
++        public ShardPlayerBarGump(World world) : base(world, 0, 0)
++        {
++            CanMove = true;
++            CanCloseWithRightClick = false;
++            CanCloseWithEsc = false;
++            AcceptMouseInput = true;
++
++            Add(_back = new ResizePic(9270) { Width = W, Height = 100 });
++            Add(_shade = new AlphaBlendControl(0.6f) { X = 6, Y = 6, Width = W - 12, Height = 88 });
++            Add(_name = new Label("", true, 0x0035, W - 90, 1, FontStyle.BlackBorder) { X = 12, Y = 9 });
++            Add(_mode = new Label("", true, 0x03B2, 70, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 82, Y = 9 });
++
++            string[] names = { "HP", "MP", "SP" };
++            ushort[] hues = { 0x0026, 0x005A, 0x0035 };
++            for (int i = 0; i < 3; i++)
++            {
++                int y = 32 + i * 15;
++                Add(new Label(names[i], true, 0x0481, 0, 1, FontStyle.BlackBorder) { X = 12, Y = y - 3 });
++                Add(new ColorBox(BarW, 9, 0x0001) { X = 36, Y = y });
++                var fill = new ColorBox(BarW, 9, hues[i]) { X = 36, Y = y };
++                Add(fill);
++                var text = new Label("", true, 0x0481, 40, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 52, Y = y - 3 };
++                Add(text);
++                _bars[i] = (fill, text, hues[i]);
++            }
++
++            BuildInfo();
++        }
++
++        // ------------------------------------------------------------------ layout
++
++        private static readonly (string Label, Action<World> Act)[] Buttons =
++        {
++            ("Paperdoll", w => GameActions.OpenPaperdoll(w, w.Player)),
++            ("Backpack", w => GameActions.OpenBackpack(w)),
++            ("Skills", w => GameActions.OpenSkills(w)),
++            ("Journal", w => GameActions.OpenJournal(w)),
++            ("Minimap", w => GameActions.OpenMiniMap(w)),
++            ("World map", w => GameActions.OpenWorldMap(w)),
++            ("Options", w => GameActions.OpenSettings(w)),
++            ("Help", w => GameActions.RequestHelp())
++        };
++
++        private readonly List<Control> _dynamic = new();
++
++        private void BuildInfo()
++        {
++            foreach (var c in _dynamic)
++            {
++                c.Dispose();
++            }
++
++            _dynamic.Clear();
++            _info.Clear();
++
++            // The info bar's entries, minus what the bars already show.
++            var items = new List<InfoBarItem>();
++            foreach (var it in World.InfoBars.GetInfoBars())
++            {
++                if (it.var is not (InfoBarVars.HP or InfoBarVars.Mana or InfoBarVars.Stamina or InfoBarVars.NameNotoriety))
++                {
++                    items.Add(it);
++                }
++            }
++
++            _infoCount = World.InfoBars.GetInfoBars().Count;
++            int y = 80;
++            for (int i = 0; i < items.Count; i++)
++            {
++                int col = i % 2;
++                if (col == 0 && i > 0)
++                {
++                    y += 16;
++                }
++
++                var it = items[i];
++                var label = new Label("", true, it.hue == 0 ? (ushort)0x0481 : it.hue, (W - 24) / 2, 1, FontStyle.BlackBorder)
++                {
++                    X = 12 + col * ((W - 24) / 2),
++                    Y = y
++                };
++                Add(label);
++                _dynamic.Add(label);
++                _info.Add((label, it.var, it.label));
++            }
++
++            if (items.Count > 0)
++            {
++                y += 20;
++            }
++
++            // The menu bar's buttons, two rows of four.
++            for (int i = 0; i < Buttons.Length; i++)
++            {
++                var (text, act) = Buttons[i];
++                var b = new NiceButton(10 + (i % 4) * 61, y + (i / 4) * 21, 59, 19, ButtonAction.Activate, text, 0, TEXT_ALIGN_TYPE.TS_CENTER, 0x0481);
++                b.MouseUp += (s, e) => act(World);
++                Add(b);
++                _dynamic.Add(b);
++            }
++
++            y += 2 * 21 + 8;
++            Width = W;
++            Height = y;
++            _back.Height = y;
++            _shade.Height = y - 12;
++            WantUpdateSize = false;
++        }
++
++        // ------------------------------------------------------------------ refresh
++
++        public override void Update()
++        {
++            base.Update();
++            if (IsDisposed || World?.Player == null || Time.Ticks < _nextRefresh)
++            {
++                return;
++            }
++
++            _nextRefresh = Time.Ticks + 250;
++            var p = World.Player;
++
++            if (World.InfoBars.GetInfoBars().Count != _infoCount)
++            {
++                BuildInfo();
++            }
++
++            _name.Text = p.Name ?? "";
++            _mode.Text = p.InWarMode ? "War" : "";
++            _mode.Hue = 0x0026;
++
++            SetBar(0, p.Hits, p.HitsMax, p.IsPoisoned ? (ushort)0x0044 : (ushort)0);
++            SetBar(1, p.Mana, p.ManaMax, 0);
++            SetBar(2, p.Stamina, p.StaminaMax, 0);
++
++            foreach (var (text, var, caption) in _info)
++            {
++                text.Text = $"{caption} {Value(p, var)}";
++            }
++        }
++
++        private void SetBar(int i, int value, int max, ushort overrideHue)
++        {
++            var (fill, text, hue) = _bars[i];
++            int w = max > 0 ? Math.Clamp(value * BarW / max, 0, BarW) : 0;
++            fill.Width = Math.Max(w, 0);
++            fill.IsVisible = w > 0;
++            fill.Hue = overrideHue != 0 ? overrideHue : hue;
++            text.Text = $"{value}/{max}";
++        }
++
++        private static string Value(GameObjects.PlayerMobile p, InfoBarVars var) => var switch
++        {
++            InfoBarVars.Weight => $"{p.Weight}/{p.WeightMax}",
++            InfoBarVars.Followers => $"{p.Followers}/{p.FollowersMax}",
++            InfoBarVars.Gold => p.Gold.ToString("N0"),
++            InfoBarVars.Damage => $"{p.DamageMin}-{p.DamageMax}",
++            InfoBarVars.Armor => p.PhysicalResistance.ToString(),
++            InfoBarVars.Luck => p.Luck.ToString(),
++            InfoBarVars.FireResist => p.FireResistance.ToString(),
++            InfoBarVars.ColdResist => p.ColdResistance.ToString(),
++            InfoBarVars.PoisonResist => p.PoisonResistance.ToString(),
++            InfoBarVars.EnergyResist => p.EnergyResistance.ToString(),
++            InfoBarVars.LowerReagentCost => p.LowerReagentCost.ToString(),
++            InfoBarVars.SpellDamageInc => p.SpellDamageIncrease.ToString(),
++            InfoBarVars.FasterCasting => p.FasterCasting.ToString(),
++            InfoBarVars.FasterCastRecovery => p.FasterCastRecovery.ToString(),
++            InfoBarVars.HitChanceInc => p.HitChanceIncrease.ToString(),
++            InfoBarVars.DefenseChanceInc => p.DefenseChanceIncrease.ToString(),
++            InfoBarVars.LowerManaCost => p.LowerManaCost.ToString(),
++            InfoBarVars.DamageChanceInc => p.DamageIncrease.ToString(),
++            InfoBarVars.SwingSpeedInc => p.SwingSpeedIncrease.ToString(),
++            InfoBarVars.StatsCap => p.StatsCap.ToString(),
++            InfoBarVars.TithingPoints => p.TithingPoints.ToString(),
++            _ => ""
++        };
 +    }
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/WorldMapGump.cs

@@ -12,8 +12,8 @@ namespace Server.Custom.Hub;
 /// At login the server tells the client which slot each of its HUD windows goes in, by gump type id
 /// (0xBF sub 0x5EB2: count, then type id, panel, order). Add a row here to dock a new server window.
 /// Panels: 1 left column, 2 right column, 3 bottom bar. Order sorts within the panel (client pieces use
-/// left 0 status / 1 your health / 40 buffs / 60 targets; right 0 minimap / 200 backpack; bottom 0 journal /
-/// 5 hotbar / 90 menu bar).
+/// left 0 status / 1 your health / 5 backpack (fills the column); right 0 minimap / 40 buffs / 60 targets /
+/// 200 world map (fills the lower half); bottom 0 journal / 5 hotbar / 90 menu bar).
 /// </summary>
 public static class ShardFrameSlots
 {
@@ -23,11 +23,12 @@ public static class ShardFrameSlots
 
     private static readonly (Type Gump, byte Panel, byte Order)[] Slots =
     {
-        (typeof(Pets.CompanionBarGump), Left, 10),     // pet plate, under your status
-        (typeof(Pets.HeroBarGump), Left, 11),          // hero plate
-        (typeof(Assist.AssistBarGump), Left, 30),      // assistant bar
         (typeof(Prologue.QuestTrackerGump), Right, 10), // quest tracker, under the minimap
         (typeof(Classes.SkillTrackerGump), Right, 20), // skill tracker
+        (typeof(Pets.CompanionBarGump), Right, 30),    // pet plate
+        (typeof(Pets.HeroBarGump), Right, 31),         // hero plate
+        (typeof(Assist.AssistBarGump), Right, 50),     // assistant bar (after the group: companions 30-31, party 32)
+        // (the left column is your status with the backpack under it; the world map fills the bottom right)
         (typeof(ShardHubGump), Bottom, 10),            // hub buttons
         (typeof(Staff.ShardCommandBar), Bottom, 20)    // staff command bar
     };
