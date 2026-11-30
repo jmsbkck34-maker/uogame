@@ -54,6 +54,9 @@ public static class ShardGuide
             "Everyone installs the game. One player <B>hosts</B>: \"Host a game for friends\" opens their world to others and " +
             "shows a <B>join code</B> (copied to the clipboard). Friends use \"Join a friend's game\", paste the code and " +
             "choose which of their characters to bring.<BR><BR>" +
+            "<B>Only people with the code get in:</B> it carries the world's secret key, and the game logs friends in with " +
+            "it by itself. Share it only with friends. To lock out everyone who has the old code, delete host-key.txt in " +
+            "the game folder and host again.<BR><BR>" +
             "<B>Your character travels with you.</B> In a friend's world you make a new character and your traveller takes its " +
             "place: stats, skills, class, story and Virtues, everything you wear and carry, your cat or dog and your hero. " +
             "Progress made there comes home with you: the world you play in keeps sending your character back to your " +

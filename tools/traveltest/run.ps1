@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $game = Join-Path $repo "client-package\build\My Shard-Game"
 $work = Join-Path $env:TEMP "traveltest"
-if (-not (Test-Path "$game\Server")) { throw "No packaged game at $game: run client-package\build-game.ps1 first." }
+if (-not (Test-Path "$game\Server")) { throw "No packaged game at ${game}: run client-package\build-game.ps1 first." }
 
 if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 New-Item -ItemType Directory -Force $work | Out-Null
@@ -23,14 +23,15 @@ Copy-Item "$PSScriptRoot\uoclient.py", "$PSScriptRoot\run_test.py" $work
 
 # A: account 'test' is promoted to owner; B: account 'friend' (owner there too, for the test's edits).
 # Both save every 30 seconds and never shut themselves down.
-foreach ($w in @(@('A', 2601, 'test'), @('B', 2602, 'friend'))) {
+# B is hosted for friends: join key TESTKEY1 (the test's friend logs in from 127.0.0.2, which counts as outside).
+foreach ($w in @(@('A', 2601, 'test', ''), @('B', 2602, 'friend', 'TESTKEY1'))) {
     $d = Join-Path $work $w[0]
     New-Item -ItemType Directory -Force $d | Out-Null
     Copy-Item "$game\Server" "$d\Server" -Recurse
     $cfg = Get-Content "$d\Server\Configuration\modernuo.template.json" -Raw | ConvertFrom-Json
     $cfg.dataDirectories = @("$game\MapData", "C:\Program Files (x86)\Electronic Arts\Ultima Online Classic")
     $cfg.listeners = @("127.0.0.1:$($w[1])")
-    $set = @{ "shard.singlePlayer.autoShutdownMinutes" = "0"; "autosave.saveDelay" = "00:00:30"; "shard.ownerAccounts" = $w[2] }
+    $set = @{ "shard.singlePlayer.autoShutdownMinutes" = "0"; "autosave.saveDelay" = "00:00:30"; "shard.ownerAccounts" = $w[2]; "shard.host.joinKey" = $w[3] }
     foreach ($k in $set.Keys) { $cfg.settings | Add-Member -Force -NotePropertyName $k -NotePropertyValue $set[$k] }
     [IO.File]::WriteAllText("$d\Server\Configuration\modernuo.json", ($cfg | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
     if ($ContentDll) {

@@ -459,6 +459,13 @@ public static class IncomingAccountPackets
         var username = reader.ReadCp1252Safe(30);
         var password = reader.ReadCp1252Safe(30);
 
+        // Shard custom: a hosted world only lets in people with the host's join code.
+        if (!Server.Custom.Travel.HostKey.Admit(state, ref password))
+        {
+            state.Disconnect("Login without the host's join key.");
+            return;
+        }
+
         var authResult = ConsumeAuthId(authId, username, state.Address, out var ap);
 
         if (authResult == AuthIdResult.Rejected)
@@ -566,6 +573,13 @@ public static class IncomingAccountPackets
 
         var username = reader.ReadCp1252Safe(30);
         var password = reader.ReadCp1252Safe(30);
+
+        // Shard custom: a hosted world only lets in people with the host's join code.
+        if (!Server.Custom.Travel.HostKey.Admit(state, ref password))
+        {
+            state.AccountLogin_ReplyRej(ALRReason.BadPass);
+            return;
+        }
 
         var accountLoginEventArgs = new AccountLoginEventArgs(state, username, password);
 

@@ -60,6 +60,10 @@ class Huffman:
         return bytes(out)
 
 
+class LoginRejected(Exception):
+    pass
+
+
 def fixed(s, n):
     b = s.encode('cp1252')[:n]
     return b + b'\0' * (n - len(b))
@@ -134,18 +138,28 @@ class Client:
         self.sock.sendall(data)
 
     # ------------------------------------------------------------ login
-    def login(self, port, user, password, char_name, create=True):
-        s = socket.create_connection(('127.0.0.1', port), timeout=10)
+    def login(self, port, user, password, char_name, create=True, source='127.0.0.1'):
+        """source: the address to connect from; 127.0.0.2 counts as 'from outside' for the host's join key."""
+        s = socket.create_connection(('127.0.0.1', port), timeout=10, source_address=(source, 0))
         self.sock, self.huff, self.buf = s, None, b''
         self.send(b'\xEF' + struct.pack('>iiiii', 0x7F000001, *VERSION))
         self.send(b'\x80' + fixed(user, 30) + fixed(password, 30) + b'\xFF')
-        p = self.wait_for(0xA8) if True else None
+        try:
+            for p in self.packets(15):
+                if p[0] == 0x82:
+                    raise LoginRejected(f'login rejected (reason {p[1]})')
+                if p[0] == 0xA8:
+                    break
+            else:
+                raise TimeoutError('no server list')
+        except ConnectionError:
+            raise LoginRejected('disconnected at login')
         self.send(b'\xA0\x00\x00')
         relay = self.wait_for(0x8C)
         key = relay[7:11]
         s.close()
 
-        s = socket.create_connection(('127.0.0.1', port), timeout=10)
+        s = socket.create_connection(('127.0.0.1', port), timeout=10, source_address=(source, 0))
         self.sock, self.huff, self.buf = s, Huffman(), b''
         self.send(key)
         self.send(b'\x91' + key + fixed(user, 30) + fixed(password, 30))

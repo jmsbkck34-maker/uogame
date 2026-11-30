@@ -4,7 +4,10 @@
                                                    the join codes (copied to the clipboard)
     invite.ps1 -JoinGame -Port 2595 -Name "My Shard"   asks for a friend's join code; prints "address port" for Play.cmd
                                                    (nothing if cancelled)
-  A join code is just the host's address and port, e.g. 81.2.69.160:2595.
+  A join code is the host's address and port and the world's join key, e.g. 81.2.69.160:2595#K7M2QX4P. The key
+  (host-key.txt, made by Play.cmd) keeps everyone without the code out. Joining with a key prints
+  "address port account password": the account is this install's own (made once, join-account.txt), the password is
+  "key|this install's secret".
 #>
 param(
     [switch]$HostGame,
@@ -45,18 +48,24 @@ if ($HostGame) {
     $public = $null
     try { $public = (Invoke-RestMethod -Uri "https://api.ipify.org" -TimeoutSec 6).ToString().Trim() } catch {}
 
+    $keyFile = Join-Path $PSScriptRoot "host-key.txt"
+    $key = if (Test-Path $keyFile) { "#" + (Get-Content $keyFile -Raw).Trim() } else { "" }
+
     $lines = @()
     if ($public) {
-        $code = "${public}:$Port"
+        $code = "${public}:$Port$key"
         Set-Clipboard -Value $code
         $lines += "Join code for friends:   $code"
         $lines += "(copied to your clipboard: paste it to your friends)"
     }
     if ($lan) {
         $lines += ""
-        $lines += "Friends on the same network (same house) use:   ${lan}:$Port"
-        if (-not $public) { Set-Clipboard -Value "${lan}:$Port" }
+        $lines += "Friends on the same network (same house) use:   ${lan}:$Port$key"
+        if (-not $public) { Set-Clipboard -Value "${lan}:$Port$key" }
     }
+    $lines += ""
+    $lines += "Only people with the code can get in, so share it only with friends."
+    $lines += "To shut everyone out who has it, delete host-key.txt in the game folder and host again (new code)."
     $lines += ""
     if ($upnp) {
         $lines += "Your router was asked to let friends in (UPnP)."
@@ -76,16 +85,19 @@ if ($JoinGame) {
     $last = Join-Path $PSScriptRoot "last-join.txt"
     $default = if (Test-Path $last) { (Get-Content $last -Raw).Trim() } else { "" }
     $code = [Microsoft.VisualBasic.Interaction]::InputBox(
-        "Paste the join code your friend sent you (like 81.2.69.160:2595):", "$Name - join a friend's game", $default)
+        "Paste the join code your friend sent you (like 81.2.69.160:2595#K7M2QX4P):", "$Name - join a friend's game", $default)
     $code = ($code -replace "\s", "")
     if (-not $code) { exit 1 }
 
+    $joinKey = ""
+    if ($code -match "^(.+)#([A-Za-z0-9]{4,16})$") { $code = $Matches[1]; $joinKey = $Matches[2].ToUpperInvariant() }
     $hostPart = $code; $portPart = $Port
     if ($code -match "^\[?([^\]]+?)\]?:(\d{2,5})$") { $hostPart = $Matches[1]; $portPart = [int]$Matches[2] }
     if ($hostPart -notmatch "^[A-Za-z0-9\.\-]+$") {
-        [System.Windows.Forms.MessageBox]::Show("That doesn't look like a join code. It should look like 81.2.69.160:2595.", $Name) | Out-Null
+        [System.Windows.Forms.MessageBox]::Show("That doesn't look like a join code. It should look like 81.2.69.160:2595#K7M2QX4P.", $Name) | Out-Null
         exit 1
     }
+    if ($joinKey) { $code = "$code#$joinKey" }
 
     Set-Content -Path $last -Value $code
 
@@ -132,6 +144,26 @@ if ($JoinGame) {
         }
     }
 
-    Write-Output "$hostPart $portPart"
+    if (-not $joinKey) {
+        Write-Output "$hostPart $portPart"   # an old-style code: log in by hand
+        exit 0
+    }
+
+    # This install's own login for friends' worlds: made once, the same for every world it joins.
+    $acctFile = Join-Path $PSScriptRoot "join-account.txt"
+    if (-not (Test-Path $acctFile)) {
+        $abc = "abcdefghjkmnpqrstuvwxyz23456789".ToCharArray()
+        function RandomText([int]$n) {
+            $b = New-Object byte[] $n
+            [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+            -join ($b | ForEach-Object { $abc[$_ % $abc.Length] })
+        }
+        $who = ($env:USERNAME -replace "[^A-Za-z0-9]", "")
+        if ($who.Length -gt 12) { $who = $who.Substring(0, 12) }
+        if (-not $who) { $who = "friend" }
+        Set-Content -Path $acctFile -Value @("$who-$(RandomText 4)", (RandomText 16))
+    }
+    $acct = @(Get-Content $acctFile)
+    Write-Output "$hostPart $portPart $($acct[0]) $joinKey|$($acct[1])"
     exit 0
 }

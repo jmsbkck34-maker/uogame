@@ -122,6 +122,18 @@ public static class CharacterTravel
     public static unsafe void Configure()
     {
         new TravelPersistence();
+        RegisterParts();
+        IncomingExtendedCommandPackets.RegisterExtended(FromClient, true, &OnChunk);
+    }
+
+    /// <summary>The systems whose progress travels with a character (also called by the tests).</summary>
+    internal static void RegisterParts()
+    {
+        if (_parts.Count > 0)
+        {
+            return;
+        }
+
         Prologue.StoryQuests.RegisterTravelStory();
         Prologue.StarterQuest.RegisterTravelPrologue();
         Talismans.ClassTrials.RegisterTravelTrials();
@@ -130,7 +142,6 @@ public static class CharacterTravel
         Misc.BodyBuild.RegisterTravelBuild();
         Prologue.VirtueErrands.RegisterTravelVirtues();
         Achievements.ShardAchievements.RegisterTravelAchievements();
-        IncomingExtendedCommandPackets.RegisterExtended(FromClient, true, &OnChunk);
     }
 
     public static void Initialize()

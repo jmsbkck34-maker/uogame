@@ -17,6 +17,9 @@ public class CharacterTravelTests : IDisposable
 {
     private readonly MobileTestHarness _harness = new();
 
+    // The test host runs only some Configure()s; the travelling parts (story, flags, virtues...) are registered here.
+    public CharacterTravelTests() => CharacterTravel.RegisterParts();
+
     public void Dispose() => _harness.Dispose();
 
     private PlayerMobile NewPlayer()
@@ -45,8 +48,13 @@ public class CharacterTravelTests : IDisposable
         home.Skills[SkillName.Magery].BaseFixedPoint = 454;
         home.Skills[SkillName.Magery].SetLockNoRelay(SkillLock.Down);
 
-        var sword = new Longsword { Hue = 0x481, Quality = WeaponQuality.Exceptional };
-        home.EquipItem(sword);
+        // The test world's generated tile data has no equipment slots, so EquipItem can't place it: wear it directly.
+        // Dyed (Hue) and exceptional: a dye must survive the material being set on arrival.
+        var sword = new Longsword { Hue = 0x481, Quality = WeaponQuality.Exceptional, Resource = CraftResource.Valorite };
+        sword.Hue = 0x481;
+        sword.Layer = Layer.OneHanded;
+        home.AddItem(sword);
+        Assert.Same(sword, home.FindItemOnLayer(Layer.OneHanded));
 
         var bag = new Bag();
         home.Backpack.DropItem(bag);
@@ -73,6 +81,7 @@ public class CharacterTravelTests : IDisposable
         Assert.NotNull(weapon);
         Assert.Equal(0x481, weapon.Hue);
         Assert.Equal(WeaponQuality.Exceptional, weapon.Quality);
+        Assert.Equal(CraftResource.Valorite, weapon.Resource);
 
         var pack = away.Backpack;
         Assert.NotNull(pack);
@@ -94,7 +103,7 @@ public class CharacterTravelTests : IDisposable
         var away = NewPlayer();
         away.Skills[SkillName.Fencing].BaseFixedPoint = 500;
         away.Backpack.DropItem(new Gold(1000));
-        away.EquipItem(new Kryss());
+        away.AddItem(new Kryss { Layer = Layer.OneHanded });
 
         CharacterTravel.ImportForTest(away, copy);
 

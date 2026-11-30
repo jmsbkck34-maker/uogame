@@ -65,6 +65,8 @@ $cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccountPrompt" -
 $cfg.settings | Add-Member -Force -NotePropertyName "accountHandler.enableAutoAccountCreation" -NotePropertyValue "True"
 # The live server's owner list is for testing; in a shipped world (or one hosted for friends) nobody is promoted.
 $cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccounts" -NotePropertyValue ""
+# Hosting: Play.cmd fills in the world's join key (host-key.txt) in host mode, nothing otherwise.
+$cfg.settings | Add-Member -Force -NotePropertyName "shard.host.joinKey" -NotePropertyValue "__JOINKEY__"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $server "Configuration\modernuo.template.json"), ($cfg | ConvertTo-Json -Depth 10), $utf8)
 Remove-Item $cfgPath -Force

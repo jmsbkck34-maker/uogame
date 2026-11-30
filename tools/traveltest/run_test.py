@@ -15,7 +15,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from uoclient import Client  # noqa: E402
+from uoclient import Client, LoginRejected  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOTNET = r'C:\Users\jmsbl\uo-shard\client-package\build\My Shard-Game\dotnet\dotnet.exe'
@@ -73,9 +73,12 @@ def stop(w):
     log(f'World {w} stopped')
 
 
-def session(port, user, char, actions, seconds=8):
+FRIEND = dict(password=f'TESTKEY1|pw', source='127.0.0.2')  # World B is hosted with join key TESTKEY1
+
+
+def session(port, user, char, actions, seconds=8, password='pw', source='127.0.0.1'):
     c = Client(CLIENT, log)
-    c.login(port, user, 'pw', char)
+    c.login(port, user, password, char, source=source)
     for a in actions:
         if isinstance(a, (int, float)):
             c.pump(a)
@@ -132,14 +135,27 @@ def main():
     stop('A')
 
     # ---- 2. World B: bring the character to a fresh one
-    log('== World B: friend account and fresh character')
+    log('== World B: the host\'s join key')
     start('B')
-    session(PORTS['B'], 'friend', 'Newbie', [], 3)
+    for label, pw in (('no key', 'pw'), ('a wrong key', 'WRONGKEY|pw')):
+        try:
+            session(PORTS['B'], 'stranger', 'Stranger', [], 1, password=pw, source='127.0.0.2')
+            check(f'B turns away a login from outside with {label}', False)
+        except LoginRejected as e:
+            check(f'B turns away a login from outside with {label}', True, str(e))
+    try:
+        session(PORTS['B'], 'hostself', 'Hostself', [], 1)
+        check('B lets the host in from its own computer without the key', True)
+    except LoginRejected as e:
+        check('B lets the host in from its own computer without the key', False, str(e))
+
+    log('== World B: friend account and fresh character')
+    session(PORTS['B'], 'friend', 'Newbie', [], 3, **FRIEND)
     wait_save('B')
     stop('B')
     start('B')  # 'friend' is an owner on B (test config), for the edits in step 3
     open(os.path.join(CLIENT, 'Travel', 'selected.txt'), 'w').write(fa['id'])
-    c = session(PORTS['B'], 'friend', 'Newbie', [10], 4)
+    c = session(PORTS['B'], 'friend', 'Newbie', [10], 4, **FRIEND)
     check('client sends the chosen file on a fresh character', bool(c.sent_files))
     check('B welcomes the traveller', any('arrives from another world' in m for m in c.messages))
     check('B sends its own copy back', bool(c.received_files))
@@ -157,7 +173,7 @@ def main():
 
     # ---- 3. World B: progress
     log('== World B: progress in the friend\'s world')
-    c = session(PORTS['B'], 'friend', 'Newbie', ['[self set RawInt 55', '[setcomplevel 40', '[travelsave'], 4)
+    c = session(PORTS['B'], 'friend', 'Newbie', ['[self set RawInt 55', '[setcomplevel 40', '[travelsave'], 4, **FRIEND)
     fb2 = c.received_files[-1] if c.received_files else None
     check('B progress saved to the client', bool(fb2) and fb2['stats'][2] == 55, str(fb2 and fb2['stats']))
     wait_save('B')
