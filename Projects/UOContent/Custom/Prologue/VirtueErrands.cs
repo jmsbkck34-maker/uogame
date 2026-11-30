@@ -157,6 +157,75 @@ public static class VirtueErrands
 
     private static readonly Dictionary<PlayerMobile, Player> _players = new();
 
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelVirtues() => Server.Custom.Travel.CharacterTravel.Register("virtues", pm =>
+    {
+        if (!_players.TryGetValue(pm, out var p))
+        {
+            return null;
+        }
+
+        var active = new System.Text.Json.Nodes.JsonObject();
+        foreach (var (k, a) in p.Active)
+        {
+            active[k.ToString()] = new System.Text.Json.Nodes.JsonArray(a.Tier, a.Count);
+        }
+
+        var rest = new System.Text.Json.Nodes.JsonObject();
+        foreach (var (k, t) in p.Rest)
+        {
+            rest[k.ToString()] = t.Ticks;
+        }
+
+        var attained = new System.Text.Json.Nodes.JsonArray();
+        foreach (var v in p.Attained)
+        {
+            attained.Add(v);
+        }
+
+        return new System.Text.Json.Nodes.JsonObject { ["active"] = active, ["rest"] = rest, ["attained"] = attained };
+    }, (pm, n) =>
+    {
+        _players.Remove(pm);
+        if (n is not System.Text.Json.Nodes.JsonObject o)
+        {
+            return;
+        }
+
+        var p = new Player();
+        if (o["active"] is System.Text.Json.Nodes.JsonObject active)
+        {
+            foreach (var (k, v) in active)
+            {
+                if (int.TryParse(k, out var key) && v is System.Text.Json.Nodes.JsonArray a)
+                {
+                    p.Active[key] = new Active { Tier = (int)a[0], Count = (int)a[1] };
+                }
+            }
+        }
+
+        if (o["rest"] is System.Text.Json.Nodes.JsonObject rest)
+        {
+            foreach (var (k, v) in rest)
+            {
+                if (int.TryParse(k, out var key) && v != null)
+                {
+                    p.Rest[key] = new DateTime((long)v);
+                }
+            }
+        }
+
+        if (o["attained"] is System.Text.Json.Nodes.JsonArray att)
+        {
+            foreach (var v in att)
+            {
+                p.Attained.Add((int)v);
+            }
+        }
+
+        _players[pm] = p;
+    });
+
     public static void Configure()
     {
         _persistence = new ErrandsPersistence();

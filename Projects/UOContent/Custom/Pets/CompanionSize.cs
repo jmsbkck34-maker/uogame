@@ -18,7 +18,9 @@ public static class CompanionSize
     // Creatures drawn at another size (percent of their model).
     private static readonly System.Collections.Generic.Dictionary<Type, int> Sizes = new()
     {
-        [typeof(Dragon)] = 400
+        [typeof(Dragon)] = 400,
+        [typeof(Drake)] = 200,
+        [typeof(Wyvern)] = 200
     };
 
     public static void Configure()

@@ -616,6 +616,192 @@ index 000000000..f6a04ef1f
 +        public static float SizeScale(uint serial) => _sizes.TryGetValue(serial, out float s) ? s : 1f;
 +    }
 +}
+diff --git a/src/ClassicUO.Client/Game/Managers/ShardTravel.cs b/src/ClassicUO.Client/Game/Managers/ShardTravel.cs
+new file mode 100644
+index 000000000..8bacca9a4
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/Managers/ShardTravel.cs
+@@ -0,0 +1,180 @@
++// Shard: character travel between worlds (your own world and friends'). The world sends this client up-to-date
++// copies of your character ("travel files"); they're kept in Data/Travel/<id>.json. When you log in anywhere, the
++// world says which copy it has; if this client holds a newer one, or you chose a character to bring to a friend's
++// world (Data/Travel/selected.txt, written by "Join a friend's game") and you're on a fresh character there, it sends
++// the file and the world rebuilds the character from it.
++// Wire: from the world 0xBF sub 0x5EB4 (0 hello: id[16], stamp, fresh; 1 chunk: index, count, bytes);
++// to the world 0xBF sub 0x00EE (chunk: index, count, bytes). Files travel gzipped.
++
++using System;
++using System.IO;
++using System.IO.Compression;
++using System.Text.Json;
++using ClassicUO.IO;
++using ClassicUO.Network;
++using ClassicUO.Utility.Logging;
++
++namespace ClassicUO.Game.Managers
++{
++    internal static class ShardTravel
++    {
++        private const int ChunkSize = 3500;
++        private static MemoryStream _incoming;
++        private static int _incomingCount;
++
++        private static string Dir
++        {
++            get
++            {
++                string dir = Path.Combine(CUOEnviroment.ExecutablePath, "Data", "Travel");
++                Directory.CreateDirectory(dir);
++                return dir;
++            }
++        }
++
++        public static void OnPacket(ref StackDataReader p)
++        {
++            try
++            {
++                byte kind = p.ReadUInt8();
++                if (kind == 0)
++                {
++                    OnHello(ref p);
++                }
++                else if (kind == 1)
++                {
++                    OnChunk(ref p);
++                }
++            }
++            catch (Exception e)
++            {
++                Log.Warn($"Shard travel: {e.Message}");
++            }
++        }
++
++        private static void OnHello(ref StackDataReader p)
++        {
++            var id = new Guid(p.ReadArray(16));
++            long stamp = (long)p.ReadUInt64BE();
++            bool fresh = p.ReadBool();
++
++            if (id != Guid.Empty)
++            {
++                // This world knows the character: send ours if it's newer (progress made in another world).
++                string file = Path.Combine(Dir, id.ToString("N") + ".json");
++                if (File.Exists(file) && StampOf(file) > stamp)
++                {
++                    SendFile(file);
++                }
++
++                return;
++            }
++
++            if (fresh)
++            {
++                // A new character in a friend's world: bring the one chosen when joining.
++                string selected = Path.Combine(Dir, "selected.txt");
++                if (File.Exists(selected))
++                {
++                    string chosen = File.ReadAllText(selected).Trim();
++                    File.Delete(selected);
++                    string file = Path.Combine(Dir, chosen + ".json");
++                    if (File.Exists(file))
++                    {
++                        SendFile(file);
++                    }
++                }
++            }
++        }
++
++        private static void OnChunk(ref StackDataReader p)
++        {
++            int index = p.ReadUInt16BE();
++            int count = p.ReadUInt16BE();
++            byte[] data = p.ReadArray(p.Remaining);
++
++            if (index == 0 || _incoming == null || _incomingCount != count)
++            {
++                _incoming = new MemoryStream();
++                _incomingCount = count;
++            }
++
++            _incoming.Write(data, 0, data.Length);
++            if (index != count - 1)
++            {
++                return;
++            }
++
++            byte[] json = Gunzip(_incoming.ToArray());
++            _incoming = null;
++
++            using var doc = JsonDocument.Parse(json);
++            string id = doc.RootElement.GetProperty("id").GetString();
++            if (string.IsNullOrEmpty(id) || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
++            {
++                return;
++            }
++
++            string target = Path.Combine(Dir, id + ".json");
++            string temp = target + ".tmp";
++            File.WriteAllBytes(temp, json);
++            File.Copy(temp, target, true);
++            File.Delete(temp);
++        }
++
++        private static long StampOf(string file)
++        {
++            try
++            {
++                using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
++                return doc.RootElement.GetProperty("stamp").GetInt64();
++            }
++            catch
++            {
++                return 0;
++            }
++        }
++
++        private static void SendFile(string file)
++        {
++            byte[] bytes = Gzip(File.ReadAllBytes(file));
++            int count = (bytes.Length + ChunkSize - 1) / ChunkSize;
++            for (int i = 0; i < count; i++)
++            {
++                int len = Math.Min(ChunkSize, bytes.Length - i * ChunkSize);
++                int size = 1 + 2 + 2 + 2 + 2 + len;
++                byte[] packet = new byte[size];
++                packet[0] = 0xBF;
++                packet[1] = (byte)(size >> 8);
++                packet[2] = (byte)size;
++                packet[3] = 0x00;
++                packet[4] = 0xEE;
++                packet[5] = (byte)(i >> 8);
++                packet[6] = (byte)i;
++                packet[7] = (byte)(count >> 8);
++                packet[8] = (byte)count;
++                Buffer.BlockCopy(bytes, i * ChunkSize, packet, 9, len);
++                NetClient.Socket.Send(packet);
++            }
++        }
++
++        private static byte[] Gzip(byte[] data)
++        {
++            using var ms = new MemoryStream();
++            using (var gz = new GZipStream(ms, CompressionLevel.Optimal))
++            {
++                gz.Write(data, 0, data.Length);
++            }
++
++            return ms.ToArray();
++        }
++
++        private static byte[] Gunzip(byte[] data)
++        {
++            using var gz = new GZipStream(new MemoryStream(data), CompressionMode.Decompress);
++            using var ms = new MemoryStream();
++            gz.CopyTo(ms);
++            return ms.ToArray();
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/Managers/UIManager.cs b/src/ClassicUO.Client/Game/Managers/UIManager.cs
 index 6cc60a9d8..f72d9a6f3 100644
 --- a/src/ClassicUO.Client/Game/Managers/UIManager.cs
@@ -2321,7 +2507,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..22daea792 100644
+index aa27630c8..f4c1f168a 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
@@ -2349,7 +2535,7 @@ index aa27630c8..22daea792 100644
                  }
                  else
                  {
-@@ -4721,6 +4739,38 @@ namespace ClassicUO.Network
+@@ -4721,6 +4739,43 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -2377,6 +2563,11 @@ index aa27630c8..22daea792 100644
 +
 +                    break;
 +
++                case 0x5EB4: // Shard: character travel (hello, or a chunk of a travel file)
++                    ShardTravel.OnPacket(ref p);
++
++                    break;
++
 +                case 0x5EB1: // Shard: overall size (serial, percent as ushort)
 +                    {
 +                        uint sizeSerial = p.ReadUInt32BE();
@@ -2388,7 +2579,7 @@ index aa27630c8..22daea792 100644
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6589,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6594,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  

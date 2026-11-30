@@ -109,6 +109,10 @@ public static class ClassTrials
     }
 
     private static readonly Dictionary<PlayerMobile, State> _states = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelTrials() => Server.Custom.Travel.CharacterTravel.Register("trials",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_states, pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_states, pm, n));
     private static TrialsPersistence _persistence;
 
     public static void Configure()

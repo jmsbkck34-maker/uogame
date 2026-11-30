@@ -207,6 +207,9 @@ public partial class HeroCompanion : BaseCreature
 
     public static int ExperienceToNext(int level) => (10 + 2 * level * level) * 6 / 5; // 20% slower than at first
 
+    public const int MaxHits = 120;
+    public const int MaxMana = 100;
+
     public void Apply()
     {
         var s = Start(_role);
@@ -224,9 +227,10 @@ public partial class HeroCompanion : BaseCreature
             hits += hits * 6 * _talentD / 100; // Endurance
         }
 
-        HitsMaxSeed = hits;
+        // Capped: a hero companion tops out at 120 hit points and 100 mana.
+        HitsMaxSeed = Math.Min(hits, MaxHits);
         StamMaxSeed = RawDex;
-        ManaMaxSeed = RawInt;
+        ManaMaxSeed = Math.Min(RawInt, MaxMana);
         SetDamage(I(4, 14), I(8, 20)); // unarmed; a weapon you give uses its own damage
         VirtualArmor = I(s.Armor, e.Armor);
 
@@ -797,6 +801,82 @@ public partial class HeroCompanion : BaseCreature
         CompanionBar.Open(pm, true);
     }
 
+    // ------------------------------------------------------------------ character travel (Custom/Travel)
+
+    public System.Text.Json.Nodes.JsonObject TravelOut()
+    {
+        var gear = new System.Text.Json.Nodes.JsonArray();
+        foreach (var item in Items)
+        {
+            if (item.Layer is not (Layer.Backpack or Layer.Bank or Layer.Mount or Layer.Hair or Layer.FacialHair) && !item.Deleted)
+            {
+                gear.Add(Travel.CharacterTravel.ItemOut(item));
+            }
+        }
+
+        return new System.Text.Json.Nodes.JsonObject
+        {
+            ["role"] = _role.ToString(),
+            ["name"] = Name,
+            ["female"] = Female,
+            ["body"] = (int)Body,
+            ["hue"] = Hue,
+            ["level"] = _level,
+            ["xp"] = _experience,
+            ["talents"] = new System.Text.Json.Nodes.JsonArray(_talentA, _talentB, _talentC, _talentD),
+            ["banter"] = _banter,
+            ["gear"] = gear
+        };
+    }
+
+    public static void TravelIn(PlayerMobile pm, System.Text.Json.Nodes.JsonObject o)
+    {
+        var role = Enum.TryParse<HeroRole>((string)o["role"], out var r) ? r : HeroRole.Fighter;
+        var h = new HeroCompanion(role, pm);
+        foreach (var item in new List<Item>(h.Items))
+        {
+            if (item.Layer is not (Layer.Backpack or Layer.Bank or Layer.Hair or Layer.FacialHair))
+            {
+                item.Delete(); // the starter gear: the hero's own comes with it
+            }
+        }
+
+        h.Name = (string)o["name"] ?? h.Name;
+        h.Female = (bool?)o["female"] ?? h.Female;
+        h.Body = (int?)o["body"] ?? h.Body;
+        h.Hue = (int?)o["hue"] ?? h.Hue;
+        h._level = Math.Clamp((int?)o["level"] ?? 1, 1, MaxLevel);
+        h._experience = (int?)o["xp"] ?? 0;
+        if (o["talents"] is System.Text.Json.Nodes.JsonArray t)
+        {
+            h._talentA = (int)t[0];
+            h._talentB = (int)t[1];
+            h._talentC = (int)t[2];
+            h._talentD = (int)t[3];
+        }
+
+        h._banter = (bool?)o["banter"] ?? true;
+        if (o["gear"] is System.Text.Json.Nodes.JsonArray gear)
+        {
+            foreach (var n in gear)
+            {
+                if (n is System.Text.Json.Nodes.JsonObject io && Travel.CharacterTravel.ItemIn(io) is { } item)
+                {
+                    h.AddItem(item);
+                }
+            }
+        }
+
+        h.Apply();
+        h.Hits = h.HitsMax;
+        h.MoveToWorld(pm.Location, pm.Map);
+        h.SetControlMaster(pm);
+        h.IsBonded = true;
+        h.ControlTarget = pm;
+        h.ControlOrder = OrderType.Follow;
+        h.MarkDirty();
+    }
+
     public void Dismiss()
     {
         Unsummon();
@@ -838,6 +918,8 @@ public partial class HeroCompanion : BaseCreature
     [AfterDeserialization]
     private void AfterDeserialization()
     {
+        Timer.DelayCall(Apply); // stats for its level, with the current caps
+
         // Heroes made before the new models: give them one.
         if (IsOldLook(Body))
         {

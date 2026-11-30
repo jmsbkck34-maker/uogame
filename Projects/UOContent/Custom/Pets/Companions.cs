@@ -139,6 +139,43 @@ public class Companions : GenericPersistence
 
     public static bool IsCompanion(BaseCreature c) => c is Cat or Dog;
 
+    // Character travel (Custom/Travel/CharacterTravel.cs): a cat or dog comes along with its owner.
+    public static System.Text.Json.Nodes.JsonObject TravelOut(BaseCreature pet)
+    {
+        var d = DataOf(pet);
+        return new System.Text.Json.Nodes.JsonObject
+        {
+            ["t"] = pet is Cat ? "cat" : "dog",
+            ["name"] = pet.Name,
+            ["hue"] = pet.Hue,
+            ["level"] = d.Level,
+            ["xp"] = d.Experience,
+            ["trait"] = d.Trait.ToString(),
+            ["bonded"] = pet.IsBonded,
+            ["dead"] = pet.IsDeadPet
+        };
+    }
+
+    public static void TravelIn(PlayerMobile owner, System.Text.Json.Nodes.JsonObject o)
+    {
+        BaseCreature pet = (string)o["t"] == "cat" ? new Cat() : new Dog();
+        var d = DataOf(pet);
+        d.Level = Math.Clamp((int?)o["level"] ?? 1, 1, MaxLevel);
+        d.Experience = (int?)o["xp"] ?? 0;
+        d.Trait = Enum.TryParse<CompanionTrait>((string)o["trait"], out var trait) ? trait : d.Trait;
+        pet.Name = (string)o["name"] ?? pet.Name;
+        pet.Hue = (int?)o["hue"] ?? pet.Hue;
+        pet.SetControlMaster(owner);
+        pet.IsBonded = (bool?)o["bonded"] ?? false;
+        pet.ControlTarget = owner;
+        pet.ControlOrder = OrderType.Follow;
+        Apply(pet, d.Level);
+        pet.Hits = pet.HitsMax;
+        CompanionEvolution.Sync(pet);
+        pet.MoveToWorld(owner.Location, owner.Map);
+        CompanionSize.Broadcast(pet);
+    }
+
     /// <summary>Seconds per step while following you: running pace, a horse's pace when you ride.</summary>
     public static double FollowSpeed(BaseCreature c) => c.ControlMaster is { Mounted: true } ? 0.05 : 0.1;
 

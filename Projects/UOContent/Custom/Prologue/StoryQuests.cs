@@ -169,6 +169,10 @@ public class StoryQuests : GenericPersistence
     }
 
     private static readonly Dictionary<PlayerMobile, State> _states = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelStory() => Server.Custom.Travel.CharacterTravel.Register("story",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_states, pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_states, pm, n));
     private static readonly Dictionary<PlayerMobile, DateTime> _nextSpawn = new();
     private static StoryQuests _persistence;
 

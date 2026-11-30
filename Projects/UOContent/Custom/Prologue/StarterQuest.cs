@@ -42,6 +42,10 @@ public class StarterQuest : GenericPersistence
     }
 
     private static readonly Dictionary<PlayerMobile, State> _states = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelPrologue() => Server.Custom.Travel.CharacterTravel.Register("prologue",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_states, pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_states, pm, n));
     private static StarterQuest _persistence;
 
     public StarterQuest() : base("StarterQuest", 10)

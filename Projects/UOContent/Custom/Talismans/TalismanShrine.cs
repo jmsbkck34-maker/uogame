@@ -306,6 +306,10 @@ public class TalismanShrineGump : DynamicGump
 public class TalismanTrials : GenericPersistence
 {
     private static readonly Dictionary<PlayerMobile, int> _kills = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelTalismanKills() => Server.Custom.Travel.CharacterTravel.Register("talismanKills",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_kills, pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_kills, pm, n));
     private static TalismanTrials _persistence;
 
     public TalismanTrials() : base("TalismanTrials", 10)

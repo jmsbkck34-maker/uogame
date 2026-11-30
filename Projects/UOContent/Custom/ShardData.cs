@@ -12,6 +12,10 @@ namespace Server.Custom;
 public class ShardData : GenericPersistence
 {
     private static readonly Dictionary<PlayerMobile, HashSet<string>> _flags = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelFlags() => Server.Custom.Travel.CharacterTravel.Register("flags",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_flags, pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_flags, pm, n));
     private static readonly Dictionary<BaseHouse, int> _houseUpgrades = new();
     private static ShardData _persistence;
 

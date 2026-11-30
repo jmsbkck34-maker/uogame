@@ -19,6 +19,10 @@ public class BodyBuild : GenericPersistence
     public const double Average = 50.0;
 
     private static readonly Dictionary<Mobile, double> _builds = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelBuild() => Server.Custom.Travel.CharacterTravel.Register("build",
+        pm => Server.Custom.Travel.CharacterTravel.Out(_builds, (Mobile)pm), (pm, n) => Server.Custom.Travel.CharacterTravel.In(_builds, (Mobile)pm, n));
     private static BodyBuild _persistence;
 
     public BodyBuild() : base("ShardBodyBuild", 10)

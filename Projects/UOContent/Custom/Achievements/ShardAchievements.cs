@@ -57,6 +57,58 @@ public class ShardAchievements : GenericPersistence
     }
 
     private static readonly Dictionary<PlayerMobile, Progress> _progress = new();
+
+    // Character travel (Custom/Travel/CharacterTravel.cs).
+    internal static void RegisterTravelAchievements() => Server.Custom.Travel.CharacterTravel.Register("achievements", pm =>
+    {
+        if (!_progress.TryGetValue(pm, out var p))
+        {
+            return null;
+        }
+
+        var counters = new System.Text.Json.Nodes.JsonObject();
+        foreach (var (k, v) in p.Counters)
+        {
+            counters[k.ToString()] = v;
+        }
+
+        var unlocked = new System.Text.Json.Nodes.JsonArray();
+        foreach (var v in p.Unlocked)
+        {
+            unlocked.Add(v);
+        }
+
+        return new System.Text.Json.Nodes.JsonObject { ["counters"] = counters, ["unlocked"] = unlocked };
+    }, (pm, n) =>
+    {
+        _progress.Remove(pm);
+        if (n is not System.Text.Json.Nodes.JsonObject o)
+        {
+            return;
+        }
+
+        var p = new Progress();
+        if (o["counters"] is System.Text.Json.Nodes.JsonObject counters)
+        {
+            foreach (var (k, v) in counters)
+            {
+                if (Enum.TryParse<AchievementCounter>(k, out var key) && v != null)
+                {
+                    p.Counters[key] = (int)v;
+                }
+            }
+        }
+
+        if (o["unlocked"] is System.Text.Json.Nodes.JsonArray un)
+        {
+            foreach (var v in un)
+            {
+                p.Unlocked.Add((int)v);
+            }
+        }
+
+        _progress[pm] = p;
+    });
     private static ShardAchievements _persistence;
 
     public ShardAchievements() : base("ShardAchievements", 10)

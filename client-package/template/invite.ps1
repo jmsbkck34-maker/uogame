@@ -15,6 +15,7 @@ param(
 
 $ErrorActionPreference = "SilentlyContinue"
 Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName Microsoft.VisualBasic
 
 function LanAddress {
@@ -87,6 +88,50 @@ if ($JoinGame) {
     }
 
     Set-Content -Path $last -Value $code
+
+    # Which of your characters comes along? (Their travel copies are kept by the game in ClassicUO\Data\Travel.)
+    $travel = Join-Path $PSScriptRoot "ClassicUO\Data\Travel"
+    $chars = @()
+    if (Test-Path $travel) {
+        foreach ($f in Get-ChildItem $travel -Filter "*.json") {
+            try {
+                $j = Get-Content $f.FullName -Raw | ConvertFrom-Json
+                $chars += [pscustomobject]@{ Id = $j.id; Label = "$($j.name)   (saved $($f.LastWriteTime.ToString('g')))"; When = $f.LastWriteTime }
+            } catch {}
+        }
+    }
+    Remove-Item (Join-Path $travel "selected.txt") -ErrorAction SilentlyContinue
+
+    if ($chars.Count -gt 0) {
+        $chars = @($chars | Sort-Object When -Descending)
+        $form = New-Object System.Windows.Forms.Form
+        $form.Text = "$Name - who are you bringing?"
+        $form.Size = New-Object System.Drawing.Size(460, 330)
+        $form.StartPosition = "CenterScreen"
+        $form.FormBorderStyle = "FixedDialog"
+        $form.MaximizeBox = $false
+        $label = New-Object System.Windows.Forms.Label
+        $label.Text = "Bring one of your characters (with their skills, gear, story and companions), or make a new one in your friend's world. Then make a NEW character there; your traveller takes its place."
+        $label.SetBounds(12, 10, 420, 50)
+        $form.Controls.Add($label)
+        $list = New-Object System.Windows.Forms.ListBox
+        $list.SetBounds(12, 64, 420, 170)
+        [void]$list.Items.Add("A new character (start fresh in their world)")
+        foreach ($c in $chars) { [void]$list.Items.Add($c.Label) }
+        $list.SelectedIndex = 1
+        $form.Controls.Add($list)
+        $ok = New-Object System.Windows.Forms.Button
+        $ok.Text = "Join"
+        $ok.SetBounds(332, 244, 100, 30)
+        $ok.DialogResult = [System.Windows.Forms.DialogResult]::OK
+        $form.AcceptButton = $ok
+        $form.Controls.Add($ok)
+        if ($form.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { exit 1 }
+        if ($list.SelectedIndex -gt 0) {
+            Set-Content -Path (Join-Path $travel "selected.txt") -Value $chars[$list.SelectedIndex - 1].Id
+        }
+    }
+
     Write-Output "$hostPart $portPart"
     exit 0
 }
