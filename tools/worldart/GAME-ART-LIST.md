@@ -55,7 +55,7 @@ Effects used outside Magery: dragon fire breath, explosion potions, traps, boss 
 | oil flask effect | object | 7 | 1 | 0x1C19-0x1C1F |
 | fire snake effect | object | 1 | 1 | 0x36FA |
 
-## Round 12: 60 pieces (interface: the windows you always see)
+## Round 12: 57 pieces (interface: the windows you always see)
 
 The client's main windows: status bar and health bars, paperdoll, backpack and containers, spellbook, skills, journal, the top menu, options, login and character select, and the buttons and scrollbars they share. Groups are named after the window that uses them.
 
@@ -64,7 +64,7 @@ The client's main windows: status bar and health bars, paperdoll, backpack and c
 | PopupMenuGump | interface | 11 | client | 0x0A3C-0x0A44, 0x15E2, 0x15E6 |
 | MenuGump | interface | 10 | client | 0x0910, 0x13EC-0x13F4 |
 | SkillButtonGump | interface | 9 | client | 0x24B8-0x24C0 |
-| PaperdollGump | interface | 6 | client | 0x0013, 0x0071, 0x07D2, 0x2344, 0x2B28, 0x2B34 |
+| PaperdollGump | interface | 5 | client | 0x0071, 0x07D2, 0x2344, 0x2B28, 0x2B34 |
 | LoginBackground | interface | 6 | client | 0x0151, 0x157C, 0x1589-0x158B, 0x15A0 |
 | SplitMenuGump | interface | 4 | client | 0x085C-0x085F |
 | LoginGump | interface | 3 | client | 0x014E, 0x058A, 0x2329 |
@@ -72,10 +72,8 @@ The client's main windows: status bar and health bars, paperdoll, backpack and c
 | BuffGump | interface | 2 | client | 0x7585, 0x7589 |
 | StatusGump | interface | 2 | client | 0x0802, 0x2A6C |
 | ContextMenuControl | interface | 1 | client | 0x0838 |
-| ExpandableScroll | interface | 1 | client | 0x0000 |
 | PartyGump | interface | 1 | client | 0x0475 |
 | PaperDollInteractable | interface | 1 | client | 0xC72B |
-| SpellbookGump | interface | 1 | client | 0x0078 |
 
 ## Round 13: 394 pieces (interface: everything else)
 

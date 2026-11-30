@@ -165,7 +165,7 @@ def gump_refs():
 
     cpats = [
         (re.compile(r"new\s+ResizePic\(\s*(0x[0-9A-Fa-f]+|\d+)"), 9),
-        (re.compile(r"new\s+GumpPic(?:Tiled)?\(\s*[^,()]+,[^,()]+,\s*(0x[0-9A-Fa-f]+|\d+)"), 1),
+        (re.compile(r"new\s+GumpPic\(\s*[^,()]+,[^,()]+,\s*(0x[0-9A-Fa-f]+|\d+)"), 1),
         (re.compile(r"new\s+GumpPicTiled\(\s*[^,()]+,[^,()]+,[^,()]+,[^,()]+,\s*(0x[0-9A-Fa-f]+|\d+)"), 1),
         (re.compile(r"new\s+Button\(\s*[^,()]+,\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)(?:\s*,\s*(0x[0-9A-Fa-f]+|\d+))?"), 1),
         (re.compile(r"new\s+Checkbox\(\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)"), 1),
