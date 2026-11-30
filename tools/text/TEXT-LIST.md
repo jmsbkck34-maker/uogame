@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**1735 of 9770 lines in our own words.**
+**1985 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 1250 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 1500 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -1751,256 +1751,256 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1010360 | message | 1 | BaseFactionTrapDeed | yes |
 | 1010366 | message | 1 | FactionWarHorse | yes |
 | 1010367 | message | 1 | FactionWarHorse | yes |
-| 1010368 | message | 1 | FactionWarHorse |  |
-| 1010371 | message | 1 | PlayerMobile |  |
-| 1010372 | message | 1 | PlayerMobile |  |
-| 1010373 | message | 1 | PlayerMobile |  |
-| 1010374 | message | 1 | Faction |  |
-| 1010405 | message | 1 | GuildChangeTypeGump |  |
-| 1010416 | message | 1 | BaseHouse |  |
-| 1010423 | message | 1 | BaseHouse |  |
-| 1010433 | message | 1 | HouseDeed |  |
-| 1010437 | message | 1 | BaseTalisman |  |
-| 1010463 | message | 1 | Stealing |  |
-| 1010464 | message | 1 | Stealing |  |
-| 1010474 | message | 1 | RecallRune |  |
-| 1010483 | message | 1 | SpecialFishingNet |  |
-| 1010484 | message | 1 | SpecialFishingNet |  |
-| 1010485 | message | 1 | SpecialFishingNet |  |
-| 1010487 | message | 1 | SpecialFishingNet |  |
-| 1010497 | message | 1 | OilCloth |  |
-| 1010517 | message | 1 | Poisoning |  |
-| 1010523 | message | 1 | PuzzleChest |  |
-| 1010524 | message | 1 | PuzzleChest |  |
-| 1010525 | message | 1 | PuzzleChest |  |
-| 1010526 | message | 1 | PuzzleChest |  |
-| 1010537 | message | 1 | RemoveTrap |  |
-| 1010538 | message | 1 | RemoveTrap |  |
-| 1010550 | message | 1 | BaseHouse |  |
-| 1010563 | message | 1 | HouseRegion |  |
-| 1010567 | message | 1 | BaseBoatDeed |  |
-| 1010568 | message | 1 | BaseBoatDeed |  |
-| 1010572 | message | 1 | SnowTarget |  |
-| 1010573 | message | 1 | SnowTarget |  |
-| 1010574 | message | 1 | Wool |  |
-| 1010576 | message | 1 | Wool |  |
-| 1010581 | message | 1 | Stealing |  |
-| 1010582 | message | 1 | Stealing |  |
-| 1010583 | message | 1 | Stealing |  |
-| 1010586 | message | 1 | Stealing |  |
-| 1010588 | message | 1 | StuckMenu |  |
-| 1010589 | message | 1 | StuckMenu |  |
-| 1010593 | message | 1 | AnimalTaming |  |
-| 1010597 | message | 1 | AnimalTaming |  |
-| 1010598 | message | 1 | AnimalTaming |  |
-| 1010600 | message | 1 | TasteID |  |
-| 1010630 | message | 1 | TreasureMapChest |  |
-| 1010631 | message | 1 | TreasureMapChest |  |
-| 1010642 | message | 1 | PlayerVendor |  |
-| 1011000 | message | 1 | BallotBox |  |
-| 1011001 | message | 1 | BallotBox |  |
-| 1011002 | message | 1 | BallotBox |  |
-| 1011003 | message | 1 | BallotBox |  |
-| 1011004 | message | 1 | BallotBox |  |
-| 1011005 | message | 1 | BallotBox |  |
-| 1011006 | message | 1 | BallotBox |  |
-| 1011007 | message | 1 | BallotBox |  |
-| 1011008 | message | 1 | BallotBox |  |
-| 1011015 | message | 1 | Bedroll |  |
-| 1011016 | message | 1 | Bedroll |  |
-| 1011022 | message | 1 | ResurrectGump |  |
-| 1011023 | message | 1 | ResurrectGump |  |
-| 1011027 | message | 1 | StuckMenu |  |
-| 1011034 | message | 1 | GumpToggleItems |  |
-| 1011035 | message | 1 | GumpToggleItems |  |
-| 1011045 | message | 1 | DisguiseKit |  |
-| 1011065 | message | 1 | GuildDeclareWarGump |  |
-| 1011068 | message | 1 | GuildDeclareWarGump |  |
-| 1011085 | message | 1 | GuildGump |  |
-| 1011086 | message | 1 | GuildGump |  |
-| 1011087 | message | 1 | GuildGump |  |
-| 1011092 | message | 1 | GuildGump |  |
-| 1011093 | message | 1 | GuildGump |  |
-| 1011094 | message | 1 | GuildGump |  |
-| 1011095 | message | 1 | GuildGump |  |
-| 1011097 | message | 1 | DeclareFealtyGump |  |
-| 1011098 | message | 1 | DeclareFealtyGump |  |
-| 1011099 | message | 1 | GuildWarAdminGump |  |
-| 1011103 | message | 1 | GuildWarAdminGump |  |
-| 1011105 | message | 1 | GuildWarAdminGump |  |
-| 1011107 | message | 1 | GuildmasterGump |  |
-| 1011109 | message | 1 | GuildmasterGump |  |
-| 1011112 | message | 1 | GuildmasterGump |  |
-| 1011113 | message | 1 | GuildmasterGump |  |
-| 1011114 | message | 1 | GuildmasterGump |  |
-| 1011117 | message | 1 | GuildmasterGump |  |
-| 1011119 | message | 1 | GuildmasterGump |  |
-| 1011121 | message | 1 | GuildmasterGump |  |
-| 1011122 | message | 1 | GuildCharterGump |  |
-| 1011124 | message | 1 | GuildDismissGump |  |
-| 1011125 | message | 1 | GuildDismissGump |  |
-| 1011127 | message | 1 | GrantGuildTitleGump |  |
-| 1011128 | message | 1 | GuildMemberInfoGump |  |
-| 1011133 | message | 1 | GuildWarGump |  |
-| 1011134 | message | 1 | GuildWarGump |  |
-| 1011135 | message | 1 | GuildWarGump |  |
-| 1011136 | message | 1 | GuildWarGump |  |
-| 1011137 | message | 1 | GuildDeclarePeaceGump |  |
-| 1011138 | message | 1 | GuildDeclarePeaceGump |  |
-| 1011140 | message | 1 | CreateGuildGump |  |
-| 1011147 | message | 1 | GuildAcceptWarGump |  |
-| 1011148 | message | 1 | GuildRejectWarGump |  |
-| 1011150 | message | 1 | GuildRescindDeclarationGump |  |
-| 1011234 | message | 1 | HouseGump |  |
-| 1011235 | message | 1 | HouseGump |  |
-| 1011236 | message | 1 | HouseGump |  |
-| 1011237 | message | 1 | HouseGump |  |
-| 1011238 | message | 1 | HouseGump |  |
-| 1011239 | message | 1 | HouseGump |  |
-| 1011240 | message | 1 | HouseGump |  |
-| 1011247 | message | 1 | HouseGump |  |
-| 1011248 | message | 1 | HouseGump |  |
-| 1011249 | message | 1 | HouseGump |  |
-| 1011252 | message | 1 | HouseGump |  |
-| 1011254 | message | 1 | HouseGump |  |
-| 1011255 | message | 1 | HouseGump |  |
-| 1011258 | message | 1 | HouseGump |  |
-| 1011259 | message | 1 | HouseGump |  |
-| 1011262 | message | 1 | GuildGump |  |
-| 1011263 | message | 1 | GuildGump |  |
-| 1011270 | message | 1 | HouseGump |  |
-| 1011296 | message | 1 | RunebookGump |  |
-| 1011297 | message | 1 | RunebookGump |  |
-| 1011298 | message | 1 | RunebookGump |  |
-| 1011299 | message | 1 | RunebookGump |  |
-| 1011300 | message | 1 | RunebookGump |  |
-| 1011350 | message | 1 | Tracking |  |
-| 1011425 | message | 1 | JoinStoneGump |  |
-| 1011426 | message | 1 | FactionStoneGump |  |
-| 1011427 | message | 1 | ElectionGump |  |
-| 1011431 | message | 1 | SheriffGump |  |
-| 1011445 | message | 1 | FactionStoneGump |  |
-| 1011446 | message | 1 | FactionStoneGump |  |
-| 1011458 | message | 1 | FactionStoneGump |  |
-| 1011459 | message | 1 | FactionStoneGump |  |
-| 1011460 | message | 1 | FactionStoneGump |  |
-| 1011462 | message | 1 | FactionStoneGump |  |
-| 1011473 | message | 1 | FactionStoneGump |  |
-| 1011474 | message | 1 | FactionStoneGump |  |
-| 1011476 | message | 1 | FactionStoneGump |  |
-| 1011477 | message | 1 | FactionStoneGump |  |
-| 1011478 | message | 1 | FactionStoneGump |  |
-| 1011479 | message | 1 | FactionStoneGump |  |
-| 1011491 | message | 1 | FactionStoneGump |  |
-| 1011492 | message | 1 | FactionStoneGump |  |
-| 1011509 | message | 1 | FinanceGump |  |
-| 1011541 | message | 1 | FinanceGump |  |
-| 1011557 | message | 1 | TownStoneGump |  |
-| 1011558 | message | 1 | TownStoneGump |  |
-| 1011559 | message | 1 | TownStoneGump |  |
-| 1011560 | message | 1 | TownStoneGump |  |
-| 1011569 | message | 1 | FactionImbueGump |  |
-| 1011570 | message | 1 | FactionImbueGump |  |
-| 1011571 | message | 1 | FactionImbueGump |  |
-| 1011572 | message | 1 | FactionImbueGump |  |
-| 1011573 | message | 1 | FactionImbueGump |  |
-| 1011576 | message | 1 | HousePlacementTool |  |
-| 1012011 | message | 1 | PublicMoongate |  |
-| 1013004 | message | 1 | YoungGumps |  |
-| 1013005 | message | 1 | YoungGumps |  |
-| 1013007 | message | 1 | SpecialBeardDye |  |
-| 1013008 | message | 1 | HairRestylingDeed |  |
-| 1013011 | message | 1 | NewPlayerTicket |  |
-| 1013012 | message | 1 | NewPlayerTicket |  |
-| 1013013 | message | 1 | NewPlayerTicket |  |
-| 1013014 | message | 1 | NewPlayerTicket |  |
-| 1013015 | message | 1 | NewPlayerTicket |  |
-| 1013016 | message | 1 | NewPlayerTicket |  |
-| 1013017 | message | 1 | NewPlayerTicket |  |
-| 1013022 | message | 1 | GuildGump |  |
-| 1013023 | message | 1 | GuildGump |  |
-| 1013030 | message | 1 | GuildCandidatesGump |  |
-| 1013032 | message | 1 | GuildCharterGump |  |
-| 1013056 | message | 1 | GuildmasterGump |  |
-| 1013057 | message | 1 | GuildmasterGump |  |
-| 1013058 | message | 1 | GuildmasterGump |  |
-| 1013059 | message | 1 | GuildmasterGump |  |
-| 1013061 | message | 1 | GuildmasterGump |  |
-| 1013062 | message | 1 | GuildChangeTypeGump |  |
-| 1013063 | message | 1 | GuildChangeTypeGump |  |
-| 1013064 | message | 1 | GuildChangeTypeGump |  |
-| 1013065 | message | 1 | GuildChangeTypeGump |  |
-| 1013066 | message | 1 | GuildChangeTypeGump |  |
-| 1013073 | message | 1 | GuildmasterGump |  |
-| 1013074 | message | 1 | GrantGuildTitleGump |  |
-| 1013075 | message | 1 | GuildAdminCandidatesGump |  |
-| 1013076 | message | 1 | GuildAdminCandidatesGump |  |
-| 1013077 | message | 1 | GuildAdminCandidatesGump |  |
-| 1014088 | message | 1 | Impresario |  |
-| 1017319 | message | 1 | AnimalLore |  |
-| 1017326 | property | 1 | BaseWand |  |
-| 1017327 | property | 1 | BaseWand |  |
-| 1017328 | property | 1 | BaseWand |  |
-| 1017329 | property | 1 | BaseWand |  |
-| 1017330 | property | 1 | BaseWand |  |
-| 1017334 | property | 1 | BaseWand |  |
-| 1017339 | property | 1 | BaseWand |  |
-| 1017350 | property | 1 | BaseWand |  |
-| 1017410 | property | 1 | SpecialFishingNet |  |
-| 1018001 | message | 1 | GuildWarAdminGump |  |
-| 1018002 | message | 1 | GuildGump |  |
-| 1018003 | message | 1 | GuildDeclareWarPrompt |  |
-| 1018013 | message | 1 | GuildGump |  |
-| 1018030 | message | 1 | YoungGumps |  |
-| 1018039 | message | 1 | HouseGumpAOS |  |
-| 1018058 | message | 1 | ElectionGump |  |
-| 1018059 | message | 1 | ElectionGump |  |
-| 1018060 | message | 1 | ElectionGump |  |
-| 1018061 | message | 1 | ElectionGump |  |
-| 1018062 | message | 1 | ElectionGump |  |
-| 1018063 | message | 1 | LeaveFactionGump |  |
-| 1018064 | message | 1 | FactionStoneGump |  |
-| 1018087 | message | 1 | Tracking |  |
-| 1018088 | message | 1 | Tracking |  |
-| 1018089 | message | 1 | Tracking |  |
-| 1018090 | message | 1 | Tracking |  |
-| 1018092 | message | 1 | Tracking |  |
-| 1018093 | message | 1 | Tracking |  |
-| 1018301 | message | 1 | FactionStoneGump |  |
-| 1018302 | message | 1 | FactionImbueGump |  |
-| 1018306 | message | 1 | HorseBreederGump |  |
-| 1018308 | message | 1 | PuzzleChest |  |
-| 1018309 | message | 1 | PuzzleChest |  |
-| 1018310 | message | 1 | PuzzleChest |  |
-| 1018311 | message | 1 | PuzzleChest |  |
-| 1018312 | message | 1 | PuzzleChest |  |
-| 1018314 | message | 1 | PuzzleChest |  |
-| 1018315 | message | 1 | PuzzleChest |  |
-| 1018316 | message | 1 | PuzzleChest |  |
-| 1018317 | message | 1 | QueryMakersMarkGump |  |
-| 1018319 | message | 1 | ConfirmDryDockGump |  |
-| 1018321 | message | 1 | HolidayTreeDeed |  |
-| 1018323 | message | 1 | InteriorDecorator |  |
-| 1018324 | message | 1 | InteriorDecorator |  |
-| 1018325 | message | 1 | InteriorDecorator |  |
-| 1018326 | message | 1 | SOS |  |
-| 1018327 | message | 1 | KillObjective |  |
-| 1018328 | message | 1 | FlamingHead |  |
-| 1018330 | message | 1 | Banner |  |
-| 1018353 | message | 1 | CustomHairstylist |  |
-| 1018354 | message | 1 | CustomHairstylist |  |
-| 1018356 | message | 1 | CustomHairstylist |  |
-| 1019011 | message | 1 | Fists |  |
-| 1019012 | message | 1 | Fists |  |
-| 1019013 | message | 1 | Fists |  |
-| 1019014 | message | 1 | Fists |  |
-| 1019035 | message | 1 | PlayerMobile |  |
-| 1019039 | message | 1 | Account |  |
-| 1019051 | message | 1 | Titles |  |
-| 1019052 | message | 1 | Titles |  |
-| 1019053 | message | 1 | Titles |  |
-| 1019054 | message | 1 | Titles |  |
-| 1019055 | message | 1 | Titles |  |
+| 1010368 | message | 1 | FactionWarHorse | yes |
+| 1010371 | message | 1 | PlayerMobile | yes |
+| 1010372 | message | 1 | PlayerMobile | yes |
+| 1010373 | message | 1 | PlayerMobile | yes |
+| 1010374 | message | 1 | Faction | yes |
+| 1010405 | message | 1 | GuildChangeTypeGump | yes |
+| 1010416 | message | 1 | BaseHouse | yes |
+| 1010423 | message | 1 | BaseHouse | yes |
+| 1010433 | message | 1 | HouseDeed | yes |
+| 1010437 | message | 1 | BaseTalisman | yes |
+| 1010463 | message | 1 | Stealing | yes |
+| 1010464 | message | 1 | Stealing | yes |
+| 1010474 | message | 1 | RecallRune | yes |
+| 1010483 | message | 1 | SpecialFishingNet | yes |
+| 1010484 | message | 1 | SpecialFishingNet | yes |
+| 1010485 | message | 1 | SpecialFishingNet | yes |
+| 1010487 | message | 1 | SpecialFishingNet | yes |
+| 1010497 | message | 1 | OilCloth | yes |
+| 1010517 | message | 1 | Poisoning | yes |
+| 1010523 | message | 1 | PuzzleChest | yes |
+| 1010524 | message | 1 | PuzzleChest | yes |
+| 1010525 | message | 1 | PuzzleChest | yes |
+| 1010526 | message | 1 | PuzzleChest | yes |
+| 1010537 | message | 1 | RemoveTrap | yes |
+| 1010538 | message | 1 | RemoveTrap | yes |
+| 1010550 | message | 1 | BaseHouse | yes |
+| 1010563 | message | 1 | HouseRegion | yes |
+| 1010567 | message | 1 | BaseBoatDeed | yes |
+| 1010568 | message | 1 | BaseBoatDeed | yes |
+| 1010572 | message | 1 | SnowTarget | yes |
+| 1010573 | message | 1 | SnowTarget | yes |
+| 1010574 | message | 1 | Wool | yes |
+| 1010576 | message | 1 | Wool | yes |
+| 1010581 | message | 1 | Stealing | yes |
+| 1010582 | message | 1 | Stealing | yes |
+| 1010583 | message | 1 | Stealing | yes |
+| 1010586 | message | 1 | Stealing | yes |
+| 1010588 | message | 1 | StuckMenu | yes |
+| 1010589 | message | 1 | StuckMenu | yes |
+| 1010593 | message | 1 | AnimalTaming | yes |
+| 1010597 | message | 1 | AnimalTaming | yes |
+| 1010598 | message | 1 | AnimalTaming | yes |
+| 1010600 | message | 1 | TasteID | yes |
+| 1010630 | message | 1 | TreasureMapChest | yes |
+| 1010631 | message | 1 | TreasureMapChest | yes |
+| 1010642 | message | 1 | PlayerVendor | yes |
+| 1011000 | message | 1 | BallotBox | yes |
+| 1011001 | message | 1 | BallotBox | yes |
+| 1011002 | message | 1 | BallotBox | yes |
+| 1011003 | message | 1 | BallotBox | yes |
+| 1011004 | message | 1 | BallotBox | yes |
+| 1011005 | message | 1 | BallotBox | yes |
+| 1011006 | message | 1 | BallotBox | yes |
+| 1011007 | message | 1 | BallotBox | yes |
+| 1011008 | message | 1 | BallotBox | yes |
+| 1011015 | message | 1 | Bedroll | yes |
+| 1011016 | message | 1 | Bedroll | yes |
+| 1011022 | message | 1 | ResurrectGump | yes |
+| 1011023 | message | 1 | ResurrectGump | yes |
+| 1011027 | message | 1 | StuckMenu | yes |
+| 1011034 | message | 1 | GumpToggleItems | yes |
+| 1011035 | message | 1 | GumpToggleItems | yes |
+| 1011045 | message | 1 | DisguiseKit | yes |
+| 1011065 | message | 1 | GuildDeclareWarGump | yes |
+| 1011068 | message | 1 | GuildDeclareWarGump | yes |
+| 1011085 | message | 1 | GuildGump | yes |
+| 1011086 | message | 1 | GuildGump | yes |
+| 1011087 | message | 1 | GuildGump | yes |
+| 1011092 | message | 1 | GuildGump | yes |
+| 1011093 | message | 1 | GuildGump | yes |
+| 1011094 | message | 1 | GuildGump | yes |
+| 1011095 | message | 1 | GuildGump | yes |
+| 1011097 | message | 1 | DeclareFealtyGump | yes |
+| 1011098 | message | 1 | DeclareFealtyGump | yes |
+| 1011099 | message | 1 | GuildWarAdminGump | yes |
+| 1011103 | message | 1 | GuildWarAdminGump | yes |
+| 1011105 | message | 1 | GuildWarAdminGump | yes |
+| 1011107 | message | 1 | GuildmasterGump | yes |
+| 1011109 | message | 1 | GuildmasterGump | yes |
+| 1011112 | message | 1 | GuildmasterGump | yes |
+| 1011113 | message | 1 | GuildmasterGump | yes |
+| 1011114 | message | 1 | GuildmasterGump | yes |
+| 1011117 | message | 1 | GuildmasterGump | yes |
+| 1011119 | message | 1 | GuildmasterGump | yes |
+| 1011121 | message | 1 | GuildmasterGump | yes |
+| 1011122 | message | 1 | GuildCharterGump | yes |
+| 1011124 | message | 1 | GuildDismissGump | yes |
+| 1011125 | message | 1 | GuildDismissGump | yes |
+| 1011127 | message | 1 | GrantGuildTitleGump | yes |
+| 1011128 | message | 1 | GuildMemberInfoGump | yes |
+| 1011133 | message | 1 | GuildWarGump | yes |
+| 1011134 | message | 1 | GuildWarGump | yes |
+| 1011135 | message | 1 | GuildWarGump | yes |
+| 1011136 | message | 1 | GuildWarGump | yes |
+| 1011137 | message | 1 | GuildDeclarePeaceGump | yes |
+| 1011138 | message | 1 | GuildDeclarePeaceGump | yes |
+| 1011140 | message | 1 | CreateGuildGump | yes |
+| 1011147 | message | 1 | GuildAcceptWarGump | yes |
+| 1011148 | message | 1 | GuildRejectWarGump | yes |
+| 1011150 | message | 1 | GuildRescindDeclarationGump | yes |
+| 1011234 | message | 1 | HouseGump | yes |
+| 1011235 | message | 1 | HouseGump | yes |
+| 1011236 | message | 1 | HouseGump | yes |
+| 1011237 | message | 1 | HouseGump | yes |
+| 1011238 | message | 1 | HouseGump | yes |
+| 1011239 | message | 1 | HouseGump | yes |
+| 1011240 | message | 1 | HouseGump | yes |
+| 1011247 | message | 1 | HouseGump | yes |
+| 1011248 | message | 1 | HouseGump | yes |
+| 1011249 | message | 1 | HouseGump | yes |
+| 1011252 | message | 1 | HouseGump | yes |
+| 1011254 | message | 1 | HouseGump | yes |
+| 1011255 | message | 1 | HouseGump | yes |
+| 1011258 | message | 1 | HouseGump | yes |
+| 1011259 | message | 1 | HouseGump | yes |
+| 1011262 | message | 1 | GuildGump | yes |
+| 1011263 | message | 1 | GuildGump | yes |
+| 1011270 | message | 1 | HouseGump | yes |
+| 1011296 | message | 1 | RunebookGump | yes |
+| 1011297 | message | 1 | RunebookGump | yes |
+| 1011298 | message | 1 | RunebookGump | yes |
+| 1011299 | message | 1 | RunebookGump | yes |
+| 1011300 | message | 1 | RunebookGump | yes |
+| 1011350 | message | 1 | Tracking | yes |
+| 1011425 | message | 1 | JoinStoneGump | yes |
+| 1011426 | message | 1 | FactionStoneGump | yes |
+| 1011427 | message | 1 | ElectionGump | yes |
+| 1011431 | message | 1 | SheriffGump | yes |
+| 1011445 | message | 1 | FactionStoneGump | yes |
+| 1011446 | message | 1 | FactionStoneGump | yes |
+| 1011458 | message | 1 | FactionStoneGump | yes |
+| 1011459 | message | 1 | FactionStoneGump | yes |
+| 1011460 | message | 1 | FactionStoneGump | yes |
+| 1011462 | message | 1 | FactionStoneGump | yes |
+| 1011473 | message | 1 | FactionStoneGump | yes |
+| 1011474 | message | 1 | FactionStoneGump | yes |
+| 1011476 | message | 1 | FactionStoneGump | yes |
+| 1011477 | message | 1 | FactionStoneGump | yes |
+| 1011478 | message | 1 | FactionStoneGump | yes |
+| 1011479 | message | 1 | FactionStoneGump | yes |
+| 1011491 | message | 1 | FactionStoneGump | yes |
+| 1011492 | message | 1 | FactionStoneGump | yes |
+| 1011509 | message | 1 | FinanceGump | yes |
+| 1011541 | message | 1 | FinanceGump | yes |
+| 1011557 | message | 1 | TownStoneGump | yes |
+| 1011558 | message | 1 | TownStoneGump | yes |
+| 1011559 | message | 1 | TownStoneGump | yes |
+| 1011560 | message | 1 | TownStoneGump | yes |
+| 1011569 | message | 1 | FactionImbueGump | yes |
+| 1011570 | message | 1 | FactionImbueGump | yes |
+| 1011571 | message | 1 | FactionImbueGump | yes |
+| 1011572 | message | 1 | FactionImbueGump | yes |
+| 1011573 | message | 1 | FactionImbueGump | yes |
+| 1011576 | message | 1 | HousePlacementTool | yes |
+| 1012011 | message | 1 | PublicMoongate | yes |
+| 1013004 | message | 1 | YoungGumps | yes |
+| 1013005 | message | 1 | YoungGumps | yes |
+| 1013007 | message | 1 | SpecialBeardDye | yes |
+| 1013008 | message | 1 | HairRestylingDeed | yes |
+| 1013011 | message | 1 | NewPlayerTicket | yes |
+| 1013012 | message | 1 | NewPlayerTicket | yes |
+| 1013013 | message | 1 | NewPlayerTicket | yes |
+| 1013014 | message | 1 | NewPlayerTicket | yes |
+| 1013015 | message | 1 | NewPlayerTicket | yes |
+| 1013016 | message | 1 | NewPlayerTicket | yes |
+| 1013017 | message | 1 | NewPlayerTicket | yes |
+| 1013022 | message | 1 | GuildGump | yes |
+| 1013023 | message | 1 | GuildGump | yes |
+| 1013030 | message | 1 | GuildCandidatesGump | yes |
+| 1013032 | message | 1 | GuildCharterGump | yes |
+| 1013056 | message | 1 | GuildmasterGump | yes |
+| 1013057 | message | 1 | GuildmasterGump | yes |
+| 1013058 | message | 1 | GuildmasterGump | yes |
+| 1013059 | message | 1 | GuildmasterGump | yes |
+| 1013061 | message | 1 | GuildmasterGump | yes |
+| 1013062 | message | 1 | GuildChangeTypeGump | yes |
+| 1013063 | message | 1 | GuildChangeTypeGump | yes |
+| 1013064 | message | 1 | GuildChangeTypeGump | yes |
+| 1013065 | message | 1 | GuildChangeTypeGump | yes |
+| 1013066 | message | 1 | GuildChangeTypeGump | yes |
+| 1013073 | message | 1 | GuildmasterGump | yes |
+| 1013074 | message | 1 | GrantGuildTitleGump | yes |
+| 1013075 | message | 1 | GuildAdminCandidatesGump | yes |
+| 1013076 | message | 1 | GuildAdminCandidatesGump | yes |
+| 1013077 | message | 1 | GuildAdminCandidatesGump | yes |
+| 1014088 | message | 1 | Impresario | yes |
+| 1017319 | message | 1 | AnimalLore | yes |
+| 1017326 | property | 1 | BaseWand | yes |
+| 1017327 | property | 1 | BaseWand | yes |
+| 1017328 | property | 1 | BaseWand | yes |
+| 1017329 | property | 1 | BaseWand | yes |
+| 1017330 | property | 1 | BaseWand | yes |
+| 1017334 | property | 1 | BaseWand | yes |
+| 1017339 | property | 1 | BaseWand | yes |
+| 1017350 | property | 1 | BaseWand | yes |
+| 1017410 | property | 1 | SpecialFishingNet | yes |
+| 1018001 | message | 1 | GuildWarAdminGump | yes |
+| 1018002 | message | 1 | GuildGump | yes |
+| 1018003 | message | 1 | GuildDeclareWarPrompt | yes |
+| 1018013 | message | 1 | GuildGump | yes |
+| 1018030 | message | 1 | YoungGumps | yes |
+| 1018039 | message | 1 | HouseGumpAOS | yes |
+| 1018058 | message | 1 | ElectionGump | yes |
+| 1018059 | message | 1 | ElectionGump | yes |
+| 1018060 | message | 1 | ElectionGump | yes |
+| 1018061 | message | 1 | ElectionGump | yes |
+| 1018062 | message | 1 | ElectionGump | yes |
+| 1018063 | message | 1 | LeaveFactionGump | yes |
+| 1018064 | message | 1 | FactionStoneGump | yes |
+| 1018087 | message | 1 | Tracking | yes |
+| 1018088 | message | 1 | Tracking | yes |
+| 1018089 | message | 1 | Tracking | yes |
+| 1018090 | message | 1 | Tracking | yes |
+| 1018092 | message | 1 | Tracking | yes |
+| 1018093 | message | 1 | Tracking | yes |
+| 1018301 | message | 1 | FactionStoneGump | yes |
+| 1018302 | message | 1 | FactionImbueGump | yes |
+| 1018306 | message | 1 | HorseBreederGump | yes |
+| 1018308 | message | 1 | PuzzleChest | yes |
+| 1018309 | message | 1 | PuzzleChest | yes |
+| 1018310 | message | 1 | PuzzleChest | yes |
+| 1018311 | message | 1 | PuzzleChest | yes |
+| 1018312 | message | 1 | PuzzleChest | yes |
+| 1018314 | message | 1 | PuzzleChest | yes |
+| 1018315 | message | 1 | PuzzleChest | yes |
+| 1018316 | message | 1 | PuzzleChest | yes |
+| 1018317 | message | 1 | QueryMakersMarkGump | yes |
+| 1018319 | message | 1 | ConfirmDryDockGump | yes |
+| 1018321 | message | 1 | HolidayTreeDeed | yes |
+| 1018323 | message | 1 | InteriorDecorator | yes |
+| 1018324 | message | 1 | InteriorDecorator | yes |
+| 1018325 | message | 1 | InteriorDecorator | yes |
+| 1018326 | message | 1 | SOS | yes |
+| 1018327 | message | 1 | KillObjective | yes |
+| 1018328 | message | 1 | FlamingHead | yes |
+| 1018330 | message | 1 | Banner | yes |
+| 1018353 | message | 1 | CustomHairstylist | yes |
+| 1018354 | message | 1 | CustomHairstylist | yes |
+| 1018356 | message | 1 | CustomHairstylist | yes |
+| 1019011 | message | 1 | Fists | yes |
+| 1019012 | message | 1 | Fists | yes |
+| 1019013 | message | 1 | Fists | yes |
+| 1019014 | message | 1 | Fists | yes |
+| 1019035 | message | 1 | PlayerMobile | yes |
+| 1019039 | message | 1 | Account | yes |
+| 1019051 | message | 1 | Titles | yes |
+| 1019052 | message | 1 | Titles | yes |
+| 1019053 | message | 1 | Titles | yes |
+| 1019054 | message | 1 | Titles | yes |
+| 1019055 | message | 1 | Titles | yes |
 | 1019056 | message | 1 | Titles |  |
 | 1019057 | message | 1 | Titles |  |
 | 1019058 | message | 1 | Titles |  |

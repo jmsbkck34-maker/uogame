@@ -1737,3 +1737,253 @@
 1010360	You arm the trap and hide it carefully.
 1010366	You can't ride a faction war horse!
 1010367	You can't ride a rival faction's war horse!
+1010368	Reach faction rank two before riding a war horse!
+1010371	You can't wear a faction item!
+1010372	You can't wear a rival faction's item!
+1010373	Your rank isn't high enough to wear more faction items!
+1010374	You've been given a robe showing your faction.
+1010405	You can't change guild type while in a faction!
+1010416	That isn't locked down or secure.
+1010423	You can't secure this. Put it on the ground first.
+1010433	If you cancel placing the house, your deed may take up to 60 seconds to come back.
+1010437	You aren't the owner.
+1010463	The thing stolen from you drops to the ground.
+1010464	The stolen item comes back to you.
+1010474	The rune's marking has been changed.
+1010483	Someone is already using that net!
+1010484	Where do you want to cast the net?
+1010485	This only works in deep water!
+1010487	You plunge the net into the sea...
+1010497	You've cleaned it.
+1010517	You put on the poison.
+1010523	Toxic fumes swirl around you.
+1010524	Searing heat burns your skin.
+1010525	A sharp blade slices into you.
+1010526	Lightning crackles through your body.
+1010537	You can't disarm traps set by your own faction!
+1010538	Only a rival faction can disarm faction traps.
+1010550	It's already locked down and can't be secured.
+1010563	This container is secure.
+1010567	You can't launch a boat from here.
+1010568	You can't launch a ship from another ship or from inside a house.
+1010572	You've been hit by a snowball!
+1010573	You throw the snowball and hit!
+1010574	You put a ball of yarn in your backpack.
+1010576	You put the balls of yarn in your backpack.
+1010581	You can't steal the sigil while incognito.
+1010582	You can't steal the sigil while transformed.
+1010583	You can't steal the sigil while disguised.
+1010586	YOU STOLE THE SIGIL!!!
+1010588	You decide not to go to a city.
+1010589	You'll be teleported within two minutes.
+1010593	Here...
+1010597	*You start taming the creature.*
+1010598	*starts taming a creature.*
+1010600	You find nothing unusual about this.
+1010630	Taking someone else's treasure is a crime!
+1010631	You didn't find this chest!
+1010642	Have a look at your goods.
+1011000	<center>Ballot Box Settings</center>
+1011001	<center>Ballot Box: Vote Here!</center>
+1011002	<center>Question</center>
+1011003	<center>votes</center>
+1011004	yes:
+1011005	no:
+1011006	change question
+1011007	reset votes
+1011008	done
+1011015	<center>Camping Out</center>
+1011016	Using a bedroll inside a safe camp logs you out safely. Choose CONTINUE to log out now, or CANCEL to stay. The camp stays safe for 10 seconds; then this window closes and you stay logged in.
+1011022	<center>Return to Life</center>
+1011023	This shrine can bring you back to life. Do you want to try?<br>CONTINUE - come back to life now.<br>CANCEL - stay a ghost for now.
+1011027	Choose a town:
+1011034	Switch this on
+1011035	Switch this off
+1011045	<center>THIEF'S DISGUISE KIT</center>
+1011065	Choose the guild to declare war on.
+1011068	Send the challenge!
+1011085	Recruit someone into the guild.
+1011086	See who's in the guild.
+1011087	Read the guild charter.
+1011092	Leave the guild.
+1011093	See who has been put forward to join.
+1011094	Guild leader options.
+1011095	See the guilds you're at war with.
+1011097	Swear your loyalty
+1011098	I've chosen my new lord.
+1011099	Declare war by guild name.
+1011103	Make peace.
+1011105	<center>WAR OPTIONS</center>
+1011107	Set the guild name.
+1011109	Set the guild abbreviation.
+1011112	Set the guild charter.
+1011113	Dismiss a member.
+1011114	Go to the WAR menu.
+1011117	Set the guild leader's title.
+1011119	Move this guildstone.
+1011121	<center>GUILD LEADER OPTIONS</center>
+1011122	Visit the guild website or Discord:
+1011124	Who do you want to dismiss?
+1011125	Kick them out!
+1011127	I name you...
+1011128	Type this member's new title, or 'none' to clear it:
+1011133	<center>WAR STATUS</center>
+1011134	At war with:
+1011135	Guilds that declared war on us:
+1011136	Guilds we declared war on:
+1011137	Choose the guild to make peace with.
+1011138	Offer peace.
+1011140	Guild name:
+1011147	Choose the guild whose offer to accept:
+1011148	Choose the guild whose offer to turn down:
+1011150	Choose the guild to withdraw our offer from:
+1011234	FRIENDS
+1011235	OPTIONS
+1011236	Rename this house!
+1011237	Items locked down:
+1011238	Most items locked down:
+1011239	Secure containers:
+1011240	Most secure containers:
+1011247	Change the locks
+1011248	Hand the house to someone else
+1011249	Tear the house down and get a deed back
+1011252	Make this building private
+1011254	Guild sign choices
+1011255	Shop sign choices
+1011258	Ban someone from the house
+1011259	Throw someone out of the house
+1011262	on
+1011263	off
+1011270	Remove now!
+1011296	Charges:
+1011297	Most charges:
+1011298	Drop rune
+1011299	Rename book
+1011300	Make default
+1011350	What do you want to track?
+1011425	JOIN THIS FACTION
+1011426	LEAVE THIS FACTION
+1011427	STAND FOR LEADER
+1011431	Sheriff
+1011445	Name:
+1011446	Rank:
+1011458	Traps set:
+1011459	BECOME A FACTION MERCHANT
+1011460	STOP BEING A FACTION MERCHANT
+1011462	: Neutral
+1011473	Choose the title to show
+1011474	Silver available:
+1011476	TOWN FINANCES
+1011477	Choose a town to send 10000 silver to
+1011478	CHANGE TITHE RATE
+1011479	Choose the new tithe rate in %
+1011491	sigil can be retaken
+1011492	sigil can't be retaken
+1011509	Set Prices
+1011541	TREASURER
+1011557	Hire Sheriff
+1011558	Dismiss Sheriff
+1011559	Hire Treasurer
+1011560	Dismiss Treasurer
+1011569	Give it faction powers?
+1011570	Main colour
+1011571	Second colour
+1011572	Item cost:
+1011573	Your silver:
+1011576	This spot will work.
+1012011	Choose where to go:
+1013004	<center> Giving Up New Player Status</center>
+1013005	As a new player you're protected: other players and some monsters can't attack you.<br><br>If you give that up, the protection goes with it. Other players can attack you, and many monsters that only glared at you before will now attack on sight!<br><br>Choose OKAY to give up your new player status, or CANCEL to keep it.
+1013007	Dye my facial hair this colour.
+1013008	<CENTER>CHOOSE A HAIRSTYLE</center>
+1013011	Choose the gift you want. CAREFUL: if you cancel and your partner doesn't, you'll need to find another matching ticket!
+1013012	A sextant
+1013013	A voucher for one new hairstyle
+1013014	A spellbook with every spell of the first four circles.
+1013015	A wand of fireworks
+1013016	A spyglass
+1013017	Dyes and a dye tub
+1013022	Loyal to
+1013023	Show guild abbreviation
+1013030	<center> Candidates </center>
+1013032	No charter has been written.
+1013056	Manage the candidates
+1013057	Change guild type: now Order
+1013058	Change guild type: now Chaos
+1013059	Change guild type: now Standard
+1013061	New guild abbreviation (up to 3 letters):
+1013062	<center>Change Guild Type</center>
+1013063	Standard guild
+1013064	Order guild
+1013065	Chaos guild
+1013066	Choose the guild type you want.
+1013073	New guild leader title (up to 20 letters):
+1013074	New title (up to 20 letters):
+1013075	Accept or turn down candidates
+1013076	Accept
+1013077	Turn down
+1014088	I accept.
+1017319	Damage
+1017326	clumsiness charges: ~1_val~
+1017327	feeblemind charges: ~1_val~
+1017328	weakness charges: ~1_val~
+1017329	healing charges: ~1_val~
+1017330	greater healing charges: ~1_val~
+1017334	harm charges: ~1_val~
+1017339	mana drain charges: ~1_val~
+1017350	identification charges: ~1_val~
+1017410	Special Fishing Net
+1018001	Declare war by name - guild name:
+1018002	yourself
+1018003	No guild by that name. Try another.
+1018013	Guild leader only
+1018030	Careful: monsters down in the dungeons may attack you on sight!
+1018039	This removes every friend of the house, and any vendors belonging to them will no longer be welcome. Are you sure?
+1018058	An election campaign is under way.
+1018059	Campaigning starts tonight.
+1018060	Voting is under way.
+1018061	Campaigning now. Voting starts tonight.
+1018062	Days until the next election:
+1018063	Are you sure you want to leave this faction?
+1018064	score:
+1018087	Animals
+1018088	Monsters
+1018089	Townsfolk
+1018090	Players
+1018092	You see no sign of any around here.
+1018093	Choose the one to track.
+1018301	SEND SILVER
+1018302	Item quality:
+1018306	Buy a Faction War Horse
+1018308	Lockpicking hint:
+1018309	A Puzzle Lock
+1018310	Pick the right order of cylinders to open the latch. A cylinder may be used more than once. Careful! A wrong guess could kill you!
+1018311	Your last guess:
+1018312	First slot:
+1018314	You failed to solve the puzzle!
+1018315	Right colour, right slot:
+1018316	Right colour, wrong slot:
+1018317	Put your maker's mark on this?
+1018319	Dry dock this boat?
+1018321	Modern
+1018323	Turn
+1018324	Up
+1018325	Down
+1018326	A note scrawled in haste by a passenger on a sinking ship. It's surely too late for those aboard, but some treasure may have gone down with her! The note gives the ship's last sextant reading, somewhere in Trammel or Felucca.
+1018327	Location
+1018328	Only whoever placed the skull, or the owner of the house, can turn it back into a deed.
+1018330	Only whoever placed the banner, or the owner of the house, can turn it back into a deed.
+1018353	<center>New Hairstyle</center>
+1018354	<center>New Beard</center>
+1018356	Choose your new hairstyle:
+1019011	You get ready to stun your opponent.
+1019012	You decide not to stun anyone.
+1019013	You get ready to disarm your opponent.
+1019014	You decide not to disarm anyone.
+1019035	You're overloaded. Carrying stones / most stones
+1019039	You're no longer a new player, so the limits and protections that came with it no longer apply.
+1019051	You've gained a little fame.
+1019052	You've gained some fame.
+1019053	You've gained a good deal of fame.
+1019054	You've gained a lot of fame.
+1019055	You've lost a little fame.
