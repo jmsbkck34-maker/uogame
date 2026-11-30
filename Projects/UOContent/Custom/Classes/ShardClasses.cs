@@ -26,6 +26,7 @@ public static class ShardClasses
 
     /// <summary>Players without a class wear the pre-class body (tools/animforge/models/preclass-human).</summary>
     public const int PreclassBody = 1072;
+    public const int FemalePreclassBody = 1007;
 
     // The first pre-class body number clashed with an official gargoyle weapon animation.
     private const int OldPreclassBody = 1040;
@@ -63,7 +64,7 @@ public static class ShardClasses
         }
         else if (player && cls == null && PreclassLook)
         {
-            wanted = PreclassBody;
+            wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
         }
         else if (player && cls != null && WantsClassLook(pm) && BodyAvailable(ClassBodyFor(cls.Value, pm.Female)))
         {
@@ -112,7 +113,7 @@ public static class ShardClasses
     private static string ModelGender(TalismanKind kind) => kind switch
     {
         TalismanKind.Summoner or TalismanKind.Hunter or TalismanKind.Cleric or TalismanKind.Shapeshifter => "female",
-        _ => "male" // Archmage, Bulwark, Warlord, Assassin, Bard, Beastmaster and the pre-class body
+        _ => "male" // Archmage, Bulwark, Warlord, Assassin, Bard and Beastmaster
     };
 
     /// <summary>For the class choice: what a character of this class will look like.</summary>
@@ -150,7 +151,7 @@ public static class ShardClasses
 
     public static bool IsShardPlayerBody(Body body)
     {
-        if (body == PreclassBody || body == OldPreclassBody)
+        if (body == PreclassBody || body == FemalePreclassBody || body == OldPreclassBody)
         {
             return true;
         }
