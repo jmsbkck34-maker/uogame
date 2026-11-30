@@ -255,6 +255,9 @@ public static partial class CharacterCreation
             SetSkills(newChar, profession?.Skills ?? args.Skills);
             GiveProfessionItems(newChar, profession, args.ShirtHue, args.PantsHue);
 
+            // Shard custom: stats by the starting choice and the shard's own starting kit (Custom/Misc/StarterKit.cs).
+            Server.Custom.Misc.StarterKit.Apply(newChar, profession?.Name, profession?.Skills ?? args.Skills);
+
             if (race.ValidateHair(newChar, args.HairID))
             {
                 newChar.HairItemID = args.HairID;

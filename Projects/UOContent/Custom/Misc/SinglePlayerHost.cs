@@ -111,8 +111,11 @@ public static class SinglePlayerHost
         var orphans = new List<Mobile>();
         foreach (var m in World.Mobiles.Values)
         {
-            if (m is BaseCreature { Controlled: true } or BaseCreature { Summoned: true } && m is BaseCreature bc &&
-                (bc.ControlMaster is PlayerMobile || bc.SummonMaster is PlayerMobile))
+            // Heroes wait at Kaelin's (not "controlled") while their player is away, and stabled pets sit in the
+            // stables: both still belong to someone, so they go too.
+            if (m is Pets.HeroCompanion ||
+                m is BaseCreature bc && (bc.ControlMaster is PlayerMobile || bc.SummonMaster is PlayerMobile || bc.IsStabled ||
+                                         bc.Controlled || bc.IsBonded))
             {
                 orphans.Add(m);
             }
