@@ -71,6 +71,7 @@
 !/tools/shardpack/
 !/tools/HELPER-START-HERE.md
 !/tools/wiki/
+!/tools/traveltest/
 /tools/animforge/templates/
 /tools/**/__pycache__/
 /Distribution/ClientData/

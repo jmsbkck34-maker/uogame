@@ -155,6 +155,39 @@ public static class CharacterTravel
                 pm.SendMessage(0x3F, "Your character's travel copy is up to date.");
             }
         });
+
+        // Staff testing: [travelkit gives you a level 30 cat companion, a Mage hero and a few marked items, so a
+        // trip between worlds has something of everything to carry.
+        CommandSystem.Register("TravelKit", AccessLevel.GameMaster, e =>
+        {
+            if (e.Mobile is not PlayerMobile pm || pm.Backpack is not { } pack)
+            {
+                return;
+            }
+
+            if (Pets.Companions.OwnedBy(pm).Count == 0)
+            {
+                var cat = new Cat { Name = "Whiskers" };
+                cat.MoveToWorld(pm.Location, pm.Map);
+                cat.SetControlMaster(pm);
+                cat.IsBonded = true;
+                cat.ControlTarget = pm;
+                cat.ControlOrder = OrderType.Follow;
+                CommandSystem.Handle(pm, $"{CommandSystem.Prefix}SetCompLevel 30");
+            }
+
+            if (Pets.HeroCompanion.Of(pm) == null)
+            {
+                Pets.HeroCompanion.Grant(pm, Pets.HeroRole.Mage);
+            }
+
+            pack.DropItem(new Katana { Name = "Traveller's Blade", Hue = 0x48D, DamageLevel = WeaponDamageLevel.Vanq });
+            var bag = new Bag { Name = "Travel Bag", Hue = 0x21 };
+            bag.DropItem(new Gold(1234));
+            bag.DropItem(new Bandage(17));
+            pack.DropItem(bag);
+            pm.SendMessage(0x3F, "Travel kit: a level 30 cat, a Mage hero, a blade and a bag.");
+        });
     }
 
     [OnEvent(nameof(PlayerMobile.PlayerLoginEvent))]
@@ -658,9 +691,6 @@ public static class CharacterTravel
                 item.Amount = Math.Max(1, amount);
             }
 
-            item.Name = (string)o["name"];
-            item.LootType = (LootType)((int?)o["loot"] ?? 0);
-
             if (o["props"] is JsonObject props)
             {
                 foreach (var p in Props(type))
@@ -684,6 +714,12 @@ public static class CharacterTravel
                     }
                 }
             }
+
+            // After the properties: setting a material (Resource) recolours the item, so the colour and name the
+            // item actually had go on last.
+            item.Hue = (int)o["hue"];
+            item.Name = (string)o["name"];
+            item.LootType = (LootType)((int?)o["loot"] ?? 0);
 
             if (o["items"] is JsonArray inner && item is Container c)
             {

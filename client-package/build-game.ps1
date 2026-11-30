@@ -63,10 +63,13 @@ $cfg.listeners = @("127.0.0.1:$Port")
 $cfg.settings | Add-Member -Force -NotePropertyName "shard.singlePlayer.autoShutdownMinutes" -NotePropertyValue "2"
 $cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccountPrompt" -NotePropertyValue "False"
 $cfg.settings | Add-Member -Force -NotePropertyName "accountHandler.enableAutoAccountCreation" -NotePropertyValue "True"
+# The live server's owner list is for testing; in a shipped world (or one hosted for friends) nobody is promoted.
+$cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccounts" -NotePropertyValue ""
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $server "Configuration\modernuo.template.json"), ($cfg | ConvertTo-Json -Depth 10), $utf8)
 Remove-Item $cfgPath -Force
-foreach ($f in "server-access.json", "login-allowlist.txt") {
+# shard-shop.json: the live server's prices are test prices; the game writes its default prices on first start.
+foreach ($f in "server-access.json", "login-allowlist.txt", "shard-shop.json") {
     $p = Join-Path $server "Configuration\$f"
     if (Test-Path $p) { Remove-Item $p -Force }
 }
