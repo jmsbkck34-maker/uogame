@@ -5,15 +5,24 @@
     2. EA / Origin / Broadsword registry keys, 32- and 64-bit, machine and user
     3. Windows' list of installed programs (anything named Ultima Online)
     4. the usual install folders, then a search of every drive and the user's own folders for an Ultima Online folder
-    5. with -Ask: a folder picker, so the player can show us
-  Exit code 0 and the folder on stdout when found; 1 when not.
+    5. EA's setup only installs its launcher (UO.exe); the game files arrive the first time that launcher runs.
+       If only the launcher is there: with -Patch, start EA's updater for the player, wait for it, look again
+    6. with -Ask: a folder picker (always on top), so the player can show us
+  Exit code 0 and the folder on stdout when found; 2 when only EA's launcher is installed (not updated yet);
+  1 when nothing was found.
 
   Used by Setup (game.iss) and by Play.cmd.
-    powershell -NoProfile -ExecutionPolicy Bypass -File find-uo.ps1 [-Out <uo-path.txt>] [-Ask]
+    powershell -NoProfile -ExecutionPolicy Bypass -File find-uo.ps1 [-Out <uo-path.txt>] [-Ask] [-Patch] [-Quick]
 #>
-param([string]$Out = (Join-Path $PSScriptRoot "uo-path.txt"), [switch]$Ask, [switch]$SearchOnly, [switch]$Quick, [string[]]$ExtraRoots = @())
+param([string]$Out = (Join-Path $PSScriptRoot "uo-path.txt"), [switch]$Ask, [switch]$Patch, [switch]$SearchOnly, [switch]$Quick,
+      [string[]]$ExtraRoots = @())
 
 $ErrorActionPreference = "SilentlyContinue"
+$script:Launchers = New-Object System.Collections.Generic.List[string]
+
+function Add-Launcher([string]$dir) {
+    if ($dir -and (Test-Path -LiteralPath (Join-Path $dir "UO.exe")) -and -not $script:Launchers.Contains($dir)) { $script:Launchers.Add($dir) }
+}
 
 function Test-UO([string]$dir) {
     if (-not $dir) { return $null }
@@ -21,10 +30,21 @@ function Test-UO([string]$dir) {
     if ($dir -and (Test-Path -LiteralPath (Join-Path $dir "tiledata.mul"))) { return $dir }
     # A path to the game's exe or a parent folder: look one level down too.
     if (Test-Path -LiteralPath $dir -PathType Leaf) { return Test-UO (Split-Path $dir) }
+    Add-Launcher $dir
     foreach ($sub in Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue) {
         if (Test-Path -LiteralPath (Join-Path $sub.FullName "tiledata.mul")) { return $sub.FullName }
+        Add-Launcher $sub.FullName
     }
     return $null
+}
+
+# Message boxes and the folder picker go on top of everything (Setup's window would otherwise hide them).
+function New-TopOwner {
+    Add-Type -AssemblyName System.Windows.Forms
+    $f = New-Object System.Windows.Forms.Form
+    $f.TopMost = $true; $f.ShowInTaskbar = $false; $f.WindowState = 'Minimized'; $f.Opacity = 0
+    $f.Show(); $f.Activate()
+    return $f
 }
 
 function Save([string]$dir) {
@@ -90,6 +110,7 @@ foreach ($r in $roots) {
 $searchRoots = @($ExtraRoots) + @(Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -ne $null } | ForEach-Object { $_.Root }) +
                @("$env:USERPROFILE\Downloads", "$env:USERPROFILE\Documents", "$env:USERPROFILE\Desktop", "$env:USERPROFILE\Games", $env:USERPROFILE)
 if ($Quick) { $searchRoots = @() }  # quick check: registry and usual folders only
+if ($SearchOnly -and $ExtraRoots.Count -gt 0) { $searchRoots = $ExtraRoots }  # (testing: only the given folders)
 foreach ($r in $searchRoots) {
     if (-not (Test-Path -LiteralPath $r)) { continue }
     $hits = Get-ChildItem -LiteralPath $r -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue |
@@ -97,18 +118,46 @@ foreach ($r in $searchRoots) {
     foreach ($hit in $hits) { $d = Test-UO $hit.FullName; if ($d) { Save $d } }
 }
 
-# 5. Ask the player.
+# 5. Only EA's launcher is installed: its updater downloads the game files on first run.
+if ($script:Launchers.Count -gt 0) {
+    if (-not $Patch) { exit 2 }
+    $dir = $script:Launchers[0]
+    $owner = New-TopOwner
+    [System.Windows.Forms.MessageBox]::Show($owner,
+        "EA's launcher is installed, but the Ultima Online game files still need to download." + [Environment]::NewLine + [Environment]::NewLine +
+        "EA's updater opens next and downloads them. This can take a while. When it has finished (it shows a Play button), just close it. You don't need to log in or play there.",
+        "Downloading the Ultima Online files", 'OK', 'Information') | Out-Null
+    $owner.Close()
+    Start-Process -FilePath (Join-Path $dir "UO.exe") -WorkingDirectory $dir | Out-Null
+    # Wait for the updater (and anything it starts from that folder) to finish, up to 3 hours.
+    $deadline = (Get-Date).AddHours(3)
+    Start-Sleep -Seconds 5
+    while ((Get-Date) -lt $deadline) {
+        $running = Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($dir, [StringComparison]::OrdinalIgnoreCase) }
+        if (-not $running) { break }
+        Start-Sleep -Seconds 3
+    }
+    $d = Test-UO $dir; if ($d) { Save $d }
+}
+
+# 6. Ask the player (the picker stays on top of Setup and the game's window).
 if ($Ask) {
-    Add-Type -AssemblyName System.Windows.Forms
     while ($true) {
+        $owner = New-TopOwner
         $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
         $dlg.Description = "Where did Ultima Online install? Choose its folder (the one EA's installer used)."
         $dlg.ShowNewFolderButton = $false
-        if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { break }
+        $ok = $dlg.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK
+        if (-not $ok) { $owner.Close(); break }
         $d = Test-UO $dlg.SelectedPath
-        if ($d) { Save $d }
-        [System.Windows.Forms.MessageBox]::Show("That folder doesn't hold the Ultima Online game files (tiledata.mul). Try again, or Cancel.",
-            "Ultima Online not found") | Out-Null
+        if ($d) { $owner.Close(); Save $d }
+        if (Test-Path -LiteralPath (Join-Path $dlg.SelectedPath "UO.exe")) {
+            $msg = "That's EA's launcher, but the game files haven't downloaded yet. Run its updater (UO.exe in that folder) until it shows Play, then try again."
+        } else {
+            $msg = "That folder doesn't hold the Ultima Online game files (tiledata.mul). Try again, or Cancel."
+        }
+        [System.Windows.Forms.MessageBox]::Show($owner, $msg, "Ultima Online not found") | Out-Null
+        $owner.Close()
     }
 }
 exit 1

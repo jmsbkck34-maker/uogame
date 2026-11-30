@@ -15,7 +15,7 @@ if exist "%HERE%uo-path.txt" set /p UODIR=<"%HERE%uo-path.txt"
 if defined UODIR if not exist "%UODIR%\tiledata.mul" set "UODIR="
 if not defined UODIR (
   echo Looking for the Ultima Online game files...
-  for /f "usebackq delims=" %%D in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%find-uo.ps1" -Ask`) do set "UODIR=%%D"
+  for /f "usebackq delims=" %%D in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%find-uo.ps1" -Patch -Ask`) do set "UODIR=%%D"
 )
 if not defined UODIR goto :nouo
 echo.

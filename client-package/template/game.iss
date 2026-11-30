@@ -66,17 +66,24 @@ var
   HaveEASetup: Boolean;
   UOFound: Boolean;
 
-// Quick: registry and usual folders only. Otherwise every drive too; Ask adds a folder picker if all else fails.
-function FindUO(OutFile: String; Quick, Ask: Boolean): Boolean;
+// Runs find-uo.ps1 and returns its exit code: 0 found, 2 only EA's launcher is installed (files not downloaded
+// yet), 1 nothing. Quick: registry and usual folders only. Patch: start EA's updater if only the launcher is
+// there and wait for it. Ask: a folder picker (on top of Setup) as the last resort.
+function RunFind(OutFile: String; Quick, Patch, Ask: Boolean): Integer;
 var
   Args: String;
-  Code: Integer;
 begin
   ExtractTemporaryFile('find-uo.ps1');
   Args := '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ExpandConstant('{tmp}\find-uo.ps1') + '" -Out "' + OutFile + '"';
   if Quick then Args := Args + ' -Quick';
+  if Patch then Args := Args + ' -Patch';
   if Ask then Args := Args + ' -Ask';
-  Result := Exec('powershell.exe', Args, '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
+  if not Exec('powershell.exe', Args, '', SW_HIDE, ewWaitUntilTerminated, Result) then Result := 1;
+end;
+
+function FindUO(OutFile: String; Quick, Ask: Boolean): Boolean;
+begin
+  Result := RunFind(OutFile, Quick, Ask, Ask) = 0;
 end;
 
 // Used by [Run]: only offer "Play now" once the files have been found.
@@ -118,11 +125,15 @@ begin
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
+var
+  Code: Integer;
 begin
   Result := True;
   if CurPageID <> wpReady then Exit;
-  UOFound := FindUO(ExpandConstant('{tmp}\uo-path-check.txt'), True, False);
-  if UOFound then Exit;
+  Code := RunFind(ExpandConstant('{tmp}\uo-path-check.txt'), True, False, False);
+  UOFound := Code = 0;
+  // Found, or EA's launcher is already installed (its updater runs after our files are in): nothing to download.
+  if Code <> 1 then Exit;
   DownloadPage.Clear;
   DownloadPage.Add(ClassicSetupUrl, 'UOClassicSetup.exe', '');
   DownloadPage.Show;
@@ -152,14 +163,15 @@ begin
   if UOFound then Exit;
   if HaveEASetup then
   begin
-    SuppressibleMsgBox('Last step: EA''s installer for the free Ultima Online files opens next.' + #13#10#13#10 +
-      'Keep its suggested choices and click through to the end. It takes a few minutes. If it offers to start ' +
-      'Ultima Online when it''s done, let it finish updating, then close it.', mbInformation, MB_OK, IDOK);
+    SuppressibleMsgBox('Next: EA''s installer for the free Ultima Online files opens.' + #13#10#13#10 +
+      'Keep its suggested choices and click through to the end. If it offers to start Ultima Online at the end, ' +
+      'say no; Setup starts EA''s updater for you right after, to download the game files.', mbInformation, MB_OK, IDOK);
     if not Exec(ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
       SuppressibleMsgBox('EA''s installer didn''t start (' + SysErrorMessage(Code) + ').', mbError, MB_OK, IDOK);
   end;
-  // Look everywhere (EA's installer may have used any folder); if it's still hiding, ask the player to show us.
-  UOFound := FindUO(PathFile, False, True);
+  // Look everywhere (EA's installer may have used any folder). EA's setup only installs its launcher, so if that's
+  // all there is, start EA's updater to download the game files and wait; if it's still hiding, ask the player.
+  UOFound := RunFind(PathFile, False, True, True) = 0;
   if not UOFound then
     if SuppressibleMsgBox('The Ultima Online files still weren''t found. Open EA''s download page? Once it''s installed, ' +
       'start {#ShardName} and it will look again (or ask you where it went).', mbConfirmation, MB_YESNO, IDNO) = IDYES then
