@@ -45,9 +45,19 @@ Name: "{group}\Read me"; Filename: "{app}\README.txt"
 Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postinstall nowait skipifsilent shellexec
+Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postinstall nowait skipifsilent shellexec; Check: UOInstalled
 
 [Code]
+// The game needs EA's free Ultima Online Classic files. If they aren't on this computer, Setup downloads EA's own
+// installer from EA's server and runs it, so players don't have to find it themselves. We never host EA files.
+const
+  UOPage = 'https://uo.com/client-download/';
+  UOFallback = 'https://downloads.eamythic.com/uo/installers/UOClassicSetup_7_0_24_0.exe';
+
+var
+  DownloadPage: TDownloadWizardPage;
+  HaveEASetup: Boolean;
+
 function UOInstalled: Boolean;
 var
   Dir: String;
@@ -59,15 +69,77 @@ begin
     Result := FileExists(ExpandConstant('{commonpf32}\Electronic Arts\Ultima Online Classic\tiledata.mul'));
 end;
 
+// EA's page names the newest Classic installer; use it, or the last known one if the page can't be read.
+function ClassicSetupUrl: String;
+var
+  Page: AnsiString;
+  P, A, B: Integer;
+begin
+  Result := UOFallback;
+  try
+    DownloadTemporaryFile(UOPage, 'uo-download-page.html', '', nil);
+    if LoadStringFromFile(ExpandConstant('{tmp}\uo-download-page.html'), Page) then
+    begin
+      P := Pos('UOClassicSetup_', Page);
+      if P > 0 then
+      begin
+        A := P;
+        while (A > 1) and (Copy(Page, A, 8) <> 'https://') do A := A - 1;
+        B := P;
+        while (B < Length(Page)) and (Copy(Page, B, 4) <> '.exe') do B := B + 1;
+        if (Copy(Page, A, 8) = 'https://') and (Copy(Page, B, 4) = '.exe') and (B - A < 200) then
+          Result := Copy(Page, A, B + 4 - A);
+      end;
+    end;
+  except
+  end;
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage('Getting the Ultima Online game files',
+    '{#ShardName} uses the free Ultima Online Classic files from EA. Setup is downloading EA''s installer for them (free, no account needed).', nil);
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID = wpReady) and not UOInstalled then
+  begin
+    DownloadPage.Clear;
+    DownloadPage.Add(ClassicSetupUrl, 'UOClassicSetup.exe', '');
+    DownloadPage.Show;
+    try
+      try
+        DownloadPage.Download;
+        HaveEASetup := True;
+      except
+        HaveEASetup := False;
+        SuppressibleMsgBox('Setup couldn''t download the Ultima Online game files right now (' + GetExceptionMessage + ').' + #13#10#13#10 +
+          '{#ShardName} will still install. Before playing, get the free "Ultima Online Classic Client" from ' + UOPage,
+          mbInformation, MB_OK, IDOK);
+      end;
+    finally
+      DownloadPage.Hide;
+    end;
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
 begin
-  if (CurStep = ssPostInstall) and not UOInstalled then
+  if (CurStep = ssPostInstall) and HaveEASetup and not UOInstalled then
   begin
-    if MsgBox('{#ShardName} uses the free official Ultima Online game files, which are not on this computer yet.' + #13#10#13#10 +
-              'Open the download page now? Install the free "Ultima Online Classic Client" (no subscription needed), then play.',
-              mbConfirmation, MB_YESNO) = IDYES then
-      ShellExec('open', 'https://uo.com/client-download/', '', '', SW_SHOWNORMAL, ewNoWait, Code);
+    SuppressibleMsgBox('Last step: EA''s installer for the free Ultima Online files opens next.' + #13#10#13#10 +
+      'Keep its suggested choices and click through to the end. It takes a few minutes. If it offers to start ' +
+      'Ultima Online when it''s done, let it finish updating, then close it.', mbInformation, MB_OK, IDOK);
+    if not Exec(ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
+      SuppressibleMsgBox('EA''s installer didn''t start (' + SysErrorMessage(Code) + '). Get the free "Ultima Online Classic Client" from ' + UOPage + ', then play.',
+        mbError, MB_OK, IDOK)
+    else if not UOInstalled then
+      if SuppressibleMsgBox('The Ultima Online files still aren''t on this computer. Open EA''s download page to try again?',
+        mbConfirmation, MB_YESNO, IDNO) = IDYES then
+        ShellExec('open', UOPage, '', '', SW_SHOWNORMAL, ewNoWait, Code);
   end;
 end;
