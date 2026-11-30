@@ -975,6 +975,7 @@ public partial class HeroCompanion : BaseCreature
 
     public static void Configure()
     {
+        EventSink.Speech += OnTravelSpeech;
         CommandSystem.Register("Hero", AccessLevel.Player, e =>
         {
             if (e.Mobile is PlayerMobile pm)
