@@ -3185,3 +3185,224 @@
 1076177	Replace the tip.
 1076191	Statues can only go in houses.
 1076192	Statues can only go in a house you own or co-own.
+1076193	Restore
+1076196	Recharging the cannon takes a full keg of explosion potions. Your keg gives ~1_CHARGES~ charges.
+1076197	Recharge
+1076199	Your cannon is recharged.
+1076206	Your skill with the weapon you're holding must be 50 or more to use Evasion.
+1076208	Ready
+1076215	Aim the cannon further away.
+1076219	3rd Year Veteran Reward
+1076224	8th Year Veteran Reward
+1076225	9th Year Veteran Reward
+1076229	Type the text to add to this. Leave it blank to remove any text already there. Removing text doesn't use a charge.
+1076251	Your pet couldn't come with you while you're a ghost. Log in again once you're alive to get your pets back.
+1076595	Heritage Items
+1076750	Base Damage
+1076764	Choose someone to trick-or-treat.
+1076765	That doesn't look friendly.
+1076766	That's too far away.
+1076767	That doesn't seem to have any candy left.
+1076769	You get some candy.
+1076770	TRICK!
+1076777	You get a special treat!
+1076780	Choose where to put the ladder.  <br>Use the ladders marked (castle) <br> to reach the tops of keeps <br> and castles.
+1076781	You won't get much candy out of that!
+1076792	North (Castle)
+1076793	West (Castle)
+1076794	South (Castle)
+1076795	East (Castle)
+1077250	No pets past this point.
+1077252	Get off your mount before going on.
+1077387	You feel you could eat as much as you like!
+1077388	ARGH! My tooth hurts so much!
+1077393	The awful toothache fades.
+1077395	Gingerbread House
+1077485	Raise ~1_SKILL~ to ~2_VALUE~
+1077488	That isn't another player!
+1077495	You can't give yourself a card, silly!
+1077496	You can't be THAT lonely!
+1077497	Who do you want to give this card to?
+1077498	You fill in the card. Let's hope they actually like you...
+1077728	Trade
+1077829	Appearance
+1077956	Intense energy fills you. A faster-learning scroll is working on you.
+1077957	The intense energy fades. The faster-learning scroll has worn off.
+1077972	The Virtues
+1078352	Messages
+1078353	Set up your barkeep
+1078354	Dismiss your barkeep
+1078355	Add or change a message and keyword
+1078356	Remove a message and keyword from your barkeep
+1078357	Add or change your barkeep's thank-you for tips
+1078358	Delete your barkeep's thank-you for tips
+1078359	Are you sure you want to dismiss your barkeep?
+1078360	Add or change a message
+1078362	Choose the message to remove
+1078363	Change this thank-you
+1078364	Remove this thank-you
+1078365	Male / Female
+1078445	sells food and drink
+1078456	More Job Titles
+1078524	Your backpack is full, so you can't finish the quest and get your reward.
+1079022	You're already incognito!
+1079251	Tithe:
+1079263	Wait ~1_seconds~ seconds before using this.
+1079265	Wait ~1_minutes~ minutes before using this.
+1079267	What keyword should a guest say to hear this news?
+1079268	Tell me what to say to guests who give me a good tip.
+1079284	You cut away some scales. They're in the corpse.
+1079308	That attack needs ~1_SKILL_REQUIREMENT~ in weapon skill and Tactics.
+1079428	You can't send a container through the bag of sending.
+1079730	It's been put in your bank box.
+1079822	You need a blacksmithing tool to salvage ingots.
+1079823	You need scissors to salvage cloth.
+1079932	You don't have enough charges to send that much weight.
+1079973	Salvaged: ~1_COUNT~/~2_NUM~ smithed items
+1079974	Salvaged: ~1_COUNT~/~2_NUM~ tailored items
+1079975	You lost some metal through lack of skill.
+1079976	Give me a few seconds while I check the last order.
+1080034	Their ~1_NAME~ is destroyed by the attack.
+1080035	Your ~1_NAME~ is destroyed by the attack.
+1080039	Your mount senses danger and helps you with magic.
+1080042	Only a grandmaster alchemist can learn from this book.
+1080043	Only a grandmaster carpenter can learn from this book.
+1080044	You've learned to make things from stone. Miners will need to gather stone for you.
+1080045	You've learned to mine stone. Mine mountains to find it.
+1080049	You can't summon your pet here.
+1080057	* The creature has been beaten into submission! *
+1080058	Put it in your backpack first.
+1080065	You've learned to make things from glass. Miners will need to dig fine sand for you.
+1080072	Wait a few seconds before summoning your pet.
+1080073	You can't use a crystal ball of pet summoning in animal form.
+1080074	You were interrupted while summoning your pet!
+1080078	guarding
+1080196	You're about to resize your house. Its value goes back into your bank. Everything inside *stays behind* for *anyone to pick up*. Once it's torn down, only this account can build on the land for one hour, and this *does* skip the usual 7-day wait (if you have one). It won't save any condemned houses on your account, and if you have other grandfathered houses, it *WILL* condemn them. Are you sure you want to go ahead?
+1080197	You fill the container with milk.
+1080198	This cow can't be milked yet. Give it some time.
+1080333	Choose a pet to take out of the stables:
+1080389	This bowl of dirt already has a ~1_val~ in it!
+1080390	Ore Cart East
+1080391	Ore Cart South
+1080392	Choose from the menu below.
+1080398	Ankh of Sacrifice South
+1080399	Ankh of Sacrifice East
+1080400	You can't milk the cow from here.
+1080401	Tree Stump East
+1080402	Tree Stump South
+1080403	Tree Stump with Axe West
+1080404	Tree Stump with Axe North
+1080410	Minotaur Attacking South
+1080411	Minotaur Attacking East
+1080412	Minotaur Defending South
+1080413	Minotaur Defending East
+1080452	There aren't enough spellweavers here to make an arcane focus.
+1080454	Your guild can't join a faction while allied with guilds outside factions.
+1080455	You can't resize your house right now. Empty the moving crate and try again.
+1080499	Gem Cart East
+1080500	Gem Cart South
+1094719	Logs: ~1_COUNT~
+1094720	There are no more logs here.
+1094723	Gems: ~1_COUNT~
+1094724	Ore: ~1_COUNT~
+1094936	You've received a Scroll of Transcendence!
+1111702	You've learned to make things from glass. Miners will need to dig fine sand for you.
+1111917	Burning
+1111918	You're already that race.
+1112075	skill needed: throwing
+1112281	Gargoyles can't ride animals.
+1112369	A deadly arrow has poisoned you!
+1112453	You can't fly in this form!
+1112454	Heal up before flying.
+1112455	You can't fly while recovering from a bola.
+1112456	You can't fly while recovering from being knocked down.
+1112457	You're still too dazed to fly.
+1112470	You can't use Valour on this champion idol: the champion has already appeared.
+1112554	The creature's tail knocks the wind out of you and you're stunned.
+1112555	The creature's tail catches you right in the face and leaves you confused!
+1113038	It isn't full.
+1113192	You were interrupted while trying to fly!
+1113415	You can't use this ability while flying.
+1113590	~1_NAME~ has brought you down to earth!
+1113967	Your naughty twin pinches some of your candy.
+1113972	Your naughty twin teleports you away with a wicked laugh!
+1113987	You light the jack-o'-lantern.
+1113988	You put out the jack-o'-lantern.
+1114121	<CENTER>INSURANCE</CENTER>
+1114122	AUTO REINSURE
+1114123	TOTAL INSURANCE COST:
+1114125	DEATHS COVERED:
+1114299	Open Insurance
+1114300	Insure all the newly chosen items?
+1114310	GOLD AVAILABLE:
+1114311	Insured
+1114359	Your attack does nothing to the creature's armour.
+1114360	Your weapon can't get through the creature's magic barrier.
+1114362	You charm the snake. Choose a target for it to attack.
+1114370	Recent murders: ~1_SHORT~ Long-term murders: ~2_LONG~
+1114420	You've lost some Compassion.
+1114428	* A magical bunny leaps out of its hole, disturbed by the thorn! *
+1114429	* Strange green tendrils rise from the ground, lashing about! *
+1114430	* Ice serpents slither up to see what the fuss is about! *
+1114431	* The sand caves in, revealing a dark hole. *
+1114432	* Wild growth bursts from the ground! *
+1114441	* You feel yourself fighting off the poison *
+1114442	* ~1_NAME~ seems to shrug off the poison *
+1114446	* ~1_NAME~ dives into the mysterious hole! *
+1114513	<DIV ALIGN=CENTER>~1_TOKEN~</DIV>
+1114915	None of your items can be insured.
+1115889	Auto Water Refill
+1115892	Choose a water source to link.
+1115893	Linked
+1115894	Unlinked
+1115895	This water elemental doesn't seem to have a magic decanter any more...
+1115896	The water pitcher has shattered.
+1115897	The water elemental has thrown a magic decanter back to you!
+1115898	This decanter is no longer linked to the water source.
+1115899	That water source is now linked to this decanter.
+1115901	The decanter has refilled itself from the linked water source.
+1115917	You receive a reward: ~1_QUANTITY~ ~2_ITEM~
+1115972	The decanter couldn't refill: its linked water source isn't nearby.
+1116617	You aren't allowed aboard this ship.
+1149563	The charged shot hits someone!
+1149564	The charged shot hits you!
+1149791	Your ship will be removed from here in 5 minutes.
+1150063	Base/Shadow Colour
+1150064	Highlight Colour
+1150292	You recover from the psychic attack.
+1150293	Write up to three lines of greeting for your Valentine's Bear, up to 25 letters each. Once written, you'll only be able to fix mistakes for 10 minutes.
+1150295	~1_NAME~'s Valentine's Bear
+1150296	Line 1:
+1150297	Line 2:
+1150298	Line 3:
+1150435	bowl
+1150484	LEASE
+1150486	[Marked Item]
+1150487	[Expired]
+1151783	* You focus on the bracelet to call on its power *
+1151930	Skill: ~1_skillname~ ~2_skillamount~ ~3_unitname~
+1151931	skill points
+1152318	You can't use this out of season.
+1153561	Page ~1_CUR~ of ~2_MAX~
+1154112	Allow Trades
+1154113	Refuse Trades
+1154645	<center>~1_val~</center>
+1156487	Choose One:
+3000311	Gold:
+3000405	Back
+3000406	Next
+3001002	Message
+3001016	Other
+3001030	Combat
+3001032	Lore & Knowledge
+3006099	Remove Friend
+3006107	Command: Guard
+3006109	Command: Drop
+3006110	Add Friend
+3006111	Command: Kill
+3006113	Transfer
+3006115	Leave
+3006118	Release
+3006123	Open Paperdoll
+3006217	Rename Vendor
+3010005	Search

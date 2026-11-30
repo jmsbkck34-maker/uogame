@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**3183 of 9770 lines in our own words.**
+**3404 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 2698 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 2919 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -3201,228 +3201,228 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1076177 | message | 1 | WeaponEngravingTool | yes |
 | 1076191 | message | 1 | CharacterStatue | yes |
 | 1076192 | message | 1 | CharacterStatue | yes |
-| 1076193 | message | 1 | CharacterStatueGump |  |
-| 1076196 | message | 1 | Cannon |  |
-| 1076197 | message | 1 | Cannon |  |
-| 1076199 | message | 1 | Cannon |  |
-| 1076206 | message | 1 | Evasion |  |
-| 1076208 | message | 1 | CharacterStatueGump |  |
-| 1076215 | message | 1 | Cannon |  |
-| 1076219 | property | 1 | PottedCactus |  |
-| 1076224 | property | 1 | WeaponEngravingTool |  |
-| 1076225 | property | 1 | WallBanner |  |
-| 1076229 | message | 1 | WeaponEngravingTool |  |
-| 1076251 | message | 1 | PlayerMobile |  |
-| 1076595 | message | 1 | HeritageToken |  |
-| 1076750 | message | 1 | AnimalLore |  |
-| 1076764 | message | 1 | TrickOrTreat |  |
-| 1076765 | message | 1 | TrickOrTreat |  |
-| 1076766 | message | 1 | Cannon |  |
-| 1076767 | message | 1 | TrickOrTreat |  |
-| 1076769 | message | 1 | TrickOrTreat |  |
-| 1076770 | message | 1 | TrickOrTreat |  |
-| 1076777 | message | 1 | TrickOrTreat |  |
-| 1076780 | message | 1 | HouseLadder |  |
-| 1076781 | message | 1 | TrickOrTreat |  |
-| 1076792 | message | 1 | HouseLadder |  |
-| 1076793 | message | 1 | HouseLadder |  |
-| 1076794 | message | 1 | HouseLadder |  |
-| 1076795 | message | 1 | HouseLadder |  |
-| 1077250 | message | 1 | Teleporter |  |
-| 1077252 | message | 1 | Teleporter |  |
-| 1077387 | message | 1 | HolidayFoods |  |
-| 1077388 | message | 1 | HolidayFoods |  |
-| 1077393 | message | 1 | HolidayFoods |  |
-| 1077395 | message | 1 | GingerBreadHouseDeed |  |
-| 1077485 | message | 1 | GainSkillObjective |  |
-| 1077488 | message | 1 | ValentinesCard |  |
-| 1077495 | message | 1 | ValentinesCard |  |
-| 1077496 | message | 1 | ValentinesCard |  |
-| 1077497 | message | 1 | ValentinesCard |  |
-| 1077498 | message | 1 | ValentinesCard |  |
-| 1077728 | property | 1 | PlayerMobile |  |
-| 1077829 | message | 1 | BarkeeperGump |  |
-| 1077956 | message | 1 | ScrollofAlacrity |  |
-| 1077957 | message | 1 | ScrollofAlacrity |  |
-| 1077972 | message | 1 | VirtueStatusGump |  |
-| 1078352 | message | 1 | BarkeeperGump |  |
-| 1078353 | message | 1 | BarkeeperGump |  |
-| 1078354 | message | 1 | BarkeeperGump |  |
-| 1078355 | message | 1 | BarkeeperGump |  |
-| 1078356 | message | 1 | BarkeeperGump |  |
-| 1078357 | message | 1 | BarkeeperGump |  |
-| 1078358 | message | 1 | BarkeeperGump |  |
-| 1078359 | message | 1 | BarkeeperGump |  |
-| 1078360 | message | 1 | BarkeeperGump |  |
-| 1078362 | message | 1 | BarkeeperGump |  |
-| 1078363 | message | 1 | BarkeeperGump |  |
-| 1078364 | message | 1 | BarkeeperGump |  |
-| 1078365 | message | 1 | BarkeeperGump |  |
-| 1078445 | message | 1 | BarkeeperTitleGump |  |
-| 1078456 | message | 1 | BarkeeperTitleGump |  |
-| 1078524 | message | 1 | MLQuestEntry |  |
-| 1079022 | message | 1 | Incognito |  |
-| 1079251 | message | 1 | TithingGump |  |
-| 1079263 | message | 1 | AnkhOfSacrifice |  |
-| 1079265 | message | 1 | AnkhOfSacrifice |  |
-| 1079267 | message | 1 | PlayerBarkeeper |  |
-| 1079268 | message | 1 | PlayerBarkeeper |  |
-| 1079284 | message | 1 | BaseCreature |  |
-| 1079308 | message | 1 | WeaponAbility |  |
-| 1079428 | message | 1 | BagOfSending |  |
-| 1079730 | message | 1 | TreasuresOfTokuno |  |
-| 1079822 | message | 1 | SalvageBag |  |
-| 1079823 | message | 1 | SalvageBag |  |
-| 1079932 | message | 1 | BagOfSending |  |
-| 1079973 | message | 1 | SalvageBag |  |
-| 1079974 | message | 1 | SalvageBag |  |
-| 1079975 | message | 1 | SalvageBag |  |
-| 1079976 | message | 1 | BaseVendor |  |
-| 1080034 | message | 1 | DestroyEquipment |  |
-| 1080035 | message | 1 | DestroyEquipment |  |
-| 1080039 | message | 1 | Unicorn |  |
-| 1080042 | message | 1 | GlassblowingBook |  |
-| 1080043 | message | 1 | MasonryBook |  |
-| 1080044 | message | 1 | MasonryBook |  |
-| 1080045 | message | 1 | StoneMiningBook |  |
-| 1080049 | message | 1 | BallOfSummoning |  |
-| 1080057 | message | 1 | BaseCreature |  |
-| 1080058 | message | 1 | BankCheck |  |
-| 1080065 | message | 1 | SandMiningBook |  |
-| 1080072 | message | 1 | BallOfSummoning |  |
-| 1080073 | message | 1 | BallOfSummoning |  |
-| 1080074 | message | 1 | BallOfSummoning |  |
-| 1080078 | property | 1 | BaseCreature |  |
-| 1080196 | message | 1 | ConfirmResizeHouseGump |  |
-| 1080197 | message | 1 | Beverage |  |
-| 1080198 | message | 1 | Cow |  |
-| 1080333 | message | 1 | AnimalTrainer |  |
-| 1080389 | message | 1 | PlantItem |  |
-| 1080390 | property | 1 | MiningCart |  |
-| 1080391 | property | 1 | MiningCart |  |
-| 1080392 | message | 1 | RewardOptionGump |  |
-| 1080398 | property | 1 | AnkhOfSacrifice |  |
-| 1080399 | property | 1 | AnkhOfSacrifice |  |
-| 1080400 | message | 1 | Cow |  |
-| 1080401 | property | 1 | TreeStump |  |
-| 1080402 | property | 1 | TreeStump |  |
-| 1080403 | property | 1 | TreeStump |  |
-| 1080404 | property | 1 | TreeStump |  |
-| 1080410 | property | 1 | MinotaurStatue |  |
-| 1080411 | property | 1 | MinotaurStatue |  |
-| 1080412 | property | 1 | MinotaurStatue |  |
-| 1080413 | property | 1 | MinotaurStatue |  |
-| 1080452 | message | 1 | ArcaneCircle |  |
-| 1080454 | message | 1 | Faction |  |
-| 1080455 | message | 1 | ConfirmResizeHouseGump |  |
-| 1080499 | property | 1 | MiningCart |  |
-| 1080500 | property | 1 | MiningCart |  |
-| 1094719 | message | 1 | TreeStump |  |
-| 1094720 | message | 1 | TreeStump |  |
-| 1094723 | message | 1 | MiningCart |  |
-| 1094724 | message | 1 | MiningCart |  |
-| 1094936 | message | 1 | ChampionSpawn |  |
-| 1111702 | message | 1 | GlassblowingBook |  |
-| 1111917 | property | 1 | BaseWeapon |  |
-| 1111918 | message | 1 | RaceChangeGump |  |
-| 1112075 | property | 1 | BaseWeapon |  |
-| 1112281 | message | 1 | BaseMount |  |
-| 1112369 | message | 1 | SerpentArrow |  |
-| 1112453 | message | 1 | PlayerMobile |  |
-| 1112454 | message | 1 | PlayerMobile |  |
-| 1112455 | message | 1 | PlayerMobile |  |
-| 1112456 | message | 1 | PlayerMobile |  |
-| 1112457 | message | 1 | PlayerMobile |  |
-| 1112470 | message | 1 | Valor |  |
-| 1112554 | message | 1 | TailSwipe |  |
-| 1112555 | message | 1 | TailSwipe |  |
-| 1113038 | message | 1 | EndlessDecanter |  |
-| 1113192 | message | 1 | FlySpell |  |
-| 1113415 | message | 1 | StoneFormSpell |  |
-| 1113590 | message | 1 | Dismount |  |
-| 1113967 | message | 1 | TrickOrTreat |  |
-| 1113972 | message | 1 | TrickOrTreat |  |
-| 1113987 | message | 1 | HalloweenPumpkin |  |
-| 1113988 | message | 1 | HalloweenPumpkin |  |
-| 1114121 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114122 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114123 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114125 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114299 | property | 1 | PlayerMobile |  |
-| 1114300 | message | 1 | ItemInsuranceMenuConfirmGump |  |
-| 1114310 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114311 | message | 1 | ItemInsuranceMenuGump |  |
-| 1114359 | message | 1 | MagicalBarrier |  |
-| 1114360 | message | 1 | MagicalBarrier |  |
-| 1114362 | message | 1 | BaseCreature |  |
-| 1114370 | message | 1 | PlayerMurderSystem |  |
-| 1114420 | message | 1 | Compassion |  |
-| 1114428 | message | 1 | GreenThorns |  |
-| 1114429 | message | 1 | GreenThorns |  |
-| 1114430 | message | 1 | GreenThorns |  |
-| 1114431 | message | 1 | GreenThorns |  |
-| 1114432 | message | 1 | GreenThorns |  |
-| 1114441 | message | 1 | Poison |  |
-| 1114442 | message | 1 | Poison |  |
-| 1114446 | message | 1 | SolenAntHole |  |
-| 1114513 | message | 1 | BaseQuestGump |  |
-| 1114915 | message | 1 | Insurance |  |
-| 1115889 | property | 1 | EndlessDecanter |  |
-| 1115892 | message | 1 | EndlessDecanter |  |
-| 1115893 | property | 1 | EndlessDecanter |  |
-| 1115894 | property | 1 | EndlessDecanter |  |
-| 1115895 | message | 1 | EndlessDecanter |  |
-| 1115896 | message | 1 | EndlessDecanter |  |
-| 1115897 | message | 1 | EndlessDecanter |  |
-| 1115898 | message | 1 | EndlessDecanter |  |
-| 1115899 | message | 1 | EndlessDecanter |  |
-| 1115901 | message | 1 | EndlessDecanter |  |
-| 1115917 | message | 1 | MLQuestEntry |  |
-| 1115972 | message | 1 | EndlessDecanter |  |
-| 1116617 | message | 1 | GateTravel |  |
-| 1149563 | message | 1 | InfusedThrow |  |
-| 1149564 | message | 1 | InfusedThrow |  |
-| 1149791 | property | 1 | BaseThrown |  |
-| 1150063 | message | 1 | MetallicHuePicker |  |
-| 1150064 | message | 1 | MetallicHuePicker |  |
-| 1150292 | message | 1 | PsychicAttack |  |
-| 1150293 | message | 1 | StValentinesBears |  |
-| 1150295 | property | 1 | StValentinesBears |  |
-| 1150296 | message | 1 | StValentinesBears |  |
-| 1150297 | message | 1 | StValentinesBears |  |
-| 1150298 | message | 1 | StValentinesBears |  |
-| 1150435 | message | 1 | PlantItem |  |
-| 1150484 | message | 1 | HouseRaffleDeed |  |
-| 1150486 | property | 1 | HouseRaffleDeed |  |
-| 1150487 | property | 1 | HouseRaffleDeed |  |
-| 1151783 | message | 1 | BraceletOfBinding |  |
-| 1151930 | property | 1 | ScrollofTranscendence |  |
-| 1151931 | property | 1 | ScrollofTranscendence |  |
-| 1152318 | message | 1 | CupidsArrow |  |
-| 1153561 | message | 1 | BarkeeperTitleGump |  |
-| 1154112 | property | 1 | PlayerMobile |  |
-| 1154113 | property | 1 | PlayerMobile |  |
-| 1154645 | message | 1 | StValentinesBears |  |
-| 1156487 | message | 1 | SnowStatue |  |
-| 3000311 | message | 1 | TithingGump |  |
-| 3000405 | message | 1 | HousePlacementTool |  |
-| 3000406 | message | 1 | HousePlacementTool |  |
-| 3001002 | message | 1 | PageQueueGump |  |
-| 3001016 | message | 1 | AnimalLore |  |
-| 3001030 | message | 1 | AnimalLore |  |
-| 3001032 | message | 1 | AnimalLore |  |
+| 1076193 | message | 1 | CharacterStatueGump | yes |
+| 1076196 | message | 1 | Cannon | yes |
+| 1076197 | message | 1 | Cannon | yes |
+| 1076199 | message | 1 | Cannon | yes |
+| 1076206 | message | 1 | Evasion | yes |
+| 1076208 | message | 1 | CharacterStatueGump | yes |
+| 1076215 | message | 1 | Cannon | yes |
+| 1076219 | property | 1 | PottedCactus | yes |
+| 1076224 | property | 1 | WeaponEngravingTool | yes |
+| 1076225 | property | 1 | WallBanner | yes |
+| 1076229 | message | 1 | WeaponEngravingTool | yes |
+| 1076251 | message | 1 | PlayerMobile | yes |
+| 1076595 | message | 1 | HeritageToken | yes |
+| 1076750 | message | 1 | AnimalLore | yes |
+| 1076764 | message | 1 | TrickOrTreat | yes |
+| 1076765 | message | 1 | TrickOrTreat | yes |
+| 1076766 | message | 1 | Cannon | yes |
+| 1076767 | message | 1 | TrickOrTreat | yes |
+| 1076769 | message | 1 | TrickOrTreat | yes |
+| 1076770 | message | 1 | TrickOrTreat | yes |
+| 1076777 | message | 1 | TrickOrTreat | yes |
+| 1076780 | message | 1 | HouseLadder | yes |
+| 1076781 | message | 1 | TrickOrTreat | yes |
+| 1076792 | message | 1 | HouseLadder | yes |
+| 1076793 | message | 1 | HouseLadder | yes |
+| 1076794 | message | 1 | HouseLadder | yes |
+| 1076795 | message | 1 | HouseLadder | yes |
+| 1077250 | message | 1 | Teleporter | yes |
+| 1077252 | message | 1 | Teleporter | yes |
+| 1077387 | message | 1 | HolidayFoods | yes |
+| 1077388 | message | 1 | HolidayFoods | yes |
+| 1077393 | message | 1 | HolidayFoods | yes |
+| 1077395 | message | 1 | GingerBreadHouseDeed | yes |
+| 1077485 | message | 1 | GainSkillObjective | yes |
+| 1077488 | message | 1 | ValentinesCard | yes |
+| 1077495 | message | 1 | ValentinesCard | yes |
+| 1077496 | message | 1 | ValentinesCard | yes |
+| 1077497 | message | 1 | ValentinesCard | yes |
+| 1077498 | message | 1 | ValentinesCard | yes |
+| 1077728 | property | 1 | PlayerMobile | yes |
+| 1077829 | message | 1 | BarkeeperGump | yes |
+| 1077956 | message | 1 | ScrollofAlacrity | yes |
+| 1077957 | message | 1 | ScrollofAlacrity | yes |
+| 1077972 | message | 1 | VirtueStatusGump | yes |
+| 1078352 | message | 1 | BarkeeperGump | yes |
+| 1078353 | message | 1 | BarkeeperGump | yes |
+| 1078354 | message | 1 | BarkeeperGump | yes |
+| 1078355 | message | 1 | BarkeeperGump | yes |
+| 1078356 | message | 1 | BarkeeperGump | yes |
+| 1078357 | message | 1 | BarkeeperGump | yes |
+| 1078358 | message | 1 | BarkeeperGump | yes |
+| 1078359 | message | 1 | BarkeeperGump | yes |
+| 1078360 | message | 1 | BarkeeperGump | yes |
+| 1078362 | message | 1 | BarkeeperGump | yes |
+| 1078363 | message | 1 | BarkeeperGump | yes |
+| 1078364 | message | 1 | BarkeeperGump | yes |
+| 1078365 | message | 1 | BarkeeperGump | yes |
+| 1078445 | message | 1 | BarkeeperTitleGump | yes |
+| 1078456 | message | 1 | BarkeeperTitleGump | yes |
+| 1078524 | message | 1 | MLQuestEntry | yes |
+| 1079022 | message | 1 | Incognito | yes |
+| 1079251 | message | 1 | TithingGump | yes |
+| 1079263 | message | 1 | AnkhOfSacrifice | yes |
+| 1079265 | message | 1 | AnkhOfSacrifice | yes |
+| 1079267 | message | 1 | PlayerBarkeeper | yes |
+| 1079268 | message | 1 | PlayerBarkeeper | yes |
+| 1079284 | message | 1 | BaseCreature | yes |
+| 1079308 | message | 1 | WeaponAbility | yes |
+| 1079428 | message | 1 | BagOfSending | yes |
+| 1079730 | message | 1 | TreasuresOfTokuno | yes |
+| 1079822 | message | 1 | SalvageBag | yes |
+| 1079823 | message | 1 | SalvageBag | yes |
+| 1079932 | message | 1 | BagOfSending | yes |
+| 1079973 | message | 1 | SalvageBag | yes |
+| 1079974 | message | 1 | SalvageBag | yes |
+| 1079975 | message | 1 | SalvageBag | yes |
+| 1079976 | message | 1 | BaseVendor | yes |
+| 1080034 | message | 1 | DestroyEquipment | yes |
+| 1080035 | message | 1 | DestroyEquipment | yes |
+| 1080039 | message | 1 | Unicorn | yes |
+| 1080042 | message | 1 | GlassblowingBook | yes |
+| 1080043 | message | 1 | MasonryBook | yes |
+| 1080044 | message | 1 | MasonryBook | yes |
+| 1080045 | message | 1 | StoneMiningBook | yes |
+| 1080049 | message | 1 | BallOfSummoning | yes |
+| 1080057 | message | 1 | BaseCreature | yes |
+| 1080058 | message | 1 | BankCheck | yes |
+| 1080065 | message | 1 | SandMiningBook | yes |
+| 1080072 | message | 1 | BallOfSummoning | yes |
+| 1080073 | message | 1 | BallOfSummoning | yes |
+| 1080074 | message | 1 | BallOfSummoning | yes |
+| 1080078 | property | 1 | BaseCreature | yes |
+| 1080196 | message | 1 | ConfirmResizeHouseGump | yes |
+| 1080197 | message | 1 | Beverage | yes |
+| 1080198 | message | 1 | Cow | yes |
+| 1080333 | message | 1 | AnimalTrainer | yes |
+| 1080389 | message | 1 | PlantItem | yes |
+| 1080390 | property | 1 | MiningCart | yes |
+| 1080391 | property | 1 | MiningCart | yes |
+| 1080392 | message | 1 | RewardOptionGump | yes |
+| 1080398 | property | 1 | AnkhOfSacrifice | yes |
+| 1080399 | property | 1 | AnkhOfSacrifice | yes |
+| 1080400 | message | 1 | Cow | yes |
+| 1080401 | property | 1 | TreeStump | yes |
+| 1080402 | property | 1 | TreeStump | yes |
+| 1080403 | property | 1 | TreeStump | yes |
+| 1080404 | property | 1 | TreeStump | yes |
+| 1080410 | property | 1 | MinotaurStatue | yes |
+| 1080411 | property | 1 | MinotaurStatue | yes |
+| 1080412 | property | 1 | MinotaurStatue | yes |
+| 1080413 | property | 1 | MinotaurStatue | yes |
+| 1080452 | message | 1 | ArcaneCircle | yes |
+| 1080454 | message | 1 | Faction | yes |
+| 1080455 | message | 1 | ConfirmResizeHouseGump | yes |
+| 1080499 | property | 1 | MiningCart | yes |
+| 1080500 | property | 1 | MiningCart | yes |
+| 1094719 | message | 1 | TreeStump | yes |
+| 1094720 | message | 1 | TreeStump | yes |
+| 1094723 | message | 1 | MiningCart | yes |
+| 1094724 | message | 1 | MiningCart | yes |
+| 1094936 | message | 1 | ChampionSpawn | yes |
+| 1111702 | message | 1 | GlassblowingBook | yes |
+| 1111917 | property | 1 | BaseWeapon | yes |
+| 1111918 | message | 1 | RaceChangeGump | yes |
+| 1112075 | property | 1 | BaseWeapon | yes |
+| 1112281 | message | 1 | BaseMount | yes |
+| 1112369 | message | 1 | SerpentArrow | yes |
+| 1112453 | message | 1 | PlayerMobile | yes |
+| 1112454 | message | 1 | PlayerMobile | yes |
+| 1112455 | message | 1 | PlayerMobile | yes |
+| 1112456 | message | 1 | PlayerMobile | yes |
+| 1112457 | message | 1 | PlayerMobile | yes |
+| 1112470 | message | 1 | Valor | yes |
+| 1112554 | message | 1 | TailSwipe | yes |
+| 1112555 | message | 1 | TailSwipe | yes |
+| 1113038 | message | 1 | EndlessDecanter | yes |
+| 1113192 | message | 1 | FlySpell | yes |
+| 1113415 | message | 1 | StoneFormSpell | yes |
+| 1113590 | message | 1 | Dismount | yes |
+| 1113967 | message | 1 | TrickOrTreat | yes |
+| 1113972 | message | 1 | TrickOrTreat | yes |
+| 1113987 | message | 1 | HalloweenPumpkin | yes |
+| 1113988 | message | 1 | HalloweenPumpkin | yes |
+| 1114121 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114122 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114123 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114125 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114299 | property | 1 | PlayerMobile | yes |
+| 1114300 | message | 1 | ItemInsuranceMenuConfirmGump | yes |
+| 1114310 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114311 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1114359 | message | 1 | MagicalBarrier | yes |
+| 1114360 | message | 1 | MagicalBarrier | yes |
+| 1114362 | message | 1 | BaseCreature | yes |
+| 1114370 | message | 1 | PlayerMurderSystem | yes |
+| 1114420 | message | 1 | Compassion | yes |
+| 1114428 | message | 1 | GreenThorns | yes |
+| 1114429 | message | 1 | GreenThorns | yes |
+| 1114430 | message | 1 | GreenThorns | yes |
+| 1114431 | message | 1 | GreenThorns | yes |
+| 1114432 | message | 1 | GreenThorns | yes |
+| 1114441 | message | 1 | Poison | yes |
+| 1114442 | message | 1 | Poison | yes |
+| 1114446 | message | 1 | SolenAntHole | yes |
+| 1114513 | message | 1 | BaseQuestGump | yes |
+| 1114915 | message | 1 | Insurance | yes |
+| 1115889 | property | 1 | EndlessDecanter | yes |
+| 1115892 | message | 1 | EndlessDecanter | yes |
+| 1115893 | property | 1 | EndlessDecanter | yes |
+| 1115894 | property | 1 | EndlessDecanter | yes |
+| 1115895 | message | 1 | EndlessDecanter | yes |
+| 1115896 | message | 1 | EndlessDecanter | yes |
+| 1115897 | message | 1 | EndlessDecanter | yes |
+| 1115898 | message | 1 | EndlessDecanter | yes |
+| 1115899 | message | 1 | EndlessDecanter | yes |
+| 1115901 | message | 1 | EndlessDecanter | yes |
+| 1115917 | message | 1 | MLQuestEntry | yes |
+| 1115972 | message | 1 | EndlessDecanter | yes |
+| 1116617 | message | 1 | GateTravel | yes |
+| 1149563 | message | 1 | InfusedThrow | yes |
+| 1149564 | message | 1 | InfusedThrow | yes |
+| 1149791 | property | 1 | BaseThrown | yes |
+| 1150063 | message | 1 | MetallicHuePicker | yes |
+| 1150064 | message | 1 | MetallicHuePicker | yes |
+| 1150292 | message | 1 | PsychicAttack | yes |
+| 1150293 | message | 1 | StValentinesBears | yes |
+| 1150295 | property | 1 | StValentinesBears | yes |
+| 1150296 | message | 1 | StValentinesBears | yes |
+| 1150297 | message | 1 | StValentinesBears | yes |
+| 1150298 | message | 1 | StValentinesBears | yes |
+| 1150435 | message | 1 | PlantItem | yes |
+| 1150484 | message | 1 | HouseRaffleDeed | yes |
+| 1150486 | property | 1 | HouseRaffleDeed | yes |
+| 1150487 | property | 1 | HouseRaffleDeed | yes |
+| 1151783 | message | 1 | BraceletOfBinding | yes |
+| 1151930 | property | 1 | ScrollofTranscendence | yes |
+| 1151931 | property | 1 | ScrollofTranscendence | yes |
+| 1152318 | message | 1 | CupidsArrow | yes |
+| 1153561 | message | 1 | BarkeeperTitleGump | yes |
+| 1154112 | property | 1 | PlayerMobile | yes |
+| 1154113 | property | 1 | PlayerMobile | yes |
+| 1154645 | message | 1 | StValentinesBears | yes |
+| 1156487 | message | 1 | SnowStatue | yes |
+| 3000311 | message | 1 | TithingGump | yes |
+| 3000405 | message | 1 | HousePlacementTool | yes |
+| 3000406 | message | 1 | HousePlacementTool | yes |
+| 3001002 | message | 1 | PageQueueGump | yes |
+| 3001016 | message | 1 | AnimalLore | yes |
+| 3001030 | message | 1 | AnimalLore | yes |
+| 3001032 | message | 1 | AnimalLore | yes |
 | 3006098 | property | 1 | ContextMenu |  |
-| 3006099 | property | 1 | ContextMenu |  |
-| 3006107 | property | 1 | ContextMenu |  |
-| 3006109 | property | 1 | ContextMenu |  |
-| 3006110 | property | 1 | ContextMenu |  |
-| 3006111 | property | 1 | ContextMenu |  |
-| 3006113 | property | 1 | ContextMenu |  |
-| 3006115 | message | 1 | GuildInfoGump |  |
-| 3006118 | property | 1 | ContextMenu |  |
-| 3006123 | message | 1 | PlayerVendorGumps |  |
-| 3006217 | message | 1 | PlayerVendorGumps |  |
-| 3010005 | message | 1 | AddGump |  |
+| 3006099 | property | 1 | ContextMenu | yes |
+| 3006107 | property | 1 | ContextMenu | yes |
+| 3006109 | property | 1 | ContextMenu | yes |
+| 3006110 | property | 1 | ContextMenu | yes |
+| 3006111 | property | 1 | ContextMenu | yes |
+| 3006113 | property | 1 | ContextMenu | yes |
+| 3006115 | message | 1 | GuildInfoGump | yes |
+| 3006118 | property | 1 | ContextMenu | yes |
+| 3006123 | message | 1 | PlayerVendorGumps | yes |
+| 3006217 | message | 1 | PlayerVendorGumps | yes |
+| 3010005 | message | 1 | AddGump | yes |
 
 ## Round C: 64 lines, 0 done (text in windows (gumps))
 
