@@ -36,17 +36,19 @@ def c16(rgb):
 
 
 # ASCII fonts 0-9: (ttf, px, body colour, top colour (shading) or None, outline colour or None)
+# The client tints hued text by each pixel's brightness, so the bodies are kept bright: mid-grey bodies came out
+# dim on the login, server list and character creation screens.
 ASCII = [
-    (B8, 16, (152, 152, 152), (200, 200, 200), (32, 24, 32)),   # 0 big bold (titles, names)
-    (REG, 16, (176, 184, 184), None, None),                      # 1 small
-    (R8, 16, (120, 120, 120), (184, 176, 184), None),            # 2 normal, shaded
-    (R8, 16, (152, 152, 152), (200, 200, 200), (16, 16, 32)),    # 3 normal with outline (most used)
-    (R8, 16, (0, 168, 168), (80, 220, 220), (24, 24, 104)),      # 4 cyan
-    (B8, 16, (160, 144, 112), (216, 196, 140), (48, 48, 48)),    # 5 gold, big
-    (REG, 16, (152, 152, 152), None, (0, 16, 80)),               # 6
-    (REG, 16, (120, 120, 120), (168, 168, 176), None),           # 7
-    (REG, 16, (120, 120, 120), (224, 224, 216), None),           # 8
-    (REG, 16, (120, 120, 120), None, None),                      # 9 small
+    (B8, 16, (208, 208, 208), (248, 248, 248), (32, 24, 32)),   # 0 big bold (titles, names)
+    (REG, 16, (232, 236, 236), None, None),                      # 1 small
+    (R8, 16, (204, 204, 204), (248, 244, 248), None),            # 2 normal, shaded
+    (R8, 16, (208, 208, 208), (248, 248, 248), (16, 16, 32)),    # 3 normal with outline (most used)
+    (R8, 16, (40, 200, 200), (120, 240, 240), (24, 24, 104)),    # 4 cyan
+    (B8, 16, (208, 188, 140), (248, 228, 170), (48, 48, 48)),    # 5 gold, big
+    (REG, 16, (216, 216, 216), None, (0, 16, 80)),               # 6
+    (REG, 16, (204, 204, 204), (244, 244, 248), None),           # 7
+    (REG, 16, (204, 204, 204), (252, 252, 248), None),           # 8
+    (REG, 16, (224, 224, 224), None, None),                      # 9 small
 ]
 CHAR_OFFSET = [2, 0, 2, 2, 0, 0, 2, 2, 0, 0]     # the client's _offsetCharTable (lowercase a-z)
 SYMBOL_OFFSET = [1, 0, 1, 1, -1, 0, 1, 1, 0, 0]  # _offsetSymbolTable (everything else but capitals)
