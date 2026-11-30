@@ -569,9 +569,14 @@ public static class CharacterTravel
         Pets.HeroCompanion.Of(pm)?.Delete();
 
         // Look, stats, skills.
+        // A travel copy comes from the player's computer, so everything in it is held to what a player could have.
         pm.Name = (string)o["name"] ?? pm.Name;
         pm.Female = (bool?)o["female"] ?? pm.Female;
-        pm.Body = (int?)o["body"] ?? pm.Body;
+        if ((int?)o["body"] is { } body && IsPlayerBody(body))
+        {
+            pm.Body = body;
+        }
+
         pm.Hue = (int?)o["hue"] ?? pm.Hue;
         if (o["hair"] is JsonArray hair)
         {
@@ -586,13 +591,13 @@ public static class CharacterTravel
         }
 
         pm.Title = (string)o["title"];
-        pm.Fame = (int?)o["fame"] ?? pm.Fame;
-        pm.Karma = (int?)o["karma"] ?? pm.Karma;
+        pm.Fame = Math.Clamp((int?)o["fame"] ?? pm.Fame, 0, 32000);
+        pm.Karma = Math.Clamp((int?)o["karma"] ?? pm.Karma, -32000, 32000);
         if (o["stats"] is JsonArray st)
         {
-            pm.RawStr = (int)st[0];
-            pm.RawDex = (int)st[1];
-            pm.RawInt = (int)st[2];
+            pm.RawStr = Math.Clamp((int)st[0], 1, MaxStat);
+            pm.RawDex = Math.Clamp((int)st[1], 1, MaxStat);
+            pm.RawInt = Math.Clamp((int)st[2], 1, MaxStat);
         }
 
         if (o["statLocks"] is JsonArray sl)
@@ -615,9 +620,9 @@ public static class CharacterTravel
                 if (n is JsonArray a && Enum.TryParse<SkillName>((string)a[0], out var name))
                 {
                     var s = pm.Skills[name];
-                    s.CapFixedPoint = (int)a[2];
-                    s.BaseFixedPoint = (int)a[1];
-                    s.SetLockNoRelay((SkillLock)(int)a[3]);
+                    s.CapFixedPoint = Math.Clamp((int)a[2], 0, MaxSkillCap);
+                    s.BaseFixedPoint = Math.Clamp((int)a[1], 0, s.CapFixedPoint);
+                    s.SetLockNoRelay((SkillLock)Math.Clamp((int)a[3], 0, 2));
                 }
             }
         }
@@ -638,7 +643,8 @@ public static class CharacterTravel
             }
         }
 
-        // Gear and backpack.
+        // Gear and backpack (and the hero's gear, below): at most MaxItems items in all.
+        _itemBudget = MaxItems;
         if (o["items"] is JsonArray items)
         {
             foreach (var n in items)
@@ -664,12 +670,13 @@ public static class CharacterTravel
         pm.Stam = pm.StamMax;
         pm.Mana = pm.ManaMax;
 
-        // Companions, beside you.
+        // Companions, beside you (a cat and a dog at most).
         if (o["pets"] is JsonArray pets)
         {
+            var brought = 0;
             foreach (var n in pets)
             {
-                if (n is JsonObject po)
+                if (n is JsonObject po && brought++ < MaxCompanions)
                 {
                     Pets.Companions.TravelIn(pm, po);
                 }
@@ -681,16 +688,37 @@ public static class CharacterTravel
             Pets.HeroCompanion.TravelIn(pm, ho);
         }
 
+        _itemBudget = int.MaxValue;
         pm.SendEverything();
     }
+
+    // What a travel copy may bring (it comes from the player's computer).
+    private const int MaxStat = 150;
+    private const int MaxSkillCap = 1250; // 125.0: the highest power scroll
+    private const int MaxItems = 1500;
+    private const int MaxCompanions = 2;
+    private static int _itemBudget = int.MaxValue;
+
+    private static bool IsPlayerBody(int body) =>
+        body is 400 or 401 or 605 or 606 or 666 or 667 || body is >= 1000 and < 1300; // humans, elves, gargoyles, shard bodies
+
+    /// <summary>Things no player carries: houses and boats, spawners, teleporters, gates, doors, staff gear.</summary>
+    private static bool MayCarry(Type type) =>
+        !typeof(BaseMulti).IsAssignableFrom(type) && !typeof(BaseDoor).IsAssignableFrom(type) &&
+        !typeof(Teleporter).IsAssignableFrom(type) && !typeof(Moongate).IsAssignableFrom(type) &&
+        !typeof(ISpawner).IsAssignableFrom(type) && type != typeof(StaffRobe) &&
+        type.Namespace?.Contains(".Staff", StringComparison.Ordinal) != true; // (quarter staves and such are fine)
 
     public static Item ItemIn(JsonObject o)
     {
         var type = AssemblyHandler.FindTypeByFullName((string)o["t"]);
-        if (type == null || !typeof(Item).IsAssignableFrom(type) || Create(type) is not Item item)
+        if (type == null || !typeof(Item).IsAssignableFrom(type) || !MayCarry(type) || _itemBudget <= 0 ||
+            Create(type) is not Item item)
         {
             return null;
         }
+
+        _itemBudget--;
 
         try
         {

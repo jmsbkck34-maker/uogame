@@ -1,0 +1,6987 @@
+{
+ "sounds": [
+  {
+   "id": 14,
+   "round": "B",
+   "uses": 2,
+   "what": "MeerMage, NatureFury",
+   "ea": "n_swmp01.wav",
+   "seconds": 5.99
+  },
+  {
+   "id": 27,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Bird",
+   "ea": "bird05.wav",
+   "seconds": 0.59
+  },
+  {
+   "id": 28,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Bird",
+   "ea": "bird06.wav",
+   "seconds": 1.14
+  },
+  {
+   "id": 29,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Bird",
+   "ea": "bird07.wav",
+   "seconds": 0.29
+  },
+  {
+   "id": 30,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Bird",
+   "ea": "bird08.wav",
+   "seconds": 0.48
+  },
+  {
+   "id": 31,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Bird",
+   "ea": "bird09.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 32,
+   "round": "E",
+   "uses": 4,
+   "what": "Grizelda, PlagueBeastOrgans",
+   "ea": "bubl01_l.wav",
+   "seconds": 4.92
+  },
+  {
+   "id": 33,
+   "round": "E",
+   "uses": 2,
+   "what": "PlagueBeastLord, PlagueBeastOrgans",
+   "ea": "bubl02_l.wav",
+   "seconds": 4.46
+  },
+  {
+   "id": 37,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastBlood",
+   "ea": "splash01.wav",
+   "seconds": 1.31
+  },
+  {
+   "id": 39,
+   "round": "B",
+   "uses": 1,
+   "what": "ImmolatingWeapon",
+   "ea": "splash03.wav",
+   "seconds": 1.32
+  },
+  {
+   "id": 40,
+   "round": "A",
+   "uses": 1,
+   "what": "PowerGenerator",
+   "ea": "thundr01.wav",
+   "seconds": 2.69
+  },
+  {
+   "id": 41,
+   "round": "B",
+   "uses": 6,
+   "what": "BossAltar, ChainLightning, ChampionSpawn",
+   "ea": "thundr02.wav",
+   "seconds": 3.79
+  },
+  {
+   "id": 42,
+   "round": "A",
+   "uses": 7,
+   "what": "CraftingProfession, DefBlacksmithy, GuildArtisan",
+   "ea": "anvil.wav",
+   "seconds": 0.88
+  },
+  {
+   "id": 43,
+   "round": "B",
+   "uses": 1,
+   "what": "DefGlassblowing",
+   "ea": "bellows.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 50,
+   "round": "E",
+   "uses": 2,
+   "what": "BaseVendor",
+   "ea": "dropgem1.wav",
+   "seconds": 0.72
+  },
+  {
+   "id": 55,
+   "round": "E",
+   "uses": 1,
+   "what": "BaseVendor",
+   "ea": "dropmny3.wav",
+   "seconds": 1.81
+  },
+  {
+   "id": 59,
+   "round": "E",
+   "uses": 1,
+   "what": "OrangePetals",
+   "ea": "eat03.wav",
+   "seconds": 2.46
+  },
+  {
+   "id": 61,
+   "round": "B",
+   "uses": 2,
+   "what": "Barracoon, MagicFlute",
+   "ea": "flute01.wav",
+   "seconds": 1.16
+  },
+  {
+   "id": 64,
+   "round": "A",
+   "uses": 2,
+   "what": "EndlessDecanter, UrnOfAscension",
+   "ea": "glasbrk3.wav",
+   "seconds": 1.12
+  },
+  {
+   "id": 65,
+   "round": "B",
+   "uses": 1,
+   "what": "DefGlassblowing",
+   "ea": "glasbrk4.wav",
+   "seconds": 0.73
+  },
+  {
+   "id": 66,
+   "round": "E",
+   "uses": 1,
+   "what": "Aquarium",
+   "ea": "hamer01.wav",
+   "seconds": 0.28
+  },
+  {
+   "id": 71,
+   "round": "E",
+   "uses": 1,
+   "what": "SEDecorationArtifacts",
+   "ea": "igntorch.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 72,
+   "round": "E",
+   "uses": 1,
+   "what": "OrganizeMe",
+   "ea": "leather1.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 74,
+   "round": "A",
+   "uses": 1,
+   "what": "LockPick",
+   "ea": "lever02.wav",
+   "seconds": 0.44
+  },
+  {
+   "id": 76,
+   "round": "B",
+   "uses": 1,
+   "what": "TalismanSystem.Classes",
+   "ea": "lute01.wav",
+   "seconds": 6.29
+  },
+  {
+   "id": 78,
+   "round": "A",
+   "uses": 9,
+   "what": "Aquarium, Beverage, EndlessDecanter",
+   "ea": "pouring.wav",
+   "seconds": 2.27
+  },
+  {
+   "id": 79,
+   "round": "B",
+   "uses": 1,
+   "what": "Poisoning",
+   "ea": "rustle.wav",
+   "seconds": 1.39
+  },
+  {
+   "id": 80,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastOrgans",
+   "ea": "swallow2.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 81,
+   "round": "A",
+   "uses": 100,
+   "what": "click / pick up / drop",
+   "ea": "switch01.wav",
+   "seconds": 0.06
+  },
+  {
+   "id": 82,
+   "round": "B",
+   "uses": 1,
+   "what": "TalismanSystem.Classes",
+   "ea": "tamborin.wav",
+   "seconds": 5.67
+  },
+  {
+   "id": 84,
+   "round": "E",
+   "uses": 1,
+   "what": "PuzzleChest",
+   "ea": "torch01.wav",
+   "seconds": 3.73
+  },
+  {
+   "id": 85,
+   "round": "A",
+   "uses": 101,
+   "what": "book page turn",
+   "ea": "turnpage.wav",
+   "seconds": 0.47
+  },
+  {
+   "id": 86,
+   "round": "A",
+   "uses": 1,
+   "what": "ArmorIgnore",
+   "ea": "unsheth1.wav",
+   "seconds": 0.56
+  },
+  {
+   "id": 87,
+   "round": "A",
+   "uses": 5,
+   "what": "Bandage, CraftItem, Ore",
+   "ea": "usecloth.wav",
+   "seconds": 0.61
+  },
+  {
+   "id": 88,
+   "round": "B",
+   "uses": 1,
+   "what": "TalismanSystem.Classes",
+   "ea": "uselethr.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 90,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: LavaLizard",
+   "ea": "aligatr1.wav",
+   "seconds": 3.43
+  },
+  {
+   "id": 91,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: LavaLizard",
+   "ea": "aligatr2.wav",
+   "seconds": 3.41
+  },
+  {
+   "id": 92,
+   "round": "B",
+   "uses": 5,
+   "what": "AnimalForm, Bless, Blight",
+   "ea": "aligatr3.wav",
+   "seconds": 2.93
+  },
+  {
+   "id": 93,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: LavaLizard",
+   "ea": "aligatr4.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 94,
+   "round": "C",
+   "uses": 1,
+   "what": "death: LavaLizard",
+   "ea": "aligatr5.wav",
+   "seconds": 3.34
+  },
+  {
+   "id": 100,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Bull",
+   "ea": "bull1.wav",
+   "seconds": 1.53
+  },
+  {
+   "id": 101,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Bull",
+   "ea": "bull2.wav",
+   "seconds": 1.66
+  },
+  {
+   "id": 102,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Bull",
+   "ea": "bull3.wav",
+   "seconds": 0.94
+  },
+  {
+   "id": 103,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Bull",
+   "ea": "bull4.wav",
+   "seconds": 0.84
+  },
+  {
+   "id": 104,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Bull",
+   "ea": "bull5.wav",
+   "seconds": 1.88
+  },
+  {
+   "id": 105,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: Cat, DiseasedCat, HellCat",
+   "ea": "cat1.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 106,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: Cat, DiseasedCat, HellCat",
+   "ea": "cat2.wav",
+   "seconds": 1.06
+  },
+  {
+   "id": 107,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: Cat, DiseasedCat, HellCat",
+   "ea": "cat3.wav",
+   "seconds": 1.35
+  },
+  {
+   "id": 108,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: Cat, DiseasedCat, HellCat",
+   "ea": "cat4.wav",
+   "seconds": 1.04
+  },
+  {
+   "id": 109,
+   "round": "C",
+   "uses": 3,
+   "what": "death: Cat, DiseasedCat, HellCat",
+   "ea": "cat5.wav",
+   "seconds": 0.77
+  },
+  {
+   "id": 110,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: BaseTalismanSummon, Chicken",
+   "ea": "chicken1.wav",
+   "seconds": 0.95
+  },
+  {
+   "id": 111,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: BaseTalismanSummon, Chicken",
+   "ea": "chicken2.wav",
+   "seconds": 3.52
+  },
+  {
+   "id": 112,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: BaseTalismanSummon, Chicken",
+   "ea": "chicken3.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 113,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: BaseTalismanSummon, Chicken",
+   "ea": "chicken4.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 114,
+   "round": "C",
+   "uses": 2,
+   "what": "death: BaseTalismanSummon, Chicken",
+   "ea": "chicken5.wav",
+   "seconds": 0.64
+  },
+  {
+   "id": 115,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Cougar, SnowLeopard",
+   "ea": "cougar1.wav",
+   "seconds": 1.93
+  },
+  {
+   "id": 116,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Cougar, SnowLeopard",
+   "ea": "cougar2.wav",
+   "seconds": 1.6
+  },
+  {
+   "id": 117,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Cougar, SnowLeopard",
+   "ea": "cougar3.wav",
+   "seconds": 1.37
+  },
+  {
+   "id": 118,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Cougar, SnowLeopard",
+   "ea": "cougar4.wav",
+   "seconds": 1.22
+  },
+  {
+   "id": 119,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Cougar, SnowLeopard",
+   "ea": "cougar5.wav",
+   "seconds": 1.93
+  },
+  {
+   "id": 120,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: BaseTalismanSummon, Cow",
+   "ea": "cow1.wav",
+   "seconds": 1.73
+  },
+  {
+   "id": 121,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: BaseTalismanSummon, Cow",
+   "ea": "cow2.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 122,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: BaseTalismanSummon, Cow",
+   "ea": "cow3.wav",
+   "seconds": 1.53
+  },
+  {
+   "id": 123,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: BaseTalismanSummon, Cow",
+   "ea": "cow4.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 124,
+   "round": "C",
+   "uses": 2,
+   "what": "death: BaseTalismanSummon, Cow",
+   "ea": "cow5.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 130,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: BaseTalismanSummon",
+   "ea": "deer3.wav",
+   "seconds": 3.04
+  },
+  {
+   "id": 131,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: BaseTalismanSummon",
+   "ea": "deer4.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 132,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: BaseTalismanSummon",
+   "ea": "deer5.wav",
+   "seconds": 1.34
+  },
+  {
+   "id": 133,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: BaseTalismanSummon",
+   "ea": "dog1.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 134,
+   "round": "C",
+   "uses": 1,
+   "what": "death: BaseTalismanSummon",
+   "ea": "dog2.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 135,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Dog",
+   "ea": "dog3.wav",
+   "seconds": 1.46
+  },
+  {
+   "id": 136,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Dog",
+   "ea": "dog4.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 137,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Dog",
+   "ea": "dog5.wav",
+   "seconds": 1.36
+  },
+  {
+   "id": 138,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Dolphin",
+   "ea": "dolphin1.wav",
+   "seconds": 0.94
+  },
+  {
+   "id": 139,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Dolphin",
+   "ea": "dolphin2.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 140,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Dolphin",
+   "ea": "dolphin3.wav",
+   "seconds": 1.49
+  },
+  {
+   "id": 141,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Dolphin",
+   "ea": "dolphin4.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 142,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Dolphin",
+   "ea": "dolphin5.wav",
+   "seconds": 1.81
+  },
+  {
+   "id": 143,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Phoenix",
+   "ea": "eagle1.wav",
+   "seconds": 1.63
+  },
+  {
+   "id": 144,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Phoenix",
+   "ea": "eagle2.wav",
+   "seconds": 1.4
+  },
+  {
+   "id": 145,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Phoenix",
+   "ea": "eagle3.wav",
+   "seconds": 0.85
+  },
+  {
+   "id": 146,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Phoenix",
+   "ea": "eagle4.wav",
+   "seconds": 1.33
+  },
+  {
+   "id": 147,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Phoenix",
+   "ea": "eagle5.wav",
+   "seconds": 2.41
+  },
+  {
+   "id": 153,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Goat, MountainGoat",
+   "ea": "goat1.wav",
+   "seconds": 1.38
+  },
+  {
+   "id": 154,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Goat, MountainGoat",
+   "ea": "goat2.wav",
+   "seconds": 0.8
+  },
+  {
+   "id": 155,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Goat, MountainGoat",
+   "ea": "goat3.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 156,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Goat, MountainGoat",
+   "ea": "goat4.wav",
+   "seconds": 1.78
+  },
+  {
+   "id": 157,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Goat, MountainGoat",
+   "ea": "goat5.wav",
+   "seconds": 1.19
+  },
+  {
+   "id": 158,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Gorilla, PlagueSpawn",
+   "ea": "gorilla1.wav",
+   "seconds": 1.68
+  },
+  {
+   "id": 159,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Gorilla, PlagueSpawn",
+   "ea": "gorilla2.wav",
+   "seconds": 1.22
+  },
+  {
+   "id": 160,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Gorilla, PlagueSpawn",
+   "ea": "gorilla3.wav",
+   "seconds": 2.06
+  },
+  {
+   "id": 161,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Gorilla, PlagueSpawn",
+   "ea": "gorilla4.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 162,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Gorilla, PlagueSpawn",
+   "ea": "gorilla5.wav",
+   "seconds": 1.64
+  },
+  {
+   "id": 163,
+   "round": "C",
+   "uses": 6,
+   "what": "idle: BlackBear, BrownBear, EnragedRabbit",
+   "ea": "grizzly1.wav",
+   "seconds": 2.4
+  },
+  {
+   "id": 164,
+   "round": "C",
+   "uses": 6,
+   "what": "notice: BlackBear, BrownBear, EnragedRabbit",
+   "ea": "grizzly2.wav",
+   "seconds": 2.38
+  },
+  {
+   "id": 165,
+   "round": "C",
+   "uses": 6,
+   "what": "attack: BlackBear, BrownBear, EnragedRabbit",
+   "ea": "grizzly3.wav",
+   "seconds": 1.01
+  },
+  {
+   "id": 166,
+   "round": "C",
+   "uses": 6,
+   "what": "hurt: BlackBear, BrownBear, EnragedRabbit",
+   "ea": "grizzly4.wav",
+   "seconds": 0.68
+  },
+  {
+   "id": 167,
+   "round": "C",
+   "uses": 6,
+   "what": "death: BlackBear, BrownBear, EnragedRabbit",
+   "ea": "grizzly5.wav",
+   "seconds": 3.78
+  },
+  {
+   "id": 168,
+   "round": "C",
+   "uses": 5,
+   "what": "idle: BaseWarHorse, FactionWarHorse, FireSteed",
+   "ea": "horse1.wav",
+   "seconds": 2.45
+  },
+  {
+   "id": 169,
+   "round": "C",
+   "uses": 5,
+   "what": "notice: BaseWarHorse, FactionWarHorse, FireSteed",
+   "ea": "horse2.wav",
+   "seconds": 2.47
+  },
+  {
+   "id": 170,
+   "round": "C",
+   "uses": 5,
+   "what": "attack: BaseWarHorse, FactionWarHorse, FireSteed",
+   "ea": "horse3.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 171,
+   "round": "C",
+   "uses": 5,
+   "what": "hurt: BaseWarHorse, FactionWarHorse, FireSteed",
+   "ea": "horse4.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 172,
+   "round": "C",
+   "uses": 5,
+   "what": "death: BaseWarHorse, FactionWarHorse, FireSteed",
+   "ea": "horse5.wav",
+   "seconds": 2.14
+  },
+  {
+   "id": 186,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: PredatorHellCat",
+   "ea": "panther1.wav",
+   "seconds": 2.07
+  },
+  {
+   "id": 187,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: PredatorHellCat",
+   "ea": "panther2.wav",
+   "seconds": 2.48
+  },
+  {
+   "id": 188,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: PredatorHellCat",
+   "ea": "panther3.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 189,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: PredatorHellCat",
+   "ea": "panther4.wav",
+   "seconds": 1.74
+  },
+  {
+   "id": 190,
+   "round": "C",
+   "uses": 1,
+   "what": "death: PredatorHellCat",
+   "ea": "panther5.wav",
+   "seconds": 2.66
+  },
+  {
+   "id": 191,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Bird",
+   "ea": "parrot1.wav",
+   "seconds": 1.61
+  },
+  {
+   "id": 192,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Bird",
+   "ea": "parrot2.wav",
+   "seconds": 1.3
+  },
+  {
+   "id": 193,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Bird",
+   "ea": "parrot3.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 194,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Bird",
+   "ea": "parrot4.wav",
+   "seconds": 0.52
+  },
+  {
+   "id": 195,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Bird",
+   "ea": "parrot5.wav",
+   "seconds": 0.81
+  },
+  {
+   "id": 196,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Boar, Pig",
+   "ea": "pig1.wav",
+   "seconds": 1.27
+  },
+  {
+   "id": 197,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Boar, Pig",
+   "ea": "pig2.wav",
+   "seconds": 1.21
+  },
+  {
+   "id": 198,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Boar, Pig",
+   "ea": "pig3.wav",
+   "seconds": 2.36
+  },
+  {
+   "id": 199,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Boar, Pig",
+   "ea": "pig4.wav",
+   "seconds": 2.84
+  },
+  {
+   "id": 200,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Boar, Pig",
+   "ea": "pig5.wav",
+   "seconds": 3.14
+  },
+  {
+   "id": 201,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: BaseTalismanSummon",
+   "ea": "rabbit3.wav",
+   "seconds": 1.14
+  },
+  {
+   "id": 202,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: BaseTalismanSummon",
+   "ea": "rabbit4.wav",
+   "seconds": 1.7
+  },
+  {
+   "id": 203,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: BaseTalismanSummon",
+   "ea": "rabbit5.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 204,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Rat, SewerRat",
+   "ea": "rat1.wav",
+   "seconds": 0.71
+  },
+  {
+   "id": 205,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Rat, SewerRat",
+   "ea": "rat2.wav",
+   "seconds": 1.05
+  },
+  {
+   "id": 206,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Rat, SewerRat",
+   "ea": "rat3.wav",
+   "seconds": 1.61
+  },
+  {
+   "id": 207,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Rat, SewerRat",
+   "ea": "rat4.wav",
+   "seconds": 0.79
+  },
+  {
+   "id": 208,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Rat, SewerRat",
+   "ea": "rat5.wav",
+   "seconds": 1.6
+  },
+  {
+   "id": 214,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: BaseTalismanSummon, Sheep",
+   "ea": "sheep1.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 215,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: BaseTalismanSummon, Sheep",
+   "ea": "sheep2.wav",
+   "seconds": 1.13
+  },
+  {
+   "id": 216,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: BaseTalismanSummon, Sheep",
+   "ea": "sheep3.wav",
+   "seconds": 1.47
+  },
+  {
+   "id": 217,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: BaseTalismanSummon, Sheep",
+   "ea": "sheep4.wav",
+   "seconds": 0.75
+  },
+  {
+   "id": 218,
+   "round": "C",
+   "uses": 2,
+   "what": "death: BaseTalismanSummon, Sheep",
+   "ea": "sheep5.wav",
+   "seconds": 1.38
+  },
+  {
+   "id": 219,
+   "round": "C",
+   "uses": 10,
+   "what": "idle: BaseTalismanSummon, DeathAdder, GiantSerpent",
+   "ea": "snake1.wav",
+   "seconds": 1.99
+  },
+  {
+   "id": 220,
+   "round": "C",
+   "uses": 10,
+   "what": "notice: BaseTalismanSummon, DeathAdder, GiantSerpent",
+   "ea": "snake2.wav",
+   "seconds": 1.83
+  },
+  {
+   "id": 221,
+   "round": "A",
+   "uses": 1,
+   "what": "InfectiousStrike",
+   "ea": "snake3.wav",
+   "seconds": 0.44
+  },
+  {
+   "id": 222,
+   "round": "C",
+   "uses": 10,
+   "what": "hurt: BaseTalismanSummon, DeathAdder, GiantSerpent",
+   "ea": "snake4.wav",
+   "seconds": 0.64
+  },
+  {
+   "id": 223,
+   "round": "C",
+   "uses": 10,
+   "what": "death: BaseTalismanSummon, DeathAdder, GiantSerpent",
+   "ea": "snake5.wav",
+   "seconds": 4.14
+  },
+  {
+   "id": 224,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: DarknightCreeper, GoreFiend, Walrus",
+   "ea": "walrus1.wav",
+   "seconds": 1.11
+  },
+  {
+   "id": 225,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: DarknightCreeper, GoreFiend, Walrus",
+   "ea": "walrus2.wav",
+   "seconds": 3.02
+  },
+  {
+   "id": 226,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: DarknightCreeper, GoreFiend, Walrus",
+   "ea": "walrus3.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 227,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: DarknightCreeper, GoreFiend, Walrus",
+   "ea": "walrus4.wav",
+   "seconds": 1.2
+  },
+  {
+   "id": 228,
+   "round": "C",
+   "uses": 3,
+   "what": "death: DarknightCreeper, GoreFiend, Walrus",
+   "ea": "walrus5.wav",
+   "seconds": 2.36
+  },
+  {
+   "id": 229,
+   "round": "C",
+   "uses": 9,
+   "what": "idle: DarkWolfFamiliar, DireWolf, GreyWolf",
+   "ea": "wolf1.wav",
+   "seconds": 2.07
+  },
+  {
+   "id": 230,
+   "round": "B",
+   "uses": 1,
+   "what": "TalismanSystem.Classes",
+   "ea": "wolf2.wav",
+   "seconds": 3.89
+  },
+  {
+   "id": 231,
+   "round": "C",
+   "uses": 9,
+   "what": "attack: DarkWolfFamiliar, DireWolf, GreyWolf",
+   "ea": "wolf3.wav",
+   "seconds": 1.89
+  },
+  {
+   "id": 232,
+   "round": "C",
+   "uses": 9,
+   "what": "hurt: DarkWolfFamiliar, DireWolf, GreyWolf",
+   "ea": "wolf4.wav",
+   "seconds": 0.61
+  },
+  {
+   "id": 233,
+   "round": "C",
+   "uses": 9,
+   "what": "death: DarkWolfFamiliar, DireWolf, GreyWolf",
+   "ea": "wolf5.wav",
+   "seconds": 1.56
+  },
+  {
+   "id": 238,
+   "round": "E",
+   "uses": 1,
+   "what": "ColossalBlow",
+   "ea": "portclos.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 245,
+   "round": "B",
+   "uses": 2,
+   "what": "DispelEvil, EnemyOfOne",
+   "ea": "sfx01.wav",
+   "seconds": 2.3
+  },
+  {
+   "id": 246,
+   "round": "B",
+   "uses": 2,
+   "what": "BaseTalisman, RemoveCurse",
+   "ea": "sfx02.wav",
+   "seconds": 9.82
+  },
+  {
+   "id": 248,
+   "round": "B",
+   "uses": 1,
+   "what": "DivineFury",
+   "ea": "sfx05.wav",
+   "seconds": 11.11
+  },
+  {
+   "id": 249,
+   "round": "B",
+   "uses": 2,
+   "what": "BraceletOfBinding, Meditation",
+   "ea": "sfx06.wav",
+   "seconds": 5.16
+  },
+  {
+   "id": 250,
+   "round": "B",
+   "uses": 3,
+   "what": "CurseWeapon, SpellHelper, StoneFormSpell",
+   "ea": "sfx08.wav",
+   "seconds": 1.01
+  },
+  {
+   "id": 252,
+   "round": "A",
+   "uses": 3,
+   "what": "BaseWeapon, EvilOmen, Harm",
+   "ea": "sfx11.wav",
+   "seconds": 2.24
+  },
+  {
+   "id": 255,
+   "round": "E",
+   "uses": 1,
+   "what": "HornOfRetreat",
+   "ea": "sfx14_l.wav",
+   "seconds": 5.17
+  },
+  {
+   "id": 256,
+   "round": "E",
+   "uses": 1,
+   "what": "GainSkillObjective",
+   "ea": "sfx15.wav",
+   "seconds": 3.46
+  },
+  {
+   "id": 259,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastLord",
+   "ea": "sfx18_l.wav",
+   "seconds": 6.18
+  },
+  {
+   "id": 262,
+   "round": "E",
+   "uses": 5,
+   "what": "GreenThorns",
+   "ea": "sfx22_l.wav",
+   "seconds": 10.2
+  },
+  {
+   "id": 263,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: CrystalVortex, PoisonElemental, SandVortex",
+   "ea": "airelem1.wav",
+   "seconds": 4.86
+  },
+  {
+   "id": 264,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: CrystalVortex, PoisonElemental, SandVortex",
+   "ea": "airelem2.wav",
+   "seconds": 4.21
+  },
+  {
+   "id": 265,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: CrystalVortex, PoisonElemental, SandVortex",
+   "ea": "airelem3.wav",
+   "seconds": 4.23
+  },
+  {
+   "id": 266,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: CrystalVortex, PoisonElemental, SandVortex",
+   "ea": "airelem4.wav",
+   "seconds": 1.15
+  },
+  {
+   "id": 267,
+   "round": "B",
+   "uses": 2,
+   "what": "Revenant, Wither",
+   "ea": "airelem5.wav",
+   "seconds": 2.74
+  },
+  {
+   "id": 268,
+   "round": "C",
+   "uses": 13,
+   "what": "idle: AgapiteElemental, BronzeElemental, CopperElemental",
+   "ea": "erthel1.wav",
+   "seconds": 1.5
+  },
+  {
+   "id": 269,
+   "round": "C",
+   "uses": 13,
+   "what": "notice: AgapiteElemental, BronzeElemental, CopperElemental",
+   "ea": "erthel2.wav",
+   "seconds": 2.87
+  },
+  {
+   "id": 270,
+   "round": "C",
+   "uses": 13,
+   "what": "attack: AgapiteElemental, BronzeElemental, CopperElemental",
+   "ea": "erthel3.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 271,
+   "round": "C",
+   "uses": 13,
+   "what": "hurt: AgapiteElemental, BronzeElemental, CopperElemental",
+   "ea": "erthel4.wav",
+   "seconds": 0.54
+  },
+  {
+   "id": 272,
+   "round": "C",
+   "uses": 13,
+   "what": "death: AgapiteElemental, BronzeElemental, CopperElemental",
+   "ea": "erthel5.wav",
+   "seconds": 1.38
+  },
+  {
+   "id": 278,
+   "round": "C",
+   "uses": 5,
+   "what": "idle: AcidElemental, BloodElemental, CrystalElemental",
+   "ea": "watrel1.wav",
+   "seconds": 2.28
+  },
+  {
+   "id": 279,
+   "round": "C",
+   "uses": 5,
+   "what": "notice: AcidElemental, BloodElemental, CrystalElemental",
+   "ea": "watrel2.wav",
+   "seconds": 2.33
+  },
+  {
+   "id": 280,
+   "round": "C",
+   "uses": 5,
+   "what": "attack: AcidElemental, BloodElemental, CrystalElemental",
+   "ea": "watrel3.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 281,
+   "round": "C",
+   "uses": 5,
+   "what": "hurt: AcidElemental, BloodElemental, CrystalElemental",
+   "ea": "watrel4.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 282,
+   "round": "C",
+   "uses": 5,
+   "what": "death: AcidElemental, BloodElemental, CrystalElemental",
+   "ea": "watrel5.wav",
+   "seconds": 2.34
+  },
+  {
+   "id": 284,
+   "round": "A",
+   "uses": 3,
+   "what": "BaseBashing, BasePoleArm, BaseSpear",
+   "ea": "exp04.wav",
+   "seconds": 1.53
+  },
+  {
+   "id": 285,
+   "round": "E",
+   "uses": 3,
+   "what": "Cannon, OrcBomber",
+   "ea": "exp05.wav",
+   "seconds": 2.3
+  },
+  {
+   "id": 287,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastHeart",
+   "ea": "bigfoot1.wav",
+   "seconds": 1.21
+  },
+  {
+   "id": 288,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastHeart",
+   "ea": "bigfoot2.wav",
+   "seconds": 1.31
+  },
+  {
+   "id": 297,
+   "round": "A",
+   "uses": 100,
+   "what": "hoofstep (riding)",
+   "ea": "feet10a.wav",
+   "seconds": 0.46
+  },
+  {
+   "id": 298,
+   "round": "A",
+   "uses": 100,
+   "what": "hoofstep (riding, other foot)",
+   "ea": "feet10b.wav",
+   "seconds": 0.52
+  },
+  {
+   "id": 299,
+   "round": "A",
+   "uses": 100,
+   "what": "footstep (walking)",
+   "ea": "feet12a.wav",
+   "seconds": 0.41
+  },
+  {
+   "id": 300,
+   "round": "A",
+   "uses": 100,
+   "what": "footstep (walking, other foot)",
+   "ea": "feet12b.wav",
+   "seconds": 0.34
+  },
+  {
+   "id": 301,
+   "round": "E",
+   "uses": 4,
+   "what": "GreenThorns",
+   "ea": "feet13a.wav",
+   "seconds": 0.59
+  },
+  {
+   "id": 307,
+   "round": "A",
+   "uses": 3,
+   "what": "BleedAttack, TalismanSystem",
+   "ea": "feet15c.wav",
+   "seconds": 0.45
+  },
+  {
+   "id": 318,
+   "round": "B",
+   "uses": 1,
+   "what": "HarvestTarget",
+   "ea": "hit10.wav",
+   "seconds": 0.53
+  },
+  {
+   "id": 320,
+   "round": "A",
+   "uses": 2,
+   "what": "Dismount, InfusedThrow",
+   "ea": "hit12.wav",
+   "seconds": 0.34
+  },
+  {
+   "id": 325,
+   "round": "E",
+   "uses": 1,
+   "what": "SnowTarget",
+   "ea": "hit17.wav",
+   "seconds": 0.34
+  },
+  {
+   "id": 350,
+   "round": "A",
+   "uses": 1,
+   "what": "BaseWeapon",
+   "ea": "fyrbal01.wav",
+   "seconds": 1.69
+  },
+  {
+   "id": 351,
+   "round": "A",
+   "uses": 1,
+   "what": "FireHorn",
+   "ea": "fyrbal02.wav",
+   "seconds": 3.18
+  },
+  {
+   "id": 352,
+   "round": "B",
+   "uses": 1,
+   "what": "MeteorSwarm",
+   "ea": "fyrbal03.wav",
+   "seconds": 2.46
+  },
+  {
+   "id": 353,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: Quagmire, SwampTentacle, WhippingVine",
+   "ea": "corpsr1.wav",
+   "seconds": 2.1
+  },
+  {
+   "id": 354,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: Quagmire, SwampTentacle, WhippingVine",
+   "ea": "corpsr3.wav",
+   "seconds": 1.21
+  },
+  {
+   "id": 355,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: Quagmire, SwampTentacle, WhippingVine",
+   "ea": "corpsr4.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 356,
+   "round": "C",
+   "uses": 3,
+   "what": "death: Quagmire, SwampTentacle, WhippingVine",
+   "ea": "corpsr5.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 357,
+   "round": "B",
+   "uses": 1,
+   "what": "HorrificBeast",
+   "ea": "daemon1.wav",
+   "seconds": 2.08
+  },
+  {
+   "id": 358,
+   "round": "C",
+   "uses": 8,
+   "what": "notice: Balron, Daemon, DemonKnight",
+   "ea": "daemon2.wav",
+   "seconds": 3.86
+  },
+  {
+   "id": 359,
+   "round": "C",
+   "uses": 8,
+   "what": "attack: Balron, Daemon, DemonKnight",
+   "ea": "daemon3.wav",
+   "seconds": 0.74
+  },
+  {
+   "id": 360,
+   "round": "C",
+   "uses": 8,
+   "what": "hurt: Balron, Daemon, DemonKnight",
+   "ea": "daemon4.wav",
+   "seconds": 0.69
+  },
+  {
+   "id": 361,
+   "round": "C",
+   "uses": 8,
+   "what": "death: Balron, Daemon, DemonKnight",
+   "ea": "daemon5.wav",
+   "seconds": 2.8
+  },
+  {
+   "id": 362,
+   "round": "B",
+   "uses": 1,
+   "what": "AnimalForm",
+   "ea": "dragon1.wav",
+   "seconds": 2.9
+  },
+  {
+   "id": 363,
+   "round": "C",
+   "uses": 12,
+   "what": "notice: AncientWyrm, Dragon, Drake",
+   "ea": "dragon2.wav",
+   "seconds": 3.83
+  },
+  {
+   "id": 364,
+   "round": "C",
+   "uses": 12,
+   "what": "attack: AncientWyrm, Dragon, Drake",
+   "ea": "dragon3.wav",
+   "seconds": 1.14
+  },
+  {
+   "id": 365,
+   "round": "C",
+   "uses": 12,
+   "what": "hurt: AncientWyrm, Dragon, Drake",
+   "ea": "dragon4.wav",
+   "seconds": 1.28
+  },
+  {
+   "id": 366,
+   "round": "C",
+   "uses": 12,
+   "what": "death: AncientWyrm, Dragon, Drake",
+   "ea": "dragon5.wav",
+   "seconds": 3.32
+  },
+  {
+   "id": 367,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Ettin",
+   "ea": "ettin1.wav",
+   "seconds": 1.02
+  },
+  {
+   "id": 368,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Ettin",
+   "ea": "ettin2.wav",
+   "seconds": 2.04
+  },
+  {
+   "id": 369,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Ettin",
+   "ea": "ettin3.wav",
+   "seconds": 0.67
+  },
+  {
+   "id": 370,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Ettin",
+   "ea": "ettin4.wav",
+   "seconds": 0.53
+  },
+  {
+   "id": 371,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Ettin",
+   "ea": "ettin5.wav",
+   "seconds": 1.36
+  },
+  {
+   "id": 372,
+   "round": "C",
+   "uses": 6,
+   "what": "idle: EnslavedGargoyle, FireGargoyle, Gargoyle",
+   "ea": "gargyl1.wav",
+   "seconds": 3.48
+  },
+  {
+   "id": 373,
+   "round": "B",
+   "uses": 1,
+   "what": "BloodOathSpell",
+   "ea": "gargyl2.wav",
+   "seconds": 2.72
+  },
+  {
+   "id": 374,
+   "round": "C",
+   "uses": 6,
+   "what": "attack: EnslavedGargoyle, FireGargoyle, Gargoyle",
+   "ea": "gargyl3.wav",
+   "seconds": 0.69
+  },
+  {
+   "id": 375,
+   "round": "C",
+   "uses": 6,
+   "what": "hurt: EnslavedGargoyle, FireGargoyle, Gargoyle",
+   "ea": "gargyl4.wav",
+   "seconds": 0.84
+  },
+  {
+   "id": 376,
+   "round": "C",
+   "uses": 6,
+   "what": "death: EnslavedGargoyle, FireGargoyle, Gargoyle",
+   "ea": "gargyl5.wav",
+   "seconds": 2.04
+  },
+  {
+   "id": 377,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: ElderGazer, Gazer, GazerLarva",
+   "ea": "gazer1.wav",
+   "seconds": 1.61
+  },
+  {
+   "id": 378,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: ElderGazer, Gazer, GazerLarva",
+   "ea": "gazer2.wav",
+   "seconds": 2.67
+  },
+  {
+   "id": 379,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: ElderGazer, Gazer, GazerLarva",
+   "ea": "gazer3.wav",
+   "seconds": 0.97
+  },
+  {
+   "id": 380,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: ElderGazer, Gazer, GazerLarva",
+   "ea": "gazer4.wav",
+   "seconds": 0.87
+  },
+  {
+   "id": 381,
+   "round": "C",
+   "uses": 4,
+   "what": "death: ElderGazer, Gazer, GazerLarva",
+   "ea": "gazer5.wav",
+   "seconds": 1.94
+  },
+  {
+   "id": 383,
+   "round": "B",
+   "uses": 1,
+   "what": "WraithForm",
+   "ea": "ghost2.wav",
+   "seconds": 4.07
+  },
+  {
+   "id": 387,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Mephitis",
+   "ea": "gispidr1.wav",
+   "seconds": 4.27
+  },
+  {
+   "id": 388,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Mephitis",
+   "ea": "gispidr2.wav",
+   "seconds": 2.2
+  },
+  {
+   "id": 389,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Mephitis",
+   "ea": "gispidr3.wav",
+   "seconds": 0.96
+  },
+  {
+   "id": 390,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Mephitis",
+   "ea": "gispidr4.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 391,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Mephitis",
+   "ea": "gispidr5.wav",
+   "seconds": 2.99
+  },
+  {
+   "id": 392,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: GiantRat",
+   "ea": "grat1.wav",
+   "seconds": 1.35
+  },
+  {
+   "id": 393,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: GiantRat",
+   "ea": "grat2.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 394,
+   "round": "A",
+   "uses": 1,
+   "what": "FireHorn",
+   "ea": "grat3.wav",
+   "seconds": 0.8
+  },
+  {
+   "id": 395,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: GiantRat",
+   "ea": "grat4.wav",
+   "seconds": 0.67
+  },
+  {
+   "id": 396,
+   "round": "C",
+   "uses": 1,
+   "what": "death: GiantRat",
+   "ea": "grat5.wav",
+   "seconds": 0.95
+  },
+  {
+   "id": 397,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Scorpion",
+   "ea": "gscorp1.wav",
+   "seconds": 1.96
+  },
+  {
+   "id": 398,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Scorpion",
+   "ea": "gscorp2.wav",
+   "seconds": 1.55
+  },
+  {
+   "id": 399,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Scorpion",
+   "ea": "gscorp3.wav",
+   "seconds": 0.93
+  },
+  {
+   "id": 400,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Scorpion",
+   "ea": "gscorp4.wav",
+   "seconds": 0.71
+  },
+  {
+   "id": 401,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Scorpion",
+   "ea": "gscorp5.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 402,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Harpy, StoneHarpy",
+   "ea": "harpy1.wav",
+   "seconds": 1.85
+  },
+  {
+   "id": 403,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Harpy, StoneHarpy",
+   "ea": "harpy2.wav",
+   "seconds": 1.67
+  },
+  {
+   "id": 404,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Harpy, StoneHarpy",
+   "ea": "harpy3.wav",
+   "seconds": 1.28
+  },
+  {
+   "id": 405,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Harpy, StoneHarpy",
+   "ea": "harpy4.wav",
+   "seconds": 1.15
+  },
+  {
+   "id": 406,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Harpy, StoneHarpy",
+   "ea": "harpy5.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 409,
+   "round": "E",
+   "uses": 1,
+   "what": "PlagueBeastVein",
+   "ea": "headls3.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 412,
+   "round": "B",
+   "uses": 1,
+   "what": "LichForm",
+   "ea": "liche1.wav",
+   "seconds": 2.76
+  },
+  {
+   "id": 413,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: AncientLich, LichLord",
+   "ea": "liche2.wav",
+   "seconds": 3.83
+  },
+  {
+   "id": 414,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: AncientLich, LichLord",
+   "ea": "liche3.wav",
+   "seconds": 0.78
+  },
+  {
+   "id": 415,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: AncientLich, LichLord",
+   "ea": "liche4.wav",
+   "seconds": 0.71
+  },
+  {
+   "id": 416,
+   "round": "C",
+   "uses": 2,
+   "what": "death: AncientLich, LichLord",
+   "ea": "liche5.wav",
+   "seconds": 2.43
+  },
+  {
+   "id": 417,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Lizardman, mentor",
+   "ea": "lzrdmn1.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 418,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Lizardman, mentor",
+   "ea": "lzrdmn2.wav",
+   "seconds": 2.08
+  },
+  {
+   "id": 419,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Lizardman, mentor",
+   "ea": "lzrdmn3.wav",
+   "seconds": 0.64
+  },
+  {
+   "id": 420,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Lizardman, mentor",
+   "ea": "lzrdmn4.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 421,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Lizardman, mentor",
+   "ea": "lzrdmn5.wav",
+   "seconds": 1.81
+  },
+  {
+   "id": 422,
+   "round": "C",
+   "uses": 9,
+   "what": "idle: ArcaneFiend, BaseTalismanSummon, Bogling",
+   "ea": "mngbat1.wav",
+   "seconds": 1.41
+  },
+  {
+   "id": 423,
+   "round": "C",
+   "uses": 9,
+   "what": "notice: ArcaneFiend, BaseTalismanSummon, Bogling",
+   "ea": "mngbat2.wav",
+   "seconds": 1.58
+  },
+  {
+   "id": 424,
+   "round": "C",
+   "uses": 9,
+   "what": "attack: ArcaneFiend, BaseTalismanSummon, Bogling",
+   "ea": "mngbat3.wav",
+   "seconds": 0.62
+  },
+  {
+   "id": 425,
+   "round": "C",
+   "uses": 9,
+   "what": "hurt: ArcaneFiend, BaseTalismanSummon, Bogling",
+   "ea": "mngbat4.wav",
+   "seconds": 0.58
+  },
+  {
+   "id": 426,
+   "round": "C",
+   "uses": 9,
+   "what": "death: ArcaneFiend, BaseTalismanSummon, Bogling",
+   "ea": "mngbat5.wav",
+   "seconds": 1.31
+  },
+  {
+   "id": 427,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: ArcticOgreLord, BaseTalismanSummon, Ogre",
+   "ea": "ogre1.wav",
+   "seconds": 1.5
+  },
+  {
+   "id": 428,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: ArcticOgreLord, BaseTalismanSummon, Ogre",
+   "ea": "ogre2.wav",
+   "seconds": 3.38
+  },
+  {
+   "id": 429,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: ArcticOgreLord, BaseTalismanSummon, Ogre",
+   "ea": "ogre3.wav",
+   "seconds": 0.57
+  },
+  {
+   "id": 430,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: ArcticOgreLord, BaseTalismanSummon, Ogre",
+   "ea": "ogre4.wav",
+   "seconds": 0.52
+  },
+  {
+   "id": 431,
+   "round": "C",
+   "uses": 4,
+   "what": "death: ArcticOgreLord, BaseTalismanSummon, Ogre",
+   "ea": "ogre5.wav",
+   "seconds": 1.34
+  },
+  {
+   "id": 432,
+   "round": "E",
+   "uses": 1,
+   "what": "InhumanSpeech",
+   "ea": "orc1.wav",
+   "seconds": 0.99
+  },
+  {
+   "id": 437,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: Ratman, RatmanArcher, RatmanMage",
+   "ea": "ratman1.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 438,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: Ratman, RatmanArcher, RatmanMage",
+   "ea": "ratman2.wav",
+   "seconds": 1.86
+  },
+  {
+   "id": 439,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: Ratman, RatmanArcher, RatmanMage",
+   "ea": "ratman3.wav",
+   "seconds": 0.77
+  },
+  {
+   "id": 440,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: Ratman, RatmanArcher, RatmanMage",
+   "ea": "ratman4.wav",
+   "seconds": 0.68
+  },
+  {
+   "id": 441,
+   "round": "C",
+   "uses": 3,
+   "what": "death: Ratman, RatmanArcher, RatmanMage",
+   "ea": "ratman5.wav",
+   "seconds": 1.67
+  },
+  {
+   "id": 442,
+   "round": "B",
+   "uses": 2,
+   "what": "PlagueBeastOrgans, ReaperForm",
+   "ea": "reaper1.wav",
+   "seconds": 2.03
+  },
+  {
+   "id": 443,
+   "round": "A",
+   "uses": 1,
+   "what": "CorpseSkin",
+   "ea": "reaper2.wav",
+   "seconds": 2.04
+  },
+  {
+   "id": 444,
+   "round": "B",
+   "uses": 2,
+   "what": "MeerMage, NatureFury",
+   "ea": "reaper3.wav",
+   "seconds": 0.93
+  },
+  {
+   "id": 445,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Reaper",
+   "ea": "reaper4.wav",
+   "seconds": 0.84
+  },
+  {
+   "id": 446,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Reaper",
+   "ea": "reaper5.wav",
+   "seconds": 1.86
+  },
+  {
+   "id": 447,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: DeepSeaSerpent, SeaSerpent",
+   "ea": "seaserp1.wav",
+   "seconds": 3.94
+  },
+  {
+   "id": 448,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: DeepSeaSerpent, SeaSerpent",
+   "ea": "seaserp3.wav",
+   "seconds": 1.48
+  },
+  {
+   "id": 449,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: DeepSeaSerpent, SeaSerpent",
+   "ea": "seaserp4.wav",
+   "seconds": 1.37
+  },
+  {
+   "id": 450,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: DeepSeaSerpent, SeaSerpent",
+   "ea": "seaserp5.wav",
+   "seconds": 4.62
+  },
+  {
+   "id": 451,
+   "round": "C",
+   "uses": 7,
+   "what": "idle: BaseTalismanSummon, BoneKnight, BoneMagi",
+   "ea": "skletn1.wav",
+   "seconds": 2.05
+  },
+  {
+   "id": 452,
+   "round": "C",
+   "uses": 7,
+   "what": "notice: BaseTalismanSummon, BoneKnight, BoneMagi",
+   "ea": "skletn2.wav",
+   "seconds": 1.75
+  },
+  {
+   "id": 453,
+   "round": "C",
+   "uses": 7,
+   "what": "attack: BaseTalismanSummon, BoneKnight, BoneMagi",
+   "ea": "skletn3.wav",
+   "seconds": 1.16
+  },
+  {
+   "id": 454,
+   "round": "C",
+   "uses": 7,
+   "what": "hurt: BaseTalismanSummon, BoneKnight, BoneMagi",
+   "ea": "skletn4.wav",
+   "seconds": 0.72
+  },
+  {
+   "id": 455,
+   "round": "C",
+   "uses": 7,
+   "what": "death: BaseTalismanSummon, BoneKnight, BoneMagi",
+   "ea": "skletn5.wav",
+   "seconds": 1.74
+  },
+  {
+   "id": 456,
+   "round": "C",
+   "uses": 5,
+   "what": "idle: CorrosiveSlime, FrostOoze, GloomWisp",
+   "ea": "slime1.wav",
+   "seconds": 1.98
+  },
+  {
+   "id": 457,
+   "round": "C",
+   "uses": 5,
+   "what": "notice: CorrosiveSlime, FrostOoze, GloomWisp",
+   "ea": "slime2.wav",
+   "seconds": 1.87
+  },
+  {
+   "id": 458,
+   "round": "C",
+   "uses": 5,
+   "what": "attack: CorrosiveSlime, FrostOoze, GloomWisp",
+   "ea": "slime3.wav",
+   "seconds": 0.65
+  },
+  {
+   "id": 459,
+   "round": "C",
+   "uses": 5,
+   "what": "hurt: CorrosiveSlime, FrostOoze, GloomWisp",
+   "ea": "slime4.wav",
+   "seconds": 1.2
+  },
+  {
+   "id": 460,
+   "round": "C",
+   "uses": 5,
+   "what": "death: CorrosiveSlime, FrostOoze, GloomWisp",
+   "ea": "slime5.wav",
+   "seconds": 1.34
+  },
+  {
+   "id": 461,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: FrostTroll, Troll",
+   "ea": "troll1.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 462,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: FrostTroll, Troll",
+   "ea": "troll2.wav",
+   "seconds": 2.39
+  },
+  {
+   "id": 463,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: FrostTroll, Troll",
+   "ea": "troll3.wav",
+   "seconds": 0.87
+  },
+  {
+   "id": 464,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: FrostTroll, Troll",
+   "ea": "troll4.wav",
+   "seconds": 0.5
+  },
+  {
+   "id": 465,
+   "round": "C",
+   "uses": 2,
+   "what": "death: FrostTroll, Troll",
+   "ea": "troll5.wav",
+   "seconds": 1.5
+  },
+  {
+   "id": 466,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: DarkWisp, ShadowWisp, ShadowWispFamiliar",
+   "ea": "wisp1.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 467,
+   "round": "B",
+   "uses": 2,
+   "what": "MLDryad, ShadowWisp",
+   "ea": "wisp2.wav",
+   "seconds": 1.73
+  },
+  {
+   "id": 468,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: DarkWisp, ShadowWisp, ShadowWispFamiliar",
+   "ea": "wisp3.wav",
+   "seconds": 1.01
+  },
+  {
+   "id": 469,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: DarkWisp, ShadowWisp, ShadowWispFamiliar",
+   "ea": "wisp4.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 470,
+   "round": "B",
+   "uses": 6,
+   "what": "ArcanistSpell, PaladinSpell",
+   "ea": "wisp5.wav",
+   "seconds": 1.3
+  },
+  {
+   "id": 471,
+   "round": "C",
+   "uses": 7,
+   "what": "idle: Cursed, CursedSoul, Mummy",
+   "ea": "zombie1.wav",
+   "seconds": 1.62
+  },
+  {
+   "id": 472,
+   "round": "C",
+   "uses": 7,
+   "what": "notice: Cursed, CursedSoul, Mummy",
+   "ea": "zombie2.wav",
+   "seconds": 3.02
+  },
+  {
+   "id": 473,
+   "round": "C",
+   "uses": 7,
+   "what": "attack: Cursed, CursedSoul, Mummy",
+   "ea": "zombie3.wav",
+   "seconds": 0.79
+  },
+  {
+   "id": 474,
+   "round": "C",
+   "uses": 7,
+   "what": "hurt: Cursed, CursedSoul, Mummy",
+   "ea": "zombie4.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 475,
+   "round": "C",
+   "uses": 7,
+   "what": "death: Cursed, CursedSoul, Mummy",
+   "ea": "zombie5.wav",
+   "seconds": 1.57
+  },
+  {
+   "id": 478,
+   "round": "E",
+   "uses": 1,
+   "what": "PoisonGasAreaAttack",
+   "ea": "hiss_l.wav",
+   "seconds": 3.69
+  },
+  {
+   "id": 479,
+   "round": "B",
+   "uses": 3,
+   "what": "Clumsy, CrystalLatticeSeeker, RemoveCurse",
+   "ea": "clumsy.wav",
+   "seconds": 1.74
+  },
+  {
+   "id": 480,
+   "round": "A",
+   "uses": 8,
+   "what": "ArchCure, BaseCurePotion, CleanseByFire",
+   "ea": "cure.wav",
+   "seconds": 1.26
+  },
+  {
+   "id": 481,
+   "round": "A",
+   "uses": 4,
+   "what": "CrushingBlow, Curse, DeathWatchBeetle",
+   "ea": "curse.wav",
+   "seconds": 2.96
+  },
+  {
+   "id": 482,
+   "round": "B",
+   "uses": 1,
+   "what": "CreateFood",
+   "ea": "c_food.wav",
+   "seconds": 1.88
+  },
+  {
+   "id": 483,
+   "round": "A",
+   "uses": 2,
+   "what": "NightSight",
+   "ea": "c_light.wav",
+   "seconds": 2.05
+  },
+  {
+   "id": 484,
+   "round": "B",
+   "uses": 1,
+   "what": "Feeblemind",
+   "ea": "feblmind.wav",
+   "seconds": 1.57
+  },
+  {
+   "id": 485,
+   "round": "A",
+   "uses": 2,
+   "what": "BaseWeapon, MagicArrow",
+   "ea": "m_arrow.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 486,
+   "round": "B",
+   "uses": 2,
+   "what": "CrystalLatticeSeeker, Weaken",
+   "ea": "weaken.wav",
+   "seconds": 1.89
+  },
+  {
+   "id": 487,
+   "round": "A",
+   "uses": 4,
+   "what": "Agility, BaseAgilityPotion, BaseStrengthPotion",
+   "ea": "agility.wav",
+   "seconds": 2.86
+  },
+  {
+   "id": 489,
+   "round": "A",
+   "uses": 9,
+   "what": "BoostScroll, MagicReflect, MeerCaptain",
+   "ea": "birdseye.wav",
+   "seconds": 2.73
+  },
+  {
+   "id": 490,
+   "round": "B",
+   "uses": 3,
+   "what": "Bless, SirPatrick",
+   "ea": "bless.wav",
+   "seconds": 2.05
+  },
+  {
+   "id": 491,
+   "round": "A",
+   "uses": 2,
+   "what": "ClarityPotion, Cunning",
+   "ea": "cunning.wav",
+   "seconds": 3.76
+  },
+  {
+   "id": 493,
+   "round": "A",
+   "uses": 6,
+   "what": "EnemyOfOne, MagicReflect, Protection",
+   "ea": "protect.wav",
+   "seconds": 2.34
+  },
+  {
+   "id": 494,
+   "round": "A",
+   "uses": 5,
+   "what": "BloodRose, ClarityPotion, JukaMage",
+   "ea": "strength.wav",
+   "seconds": 3.78
+  },
+  {
+   "id": 495,
+   "round": "B",
+   "uses": 1,
+   "what": "MagicTrap",
+   "ea": "trap.wav",
+   "seconds": 1.73
+  },
+  {
+   "id": 496,
+   "round": "B",
+   "uses": 1,
+   "what": "RemoveTrap",
+   "ea": "untrap.wav",
+   "seconds": 1.73
+  },
+  {
+   "id": 497,
+   "round": "A",
+   "uses": 4,
+   "what": "Harm, HarrowerTentacles, ReactiveArmor",
+   "ea": "harm.wav",
+   "seconds": 2.55
+  },
+  {
+   "id": 498,
+   "round": "A",
+   "uses": 12,
+   "what": "BaseHealer, CharacterTravel, Companions",
+   "ea": "heal.wav",
+   "seconds": 3.91
+  },
+  {
+   "id": 499,
+   "round": "A",
+   "uses": 1,
+   "what": "PowerGenerator",
+   "ea": "magic_fyrbal01.wav",
+   "seconds": 6.71
+  },
+  {
+   "id": 500,
+   "round": "A",
+   "uses": 1,
+   "what": "PowerGenerator",
+   "ea": "m_lock.wav",
+   "seconds": 0.97
+  },
+  {
+   "id": 501,
+   "round": "A",
+   "uses": 11,
+   "what": "BaseDoor, CraftingProfession, Dices",
+   "ea": "teleknes.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 502,
+   "round": "B",
+   "uses": 2,
+   "what": "DuelContext, WallOfStone",
+   "ea": "walstone.wav",
+   "seconds": 2.57
+  },
+  {
+   "id": 503,
+   "round": "B",
+   "uses": 14,
+   "what": "ArchProtection, AscendantTalisman, BaseTalisman",
+   "ea": "aprotect.wav",
+   "seconds": 3.07
+  },
+  {
+   "id": 504,
+   "round": "A",
+   "uses": 7,
+   "what": "AttuneWeapon, CrystalLatticeSeeker, EnemyOfOne",
+   "ea": "manadran.wav",
+   "seconds": 2.91
+  },
+  {
+   "id": 505,
+   "round": "B",
+   "uses": 2,
+   "what": "ManaVampire",
+   "ea": "manavamp.wav",
+   "seconds": 2.91
+  },
+  {
+   "id": 506,
+   "round": "B",
+   "uses": 3,
+   "what": "BraceletOfBinding, MagicLock, Mark",
+   "ea": "mark.wav",
+   "seconds": 1.73
+  },
+  {
+   "id": 507,
+   "round": "B",
+   "uses": 7,
+   "what": "AnimateDeadSpell, Blight, MassCurse",
+   "ea": "masscurs.wav",
+   "seconds": 2.74
+  },
+  {
+   "id": 508,
+   "round": "B",
+   "uses": 6,
+   "what": "BraceletOfBinding, Recall, SacredJourney",
+   "ea": "recall.wav",
+   "seconds": 1.9
+  },
+  {
+   "id": 509,
+   "round": "B",
+   "uses": 1,
+   "what": "Reveal",
+   "ea": "reveal.wav",
+   "seconds": 2.23
+  },
+  {
+   "id": 510,
+   "round": "A",
+   "uses": 29,
+   "what": "ArenaGump, BakeKitsune, BaseGuard",
+   "ea": "teleport.wav",
+   "seconds": 1.01
+  },
+  {
+   "id": 511,
+   "round": "B",
+   "uses": 2,
+   "what": "JailSystem, Unlock",
+   "ea": "unlock.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 513,
+   "round": "A",
+   "uses": 10,
+   "what": "BaseCreature, BaseFamiliar, BaseTalisman",
+   "ea": "dispfild.wav",
+   "seconds": 1.49
+  },
+  {
+   "id": 514,
+   "round": "B",
+   "uses": 5,
+   "what": "CloseWounds, GreaterHeal, MeerCaptain",
+   "ea": "gratheal.wav",
+   "seconds": 3.91
+  },
+  {
+   "id": 516,
+   "round": "A",
+   "uses": 9,
+   "what": "ForceOfNature, InfusedThrow, JailSystem",
+   "ea": "paralyze.wav",
+   "seconds": 1.24
+  },
+  {
+   "id": 517,
+   "round": "B",
+   "uses": 1,
+   "what": "Poison",
+   "ea": "poison.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 518,
+   "round": "B",
+   "uses": 6,
+   "what": "Grizelda, HolyLight",
+   "ea": "thundr01.wav",
+   "seconds": 5.67
+  },
+  {
+   "id": 519,
+   "round": "A",
+   "uses": 1,
+   "what": "BaseConfusionBlastPotion",
+   "ea": "explode.wav",
+   "seconds": 3.69
+  },
+  {
+   "id": 520,
+   "round": "A",
+   "uses": 10,
+   "what": "BaseChampion, BaseConflagrationPotion, CleanseByFire",
+   "ea": "flamstrk.wav",
+   "seconds": 0.65
+  },
+  {
+   "id": 521,
+   "round": "E",
+   "uses": 6,
+   "what": "Ethic, Faction, GemOfEmpowerment",
+   "ea": "massdisp.wav",
+   "seconds": 2.94
+  },
+  {
+   "id": 522,
+   "round": "B",
+   "uses": 1,
+   "what": "EnergyBolt",
+   "ea": "nrgybolt.wav",
+   "seconds": 1.59
+  },
+  {
+   "id": 523,
+   "round": "B",
+   "uses": 3,
+   "what": "EnergyField, ParalyzeField, PoisonField",
+   "ea": "parafild.wav",
+   "seconds": 2.09
+  },
+  {
+   "id": 524,
+   "round": "A",
+   "uses": 4,
+   "what": "BaseConflagrationPotion, ConsecrateWeapon, FireField",
+   "ea": "posnfild.wav",
+   "seconds": 2.35
+  },
+  {
+   "id": 526,
+   "round": "A",
+   "uses": 13,
+   "what": "ArenaGump, DuelContext, EventDungeons",
+   "ea": "gatetrvl.wav",
+   "seconds": 2.09
+  },
+  {
+   "id": 527,
+   "round": "B",
+   "uses": 3,
+   "what": "CompanionEvolution, DivineFury",
+   "ea": "morph.wav",
+   "seconds": 4.03
+  },
+  {
+   "id": 528,
+   "round": "B",
+   "uses": 1,
+   "what": "PainSpike",
+   "ea": "nergyfld.wav",
+   "seconds": 1.66
+  },
+  {
+   "id": 529,
+   "round": "A",
+   "uses": 2,
+   "what": "PowerGenerator, WordOfDeath",
+   "ea": "nrgywind.wav",
+   "seconds": 1.92
+  },
+  {
+   "id": 530,
+   "round": "B",
+   "uses": 2,
+   "what": "HolyLight, StormsEye",
+   "ea": "dethvrtx.wav",
+   "seconds": 2.64
+  },
+  {
+   "id": 531,
+   "round": "A",
+   "uses": 4,
+   "what": "ConcussionBlow, CorporealBrume, MindBlast",
+   "ea": "mindblst.wav",
+   "seconds": 2.01
+  },
+  {
+   "id": 532,
+   "round": "A",
+   "uses": 14,
+   "what": "Bandage, ClientGump, Commands",
+   "ea": "resurect.wav",
+   "seconds": 1.97
+  },
+  {
+   "id": 534,
+   "round": "B",
+   "uses": 2,
+   "what": "LanternSummoner, SummonFiend",
+   "ea": "sumndemn.wav",
+   "seconds": 2.76
+  },
+  {
+   "id": 535,
+   "round": "B",
+   "uses": 3,
+   "what": "PrologueContent, StoryQuests, SummonFey",
+   "ea": "sumnelem.wav",
+   "seconds": 2.68
+  },
+  {
+   "id": 540,
+   "round": "E",
+   "uses": 1,
+   "what": "SawTrap",
+   "ea": "blade05.wav",
+   "seconds": 2.41
+  },
+  {
+   "id": 543,
+   "round": "E",
+   "uses": 5,
+   "what": "GreenThorns",
+   "ea": "crumble1.wav",
+   "seconds": 5.38
+  },
+  {
+   "id": 544,
+   "round": "B",
+   "uses": 1,
+   "what": "Earthquake",
+   "ea": "crumble2.wav",
+   "seconds": 4.93
+  },
+  {
+   "id": 546,
+   "round": "E",
+   "uses": 5,
+   "what": "GreenThorns",
+   "ea": "crumble4.wav",
+   "seconds": 6.49
+  },
+  {
+   "id": 547,
+   "round": "A",
+   "uses": 3,
+   "what": "Fukiya, PuzzleChest, TrappableContainer.ExecuteTrap",
+   "ea": "dart01.wav",
+   "seconds": 0.29
+  },
+  {
+   "id": 549,
+   "round": "A",
+   "uses": 3,
+   "what": "DeceitBrazier, FireColumnTrap, T2ACooking",
+   "ea": "flame01.wav",
+   "seconds": 3.95
+  },
+  {
+   "id": 551,
+   "round": "B",
+   "uses": 1,
+   "what": "AnimalForm",
+   "ea": "flame05.wav",
+   "seconds": 1.54
+  },
+  {
+   "id": 552,
+   "round": "E",
+   "uses": 1,
+   "what": "Commands",
+   "ea": "mushrm01.wav",
+   "seconds": 1.64
+  },
+  {
+   "id": 553,
+   "round": "B",
+   "uses": 2,
+   "what": "EnergyBoltCounter, PoisonStrike",
+   "ea": "mushrm02.wav",
+   "seconds": 0.59
+  },
+  {
+   "id": 556,
+   "round": "E",
+   "uses": 1,
+   "what": "SpikeTrap",
+   "ea": "spike02.wav",
+   "seconds": 1.06
+  },
+  {
+   "id": 559,
+   "round": "A",
+   "uses": 6,
+   "what": "EggBomb, ForceOfNature, PlagueBeastOrgans",
+   "ea": "vapor01.wav",
+   "seconds": 3.27
+  },
+  {
+   "id": 561,
+   "round": "A",
+   "uses": 4,
+   "what": "DrainLifeAreaAttack, GasTrap, PuzzleChest",
+   "ea": "vapor03.wav",
+   "seconds": 3.02
+  },
+  {
+   "id": 562,
+   "round": "A",
+   "uses": 6,
+   "what": "BaseAxe, Kama, Lajatang",
+   "ea": "axe01.wav",
+   "seconds": 0.47
+  },
+  {
+   "id": 563,
+   "round": "A",
+   "uses": 4,
+   "what": "BaseBashing, BaseStaff, Tetsubo",
+   "ea": "blunt01.wav",
+   "seconds": 0.37
+  },
+  {
+   "id": 564,
+   "round": "A",
+   "uses": 4,
+   "what": "BaseRanged, HeroCompanion, TalismanSystem",
+   "ea": "crossbow.wav",
+   "seconds": 0.83
+  },
+  {
+   "id": 566,
+   "round": "A",
+   "uses": 1,
+   "what": "WarFork",
+   "ea": "hvyswrd1.wav",
+   "seconds": 0.57
+  },
+  {
+   "id": 567,
+   "round": "A",
+   "uses": 7,
+   "what": "BasePoleArm, Broadsword, DreadSword",
+   "ea": "hvyswrd4.wav",
+   "seconds": 0.69
+  },
+  {
+   "id": 568,
+   "round": "A",
+   "uses": 15,
+   "what": "BaseKnife, BasePoleArm, BaseRanged",
+   "ea": "swish01.wav",
+   "seconds": 0.72
+  },
+  {
+   "id": 569,
+   "round": "A",
+   "uses": 12,
+   "what": "AssassinSpike, BaseBashing, BaseStaff",
+   "ea": "swish02.wav",
+   "seconds": 0.31
+  },
+  {
+   "id": 570,
+   "round": "A",
+   "uses": 17,
+   "what": "BaseAxe, Bokuto, BoneHarvester",
+   "ea": "swish03.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 571,
+   "round": "A",
+   "uses": 15,
+   "what": "BaseKnife, BoneHarvester, CrescentBlade",
+   "ea": "sword1.wav",
+   "seconds": 0.65
+  },
+  {
+   "id": 572,
+   "round": "A",
+   "uses": 5,
+   "what": "BaseSpear, BloodBlade, Kryss",
+   "ea": "sword7.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 573,
+   "round": "B",
+   "uses": 1,
+   "what": "DefCarpentry",
+   "ea": "carpntry.wav",
+   "seconds": 2.47
+  },
+  {
+   "id": 574,
+   "round": "A",
+   "uses": 6,
+   "what": "BasePigmentsOfTokuno, DyeTub",
+   "ea": "dye.wav",
+   "seconds": 2.86
+  },
+  {
+   "id": 576,
+   "round": "A",
+   "uses": 9,
+   "what": "DefAlchemy, MelisandesHairDye, PlantItem",
+   "ea": "liquid.wav",
+   "seconds": 1.4
+  },
+  {
+   "id": 577,
+   "round": "A",
+   "uses": 5,
+   "what": "ClockworkAssembly, DefTinkering, LockPick",
+   "ea": "lockpick.wav",
+   "seconds": 2.66
+  },
+  {
+   "id": 578,
+   "round": "B",
+   "uses": 1,
+   "what": "DefAlchemy",
+   "ea": "mortar.wav",
+   "seconds": 2.45
+  },
+  {
+   "id": 579,
+   "round": "E",
+   "uses": 7,
+   "what": "KronusScroll, PowerScroll, SoulStone",
+   "ea": "mystery1.wav",
+   "seconds": 6.48
+  },
+  {
+   "id": 580,
+   "round": "B",
+   "uses": 2,
+   "what": "GiftOfLife, NobleSacrifice",
+   "ea": "mystery2.wav",
+   "seconds": 4.82
+  },
+  {
+   "id": 583,
+   "round": "B",
+   "uses": 3,
+   "what": "PowderOfTemperament, TalismanSummons, VorpalBunny",
+   "ea": "powder.wav",
+   "seconds": 1.46
+  },
+  {
+   "id": 584,
+   "round": "A",
+   "uses": 3,
+   "what": "DefTailoring, Scissors",
+   "ea": "scissors.wav",
+   "seconds": 3.92
+  },
+  {
+   "id": 585,
+   "round": "B",
+   "uses": 4,
+   "what": "DefCartography, DefInscription, Inscribe",
+   "ea": "scribe.wav",
+   "seconds": 6.71
+  },
+  {
+   "id": 586,
+   "round": "B",
+   "uses": 2,
+   "what": "SpiritSpeak",
+   "ea": "spirtspk.wav",
+   "seconds": 2.6
+  },
+  {
+   "id": 589,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: Ilhenir, TerathanAvenger, TerathanWarrior",
+   "ea": "spider_warrior_1.wav",
+   "seconds": 3.69
+  },
+  {
+   "id": 590,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: Ilhenir, TerathanAvenger, TerathanWarrior",
+   "ea": "spider_warrior_2.wav",
+   "seconds": 4.67
+  },
+  {
+   "id": 591,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: Ilhenir, TerathanAvenger, TerathanWarrior",
+   "ea": "spider_warrior_3.wav",
+   "seconds": 1.38
+  },
+  {
+   "id": 592,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: Ilhenir, TerathanAvenger, TerathanWarrior",
+   "ea": "spider_warrior_4.wav",
+   "seconds": 1.63
+  },
+  {
+   "id": 593,
+   "round": "C",
+   "uses": 3,
+   "what": "death: Ilhenir, TerathanAvenger, TerathanWarrior",
+   "ea": "spider_warrior_5.wav",
+   "seconds": 3.56
+  },
+  {
+   "id": 594,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: TerathanDrone",
+   "ea": "spider_drone_1.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 595,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: TerathanDrone",
+   "ea": "spider_drone_2.wav",
+   "seconds": 3.78
+  },
+  {
+   "id": 596,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: TerathanDrone",
+   "ea": "spider_drone_3.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 597,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: TerathanDrone",
+   "ea": "spider_drone_4.wav",
+   "seconds": 1.41
+  },
+  {
+   "id": 598,
+   "round": "C",
+   "uses": 1,
+   "what": "death: TerathanDrone",
+   "ea": "spider_drone_5.wav",
+   "seconds": 4.46
+  },
+  {
+   "id": 599,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: TerathanMatriarch",
+   "ea": "spider_queen_1.wav",
+   "seconds": 1.01
+  },
+  {
+   "id": 600,
+   "round": "B",
+   "uses": 2,
+   "what": "Grizelda, MindRot",
+   "ea": "spider_queen_2.wav",
+   "seconds": 3.02
+  },
+  {
+   "id": 601,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: TerathanMatriarch",
+   "ea": "spider_queen_3.wav",
+   "seconds": 1.47
+  },
+  {
+   "id": 602,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: TerathanMatriarch",
+   "ea": "spider_queen_4.wav",
+   "seconds": 1.07
+  },
+  {
+   "id": 603,
+   "round": "C",
+   "uses": 1,
+   "what": "death: TerathanMatriarch",
+   "ea": "spider_queen_5.wav",
+   "seconds": 4.32
+  },
+  {
+   "id": 604,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Cyclops",
+   "ea": "cyclops_1.wav",
+   "seconds": 1.7
+  },
+  {
+   "id": 605,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Cyclops",
+   "ea": "cyclops_2.wav",
+   "seconds": 2.36
+  },
+  {
+   "id": 606,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Cyclops",
+   "ea": "cyclops_3.wav",
+   "seconds": 0.96
+  },
+  {
+   "id": 607,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Cyclops",
+   "ea": "cyclops_4.wav",
+   "seconds": 1.72
+  },
+  {
+   "id": 608,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Cyclops",
+   "ea": "cyclops_5.wav",
+   "seconds": 3.16
+  },
+  {
+   "id": 609,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Titan",
+   "ea": "cyclops_boss_1.wav",
+   "seconds": 1.72
+  },
+  {
+   "id": 610,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Titan",
+   "ea": "cyclops_boss_2.wav",
+   "seconds": 2.35
+  },
+  {
+   "id": 611,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Titan",
+   "ea": "cyclops_boss_3.wav",
+   "seconds": 3.19
+  },
+  {
+   "id": 612,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Titan",
+   "ea": "cyclops_boss_4.wav",
+   "seconds": 2.53
+  },
+  {
+   "id": 613,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Titan",
+   "ea": "cyclops_boss_5.wav",
+   "seconds": 3.77
+  },
+  {
+   "id": 614,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: BaseTalismanSummon, BullFrog",
+   "ea": "frog_big_1.wav",
+   "seconds": 0.78
+  },
+  {
+   "id": 615,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: BaseTalismanSummon, BullFrog",
+   "ea": "frog_big_2.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 616,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: BaseTalismanSummon, BullFrog",
+   "ea": "frog_big_3.wav",
+   "seconds": 1.32
+  },
+  {
+   "id": 617,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: BaseTalismanSummon, BullFrog",
+   "ea": "frog_big_4.wav",
+   "seconds": 1.42
+  },
+  {
+   "id": 618,
+   "round": "C",
+   "uses": 2,
+   "what": "death: BaseTalismanSummon, BullFrog",
+   "ea": "frog_big_5.wav",
+   "seconds": 1.3
+  },
+  {
+   "id": 619,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: GiantToad",
+   "ea": "frog_small_1.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 620,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: GiantToad",
+   "ea": "frog_small_2.wav",
+   "seconds": 1.34
+  },
+  {
+   "id": 621,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: GiantToad",
+   "ea": "frog_small_3.wav",
+   "seconds": 1.02
+  },
+  {
+   "id": 622,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: GiantToad",
+   "ea": "frog_small_4.wav",
+   "seconds": 1.45
+  },
+  {
+   "id": 623,
+   "round": "C",
+   "uses": 1,
+   "what": "death: GiantToad",
+   "ea": "frog_small_5.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 624,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: DesertOstard, ForestOstard, VampireBat",
+   "ea": "desertbird1_1.wav",
+   "seconds": 0.75
+  },
+  {
+   "id": 625,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: DesertOstard, ForestOstard, VampireBat",
+   "ea": "desertbird1_2.wav",
+   "seconds": 0.93
+  },
+  {
+   "id": 626,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: DesertOstard, ForestOstard, VampireBat",
+   "ea": "desertbird1_3.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 627,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: DesertOstard, ForestOstard, VampireBat",
+   "ea": "desertbird1_4.wav",
+   "seconds": 1.32
+  },
+  {
+   "id": 628,
+   "round": "C",
+   "uses": 4,
+   "what": "death: DesertOstard, ForestOstard, VampireBat",
+   "ea": "desertbird1_5.wav",
+   "seconds": 1.4
+  },
+  {
+   "id": 629,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: FrenziedOstard",
+   "ea": "desertbird2_1.wav",
+   "seconds": 1.84
+  },
+  {
+   "id": 630,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: FrenziedOstard",
+   "ea": "desertbird2_2.wav",
+   "seconds": 1.83
+  },
+  {
+   "id": 631,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: FrenziedOstard",
+   "ea": "desertbird2_3.wav",
+   "seconds": 1.31
+  },
+  {
+   "id": 632,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: FrenziedOstard",
+   "ea": "desertbird2_4.wav",
+   "seconds": 1.23
+  },
+  {
+   "id": 633,
+   "round": "C",
+   "uses": 1,
+   "what": "death: FrenziedOstard",
+   "ea": "desertbird2_5.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 634,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: OphidianKnight, OphidianWarrior",
+   "ea": "snake_warrior_1.wav",
+   "seconds": 1.97
+  },
+  {
+   "id": 635,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: OphidianKnight, OphidianWarrior",
+   "ea": "snake_warrior_2.wav",
+   "seconds": 3.42
+  },
+  {
+   "id": 636,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: OphidianKnight, OphidianWarrior",
+   "ea": "snake_warrior_3.wav",
+   "seconds": 2.25
+  },
+  {
+   "id": 637,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: OphidianKnight, OphidianWarrior",
+   "ea": "snake_warrior_4.wav",
+   "seconds": 2.32
+  },
+  {
+   "id": 638,
+   "round": "C",
+   "uses": 2,
+   "what": "death: OphidianKnight, OphidianWarrior",
+   "ea": "snake_warrior_5.wav",
+   "seconds": 3.95
+  },
+  {
+   "id": 639,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: OphidianArchmage, OphidianMage",
+   "ea": "snake_mage_1.wav",
+   "seconds": 2.88
+  },
+  {
+   "id": 640,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: OphidianArchmage, OphidianMage",
+   "ea": "snake_mage_2.wav",
+   "seconds": 5.22
+  },
+  {
+   "id": 641,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: OphidianArchmage, OphidianMage",
+   "ea": "snake_mage_3.wav",
+   "seconds": 1.35
+  },
+  {
+   "id": 642,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: OphidianArchmage, OphidianMage",
+   "ea": "snake_mage_4.wav",
+   "seconds": 2.26
+  },
+  {
+   "id": 643,
+   "round": "C",
+   "uses": 2,
+   "what": "death: OphidianArchmage, OphidianMage",
+   "ea": "snake_mage_5.wav",
+   "seconds": 3.62
+  },
+  {
+   "id": 644,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: OphidianMatriarch",
+   "ea": "snake_queen_1.wav",
+   "seconds": 3.16
+  },
+  {
+   "id": 645,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: OphidianMatriarch",
+   "ea": "snake_queen_2.wav",
+   "seconds": 3.25
+  },
+  {
+   "id": 646,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: OphidianMatriarch",
+   "ea": "snake_queen_3.wav",
+   "seconds": 1.94
+  },
+  {
+   "id": 647,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: OphidianMatriarch",
+   "ea": "snake_queen_4.wav",
+   "seconds": 2.69
+  },
+  {
+   "id": 648,
+   "round": "C",
+   "uses": 1,
+   "what": "death: OphidianMatriarch",
+   "ea": "snake_queen_5.wav",
+   "seconds": 3.12
+  },
+  {
+   "id": 654,
+   "round": "A",
+   "uses": 3,
+   "what": "BaseWeapon, ManaDrain",
+   "ea": "agility.wav",
+   "seconds": 2.37
+  },
+  {
+   "id": 655,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: AirElemental, KazeKemono, SummonedAirElemental",
+   "ea": "air01.wav",
+   "seconds": 5.69
+  },
+  {
+   "id": 656,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: AirElemental, KazeKemono, SummonedAirElemental",
+   "ea": "air02.wav",
+   "seconds": 4.44
+  },
+  {
+   "id": 657,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: AirElemental, KazeKemono, SummonedAirElemental",
+   "ea": "air03.wav",
+   "seconds": 4.66
+  },
+  {
+   "id": 658,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: AirElemental, KazeKemono, SummonedAirElemental",
+   "ea": "air04.wav",
+   "seconds": 4.55
+  },
+  {
+   "id": 659,
+   "round": "C",
+   "uses": 3,
+   "what": "death: AirElemental, KazeKemono, SummonedAirElemental",
+   "ea": "air05.wav",
+   "seconds": 3.62
+  },
+  {
+   "id": 660,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Alligator",
+   "ea": "aligatr1.wav",
+   "seconds": 3.15
+  },
+  {
+   "id": 661,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Alligator",
+   "ea": "aligatr2.wav",
+   "seconds": 2.47
+  },
+  {
+   "id": 662,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Alligator",
+   "ea": "aligatr3.wav",
+   "seconds": 0.88
+  },
+  {
+   "id": 663,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Alligator",
+   "ea": "aligatr4.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 664,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Alligator",
+   "ea": "aligatr5.wav",
+   "seconds": 2.2
+  },
+  {
+   "id": 665,
+   "round": "B",
+   "uses": 3,
+   "what": "ArchCure, ArchProtection, DispelEvil",
+   "ea": "archcure.wav",
+   "seconds": 3.04
+  },
+  {
+   "id": 673,
+   "round": "A",
+   "uses": 3,
+   "what": "FrenziedWhirlwind, WhirlwindAttack",
+   "ea": "bladesprt.wav",
+   "seconds": 1.81
+  },
+  {
+   "id": 679,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: Centaur, Impaler, PlagueBeastLord",
+   "ea": "centaur1.wav",
+   "seconds": 0.87
+  },
+  {
+   "id": 680,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: Centaur, Impaler, PlagueBeastLord",
+   "ea": "centaur2.wav",
+   "seconds": 1.0
+  },
+  {
+   "id": 681,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: Centaur, Impaler, PlagueBeastLord",
+   "ea": "centaur3.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 682,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: Centaur, Impaler, PlagueBeastLord",
+   "ea": "centaur4.wav",
+   "seconds": 0.4
+  },
+  {
+   "id": 683,
+   "round": "C",
+   "uses": 4,
+   "what": "death: Centaur, Impaler, PlagueBeastLord",
+   "ea": "centaur5.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 684,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Corpser, FleshGolem",
+   "ea": "corpsr1.wav",
+   "seconds": 1.02
+  },
+  {
+   "id": 685,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Corpser, FleshGolem",
+   "ea": "corpsr2.wav",
+   "seconds": 1.12
+  },
+  {
+   "id": 686,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Corpser, FleshGolem",
+   "ea": "corpsr3.wav",
+   "seconds": 0.59
+  },
+  {
+   "id": 687,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Corpser, FleshGolem",
+   "ea": "corpsr4.wav",
+   "seconds": 0.57
+  },
+  {
+   "id": 688,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Corpser, FleshGolem",
+   "ea": "corpsr5.wav",
+   "seconds": 1.39
+  },
+  {
+   "id": 689,
+   "round": "E",
+   "uses": 1,
+   "what": "ArcheryButteAddon",
+   "ea": "crossbow.wav",
+   "seconds": 0.49
+  },
+  {
+   "id": 712,
+   "round": "E",
+   "uses": 1,
+   "what": "ShadowKnight",
+   "ea": "dragon_red_atk2.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 726,
+   "round": "A",
+   "uses": 3,
+   "what": "BasePotion, ClarityPotion, HangoverCure",
+   "ea": "drink5.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 741,
+   "round": "E",
+   "uses": 1,
+   "what": "RaffleStone",
+   "ea": "dropmny2.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 742,
+   "round": "E",
+   "uses": 2,
+   "what": "RaffleStone, TithingGump",
+   "ea": "dropmny3.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 750,
+   "round": "B",
+   "uses": 2,
+   "what": "EagleStrikeSpell",
+   "ea": "eagle1.wav",
+   "seconds": 0.4
+  },
+  {
+   "id": 751,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Eagle, EnragedRabbit",
+   "ea": "eagle2.wav",
+   "seconds": 1.18
+  },
+  {
+   "id": 752,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Eagle, EnragedRabbit",
+   "ea": "eagle3.wav",
+   "seconds": 0.5
+  },
+  {
+   "id": 753,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Eagle, EnragedRabbit",
+   "ea": "eagle4.wav",
+   "seconds": 0.27
+  },
+  {
+   "id": 754,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Eagle, EnragedRabbit",
+   "ea": "eagle5.wav",
+   "seconds": 0.5
+  },
+  {
+   "id": 755,
+   "round": "E",
+   "uses": 1,
+   "what": "Rikktor",
+   "ea": "earthquake.wav",
+   "seconds": 1.12
+  },
+  {
+   "id": 756,
+   "round": "B",
+   "uses": 1,
+   "what": "MagicalBarrier",
+   "ea": "elec_1.wav",
+   "seconds": 3.41
+  },
+  {
+   "id": 768,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Efreet, Moloch",
+   "ea": "exodus1.wav",
+   "seconds": 1.89
+  },
+  {
+   "id": 769,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: Efreet, Moloch",
+   "ea": "exodus2.wav",
+   "seconds": 2.69
+  },
+  {
+   "id": 770,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Efreet, Moloch",
+   "ea": "exodus3.wav",
+   "seconds": 1.17
+  },
+  {
+   "id": 771,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Efreet, Moloch",
+   "ea": "exodus4.wav",
+   "seconds": 0.92
+  },
+  {
+   "id": 772,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Efreet, Moloch",
+   "ea": "exodus5.wav",
+   "seconds": 1.12
+  },
+  {
+   "id": 774,
+   "round": "E",
+   "uses": 1,
+   "what": "MushroomTrap",
+   "ea": "exp02.wav",
+   "seconds": 1.89
+  },
+  {
+   "id": 775,
+   "round": "A",
+   "uses": 16,
+   "what": "BaseChampion, BaseExplosionPotion, DeathExplosion",
+   "ea": "exp03.wav",
+   "seconds": 3.67
+  },
+  {
+   "id": 776,
+   "round": "A",
+   "uses": 1,
+   "what": "BaseAxe",
+   "ea": "exp04.wav",
+   "seconds": 2.75
+  },
+  {
+   "id": 779,
+   "round": "E",
+   "uses": 1,
+   "what": "Objectives",
+   "ea": "f_ahha.wav",
+   "seconds": 0.57
+  },
+  {
+   "id": 814,
+   "round": "E",
+   "uses": 1,
+   "what": "SacrificialAltar",
+   "ea": "f_scream.wav",
+   "seconds": 0.77
+  },
+  {
+   "id": 827,
+   "round": "E",
+   "uses": 1,
+   "what": "TreasureMap",
+   "ea": "feet_grvl_a.wav",
+   "seconds": 0.39
+  },
+  {
+   "id": 838,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: FireElemental, RaiJu, SummonedFireElemental",
+   "ea": "fire01.wav",
+   "seconds": 5.6
+  },
+  {
+   "id": 839,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: FireElemental, RaiJu, SummonedFireElemental",
+   "ea": "fire02.wav",
+   "seconds": 3.12
+  },
+  {
+   "id": 840,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: FireElemental, RaiJu, SummonedFireElemental",
+   "ea": "fire03.wav",
+   "seconds": 3.48
+  },
+  {
+   "id": 841,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: FireElemental, RaiJu, SummonedFireElemental",
+   "ea": "fire04.wav",
+   "seconds": 2.42
+  },
+  {
+   "id": 842,
+   "round": "C",
+   "uses": 3,
+   "what": "death: FireElemental, RaiJu, SummonedFireElemental",
+   "ea": "fire05.wav",
+   "seconds": 3.12
+  },
+  {
+   "id": 857,
+   "round": "E",
+   "uses": 1,
+   "what": "StoneFaceTrap",
+   "ea": "flame05.wav",
+   "seconds": 1.06
+  },
+  {
+   "id": 868,
+   "round": "A",
+   "uses": 4,
+   "what": "Fishing, SpecialFishingNet",
+   "ea": "fshplsh.wav",
+   "seconds": 1.2
+  },
+  {
+   "id": 882,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: FanDancer",
+   "ea": "genie1_b.wav",
+   "seconds": 1.47
+  },
+  {
+   "id": 883,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: FanDancer",
+   "ea": "genie2.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 884,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: FanDancer",
+   "ea": "genie3.wav",
+   "seconds": 0.75
+  },
+  {
+   "id": 885,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: FanDancer",
+   "ea": "genie4.wav",
+   "seconds": 0.87
+  },
+  {
+   "id": 886,
+   "round": "C",
+   "uses": 1,
+   "what": "death: FanDancer",
+   "ea": "genie5.wav",
+   "seconds": 1.58
+  },
+  {
+   "id": 893,
+   "round": "E",
+   "uses": 1,
+   "what": "Revenant",
+   "ea": "ghost2_3.wav",
+   "seconds": 2.37
+  },
+  {
+   "id": 898,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: MoundOfMaggots",
+   "ea": "giant_snail1.wav",
+   "seconds": 1.05
+  },
+  {
+   "id": 899,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: MoundOfMaggots",
+   "ea": "giant_snail2.wav",
+   "seconds": 1.36
+  },
+  {
+   "id": 900,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: MoundOfMaggots",
+   "ea": "giant_snail3.wav",
+   "seconds": 0.9
+  },
+  {
+   "id": 901,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: MoundOfMaggots",
+   "ea": "giant_snail4.wav",
+   "seconds": 0.64
+  },
+  {
+   "id": 902,
+   "round": "C",
+   "uses": 1,
+   "what": "death: MoundOfMaggots",
+   "ea": "giant_snail5.wav",
+   "seconds": 0.68
+  },
+  {
+   "id": 903,
+   "round": "B",
+   "uses": 1,
+   "what": "CurseWeapon",
+   "ea": "gilotin1.wav",
+   "seconds": 1.06
+  },
+  {
+   "id": 904,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: BaseTalismanSummon, FrostSpider, GiantBlackWidow",
+   "ea": "gispidr1.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 905,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: BaseTalismanSummon, FrostSpider, GiantBlackWidow",
+   "ea": "gispidr2.wav",
+   "seconds": 1.08
+  },
+  {
+   "id": 906,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: BaseTalismanSummon, FrostSpider, GiantBlackWidow",
+   "ea": "gispidr3.wav",
+   "seconds": 1.0
+  },
+  {
+   "id": 907,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: BaseTalismanSummon, FrostSpider, GiantBlackWidow",
+   "ea": "gispidr4.wav",
+   "seconds": 0.42
+  },
+  {
+   "id": 908,
+   "round": "C",
+   "uses": 4,
+   "what": "death: BaseTalismanSummon, FrostSpider, GiantBlackWidow",
+   "ea": "gispidr5.wav",
+   "seconds": 1.72
+  },
+  {
+   "id": 909,
+   "round": "E",
+   "uses": 1,
+   "what": "GemOfEmpowerment",
+   "ea": "glasbrk1.wav",
+   "seconds": 1.62
+  },
+  {
+   "id": 925,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: HeadlessOne, HordeMinionFamiliar, PlagueSpawn",
+   "ea": "headls1.wav",
+   "seconds": 0.68
+  },
+  {
+   "id": 926,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: HeadlessOne, HordeMinionFamiliar, PlagueSpawn",
+   "ea": "headls2.wav",
+   "seconds": 1.05
+  },
+  {
+   "id": 927,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: HeadlessOne, HordeMinionFamiliar, PlagueSpawn",
+   "ea": "headls3.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 928,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: HeadlessOne, HordeMinionFamiliar, PlagueSpawn",
+   "ea": "headls4.wav",
+   "seconds": 0.44
+  },
+  {
+   "id": 929,
+   "round": "C",
+   "uses": 3,
+   "what": "death: HeadlessOne, HordeMinionFamiliar, PlagueSpawn",
+   "ea": "headls5.wav",
+   "seconds": 1.25
+  },
+  {
+   "id": 932,
+   "round": "A",
+   "uses": 1,
+   "what": "LockPick",
+   "ea": "hit11.wav",
+   "seconds": 0.43
+  },
+  {
+   "id": 947,
+   "round": "A",
+   "uses": 2,
+   "what": "Strongbox, TrashBarrel",
+   "ea": "hit5.wav",
+   "seconds": 0.35
+  },
+  {
+   "id": 953,
+   "round": "A",
+   "uses": 1,
+   "what": "Disarm",
+   "ea": "hvyswrd2.wav",
+   "seconds": 0.48
+  },
+  {
+   "id": 955,
+   "round": "A",
+   "uses": 1,
+   "what": "DoubleStrike",
+   "ea": "hvyswrd4.wav",
+   "seconds": 0.77
+  },
+  {
+   "id": 957,
+   "round": "B",
+   "uses": 1,
+   "what": "Incognito",
+   "ea": "identify.wav",
+   "seconds": 2.7
+  },
+  {
+   "id": 958,
+   "round": "E",
+   "uses": 2,
+   "what": "SEDecorationArtifacts, WallTorch",
+   "ea": "igntorch.wav",
+   "seconds": 1.82
+  },
+  {
+   "id": 959,
+   "round": "C",
+   "uses": 11,
+   "what": "idle: BlackSolenInfiltratorQueen, BlackSolenInfiltratorWarrior, BlackSolenQueen",
+   "ea": "insect_race1.wav",
+   "seconds": 1.78
+  },
+  {
+   "id": 960,
+   "round": "C",
+   "uses": 11,
+   "what": "notice: BlackSolenInfiltratorQueen, BlackSolenInfiltratorWarrior, BlackSolenQueen",
+   "ea": "insect_race2.wav",
+   "seconds": 2.27
+  },
+  {
+   "id": 961,
+   "round": "C",
+   "uses": 11,
+   "what": "attack: BlackSolenInfiltratorQueen, BlackSolenInfiltratorWarrior, BlackSolenQueen",
+   "ea": "insect_race3.wav",
+   "seconds": 1.78
+  },
+  {
+   "id": 962,
+   "round": "C",
+   "uses": 11,
+   "what": "hurt: BlackSolenInfiltratorQueen, BlackSolenInfiltratorWarrior, BlackSolenQueen",
+   "ea": "insect_race4.wav",
+   "seconds": 0.36
+  },
+  {
+   "id": 963,
+   "round": "C",
+   "uses": 11,
+   "what": "death: BlackSolenInfiltratorQueen, BlackSolenInfiltratorWarrior, BlackSolenQueen",
+   "ea": "insect_race5.wav",
+   "seconds": 4.7
+  },
+  {
+   "id": 964,
+   "round": "A",
+   "uses": 3,
+   "what": "CompanionMovement, Invisibility, InvisibilityPotion",
+   "ea": "invisibl.wav",
+   "seconds": 1.88
+  },
+  {
+   "id": 965,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Kirin",
+   "ea": "kirin1.wav",
+   "seconds": 2.45
+  },
+  {
+   "id": 966,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Kirin",
+   "ea": "kirin2.wav",
+   "seconds": 2.47
+  },
+  {
+   "id": 967,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Kirin",
+   "ea": "kirin3.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 968,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Kirin",
+   "ea": "kirin4.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 969,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Kirin",
+   "ea": "kirin5.wav",
+   "seconds": 2.14
+  },
+  {
+   "id": 995,
+   "round": "A",
+   "uses": 2,
+   "what": "Corpse, DuelContext",
+   "ea": "leathr1.wav",
+   "seconds": 3.01
+  },
+  {
+   "id": 1000,
+   "round": "E",
+   "uses": 3,
+   "what": "LeverPuzzleController, LeverPuzzleItems, RaiseSwitch",
+   "ea": "lever05.wav",
+   "seconds": 0.51
+  },
+  {
+   "id": 1001,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: ChaosDaemon, DarkGuardian, Lich",
+   "ea": "liche1.wav",
+   "seconds": 1.03
+  },
+  {
+   "id": 1002,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: ChaosDaemon, DarkGuardian, Lich",
+   "ea": "liche2.wav",
+   "seconds": 1.89
+  },
+  {
+   "id": 1003,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: ChaosDaemon, DarkGuardian, Lich",
+   "ea": "liche3.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 1004,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: ChaosDaemon, DarkGuardian, Lich",
+   "ea": "liche4.wav",
+   "seconds": 0.39
+  },
+  {
+   "id": 1005,
+   "round": "C",
+   "uses": 3,
+   "what": "death: ChaosDaemon, DarkGuardian, Lich",
+   "ea": "liche5.wav",
+   "seconds": 1.37
+  },
+  {
+   "id": 1006,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: AntLion, BaseTalismanSummon, Seasons",
+   "ea": "lion1.wav",
+   "seconds": 1.68
+  },
+  {
+   "id": 1007,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: AntLion, BaseTalismanSummon, Seasons",
+   "ea": "lion2.wav",
+   "seconds": 2.51
+  },
+  {
+   "id": 1008,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: AntLion, BaseTalismanSummon, Seasons",
+   "ea": "lion3.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 1009,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: AntLion, BaseTalismanSummon, Seasons",
+   "ea": "lion4.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 1010,
+   "round": "C",
+   "uses": 3,
+   "what": "death: AntLion, BaseTalismanSummon, Seasons",
+   "ea": "lion5.wav",
+   "seconds": 1.3
+  },
+  {
+   "id": 1011,
+   "round": "C",
+   "uses": 5,
+   "what": "idle: Llama, PackLlama, RidableLlama",
+   "ea": "llama1.wav",
+   "seconds": 1.14
+  },
+  {
+   "id": 1012,
+   "round": "C",
+   "uses": 5,
+   "what": "notice: Llama, PackLlama, RidableLlama",
+   "ea": "llama2.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 1013,
+   "round": "C",
+   "uses": 5,
+   "what": "attack: Llama, PackLlama, RidableLlama",
+   "ea": "llama3.wav",
+   "seconds": 1.13
+  },
+  {
+   "id": 1014,
+   "round": "C",
+   "uses": 5,
+   "what": "hurt: Llama, PackLlama, RidableLlama",
+   "ea": "llama4.wav",
+   "seconds": 0.95
+  },
+  {
+   "id": 1015,
+   "round": "C",
+   "uses": 5,
+   "what": "death: Llama, PackLlama, RidableLlama",
+   "ea": "llama5.wav",
+   "seconds": 1.09
+  },
+  {
+   "id": 1048,
+   "round": "B",
+   "uses": 1,
+   "what": "TalismanSystem.Classes",
+   "ea": "lute_peace.wav",
+   "seconds": 3.97
+  },
+  {
+   "id": 1049,
+   "round": "E",
+   "uses": 1,
+   "what": "Objectives",
+   "ea": "m_ah.wav",
+   "seconds": 0.71
+  },
+  {
+   "id": 1051,
+   "round": "E",
+   "uses": 2,
+   "what": "Grizelda, Naturalist",
+   "ea": "m_applaud.wav",
+   "seconds": 1.46
+  },
+  {
+   "id": 1055,
+   "round": "E",
+   "uses": 1,
+   "what": "Naturalist",
+   "ea": "m_clear_throat.wav",
+   "seconds": 0.61
+  },
+  {
+   "id": 1056,
+   "round": "E",
+   "uses": 1,
+   "what": "Grizelda",
+   "ea": "m_cough.wav",
+   "seconds": 1.48
+  },
+  {
+   "id": 1068,
+   "round": "E",
+   "uses": 1,
+   "what": "Blackheart",
+   "ea": "m_growl.wav",
+   "seconds": 1.23
+  },
+  {
+   "id": 1071,
+   "round": "E",
+   "uses": 1,
+   "what": "Naturalist",
+   "ea": "m_huh.wav",
+   "seconds": 0.45
+  },
+  {
+   "id": 1073,
+   "round": "E",
+   "uses": 1,
+   "what": "StudyOfSolenQuest",
+   "ea": "m_laugh.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 1096,
+   "round": "E",
+   "uses": 1,
+   "what": "Naturalist",
+   "ea": "m_yawn.wav",
+   "seconds": 1.35
+  },
+  {
+   "id": 1097,
+   "round": "E",
+   "uses": 1,
+   "what": "Naturalist",
+   "ea": "m_yea.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 1101,
+   "round": "A",
+   "uses": 3,
+   "what": "BaseWeapon, SpellHelper, WraithForm",
+   "ea": "mimic2.wav",
+   "seconds": 1.48
+  },
+  {
+   "id": 1105,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: AbysmalHorror, BaseTalismanSummon, Doppleganger",
+   "ea": "mushroom_men1.wav",
+   "seconds": 1.18
+  },
+  {
+   "id": 1106,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: AbysmalHorror, BaseTalismanSummon, Doppleganger",
+   "ea": "mushroom_men2.wav",
+   "seconds": 1.6
+  },
+  {
+   "id": 1107,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: AbysmalHorror, BaseTalismanSummon, Doppleganger",
+   "ea": "mushroom_men3.wav",
+   "seconds": 0.63
+  },
+  {
+   "id": 1108,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: AbysmalHorror, BaseTalismanSummon, Doppleganger",
+   "ea": "mushroom_men4.wav",
+   "seconds": 0.32
+  },
+  {
+   "id": 1109,
+   "round": "B",
+   "uses": 1,
+   "what": "GiftOfRenewal",
+   "ea": "mushroom_men5.wav",
+   "seconds": 1.12
+  },
+  {
+   "id": 1110,
+   "round": "C",
+   "uses": 3,
+   "what": "death: YomotsuElder, YomotsuPriest, YomotsuWarrior",
+   "ea": "nergyfld.wav",
+   "seconds": 1.68
+  },
+  {
+   "id": 1114,
+   "round": "C",
+   "uses": 7,
+   "what": "idle: BaseTalismanSummon, Orc, OrcBomber",
+   "ea": "orc2_1.wav",
+   "seconds": 1.78
+  },
+  {
+   "id": 1115,
+   "round": "C",
+   "uses": 7,
+   "what": "notice: BaseTalismanSummon, Orc, OrcBomber",
+   "ea": "orc2_2.wav",
+   "seconds": 2.2
+  },
+  {
+   "id": 1116,
+   "round": "C",
+   "uses": 7,
+   "what": "attack: BaseTalismanSummon, Orc, OrcBomber",
+   "ea": "orc2_3.wav",
+   "seconds": 1.17
+  },
+  {
+   "id": 1117,
+   "round": "C",
+   "uses": 7,
+   "what": "hurt: BaseTalismanSummon, Orc, OrcBomber",
+   "ea": "orc2_4.wav",
+   "seconds": 0.39
+  },
+  {
+   "id": 1118,
+   "round": "C",
+   "uses": 7,
+   "what": "death: BaseTalismanSummon, Orc, OrcBomber",
+   "ea": "orc2_5.wav",
+   "seconds": 2.51
+  },
+  {
+   "id": 1122,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: BaseTalismanSummon, Panther",
+   "ea": "panther1.wav",
+   "seconds": 1.55
+  },
+  {
+   "id": 1123,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: BaseTalismanSummon, Panther",
+   "ea": "panther2.wav",
+   "seconds": 2.48
+  },
+  {
+   "id": 1124,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: BaseTalismanSummon, Panther",
+   "ea": "panther3.wav",
+   "seconds": 0.85
+  },
+  {
+   "id": 1125,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: BaseTalismanSummon, Panther",
+   "ea": "panther4.wav",
+   "seconds": 0.98
+  },
+  {
+   "id": 1126,
+   "round": "C",
+   "uses": 2,
+   "what": "death: BaseTalismanSummon, Panther",
+   "ea": "panther5.wav",
+   "seconds": 2.17
+  },
+  {
+   "id": 1127,
+   "round": "C",
+   "uses": 3,
+   "what": "idle: ArcaneFey, Pixie, Silvani",
+   "ea": "pixie_atk1.wav",
+   "seconds": 0.56
+  },
+  {
+   "id": 1128,
+   "round": "C",
+   "uses": 3,
+   "what": "notice: ArcaneFey, Pixie, Silvani",
+   "ea": "pixie_cast.wav",
+   "seconds": 1.13
+  },
+  {
+   "id": 1129,
+   "round": "C",
+   "uses": 3,
+   "what": "attack: ArcaneFey, Pixie, Silvani",
+   "ea": "pixie_die.wav",
+   "seconds": 1.3
+  },
+  {
+   "id": 1130,
+   "round": "C",
+   "uses": 3,
+   "what": "hurt: ArcaneFey, Pixie, Silvani",
+   "ea": "pixie_figt.wav",
+   "seconds": 1.2
+  },
+  {
+   "id": 1131,
+   "round": "C",
+   "uses": 3,
+   "what": "death: ArcaneFey, Pixie, Silvani",
+   "ea": "pixie_gethit.wav",
+   "seconds": 0.56
+  },
+  {
+   "id": 1140,
+   "round": "A",
+   "uses": 4,
+   "what": "PoisonField, SavageShaman, SerpentArrow",
+   "ea": "poison.wav",
+   "seconds": 5.23
+  },
+  {
+   "id": 1149,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: ArcaneDaemon, CrystalDaemon",
+   "ea": "shadowlord1.wav",
+   "seconds": 1.55
+  },
+  {
+   "id": 1150,
+   "round": "C",
+   "uses": 2,
+   "what": "notice: ArcaneDaemon, CrystalDaemon",
+   "ea": "shadowlord2.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 1151,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: ArcaneDaemon, CrystalDaemon",
+   "ea": "shadowlord3.wav",
+   "seconds": 0.97
+  },
+  {
+   "id": 1152,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: ArcaneDaemon, CrystalDaemon",
+   "ea": "shadowlord4.wav",
+   "seconds": 0.64
+  },
+  {
+   "id": 1153,
+   "round": "C",
+   "uses": 2,
+   "what": "death: ArcaneDaemon, CrystalDaemon",
+   "ea": "shadowlord5.wav",
+   "seconds": 2.03
+  },
+  {
+   "id": 1154,
+   "round": "A",
+   "uses": 1,
+   "what": "ShadowStrike",
+   "ea": "shadows1.wav",
+   "seconds": 1.07
+  },
+  {
+   "id": 1155,
+   "round": "C",
+   "uses": 9,
+   "what": "notice: BaseTalismanSummon, Bogle, Ghoul",
+   "ea": "shadows2.wav",
+   "seconds": 1.26
+  },
+  {
+   "id": 1156,
+   "round": "C",
+   "uses": 9,
+   "what": "attack: BaseTalismanSummon, Bogle, Ghoul",
+   "ea": "shadows3.wav",
+   "seconds": 2.02
+  },
+  {
+   "id": 1157,
+   "round": "C",
+   "uses": 9,
+   "what": "hurt: BaseTalismanSummon, Bogle, Ghoul",
+   "ea": "shadows4.wav",
+   "seconds": 2.46
+  },
+  {
+   "id": 1158,
+   "round": "C",
+   "uses": 9,
+   "what": "death: BaseTalismanSummon, Bogle, Ghoul",
+   "ea": "shadows5.wav",
+   "seconds": 1.91
+  },
+  {
+   "id": 1160,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: SkeletalDragon",
+   "ea": "skeletaldragon1.wav",
+   "seconds": 1.7
+  },
+  {
+   "id": 1161,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: SkeletalDragon",
+   "ea": "skeletaldragon2.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 1162,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: SkeletalDragon",
+   "ea": "skeletaldragon3.wav",
+   "seconds": 1.78
+  },
+  {
+   "id": 1163,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: SkeletalDragon",
+   "ea": "skeletaldragon4.wav",
+   "seconds": 1.52
+  },
+  {
+   "id": 1164,
+   "round": "C",
+   "uses": 1,
+   "what": "death: SkeletalDragon",
+   "ea": "skeletaldragon5.wav",
+   "seconds": 1.19
+  },
+  {
+   "id": 1165,
+   "round": "C",
+   "uses": 4,
+   "what": "idle: BoneDemon, PatchworkSkeleton, Skeleton",
+   "ea": "skletn1.wav",
+   "seconds": 0.91
+  },
+  {
+   "id": 1166,
+   "round": "C",
+   "uses": 4,
+   "what": "notice: BoneDemon, PatchworkSkeleton, Skeleton",
+   "ea": "skletn2.wav",
+   "seconds": 0.43
+  },
+  {
+   "id": 1167,
+   "round": "C",
+   "uses": 4,
+   "what": "attack: BoneDemon, PatchworkSkeleton, Skeleton",
+   "ea": "skletn3.wav",
+   "seconds": 0.7
+  },
+  {
+   "id": 1168,
+   "round": "C",
+   "uses": 4,
+   "what": "hurt: BoneDemon, PatchworkSkeleton, Skeleton",
+   "ea": "skletn4.wav",
+   "seconds": 0.68
+  },
+  {
+   "id": 1169,
+   "round": "C",
+   "uses": 4,
+   "what": "death: BoneDemon, PatchworkSkeleton, Skeleton",
+   "ea": "skletn5.wav",
+   "seconds": 1.22
+  },
+  {
+   "id": 1170,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: DreadSpider",
+   "ea": "spidrd1.wav",
+   "seconds": 2.05
+  },
+  {
+   "id": 1171,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: DreadSpider",
+   "ea": "spidrd2.wav",
+   "seconds": 0.6
+  },
+  {
+   "id": 1172,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: DreadSpider",
+   "ea": "spidrd3.wav",
+   "seconds": 0.89
+  },
+  {
+   "id": 1173,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: DreadSpider",
+   "ea": "spidrd4.wav",
+   "seconds": 0.28
+  },
+  {
+   "id": 1174,
+   "round": "C",
+   "uses": 1,
+   "what": "death: DreadSpider",
+   "ea": "spidrd5.wav",
+   "seconds": 1.31
+  },
+  {
+   "id": 1200,
+   "round": "C",
+   "uses": 2,
+   "what": "idle: Semidar, Succubus",
+   "ea": "succubus1.wav",
+   "seconds": 2.2
+  },
+  {
+   "id": 1201,
+   "round": "B",
+   "uses": 1,
+   "what": "VampiricEmbrace",
+   "ea": "succubus2.wav",
+   "seconds": 1.8
+  },
+  {
+   "id": 1202,
+   "round": "C",
+   "uses": 2,
+   "what": "attack: Semidar, Succubus",
+   "ea": "succubus3.wav",
+   "seconds": 2.6
+  },
+  {
+   "id": 1203,
+   "round": "C",
+   "uses": 2,
+   "what": "hurt: Semidar, Succubus",
+   "ea": "succubus4.wav",
+   "seconds": 1.57
+  },
+  {
+   "id": 1204,
+   "round": "C",
+   "uses": 2,
+   "what": "death: Semidar, Succubus",
+   "ea": "succubus5.wav",
+   "seconds": 2.83
+  },
+  {
+   "id": 1212,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Unicorn",
+   "ea": "unicorn1.wav",
+   "seconds": 1.22
+  },
+  {
+   "id": 1213,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Unicorn",
+   "ea": "unicorn2.wav",
+   "seconds": 1.57
+  },
+  {
+   "id": 1214,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Unicorn",
+   "ea": "unicorn3.wav",
+   "seconds": 2.43
+  },
+  {
+   "id": 1215,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Unicorn",
+   "ea": "unicorn4.wav",
+   "seconds": 1.32
+  },
+  {
+   "id": 1216,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Unicorn",
+   "ea": "unicorn5.wav",
+   "seconds": 2.07
+  },
+  {
+   "id": 1231,
+   "round": "E",
+   "uses": 1,
+   "what": "SandVortex",
+   "ea": "exp05b.wav",
+   "seconds": 2.4
+  },
+  {
+   "id": 1239,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Crane",
+   "ea": "crane_sfxhit.wav",
+   "seconds": 0.38
+  },
+  {
+   "id": 1240,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Crane",
+   "ea": "crane_sfxidle.wav",
+   "seconds": 0.82
+  },
+  {
+   "id": 1241,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Crane",
+   "ea": "crane_sfxnotice.wav",
+   "seconds": 0.35
+  },
+  {
+   "id": 1242,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Crane",
+   "ea": "crane_sfxwashit.wav",
+   "seconds": 0.41
+  },
+  {
+   "id": 1243,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Crane",
+   "ea": "kitsune_tsuki_sfxdie.wav",
+   "seconds": 0.99
+  },
+  {
+   "id": 1245,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: BaseTalismanSummon",
+   "ea": "kitsune_tsuki_sfxidle.wav",
+   "seconds": 2.38
+  },
+  {
+   "id": 1246,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: BaseTalismanSummon",
+   "ea": "kitsune_tsuki_sfxnotice.wav",
+   "seconds": 1.5
+  },
+  {
+   "id": 1247,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: BaseTalismanSummon",
+   "ea": "kitsune_tsuki_sfxwashit.wav",
+   "seconds": 0.8
+  },
+  {
+   "id": 1248,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: BaseTalismanSummon",
+   "ea": "oni_sfxdie.wav",
+   "seconds": 2.61
+  },
+  {
+   "id": 1249,
+   "round": "C",
+   "uses": 1,
+   "what": "death: BaseTalismanSummon",
+   "ea": "oni_sfxhit.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 1296,
+   "round": "B",
+   "uses": 3,
+   "what": "FocusAttack, KiAttack, MomentumStrike",
+   "ea": "kiattack.wav",
+   "seconds": 1.04
+  },
+  {
+   "id": 1297,
+   "round": "B",
+   "uses": 3,
+   "what": "Changeling, MirrorImage",
+   "ea": "mirrorimage.wav",
+   "seconds": 6.16
+  },
+  {
+   "id": 1298,
+   "round": "B",
+   "uses": 1,
+   "what": "ShadowJump",
+   "ea": "shadowjump.wav",
+   "seconds": 2.17
+  },
+  {
+   "id": 1306,
+   "round": "B",
+   "uses": 1,
+   "what": "Confidence",
+   "ea": "confidence.wav",
+   "seconds": 2.77
+  },
+  {
+   "id": 1307,
+   "round": "B",
+   "uses": 1,
+   "what": "Evasion",
+   "ea": "evasion.wav",
+   "seconds": 0.74
+  },
+  {
+   "id": 1309,
+   "round": "B",
+   "uses": 1,
+   "what": "LightningStrike",
+   "ea": "lightningstrike.wav",
+   "seconds": 1.13
+  },
+  {
+   "id": 1333,
+   "round": "A",
+   "uses": 1,
+   "what": "Nunchaku",
+   "ea": "weaponhit_03.wav",
+   "seconds": 0.4
+  },
+  {
+   "id": 1334,
+   "round": "A",
+   "uses": 1,
+   "what": "Bokuto",
+   "ea": "weaponhit_04.wav",
+   "seconds": 0.26
+  },
+  {
+   "id": 1385,
+   "round": "E",
+   "uses": 1,
+   "what": "AwesomeDisturbingPortrait",
+   "ea": "howl.wav",
+   "seconds": 7.0
+  },
+  {
+   "id": 1387,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: CorporealBrume",
+   "ea": "corporealbrume_sfxwashit.wav",
+   "seconds": 1.48
+  },
+  {
+   "id": 1388,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: CorporealBrume",
+   "ea": "fetidessence_sfxwashit.wav",
+   "seconds": 1.66
+  },
+  {
+   "id": 1389,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: CorporealBrume",
+   "ea": "hydra_special1.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 1390,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: CorporealBrume",
+   "ea": "mantraeffervescence_sfxwashit.wav",
+   "seconds": 1.51
+  },
+  {
+   "id": 1391,
+   "round": "C",
+   "uses": 1,
+   "what": "death: CorporealBrume",
+   "ea": "paroxysmus_sfxdie.wav",
+   "seconds": 2.58
+  },
+  {
+   "id": 1392,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: MantraEffervescence",
+   "ea": "paroxysmus_sfxhit.wav",
+   "seconds": 0.53
+  },
+  {
+   "id": 1393,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: MantraEffervescence",
+   "ea": "paroxysmus_sfxidle.wav",
+   "seconds": 2.41
+  },
+  {
+   "id": 1394,
+   "round": "C",
+   "uses": 1,
+   "what": "death: MantraEffervescence",
+   "ea": "paroxysmus_sfxnotice.wav",
+   "seconds": 1.29
+  },
+  {
+   "id": 1403,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: MLDryad",
+   "ea": "dryad_sfxhit.wav",
+   "seconds": 0.51
+  },
+  {
+   "id": 1404,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: MLDryad",
+   "ea": "dryad_sfxidle.wav",
+   "seconds": 0.69
+  },
+  {
+   "id": 1405,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: MLDryad",
+   "ea": "dryad_sfxnotice.wav",
+   "seconds": 0.39
+  },
+  {
+   "id": 1406,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: MLDryad",
+   "ea": "dryad_sfxwashit.wav",
+   "seconds": 0.5
+  },
+  {
+   "id": 1407,
+   "round": "C",
+   "uses": 1,
+   "what": "death: MLDryad",
+   "ea": "interredgrizzle_sfxdie.wav",
+   "seconds": 1.05
+  },
+  {
+   "id": 1412,
+   "round": "E",
+   "uses": 1,
+   "what": "Ilhenir",
+   "ea": "interredgrizzle_special1.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 1414,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Satyr",
+   "ea": "satyr_sfxhit.wav",
+   "seconds": 0.27
+  },
+  {
+   "id": 1415,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Satyr",
+   "ea": "satyr_sfxidle.wav",
+   "seconds": 1.63
+  },
+  {
+   "id": 1416,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Satyr",
+   "ea": "satyr_sfxnotice.wav",
+   "seconds": 0.31
+  },
+  {
+   "id": 1417,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Satyr",
+   "ea": "satyr_sfxwashit.wav",
+   "seconds": 0.28
+  },
+  {
+   "id": 1418,
+   "round": "B",
+   "uses": 1,
+   "what": "Satyr",
+   "ea": "satyr_special1.wav",
+   "seconds": 2.27
+  },
+  {
+   "id": 1420,
+   "round": "B",
+   "uses": 1,
+   "what": "Satyr",
+   "ea": "satyr_special3.wav",
+   "seconds": 5.57
+  },
+  {
+   "id": 1421,
+   "round": "B",
+   "uses": 1,
+   "what": "Satyr",
+   "ea": "shimmeringeffusion_sfxdie.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 1439,
+   "round": "C",
+   "uses": 1,
+   "what": "idle: Troglodyte",
+   "ea": "troglodyte_sfxidle.wav",
+   "seconds": 2.08
+  },
+  {
+   "id": 1440,
+   "round": "C",
+   "uses": 1,
+   "what": "notice: Troglodyte",
+   "ea": "troglodyte_sfxnotice.wav",
+   "seconds": 0.34
+  },
+  {
+   "id": 1441,
+   "round": "C",
+   "uses": 1,
+   "what": "attack: Troglodyte",
+   "ea": "troglodyte_sfxwashit.wav",
+   "seconds": 0.49
+  },
+  {
+   "id": 1442,
+   "round": "C",
+   "uses": 1,
+   "what": "hurt: Troglodyte",
+   "ea": "aquarium_deadfish.wav",
+   "seconds": 0.53
+  },
+  {
+   "id": 1443,
+   "round": "C",
+   "uses": 1,
+   "what": "death: Troglodyte",
+   "ea": "aquarium_rewards.wav",
+   "seconds": 2.18
+  },
+  {
+   "id": 1444,
+   "round": "E",
+   "uses": 1,
+   "what": "Aquarium",
+   "ea": "aquarium_use.wav",
+   "seconds": 1.33
+  },
+  {
+   "id": 1460,
+   "round": "E",
+   "uses": 1,
+   "what": "StoryQuests",
+   "ea": "quest_accept.wav",
+   "seconds": 1.91
+  },
+  {
+   "id": 1461,
+   "round": "B",
+   "uses": 6,
+   "what": "ClassTrials, MLQuestEntry, StarterQuest",
+   "ea": "quest_complete.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 1462,
+   "round": "E",
+   "uses": 4,
+   "what": "BaseObjective, ShardAchievements, StarterQuest",
+   "ea": "quest_update.wav",
+   "seconds": 1.97
+  },
+  {
+   "id": 1472,
+   "round": "B",
+   "uses": 1,
+   "what": "ArcaneCircle",
+   "ea": "arcanecircle.wav",
+   "seconds": 2.0
+  },
+  {
+   "id": 1475,
+   "round": "B",
+   "uses": 1,
+   "what": "AttuneWeapon",
+   "ea": "attuneweapon.wav",
+   "seconds": 3.02
+  },
+  {
+   "id": 1478,
+   "round": "B",
+   "uses": 1,
+   "what": "EssenceOfWind",
+   "ea": "essenceofwind.wav",
+   "seconds": 2.76
+  },
+  {
+   "id": 1480,
+   "round": "B",
+   "uses": 1,
+   "what": "EtherealVoyage",
+   "ea": "etherealvoyage.wav",
+   "seconds": 2.91
+  },
+  {
+   "id": 1481,
+   "round": "B",
+   "uses": 2,
+   "what": "GiftOfRenewal, UrnOfAscension",
+   "ea": "giftofrenewal.wav",
+   "seconds": 2.02
+  },
+  {
+   "id": 1482,
+   "round": "B",
+   "uses": 1,
+   "what": "ImmolatingWeapon",
+   "ea": "immolatingweapon.wav",
+   "seconds": 2.31
+  },
+  {
+   "id": 1486,
+   "round": "B",
+   "uses": 1,
+   "what": "Thunderstorm",
+   "ea": "thunderstorm.wav",
+   "seconds": 3.06
+  },
+  {
+   "id": 1491,
+   "round": "A",
+   "uses": 1,
+   "what": "BaseThrown",
+   "ea": "throwM.wav",
+   "seconds": 0.78
+  },
+  {
+   "id": 1492,
+   "round": "A",
+   "uses": 1,
+   "what": "BaseThrown",
+   "ea": "abysmalInfernal_A.wav",
+   "seconds": 0.86
+  },
+  {
+   "id": 1610,
+   "round": "A",
+   "uses": 1,
+   "what": "AnimatedWeaponSpell",
+   "ea": "animatedWeapon.wav",
+   "seconds": 1.72
+  },
+  {
+   "id": 1611,
+   "round": "B",
+   "uses": 2,
+   "what": "BombardSpell",
+   "ea": "bombard.wav",
+   "seconds": 1.44
+  },
+  {
+   "id": 1612,
+   "round": "B",
+   "uses": 1,
+   "what": "CleansingWindsSpell",
+   "ea": "cleansingWinds.wav",
+   "seconds": 4.44
+  },
+  {
+   "id": 1613,
+   "round": "B",
+   "uses": 1,
+   "what": "EagleStrikeSpell",
+   "ea": "eagleStrike.wav",
+   "seconds": 4.02
+  },
+  {
+   "id": 1615,
+   "round": "B",
+   "uses": 2,
+   "what": "HailStormSpell, NetherCycloneSpell",
+   "ea": "hailStorm.wav",
+   "seconds": 3.55
+  },
+  {
+   "id": 1624,
+   "round": "B",
+   "uses": 1,
+   "what": "SpellPlagueSpell",
+   "ea": "spellPlague.wav",
+   "seconds": 2.35
+  },
+  {
+   "id": 1626,
+   "round": "B",
+   "uses": 1,
+   "what": "StoneFormSpell",
+   "ea": "stoneForm.wav",
+   "seconds": 2.43
+  }
+ ],
+ "voices": [
+  {
+   "base": 268,
+   "creatures": [
+    "AgapiteElemental",
+    "BronzeElemental",
+    "CopperElemental",
+    "DullCopperElemental",
+    "EarthElemental",
+    "GoldenElemental",
+    "IceElemental",
+    "PlagueSpawn",
+    "PumpkinHead",
+    "ShadowIronElemental",
+    "SummonedEarthElemental",
+    "ValoriteElemental",
+    "VeriteElemental"
+   ],
+   "ids": [
+    268,
+    269,
+    270,
+    271,
+    272
+   ]
+  },
+  {
+   "base": 362,
+   "creatures": [
+    "AncientWyrm",
+    "Dragon",
+    "Drake",
+    "FierceDragon",
+    "GreaterDragon",
+    "Hydra",
+    "Reptalon",
+    "SerpentineDragon",
+    "ShadowWyrm",
+    "SwampDragon",
+    "WhiteWyrm",
+    "Wyvern"
+   ],
+   "ids": [
+    362,
+    363,
+    364,
+    365,
+    366
+   ]
+  },
+  {
+   "base": 959,
+   "creatures": [
+    "BlackSolenInfiltratorQueen",
+    "BlackSolenInfiltratorWarrior",
+    "BlackSolenQueen",
+    "BlackSolenWarrior",
+    "BlackSolenWorker",
+    "RedSolenInfiltratorQueen",
+    "RedSolenInfiltratorWarrior",
+    "RedSolenQueen",
+    "RedSolenWarrior",
+    "RedSolenWorker",
+    "SkitteringHopper"
+   ],
+   "ids": [
+    959,
+    960,
+    961,
+    962,
+    963
+   ]
+  },
+  {
+   "base": 219,
+   "creatures": [
+    "BaseTalismanSummon",
+    "DeathAdder",
+    "GiantSerpent",
+    "IceSerpent",
+    "IceSnake",
+    "LavaSerpent",
+    "LavaSnake",
+    "PlagueSpawn",
+    "SilverSerpent",
+    "Snake"
+   ],
+   "ids": [
+    219,
+    220,
+    221,
+    222,
+    223
+   ]
+  },
+  {
+   "base": 229,
+   "creatures": [
+    "DarkWolfFamiliar",
+    "DireWolf",
+    "GreyWolf",
+    "HellHound",
+    "HolyFamiliar",
+    "InjuredWolf",
+    "TimberWolf",
+    "UnholyFamiliar",
+    "WhiteWolf"
+   ],
+   "ids": [
+    229,
+    230,
+    231,
+    232,
+    233
+   ]
+  },
+  {
+   "base": 422,
+   "creatures": [
+    "ArcaneFiend",
+    "BaseTalismanSummon",
+    "Bogling",
+    "DeadlyImp",
+    "Gibberling",
+    "GreaterMongbat",
+    "Imp",
+    "Mongbat",
+    "StrongMongbat"
+   ],
+   "ids": [
+    422,
+    423,
+    424,
+    425,
+    426
+   ]
+  },
+  {
+   "base": 1154,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Bogle",
+    "Ghoul",
+    "LadyOfTheSnow",
+    "Shade",
+    "Spectre",
+    "Spellbinder",
+    "WailingBanshee",
+    "Wraith"
+   ],
+   "ids": [
+    1154,
+    1155,
+    1156,
+    1157,
+    1158
+   ]
+  },
+  {
+   "base": 357,
+   "creatures": [
+    "Balron",
+    "Daemon",
+    "DemonKnight",
+    "Devourer",
+    "HordeMinion",
+    "IceFiend",
+    "Ravager",
+    "SummonedDaemon"
+   ],
+   "ids": [
+    357,
+    358,
+    359,
+    360,
+    361
+   ]
+  },
+  {
+   "base": 471,
+   "creatures": [
+    "Cursed",
+    "CursedSoul",
+    "Mummy",
+    "PestilentBandage",
+    "RottingCorpse",
+    "UnfrozenMummy",
+    "Zombie"
+   ],
+   "ids": [
+    471,
+    472,
+    473,
+    474,
+    475
+   ]
+  },
+  {
+   "base": 451,
+   "creatures": [
+    "BaseTalismanSummon",
+    "BoneKnight",
+    "BoneMagi",
+    "HalloweenHauntings",
+    "RedDeath",
+    "SkeletalKnight",
+    "SkeletalMage"
+   ],
+   "ids": [
+    451,
+    452,
+    453,
+    454,
+    455
+   ]
+  },
+  {
+   "base": 1114,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Orc",
+    "OrcBomber",
+    "OrcBrute",
+    "OrcCaptain",
+    "OrcishLord",
+    "OrcishMage"
+   ],
+   "ids": [
+    1114,
+    1115,
+    1116,
+    1117,
+    1118
+   ]
+  },
+  {
+   "base": 163,
+   "creatures": [
+    "BlackBear",
+    "BrownBear",
+    "EnragedRabbit",
+    "GrizzlyBear",
+    "PolarBear",
+    "RagingGrizzlyBear"
+   ],
+   "ids": [
+    163,
+    164,
+    165,
+    166,
+    167
+   ]
+  },
+  {
+   "base": 372,
+   "creatures": [
+    "EnslavedGargoyle",
+    "FireGargoyle",
+    "Gargoyle",
+    "GargoyleDestroyer",
+    "GargoyleEnforcer",
+    "StoneGargoyle"
+   ],
+   "ids": [
+    372,
+    373,
+    374,
+    375,
+    376
+   ]
+  },
+  {
+   "base": 456,
+   "creatures": [
+    "CorrosiveSlime",
+    "FrostOoze",
+    "GloomWisp",
+    "PlagueSpawn",
+    "Slime"
+   ],
+   "ids": [
+    456,
+    457,
+    458,
+    459,
+    460
+   ]
+  },
+  {
+   "base": 168,
+   "creatures": [
+    "BaseWarHorse",
+    "FactionWarHorse",
+    "FireSteed",
+    "Horse",
+    "PackHorse"
+   ],
+   "ids": [
+    168,
+    169,
+    170,
+    171,
+    172
+   ]
+  },
+  {
+   "base": 1011,
+   "creatures": [
+    "Llama",
+    "PackLlama",
+    "RidableLlama",
+    "Ridgeback",
+    "SavageRidgeback"
+   ],
+   "ids": [
+    1011,
+    1012,
+    1013,
+    1014,
+    1015
+   ]
+  },
+  {
+   "base": 278,
+   "creatures": [
+    "AcidElemental",
+    "BloodElemental",
+    "CrystalElemental",
+    "SummonedWaterElemental",
+    "WaterElemental"
+   ],
+   "ids": [
+    278,
+    279,
+    280,
+    281,
+    282
+   ]
+  },
+  {
+   "base": 1165,
+   "creatures": [
+    "BoneDemon",
+    "PatchworkSkeleton",
+    "Skeleton",
+    "mentor"
+   ],
+   "ids": [
+    1165,
+    1166,
+    1167,
+    1168,
+    1169
+   ]
+  },
+  {
+   "base": 427,
+   "creatures": [
+    "ArcticOgreLord",
+    "BaseTalismanSummon",
+    "Ogre",
+    "OgreLord"
+   ],
+   "ids": [
+    427,
+    428,
+    429,
+    430,
+    431
+   ]
+  },
+  {
+   "base": 904,
+   "creatures": [
+    "BaseTalismanSummon",
+    "FrostSpider",
+    "GiantBlackWidow",
+    "GiantSpider"
+   ],
+   "ids": [
+    904,
+    905,
+    906,
+    907,
+    908
+   ]
+  },
+  {
+   "base": 624,
+   "creatures": [
+    "DesertOstard",
+    "ForestOstard",
+    "VampireBat",
+    "VampireBatFamiliar"
+   ],
+   "ids": [
+    624,
+    625,
+    626,
+    627,
+    628
+   ]
+  },
+  {
+   "base": 466,
+   "creatures": [
+    "DarkWisp",
+    "ShadowWisp",
+    "ShadowWispFamiliar",
+    "Wisp"
+   ],
+   "ids": [
+    466,
+    467,
+    468,
+    469,
+    470
+   ]
+  },
+  {
+   "base": 679,
+   "creatures": [
+    "Centaur",
+    "Impaler",
+    "PlagueBeastLord",
+    "Twaulo"
+   ],
+   "ids": [
+    679,
+    680,
+    681,
+    682,
+    683
+   ]
+  },
+  {
+   "base": 377,
+   "creatures": [
+    "ElderGazer",
+    "Gazer",
+    "GazerLarva",
+    "WandererOfTheVoid"
+   ],
+   "ids": [
+    377,
+    378,
+    379,
+    380,
+    381
+   ]
+  },
+  {
+   "base": 263,
+   "creatures": [
+    "CrystalVortex",
+    "PoisonElemental",
+    "SandVortex",
+    "SnowElemental"
+   ],
+   "ids": [
+    263,
+    264,
+    265,
+    266,
+    267
+   ]
+  },
+  {
+   "base": 1006,
+   "creatures": [
+    "AntLion",
+    "BaseTalismanSummon",
+    "Seasons"
+   ],
+   "ids": [
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+   ]
+  },
+  {
+   "base": 105,
+   "creatures": [
+    "Cat",
+    "DiseasedCat",
+    "HellCat"
+   ],
+   "ids": [
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "base": 1105,
+   "creatures": [
+    "AbysmalHorror",
+    "BaseTalismanSummon",
+    "Doppleganger"
+   ],
+   "ids": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109
+   ]
+  },
+  {
+   "base": 224,
+   "creatures": [
+    "DarknightCreeper",
+    "GoreFiend",
+    "Walrus"
+   ],
+   "ids": [
+    224,
+    225,
+    226,
+    227,
+    228
+   ]
+  },
+  {
+   "base": 925,
+   "creatures": [
+    "HeadlessOne",
+    "HordeMinionFamiliar",
+    "PlagueSpawn"
+   ],
+   "ids": [
+    925,
+    926,
+    927,
+    928,
+    929
+   ]
+  },
+  {
+   "base": 589,
+   "creatures": [
+    "Ilhenir",
+    "TerathanAvenger",
+    "TerathanWarrior"
+   ],
+   "ids": [
+    589,
+    590,
+    591,
+    592,
+    593
+   ]
+  },
+  {
+   "base": 655,
+   "creatures": [
+    "AirElemental",
+    "KazeKemono",
+    "SummonedAirElemental"
+   ],
+   "ids": [
+    655,
+    656,
+    657,
+    658,
+    659
+   ]
+  },
+  {
+   "base": 838,
+   "creatures": [
+    "FireElemental",
+    "RaiJu",
+    "SummonedFireElemental"
+   ],
+   "ids": [
+    838,
+    839,
+    840,
+    841,
+    842
+   ]
+  },
+  {
+   "base": 1001,
+   "creatures": [
+    "ChaosDaemon",
+    "DarkGuardian",
+    "Lich"
+   ],
+   "ids": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+   ]
+  },
+  {
+   "base": 437,
+   "creatures": [
+    "Ratman",
+    "RatmanArcher",
+    "RatmanMage"
+   ],
+   "ids": [
+    437,
+    438,
+    439,
+    440,
+    441
+   ]
+  },
+  {
+   "base": 1127,
+   "creatures": [
+    "ArcaneFey",
+    "Pixie",
+    "Silvani"
+   ],
+   "ids": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131
+   ]
+  },
+  {
+   "base": 352,
+   "creatures": [
+    "Quagmire",
+    "SwampTentacle",
+    "WhippingVine"
+   ],
+   "ids": [
+    352,
+    353,
+    354,
+    355,
+    356
+   ]
+  },
+  {
+   "base": 1106,
+   "creatures": [
+    "YomotsuElder",
+    "YomotsuPriest",
+    "YomotsuWarrior"
+   ],
+   "ids": [
+    1106,
+    1107,
+    1108,
+    1109,
+    1110
+   ]
+  },
+  {
+   "base": 417,
+   "creatures": [
+    "Lizardman",
+    "mentor"
+   ],
+   "ids": [
+    417,
+    418,
+    419,
+    420,
+    421
+   ]
+  },
+  {
+   "base": 614,
+   "creatures": [
+    "BaseTalismanSummon",
+    "BullFrog"
+   ],
+   "ids": [
+    614,
+    615,
+    616,
+    617,
+    618
+   ]
+  },
+  {
+   "base": 110,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Chicken"
+   ],
+   "ids": [
+    110,
+    111,
+    112,
+    113,
+    114
+   ]
+  },
+  {
+   "base": 120,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Cow"
+   ],
+   "ids": [
+    120,
+    121,
+    122,
+    123,
+    124
+   ]
+  },
+  {
+   "base": 1122,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Panther"
+   ],
+   "ids": [
+    1122,
+    1123,
+    1124,
+    1125,
+    1126
+   ]
+  },
+  {
+   "base": 214,
+   "creatures": [
+    "BaseTalismanSummon",
+    "Sheep"
+   ],
+   "ids": [
+    214,
+    215,
+    216,
+    217,
+    218
+   ]
+  },
+  {
+   "base": 750,
+   "creatures": [
+    "Eagle",
+    "EnragedRabbit"
+   ],
+   "ids": [
+    750,
+    751,
+    752,
+    753,
+    754
+   ]
+  },
+  {
+   "base": 115,
+   "creatures": [
+    "Cougar",
+    "SnowLeopard"
+   ],
+   "ids": [
+    115,
+    116,
+    117,
+    118,
+    119
+   ]
+  },
+  {
+   "base": 196,
+   "creatures": [
+    "Boar",
+    "Pig"
+   ],
+   "ids": [
+    196,
+    197,
+    198,
+    199,
+    200
+   ]
+  },
+  {
+   "base": 153,
+   "creatures": [
+    "Goat",
+    "MountainGoat"
+   ],
+   "ids": [
+    153,
+    154,
+    155,
+    156,
+    157
+   ]
+  },
+  {
+   "base": 158,
+   "creatures": [
+    "Gorilla",
+    "PlagueSpawn"
+   ],
+   "ids": [
+    158,
+    159,
+    160,
+    161,
+    162
+   ]
+  },
+  {
+   "base": 204,
+   "creatures": [
+    "Rat",
+    "SewerRat"
+   ],
+   "ids": [
+    204,
+    205,
+    206,
+    207,
+    208
+   ]
+  },
+  {
+   "base": 684,
+   "creatures": [
+    "Corpser",
+    "FleshGolem"
+   ],
+   "ids": [
+    684,
+    685,
+    686,
+    687,
+    688
+   ]
+  },
+  {
+   "base": 768,
+   "creatures": [
+    "Efreet",
+    "Moloch"
+   ],
+   "ids": [
+    768,
+    769,
+    770,
+    771,
+    772
+   ]
+  },
+  {
+   "base": 412,
+   "creatures": [
+    "AncientLich",
+    "LichLord"
+   ],
+   "ids": [
+    412,
+    413,
+    414,
+    415,
+    416
+   ]
+  },
+  {
+   "base": 1149,
+   "creatures": [
+    "ArcaneDaemon",
+    "CrystalDaemon"
+   ],
+   "ids": [
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+   ]
+  },
+  {
+   "base": 1200,
+   "creatures": [
+    "Semidar",
+    "Succubus"
+   ],
+   "ids": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204
+   ]
+  },
+  {
+   "base": 461,
+   "creatures": [
+    "FrostTroll",
+    "Troll"
+   ],
+   "ids": [
+    461,
+    462,
+    463,
+    464,
+    465
+   ]
+  },
+  {
+   "base": 447,
+   "creatures": [
+    "DeepSeaSerpent",
+    "SeaSerpent"
+   ],
+   "ids": [
+    447,
+    448,
+    449,
+    450,
+    451
+   ]
+  },
+  {
+   "base": 353,
+   "creatures": [
+    "Kraken",
+    "Leviathan"
+   ],
+   "ids": [
+    353,
+    354,
+    355,
+    356,
+    357
+   ]
+  },
+  {
+   "base": 639,
+   "creatures": [
+    "OphidianArchmage",
+    "OphidianMage"
+   ],
+   "ids": [
+    639,
+    640,
+    641,
+    642,
+    643
+   ]
+  },
+  {
+   "base": 402,
+   "creatures": [
+    "Harpy",
+    "StoneHarpy"
+   ],
+   "ids": [
+    402,
+    403,
+    404,
+    405,
+    406
+   ]
+  },
+  {
+   "base": 634,
+   "creatures": [
+    "OphidianKnight",
+    "OphidianWarrior"
+   ],
+   "ids": [
+    634,
+    635,
+    636,
+    637,
+    638
+   ]
+  },
+  {
+   "base": 220,
+   "creatures": [
+    "GiantIceWorm"
+   ],
+   "ids": [
+    220,
+    221,
+    222,
+    223,
+    224
+   ]
+  },
+  {
+   "base": 1245,
+   "creatures": [
+    "BaseTalismanSummon"
+   ],
+   "ids": [
+    1245,
+    1246,
+    1247,
+    1248,
+    1249
+   ]
+  },
+  {
+   "base": 130,
+   "creatures": [
+    "BaseTalismanSummon"
+   ],
+   "ids": [
+    130,
+    131,
+    132,
+    133,
+    134
+   ]
+  },
+  {
+   "base": 201,
+   "creatures": [
+    "BaseTalismanSummon"
+   ],
+   "ids": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ]
+  },
+  {
+   "base": 1239,
+   "creatures": [
+    "Crane"
+   ],
+   "ids": [
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+   ]
+  },
+  {
+   "base": 143,
+   "creatures": [
+    "Phoenix"
+   ],
+   "ids": [
+    143,
+    144,
+    145,
+    146,
+    147
+   ]
+  },
+  {
+   "base": 100,
+   "creatures": [
+    "Bull"
+   ],
+   "ids": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "base": 186,
+   "creatures": [
+    "PredatorHellCat"
+   ],
+   "ids": [
+    186,
+    187,
+    188,
+    189,
+    190
+   ]
+  },
+  {
+   "base": 138,
+   "creatures": [
+    "Dolphin"
+   ],
+   "ids": [
+    138,
+    139,
+    140,
+    141,
+    142
+   ]
+  },
+  {
+   "base": 619,
+   "creatures": [
+    "GiantToad"
+   ],
+   "ids": [
+    619,
+    620,
+    621,
+    622,
+    623
+   ]
+  },
+  {
+   "base": 629,
+   "creatures": [
+    "FrenziedOstard"
+   ],
+   "ids": [
+    629,
+    630,
+    631,
+    632,
+    633
+   ]
+  },
+  {
+   "base": 965,
+   "creatures": [
+    "Kirin"
+   ],
+   "ids": [
+    965,
+    966,
+    967,
+    968,
+    969
+   ]
+  },
+  {
+   "base": 1212,
+   "creatures": [
+    "Unicorn"
+   ],
+   "ids": [
+    1212,
+    1213,
+    1214,
+    1215,
+    1216
+   ]
+  },
+  {
+   "base": 660,
+   "creatures": [
+    "Alligator"
+   ],
+   "ids": [
+    660,
+    661,
+    662,
+    663,
+    664
+   ]
+  },
+  {
+   "base": 90,
+   "creatures": [
+    "LavaLizard"
+   ],
+   "ids": [
+    90,
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "base": 392,
+   "creatures": [
+    "GiantRat"
+   ],
+   "ids": [
+    392,
+    393,
+    394,
+    395,
+    396
+   ]
+  },
+  {
+   "base": 27,
+   "creatures": [
+    "Bird"
+   ],
+   "ids": [
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "base": 191,
+   "creatures": [
+    "Bird"
+   ],
+   "ids": [
+    191,
+    192,
+    193,
+    194,
+    195
+   ]
+  },
+  {
+   "base": 133,
+   "creatures": [
+    "Dog"
+   ],
+   "ids": [
+    133,
+    134,
+    135,
+    136,
+    137
+   ]
+  },
+  {
+   "base": 898,
+   "creatures": [
+    "MoundOfMaggots"
+   ],
+   "ids": [
+    898,
+    899,
+    900,
+    901,
+    902
+   ]
+  },
+  {
+   "base": 1170,
+   "creatures": [
+    "DreadSpider"
+   ],
+   "ids": [
+    1170,
+    1171,
+    1172,
+    1173,
+    1174
+   ]
+  },
+  {
+   "base": 599,
+   "creatures": [
+    "TerathanMatriarch"
+   ],
+   "ids": [
+    599,
+    600,
+    601,
+    602,
+    603
+   ]
+  },
+  {
+   "base": 594,
+   "creatures": [
+    "TerathanDrone"
+   ],
+   "ids": [
+    594,
+    595,
+    596,
+    597,
+    598
+   ]
+  },
+  {
+   "base": 609,
+   "creatures": [
+    "Titan"
+   ],
+   "ids": [
+    609,
+    610,
+    611,
+    612,
+    613
+   ]
+  },
+  {
+   "base": 604,
+   "creatures": [
+    "Cyclops"
+   ],
+   "ids": [
+    604,
+    605,
+    606,
+    607,
+    608
+   ]
+  },
+  {
+   "base": 367,
+   "creatures": [
+    "Ettin"
+   ],
+   "ids": [
+    367,
+    368,
+    369,
+    370,
+    371
+   ]
+  },
+  {
+   "base": 1403,
+   "creatures": [
+    "MLDryad"
+   ],
+   "ids": [
+    1403,
+    1404,
+    1405,
+    1406,
+    1407
+   ]
+  },
+  {
+   "base": 1414,
+   "creatures": [
+    "Satyr"
+   ],
+   "ids": [
+    1414,
+    1415,
+    1416,
+    1417,
+    1418
+   ]
+  },
+  {
+   "base": 1439,
+   "creatures": [
+    "Troglodyte"
+   ],
+   "ids": [
+    1439,
+    1440,
+    1441,
+    1442,
+    1443
+   ]
+  },
+  {
+   "base": 1387,
+   "creatures": [
+    "CorporealBrume"
+   ],
+   "ids": [
+    1387,
+    1388,
+    1389,
+    1390,
+    1391
+   ]
+  },
+  {
+   "base": 1390,
+   "creatures": [
+    "MantraEffervescence"
+   ],
+   "ids": [
+    1390,
+    1391,
+    1392,
+    1393,
+    1394
+   ]
+  },
+  {
+   "base": 680,
+   "creatures": [
+    "Meraktus"
+   ],
+   "ids": [
+    680,
+    681,
+    682,
+    683,
+    684
+   ]
+  },
+  {
+   "base": 442,
+   "creatures": [
+    "Reaper"
+   ],
+   "ids": [
+    442,
+    443,
+    444,
+    445,
+    446
+   ]
+  },
+  {
+   "base": 644,
+   "creatures": [
+    "OphidianMatriarch"
+   ],
+   "ids": [
+    644,
+    645,
+    646,
+    647,
+    648
+   ]
+  },
+  {
+   "base": 1160,
+   "creatures": [
+    "SkeletalDragon"
+   ],
+   "ids": [
+    1160,
+    1161,
+    1162,
+    1163,
+    1164
+   ]
+  },
+  {
+   "base": 397,
+   "creatures": [
+    "Scorpion"
+   ],
+   "ids": [
+    397,
+    398,
+    399,
+    400,
+    401
+   ]
+  },
+  {
+   "base": 882,
+   "creatures": [
+    "FanDancer"
+   ],
+   "ids": [
+    882,
+    883,
+    884,
+    885,
+    886
+   ]
+  },
+  {
+   "base": 387,
+   "creatures": [
+    "Mephitis"
+   ],
+   "ids": [
+    387,
+    388,
+    389,
+    390,
+    391
+   ]
+  }
+ ]
+}

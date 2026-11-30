@@ -204,11 +204,35 @@ check: `python worldart.py check --uo "..."` shows rounds 10-15 too.
 
 ---
 
+## 5. Sounds (after the art rounds, or alongside them when asked)
+
+The list is `tools/audio/SOUND-LIST.md`: every sound the game plays, most heard first, in rounds
+**A** everyday (footsteps, combat, clicks, doors, drops), **B** magic and skills, **C** creature voices (5 per
+family: idle, notice, attack, hurt, death; one row per sound), **E** the rest. Each row names the official sound
+being replaced and its length, so the new one fits the same moment. Nothing of the official sound is used.
+
+Two ways to make a sound (both go into the pack by `shardpack.py build`):
+
+1. **A recipe** (preferred): `python tools/audio/soundforge.py make <preset> 0xNNNN --seed N` writes
+   `tools/audio/recipes/0xNNNN.json` and a WAV in `tools/audio/out/` to listen to. Presets: `soundforge.py presets`
+   (footstep, hoofstep, click, page, swing, hit, metal, coins, magic, heal, fizzle, explosion, teleport, door, pour,
+   growl, squeak). Then edit the JSON (pitches, lengths, filters, layers; the format is at the top of
+   `soundforge.py`) and `soundforge.py render 0xNNNN` to hear it again. Different seeds give variations.
+2. **A finished WAV** in `tools/audio/sounds/0xNNNN.wav`: 22,050 Hz, mono, 16-bit. Only your own work or **CC0**
+   sounds (Freesound CC0, Kenney, OpenGameArt CC0), and every one gets a line in `tools/audio/CREDITS.md`
+   (file, source link, licence). Never anything cut from the official game files.
+
+Creature voices: make one family's 5 sounds together so they sound like the same creature (same base pitch and
+timbre: idle soft, notice short, attack sharp, hurt pained, death long and falling). Similar creatures share a
+family already. Check before pushing: `python tools/audio/soundforge.py check`.
+
+---
+
 ## Pushing
 
 ```
 git pull
-git add tools/animforge/models tools/animforge/MODELS.md tools/worldart/land tools/worldart/static tools/shardpack/gumps
+git add tools/animforge/models tools/animforge/MODELS.md tools/worldart/land tools/worldart/static tools/shardpack/gumps tools/audio/recipes tools/audio/sounds tools/audio/CREDITS.md
 git commit -m "Art: <what you added>"
 git push
 ```

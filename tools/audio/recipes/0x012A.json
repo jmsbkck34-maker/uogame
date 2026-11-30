@@ -1,0 +1,31 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.2,
+   "attack": 0.002,
+   "decay": 0.05,
+   "lowpass": 1591.5343941934848,
+   "lowpass_end": 400
+  },
+  {
+   "wave": "sine",
+   "length": 0.14,
+   "freq": 170.1522369176707,
+   "freq_end": 70,
+   "decay": 0.04,
+   "volume": 0.8
+  },
+  {
+   "wave": "noise",
+   "length": 0.08,
+   "delay": 0.07,
+   "decay": 0.02,
+   "lowpass": 2200,
+   "volume": 0.4
+  }
+ ],
+ "volume": 0.6,
+ "preset": "hoofstep",
+ "seed": 2
+}

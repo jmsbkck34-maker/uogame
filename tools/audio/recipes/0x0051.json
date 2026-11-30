@@ -1,0 +1,22 @@
+{
+ "layers": [
+  {
+   "wave": "square",
+   "length": 0.04,
+   "freq": 1602.5566918206966,
+   "freq_end": 900,
+   "attack": 0.001,
+   "decay": 0.01
+  },
+  {
+   "wave": "noise",
+   "length": 0.02,
+   "decay": 0.005,
+   "highpass": 2000,
+   "volume": 0.5
+  }
+ ],
+ "volume": 0.5,
+ "preset": "click",
+ "seed": 1
+}

@@ -11,12 +11,15 @@ Sources:
   tools/worldart/land/0xNNNN.png    64x64 ground texture  -> art (diamond tile) and texmaps (hills)
   tools/worldart/static/0xNNNN.png  object                -> art (static)
   tools/shardpack/gumps/0xNNNN.png  interface art        -> gumpart
+  tools/audio/recipes/0xNNNN.json   sound recipe          -> sound (rendered by tools/audio/soundforge.py)
+  tools/audio/sounds/0xNNNN.wav     finished sound        -> sound
   world art RGB samples                               -> radarcol.bin
 
 --uo reads tiledata.mul from your own UO install to find each ground tile's hill-texture number
 (just numbers). Without it, ground pieces get their flat tile only.
 """
 import argparse
+import json
 import os
 import re
 import struct
@@ -257,7 +260,14 @@ def build(out, uo=None):
     n_art = art.write(out, "art")
     n_tex = tex.write(out, "texmaps")
     n_gump = gumps.write(out, "gumpart")
-    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites -> {out}")
+    # Sounds: tools/audio (recipes rendered here, finished WAVs as they are). The client plays these first.
+    sys.path.insert(0, os.path.join(TOOLS, "audio"))
+    import soundforge  # noqa: E402
+    sounds = Pack()
+    for sid, data in soundforge.pack_entries():
+        sounds.add(sid, data)
+    n_snd = sounds.write(out, "sound")
+    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites, {n_snd} sounds -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")
 
@@ -297,7 +307,19 @@ def coverage():
         done = len(rounds[r] & built)
         print(f"  round {r}: {done}/{len(rounds[r])} ({100 * done // max(1, len(rounds[r]))}%)")
 
-    print("Not started yet: sounds and music, fonts, game text, the map, names and lore")
+    listing = os.path.join(TOOLS, "audio", "sound-list.json")
+    if os.path.exists(listing):
+        sys.path.insert(0, os.path.join(TOOLS, "audio"))
+        import soundforge  # noqa: E402
+        have_snd = set(soundforge.sources())
+        rows = json.load(open(listing, encoding="utf-8"))["sounds"]
+        print("Sounds (A everyday, B magic and skills, C creature voices, E the rest)")
+        for r in "ABCE":
+            ids = [s["id"] for s in rows if s["round"] == r]
+            done = sum(1 for i in ids if i in have_snd)
+            print(f"  round {r}: {done}/{len(ids)} ({100 * done // max(1, len(ids))}%)")
+
+    print("Not started yet: music, fonts, game text, the map, names and lore")
 
 
 if __name__ == "__main__":
