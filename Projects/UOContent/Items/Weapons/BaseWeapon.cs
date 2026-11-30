@@ -208,6 +208,10 @@ public abstract partial class BaseWeapon
         WeaponAttributes = new AosWeaponAttributes(this);
         SkillBonuses = new AosSkillBonuses(this);
         AosElementDamages = new AosElementAttributes(this);
+
+        // Shard custom: the game has 12 weapons; any other kind (loot, crafting, vendors, creature gear) becomes
+        // its replacement as soon as it exists.
+        Server.Custom.Combat.WeaponSet.OnCreated(this);
     }
 
     public virtual bool UseSkillMod => !Core.AOS;

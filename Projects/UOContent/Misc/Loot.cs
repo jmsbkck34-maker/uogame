@@ -64,20 +64,12 @@ namespace Server
             typeof(Lance), typeof(CrescentBlade)
         };
 
+        // Shard custom: the game's melee weapons (Custom/Combat/WeaponSet.cs); bows are in RangedWeaponTypes.
         public static Type[] WeaponTypes { get; } =
         {
-            typeof(Axe), typeof(BattleAxe), typeof(DoubleAxe),
-            typeof(ExecutionersAxe), typeof(Hatchet), typeof(LargeBattleAxe),
-            typeof(TwoHandedAxe), typeof(WarAxe), typeof(Club),
-            typeof(Mace), typeof(Maul), typeof(WarHammer),
-            typeof(WarMace), typeof(Bardiche), typeof(Halberd),
-            typeof(Spear), typeof(ShortSpear), typeof(Pitchfork),
-            typeof(WarFork), typeof(BlackStaff), typeof(GnarledStaff),
-            typeof(QuarterStaff), typeof(Broadsword), typeof(Cutlass),
-            typeof(Katana), typeof(Kryss), typeof(Longsword),
-            typeof(Scimitar), typeof(VikingSword), typeof(Pickaxe),
-            typeof(HammerPick), typeof(ButcherKnife), typeof(Cleaver),
-            typeof(Dagger), typeof(SkinningKnife), typeof(ShepherdsCrook)
+            typeof(Katana), typeof(Broadsword), typeof(DoubleAxe),
+            typeof(QuarterStaff), typeof(Mace), typeof(WarHammer),
+            typeof(Dagger), typeof(Kryss), typeof(Spear)
         };
 
         public static Type[] SERangedWeaponTypes { get; } =
