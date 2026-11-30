@@ -178,9 +178,11 @@ Each item as it lies on the ground or in your pack (object), and its picture on 
 | shields on the paperdoll | interface | 7 | paperdoll | 0xC4A0, 0xC594, 0xC596, 0xC730, 0xEBB0, 0xECA6, 0xEE40 |
 | jewelry on the paperdoll | interface | 2 | paperdoll | 0xC53D, 0xEC4D |
 
-## Round 15: 283 pieces (items: everything else you carry)
+## Round 15: 288 unique pieces (items: everything else you carry)
 
 Resources, reagents, potions, food, tools, bags and chests, books, scrolls, gems and the rest.
+
+Light fixtures include their paired lit and unlit graphics. The dark-source marker (0x1646) is excluded from the light art list.
 
 | Group | Type | Pieces | Kind | Art IDs |
 |---|---|---|---|---|
@@ -191,7 +193,7 @@ Resources, reagents, potions, food, tools, bags and chests, books, scrolls, gems
 | bags, boxes and chests | object | 25 | items | 0x0E7A, 0x2257, 0x280B-0x2812, 0x2814-0x2818, 0x2857-0x285E, 0x2D05, 0x2D07 |
 | games | object | 15 | items | 0x0FAA, 0x3584-0x3591 |
 | tools and skill items | object | 14 | items | 0x0DE9-0x0DEA, 0x0E05, 0x102C, 0x1940, 0x1BDA, 0x1BE0, 0x1EB9, 0x27AC, 0x27F7, 0x2805-0x2806, 0x2808, 0x2831 |
-| lights | object | 10 | items | 0x0B21, 0x0B23, 0x0B25, 0x1646, 0x1849, 0x24BC, 0x24BE, 0x24C2, 0x24C6, 0x24CA |
+| lights | object | 17 | items | 0x0B21, 0x0B23, 0x0B25, 0x1849, 0x24BC-0x24BE, 0x24C1-0x24CA |
 | resources (ore, logs, cloth, hides) | object | 10 | items | 0x0E1E, 0x1A9C, 0x1BEF, 0x1BFB, 0x315A-0x315B, 0x3192, 0x3194, 0x3199, 0x4077 |
 | plantsflowers | object | 6 | items | 0x1E0F-0x1E14 |
 | guilds | object | 3 | items | 0x14EF-0x14F0, 0x1869 |
