@@ -46,6 +46,9 @@ Name: "{group}\Join a friend's game"; Filename: "{app}\Play.cmd"; Parameters: "j
 Name: "{group}\Read me"; Filename: "{app}\README.txt"
 Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"; Tasks: desktopicon
 
+[UninstallDelete]
+Type: files; Name: "{app}\uo-path.txt"
+
 [Run]
 Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postinstall nowait skipifsilent shellexec; Check: UOInstalled
 
