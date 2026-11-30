@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**8140 of 9770 lines in our own words.**
+**8440 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -3493,7 +3493,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1078029 | window | 1 | SirHelper | yes |
 | 3000091 | window | 1 | OtherGuildInfo | yes |
 
-## Round D: 6299 lines, 4672 done (item and creature names, titles, everything else)
+## Round D: 6299 lines, 4972 done (item and creature names, titles, everything else)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -5134,18 +5134,18 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1010125 | other | 1 | MerchantTitles | yes |
 | 1010355 | other | 1 | BaseFactionTrap | yes |
 | 1010356 | other | 1 | BaseFactionTrap | yes |
-| 1010357 | other | 1 | BaseFactionTrap |  |
-| 1010481 | other | 1 | Mining |  |
-| 1010494 | other | 1 | NewPlayerTicket |  |
-| 1010495 | other | 1 | NewPlayerTicket |  |
-| 1010516 | other | 1 | Poisoning |  |
-| 1010539 | other | 1 | FactionExplosionTrap |  |
-| 1010540 | other | 1 | FactionSawTrap |  |
-| 1010541 | other | 1 | FactionSpikeTrap |  |
-| 1010542 | other | 1 | FactionGasTrap |  |
-| 1010543 | other | 1 | FactionExplosionTrap |  |
-| 1010544 | other | 1 | FactionSawTrap |  |
-| 1010545 | other | 1 | FactionSpikeTrap |  |
+| 1010357 | other | 1 | BaseFactionTrap | yes |
+| 1010481 | other | 1 | Mining | yes |
+| 1010494 | other | 1 | NewPlayerTicket | yes |
+| 1010495 | other | 1 | NewPlayerTicket | yes |
+| 1010516 | other | 1 | Poisoning | yes |
+| 1010539 | other | 1 | FactionExplosionTrap | yes |
+| 1010540 | other | 1 | FactionSawTrap | yes |
+| 1010541 | other | 1 | FactionSpikeTrap | yes |
+| 1010542 | other | 1 | FactionGasTrap | yes |
+| 1010543 | other | 1 | FactionExplosionTrap | yes |
+| 1010544 | other | 1 | FactionSawTrap | yes |
+| 1010545 | other | 1 | FactionSpikeTrap | yes |
 | 1011028 | other | 1 | StuckMenu | yes |
 | 1011029 | other | 1 | StuckMenu | yes |
 | 1011030 | other | 1 | StuckMenu | yes |
@@ -5154,9 +5154,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1011033 | other | 1 | StuckMenu | yes |
 | 1011057 | other | 1 | StuckMenu | yes |
 | 1011058 | other | 1 | StuckMenu | yes |
-| 1011145 | other | 1 | GuildChangeTypeGump |  |
+| 1011145 | other | 1 | GuildChangeTypeGump | yes |
 | 1011228 | name | 1 | BarrelParts | yes |
-| 1011253 | other | 1 | HouseGump |  |
+| 1011253 | other | 1 | HouseGump | yes |
 | 1011357 | other | 1 | PlayerVendorGumps | yes |
 | 1011358 | other | 1 | PlayerVendorGumps | yes |
 | 1011359 | other | 1 | PlayerVendorGumps | yes |
@@ -5207,10 +5207,10 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1011417 | other | 1 | PlayerVendorGumps | yes |
 | 1011418 | other | 1 | PlayerVendorGumps | yes |
 | 1011419 | other | 1 | PlayerVendorGumps | yes |
-| 1011421 | other | 1 | Minax |  |
-| 1011422 | other | 1 | CouncilOfMages |  |
-| 1011423 | other | 1 | TrueBritannians |  |
-| 1011424 | other | 1 | Shadowlords |  |
+| 1011421 | other | 1 | Minax | yes |
+| 1011422 | other | 1 | CouncilOfMages | yes |
+| 1011423 | other | 1 | TrueBritannians | yes |
+| 1011424 | other | 1 | Shadowlords | yes |
 | 1011433 | other | 1 | Britain | yes |
 | 1011434 | other | 1 | Trinsic | yes |
 | 1011435 | other | 1 | Moonglow | yes |
@@ -5222,10 +5222,10 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1011449 | other | 1 | CouncilOfMages |  |
 | 1011450 | other | 1 | TrueBritannians |  |
 | 1011451 | other | 1 | Shadowlords |  |
-| 1011453 | other | 1 | Minax |  |
-| 1011454 | other | 1 | TrueBritannians |  |
-| 1011455 | other | 1 | CouncilOfMages |  |
-| 1011456 | other | 1 | Shadowlords |  |
+| 1011453 | other | 1 | Minax | yes |
+| 1011454 | other | 1 | TrueBritannians | yes |
+| 1011455 | other | 1 | CouncilOfMages | yes |
+| 1011456 | other | 1 | Shadowlords | yes |
 | 1011463 | other | 1 | Minax | yes |
 | 1011464 | other | 1 | CouncilOfMages | yes |
 | 1011465 | other | 1 | TrueBritannians | yes |
@@ -5276,9 +5276,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1012000 | other | 1 | PublicMoongate | yes |
 | 1012001 | other | 1 | PublicMoongate | yes |
 | 1012002 | other | 1 | PublicMoongate | yes |
-| 1012012 | other | 1 | PublicMoongate |  |
-| 1012013 | other | 1 | PublicMoongate |  |
-| 1012014 | other | 1 | PublicMoongate |  |
+| 1012012 | other | 1 | PublicMoongate | yes |
+| 1012013 | other | 1 | PublicMoongate | yes |
+| 1012014 | other | 1 | PublicMoongate | yes |
 | 1012015 | other | 1 | PublicMoongate | yes |
 | 1012016 | other | 1 | PublicMoongate | yes |
 | 1012017 | other | 1 | PublicMoongate | yes |
@@ -5350,11 +5350,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1018019 | name | 1 | GuildDeclareWarGump | yes |
 | 1018020 | name | 1 | GuildAcceptWarGump | yes |
 | 1018021 | name | 1 | GuildDeclareWarGump | yes |
-| 1018022 | other | 1 | GuildChangeTypeGump |  |
-| 1018024 | other | 1 | GuildNamePrompt |  |
-| 1018025 | other | 1 | GuildAbbrvPrompt |  |
-| 1018028 | other | 1 | Guild |  |
-| 1018057 | other | 1 | LeaveFactionGump |  |
+| 1018022 | other | 1 | GuildChangeTypeGump | yes |
+| 1018024 | other | 1 | GuildNamePrompt | yes |
+| 1018025 | other | 1 | GuildAbbrvPrompt | yes |
+| 1018028 | other | 1 | Guild | yes |
+| 1018057 | other | 1 | LeaveFactionGump | yes |
 | 1018114 | other | 1 | AnimalForm | yes |
 | 1018214 | other | 1 | AnimalForm | yes |
 | 1018227 | other | 1 | BaseTalisman | yes |
@@ -5386,19 +5386,19 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1018360 | other | 1 | CustomHairstylist | yes |
 | 1018361 | other | 1 | CustomHairstylist | yes |
 | 1018362 | other | 1 | CustomHairstylist | yes |
-| 1018363 | other | 1 | CustomHairstylist |  |
-| 1018364 | other | 1 | CustomHairstylist |  |
+| 1018363 | other | 1 | CustomHairstylist | yes |
+| 1018364 | other | 1 | CustomHairstylist | yes |
 | 1019000 | other | 1 | PublicMoongate | yes |
 | 1019001 | other | 1 | PublicMoongate | yes |
 | 1019036 | other | 1 | PlayerMobile |  |
-| 1019038 | other | 1 | Account |  |
-| 1019059 | other | 1 | Titles |  |
+| 1019038 | other | 1 | Account | yes |
+| 1019059 | other | 1 | Titles | yes |
 | 1019060 | other | 1 | Titles | yes |
-| 1019061 | other | 1 | Titles |  |
-| 1019062 | other | 1 | Titles |  |
+| 1019061 | other | 1 | Titles | yes |
+| 1019062 | other | 1 | Titles | yes |
 | 1019063 | other | 1 | Titles | yes |
 | 1019064 | other | 1 | Titles | yes |
-| 1019065 | other | 1 | Titles |  |
+| 1019065 | other | 1 | Titles | yes |
 | 1019066 | other | 1 | Titles | yes |
 | 1020004 | item name | 1 | MagicArrowScroll | yes |
 | 1020005 | item name | 1 | NightSightScroll | yes |
@@ -6527,35 +6527,35 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1038005 | other | 1 | BaseArmor | yes |
 | 1038010 | other | 1 | BaseWeapon | yes |
 | 1038015 | other | 1 | BaseWeapon | yes |
-| 1038023 | other | 1 | Election |  |
-| 1038024 | other | 1 | Election |  |
+| 1038023 | other | 1 | Election | yes |
+| 1038024 | other | 1 | Election | yes |
 | 1038025 | other | 1 | Election | yes |
-| 1038027 | other | 1 | Election |  |
-| 1038029 | other | 1 | Election |  |
-| 1038030 | other | 1 | Election |  |
+| 1038027 | other | 1 | Election | yes |
+| 1038029 | other | 1 | Election | yes |
+| 1038030 | other | 1 | Election | yes |
 | 1038045 | other | 1 | Anatomy |  |
-| 1038166 | other | 1 | EvalInt |  |
-| 1038169 | other | 1 | EvalInt |  |
-| 1038202 | other | 1 | EvalInt |  |
-| 1038303 | other | 1 | Anatomy |  |
+| 1038166 | other | 1 | EvalInt | yes |
+| 1038169 | other | 1 | EvalInt | yes |
+| 1038202 | other | 1 | EvalInt | yes |
+| 1038303 | other | 1 | Anatomy | yes |
 | 1040001 | name | 1 | TribalBerry | yes |
-| 1040024 | other | 1 | PlayerMobile |  |
+| 1040024 | other | 1 | PlayerMobile | yes |
 | 1041006 | name | 1 | BallotBox | yes |
 | 1041007 | name | 1 | Banner | yes |
 | 1041030 | name | 1 | ChampionSpawn | yes |
-| 1041034 | other | 1 | Britain |  |
-| 1041035 | other | 1 | Trinsic |  |
-| 1041036 | other | 1 | Minoc |  |
-| 1041037 | other | 1 | Moonglow |  |
-| 1041038 | other | 1 | Yew |  |
-| 1041039 | other | 1 | Vesper |  |
-| 1041040 | other | 1 | SkaraBrae |  |
-| 1041041 | other | 1 | Magincia |  |
+| 1041034 | other | 1 | Britain | yes |
+| 1041035 | other | 1 | Trinsic | yes |
+| 1041036 | other | 1 | Minoc | yes |
+| 1041037 | other | 1 | Moonglow | yes |
+| 1041038 | other | 1 | Yew | yes |
+| 1041039 | other | 1 | Vesper | yes |
+| 1041040 | other | 1 | SkaraBrae | yes |
+| 1041041 | other | 1 | Magincia | yes |
 | 1041042 | name | 1 | StrongholdMonolith | yes |
-| 1041043 | other | 1 | Minax |  |
-| 1041044 | other | 1 | CouncilOfMages |  |
-| 1041045 | other | 1 | TrueBritannians |  |
-| 1041046 | other | 1 | Shadowlords |  |
+| 1041043 | other | 1 | Minax | yes |
+| 1041044 | other | 1 | CouncilOfMages | yes |
+| 1041045 | other | 1 | TrueBritannians | yes |
+| 1041046 | other | 1 | Shadowlords | yes |
 | 1041047 | name | 1 | FactionSawTrap | yes |
 | 1041050 | name | 1 | FlamingHead | yes |
 | 1041054 | name | 1 | GuildTeleporter | yes |
@@ -6607,12 +6607,12 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1041190 | other | 1 | PresetMap | yes |
 | 1041191 | other | 1 | PresetMap | yes |
 | 1041192 | other | 1 | PresetMap | yes |
-| 1041193 | other | 1 | PresetMap |  |
-| 1041194 | other | 1 | PresetMap |  |
+| 1041193 | other | 1 | PresetMap | yes |
+| 1041194 | other | 1 | PresetMap | yes |
 | 1041195 | other | 1 | PresetMap | yes |
 | 1041196 | other | 1 | PresetMap | yes |
 | 1041197 | other | 1 | PresetMap | yes |
-| 1041198 | other | 1 | PresetMap |  |
+| 1041198 | other | 1 | PresetMap | yes |
 | 1041199 | other | 1 | PresetMap | yes |
 | 1041200 | other | 1 | PresetMap | yes |
 | 1041201 | other | 1 | PresetMap | yes |
@@ -6684,41 +6684,41 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1041374 | name | 1 | DaemonHelm | yes |
 | 1041375 | name | 1 | DaemonLegs | yes |
 | 1041381 | other | 1 | Minax | yes |
-| 1041382 | other | 1 | CouncilOfMages |  |
-| 1041383 | other | 1 | TrueBritannians |  |
-| 1041384 | other | 1 | Shadowlords |  |
-| 1041386 | other | 1 | Britain |  |
-| 1041387 | other | 1 | Trinsic |  |
-| 1041388 | other | 1 | Minoc |  |
-| 1041389 | other | 1 | Moonglow |  |
-| 1041390 | other | 1 | Yew |  |
-| 1041391 | other | 1 | Vesper |  |
-| 1041392 | other | 1 | SkaraBrae |  |
-| 1041393 | other | 1 | Magincia |  |
+| 1041382 | other | 1 | CouncilOfMages | yes |
+| 1041383 | other | 1 | TrueBritannians | yes |
+| 1041384 | other | 1 | Shadowlords | yes |
+| 1041386 | other | 1 | Britain | yes |
+| 1041387 | other | 1 | Trinsic | yes |
+| 1041388 | other | 1 | Minoc | yes |
+| 1041389 | other | 1 | Moonglow | yes |
+| 1041390 | other | 1 | Yew | yes |
+| 1041391 | other | 1 | Vesper | yes |
+| 1041392 | other | 1 | SkaraBrae | yes |
+| 1041393 | other | 1 | Magincia | yes |
 | 1041395 | other | 1 | Britain | yes |
 | 1041396 | other | 1 | Trinsic | yes |
 | 1041397 | other | 1 | Minoc | yes |
 | 1041398 | other | 1 | Moonglow | yes |
 | 1041399 | other | 1 | Yew | yes |
 | 1041400 | other | 1 | Vesper | yes |
-| 1041401 | other | 1 | SkaraBrae |  |
+| 1041401 | other | 1 | SkaraBrae | yes |
 | 1041402 | other | 1 | Magincia | yes |
 | 1041403 | name | 1 | TownMonolith | yes |
-| 1041404 | other | 1 | Britain |  |
-| 1041405 | other | 1 | Trinsic |  |
-| 1041406 | other | 1 | Minoc |  |
-| 1041407 | other | 1 | Moonglow |  |
-| 1041408 | other | 1 | Yew |  |
-| 1041409 | other | 1 | Vesper |  |
-| 1041410 | other | 1 | SkaraBrae |  |
-| 1041411 | other | 1 | Magincia |  |
+| 1041404 | other | 1 | Britain | yes |
+| 1041405 | other | 1 | Trinsic | yes |
+| 1041406 | other | 1 | Minoc | yes |
+| 1041407 | other | 1 | Moonglow | yes |
+| 1041408 | other | 1 | Yew | yes |
+| 1041409 | other | 1 | Vesper | yes |
+| 1041410 | other | 1 | SkaraBrae | yes |
+| 1041411 | other | 1 | Magincia | yes |
 | 1041413 | other | 1 | Britain | yes |
 | 1041414 | other | 1 | Trinsic | yes |
 | 1041415 | other | 1 | Minoc | yes |
 | 1041416 | other | 1 | Moonglow | yes |
 | 1041417 | other | 1 | Yew | yes |
 | 1041418 | other | 1 | Vesper | yes |
-| 1041419 | other | 1 | SkaraBrae |  |
+| 1041419 | other | 1 | SkaraBrae | yes |
 | 1041420 | other | 1 | Magincia | yes |
 | 1041421 | name | 1 | WristWatch | yes |
 | 1041424 | name | 1 | FireworksWand | yes |
@@ -6735,91 +6735,91 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1041497 | name | 1 | RangerChest | yes |
 | 1041507 | name | 1 | TreasureMap | yes |
 | 1041508 | name | 1 | FactionTrapRemovalKit | yes |
-| 1041525 | other | 1 | HelpGump |  |
+| 1041525 | other | 1 | HelpGump | yes |
 | 1041601 | name | 1 | TransferItem | yes |
 | 1041619 | other | 1 | PotionKeg | yes |
 | 1041620 | other | 1 | PotionKeg | yes |
 | 1041641 | other | 1 | PotionKeg | yes |
 | 1042083 | other | 1 | DyeTub | yes |
-| 1042162 | other | 1 | MerchantTitles |  |
-| 1042201 | other | 1 | FactionHorseVendor |  |
-| 1042252 | other | 1 | Minax |  |
-| 1042253 | other | 1 | CouncilOfMages |  |
-| 1042254 | other | 1 | TrueBritannians |  |
-| 1042255 | other | 1 | Shadowlords |  |
+| 1042162 | other | 1 | MerchantTitles | yes |
+| 1042201 | other | 1 | FactionHorseVendor | yes |
+| 1042252 | other | 1 | Minax | yes |
+| 1042253 | other | 1 | CouncilOfMages | yes |
+| 1042254 | other | 1 | TrueBritannians | yes |
+| 1042255 | other | 1 | Shadowlords | yes |
 | 1042347 | other | 1 | AOS | yes |
 | 1042404 | other | 1 | DefInscription | yes |
-| 1042416 | other | 1 | LeatherDyeTub |  |
-| 1042418 | other | 1 | LeatherDyeTub |  |
+| 1042416 | other | 1 | LeatherDyeTub | yes |
+| 1042418 | other | 1 | LeatherDyeTub | yes |
 | 1042613 | name | 1 | DefTinkering | yes |
-| 1042666 | other | 1 | Anatomy |  |
-| 1042673 | other | 1 | Banker |  |
-| 1042679 | other | 1 | BountyBoard |  |
+| 1042666 | other | 1 | Anatomy | yes |
+| 1042673 | other | 1 | Banker | yes |
+| 1042679 | other | 1 | BountyBoard | yes |
 | 1042684 | other | 1 | Ingots | yes |
 | 1042692 | other | 1 | Ingots | yes |
-| 1042712 | other | 1 | DetectHidden |  |
-| 1042722 | other | 1 | EscortObjective |  |
+| 1042712 | other | 1 | DetectHidden | yes |
+| 1042722 | other | 1 | EscortObjective | yes |
 | 1042733 | name | 1 | PlayerMobile | yes |
-| 1042734 | other | 1 | PlayerMobile |  |
-| 1042735 | other | 1 | PlayerMobile |  |
-| 1042767 | other | 1 | BaseEscortable |  |
-| 1042768 | other | 1 | BaseEscortable |  |
-| 1042770 | other | 1 | BaseEscortable |  |
-| 1042771 | other | 1 | BaseEscortable |  |
+| 1042734 | other | 1 | PlayerMobile | yes |
+| 1042735 | other | 1 | PlayerMobile | yes |
+| 1042767 | other | 1 | BaseEscortable | yes |
+| 1042768 | other | 1 | BaseEscortable | yes |
+| 1042770 | other | 1 | BaseEscortable | yes |
+| 1042771 | other | 1 | BaseEscortable | yes |
 | 1042773 | other | 1 | BaseEscortable |  |
 | 1042774 | other | 1 | BaseEscortable |  |
-| 1042776 | other | 1 | BaseEscortable |  |
+| 1042776 | other | 1 | BaseEscortable | yes |
 | 1042777 | other | 1 | BaseEscortable |  |
-| 1042778 | other | 1 | BaseEscortable |  |
+| 1042778 | other | 1 | BaseEscortable | yes |
 | 1042779 | other | 1 | BaseEscortable |  |
-| 1042780 | other | 1 | BaseEscortable |  |
+| 1042780 | other | 1 | BaseEscortable | yes |
 | 1042782 | other | 1 | BaseEscortable |  |
 | 1042783 | other | 1 | BaseEscortable |  |
 | 1042785 | other | 1 | BaseEscortable |  |
-| 1042786 | other | 1 | BaseEscortable |  |
+| 1042786 | other | 1 | BaseEscortable | yes |
 | 1042788 | other | 1 | BaseEscortable |  |
-| 1042789 | other | 1 | BaseEscortable |  |
-| 1042791 | other | 1 | BaseEscortable |  |
+| 1042789 | other | 1 | BaseEscortable | yes |
+| 1042791 | other | 1 | BaseEscortable | yes |
 | 1042792 | other | 1 | BaseEscortable |  |
-| 1042794 | other | 1 | BaseEscortable |  |
+| 1042794 | other | 1 | BaseEscortable | yes |
 | 1042795 | other | 1 | BaseEscortable |  |
-| 1042797 | other | 1 | BaseEscortable |  |
-| 1042798 | other | 1 | BaseEscortable |  |
+| 1042797 | other | 1 | BaseEscortable | yes |
+| 1042798 | other | 1 | BaseEscortable | yes |
 | 1042800 | other | 1 | BaseEscortable |  |
-| 1042801 | other | 1 | BaseEscortable |  |
-| 1042803 | other | 1 | BaseEscortable |  |
-| 1042804 | other | 1 | BaseEscortable |  |
-| 1042811 | other | 1 | BaseEscortable |  |
-| 1042812 | other | 1 | BaseEscortable |  |
-| 1042813 | other | 1 | BaseEscortable |  |
-| 1042815 | other | 1 | BaseEscortable |  |
-| 1042816 | other | 1 | BaseEscortable |  |
-| 1042817 | other | 1 | BaseEscortable |  |
-| 1042818 | other | 1 | BaseEscortable |  |
-| 1042819 | other | 1 | BaseEscortable |  |
-| 1042820 | other | 1 | BaseEscortable |  |
-| 1042821 | other | 1 | BaseEscortable |  |
-| 1042822 | other | 1 | BaseEscortable |  |
-| 1042824 | other | 1 | BaseEscortable |  |
-| 1042825 | other | 1 | BaseEscortable |  |
-| 1042826 | other | 1 | BaseEscortable |  |
-| 1042827 | other | 1 | BaseEscortable |  |
-| 1042828 | other | 1 | BaseEscortable |  |
-| 1042829 | other | 1 | BaseEscortable |  |
-| 1042830 | other | 1 | BaseEscortable |  |
-| 1042831 | other | 1 | BaseEscortable |  |
-| 1042832 | other | 1 | BaseEscortable |  |
-| 1042833 | other | 1 | BaseEscortable |  |
-| 1042834 | other | 1 | BaseEscortable |  |
-| 1042835 | other | 1 | BaseEscortable |  |
-| 1042836 | other | 1 | BaseEscortable |  |
+| 1042801 | other | 1 | BaseEscortable | yes |
+| 1042803 | other | 1 | BaseEscortable | yes |
+| 1042804 | other | 1 | BaseEscortable | yes |
+| 1042811 | other | 1 | BaseEscortable | yes |
+| 1042812 | other | 1 | BaseEscortable | yes |
+| 1042813 | other | 1 | BaseEscortable | yes |
+| 1042815 | other | 1 | BaseEscortable | yes |
+| 1042816 | other | 1 | BaseEscortable | yes |
+| 1042817 | other | 1 | BaseEscortable | yes |
+| 1042818 | other | 1 | BaseEscortable | yes |
+| 1042819 | other | 1 | BaseEscortable | yes |
+| 1042820 | other | 1 | BaseEscortable | yes |
+| 1042821 | other | 1 | BaseEscortable | yes |
+| 1042822 | other | 1 | BaseEscortable | yes |
+| 1042824 | other | 1 | BaseEscortable | yes |
+| 1042825 | other | 1 | BaseEscortable | yes |
+| 1042826 | other | 1 | BaseEscortable | yes |
+| 1042827 | other | 1 | BaseEscortable | yes |
+| 1042828 | other | 1 | BaseEscortable | yes |
+| 1042829 | other | 1 | BaseEscortable | yes |
+| 1042830 | other | 1 | BaseEscortable | yes |
+| 1042831 | other | 1 | BaseEscortable | yes |
+| 1042832 | other | 1 | BaseEscortable | yes |
+| 1042833 | other | 1 | BaseEscortable | yes |
+| 1042834 | other | 1 | BaseEscortable | yes |
+| 1042835 | other | 1 | BaseEscortable | yes |
+| 1042836 | other | 1 | BaseEscortable | yes |
 | 1042845 | other | 1 | Ore | yes |
 | 1042853 | other | 1 | Ore | yes |
-| 1042874 | other | 1 | BaseBoat |  |
-| 1042875 | other | 1 | BaseBoat |  |
+| 1042874 | other | 1 | BaseBoat | yes |
+| 1042875 | other | 1 | BaseBoat | yes |
 | 1042876 | other | 1 | BaseBoat | yes |
-| 1042883 | other | 1 | BaseBoat |  |
-| 1042950 | other | 1 | Clocks |  |
+| 1042883 | other | 1 | BaseBoat | yes |
+| 1042950 | other | 1 | Clocks | yes |
 | 1042951 | other | 1 | Clocks | yes |
 | 1042952 | other | 1 | Clocks | yes |
 | 1042953 | other | 1 | Clocks | yes |
@@ -6836,23 +6836,23 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1042994 | name | 1 | Beverage | yes |
 | 1043000 | name | 1 | Beverage | yes |
 | 1043010 | other | 1 | BaseBoat | yes |
-| 1043011 | other | 1 | BaseBoat |  |
-| 1043012 | other | 1 | BaseBoat |  |
+| 1043011 | other | 1 | BaseBoat | yes |
+| 1043012 | other | 1 | BaseBoat | yes |
 | 1043013 | other | 1 | BaseBoat | yes |
-| 1043014 | other | 1 | BaseBoat |  |
-| 1043015 | other | 1 | BaseBoat |  |
+| 1043014 | other | 1 | BaseBoat | yes |
+| 1043015 | other | 1 | BaseBoat | yes |
 | 1043059 | name | 1 | OnSpeech | yes |
 | 1043107 | other | 1 | OnSpeech | yes |
 | 1043149 | other | 1 | MilitiaCanoneer | yes |
 | 1043301 | other | 1 | PlayerVendor |  |
 | 1044017 | other | 1 | CraftGump | yes |
-| 1044059 | other | 1 | CraftGumpItem |  |
+| 1044059 | other | 1 | CraftGumpItem | yes |
 | 1044060 | other | 1 | AOS | yes |
 | 1044063 | other | 1 | BaseWand | yes |
 | 1044067 | other | 1 | BOBFilterGump | yes |
 | 1044094 | other | 1 | BOBFilterGump | yes |
 | 1044111 | other | 1 | EnemyOfOne | yes |
-| 1044152 | other | 1 | CraftGumpItem |  |
+| 1044152 | other | 1 | CraftGumpItem | yes |
 | 1044158 | name | 1 | DefTinkering | yes |
 | 1044159 | name | 1 | DefTinkering | yes |
 | 1044160 | name | 1 | DefTinkering | yes |
@@ -6864,9 +6864,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044169 | name | 1 | DefTinkering | yes |
 | 1044172 | other | 1 | DefTinkering | yes |
 | 1044175 | name | 1 | DefTinkering | yes |
-| 1044185 | other | 1 | DefTinkering |  |
-| 1044194 | other | 1 | DefTinkering |  |
-| 1044212 | other | 1 | DefTinkering |  |
+| 1044185 | other | 1 | DefTinkering | yes |
+| 1044194 | other | 1 | DefTinkering | yes |
+| 1044212 | other | 1 | DefTinkering | yes |
 | 1044234 | other | 1 | DefTinkering | yes |
 | 1044236 | other | 1 | DefBlacksmithy | yes |
 | 1044237 | other | 1 | DefBlacksmithy | yes |
@@ -6877,9 +6877,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044256 | name | 1 | DefTinkering | yes |
 | 1044257 | name | 1 | DefTinkering | yes |
 | 1044266 | other | 1 | Resmelt | yes |
-| 1044269 | other | 1 | Resmelt |  |
-| 1044270 | other | 1 | Resmelt |  |
-| 1044282 | other | 1 | Repair |  |
+| 1044269 | other | 1 | Resmelt | yes |
+| 1044270 | other | 1 | Resmelt | yes |
+| 1044282 | other | 1 | Repair | yes |
 | 1044288 | name | 1 | DefCarpentry | yes |
 | 1044289 | other | 1 | DefCarpentry | yes |
 | 1044300 | name | 1 | DefCarpentry | yes |
@@ -6899,9 +6899,9 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044317 | name | 1 | DefCarpentry | yes |
 | 1044320 | name | 1 | DefCarpentry | yes |
 | 1044339 | name | 1 | DefCarpentry | yes |
-| 1044368 | other | 1 | DefAlchemy |  |
+| 1044368 | other | 1 | DefAlchemy | yes |
 | 1044369 | other | 1 | DefInscription | yes |
-| 1044379 | other | 1 | CraftGumpItem |  |
+| 1044379 | other | 1 | CraftGumpItem | yes |
 | 1044381 | other | 1 | DefInscription | yes |
 | 1044395 | other | 1 | DefCarpentry | yes |
 | 1044445 | other | 1 | DefInscription | yes |
@@ -6921,11 +6921,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044484 | other | 1 | DefCooking | yes |
 | 1044485 | name | 1 | DefCooking | yes |
 | 1044486 | other | 1 | DefCooking | yes |
-| 1044487 | other | 1 | CraftItem |  |
+| 1044487 | other | 1 | CraftItem | yes |
 | 1044489 | name | 1 | DefCooking | yes |
 | 1044490 | name | 1 | DefCooking | yes |
-| 1044491 | other | 1 | CraftItem |  |
-| 1044493 | other | 1 | CraftItem |  |
+| 1044491 | other | 1 | CraftItem | yes |
+| 1044493 | other | 1 | CraftItem | yes |
 | 1044505 | name | 1 | DefMasonry | yes |
 | 1044506 | name | 1 | DefMasonry | yes |
 | 1044507 | name | 1 | DefMasonry | yes |
@@ -6938,7 +6938,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044522 | name | 1 | DefCooking | yes |
 | 1044523 | other | 1 | DefCooking | yes |
 | 1044524 | name | 1 | DefCooking | yes |
-| 1044526 | other | 1 | DefMasonry |  |
+| 1044526 | other | 1 | DefMasonry | yes |
 | 1044532 | other | 1 | DefAlchemy | yes |
 | 1044538 | name | 1 | DefAlchemy | yes |
 | 1044539 | other | 1 | DefAlchemy | yes |
@@ -6962,7 +6962,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044557 | other | 1 | DefAlchemy | yes |
 | 1044559 | other | 1 | RunicFletcherTool | yes |
 | 1044570 | other | 1 | DefTinkering | yes |
-| 1044573 | other | 1 | DefTinkering |  |
+| 1044573 | other | 1 | DefTinkering | yes |
 | 1044593 | name | 1 | DefTinkering | yes |
 | 1044597 | other | 1 | DefTinkering | yes |
 | 1044600 | other | 1 | DefTinkering | yes |
@@ -6983,12 +6983,12 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1044623 | name | 1 | DefGlassblowing | yes |
 | 1044624 | name | 1 | DefGlassblowing | yes |
 | 1044626 | name | 1 | Sand | yes |
-| 1044628 | other | 1 | DefGlassblowing |  |
-| 1044630 | other | 1 | Mining |  |
-| 1044631 | other | 1 | Mining |  |
-| 1044632 | other | 1 | Mining |  |
-| 1044633 | other | 1 | DefMasonry |  |
-| 1044634 | other | 1 | DefGlassblowing |  |
+| 1044628 | other | 1 | DefGlassblowing | yes |
+| 1044630 | other | 1 | Mining | yes |
+| 1044631 | other | 1 | Mining | yes |
+| 1044632 | other | 1 | Mining | yes |
+| 1044633 | other | 1 | DefMasonry | yes |
+| 1044634 | other | 1 | DefGlassblowing | yes |
 | 1045122 | name | 1 | GlovesOfMining | yes |
 | 1045123 | name | 1 | GlovesOfMining | yes |
 | 1045124 | name | 1 | GlovesOfMining | yes |
@@ -6996,8 +6996,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1045126 | name | 1 | SturdyPickaxe | yes |
 | 1045127 | name | 1 | AncientSmithyHammer | yes |
 | 1045128 | other | 1 | RunicHammer | yes |
-| 1045155 | other | 1 | LargeBODGump |  |
-| 1046039 | other | 1 | Objectives |  |
+| 1045155 | other | 1 | LargeBODGump | yes |
+| 1046039 | other | 1 | Objectives | yes |
 | 1046226 | name | 1 | EnchantedSextant | yes |
 | 1046258 | name | 1 | MLQuest | yes |
 | 1046430 | name | 1 | DefBlacksmithy | yes |
@@ -7008,42 +7008,42 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1046460 | other | 1 | DefCooking | yes |
 | 1046461 | other | 1 | DefCooking | yes |
 | 1046462 | other | 1 | EnchantedSextant | yes |
-| 1047005 | other | 1 | Repair |  |
-| 1047013 | other | 1 | RepairDeed |  |
+| 1047005 | other | 1 | Repair | yes |
+| 1047013 | other | 1 | RepairDeed | yes |
 | 1047017 | name | 1 | CommodityDeed | yes |
 | 1047022 | other | 1 | Leathers | yes |
 | 1047023 | other | 1 | Hides | yes |
-| 1047024 | other | 1 | CommodityDeed |  |
-| 1047028 | other | 1 | CommodityDeed |  |
-| 1047029 | other | 1 | CommodityDeed |  |
+| 1047024 | other | 1 | CommodityDeed | yes |
+| 1047028 | other | 1 | CommodityDeed | yes |
+| 1047029 | other | 1 | CommodityDeed | yes |
 | 1047030 | other | 1 | CommodityDeed | yes |
-| 1048002 | other | 1 | EnchantedSextant |  |
-| 1048010 | other | 1 | EnchantedSextant |  |
-| 1048018 | other | 1 | EnchantedSextant |  |
-| 1048019 | other | 1 | EnchantedSextant |  |
-| 1048020 | other | 1 | EnchantedSextant |  |
-| 1048021 | other | 1 | EnchantedSextant |  |
-| 1048135 | other | 1 | DyeTub |  |
-| 1048136 | other | 1 | DefAlchemy |  |
-| 1048176 | other | 1 | CraftGumpItem |  |
+| 1048002 | other | 1 | EnchantedSextant | yes |
+| 1048010 | other | 1 | EnchantedSextant | yes |
+| 1048018 | other | 1 | EnchantedSextant | yes |
+| 1048019 | other | 1 | EnchantedSextant | yes |
+| 1048020 | other | 1 | EnchantedSextant | yes |
+| 1048021 | other | 1 | EnchantedSextant | yes |
+| 1048135 | other | 1 | DyeTub | yes |
+| 1048136 | other | 1 | DefAlchemy | yes |
+| 1048176 | other | 1 | CraftGumpItem | yes |
 | 1049007 | name | 1 | UzeraanTurmoilQuest | yes |
 | 1049008 | other | 1 | UzeraanTurmoilQuest |  |
 | 1049016 | other | 1 | QuestSystem | yes |
 | 1049017 | other | 1 | QuestSystem | yes |
 | 1049065 | name | 1 | ProspectorsTool | yes |
-| 1049077 | other | 1 | QuestObjective |  |
-| 1049078 | other | 1 | QuestObjective |  |
+| 1049077 | other | 1 | QuestObjective | yes |
+| 1049078 | other | 1 | QuestObjective | yes |
 | 1049082 | name | 1 | PowderOfTemperament | yes |
 | 1049088 | other | 1 | Conversations |  |
 | 1049089 | other | 1 | Objectives |  |
 | 1049091 | other | 1 | Objectives |  |
-| 1049098 | other | 1 | MilitiaCanoneer |  |
+| 1049098 | other | 1 | MilitiaCanoneer | yes |
 | 1049114 | name | 1 | HornOfRetreat | yes |
 | 1049118 | name | 1 | SchmendrickScrollOfPower | yes |
 | 1049119 | other | 1 | Conversations |  |
 | 1049120 | other | 1 | Objectives |  |
-| 1049121 | other | 1 | BoltOfCloth |  |
-| 1049122 | other | 1 | BoltOfCloth |  |
+| 1049121 | other | 1 | BoltOfCloth | yes |
+| 1049122 | other | 1 | BoltOfCloth | yes |
 | 1049151 | other | 1 | DefTailoring | yes |
 | 1049152 | other | 1 | DefTailoring | yes |
 | 1049153 | other | 1 | DefTailoring | yes |
@@ -7055,8 +7055,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049326 | other | 1 | Conversations |  |
 | 1049327 | other | 1 | Objectives |  |
 | 1049329 | other | 1 | Conversations |  |
-| 1049330 | other | 1 | Objectives |  |
-| 1049332 | other | 1 | Objectives |  |
+| 1049330 | other | 1 | Objectives | yes |
+| 1049332 | other | 1 | Objectives | yes |
 | 1049333 | other | 1 | Conversations |  |
 | 1049334 | other | 1 | Objectives |  |
 | 1049335 | other | 1 | Conversations |  |
@@ -7089,8 +7089,8 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049402 | name | 1 | StretchedHides | yes |
 | 1049403 | name | 1 | StretchedHides | yes |
 | 1049404 | name | 1 | StretchedHides | yes |
-| 1049455 | other | 1 | Ethereals |  |
-| 1049458 | other | 1 | StatCapScroll |  |
+| 1049455 | other | 1 | Ethereals | yes |
+| 1049458 | other | 1 | StatCapScroll | yes |
 | 1049470 | name | 1 | AOS | yes |
 | 1049471 | name | 1 | AOS | yes |
 | 1049472 | name | 1 | AOS | yes |
@@ -7113,7 +7113,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049577 | other | 1 | AnimalLore | yes |
 | 1049635 | other | 1 | PowerScroll | yes |
 | 1049660 | other | 1 | Conversations |  |
-| 1049670 | other | 1 | Bandage |  |
+| 1049670 | other | 1 | Bandage | yes |
 | 1049684 | other | 1 | Leathers | yes |
 | 1049687 | other | 1 | Hides | yes |
 | 1049706 | other | 1 | BOBFilterGump | yes |
@@ -7134,7 +7134,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049739 | other | 1 | RewardSystem | yes |
 | 1049750 | other | 1 | RewardSystem | yes |
 | 1049751 | other | 1 | RewardSystem | yes |
-| 1049752 | other | 1 | RewardSystem |  |
+| 1049752 | other | 1 | RewardSystem | yes |
 | 1049753 | other | 1 | RewardSystem | yes |
 | 1049754 | other | 1 | RewardSystem | yes |
 | 1049756 | other | 1 | RewardSystem | yes |
@@ -7152,29 +7152,29 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1049771 | name | 1 | DecorativeShield | yes |
 | 1049772 | name | 1 | HangingSkeleton | yes |
 | 1049773 | name | 1 | StoneAnkh | yes |
-| 1049774 | other | 1 | RunebookDyeTub |  |
-| 1049775 | other | 1 | RunebookDyeTub |  |
+| 1049774 | other | 1 | RunebookDyeTub | yes |
+| 1049775 | other | 1 | RunebookDyeTub | yes |
 | 1049777 | other | 1 | StatuetteDyeTub | yes |
-| 1049778 | other | 1 | StatuetteDyeTub |  |
+| 1049778 | other | 1 | StatuetteDyeTub | yes |
 | 1049786 | name | 1 | RewardCake | yes |
 | 1050001 | other | 1 | LeverPuzzleController |  |
-| 1050003 | other | 1 | LeverPuzzleController |  |
-| 1050004 | other | 1 | LeverPuzzleController |  |
-| 1050007 | other | 1 | LeverPuzzleController |  |
-| 1050009 | other | 1 | LeverPuzzleController |  |
+| 1050003 | other | 1 | LeverPuzzleController | yes |
+| 1050004 | other | 1 | LeverPuzzleController | yes |
+| 1050007 | other | 1 | LeverPuzzleController | yes |
+| 1050009 | other | 1 | LeverPuzzleController | yes |
 | 1050018 | name | 1 | BellOfTheDead | yes |
 | 1050020 | other | 1 | TheSummoningQuest |  |
 | 1050021 | other | 1 | Conversations |  |
 | 1050025 | name | 1 | TheSummoningQuest | yes |
-| 1050026 | other | 1 | Objectives |  |
+| 1050026 | other | 1 | Objectives | yes |
 | 1050027 | other | 1 | Conversations |  |
-| 1050037 | other | 1 | Objectives |  |
-| 1050056 | other | 1 | LeverPuzzleController |  |
-| 1050057 | other | 1 | LeverPuzzleController |  |
-| 1052044 | other | 1 | VirtueInfoGump |  |
-| 1052045 | other | 1 | VirtueInfoGump |  |
-| 1052046 | other | 1 | VirtueInfoGump |  |
-| 1052049 | other | 1 | VirtueInfoGump |  |
+| 1050037 | other | 1 | Objectives | yes |
+| 1050056 | other | 1 | LeverPuzzleController | yes |
+| 1050057 | other | 1 | LeverPuzzleController | yes |
+| 1052044 | other | 1 | VirtueInfoGump | yes |
+| 1052045 | other | 1 | VirtueInfoGump | yes |
+| 1052046 | other | 1 | VirtueInfoGump | yes |
+| 1052049 | other | 1 | VirtueInfoGump | yes |
 | 1052051 | name | 1 | VirtueStatusGump | yes |
 | 1052053 | name | 1 | VirtueStatusGump | yes |
 | 1052056 | name | 1 | VirtueStatusGump | yes |
@@ -7183,27 +7183,27 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1052060 | name | 1 | VirtueStatusGump | yes |
 | 1052070 | name | 1 | VirtueSystem | yes |
 | 1053000 | name | 1 | VirtueStatusGump | yes |
-| 1053033 | other | 1 | PlagueBeast |  |
-| 1053055 | other | 1 | ReproductionGump |  |
-| 1053058 | other | 1 | ReproductionGump |  |
-| 1053059 | other | 1 | ReproductionGump |  |
-| 1053060 | other | 1 | ReproductionGump |  |
-| 1053061 | other | 1 | ReproductionGump |  |
-| 1053062 | other | 1 | ReproductionGump |  |
-| 1053063 | other | 1 | ReproductionGump |  |
-| 1053065 | other | 1 | PlantItem |  |
-| 1053066 | other | 1 | PlantItem |  |
-| 1053067 | other | 1 | PlantItem |  |
-| 1053068 | other | 1 | PlantItem |  |
-| 1053070 | other | 1 | PollinateTarget |  |
-| 1053071 | other | 1 | PollinateTarget |  |
-| 1053072 | other | 1 | PollinateTarget |  |
-| 1053073 | other | 1 | PollinateTarget |  |
-| 1053074 | other | 1 | PollinateTarget |  |
-| 1053075 | other | 1 | PollinateTarget |  |
-| 1053076 | other | 1 | PollinateTarget |  |
+| 1053033 | other | 1 | PlagueBeast | yes |
+| 1053055 | other | 1 | ReproductionGump | yes |
+| 1053058 | other | 1 | ReproductionGump | yes |
+| 1053059 | other | 1 | ReproductionGump | yes |
+| 1053060 | other | 1 | ReproductionGump | yes |
+| 1053061 | other | 1 | ReproductionGump | yes |
+| 1053062 | other | 1 | ReproductionGump | yes |
+| 1053063 | other | 1 | ReproductionGump | yes |
+| 1053065 | other | 1 | PlantItem | yes |
+| 1053066 | other | 1 | PlantItem | yes |
+| 1053067 | other | 1 | PlantItem | yes |
+| 1053068 | other | 1 | PlantItem | yes |
+| 1053070 | other | 1 | PollinateTarget | yes |
+| 1053071 | other | 1 | PollinateTarget | yes |
+| 1053072 | other | 1 | PollinateTarget | yes |
+| 1053073 | other | 1 | PollinateTarget | yes |
+| 1053074 | other | 1 | PollinateTarget | yes |
+| 1053075 | other | 1 | PollinateTarget | yes |
+| 1053076 | other | 1 | PollinateTarget | yes |
 | 1053077 | other | 1 | SetToDecorativeGump |  |
-| 1053100 | other | 1 | BaseArmor |  |
+| 1053100 | other | 1 | BaseArmor | yes |
 | 1053109 | other | 1 | ResourceInfo | yes |
 | 1053123 | name | 1 | RedLeaves | yes |
 | 1053129 | other | 1 | ResourceInfo | yes |
@@ -7248,28 +7248,28 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1054083 | other | 1 | SolenMatriarchQuest |  |
 | 1054084 | other | 1 | Conversations |  |
 | 1054085 | other | 1 | Objectives | yes |
-| 1054086 | other | 1 | Objectives |  |
+| 1054086 | other | 1 | Objectives | yes |
 | 1054087 | other | 1 | Objectives | yes |
-| 1054088 | other | 1 | Objectives |  |
+| 1054088 | other | 1 | Objectives | yes |
 | 1054089 | other | 1 | Conversations |  |
 | 1054090 | other | 1 | Objectives |  |
 | 1054091 | other | 1 | Conversations |  |
-| 1054092 | other | 1 | Objectives |  |
+| 1054092 | other | 1 | Objectives | yes |
 | 1054094 | other | 1 | Conversations |  |
-| 1054095 | other | 1 | Objectives |  |
+| 1054095 | other | 1 | Objectives | yes |
 | 1054096 | other | 1 | Conversations |  |
 | 1054097 | other | 1 | Conversations |  |
-| 1054098 | other | 1 | Objectives |  |
+| 1054098 | other | 1 | Objectives | yes |
 | 1054099 | other | 1 | Conversations |  |
 | 1054101 | other | 1 | Conversations |  |
 | 1054102 | other | 1 | Conversations |  |
 | 1054104 | name | 1 | BagOfSending | yes |
-| 1054107 | other | 1 | BagOfSending |  |
+| 1054107 | other | 1 | BagOfSending | yes |
 | 1054129 | name | 1 | BallOfSummoning | yes |
 | 1054146 | name | 1 | AmbitiousQueenQuest | yes |
 | 1054147 | name | 1 | SolenMatriarchQuest | yes |
-| 1054148 | other | 1 | Objectives |  |
-| 1054149 | other | 1 | Objectives |  |
+| 1054148 | other | 1 | Objectives | yes |
+| 1054149 | other | 1 | Objectives | yes |
 | 1055000 | other | 1 | Conversations |  |
 | 1055001 | other | 1 | WitchApprenticeQuest |  |
 | 1055002 | other | 1 | Conversations |  |
@@ -7302,13 +7302,13 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1055029 | other | 1 | Ingredient | yes |
 | 1055030 | other | 1 | Ingredient | yes |
 | 1055031 | other | 1 | Ingredient | yes |
-| 1055032 | other | 1 | Ingredient |  |
+| 1055032 | other | 1 | Ingredient | yes |
 | 1055033 | other | 1 | Ingredient | yes |
 | 1055034 | other | 1 | Ingredient | yes |
 | 1055042 | name | 1 | WitchApprenticeQuest | yes |
 | 1055044 | other | 1 | Objectives |  |
 | 1055045 | other | 1 | Objectives |  |
-| 1055046 | other | 1 | Objectives |  |
+| 1055046 | other | 1 | Objectives | yes |
 | 1055050 | other | 1 | Objectives |  |
 | 1055051 | name | 1 | MagicFlute | yes |
 | 1055054 | other | 1 | Conversations |  |
@@ -7324,11 +7324,11 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1055081 | other | 1 | CollectorQuest |  |
 | 1055082 | other | 1 | Conversations |  |
 | 1055083 | other | 1 | Conversations |  |
-| 1055084 | other | 1 | Objectives |  |
-| 1055088 | other | 1 | Objectives |  |
+| 1055084 | other | 1 | Objectives | yes |
+| 1055088 | other | 1 | Objectives | yes |
 | 1055089 | other | 1 | Conversations |  |
 | 1055090 | other | 1 | Conversations |  |
-| 1055091 | other | 1 | Objectives |  |
+| 1055091 | other | 1 | Objectives | yes |
 | 1055092 | other | 1 | Conversations |  |
 | 1055093 | other | 1 | Objectives |  |
 | 1055094 | other | 1 | Conversations |  |
@@ -7336,7 +7336,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1055096 | other | 1 | Conversations |  |
 | 1055097 | other | 1 | Conversations |  |
 | 1055098 | other | 1 | Conversations |  |
-| 1055099 | other | 1 | Objectives |  |
+| 1055099 | other | 1 | Objectives | yes |
 | 1055100 | other | 1 | Conversations |  |
 | 1055101 | other | 1 | Objectives |  |
 | 1055102 | other | 1 | Conversations |  |
@@ -7344,29 +7344,29 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1055104 | other | 1 | Objectives |  |
 | 1055105 | other | 1 | Conversations |  |
 | 1055106 | other | 1 | Conversations |  |
-| 1055109 | other | 1 | Conversations |  |
-| 1055110 | other | 1 | Objectives |  |
+| 1055109 | other | 1 | Conversations | yes |
+| 1055110 | other | 1 | Objectives | yes |
 | 1055111 | other | 1 | Conversations |  |
 | 1055112 | other | 1 | Conversations |  |
 | 1055113 | other | 1 | Conversations |  |
-| 1055114 | other | 1 | Objectives |  |
+| 1055114 | other | 1 | Objectives | yes |
 | 1055115 | other | 1 | Conversations |  |
 | 1055116 | other | 1 | Conversations |  |
-| 1055117 | other | 1 | Objectives |  |
+| 1055117 | other | 1 | Objectives | yes |
 | 1055118 | other | 1 | Conversations | yes |
 | 1055119 | other | 1 | Conversations |  |
-| 1055120 | other | 1 | Objectives |  |
+| 1055120 | other | 1 | Objectives | yes |
 | 1055122 | other | 1 | Objectives | yes |
 | 1055123 | other | 1 | Conversations |  |
 | 1055128 | other | 1 | Objectives |  |
 | 1055129 | other | 1 | Conversations |  |
 | 1055130 | other | 1 | Conversations |  |
 | 1055131 | other | 1 | Conversations |  |
-| 1055132 | other | 1 | Objectives |  |
+| 1055132 | other | 1 | Objectives | yes |
 | 1055133 | other | 1 | Conversations |  |
 | 1055134 | other | 1 | Conversations |  |
 | 1055135 | other | 1 | Conversations |  |
-| 1055136 | other | 1 | Objectives |  |
+| 1055136 | other | 1 | Objectives | yes |
 | 1060024 | name | 1 | TitansHammer | yes |
 | 1060094 | other | 1 | DarkTidesQuest |  |
 | 1060095 | name | 1 | DarkTidesQuest | yes |
@@ -7377,21 +7377,21 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060105 | other | 1 | Conversations |  |
 | 1060106 | other | 1 | Objectives |  |
 | 1060107 | other | 1 | Conversations |  |
-| 1060108 | other | 1 | Objectives |  |
+| 1060108 | other | 1 | Objectives | yes |
 | 1060109 | other | 1 | Objectives |  |
 | 1060110 | other | 1 | Conversations |  |
-| 1060113 | other | 1 | Objectives |  |
+| 1060113 | other | 1 | Objectives | yes |
 | 1060114 | other | 1 | Conversations |  |
 | 1060115 | other | 1 | Objectives |  |
 | 1060117 | other | 1 | Objectives |  |
 | 1060118 | other | 1 | Conversations |  |
-| 1060119 | other | 1 | Objectives |  |
+| 1060119 | other | 1 | Objectives | yes |
 | 1060121 | other | 1 | Conversations |  |
-| 1060124 | other | 1 | Objectives |  |
+| 1060124 | other | 1 | Objectives | yes |
 | 1060125 | other | 1 | Objectives |  |
 | 1060126 | other | 1 | Objectives |  |
-| 1060127 | other | 1 | Objectives |  |
-| 1060128 | other | 1 | Objectives |  |
+| 1060127 | other | 1 | Objectives | yes |
+| 1060128 | other | 1 | Objectives | yes |
 | 1060129 | other | 1 | Conversations |  |
 | 1060130 | other | 1 | Objectives |  |
 | 1060131 | other | 1 | Objectives |  |
@@ -7404,61 +7404,61 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060145 | other | 1 | SummonFamiliar | yes |
 | 1060146 | other | 1 | SummonFamiliar | yes |
 | 1060149 | name | 1 | KronusScroll | yes |
-| 1060196 | other | 1 | Objectives |  |
+| 1060196 | other | 1 | Objectives | yes |
 | 1060199 | other | 1 | Objectives |  |
-| 1060204 | other | 1 | Poisoning |  |
+| 1060204 | other | 1 | Poisoning | yes |
 | 1060206 | name | 1 | InquisitorsResolution | yes |
 | 1060209 | other | 1 | Conversations |  |
-| 1060240 | other | 1 | Objectives |  |
+| 1060240 | other | 1 | Objectives | yes |
 | 1060241 | other | 1 | HousePlacementTool | yes |
 | 1060242 | other | 1 | HousePlacementTool | yes |
 | 1060243 | other | 1 | HousePlacementTool | yes |
-| 1060244 | other | 1 | HousePlacementTool |  |
-| 1060245 | other | 1 | HousePlacementTool |  |
-| 1060246 | other | 1 | HousePlacementTool |  |
+| 1060244 | other | 1 | HousePlacementTool | yes |
+| 1060245 | other | 1 | HousePlacementTool | yes |
+| 1060246 | other | 1 | HousePlacementTool | yes |
 | 1060253 | other | 1 | HousePlacementTool | yes |
 | 1060254 | other | 1 | HousePlacementTool | yes |
 | 1060255 | other | 1 | HousePlacementTool | yes |
-| 1060256 | other | 1 | HousePlacementTool |  |
-| 1060257 | other | 1 | HousePlacementTool |  |
-| 1060258 | other | 1 | HousePlacementTool |  |
-| 1060259 | other | 1 | HousePlacementTool |  |
+| 1060256 | other | 1 | HousePlacementTool | yes |
+| 1060257 | other | 1 | HousePlacementTool | yes |
+| 1060258 | other | 1 | HousePlacementTool | yes |
+| 1060259 | other | 1 | HousePlacementTool | yes |
 | 1060265 | other | 1 | HousePlacementTool | yes |
 | 1060266 | other | 1 | HousePlacementTool | yes |
 | 1060267 | other | 1 | HousePlacementTool | yes |
-| 1060268 | other | 1 | HousePlacementTool |  |
-| 1060269 | other | 1 | HousePlacementTool |  |
-| 1060270 | other | 1 | HousePlacementTool |  |
-| 1060271 | other | 1 | HousePlacementTool |  |
-| 1060272 | other | 1 | HousePlacementTool |  |
-| 1060277 | other | 1 | HousePlacementTool |  |
-| 1060278 | other | 1 | HousePlacementTool |  |
-| 1060279 | other | 1 | HousePlacementTool |  |
-| 1060280 | other | 1 | HousePlacementTool |  |
-| 1060281 | other | 1 | HousePlacementTool |  |
-| 1060282 | other | 1 | HousePlacementTool |  |
-| 1060283 | other | 1 | HousePlacementTool |  |
-| 1060284 | other | 1 | HousePlacementTool |  |
-| 1060285 | other | 1 | HousePlacementTool |  |
-| 1060289 | other | 1 | HousePlacementTool |  |
-| 1060290 | other | 1 | HousePlacementTool |  |
-| 1060291 | other | 1 | HousePlacementTool |  |
-| 1060292 | other | 1 | HousePlacementTool |  |
-| 1060293 | other | 1 | HousePlacementTool |  |
-| 1060294 | other | 1 | HousePlacementTool |  |
-| 1060295 | other | 1 | HousePlacementTool |  |
-| 1060296 | other | 1 | HousePlacementTool |  |
-| 1060297 | other | 1 | HousePlacementTool |  |
-| 1060298 | other | 1 | HousePlacementTool |  |
-| 1060301 | other | 1 | HousePlacementTool |  |
-| 1060302 | other | 1 | HousePlacementTool |  |
-| 1060303 | other | 1 | HousePlacementTool |  |
-| 1060304 | other | 1 | HousePlacementTool |  |
-| 1060305 | other | 1 | HousePlacementTool |  |
-| 1060306 | other | 1 | HousePlacementTool |  |
-| 1060307 | other | 1 | HousePlacementTool |  |
-| 1060308 | other | 1 | HousePlacementTool |  |
-| 1060309 | other | 1 | HousePlacementTool |  |
+| 1060268 | other | 1 | HousePlacementTool | yes |
+| 1060269 | other | 1 | HousePlacementTool | yes |
+| 1060270 | other | 1 | HousePlacementTool | yes |
+| 1060271 | other | 1 | HousePlacementTool | yes |
+| 1060272 | other | 1 | HousePlacementTool | yes |
+| 1060277 | other | 1 | HousePlacementTool | yes |
+| 1060278 | other | 1 | HousePlacementTool | yes |
+| 1060279 | other | 1 | HousePlacementTool | yes |
+| 1060280 | other | 1 | HousePlacementTool | yes |
+| 1060281 | other | 1 | HousePlacementTool | yes |
+| 1060282 | other | 1 | HousePlacementTool | yes |
+| 1060283 | other | 1 | HousePlacementTool | yes |
+| 1060284 | other | 1 | HousePlacementTool | yes |
+| 1060285 | other | 1 | HousePlacementTool | yes |
+| 1060289 | other | 1 | HousePlacementTool | yes |
+| 1060290 | other | 1 | HousePlacementTool | yes |
+| 1060291 | other | 1 | HousePlacementTool | yes |
+| 1060292 | other | 1 | HousePlacementTool | yes |
+| 1060293 | other | 1 | HousePlacementTool | yes |
+| 1060294 | other | 1 | HousePlacementTool | yes |
+| 1060295 | other | 1 | HousePlacementTool | yes |
+| 1060296 | other | 1 | HousePlacementTool | yes |
+| 1060297 | other | 1 | HousePlacementTool | yes |
+| 1060298 | other | 1 | HousePlacementTool | yes |
+| 1060301 | other | 1 | HousePlacementTool | yes |
+| 1060302 | other | 1 | HousePlacementTool | yes |
+| 1060303 | other | 1 | HousePlacementTool | yes |
+| 1060304 | other | 1 | HousePlacementTool | yes |
+| 1060305 | other | 1 | HousePlacementTool | yes |
+| 1060306 | other | 1 | HousePlacementTool | yes |
+| 1060307 | other | 1 | HousePlacementTool | yes |
+| 1060308 | other | 1 | HousePlacementTool | yes |
+| 1060309 | other | 1 | HousePlacementTool | yes |
 | 1060310 | other | 1 | HousePlacementTool |  |
 | 1060311 | other | 1 | HousePlacementTool |  |
 | 1060314 | other | 1 | HousePlacementTool |  |

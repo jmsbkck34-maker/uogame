@@ -8144,3 +8144,303 @@
 1010125	Your faction title is now bowyer.
 1010355	This trap can only be set in your stronghold.
 1010356	This trap can only be set in a faction town.
+1010357	This trap can only be set in a town your faction controls.
+1010481	Your backpack is full, so the ore you mined is lost.
+1010494	A sextant is in your backpack.
+1010495	A spellbook with every spell of the first four circles is in your backpack.
+1010516	You don't put enough poison on the blade.
+1010539	You carefully take out the pressure trigger and disable the trap.
+1010540	You carefully take the saw apart and disable the trap.
+1010541	You carefully take apart the spikes' trigger and disable the trap.
+1010542	A foul green cloud of poison gas swallows you!
+1010543	A burst of fire engulfs you!
+1010544	The blade cuts deep into you!
+1010545	Big spikes shoot up from the ground and pierce you!
+1011145	Choose okay to pick your guild type again, but the waiting time starts over.
+1011253	Make this building public. Your front door will no longer lock.
+1011421	<center>FOLLOWERS OF MINAX</center>
+1011422	<center>COUNCIL OF MAGES</center>
+1011423	<center>TRUE BRITANNIANS</center>
+1011424	<center>SHADES OF DARKNESS</center>
+1011453	Minax holds this city.
+1011454	Lord British holds this city.
+1011455	The Council of Mages holds this city.
+1011456	The Shadowlords hold this city.
+1012012	<BASEFONT COLOR=#2DDC1B>Trammel</BASEFONT>
+1012013	<BASEFONT COLOR=#2DDC1B>Felucca</BASEFONT>
+1012014	<BASEFONT COLOR=#2DDC1B>Ilshenar</BASEFONT>
+1018022	Guild message: your guild type has changed:
+1018024	Your guild's name has changed:
+1018025	Your guild abbreviation has changed:
+1018028	You've been dismissed from your guild.
+1018057	Are you sure you want your whole guild to leave this faction?
+1018363	Bright Hair Dye Only (500000 gold)
+1018364	Bright Beard Dye Only (500000 gold)
+1019038	You've grown up: you're no longer a new player!
+1019059	You've gained a little karma.
+1019061	You've gained a good deal of karma.
+1019062	You've gained a lot of karma.
+1019065	You've lost a good deal of karma.
+1038023	Campaigning for faction commander has begun.
+1038024	The faction commander election results are in.
+1038027	The commander kept their post.
+1038029	Only one member stood for office.
+1038030	Voting for faction commander has begun.
+1038166	You can't quite judge how sharp they are.
+1038169	They look a little less clever than a rock.
+1038202	This being has no mental strength left.
+1038303	This being has no endurance left.
+1040024	You're still too dazed from being knocked off your mount to ride!
+1041034	Faction Sigil Monolith of Britain
+1041035	Faction Sigil Monolith of Trinsic
+1041036	Faction Sigil Monolith of Minoc
+1041037	Faction Sigil Monolith of Moonglow
+1041038	Faction Sigil Monolith of Yew
+1041039	Faction Sigil Monolith of Vesper
+1041040	Faction Sigil Monolith of Skara Brae
+1041041	Faction Sigil Monolith of Magincia
+1041043	Joining stone for the Followers of Minax
+1041044	Joining stone for the Council of Mages
+1041045	Joining stone for the True Britannians
+1041046	Joining stone for the Shadowlords
+1041193	map from Trinsic to Buccaneer's Den
+1041194	map from Buccaneer's Den to Ocllo
+1041198	map from Buccaneer's Den to New Magincia
+1041382	Faction Stone of the Council of Mages
+1041383	Faction Stone of the True Britannians
+1041384	Faction Stone of the Shadowlords
+1041386	Corrupted Town Sigil of Britain
+1041387	Corrupted Town Sigil of Trinsic
+1041388	Corrupted Town Sigil of Minoc
+1041389	Corrupted Town Sigil of Moonglow
+1041390	Corrupted Town Sigil of Yew
+1041391	Corrupted Town Sigil of Vesper
+1041392	Corrupted Town Sigil of Skara Brae
+1041393	Corrupted Town Sigil of Magincia
+1041401	Town Sigil of Skara Brae
+1041404	Town Sigil Monolith of Britain
+1041405	Town Sigil Monolith of Trinsic
+1041406	Town Sigil Monolith of Minoc
+1041407	Town Sigil Monolith of Moonglow
+1041408	Town Sigil Monolith of Yew
+1041409	Town Sigil Monolith of Vesper
+1041410	Town Sigil Monolith of Skara Brae
+1041411	Town Sigil Monolith of Magincia
+1041419	Town Stone of Skara Brae
+1041525	<U>New player trip to Haven</U>: choose this to be taken to Haven.
+1042162	Your faction title is now tailor.
+1042201	You aren't in my faction, so I can't sell you a horse!
+1042252	The Followers of Minax have corrupted this sigil.
+1042253	The Council of Mages has corrupted this sigil.
+1042254	The True Britannians have corrupted this sigil.
+1042255	The Shadowlords have corrupted this sigil.
+1042416	Choose the leather item to dye.
+1042418	This tub only dyes leather.
+1042666	You can't quite size up their body.
+1042673	I've put a cheque in your bank box for:
+1042679	a bounty board with no bounties on it.
+1042712	You uncover a trap set by a faction:
+1042722	I need to rest a few minutes before we set off:
+1042734	Sheriff of ~1_CITY~, ~2_FACTION_NAME~
+1042735	Treasurer of ~1_CITY~, ~2_FACTION_NAME~
+1042767	I'm missing several ingredients for my new potions and need to find the alchemist.
+1042768	My daughter is sick and I need medicine. Do you know the way to the alchemist?
+1042770	I need new strings for my lute, but I don't know the way to the music shop. Could you take me?
+1042771	I wanted to hire a bard for my birthday party. Can you take me to one?
+1042776	I have a job for the woodsman: I've lost my dog. Can you take me to him?
+1042778	I'd like to learn about camping. Can you take me to the woodsman?
+1042780	I want to learn to sew. Can you take me to the tailor?
+1042786	I need a sword arm for a journey. Would you take me to the fighters' hall?
+1042789	I need a wizard. I can't say why. Will you take me to one or not?
+1042791	Psst - I hate to admit it, but I'm lost. Can you take me somewhere that sells maps?
+1042794	I'm after a loaf of fresh bread. Do you know where I could find some?
+1042797	Hey, you! I need a farmer, all my plants keep dying. Please take me to one.
+1042798	Do you know where I could find someone who sells seeds for crops?
+1042801	I'd really like some fish, but I don't know where to find a fisherman. Do you?
+1042803	I need arrows to hunt rabbits for my rabbit stew. Can you take me to the archer?
+1042804	I have a great pile of feathers for the fletcher. Where can I find him?
+1042811	Lead the way! I'll pay you when we reach the alchemist's shop.
+1042812	Lead the way! I'll pay you when we reach the music hall.
+1042813	Lead the way! I'll pay you when we reach the fishing wharf.
+1042815	Lead the way! I'll pay you when we reach the tailor.
+1042816	Lead the way! I'll pay you when we reach the woodworker.
+1042817	Lead the way! I'll pay you when we reach a farm.
+1042818	Lead the way! I'll pay you when we reach the archery range.
+1042819	Lead the way! I'll pay you when we reach the city bank.
+1042820	Lead the way! I'll pay you when we reach the magic shop.
+1042821	Lead the way! I'll pay you when we reach the New Haven Inn.
+1042822	Lead the way! I'll pay you when we reach the mapmaker's.
+1042824	I'd like to go to the alchemist's shop. Will you take me?
+1042825	I'd like to go to the music hall. Will you take me?
+1042826	I'd like to go to the fishing wharf. Will you take me?
+1042827	I'd like to go to the weapons trainer. Will you take me?
+1042828	I'd like to go to the tailor. Will you take me?
+1042829	I'd like to go to the woodworker. Will you take me?
+1042830	I'd like to go to a farm. Will you take me?
+1042831	I'd like to go to the archery range. Will you take me?
+1042832	I'd like to go to the city bank. Will you take me?
+1042833	I'd like to go to the magic shop. Will you take me?
+1042834	I'd like to go to the New Haven Inn. Will you take me?
+1042835	I'd like to go to the mapmaker's. Will you take me?
+1042836	I'd like to go to the woodsman's. Will you take me?
+1042874	We've reached waypoint ~1_POINT_NUM~, captain.
+1042875	Heading for waypoint ~1_POINT_NUM~, captain.
+1042883	I'm heading for waypoint ~1_NAV_POINT_NUM~.
+1042950	It's the witching hour. Midnight.
+1043011	This building is slightly worn.
+1043012	This building is somewhat worn.
+1043014	This building is badly worn.
+1043015	This building could collapse.
+1044059	This can carry its maker's mark.
+1044152	* It keeps the colour of this material
+1044185	star sapphire necklace (silver)
+1044194	star sapphire necklace (jewelled)
+1044212	star sapphire necklace (golden)
+1044269	You've no idea how to work this metal.
+1044270	You melt it down into ingots.
+1044282	You need to be near a forge and an anvil to repair things.
+1044368	You don't have enough spiders' silk to make that.
+1044379	Writing scrolls also needs a blank scroll and mana.
+1044487	You need to be near a fire to cook.
+1044491	You need to be near a flour mill to do that.
+1044493	You need to be near an oven to bake that.
+1044526	You've no idea how to work this stone.
+1044573	You need to be in a faction to do that.
+1044628	You need to be near a forge to blow glass.
+1044630	You dig for a while but find no sand fine enough for glassblowing.
+1044631	You carefully dig up sand fine enough for glassblowing.
+1044632	Your backpack can't hold the sand, so it's lost!
+1044633	You haven't learned masonry. Maybe you need to study a book!
+1044634	You haven't learned glassblowing. Maybe studying a book would help!
+1045155	Combine this deed with another deed.
+1046039	Find Uzeraan. He'll explain what to do next.
+1047005	You need to be at least an apprentice to make a repair contract.
+1047013	You need to be near a smithy to use the repair contract.
+1047024	To claim the goods this deed stands for, double-click it in your bank box.
+1047028	This commodity deed has already been filled.
+1047029	Choose the commodity to fill this deed with.
+1048002	There's a city bank north of here.
+1048010	There's a moongate north of here.
+1048018	You're right next to a moongate.
+1048019	You're right next to a bank.
+1048020	The sextant can't find a bank nearby.
+1048021	The sextant can't find a moongate nearby.
+1048135	The furniture has to be in your backpack to be painted.
+1048136	You make the potion and pour it into a keg.
+1048176	Make as many as possible at once
+1049077	This goal is done.
+1049078	This goal isn't done yet.
+1049098	I'll make short work of you.
+1049121	bolts of cloth (~1_BOLTS~ yards)
+1049122	a bolt of cloth (~1_BOLTS~ yards)
+1049330	Ambush! Fight for your honour!!!
+1049332	You have the vial of blood!<BR><BR>Go back to Uzeraan's mansion and hand it to him.
+1049455	You were interrupted while summoning your ethereal mount!
+1049458	Wondrous Scroll (+5 highest stats):
+1049670	The pet's owner must be close by to try bringing it back.
+1049752	+3 Physical Resist Cloaks, Robes and Dresses
+1049774	Choose the runebook or rune to dye.
+1049775	This tub only dyes runes and runebooks.
+1049778	This tub only dyes veteran reward statuettes.
+1050003	Panic rises as the poison clouds thicken.
+1050004	The circle is the key; the key is incomplete, so the gate stays shut.
+1050007	~1_NUM~ soul turned the key the right way, but the rest have left the circle...
+1050009	The circle of souls failed to turn the key. The gate stays shut...
+1050026	Find 1000 daemon bones and give them to Victoria as you find them.
+1050037	Go and defeat the devourer that has been summoned!
+1050056	Terror grips you as you realise you may never leave this room alive.
+1050057	The end is near. You feel hopeless and alone. The poison is starting to stiffen your muscles.
+1052044	You haven't started along this virtue yet.
+1052045	You've only just begun your journey along this virtue.
+1052046	You've made progress in this virtue, but there's still a long way to go.
+1052049	You've taken a new step in this virtue.
+1053033	* The plague beast soaks up the corpse's fleshy remains *
+1053055	Mutated plants give nothing to gather!
+1053058	You gather as much as you can carry, but your backpack is full.
+1053059	You gather from the plant.
+1053060	Mutated plants don't make seeds!
+1053061	This plant has no seeds to gather!
+1053062	You gather as many seeds as you can carry, but your backpack is full.
+1053063	You gather seeds from the plant.
+1053065	The plant is already soaked with this kind of potion!
+1053066	Only pour potions on a plant or seed!
+1053067	You pour the potion over the plant.
+1053068	This potion isn't strong enough to use on a plant!
+1053070	You can only pollinate other specially grown plants!
+1053071	You pollinate the plant with its own pollen.
+1053072	This plant has already been pollinated!
+1053073	You can't cross-pollinate with a mutated plant!
+1053074	This plant isn't flowering yet. You can't pollinate it!
+1053075	You can't pollinate a sickly plant!
+1053076	You cross-pollinate the plant.
+1053100	exceptional ~1_oretype~ ~2_armortype~
+1054086	Kill 7 black solen infiltrators.
+1054088	Black solen infiltrators slain:
+1054092	Gather 8 gallons of water for the solen lair's water vats.
+1054095	You've gathered the water. Go back to the matriarch who gave you the task.
+1054098	Give the solen matriarch a stack of zoogi fungus to turn into powder of translocation.
+1054107	This has to be in your backpack.
+1054148	Go back to the ambitious solen queen for your reward.
+1054149	Go back to the solen matriarch for your reward.
+1055032	Bones Buried in Hallowed Ground
+1055046	You've finished your current task on the hag's magic brew list.
+1055084	Fish shellfish out of Lake Haven and collect rainbow pearls.
+1055088	You've collected enough rainbow pearls. Talk to Elwood to hand them over and get your next task.
+1055091	Go to Vesper and talk to Alberta Giacco at the Colored Canvas.
+1055099	Go back to Elwood and tell him the painting is finished.
+1055109	The theatre manager hands you sheet music for one of Gabriel Piete's songs.
+1055110	Talk to Gabriel to have him sign the sheet music.
+1055114	Talk to Elwood to give him the signed sheet music.
+1055117	Go to Trinsic and talk to Tomas O'Neerlan, the famous toymaker.
+1055120	Use the enchanted paints to capture every creature listed below.
+1055132	Go back to Elwood and tell him the toy figures will be delivered when they're ready.
+1055136	Go back to Elwood for your reward once you have room in your backpack.
+1060108	Use the teleporter near Mardoth to reach the paladins' City of Light.
+1060113	Without thinking, you will your familiar to fetch the scroll for you.
+1060119	Enter the Crystal Cave and find the Scroll of Calling. The barrier will now let you through.
+1060124	Step onto the teleporter near Mardoth and follow the glowing runes to the tomb of Maabus.
+1060127	You have the Scroll of Calling. See Mardoth for what to do next.
+1060128	Follow the red lanterns to the Well of Tears, where you'll perform the calling of Kronus.
+1060196	<a href="?ForceTopic127">Summon your horde minion familiar</a> to fetch the scroll for you.
+1060204	You can't poison that! Only infectious weapons and food can be poisoned.
+1060240	You need at least 500 tithing points to carry on with your quest.
+1060244	7x10 2-Storey House You Design
+1060245	7x11 2-Storey House You Design
+1060246	7x12 2-Storey House You Design
+1060256	8x10 2-Storey House You Design
+1060257	8x11 2-Storey House You Design
+1060258	8x12 2-Storey House You Design
+1060259	8x13 2-Storey House You Design
+1060268	9x10 2-Storey House You Design
+1060269	9x11 2-Storey House You Design
+1060270	9x12 2-Storey House You Design
+1060271	9x13 2-Storey House You Design
+1060272	9x14 3-Storey House You Design
+1060277	10x7 2-Storey House You Design
+1060278	10x8 2-Storey House You Design
+1060279	10x9 2-Storey House You Design
+1060280	10x10 2-Storey House You Design
+1060281	10x11 2-Storey House You Design
+1060282	10x12 2-Storey House You Design
+1060283	10x13 2-Storey House You Design
+1060284	10x14 3-Storey House You Design
+1060285	10x15 3-Storey House You Design
+1060289	11x7 2-Storey House You Design
+1060290	11x8 2-Storey House You Design
+1060291	11x9 2-Storey House You Design
+1060292	11x10 2-Storey House You Design
+1060293	11x11 2-Storey House You Design
+1060294	11x12 2-Storey House You Design
+1060295	11x13 2-Storey House You Design
+1060296	11x14 3-Storey House You Design
+1060297	11x15 3-Storey House You Design
+1060298	11x16 3-Storey House You Design
+1060301	12x7 2-Storey House You Design
+1060302	12x8 2-Storey House You Design
+1060303	12x9 2-Storey House You Design
+1060304	12x10 2-Storey House You Design
+1060305	12x11 2-Storey House You Design
+1060306	12x12 2-Storey House You Design
+1060307	12x13 2-Storey House You Design
+1060308	12x14 3-Storey House You Design
+1060309	12x15 3-Storey House You Design
