@@ -2486,3 +2486,233 @@
 1060216	Your shot hit.
 1060235	About the House
 1060236	Storage
+1060237	Lockdowns
+1060390	Classic Houses
+1060391	2-Storey Houses You Design
+1060392	3-Storey Houses You Design
+1060400	uses your best weapon skill
+1060401	damage increase ~1_val~%
+1060437	mage armour
+1060438	mage weapon -~1_val~ skill
+1060487	fireball charges: ~1_val~
+1060491	lightning charges: ~1_val~
+1060492	magic arrow charges: ~1_val~
+1060579	That's already a firebomb!
+1060580	You make a firebomb.
+1060581	It's already lit! Throw it now!
+1060582	You light the firebomb. Throw it now!
+1060583	The firebomb goes off in your hand!
+1060645	Bank balance:
+1060646	You don't have enough in your bank to buy this house. Try a smaller house, or put more gold or cheques in the bank.
+1060647	You took too long, so your test house was removed. Try again!
+1060648	With Horus's leave, you pass through the barrier.
+1060649	Without the guardian Horus's leave, the barrier's magic won't let you through.
+1060654	small bulk order
+1060655	large bulk order
+1060663	~1_val~: ~2_val~
+1060682	<CENTER>HOUSE STORAGE</CENTER>
+1060683	Most Secure Storage
+1060685	Used by Moving Crate
+1060686	Used by Lockdowns
+1060687	Used by Vendors
+1060692	Built:
+1060693	Last changed hands:
+1060729	They can already get into this house.
+1060735	You can now enter this house.
+1060736	You're about to remove EVERY co-owner from your house. Are you sure?
+1060748	empty
+1060750	They're a friend, co-owner or owner of this house, so they can't be banned!
+1060751	You're no longer a friend of this house.
+1060753	You're about to lift every ban on this house. Are you sure?
+1060754	Every ban on this house has been lifted.
+1060757	You're bleeding heavily.
+1060849	They're already unarmed!
+1060853	armour expertly made by ~1_val~
+1060869	You can't insure that.
+1060871	You can only insure things you're wearing or carrying in your backpack.
+1060872	Your mind feels normal again.
+1060873	You've insured it.
+1060874	You cancel the insurance on it.
+1060881	Insured items will be reinsured automatically when you die.
+1061001	IMPROVE ITEM
+1061004	Choose an item to improve with the chosen material.
+1061028	Back
+1061038	Cost
+1061083	Raise which corpse?
+1061084	You can't raise that.
+1061085	There isn't enough life left there to raise.
+1061086	You can't raise undead remains.
+1061087	Which skill do you want to move into the soulstone?
+1061113	Owner: ~1_val~
+1061115	You don't have enough gold to reinsure all your items automatically.
+1061140	Your attack was parried!
+1061141	Your weapon needs a dose of poison for an infectious strike!
+1061168	weapon damage ~1_val~ - ~2_val~
+1061171	two-handed weapon
+1061172	skill needed: swordsmanship
+1061173	skill needed: mace fighting
+1061174	skill needed: fencing
+1061175	skill needed: archery
+1061276	<CENTER>WHO CAN ENTER</CENTER>
+1061277	Owner Only
+1061278	Co-owners
+1061279	Friends
+1061280	Access changed.
+1061281	Access unchanged.
+1061285	You don't have enough mana to use this skill.
+1061606	That familiar needs ~1_NECROMANCY~ Necromancy and ~2_SPIRIT~ Spirit Speak.
+1061607	You're already bound by a Blood Oath.
+1061608	That player is already bound by a Blood Oath.
+1061609	That creature is already bound by a Blood Oath.
+1061622	You can't steal the sigil in that form.
+1061626	Anyone
+1061629	You can't do that while wearing savage kin paint.
+1061641	This House is Open to the Public
+1061642	This is a Private Home
+1061645	Resistances
+1061651	The garlic burns you!
+1061652	The garlic in this potion would surely kill you.
+1061672	If you release your familiar, everything in its backpack is destroyed! Are you sure?
+1061684	The sextant's magic fails...
+1061689	Your skin turns dry and deathly.
+1061793	House Value
+1061795	You're about to tear down your house. Its value goes back into your bank. Everything inside stays behind for anyone to pick up, and anyone can try to build on the empty land. This won't save any condemned houses on your account, nor end your 7-day wait (if you have one). Are you sure you want to go ahead?
+1061811	You don't have enough Anatomy for that attack!
+1061821	Mardoth has nothing more for you right now.
+1061824	one-handed weapon
+1061825	You decide not to summon a familiar.
+1061826	This house was redesigned recently, so its vendors have been moved out for now. Put them back to work: stand where you want a vendor inside the house, open your character's menu and choose "Get Vendor".
+1061827	<CENTER>Get Vendor Back</CENTER>
+1061832	You can't take revenge on yourself.
+1061833	This crate holds ~1_COUNT~ vendors/barkeeps.
+1061842	This takes away access from everyone on the list and throws them out of the house right away. They won't be able to come in any more. Are you sure you want to clear the access list?
+1061843	This house's access list has been cleared.
+1061884	You don't have any strong potions of that kind in your pack.
+1061885	Plant a seed in the bowl first.
+1061893	You'll want fresh dirt to grow a healthy plant!
+1061896	You need more dirt to fill a plant bowl!
+1061897	Choose a patch of dirt to scoop up.
+1061898	You're about to finish your house design. You'll pay the difference between the house's value now and the cost shown in the house builder. If the new cost is less than the old value, you'll get a refund.
+1061899	Old value:
+1061900	Cost to finish:
+1061901	Your cost:
+1061902	Bank balance:
+1061904	* You already feel tough! You save the petal for later *
+1061905	* You eat the orange petal and feel tougher! *
+1061906	Choose where to plant the thorn.
+1061907	Choose a book to seal with the red leaf's wax.
+1061912	* You can't plant a green thorn there! *
+1061913	* Planting a green thorn there would do nothing. *
+1061914	* You push the strange green thorn into the ground *
+1061915	* ~1_PLAYER_NAME~ pushes a strange green thorn into the ground. *
+1061925	You can't talk while designing your house.
+1062005	mining bonus +~1_val~
+1062028	Condition: ~1_CONDITION~
+1062050	This gate leads to Felucca... Continue to go through, Cancel to stay here.
+1062052	The bleeding attack has no effect on them!
+1062059	Your refund:
+1062060	<CENTER>FINISH DESIGN</CENTER>
+1062061	You can't ride in your current form.
+1062067	To hand over the house, you and the new owner must both be outside it, within two steps of the house sign.
+1062069	You can't hand this house to them.
+1062074	Anh Mi Sah Ko
+1062086	Another player wants to trade a house with you. You see this because you're both within two steps of the house. Click OKAY and a blue house trade scroll appears in your trade window so you can finish the deal. Hover over it to see the house's type, name, owner, sextant position and value, and check them carefully. For the trade to go through, you both have to accept and both stay within two steps of the house sign.<BR><BR>Taking this house will <a href = "?ForceTopic97">condemn</a> every other house you own, on <U>all shards</U>.<BR><BR>You also won't be able to place another house, or be given one, for one real-life week.<BR><BR>Once you accept, this can't be undone. Turning the new house back into a deed or handing it over will <U>not</U> save your other houses, nor end the one-week wait.<BR><BR>If you're completely sure, click the button next to OKAY. If you don't want to trade for this house, click CANCEL.
+1062089	You can't use that here.
+1062092	Your body convulses with pain.
+1062205	This world can't take you to Malas, so the new-player quest there isn't open to you. You're being taken to the town of Haven instead.
+1062206	You can't do that while designing a house.
+1062207	This house is <a href = "?ForceTopic97">Condemned</a>.
+1062208	This house is <a href = "?ForceTopic97">Grandfathered</a>.
+1062209	This house is <a href = "?ForceTopic97">Automatically</a> refreshed.
+1062212	Drop
+1062213	Type
+1062216	Material
+1062218	Price
+1062219	Buy
+1062220	Bulk Order Book
+1062223	Filter
+1062227	Set
+1062228	Bulk Order Type
+1062230	Using Book Filter
+1062231	Clear Filter
+1062232	Material
+1062279	No, let me choose again.
+1062297	Skill chosen:
+1062315	You fall off your mount!
+1062318	You're easier to hit!
+1062319	You're less likely to hit!
+1062320	Your aim is back to normal.
+1062321	Your defence is back to normal.
+1062336	You decide not to place the contract for now.
+1062337	Choose the exact spot to rent out.
+1062338	The spot you rent out must be inside your house.
+1062339	You need to be inside the house where you're placing the contract.
+1062341	That spot is cluttered. Clear it and try again.
+1062342	You can't place a rental contract there while someone is standing on it.
+1062351	You can't do this while vendor contracts are locked down in your home. Remove them first.
+1062353	Vendor Rental Contract
+1062354	Contract Length
+1062355	Renew When It Ends?
+1062356	Price Per Rental
+1062358	Offer the Contract to Someone
+1062359	Landlord:
+1062360	Renter:
+1062365	How much gold should this contract cost? (Esc to cancel):
+1062369	Renter:
+1062370	Landlord:
+1062371	Choose who to offer this contract to.
+1062372	Please wait while they think it over.
+1062373	~1_NAME~ is offering you a vendor rental. You have 30 seconds to accept.
+1062375	You turn down the vendor rental.
+1062376	~1_NAME~ accepted your vendor rental offer. See the contract details and options with 'Contract Options' on the vendor's menu.
+1062377	You've accepted and now own a vendor in this house. See the contract details and options with 'Contract Options' on the vendor's menu.
+1062378	You don't have enough gold in the bank to pay for the contract.
+1062379	Time left (about):
+1062380	You decide not to offer the contract to anyone.
+1062383	Type a price for the deed:
+1062384	Deed price set.
+1062385	The book has to be in your backpack to add deeds.
+1062386	Deed added to the book.
+1062387	The book is full.
+1062388	That isn't a bulk order deed.
+1062390	That price is outrageous!
+1062391	Vendors
+1062395	You can't do this while vendors are rented out in this house.
+1062397	Type your message:
+1062400	Set title
+1062401	Post greeting
+1062402	New title:
+1062404	New greeting (always the first post):
+1062405	Posted:
+1062406	Posted by:
+1062409	Post
+1062410	Ban the Poster
+1062411	Delete Message
+1062417	They've been banned from this house.
+1062418	Your monster-slaying title will now show.
+1062419	Your monster-slaying title is now hidden.
+1062422	The rune has to be in your backpack to mark it.
+1062423	Only the owner can place vendors directly. Ask them to offer you a vendor contract so you can place one here.
+1062428	<CENTER>SHOPS</CENTER>
+1062433	New shop name (up to 20 letters):
+1062434	Rename Shop
+1062435	Take Back Vendor's Goods
+1062436	That vendor had ~1_COUNT~ items for sale and ~2_AMOUNT~ gold in its account.
+1062437	~1_COUNT~ items from the shop went into your backpack, and ~2_BANKCOUNT~ into your bank box.
+1062438	The shop has no goods or money left, so it's been closed.
+1062440	Some of the shop's goods won't fit in your backpack or bank box. Make some room and try again.
+1062451	Using Your Filter
+1062459	<CENTER>HAIR</CENTER>
+1062460	<CENTER>BEARD</CENTER>
+1062465	Ends
+1062466	hour(s)
+1062468	You can't place a contract in a condemned house.
+1062475	No Filter
+1062476	Set Filter
+1062477	Set Book Filter
+1062478	Set Your Filter
+1062479	Type the book's new name:
+1062480	The bulk order book has been renamed.
+1062482	Contract WILL renew
+1062483	Contract will NOT renew
+1062487	You're about to receive a home with active vendor contracts. While they're active, you <strong>can't</strong> tear the house down <strong>OR</strong> redesign it. Taking the house makes you landlord to every contract vendor in it.

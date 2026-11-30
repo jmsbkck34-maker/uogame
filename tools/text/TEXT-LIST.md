@@ -5,7 +5,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 `~1_NAME~` placeholders, the game fills them in. EA's wording for reference is in
 `local/TEXT-LIST-reference.md` on this computer only (made by `textlist.py`; never commit it).
 
-**2484 of 9770 lines in our own words.**
+**2714 of 9770 lines in our own words.**
 
 ## Round A: 485 lines, 485 done (seen most: the client's own words, and messages and menus the game uses 3+ times)
 
@@ -497,7 +497,7 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 3000441 | other | 1 | CreateCharAppearanceGump | yes |
 | 3000612 | other | 1 | CreateCharAppearanceGump | yes |
 
-## Round B: 2922 lines, 1999 done (other messages, menu entries and item properties)
+## Round B: 2922 lines, 2229 done (other messages, menu entries and item properties)
 
 | Number | Kind | Uses | Where | Done |
 |---|---|---|---|---|
@@ -2501,236 +2501,236 @@ Every game text line (cliloc number) the game shows, most seen first. Write our 
 | 1060216 | message | 1 | MovingShot | yes |
 | 1060235 | message | 1 | HousePlacementTool | yes |
 | 1060236 | message | 1 | HousePlacementTool | yes |
-| 1060237 | message | 1 | HousePlacementTool |  |
-| 1060390 | message | 1 | HousePlacementTool |  |
-| 1060391 | message | 1 | HousePlacementTool |  |
-| 1060392 | message | 1 | HousePlacementTool |  |
-| 1060400 | property | 1 | AOS |  |
-| 1060401 | property | 1 | AOS |  |
-| 1060437 | property | 1 | AOS |  |
-| 1060438 | property | 1 | AOS |  |
-| 1060487 | property | 1 | BaseWand |  |
-| 1060491 | property | 1 | BaseWand |  |
-| 1060492 | property | 1 | BaseWand |  |
-| 1060579 | message | 1 | OilCloth |  |
-| 1060580 | message | 1 | OilCloth |  |
-| 1060581 | message | 1 | Firebomb |  |
-| 1060582 | message | 1 | Firebomb |  |
-| 1060583 | message | 1 | Firebomb |  |
-| 1060645 | message | 1 | HousePlacementTool |  |
-| 1060646 | message | 1 | HousePlacementTool |  |
-| 1060647 | message | 1 | HousePlacementTool |  |
-| 1060648 | message | 1 | CrystalCaveBarrier |  |
-| 1060649 | message | 1 | CrystalCaveBarrier |  |
-| 1060654 | property | 1 | SmallBOD |  |
-| 1060655 | property | 1 | LargeBOD |  |
-| 1060663 | property | 1 | Teleporter |  |
-| 1060682 | message | 1 | HouseGumpAOS |  |
-| 1060683 | message | 1 | HouseGumpAOS |  |
-| 1060685 | message | 1 | HouseGumpAOS |  |
-| 1060686 | message | 1 | HouseGumpAOS |  |
-| 1060687 | message | 1 | HouseGumpAOS |  |
-| 1060692 | message | 1 | HouseGumpAOS |  |
-| 1060693 | message | 1 | HouseGumpAOS |  |
-| 1060729 | message | 1 | BaseHouse |  |
-| 1060735 | message | 1 | BaseHouse |  |
-| 1060736 | message | 1 | HouseGumpAOS |  |
-| 1060748 | property | 1 | CommodityDeed |  |
-| 1060750 | message | 1 | PlayerBulletinBoards |  |
-| 1060751 | message | 1 | BaseHouse |  |
-| 1060753 | message | 1 | HouseGumpAOS |  |
-| 1060754 | message | 1 | HouseGumpAOS |  |
-| 1060757 | message | 1 | BleedAttack |  |
-| 1060849 | message | 1 | Disarm |  |
-| 1060853 | property | 1 | SwampDragon |  |
-| 1060869 | message | 1 | Insurance |  |
-| 1060871 | message | 1 | Insurance |  |
-| 1060872 | message | 1 | MindRot |  |
-| 1060873 | message | 1 | Insurance |  |
-| 1060874 | message | 1 | Insurance |  |
-| 1060881 | message | 1 | Insurance |  |
-| 1061001 | message | 1 | CraftGump |  |
-| 1061004 | message | 1 | Enhance |  |
-| 1061028 | message | 1 | AddGump |  |
-| 1061038 | message | 1 | ItemInsuranceMenuGump |  |
-| 1061083 | message | 1 | AnimateDeadSpell |  |
-| 1061084 | message | 1 | AnimateDeadSpell |  |
-| 1061085 | message | 1 | AnimateDeadSpell |  |
-| 1061086 | message | 1 | AnimateDeadSpell |  |
-| 1061087 | message | 1 | SoulStone |  |
-| 1061113 | property | 1 | BaseHouse |  |
-| 1061115 | message | 1 | Insurance |  |
-| 1061140 | message | 1 | BaseWeapon |  |
-| 1061141 | message | 1 | InfectiousStrike |  |
-| 1061168 | property | 1 | BaseWeapon |  |
-| 1061171 | property | 1 | BaseWeapon |  |
-| 1061172 | property | 1 | BaseWeapon |  |
-| 1061173 | property | 1 | BaseWeapon |  |
-| 1061174 | property | 1 | BaseWeapon |  |
-| 1061175 | property | 1 | BaseWeapon |  |
-| 1061276 | message | 1 | SetSecureLevelGump |  |
-| 1061277 | message | 1 | SetSecureLevelGump |  |
-| 1061278 | message | 1 | SetSecureLevelGump |  |
-| 1061279 | message | 1 | SetSecureLevelGump |  |
-| 1061280 | message | 1 | SetSecureLevelGump |  |
-| 1061281 | message | 1 | SetSecureLevelGump |  |
-| 1061285 | message | 1 | SpiritSpeak |  |
-| 1061606 | message | 1 | SummonFamiliar |  |
-| 1061607 | message | 1 | BloodOathSpell |  |
-| 1061608 | message | 1 | BloodOathSpell |  |
-| 1061609 | message | 1 | BloodOathSpell |  |
-| 1061622 | message | 1 | Stealing |  |
-| 1061626 | message | 1 | SetSecureLevelGump |  |
-| 1061629 | message | 1 | Hats |  |
-| 1061641 | property | 1 | HouseSign |  |
-| 1061642 | property | 1 | HouseSign |  |
-| 1061645 | message | 1 | AnimalLore |  |
-| 1061651 | message | 1 | Spell |  |
-| 1061652 | message | 1 | BaseCurePotion |  |
-| 1061672 | message | 1 | HordeMinion |  |
-| 1061684 | message | 1 | EnchantedSextant |  |
-| 1061689 | message | 1 | CorpseSkin |  |
-| 1061793 | message | 1 | HouseGumpAOS |  |
-| 1061795 | message | 1 | ConfirmDemolishHouseGump |  |
-| 1061811 | message | 1 | ParalyzingBlow |  |
-| 1061821 | message | 1 | Mardoth |  |
-| 1061824 | property | 1 | BaseWeapon |  |
-| 1061825 | message | 1 | SummonFamiliar |  |
-| 1061826 | message | 1 | HouseRegion |  |
-| 1061827 | message | 1 | ReclaimVendorGump |  |
-| 1061832 | message | 1 | VengefulSpirit |  |
-| 1061833 | property | 1 | MovingCrate |  |
-| 1061842 | message | 1 | HouseGumpAOS |  |
-| 1061843 | message | 1 | HouseGumpAOS |  |
-| 1061884 | message | 1 | MainPlantGump |  |
-| 1061885 | message | 1 | MainPlantGump |  |
-| 1061893 | message | 1 | PlantBowl |  |
-| 1061896 | message | 1 | PlantBowl |  |
-| 1061897 | message | 1 | PlantBowl |  |
-| 1061898 | message | 1 | HouseFoundation |  |
-| 1061899 | message | 1 | HouseFoundation |  |
-| 1061900 | message | 1 | HouseFoundation |  |
-| 1061901 | message | 1 | HouseFoundation |  |
-| 1061902 | message | 1 | HouseFoundation |  |
-| 1061904 | message | 1 | OrangePetals |  |
-| 1061905 | message | 1 | OrangePetals |  |
-| 1061906 | message | 1 | GreenThorns |  |
-| 1061907 | message | 1 | RedLeaves |  |
-| 1061912 | message | 1 | GreenThorns |  |
-| 1061913 | message | 1 | GreenThorns |  |
-| 1061914 | message | 1 | GreenThorns |  |
-| 1061915 | message | 1 | GreenThorns |  |
-| 1061925 | message | 1 | HouseFoundation |  |
-| 1062005 | property | 1 | GlovesOfMining |  |
-| 1062028 | message | 1 | HouseSign |  |
-| 1062050 | message | 1 | Moongate |  |
-| 1062052 | message | 1 | BleedAttack |  |
-| 1062059 | message | 1 | HouseFoundation |  |
-| 1062060 | message | 1 | HouseFoundation |  |
-| 1062061 | message | 1 | BaseMount |  |
-| 1062067 | message | 1 | BaseHouse |  |
-| 1062069 | message | 1 | BaseHouse |  |
-| 1062074 | message | 1 | SpiritSpeak |  |
-| 1062086 | message | 1 | AcceptHouseTransferGump |  |
-| 1062089 | message | 1 | BagOfSending |  |
-| 1062092 | message | 1 | LeverPuzzleController |  |
-| 1062205 | message | 1 | CharacterCreation |  |
-| 1062206 | message | 1 | HouseFoundation |  |
-| 1062207 | message | 1 | HouseGumpAOS |  |
-| 1062208 | message | 1 | HouseGumpAOS |  |
-| 1062209 | message | 1 | HouseGumpAOS |  |
-| 1062212 | message | 1 | BOBGump |  |
-| 1062213 | message | 1 | BOBGump |  |
-| 1062216 | message | 1 | BOBGump |  |
-| 1062218 | message | 1 | BOBGump |  |
-| 1062219 | message | 1 | BOBGump |  |
-| 1062220 | message | 1 | BOBGump |  |
-| 1062223 | message | 1 | BOBFilterGump |  |
-| 1062227 | message | 1 | BOBGump |  |
-| 1062228 | message | 1 | BOBFilterGump |  |
-| 1062230 | message | 1 | BOBGump |  |
-| 1062231 | message | 1 | BOBFilterGump |  |
-| 1062232 | message | 1 | BOBFilterGump |  |
-| 1062279 | message | 1 | SoulStone |  |
-| 1062297 | message | 1 | SoulStone |  |
-| 1062315 | message | 1 | Dismount |  |
-| 1062318 | message | 1 | HitLower |  |
-| 1062319 | message | 1 | HitLower |  |
-| 1062320 | message | 1 | HitLower |  |
-| 1062321 | message | 1 | HitLower |  |
-| 1062336 | message | 1 | VendorRentalContract |  |
-| 1062337 | message | 1 | VendorRentalContract |  |
-| 1062338 | message | 1 | VendorRentalContract |  |
-| 1062339 | message | 1 | VendorRentalContract |  |
-| 1062341 | message | 1 | VendorRentalContract |  |
-| 1062342 | message | 1 | VendorRentalContract |  |
-| 1062351 | message | 1 | HouseGumpAOS |  |
-| 1062353 | message | 1 | VendorRentalGumps |  |
-| 1062354 | message | 1 | VendorRentalGumps |  |
-| 1062355 | message | 1 | VendorRentalGumps |  |
-| 1062356 | message | 1 | VendorRentalGumps |  |
-| 1062358 | message | 1 | VendorRentalGumps |  |
-| 1062359 | message | 1 | VendorRentalGumps |  |
-| 1062360 | message | 1 | VendorRentalGumps |  |
-| 1062365 | message | 1 | VendorRentalGumps |  |
-| 1062369 | message | 1 | VendorRentalGumps |  |
-| 1062370 | message | 1 | VendorRentalGumps |  |
-| 1062371 | message | 1 | VendorRentalGumps |  |
-| 1062372 | message | 1 | VendorRentalGumps |  |
-| 1062373 | message | 1 | VendorRentalGumps |  |
-| 1062375 | message | 1 | VendorRentalGumps |  |
-| 1062376 | message | 1 | VendorRentalGumps |  |
-| 1062377 | message | 1 | VendorRentalGumps |  |
-| 1062378 | message | 1 | VendorRentalGumps |  |
-| 1062379 | message | 1 | BaseObjective |  |
-| 1062380 | message | 1 | VendorRentalGumps |  |
-| 1062383 | message | 1 | BOBGump |  |
-| 1062384 | message | 1 | BOBGump |  |
-| 1062385 | message | 1 | BulkOrderBook |  |
-| 1062386 | message | 1 | BulkOrderBook |  |
-| 1062387 | message | 1 | BulkOrderBook |  |
-| 1062388 | message | 1 | BulkOrderBook |  |
-| 1062390 | message | 1 | BOBGump |  |
-| 1062391 | message | 1 | HouseGumpAOS |  |
-| 1062395 | message | 1 | HouseGumpAOS |  |
-| 1062397 | message | 1 | PlayerBulletinBoards |  |
-| 1062400 | message | 1 | PlayerBulletinBoards |  |
-| 1062401 | message | 1 | PlayerBulletinBoards |  |
-| 1062402 | message | 1 | PlayerBulletinBoards |  |
-| 1062404 | message | 1 | PlayerBulletinBoards |  |
-| 1062405 | message | 1 | PlayerBulletinBoards |  |
-| 1062406 | message | 1 | PlayerBulletinBoards |  |
-| 1062409 | message | 1 | PlayerBulletinBoards |  |
-| 1062410 | message | 1 | PlayerBulletinBoards |  |
-| 1062411 | message | 1 | PlayerBulletinBoards |  |
-| 1062417 | message | 1 | PlayerBulletinBoards |  |
-| 1062418 | message | 1 | PlayerMobile |  |
-| 1062419 | message | 1 | PlayerMobile |  |
-| 1062422 | message | 1 | Mark |  |
-| 1062423 | message | 1 | PlayerVendorDeed |  |
-| 1062428 | message | 1 | HouseGumpAOS |  |
-| 1062433 | message | 1 | PlayerVendor |  |
-| 1062434 | message | 1 | PlayerVendorGumps |  |
-| 1062435 | message | 1 | VendorInventoryGump |  |
-| 1062436 | message | 1 | VendorInventoryGump |  |
-| 1062437 | message | 1 | VendorInventoryGump |  |
-| 1062438 | message | 1 | VendorInventoryGump |  |
-| 1062440 | message | 1 | VendorInventoryGump |  |
-| 1062451 | message | 1 | BOBGump |  |
-| 1062459 | message | 1 | PlayerVendorGumps |  |
-| 1062460 | message | 1 | PlayerVendorGumps |  |
-| 1062465 | message | 1 | VendorInventoryGump |  |
-| 1062466 | message | 1 | VendorInventoryGump |  |
-| 1062468 | message | 1 | VendorRentalContract |  |
-| 1062475 | message | 1 | BOBGump |  |
-| 1062476 | message | 1 | BOBGump |  |
-| 1062477 | message | 1 | BOBFilterGump |  |
-| 1062478 | message | 1 | BOBFilterGump |  |
-| 1062479 | message | 1 | BulkOrderBook |  |
-| 1062480 | message | 1 | BulkOrderBook |  |
-| 1062482 | message | 1 | VendorRentalGumps |  |
-| 1062483 | message | 1 | VendorRentalGumps |  |
-| 1062487 | message | 1 | BaseHouse |  |
+| 1060237 | message | 1 | HousePlacementTool | yes |
+| 1060390 | message | 1 | HousePlacementTool | yes |
+| 1060391 | message | 1 | HousePlacementTool | yes |
+| 1060392 | message | 1 | HousePlacementTool | yes |
+| 1060400 | property | 1 | AOS | yes |
+| 1060401 | property | 1 | AOS | yes |
+| 1060437 | property | 1 | AOS | yes |
+| 1060438 | property | 1 | AOS | yes |
+| 1060487 | property | 1 | BaseWand | yes |
+| 1060491 | property | 1 | BaseWand | yes |
+| 1060492 | property | 1 | BaseWand | yes |
+| 1060579 | message | 1 | OilCloth | yes |
+| 1060580 | message | 1 | OilCloth | yes |
+| 1060581 | message | 1 | Firebomb | yes |
+| 1060582 | message | 1 | Firebomb | yes |
+| 1060583 | message | 1 | Firebomb | yes |
+| 1060645 | message | 1 | HousePlacementTool | yes |
+| 1060646 | message | 1 | HousePlacementTool | yes |
+| 1060647 | message | 1 | HousePlacementTool | yes |
+| 1060648 | message | 1 | CrystalCaveBarrier | yes |
+| 1060649 | message | 1 | CrystalCaveBarrier | yes |
+| 1060654 | property | 1 | SmallBOD | yes |
+| 1060655 | property | 1 | LargeBOD | yes |
+| 1060663 | property | 1 | Teleporter | yes |
+| 1060682 | message | 1 | HouseGumpAOS | yes |
+| 1060683 | message | 1 | HouseGumpAOS | yes |
+| 1060685 | message | 1 | HouseGumpAOS | yes |
+| 1060686 | message | 1 | HouseGumpAOS | yes |
+| 1060687 | message | 1 | HouseGumpAOS | yes |
+| 1060692 | message | 1 | HouseGumpAOS | yes |
+| 1060693 | message | 1 | HouseGumpAOS | yes |
+| 1060729 | message | 1 | BaseHouse | yes |
+| 1060735 | message | 1 | BaseHouse | yes |
+| 1060736 | message | 1 | HouseGumpAOS | yes |
+| 1060748 | property | 1 | CommodityDeed | yes |
+| 1060750 | message | 1 | PlayerBulletinBoards | yes |
+| 1060751 | message | 1 | BaseHouse | yes |
+| 1060753 | message | 1 | HouseGumpAOS | yes |
+| 1060754 | message | 1 | HouseGumpAOS | yes |
+| 1060757 | message | 1 | BleedAttack | yes |
+| 1060849 | message | 1 | Disarm | yes |
+| 1060853 | property | 1 | SwampDragon | yes |
+| 1060869 | message | 1 | Insurance | yes |
+| 1060871 | message | 1 | Insurance | yes |
+| 1060872 | message | 1 | MindRot | yes |
+| 1060873 | message | 1 | Insurance | yes |
+| 1060874 | message | 1 | Insurance | yes |
+| 1060881 | message | 1 | Insurance | yes |
+| 1061001 | message | 1 | CraftGump | yes |
+| 1061004 | message | 1 | Enhance | yes |
+| 1061028 | message | 1 | AddGump | yes |
+| 1061038 | message | 1 | ItemInsuranceMenuGump | yes |
+| 1061083 | message | 1 | AnimateDeadSpell | yes |
+| 1061084 | message | 1 | AnimateDeadSpell | yes |
+| 1061085 | message | 1 | AnimateDeadSpell | yes |
+| 1061086 | message | 1 | AnimateDeadSpell | yes |
+| 1061087 | message | 1 | SoulStone | yes |
+| 1061113 | property | 1 | BaseHouse | yes |
+| 1061115 | message | 1 | Insurance | yes |
+| 1061140 | message | 1 | BaseWeapon | yes |
+| 1061141 | message | 1 | InfectiousStrike | yes |
+| 1061168 | property | 1 | BaseWeapon | yes |
+| 1061171 | property | 1 | BaseWeapon | yes |
+| 1061172 | property | 1 | BaseWeapon | yes |
+| 1061173 | property | 1 | BaseWeapon | yes |
+| 1061174 | property | 1 | BaseWeapon | yes |
+| 1061175 | property | 1 | BaseWeapon | yes |
+| 1061276 | message | 1 | SetSecureLevelGump | yes |
+| 1061277 | message | 1 | SetSecureLevelGump | yes |
+| 1061278 | message | 1 | SetSecureLevelGump | yes |
+| 1061279 | message | 1 | SetSecureLevelGump | yes |
+| 1061280 | message | 1 | SetSecureLevelGump | yes |
+| 1061281 | message | 1 | SetSecureLevelGump | yes |
+| 1061285 | message | 1 | SpiritSpeak | yes |
+| 1061606 | message | 1 | SummonFamiliar | yes |
+| 1061607 | message | 1 | BloodOathSpell | yes |
+| 1061608 | message | 1 | BloodOathSpell | yes |
+| 1061609 | message | 1 | BloodOathSpell | yes |
+| 1061622 | message | 1 | Stealing | yes |
+| 1061626 | message | 1 | SetSecureLevelGump | yes |
+| 1061629 | message | 1 | Hats | yes |
+| 1061641 | property | 1 | HouseSign | yes |
+| 1061642 | property | 1 | HouseSign | yes |
+| 1061645 | message | 1 | AnimalLore | yes |
+| 1061651 | message | 1 | Spell | yes |
+| 1061652 | message | 1 | BaseCurePotion | yes |
+| 1061672 | message | 1 | HordeMinion | yes |
+| 1061684 | message | 1 | EnchantedSextant | yes |
+| 1061689 | message | 1 | CorpseSkin | yes |
+| 1061793 | message | 1 | HouseGumpAOS | yes |
+| 1061795 | message | 1 | ConfirmDemolishHouseGump | yes |
+| 1061811 | message | 1 | ParalyzingBlow | yes |
+| 1061821 | message | 1 | Mardoth | yes |
+| 1061824 | property | 1 | BaseWeapon | yes |
+| 1061825 | message | 1 | SummonFamiliar | yes |
+| 1061826 | message | 1 | HouseRegion | yes |
+| 1061827 | message | 1 | ReclaimVendorGump | yes |
+| 1061832 | message | 1 | VengefulSpirit | yes |
+| 1061833 | property | 1 | MovingCrate | yes |
+| 1061842 | message | 1 | HouseGumpAOS | yes |
+| 1061843 | message | 1 | HouseGumpAOS | yes |
+| 1061884 | message | 1 | MainPlantGump | yes |
+| 1061885 | message | 1 | MainPlantGump | yes |
+| 1061893 | message | 1 | PlantBowl | yes |
+| 1061896 | message | 1 | PlantBowl | yes |
+| 1061897 | message | 1 | PlantBowl | yes |
+| 1061898 | message | 1 | HouseFoundation | yes |
+| 1061899 | message | 1 | HouseFoundation | yes |
+| 1061900 | message | 1 | HouseFoundation | yes |
+| 1061901 | message | 1 | HouseFoundation | yes |
+| 1061902 | message | 1 | HouseFoundation | yes |
+| 1061904 | message | 1 | OrangePetals | yes |
+| 1061905 | message | 1 | OrangePetals | yes |
+| 1061906 | message | 1 | GreenThorns | yes |
+| 1061907 | message | 1 | RedLeaves | yes |
+| 1061912 | message | 1 | GreenThorns | yes |
+| 1061913 | message | 1 | GreenThorns | yes |
+| 1061914 | message | 1 | GreenThorns | yes |
+| 1061915 | message | 1 | GreenThorns | yes |
+| 1061925 | message | 1 | HouseFoundation | yes |
+| 1062005 | property | 1 | GlovesOfMining | yes |
+| 1062028 | message | 1 | HouseSign | yes |
+| 1062050 | message | 1 | Moongate | yes |
+| 1062052 | message | 1 | BleedAttack | yes |
+| 1062059 | message | 1 | HouseFoundation | yes |
+| 1062060 | message | 1 | HouseFoundation | yes |
+| 1062061 | message | 1 | BaseMount | yes |
+| 1062067 | message | 1 | BaseHouse | yes |
+| 1062069 | message | 1 | BaseHouse | yes |
+| 1062074 | message | 1 | SpiritSpeak | yes |
+| 1062086 | message | 1 | AcceptHouseTransferGump | yes |
+| 1062089 | message | 1 | BagOfSending | yes |
+| 1062092 | message | 1 | LeverPuzzleController | yes |
+| 1062205 | message | 1 | CharacterCreation | yes |
+| 1062206 | message | 1 | HouseFoundation | yes |
+| 1062207 | message | 1 | HouseGumpAOS | yes |
+| 1062208 | message | 1 | HouseGumpAOS | yes |
+| 1062209 | message | 1 | HouseGumpAOS | yes |
+| 1062212 | message | 1 | BOBGump | yes |
+| 1062213 | message | 1 | BOBGump | yes |
+| 1062216 | message | 1 | BOBGump | yes |
+| 1062218 | message | 1 | BOBGump | yes |
+| 1062219 | message | 1 | BOBGump | yes |
+| 1062220 | message | 1 | BOBGump | yes |
+| 1062223 | message | 1 | BOBFilterGump | yes |
+| 1062227 | message | 1 | BOBGump | yes |
+| 1062228 | message | 1 | BOBFilterGump | yes |
+| 1062230 | message | 1 | BOBGump | yes |
+| 1062231 | message | 1 | BOBFilterGump | yes |
+| 1062232 | message | 1 | BOBFilterGump | yes |
+| 1062279 | message | 1 | SoulStone | yes |
+| 1062297 | message | 1 | SoulStone | yes |
+| 1062315 | message | 1 | Dismount | yes |
+| 1062318 | message | 1 | HitLower | yes |
+| 1062319 | message | 1 | HitLower | yes |
+| 1062320 | message | 1 | HitLower | yes |
+| 1062321 | message | 1 | HitLower | yes |
+| 1062336 | message | 1 | VendorRentalContract | yes |
+| 1062337 | message | 1 | VendorRentalContract | yes |
+| 1062338 | message | 1 | VendorRentalContract | yes |
+| 1062339 | message | 1 | VendorRentalContract | yes |
+| 1062341 | message | 1 | VendorRentalContract | yes |
+| 1062342 | message | 1 | VendorRentalContract | yes |
+| 1062351 | message | 1 | HouseGumpAOS | yes |
+| 1062353 | message | 1 | VendorRentalGumps | yes |
+| 1062354 | message | 1 | VendorRentalGumps | yes |
+| 1062355 | message | 1 | VendorRentalGumps | yes |
+| 1062356 | message | 1 | VendorRentalGumps | yes |
+| 1062358 | message | 1 | VendorRentalGumps | yes |
+| 1062359 | message | 1 | VendorRentalGumps | yes |
+| 1062360 | message | 1 | VendorRentalGumps | yes |
+| 1062365 | message | 1 | VendorRentalGumps | yes |
+| 1062369 | message | 1 | VendorRentalGumps | yes |
+| 1062370 | message | 1 | VendorRentalGumps | yes |
+| 1062371 | message | 1 | VendorRentalGumps | yes |
+| 1062372 | message | 1 | VendorRentalGumps | yes |
+| 1062373 | message | 1 | VendorRentalGumps | yes |
+| 1062375 | message | 1 | VendorRentalGumps | yes |
+| 1062376 | message | 1 | VendorRentalGumps | yes |
+| 1062377 | message | 1 | VendorRentalGumps | yes |
+| 1062378 | message | 1 | VendorRentalGumps | yes |
+| 1062379 | message | 1 | BaseObjective | yes |
+| 1062380 | message | 1 | VendorRentalGumps | yes |
+| 1062383 | message | 1 | BOBGump | yes |
+| 1062384 | message | 1 | BOBGump | yes |
+| 1062385 | message | 1 | BulkOrderBook | yes |
+| 1062386 | message | 1 | BulkOrderBook | yes |
+| 1062387 | message | 1 | BulkOrderBook | yes |
+| 1062388 | message | 1 | BulkOrderBook | yes |
+| 1062390 | message | 1 | BOBGump | yes |
+| 1062391 | message | 1 | HouseGumpAOS | yes |
+| 1062395 | message | 1 | HouseGumpAOS | yes |
+| 1062397 | message | 1 | PlayerBulletinBoards | yes |
+| 1062400 | message | 1 | PlayerBulletinBoards | yes |
+| 1062401 | message | 1 | PlayerBulletinBoards | yes |
+| 1062402 | message | 1 | PlayerBulletinBoards | yes |
+| 1062404 | message | 1 | PlayerBulletinBoards | yes |
+| 1062405 | message | 1 | PlayerBulletinBoards | yes |
+| 1062406 | message | 1 | PlayerBulletinBoards | yes |
+| 1062409 | message | 1 | PlayerBulletinBoards | yes |
+| 1062410 | message | 1 | PlayerBulletinBoards | yes |
+| 1062411 | message | 1 | PlayerBulletinBoards | yes |
+| 1062417 | message | 1 | PlayerBulletinBoards | yes |
+| 1062418 | message | 1 | PlayerMobile | yes |
+| 1062419 | message | 1 | PlayerMobile | yes |
+| 1062422 | message | 1 | Mark | yes |
+| 1062423 | message | 1 | PlayerVendorDeed | yes |
+| 1062428 | message | 1 | HouseGumpAOS | yes |
+| 1062433 | message | 1 | PlayerVendor | yes |
+| 1062434 | message | 1 | PlayerVendorGumps | yes |
+| 1062435 | message | 1 | VendorInventoryGump | yes |
+| 1062436 | message | 1 | VendorInventoryGump | yes |
+| 1062437 | message | 1 | VendorInventoryGump | yes |
+| 1062438 | message | 1 | VendorInventoryGump | yes |
+| 1062440 | message | 1 | VendorInventoryGump | yes |
+| 1062451 | message | 1 | BOBGump | yes |
+| 1062459 | message | 1 | PlayerVendorGumps | yes |
+| 1062460 | message | 1 | PlayerVendorGumps | yes |
+| 1062465 | message | 1 | VendorInventoryGump | yes |
+| 1062466 | message | 1 | VendorInventoryGump | yes |
+| 1062468 | message | 1 | VendorRentalContract | yes |
+| 1062475 | message | 1 | BOBGump | yes |
+| 1062476 | message | 1 | BOBGump | yes |
+| 1062477 | message | 1 | BOBFilterGump | yes |
+| 1062478 | message | 1 | BOBFilterGump | yes |
+| 1062479 | message | 1 | BulkOrderBook | yes |
+| 1062480 | message | 1 | BulkOrderBook | yes |
+| 1062482 | message | 1 | VendorRentalGumps | yes |
+| 1062483 | message | 1 | VendorRentalGumps | yes |
+| 1062487 | message | 1 | BaseHouse | yes |
 | 1062491 | message | 1 | InteriorDecorator |  |
 | 1062494 | message | 1 | PlayerVendor |  |
 | 1062496 | message | 1 | PlayerVendor |  |
