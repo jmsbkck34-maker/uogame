@@ -223,7 +223,7 @@ public class AssistSystem : GenericPersistence
 
         foreach (var (pm, s) in _settings)
         {
-            if (s.On == AssistToggle.None || pm.Deleted || pm.NetState == null || !pm.Alive || pm.Map == null ||
+            if (s.On == AssistToggle.None && !Hunting(pm) || pm.Deleted || pm.NetState == null || !pm.Alive || pm.Map == null ||
                 pm.Map == Map.Internal)
             {
                 continue;
@@ -246,7 +246,7 @@ public class AssistSystem : GenericPersistence
                 LootNearby(pm, s);
             }
 
-            if ((s.On & AssistToggle.Attack) != 0 && now >= s.NextAttack)
+            if (((s.On & AssistToggle.Attack) != 0 || Hunting(pm)) && now >= s.NextAttack)
             {
                 s.NextAttack = now + 1000;
                 AutoAttack(pm);
@@ -270,7 +270,27 @@ public class AssistSystem : GenericPersistence
         public int TargetHits;
         public long Progress;
         public readonly Dictionary<Mobile, long> Skip = new();
+        public bool Hunting;   // [a attack: keep going from one enemy to the next
+        public long HuntStart;
     }
+
+    /// <summary>[a attack: fight this one, then keep going to the next nearest enemy until none are left.</summary>
+    public static void StartHunt(PlayerMobile pm, Mobile first)
+    {
+        if (!_attack.TryGetValue(pm, out var st))
+        {
+            _attack[pm] = st = new AttackState();
+        }
+
+        st.Target = first;
+        st.TargetHits = first.Hits;
+        st.Progress = Core.TickCount;
+        st.Hunting = true;
+        st.HuntStart = Core.TickCount;
+        Get(pm).NextAttack = Core.TickCount + 1000;
+    }
+
+    private static bool Hunting(PlayerMobile pm) => _attack.TryGetValue(pm, out var st) && st.Hunting;
 
     private static readonly Dictionary<PlayerMobile, AttackState> _attack = new();
     private const int StuckMs = 10000;
@@ -278,15 +298,29 @@ public class AssistSystem : GenericPersistence
 
     private static void AutoAttack(PlayerMobile pm)
     {
-        if (!pm.Alive || pm.Paralyzed || pm.Frozen)
-        {
-            return;
-        }
-
         var now = Core.TickCount;
         if (!_attack.TryGetValue(pm, out var st))
         {
             _attack[pm] = st = new AttackState();
+        }
+
+        var toggled = (Get(pm).On & AssistToggle.Attack) != 0;
+        if (!pm.Alive)
+        {
+            st.Hunting = false;
+            return;
+        }
+
+        // A hunt from [a attack ends when you leave war mode yourself (the auto-attack toggle keeps re-arming instead).
+        if (st.Hunting && !toggled && !pm.Warmode && now - st.HuntStart > 1500)
+        {
+            st.Hunting = false;
+            return;
+        }
+
+        if (pm.Paralyzed || pm.Frozen)
+        {
+            return;
         }
 
         foreach (var gone in new List<Mobile>(st.Skip.Keys))
@@ -332,6 +366,12 @@ public class AssistSystem : GenericPersistence
             if (current == null)
             {
                 st.Target = null;
+                if (st.Hunting && !toggled)
+                {
+                    st.Hunting = false;
+                    pm.SendMessage(0x59, "No more enemies nearby.");
+                }
+
                 return;
             }
 

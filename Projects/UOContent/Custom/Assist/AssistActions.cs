@@ -230,9 +230,15 @@ public static class AssistActions
 
     // ------------------------------------------------------------------ fight
 
+    /// <summary>
+    /// [a attack: attack the nearest enemy, and keep going: after each kill, on to the next nearest, until nothing
+    /// hostile is within reach or you leave war mode. Pressed while fighting, it switches to the next nearest enemy.
+    /// </summary>
     private static void AttackNearest(PlayerMobile pm)
     {
-        var enemy = NearestEnemy(pm);
+        var current = pm.Combatant;
+        var fighting = current is { Deleted: false, Alive: true } && current.Map == pm.Map && pm.InRange(current, 12);
+        var enemy = fighting ? NearestEnemy(pm, 12, m => m == current) ?? current : NearestEnemy(pm);
         if (enemy == null)
         {
             pm.SendMessage("No enemy in sight.");
@@ -241,7 +247,8 @@ public static class AssistActions
 
         pm.Warmode = true;
         pm.Attack(enemy);
-        pm.SendMessage(0x59, $"Attacking {enemy.Name}.");
+        AssistSystem.StartHunt(pm, enemy);
+        pm.SendMessage(0x59, enemy == current ? $"Still on {enemy.Name}." : $"Attacking {enemy.Name}.");
     }
 
     public static void PoisonWeapon(PlayerMobile pm)
