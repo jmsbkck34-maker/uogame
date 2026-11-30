@@ -75,7 +75,7 @@ The client's main windows: status bar and health bars, paperdoll, backpack and c
 | PartyGump | interface | 1 | client | 0x0475 |
 | PaperDollInteractable | interface | 1 | client | 0xC72B |
 
-## Round 13: 394 pieces (interface: everything else)
+## Round 13: 396 pieces (interface: everything else)
 
 The other client windows and every server window (the shard's own windows, vendors, quests, houses, boats and the rest): their backgrounds, frames, buttons and pictures.
 
@@ -85,7 +85,7 @@ The other client windows and every server window (the shard's own windows, vendo
 | ArrowNumbersTextBox | interface | 13 | client | 0x0983-0x0986, 0x0BB8-0x0BC0 |
 | CreateCharAppearanceGump | interface | 14 | client | 0x0708-0x070C, 0x0E10-0x0E18 |
 | HouseCustomizationGump | interface | 12 | client | 0x55F0-0x55F1, 0x55F3-0x55F4, 0x5780-0x5787 |
-| RunebookGump | interface | 13 | server | 0x0001-0x0006, 0x0898, 0x089D-0x089E, 0x08DF, 0x08F3, 0x09A8-0x09A9 |
+| RunebookGump | interface | 15 | server | 0x0898, 0x089D-0x089E, 0x08B1-0x08B8, 0x08DF, 0x08F3, 0x09A8-0x09A9 |
 | AddDoorGump | interface | 12 | server | 0x0053-0x005B, 0x2624-0x2625, 0x2716 |
 | ArenaGump | interface | 11 | server | 0x00F1-0x00F2, 0x242C-0x2434 |
 | PageQueueGump | interface | 11 | server | 0x2454-0x245C, 0x25E4, 0x25E8 |
