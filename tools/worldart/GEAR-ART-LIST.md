@@ -2,7 +2,7 @@
 
 The game now has 12 weapons, 4 armour types (leather, studded leather, chainmail, plate) and 3 shields
 (see `tools/design/WEAPON-SET.md` and `ARMOR-SET.md`). This list replaces the weapon and armour parts of
-**104 of 168 pictures to draw** (64 already done).
+**102 of 168 pictures to draw** (66 already done).
 
 round 14 in GAME-ART-LIST.md: **only these pieces need drawing**; everything else turns into one of them.
 
@@ -19,7 +19,7 @@ For each piece:
 
 | Piece | Ground / pack (both facings) | Paperdoll male | Paperdoll female |
 |---|---|---|---|
-| katana (`Katana`) | 0x13FF done, 0x13FE done | 0xC5C3 (50627) | 0xECD3 (60627) |
+| katana (`Katana`) | 0x13FF done, 0x13FE done | 0xC5C3 (50627) done | 0xECD3 (60627) done |
 | broadsword (`Broadsword`) | 0x0F5E done, 0x0F5F done | 0xC5BA (50618) | 0xECCA (60618) |
 | double axe (`DoubleAxe`) | 0x0F4B done, 0x0F4C done | 0xC5CA (50634) | 0xECDA (60634) |
 
