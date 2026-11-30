@@ -6384,3 +6384,1463 @@
 1153760	a plague beast mutation core
 1155833	"You have gained a path in Spirituality!"
 3000541	Treasure Chest
+1044038	Your tool is worn out!
+1074213	Hey, friend. Looking for work?
+1044154	You make it.
+500000	Reputation guard triggered.
+1073019	Ha ha ha! I knew it!
+1074186	Come here, I have a job for you.
+1074187	Want some work?
+1074211	I could use a hand.
+1049063	You don't have enough bones.
+502262	Help me!
+502263	Can you help me?!
+502264	Help a poor prisoner!
+502265	Help! Please!
+502266	Aaah! Help me!
+502267	Go and get help!
+1043297	You pull out ~1_ITEM_NAME~!
+1044277	That can't be repaired.
+1044279	You repair it.
+1053069	You can't use that on a plant!
+1072979	As you wish.
+1044280	You fail to repair it.
+1074185	Hey, you! Want to help me out?
+500426	You can't repair that.
+501478	The rubbish is full! Emptying!
+501805	That rune isn't marked yet.
+502246	The keg is empty.
+502946	That's someone else's.
+1008124	You pull out: ~1_val~
+1044265	You need to be near a forge.
+1044563	You don't have any feathers.
+1044629	There's no sand to dig here.
+1070809	Makes you move faster.
+1070830	The icy wind dies away.
+1072981	Or maybe you'd rather not.
+1074152	Well, where are the boards?
+1074212	*yawn* You busy?
+1074362	A reward is waiting!
+1074426	~1_NUM~ event(s) to see!
+1074542	What have you found?
+1113082	You can't fly while dead.
+500326	That can't be inspected.
+500499	You broke your axe.
+500651	You're evil, and you must die!
+500752	BULLSEYE! 50 points!
+500754	10 point shot.
+500755	5 points.
+500756	1 point. Bad throw.
+500859	Choose the clothes to dye.
+501019	Choose the furniture to dye.
+501479	Emptying the rubbish bin!
+501603	Guards! Help!
+501662	What should I use this key on?
+501675	This key is blank too.
+501676	You copy the key.
+501797	I can't mark that.
+502248	The keg is nearly empty.
+502249	The keg isn't very full.
+502252	The keg is almost half full.
+502256	The keg is very full.
+502258	The keg is completely full.
+502471	That was too easy.
+503174	You broke your fishing rod.
+1005305	Guards! A villain is attacking me!
+1005449	Your party has broken up.
+1008087	 : rejoined the party.
+1008094	 : joined the party.
+1019060	You've gained some karma.
+1019063	You've lost a little karma.
+1019064	You've lost some karma.
+1019066	You've lost a lot of karma.
+1038025	Nobody stood for office.
+1042083	You can't dye that.
+1042404	You don't have that spell!
+1042876	Arr, don't do that!
+1042972	It's full.
+1042973	It's half full.
+1042974	It's nearly empty.
+1042975	It's empty.
+1043010	This building is like new.
+1043013	This building is fairly worn.
+1043149	You deserve to die!
+1044266	You need to be near an anvil.
+1047030	The commodity has been filled.
+1054062	Kill 5 red solen queens.
+1054063	Kill 5 black solen queens.
+1054085	Kill 7 red solen infiltrators.
+1055118	<I>Gabriel ignores you.</I>
+1060679	This house is private.
+1060680	This is a ready-made house.
+1060681	This is a house of your own design.
+1063026	Speak to Daimyo Haochi.
+1063064	Go back to Daimyo Haochi.
+1063191	They won't find me here.
+1063192	Ah, a quiet hideout.
+1063206	Kill three henchmen.
+1063208	Keep killing the henchmen!
+1063325	You have no fukiya darts!
+1063329	You can only load fukiya darts.
+1063411	You leave your guild.
+1070762	Your alliance has broken up.
+1070781	~1_val~ has offered war.
+1070985	Choose your reward.
+1070986	Choose a pigment colour.
+1072268	A small bag of trinkets.
+1072341	A bag of trinkets.
+1072547	You found a switch!
+1072548	You found a bark fragment!
+1072549	You found a parasitic plant!
+1072550	You found a luminescent fungus!
+1072551	You found a brilliant amber!
+1072564	You've found a fire ruby!
+1072568	You've found a turquoise!
+1072583	A bag of treasure.
+1072584	A strongbox.
+1072597	You've found a white pearl!
+1072668	Shouldn't you be out slaying orcs?
+1072706	A large bag of treasure.
+1072803	The blessing of Maul.
+1072804	The blessing of Strongroot.
+1072805	The blessing of Enigma.
+1072806	The blessing of Bravehorn.
+1072807	The blessing of the Huntsman.
+1072809	The blessing of Arielle.
+1072813	Hrrrrr. Hrrrrr. Huuuman.
+1072823	As you wish, human.
+1072973	I don't blame you.
+1074174	*sniff* fish! much fish!
+1074175	Thiiirsty. Hurrr. Hurrr.
+1074176	Ah, so it ends.
+1074177	*giggle* So pretty!
+1074214	You rogue! Come here right now!
+1074291	Ha! You showed them!
+1074311	*giggle* Okay!
+1074313	Heh. Changed your mind, eh?
+1074319	*giggle* Oooh! For me?
+1074369	The water looks clearer today.
+1074370	This tank could use more water.
+1074579	Yes, can I help you?
+1074615	Hee hee. Your choice.
+1074631	No signature for you.
+1074642	Suit yourself.
+1074644	Here to claim a bounty?
+1074647	How can you not feel as I do?
+1074720	This is perfect!
+1074853	You've been given ~1_name~
+1074869	The answer to the riddle.
+1075220	+10 Stealing skill.
+1075222	Breathes fire when it attacks.
+1075323	Aurelia's thanks.
+1075369	The artist's thanks.
+1075394	Find the ring's owner.
+1075805	Monsters are ignoring you.
+1075807	You can come back to life if you die.
+1076768	Oooh, aren't you sweet!
+1076778	Here you are! Enjoy!
+1077405	Not the face!
+1077406	Aaaah! My foot's gone!
+1077407	Please, no! I have gingerkids!
+1078213	I don't sleep. I wait.
+1150864	You fill the lamp with oil.
+1153807	+~1_SS~% swing speed increase.
+1158748	The Trinsic Keep Est.
+1044529	Empty Bottles
+1074282	Craftsman's Satchel
+1070880	Winter 2004
+1074807	Sanctuary
+1046458	Water
+1074806	The Palace of Paroxysmus
+1044231	Star Sapphires
+1049064	Bones
+1074804	The Citadel
+502261	HELP!
+1053137	Dragon Scales
+1011047	Pageboy
+1011049	2-tails
+1011050	Topknot
+1011052	Short
+1011053	Long
+1011054	Ponytail
+1011055	Mohawk
+1011542	normal
+1018305	Low
+1038000	Unidentified
+1038021	Blessed
+1044572	Faction Silver
+1049643	cursed
+1060814	red
+1060815	blue
+1060818	yellow
+1060819	green
+1075386	South
+1011048	Receding
+1011396	Curly
+1011510	Hire Henchman
+1011511	Hire Mercenary
+1011526	HENCHMAN
+1011527	MERCENARY
+1026153	teleporter
+1044022	IRON (~1_AMT~)
+1044109	Necromancy
+1053101	valorite
+1053102	verite
+1053103	agapite
+1053104	golden
+1053105	bronze
+1053106	copper
+1053107	shadow iron
+1053108	dull copper
+1060795	Servant
+1060820	black
+1060821	white
+1072208	All of the following
+1072643	WOOD (~1_AMT~)
+1074805	The Prism of Light
+1011062	Mustache
+1011303	Stone and plaster house
+1011304	Field stone house
+1011305	Small brick house
+1011306	Wooden house
+1011307	Wood and plaster house
+1011308	Thatched-roof cottage
+1011309	Brick house
+1011312	Tower
+1011313	Small stone keep
+1011314	Castle
+1011315	Large house with patio
+1011316	Marble house with patio
+1011317	Small stone tower
+1011318	Two-story log cabin
+1011319	Two-story villa
+1011320	Sandstone house with patio
+1011321	Small stone workshop
+1011322	Small marble workshop
+1011401	Vandyke
+1017323	Durability
+1018332	Dull Copper
+1018333	Shadow Iron
+1018334	Copper
+1018335	Bronze
+1018336	Golden
+1018337	Agapite
+1018338	Verite
+1018339	Valorite
+1022800	carpet
+1026251	perfect emerald
+1026254	fire ruby
+1027123	feathers
+1031602	Gift of Renewal
+1041502	for somewhere in Felucca
+1041503	for somewhere in Trammel
+1044023	DULL COPPER (~1_AMT~)
+1044024	SHADOW IRON (~1_AMT~)
+1044025	COPPER (~1_AMT~)
+1044026	BRONZE (~1_AMT~)
+1044027	GOLD (~1_AMT~)
+1044028	AGAPITE (~1_AMT~)
+1044029	VERITE (~1_AMT~)
+1044030	VALORITE (~1_AMT~)
+1044281	That item is in full repair
+1044359	Sulfurous Ash
+1044360	Spiders' Silk
+1046026	Quest Log
+1060774	Carpenter
+1060780	Defiler
+1060781	Executioner
+1060785	Mystic
+1060786	Diviner
+1060790	Defender
+1060791	Sentinel
+1060796	Keeper of Lies
+1061116	barbed
+1061117	horned
+1061118	spined
+1062226	Iron
+1062229	All
+1063136	Showing All Guilds
+1073107	Magic Jewelry
+1075389	North
+1075390	West
+1076187	Antique
+1076288	Iron Maiden
+1076784	Cherry Blossom Trunk
+1076785	Apple Trunk
+1076786	Peach Trunk
+1079997	sack of sugar
+1080001	Chocolatiering
+1008146	a new moon
+1011051	None
+1011056	Facial Hair Selections
+1011059	Hair Style Selections
+1011382	Straw
+1012003	Moonglow
+1012004	Britain
+1012005	Jhelom
+1012006	Yew
+1012007	Minoc
+1012008	Trinsic
+1012009	Skara Brae
+1012010	New Magincia
+1015246	Slime
+1015321	Short Beard & Moustache
+1015322	Long Beard & Moustache
+1015323	Goatee
+1017396	Balron Damnation
+1017412	Daemon Bone
+1019072	an item without a description
+1022544	milk
+1023643	spellbook
+1023676	glowing rune
+1023902	arrow
+1023904	arrows
+1025041	bow
+1025116	heavy crossbow
+1026250	turquoise
+1026253	white pearl
+1026255	blue diamond
+1028496	bullfrog
+1030083	bake-kitsune
+1031600	Spellweaving Spellbook
+1031601	Arcane Circle
+1031670	Cu Sidhe
+1031671	Squirrel
+1031672	Ferret
+1032591	severed human ears
+1041516	a youthful treasure map
+1041522	~1~~2~~3~
+1044171	Springs
+1044173	Clock Parts
+1044176	star sapphire ring
+1044203	star sapphire earrings
+1044221	star sapphire bracelet
+1044251	Barrel Lids
+1044254	Gears
+1044357	Mandrake Root
+1044525	NORMAL (~1_AMT~)
+1044534	Strength
+1044562	Feathers
+1044569	Purple Potions
+1044571	Green Potions
+1048030	a Treasure Map
+1048032	 a bag
+1049010	Quest Offer
+1049150	LEATHER/HIDES(~1_AMT~)
+1049353	normal leather
+1049354	spined leather
+1049355	horned leather
+1049356	barbed leather
+1049595	Confused
+1049742	Ophidian Statuette
+1049743	Reaper Statuette
+1049744	Mongbat Statuette
+1049768	Gazer Statuette
+1049769	Fire Elemental Statuette
+1049770	Wolf Statuette
+1060589	Divine Fury
+1060596	Confidence
+1060637	<CENTER>NOTICE</CENTER>
+1060642	Umbra
+1060668	INFORMATION
+1060773	Scribe
+1060782	Warlord
+1060787	Luminary
+1060792	Crusader
+1060797	Bringer of Sorrow
+1060816	purple
+1060817	orange
+1060838	~1_amt~ ~2_val~ seeds
+1060839	bright ~1_val~ seed
+1060875	RED SCALES (~1_AMT~)
+1061643	Wild
+1062224	Small
+1062225	Large
+1062235	Leather
+1062236	Spined
+1062237	Horned
+1062238	Barbed
+1062692	Mini Contest Winning House
+1070855	fey slayer
+1070881	Hand Dipped by ~1_name~
+1071092	Earring of Protection (Fire)
+1071093	Earring of Protection (Cold)
+1071094	Earring of Protection (Poison)
+1071095	Earring of Protection (Energy)
+1072135	Corruption
+1072209	Only one of the following
+1072414	Orc Brute
+1072434	Lava Serpent
+1072459	Chicken
+1072494	Cow
+1072644	OAK (~1_AMT~)
+1072645	ASH (~1_AMT~)
+1072646	YEW (~1_AMT~)
+1072647	HEARTWOOD (~1_AMT~)
+1072648	BLOODWOOD (~1_AMT~)
+1072649	FROSTWOOD (~1_AMT~)
+1074248	Dead Creatures: ~1_NUM~
+1074249	Decorations: ~1_NUM~
+1074250	Food state: ~1_STATE~
+1074251	Water state: ~1_STATE~
+1074430	Vacation days left: ~1_DAYS~
+1075062	Heartwood Boards
+1075202	Reptalon
+1075643	Night Sight
+1075655	Hidden/Stealthing
+1075825	Invisibility
+1075841	Agility
+1075845	Strength
+1076181	Marble
+1076182	Dark
+1076188	Jade Character Statue Maker
+1076189	Marble Character Statue Maker
+1076190	Bronze Character Statue Maker
+1080366	Bronze Dress
+1080367	Copper Dress
+1080368	Golden Dress
+1080369	Agapite Dress
+1080370	Verite Dress
+1080371	Valorite Dress
+1080372	Ice Green Dress
+1080373	Ice Blue Dress
+1080374	Dark Gray Dress
+1080375	Fire Dress
+1080376	Ice White Dress
+1080377	Jet Black Dress
+1080378	Pink Dress
+1080379	Crimson Dress
+1080380	Pink Robe
+1080381	Crimson Robe
+1080382	Pink Cloak
+1080383	Crimson Cloak
+1080520	Harrower Statuette
+1080521	Efreet Statuette
+1113490	~1_amount~ ~2_val~ seeds
+1113602	Ter Mur & Eodon
+1113603	Royal City
+1150301	[ ~1_LINE0~ ]
+1150302	[ ~1_LINE1~ ]
+1150303	[ ~1_LINE2~ ]
+1151285	Force Arrow Effect: Dazed
+3006156	Quest Conversation
+500757	Missed.
+500813	[trapped]
+501036	Claim house
+501643	locked down
+501644	locked down & secure
+501688	not a key
+1006009	Bronze Cloak
+1006010	Bronze Robe
+1006011	Copper Cloak
+1006012	Copper Robe
+1006013	Furniture Dye Tub
+1006014	Agapite Cloak
+1006015	Agapite Robe
+1006016	Golden Cloak
+1006017	Golden Robe
+1006019	Ethereal Horse Statuette
+1006020	Verite Cloak
+1006021	Verite Robe
+1006022	Valorite Cloak
+1006023	Valorite Robe
+1006024	Crocodile Statuette
+1006025	Daemon Statuette
+1006026	Dragon Statuette
+1006027	Earth Elemental Statuette
+1006028	Ettin Statuette
+1006029	Gargoyle Statuette
+1006030	Gorilla Statuette
+1006031	Lich Statuette
+1006032	Lizardman Statuette
+1006033	Ogre Statuette
+1006034	Orc Statuette
+1006035	Ratman Statuette
+1006036	Skeleton Statuette
+1006037	Troll Statuette
+1006038	Cow Statuette
+1006039	Zombie Statuette
+1006040	Llama Statuette
+1006047	Special Dye Tub
+1006048	Banner Deed
+1006049	Flaming Head Deed
+1006050	Ethereal Ostard Statuette
+1006051	Ethereal Llama Statuette
+1006052	Leather Dye Tub
+1011028	Britain
+1011029	Trinsic
+1011030	Vesper
+1011031	Minoc
+1011032	Yew
+1011033	Cove
+1011057	Papua
+1011058	Delucia
+1011357	Upper Torso
+1011358	Doublet
+1011359	Shirt
+1011360	Fancy shirt
+1011361	Tunic
+1011362	Surcoat
+1011363	Plain dress
+1011364	Fancy dress
+1011365	Robe
+1011366	Jester's robe
+1011367	Lower Torso
+1011368	Fancy pants
+1011369	Kilt
+1011370	Skirt
+1011371	Over chest
+1011372	Body sash
+1011373	Half apron
+1011374	Full apron
+1011376	Skullcap
+1011377	Bandana
+1011378	Floppy
+1011379	Wide
+1011380	Cap
+1011383	Wizards
+1011384	Bonnet
+1011385	Feathered
+1011386	Tricorne
+1011387	Jester's
+1011388	Footwear
+1011389	Sandals
+1011390	Shoes
+1011391	Boots
+1011392	Thigh Boots
+1011394	Cloak
+1011395	Hair
+1011397	Held Items
+1011406	Fishing Pole
+1011407	Pickaxe
+1011408	Pitchfork
+1011409	Mace
+1011410	Torch
+1011411	Hammer
+1011412	Long Sword
+1011413	Gnarled Staff
+1011414	Crossbow
+1011415	War Mace
+1011416	Two-Handed Axe
+1011417	Spear
+1011418	Katana
+1011419	Spellbook
+1011433	BRITAIN
+1011434	TRINSIC
+1011435	MOONGLOW
+1011437	MINOC
+1011438	YEW
+1011439	SKARA BRAE
+1011440	MAGINCIA
+1011463	: Minax
+1011464	: Council of Mages
+1011465	: True Britannians
+1011466	: Shadowlords
+1011468	SCRIBE
+1011469	CARPENTER
+1011470	TINKER
+1011471	BLACKSMITH
+1011472	BOWYER
+1011497	Hire Knight
+1011498	Hire Paladin
+1011499	Hire Berserker
+1011500	Hire Dragoon
+1011501	Hire Sorceress
+1011502	Hire Elder Wizard
+1011503	Hire Death Knight
+1011504	Hire Shadow Mage
+1011505	BERSERKER
+1011506	DRAGOON
+1011507	SORCERESS
+1011508	ELDER WIZARD
+1011512	DEATH KNIGHT
+1011513	SHADOW MAGE
+1011528	KNIGHT
+1011529	PALADIN
+1011534	MINAX
+1011535	COUNCIL OF MAGES
+1011536	LORD BRITISH
+1011537	SHADOWLORDS
+1011544	Buy Potion Bottle Vendor
+1011545	Buy Wooden Board Vendor
+1011546	Buy Iron Ore Vendor
+1011547	Buy Reagent Vendor
+1011549	POTION BOTTLE VENDOR
+1011552	WOOD VENDOR
+1011553	IRON ORE VENDOR
+1011554	REAGENT VENDOR
+1011555	Buy Horse Breeder
+1011556	HORSE BREEDER
+1011561	TOWN STONE FOR BRITAIN
+1011562	TOWN STONE FOR TRINSIC
+1011563	TOWN STONE FOR MOONGLOW
+1011564	TOWN STONE FOR MINOC
+1011565	TOWN STONE FOR YEW
+1011566	TOWN STONE FOR VESPER
+1011567	TOWN STONE FOR SKARA BRAE
+1011568	TOWN STONE FOR MAGINCIA
+1012000	Trammel
+1012001	Felucca
+1012002	Ilshenar
+1012015	Compassion
+1012016	Honesty
+1012017	Honor
+1012018	Humility
+1012019	Justice
+1012020	Sacrifice
+1012021	Spirituality
+1012022	Valor
+1015101	Boards
+1015235	Animals
+1015236	Chicken
+1015237	Dog
+1015238	Wolf
+1015239	Panther
+1015240	Gorilla
+1015241	Black Bear
+1015242	Grizzly Bear
+1015243	Polar Bear
+1015244	Human Male
+1015245	Monsters
+1015247	Orc
+1015248	Lizard Man
+1015249	Gargoyle
+1015250	Ogre
+1015251	Troll
+1015252	Ettin
+1015253	Daemon
+1015254	Human Female
+1015319	More Hats
+1015320	Facial Hair
+1015324	Cleaver
+1015325	More Held Items
+1016007	15
+1016413	VESPER
+1017085	magic wand
+1017383	Poisoned
+1017384	Silver
+1017385	Orc Slaying
+1017386	Troll Slaughter
+1017387	Ogre Thrashing
+1017388	Repond
+1017389	Dragon Slaying
+1017390	Terathan
+1017391	Snake's Bane
+1017392	Lizardman Slaughter
+1017393	Reptilian Death
+1017394	Daemon Dismissal
+1017395	Gargoyle's Foe
+1017397	Exorcism
+1017398	Ophidian
+1017399	Spider's Death
+1017400	Scorpion's Bane
+1017401	Arachnid Doom
+1017402	Flame Dousing
+1017403	Water Dissipation
+1017404	Vacuum
+1017405	Elemental Health
+1017406	Earth Shatter
+1017407	Blood Drinking
+1017408	Summer Wind
+1017409	Elemental Ban
+1018114	giant serpent
+1018214	unicorn
+1018227	arctic ogre lord
+1018239	skeletal knight
+1018264	cat
+1018270	sheep
+1018273	ostard
+1018280	dog
+1018285	sheep
+1018292	great hart
+1018294	rat
+1018300	TAILOR
+1018340	Reds
+1018341	Blues
+1018342	Greens
+1018343	Yellows
+1018344	Special Hue Selection Menu
+1018345	Violet
+1018346	Tan
+1018347	Brown
+1018348	Dark Blue
+1018349	Forest Green
+1018350	Pink
+1018351	Red
+1018352	Olive
+1018357	New Hair (50000 gold)
+1018358	New Beard (50000 gold)
+1018359	Normal Hair Dye (50 gold)
+1018360	Bright Hair Dye (500000 gold)
+1018361	Hair Only Dye (30000 gold)
+1018362	Beard Only Dye (30000 gold)
+1019000	Chaos
+1019001	Buccaneer's Den
+1022581	lantern
+1022981	Tailor
+1022982	Tailor
+1022983	Tinker
+1022984	Tinker
+1023005	Fletcher
+1023015	Blacksmith
+1023016	Blacksmith
+1023022	Bowyer
+1023305	sapling
+1023637	scroll
+1023817	clean bandage
+1023969	Fertile Dirt
+1024111	gold key
+1024115	rusty iron key
+1024137	dovetail saw
+1024171	clock
+1026252	ecru citrine
+1026256	brilliant amber
+1026951	dirt
+1028438	llama
+1028482	wolf
+1028485	rabbit
+1028839	Bleed Attack
+1028840	Concussion Blow
+1028841	Crushing Blow
+1028844	Double Strike
+1028846	Mortal Strike
+1028848	Paralyzing Blow
+1028853	Block
+1028857	Feint
+1029632	kirin 
+1029641	Ophidian Archmage
+1029642	Ophidian Knight 
+1029643	Ophidian Mage 
+1029645	Ophidian warrior 
+1029653	Panther 
+1029668	Dread Spider 
+1029733	arcane demon
+1029735	bogling
+1029741	doppleganger
+1029747	plague beast
+1029913	plant bowl
+1030185	leather hiro sode
+1030186	studded hiro sode
+1030193	leather suneate
+1030197	leather haidate
+1030198	studded haidate
+1030201	leather ninja hood
+1030203	leather ninja belt
+1030204	leather ninja pants
+1030205	leather ninja mitts
+1030206	leather ninja jacket
+1030207	cloth ninja jacket
+1030303	sushi rolls
+1030305	sushi platter
+1031607	Summon Fey
+1031608	Summon Fiend
+1031613	Ethereal Voyage
+1031615	Gift of Life
+1031651	Dread Horn
+1031657	Minotaur
+1031690	Spell Plague
+1032590	severed elf ears
+1038005	Indestructable
+1038010	Invulnerability
+1038015	Supremely Accurate
+1041081	a waterstained SOS
+1041090	an orc trophy deed
+1041091	a gorilla trophy deed
+1041092	a troll trophy deed
+1041093	a brown bear trophy deed
+1041094	a polar bear trophy deed
+1041095	a stag trophy deed
+1041096	a large fish trophy deed
+1041104	an orc trophy
+1041105	a gorilla trophy
+1041106	a troll trophy
+1041107	a brown bear trophy
+1041108	a polar bear trophy
+1041109	a stag trophy
+1041110	a large fish trophy
+1041177	map of Trinsic
+1041178	map of Vesper
+1041179	map of Yew
+1041180	map of Skara Brae
+1041181	map of Jhelom
+1041182	map of Minoc
+1041183	map of Buccaneer's Den
+1041184	map of Serpent's Hold
+1041185	map of Nujelm
+1041186	map of New Magincia
+1041187	map of Ocllo
+1041188	map of Moonglow
+1041189	map of Britain
+1041190	map of Minoc to Yew
+1041191	map of Minoc to Vesper
+1041192	map of Britain to Trinsic
+1041195	map of Trinsic to Jhelom
+1041196	map of Vesper to Nujelm
+1041197	map of Nujel'm to New Magincia
+1041199	map of New Magincia to Ocllo
+1041200	map of Serpent's Hold to Ocllo
+1041201	map of Moonglow to Nujelm
+1041202	map of Yew to Britain
+1041203	map of Britain to Skara Brae
+1041204	map of The World
+1041249	Crocodile Statuette
+1041250	Daemon Statuette
+1041251	Dragon Statuette
+1041252	Earth Elemental Statuette
+1041253	Ettin Statuette
+1041254	Gargoyle Statuette
+1041255	Gorilla Statuette
+1041256	Lich Statuette
+1041257	Lizard Man Statuette
+1041258	Ogre Statuette
+1041259	Orc Statuette
+1041260	Ratman Statuette
+1041261	Skeleton Statuette
+1041262	Troll Statuette
+1041263	Cow Statuette
+1041264	Zombie Statuette
+1041265	Llama Statuette
+1041286	Bronze Cloak
+1041287	Bronze Robe
+1041288	Copper Cloak
+1041289	Copper Robe
+1041290	Agapite Cloak
+1041291	Agapite Robe
+1041292	Golden Cloak
+1041293	Golden Robe
+1041294	Verite Cloak
+1041295	Verite Robe
+1041296	Valorite Cloak
+1041297	Valorite Robe
+1041381	The Faction Stone of Minax
+1041395	Faction Town Sigil of Britain
+1041396	Faction Town Sigil of Trinsic
+1041397	Faction Town Sigil of Minoc
+1041398	Faction Town Sigil of Moonglow
+1041399	Faction Town Sigil of Yew
+1041400	Faction Town Sigil of Vesper
+1041402	Faction Town Sigil of Magincia
+1041413	Faction Town Stone of Britain
+1041414	Faction Town Stone of Trinsic
+1041415	Faction Town Stone of Minoc
+1041416	Faction Town Stone of Moonglow
+1041417	Faction Town Stone of Yew
+1041418	Faction Town Stone of Vesper
+1041420	Faction Town Stone of Magincia
+1041441	a holiday bell from Adrick
+1041619	A keg of potions
+1041620	A keg of Nightsight potions
+1041641	An empty potion keg
+1042347	alchemy
+1042684	dull copper ingots
+1042692	iron ingots
+1042845	dull copper ore
+1042853	iron ore
+1042951	It's the middle of the night
+1042952	It's early in the morning
+1042953	It's late in the morning
+1042954	It's around noon
+1042955	It's the afternoon
+1042956	It's early in the evening
+1042957	It's late at night
+1043107	disarming traps
+1044017	MARK ITEM
+1044060	Alchemy
+1044063	Item Identification
+1044067	Blacksmithing
+1044094	Tailoring
+1044111	Chivalry
+1044172	Hinges
+1044234	Rubies
+1044236	Amethysts
+1044237	Tourmalines
+1044241	star sapphire necklace
+1044250	Empty Bottles
+1044252	Keg Taps
+1044289	Barrel Hoops
+1044369	First Circle
+1044381	Reactive Armor
+1044395	Protection
+1044445	Recall Scrolls
+1044446	Gate Scrolls
+1044479	Apples
+1044480	Peaches
+1044481	Pears
+1044482	Raw Meat
+1044483	Sausage
+1044484	Pumpkin
+1044486	Cheese
+1044515	Mallet and Chisel
+1044520	Uncooked Sausage Pizzas
+1044521	Uncooked Cheese Pizzas
+1044523	Uncooked Peach Cobblers
+1044532	Night Sight
+1044539	greater refreshment
+1044541	greater agility
+1044542	night sight
+1044546	strength
+1044547	greater strength
+1044548	lesser poison
+1044550	greater poison
+1044551	deadly poison
+1044555	lesser explosion
+1044556	explosion
+1044557	greater explosion
+1044559	Fletcher's Tools
+1044570	Crossbow Bolts
+1044597	explosion trap
+1044600	faction saw trap
+1045128	runic smithy hammer
+1046449	A moongate is North from here
+1046460	Tribal Berries
+1046461	Unbaked Pumpkin Pies
+1046462	A town is North from here
+1047022	pieces of leather
+1047023	piles of hides
+1049016	Yes
+1049017	No
+1049151	SPINED HIDES(~1_AMT~)
+1049152	HORNED HIDES(~1_AMT~)
+1049153	BARBED HIDES(~1_AMT~)
+1049320	FIRE!
+1049564	Meat
+1049565	Fruits and Vegetables
+1049566	Grains and Hay
+1049567	Metal
+1049568	Fish
+1049570	Canine
+1049571	Ostard
+1049572	Feline
+1049573	Arachnid
+1049574	Daemon
+1049575	Bear
+1049576	Equine
+1049577	Bull
+1049635	Wondrous Scroll (105 Skill):
+1049684	pieces of spined leather
+1049687	piles of spined hides
+1049706	10
+1049725	Dark Gray Cloak
+1049726	Dark Gray Robe
+1049727	Ice Green Cloak
+1049728	Ice Green Robe
+1049729	Ice Blue Cloak
+1049730	Ice Blue Robe
+1049731	Jet Black Cloak
+1049732	Jet Black Robe
+1049733	Ice White Cloak
+1049734	Ice White Robe
+1049735	Fire Cloak
+1049736	Fire Robe
+1049737	Decorative Shield
+1049738	Hanging Skeleton
+1049739	Ankh
+1049750	Monster Statuettes
+1049751	Ethereal Steeds
+1049753	Dye Tubs
+1049754	House Add-Ons
+1049756	Dark Gray Robe
+1049757	Dark Gray Cloak
+1049758	Ice Green Robe
+1049759	Ice Green Cloak
+1049760	Ice Blue Robe
+1049761	Ice Blue Cloak
+1049762	Jet Black Robe
+1049763	Jet Black Cloak
+1049764	Ice White Robe
+1049765	Ice White Cloak
+1049766	Fire Robe
+1049767	Fire Cloak
+1049777	Target the statuette to dye
+1053109	iron
+1053129	Red Scales
+1053130	Yellow Scales
+1053131	Black Scales
+1053132	Green Scales
+1053133	White Scales
+1053134	Blue Scales
+1054064	Red Solen Queens killed:
+1054065	Black Solen Queens killed:
+1054087	Red Solen Infiltrators killed:
+1055020	sheep liver
+1055021	rabbit's foot
+1055022	mongbat wing
+1055023	chicken gizzard
+1055024	rat tail
+1055025	frog's leg
+1055026	deer heart
+1055027	lizard tongue
+1055028	slime ooze
+1055029	spirit essence
+1055030	Swamp Water
+1055031	Freshly Cut Red Mushrooms
+1055033	Star Chart
+1055034	Captain Blackheart's Whiskey
+1055122	Incomplete
+1060142	Shadow Wisp
+1060143	Dark Wolf
+1060144	Vampire Bat
+1060145	Death Adder
+1060146	Horde Minion
+1060241	7x7 2-Story Customizable House
+1060242	7x8 2-Story Customizable House
+1060243	7x9 2-Story Customizable House
+1060253	8x7 2-Story Customizable House
+1060254	8x8 2-Story Customizable House
+1060255	8x9 2-Story Customizable House
+1060265	9x7 2-Story Customizable House
+1060266	9x8 2-Story Customizable House
+1060267	9x9 2-Story Customizable House
+1060457	air elemental slayer
+1060458	arachnid slayer
+1060459	blood elemental slayer
+1060460	demon slayer
+1060461	demon slayer
+1060462	dragon slayer
+1060463	earth elemental slayer
+1060464	elemental slayer
+1060465	fire elemental slayer
+1060466	gargoyle slayer
+1060467	lizardman slayer
+1060468	ogre slayer
+1060469	ophidian slayer
+1060470	orc slayer
+1060471	poison elemental slayer
+1060472	repond slayer
+1060473	reptile slayer
+1060474	scorpion slayer
+1060475	snake slayer
+1060476	snow elemental slayer
+1060477	spider slayer
+1060478	terathan slayer
+1060479	undead slayer
+1060480	troll slayer
+1060481	water elemental slayer
+1060577	Recall Rune
+1060641	Luna
+1060643	Malas
+1060718	Expor Flamus
+1060719	Obsu Vulni
+1060720	Consecrus Arma
+1060721	Dispiro Malas
+1060722	Divinum Furis
+1060723	Forul Solum
+1060724	Augus Luminos
+1060725	Dium Prostra
+1060726	Extermo Vomica
+1060727	Sanctum Viatas
+1060758	~1_NAME~ is bleeding profusely
+1060760	Relocate Moving Crate
+1060762	Change House Sign Hanger
+1060763	Change Signpost
+1060765	Customize This House
+1060769	Minax faction
+1060770	Council of Mages faction
+1060771	True Britannians faction
+1060772	Shadowlords faction
+1060775	Merchant
+1060783	Dread Knight
+1060784	Avenger of Mondain
+1060788	Archon of Principle
+1060789	Inquisitor of the Council
+1060793	Knight of Virtue
+1060794	Knight of the Codex
+1060798	Agent of Evil
+1060799	Purveyor of Darkness
+1060812	plant
+1060813	plain
+1060822	vibrant
+1060823	healthy
+1060824	wilted
+1060825	dying
+1060826	hard
+1060827	soft
+1060828	squishy
+1060829	sopping wet
+1060876	YELLOW SCALES (~1_AMT~)
+1060877	BLACK SCALES (~1_AMT~)
+1060878	GREEN SCALES (~1_AMT~)
+1060879	WHITE SCALES (~1_AMT~)
+1060880	BLUE SCALES (~1_AMT~)
+1061027	Next Page
+1061123	an Apprentice
+1061590	USE MATERIAL COLOR
+1061591	DO NOT COLOR
+1061677	Spells of Necromancy
+1061794	Demolish House
+1061852	rare magenta
+1061853	rare aqua
+1061854	rare pink
+1061855	rare fire red
+1061917	~1_COLOR~ ~2_TYPE~ seed
+1061918	bright ~1_COLOR~ ~2_TYPE~ seed
+1061924	a decorative plant
+1062004	Change Foundation Style
+1062008	an Elder
+1062239	20
+1062361	1 Week
+1062362	2 Weeks
+1062363	3 Weeks
+1062364	1 Month
+1062600	star-saphire
+1062603	ruby
+1062608	diamond
+1062952	<i>Last On</i>
+1062957	<i>Abbr</i>
+1062959	Guild Leader
+1062960	Warlord
+1062961	Emissary
+1062962	Member
+1062964	Ally
+1062996	Cast Vote For This Member
+1063015	Online
+1063082	Clear Vote For This Member
+1063237	Alliance Leader
+1063258	Tokuno Islands
+1063335	common
+1063336	uncommon
+1063337	rare
+1063342	exotic
+1063412	Isamu-Jima
+1063413	Makoto-Jima
+1063414	Homare-Jima
+1063450	an ancient SOS
+1063488	Phillip's Wooden Steed
+1070819	Seahorse Statuette
+1070987	Paragon Gold
+1070988	Violet Courage Purple
+1070989	Invulnerability Blue
+1070990	Luna White
+1070991	Dryad Green
+1070992	Shadow Dancer Black
+1070993	Berserker Red
+1070994	Nox Green
+1070995	Rum Red
+1070996	Fire Orange
+1071450	Fresh Plum
+1071451	Silver
+1071452	Deep Brown
+1071453	Burnt Brown
+1071454	Light Green
+1071455	Fresh Rose
+1071456	Pale Blue
+1071457	Noble Gold
+1071458	Pale Orange
+1071459	Chaos Blue
+1072096	conflagration
+1072099	greater conflagration
+1072106	confusion blast
+1072109	greater confusion blast
+1072134	Blight
+1072136	Scourge
+1072139	Muculent
+1072202	Description
+1072227	the city of Yew
+1072228	the city of Minoc
+1072229	the city of Vesper
+1072230	the village of Cove
+1072231	the city of Britain
+1072232	the city of Moonglow
+1072233	the city of New Magincia
+1072234	the island of Ocllo
+1072235	the city of Skara Brae
+1072236	the city of Trinsic
+1072237	the city of Nujel'm
+1072238	Serpent's Hold
+1072239	the city of Jhelom
+1072275	An escort to Yew
+1072276	An escort to Vesper
+1072277	An escort to Trinsic
+1072278	An escort to Skara Brae
+1072279	An escort to Serpent's Hold
+1072280	An escort to Nujel'm
+1072281	An escort to Moonglow
+1072282	An escort to Minoc
+1072283	An escort to New Magincia
+1072284	An escort to Jhelom
+1072285	An escort to Cove
+1072286	An escort to Britain
+1072312	An escort to Ocllo
+1072321	An escort to the New Haven Inn
+1072399	Wailing Banshee
+1072401	Vorpal Bunny
+1072413	Orc Bomber
+1072418	Sewer Rat
+1072419	Rat
+1072420	Giant Rat
+1072421	Ratman
+1072423	Ratman Archer
+1072424	Giant Spider
+1072425	Frost Spider
+1072426	Giant Black Widow
+1072427	Dread Spider
+1072428	Silver Serpent
+1072429	Deep Sea Serpent
+1072430	Giant Serpent
+1072431	Snake
+1072432	Ice Snake
+1072433	Giant Ice Serpent
+1072435	Lava Snake
+1072438	Yamandon
+1072440	Greater Mongbat
+1072441	Mongbat
+1072443	Vampire Bat
+1072444	Lich
+1072445	Evil Mage
+1072446	Lich Lord
+1072447	Evil Mage Lord
+1072448	Skeletal Mage
+1072449	Zealot of Khaldun (summoner)
+1072450	Ancient Lich
+1072451	Juka Mage
+1072452	Meer Mage
+1072453	Giant Beetle
+1072454	Deathwatch Beetle
+1072455	Rune Beetle
+1072456	Fire Beetle
+1072457	Deathwatch Beetle Hatchling
+1072458	Bird
+1072461	Eagle
+1072462	Tropical Bird
+1072465	Phoenix
+1072468	Desert Ostard
+1072469	Frenzied Ostard
+1072470	Forest Ostard
+1072473	Crane
+1072474	Snow Leopard
+1072476	Frost Spider
+1072477	Ice Fiend
+1072478	Frost Ooze
+1072479	Frost Troll
+1072480	Ice Elemental
+1072481	Snow Elemental
+1072483	Giant Ice Worm
+1072485	Lady of the Snow
+1072486	Fire Elemental
+1072487	Fire Steed
+1072489	Hell Hound
+1072490	Hellcat
+1072491	Predator Hellcat
+1072492	Lava Lizard
+1072493	Fire Beetle
+1072495	Bull
+1072498	Gaman
+1072533	oak
+1072534	ash
+1072535	yew
+1072536	heartwood
+1072538	bloodwood
+1072539	frostwood
+1072627	~1_AGE~ weeks old
+1072658	A keg of Conflagration potions
+1072826	*snort*
+1073126	Eye of the Travesty
+1073290	Paladin
+1073291	Treasure Hunter
+1073292	Mage
+1073297	Blacksmith
+1073298	Bard
+1073464	Switch
+1073622	A live aquarium creature
+1073623	A dead aquarium creature
+1073864	the New Haven Alchemist
+1073865	the New Haven Bard
+1073866	the New Haven Warrior
+1073867	the New Haven Tailor
+1073868	the New Haven Carpenter
+1073869	the New Haven Mapmaker
+1073870	the New Haven Mage
+1073871	the New Haven Inn
+1073872	the New Haven Farm
+1073873	the New Haven Docks
+1073874	the New Haven Bowyer
+1073875	the New Haven Bank
+1074236	Dead
+1074239	Overfed
+1074240	Full
+1074242	Dead
+1074626	Coward.
+1074752	Hrmph.
+1074779	Bravehorn's drinking pool
+1074781	Sheep Farm
+1074799	Mounted Pixies (5)
+1074808	Fire
+1074809	Ice
+1074833	Huntsman's Forest
+1074835	Bedlam
+1074894	Common brigands
+1074963	(10) workable samples
+1075024	Description (quest chain)
+1075052	Oak Boards
+1075055	Bloodwood Boards
+1075056	Frostwood Boards
+1075083	<center>Warning!</center>
+1075188	Helm of Spirituality
+1075192	Gauntlets of Valor
+1075211	Ant Lion
+1075294	a snowy scene of Luna
+1075388	North-East
+1075391	South-West
+1075440	a snowy scene of Covetous
+1075545	a book bound in red leather
+1075637	No Rearm
+1075647	Evil Omen
+1075653	Enemy of One
+1075657	Actively Meditating
+1075663	Corpse Skin
+1075665	Mind Rot
+1075667	Pain Spike
+1075794	Strangle
+1075798	Attune Weapon
+1075800	Thunderstorm
+1075802	Essence of Wind
+1075812	Reactive Armor
+1075814	Protection
+1075817	Magic Reflection
+1075819	Incognito
+1075827	Paralyze
+1075831	Clumsy
+1075833	Feeblemind
+1075835	Curse
+1075837	Weaken
+1075843	Cunning
+1075847	Bless
+1075996	Herald
+1076083	Alchemist
+1076093	Miner
+1076096	Thief
+1076097	Town Crier
+1076102	Barkeep
+1076107	Herbalist
+1076112	Waiter
+1076134	Tailor
+1076137	Tinker
+1076155	Red Soulstone
+1076180	Jade
+1076183	Medium Dark
+1076184	Medium
+1076185	Light
+1076186	Deep Dark
+1076204	South-East
+1076205	North-West
+1076230	Bronze
+1076281	Scarecrow
+1076637	Table With A Red<br>Tablecloth
+1076782	Halloween Ghoul Statuette
+1077242	Warrior
+1077244	Animal Tamer
+1077396	Noooo!
+1078052	Complete Necromancer Spellbook
+1078053	Bag of Necromancer Reagents
+1078098	New Haven
+1078142	Talisman of the Fey:<br>Ferret
+1078146	Creepy Portraits
+1078147	Royal Leggings of Embers
+1078173	Bag of Smoke Bombs
+1078439	Page 1 of 3
+1078440	Apothecary
+1078441	Artist
+1078442	Baker
+1078443	Beggar
+1078444	Bounty Hunter
+1078446	Brigand
+1078447	Butler
+1078448	Chef
+1078449	Commander
+1078450	Curator
+1078451	Drunkard
+1078452	Farmer
+1078453	Fisherman
+1078454	Gambler
+1078455	Gypsy
+1078464	Page 2 of 3
+1078465	Hermit
+1078466	Innkeeper
+1078467	Jailor
+1078468	Jester
+1078469	Librarian
+1078470	Mercenary
+1078472	Messenger
+1078475	Monk
+1078476	Noble
+1078479	Peasant
+1078480	Pirate
+1078481	Prisoner
+1078482	Prophet
+1078483	Page 3 of 3
+1078484	Ranger
+1078487	Sage
+1078488	Sailor
+1078489	Scholar
+1078490	Sentry
+1078491	Shepherd
+1078492	Soothsayer
+1078493	Stoic
+1078494	Storyteller
+1078496	Watchman
+1078596	Miscellaneous
+1079579	Faded Coal
+1079580	Coal
+1079581	Faded Gold
+1079582	Storm Bronze
+1079583	Rose
+1079584	Midnight Coal
+1079585	Faded Bronze
+1079586	Faded Rose
+1079587	Deep Rose
+1080000	vanilla
+1080071	A keg of Invisibility potions
+1080145	Stone Form
+1080528	peculiar
+1080529	fragrant
+1080531	a decorative cocoa tree
+1080533	cocoa tree seed
+1080534	a ~1_HEALTH~ cocoa tree
+1080548	Mining Cart Decoration
+1080550	Tree Stump Decoration
+1094702	~1_HEALTH~ Sugar Canes
+1094703	Decorative Sugar Canes
+1094932	Red Death
+1095221	a sugar cane seed
+1096928	black cat statue
+1097968	santa statue
+1111671	Spells of Mysticism
+1111809	Anvils and Forges
+1113608	a keg of Flint's Pungent Brew
+1113715	~1_AMOUNT~ sugar cane seeds
+1113716	~1_AMOUNT~ cocoa tree seeds
+1113908	Ethereal Reptalon Statuette
+1115752	blackrock stew
+1115891	Link
+1115930	Unlink
+1150470	CONFIRM TICKET PURCHASE
+1151296	Psychic Attack
+1156262	Valley of Eodon
+1158749	The Gothic Rose Castle
+1158750	The Elsa Castle
+1158760	The Castle of Oceania
+1158761	The Spires
+1158762	The Feudal Castle
+1158850	The Robin’s Nest
+1158851	The Traditional Keep
+1158852	The Villa Crowley
+1158853	The Darkthorn Keep
+1158854	The Sandalwood Keep
+1158855	The Casa Moga
+1158960	The Robin's Roost Castle
+1158961	The Camelot Castle
+1158962	The Lacrimae in Caelo Castle
+1158963	The Okinawa Castle
+1158964	The Sandstone Castle
+1158965	The Grimswind Sisters Castle
+3000085	Peace
+3000086	War
+3002013	Feeblemind
+3002014	Heal
+3002015	Magic Arrow
+3002018	Weaken
+3002022	Harm
+3002028	Fireball
+3002039	Greater Heal
+3002040	Lightning
+3002041	Mana Drain
