@@ -666,6 +666,11 @@ public partial class HeroCompanion : BaseCreature
     /// <summary>Give the hero a piece of gear: it wears it, and what it wore goes back to your pack.</summary>
     public override bool OnDragDrop(Mobile from, Item dropped)
     {
+        if (dropped is RecallRune)
+        {
+            return OnDropRune(from, dropped); // "mark this" (HeroOrders.cs)
+        }
+
         if (from != _owner || dropped is not (BaseWeapon or BaseArmor or BaseClothing or BaseShield or BaseJewel))
         {
             return base.OnDragDrop(from, dropped);
@@ -753,6 +758,16 @@ public partial class HeroCompanion : BaseCreature
                 if (!auto)
                 {
                     pm.SendMessage($"{h.Name} is at the stable: claim them from a stable master.");
+                }
+
+                return;
+            }
+
+            if (IsAway(pm))
+            {
+                if (!auto)
+                {
+                    pm.SendMessage($"{h.Name} is waiting with Kaelin while other adventurers are with you.");
                 }
 
                 return;
