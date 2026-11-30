@@ -4,6 +4,7 @@
     python soundforge.py render [0xNNNN ...]                recipes -> out/0xNNNN.wav, to listen to
     python soundforge.py check                              formats, lengths, and how much of each round is done
     python soundforge.py presets                            list the presets
+    python soundforge.py listen                             out/listen.html: hear them all in a browser
 
 Where sounds come from (the pack takes both; a WAV wins over a recipe with the same number):
   tools/audio/recipes/0xNNNN.json   a recipe: layers of tones and noise with pitch slides, envelopes and filters,
@@ -15,8 +16,10 @@ Recipe format:
   {"layers": [{"wave": "noise", "length": 0.25, "freq": 900, "freq_end": 300, "attack": 0.005, "decay": 0.08,
                "volume": 1.0, "delay": 0.0, "lowpass": 3000, "lowpass_end": 800, "highpass": 0,
                "vibrato": [rate_hz, depth_fraction]}],
-   "reverb": 0.15, "volume": 0.9}
-  wave: sine, square, saw, triangle, noise (noise uses lowpass/highpass for its colour; freq is ignored).
+   "reverb": 0.15, "volume": 0.9, "stretch": 1.0, "repeat": [times, seconds_apart]}
+  stretch (optional) makes the whole sound longer and slower; repeat (optional) plays it several times.
+  wave: sine, square, saw, triangle, noise, crackle (sparse pops, "density" 0-1); noise and crackle use
+  lowpass/highpass for their colour and ignore freq.
 """
 import argparse
 import json
@@ -65,6 +68,8 @@ def layer(spec, rng):
     wave_ = spec.get("wave", "sine")
     if wave_ == "noise":
         x = rng.uniform(-1, 1, n)
+    elif wave_ == "crackle":  # sparse pops: fire, cloth, gravel
+        x = (rng.random(n) < spec.get("density", 0.02)) * rng.uniform(-1, 1, n)
     elif wave_ == "square":
         x = np.where((phase % 1) < spec.get("duty", 0.5), 1.0, -1.0)
     elif wave_ == "saw":
@@ -94,11 +99,21 @@ def layer(spec, rng):
 
 def render(recipe, seed=0):
     rng = np.random.default_rng(seed)
-    parts = [layer(l, rng) for l in recipe["layers"]]
+    stretch = recipe.get("stretch", 1.0)  # longer and slower: every time in the recipe times this
+    layers = [dict(l, **{k: l[k] * stretch for k in ("length", "decay", "attack", "delay") if k in l})
+              for l in recipe["layers"]]
+    parts = [layer(l, rng) for l in layers]
     n = max(len(p) for p in parts)
     mix = np.zeros(n)
     for p in parts:
         mix[: len(p)] += p
+    if "repeat" in recipe:  # [times, seconds apart]: a repeated action (picking a lock, cutting cloth)
+        times, gap = recipe["repeat"]
+        step = int(gap * RATE)
+        out = np.zeros(step * (times - 1) + len(mix))
+        for i in range(times):
+            out[i * step: i * step + len(mix)] += mix * (1.0 - 0.12 * (i % 2))
+        mix = out
     room = recipe.get("reverb", 0.0)
     if room > 0:
         tail = int(0.35 * RATE)
@@ -214,6 +229,90 @@ PRESETS = {
          "lowpass": 700, "vibrato": [31, 0.12]},
         {"wave": "noise", "length": 0.9, "attack": 0.08, "decay": 0.4, "lowpass": 500, "volume": 0.5}],
         "volume": 0.8},
+    "drink": lambda r: {"layers": [
+        {"wave": "sine", "length": 0.25, "freq": _v(r, 180), "freq_end": _v(r, 320), "attack": 0.02, "decay": 0.08,
+         "delay": d, "lowpass": 900} for d in (0.0, 0.38, 0.74)] + [
+        {"wave": "noise", "length": 0.2, "delay": d + 0.02, "decay": 0.05, "lowpass": 700, "volume": 0.4}
+        for d in (0.0, 0.38, 0.74)], "volume": 0.6},
+    "splash": lambda r: {"layers": [
+        {"wave": "noise", "length": 0.9, "attack": 0.004, "decay": 0.25, "lowpass": _v(r, 3500), "lowpass_end": 500}] + [
+        {"wave": "sine", "length": 0.08, "freq": _v(r, 500, 0.4), "freq_end": _v(r, 1300, 0.3), "decay": 0.03,
+         "delay": 0.15 + 0.6 * r.random(), "volume": 0.35} for _ in range(6)], "reverb": 0.1, "volume": 0.75},
+    "glass": lambda r: {"layers": [
+        {"wave": "noise", "length": 0.4, "attack": 0.001, "decay": 0.08, "highpass": 2500}] + [
+        {"wave": "sine", "length": 0.5, "freq": _v(r, f, 0.15), "decay": 0.1 + 0.1 * r.random(),
+         "delay": 0.25 * r.random(), "volume": 0.4} for f in (2900, 3700, 4600, 5300, 6100)] + [
+        {"wave": "crackle", "length": 0.7, "density": 0.01, "decay": 0.25, "highpass": 2000, "delay": 0.05,
+         "volume": 0.6}], "reverb": 0.1, "volume": 0.7},
+    "hiss": lambda r: {"layers": [
+        {"wave": "noise", "length": _v(r, 1.0), "attack": 0.08, "decay": 0.4, "highpass": _v(r, 2500),
+         "lowpass": 9000}], "volume": 0.55},
+    "fire": lambda r: {"layers": [
+        {"wave": "noise", "length": 2.5, "attack": 0.3, "decay": 1.2, "lowpass": _v(r, 900)},
+        {"wave": "crackle", "length": 2.5, "density": 0.004, "attack": 0.2, "decay": 1.2, "highpass": 800,
+         "volume": 0.8}], "volume": 0.6},
+    "flame": lambda r: {"layers": [
+        {"wave": "noise", "length": _v(r, 0.8), "attack": 0.03, "decay": 0.25, "lowpass": 300, "lowpass_end": _v(r, 4000)},
+        {"wave": "sine", "length": 0.6, "freq": _v(r, 120), "freq_end": 60, "attack": 0.03, "decay": 0.2,
+         "volume": 0.6},
+        {"wave": "crackle", "length": 0.8, "density": 0.01, "decay": 0.3, "highpass": 1000, "volume": 0.5}],
+        "reverb": 0.15, "volume": 0.8},
+    "bow": lambda r: {"layers": [
+        {"wave": "triangle", "length": 0.35, "freq": _v(r, 240), "freq_end": _v(r, 200), "attack": 0.002,
+         "decay": 0.09, "vibrato": [9, 0.04]},
+        {"wave": "noise", "length": 0.25, "attack": 0.04, "decay": 0.06, "lowpass": 1200, "lowpass_end": 4000,
+         "highpass": 500, "delay": 0.03, "volume": 0.6}], "volume": 0.7},
+    "dart": lambda r: {"layers": [
+        {"wave": "noise", "length": _v(r, 0.2), "attack": 0.05, "decay": 0.04, "lowpass": 2000, "lowpass_end": 6000,
+         "highpass": 1200}], "volume": 0.6},
+    "snip": lambda r: {"layers": [
+        {"wave": "noise", "length": 0.05, "decay": 0.01, "highpass": 3000, "delay": d} for d in (0.0, 0.2, 0.4)] + [
+        {"wave": "sine", "length": 0.1, "freq": _v(r, 4200, 0.1), "decay": 0.02, "delay": d, "volume": 0.5}
+        for d in (0.0, 0.2, 0.4)], "volume": 0.55},
+    "clank": lambda r: {"layers": [
+        {"wave": "noise", "length": 0.12, "decay": 0.025, "lowpass": _v(r, 2500)},
+        {"wave": "sine", "length": 0.25, "freq": _v(r, 700, 0.3), "decay": 0.05, "volume": 0.6},
+        {"wave": "sine", "length": 0.2, "freq": _v(r, 1900, 0.3), "decay": 0.03, "volume": 0.3}], "volume": 0.6},
+    "thunder": lambda r: {"layers": [
+        {"wave": "crackle", "length": 0.4, "density": 0.08, "decay": 0.1, "highpass": 1500},
+        {"wave": "noise", "length": 3.0, "attack": 0.05, "decay": 0.9, "lowpass": _v(r, 700), "lowpass_end": 90,
+         "delay": 0.05},
+        {"wave": "sine", "length": 2.0, "freq": _v(r, 55), "freq_end": 35, "attack": 0.1, "decay": 0.7,
+         "delay": 0.05, "volume": 0.8}], "reverb": 0.4, "volume": 0.95},
+    "unsheath": lambda r: {"layers": [
+        {"wave": "noise", "length": 0.5, "attack": 0.25, "decay": 0.1, "highpass": 2500, "lowpass": 3000,
+         "lowpass_end": 9000},
+        {"wave": "sine", "length": 0.4, "freq": _v(r, 3100, 0.1), "attack": 0.3, "decay": 0.15, "volume": 0.3}],
+        "volume": 0.6},
+    "rustle": lambda r: {"layers": [
+        {"wave": "crackle", "length": _v(r, 0.6), "density": 0.06, "attack": 0.1, "decay": 0.2, "lowpass": 3500,
+         "highpass": 600},
+        {"wave": "noise", "length": 0.5, "attack": 0.1, "decay": 0.15, "lowpass": 2000, "highpass": 700,
+         "volume": 0.3}], "volume": 0.5},
+    "dark": lambda r: {"layers": [
+        {"wave": "saw", "length": 1.6, "freq": _v(r, 110), "freq_end": _v(r, 55), "attack": 0.1, "decay": 0.6,
+         "lowpass": 700, "vibrato": [5, 0.04]},
+        {"wave": "saw", "length": 1.6, "freq": _v(r, 116), "freq_end": _v(r, 58), "attack": 0.1, "decay": 0.6,
+         "lowpass": 600, "volume": 0.6},
+        {"wave": "noise", "length": 1.4, "attack": 0.3, "decay": 0.4, "lowpass": 500, "volume": 0.5}],
+        "reverb": 0.45, "volume": 0.8},
+    "bless": lambda r: (lambda base: {"layers": [
+        {"wave": "triangle", "length": 1.4, "freq": base * m, "attack": 0.04, "decay": 0.5, "delay": i * 0.09,
+         "volume": 0.55, "vibrato": [6, 0.01]} for i, m in enumerate((1, 1.25, 1.5, 2))] + [
+        {"wave": "noise", "length": 1.2, "attack": 0.3, "decay": 0.4, "highpass": 5000, "volume": 0.2}],
+        "reverb": 0.4, "volume": 0.7})(_v(r, 330, 0.3)),
+    "energy": lambda r: {"layers": [
+        {"wave": "square", "length": 1.3, "freq": _v(r, 62), "attack": 0.05, "decay": 0.5, "lowpass": 1500,
+         "vibrato": [9, 0.1], "duty": 0.3},
+        {"wave": "crackle", "length": 1.3, "density": 0.02, "attack": 0.05, "decay": 0.5, "highpass": 3000,
+         "volume": 0.6},
+        {"wave": "sine", "length": 1.3, "freq": _v(r, 900), "freq_end": _v(r, 450), "attack": 0.05, "decay": 0.5,
+         "volume": 0.3}], "reverb": 0.25, "volume": 0.7},
+    "bubble": lambda r: {"layers": [
+        {"wave": "sine", "length": 0.12, "freq": _v(r, 350, 0.4), "freq_end": _v(r, 900, 0.3), "attack": 0.01,
+         "decay": 0.04, "delay": 1.2 * r.random(), "volume": 0.4 + 0.4 * r.random()} for _ in range(12)] + [
+        {"wave": "noise", "length": 1.4, "attack": 0.1, "decay": 0.5, "lowpass": 600, "volume": 0.3}],
+        "volume": 0.6},
     "squeak": lambda r: {"layers": [
         {"wave": "sine", "length": 0.25, "freq": _v(r, 2200), "freq_end": _v(r, 3200), "attack": 0.01, "decay": 0.08,
          "vibrato": [40, 0.05]}], "volume": 0.6},
@@ -274,6 +373,34 @@ def cmd_render(ids):
     print(f"rendered {len(ids or src)} sound(s) into {OUT}")
 
 
+FIRST = [0x012B, 0x0129, 0x0051, 0x0238, 0x023B, 0x01F2, 0x01E1, 0x0307, 0x0028, 0x0241]
+
+
+def cmd_listen():
+    """out/listen.html: every sound with a player, what it's for and its recipe, the ones to judge first on top."""
+    import html
+    cmd_render([])
+    listing = {r["id"]: r for r in json.load(open(os.path.join(HERE, "sound-list.json"), encoding="utf-8"))["sounds"]}
+    src = sources()
+    order = [s for s in FIRST if s in src] + sorted(s for s in src if s not in FIRST)
+    rows = []
+    for sid in order:
+        r = listing.get(sid, {})
+        kind, path = src[sid]
+        made = json.load(open(path, encoding="utf-8")).get("preset", "") if kind == "json" else "WAV"
+        star = " ★" if sid in FIRST else ""
+        rows.append(f"<tr><td><b>0x{sid:04X}</b>{star}</td><td>{html.escape(r.get('what', ''))}</td>"
+                    f"<td>{r.get('round', '')}</td><td>{made}</td>"
+                    f"<td><audio controls preload='none' src='0x{sid:04X}.wav'></audio></td></tr>")
+    page = ("<!doctype html><meta charset='utf-8'><title>Shard sounds</title><style>body{font:14px system-ui;"
+            "background:#15120d;color:#e8dcc6;margin:24px}td{padding:4px 10px;border-bottom:1px solid #3a3126}"
+            "b{color:#f0d38a}</style><h1>Shard sounds</h1><p>★ = listen to these first. Round A everyday, "
+            "B magic and skills, C creature voices, E the rest. Tell Claude what to change, by number.</p>"
+            "<table>" + "".join(rows) + "</table>")
+    open(os.path.join(OUT, "listen.html"), "w", encoding="utf-8").write(page)
+    print(os.path.join(OUT, "listen.html"))
+
+
 def cmd_check():
     listing = json.load(open(os.path.join(HERE, "sound-list.json"), encoding="utf-8"))
     rounds = {r["id"]: r["round"] for r in listing["sounds"]}
@@ -316,6 +443,7 @@ if __name__ == "__main__":
     r.add_argument("ids", nargs="*")
     sub.add_parser("check")
     sub.add_parser("presets")
+    sub.add_parser("listen")
     a = ap.parse_args()
     if a.cmd == "make":
         cmd_make(a.preset, int(a.id, 16), a.seed)
@@ -323,5 +451,7 @@ if __name__ == "__main__":
         cmd_render([int(i, 16) for i in a.ids])
     elif a.cmd == "check":
         cmd_check()
+    elif a.cmd == "listen":
+        cmd_listen()
     else:
         print("\n".join(sorted(PRESETS)))

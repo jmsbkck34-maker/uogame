@@ -1,0 +1,15 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.9213893881275674,
+   "attack": 0.08,
+   "decay": 0.4,
+   "highpass": 2533.171918971964,
+   "lowpass": 9000
+  }
+ ],
+ "volume": 0.55,
+ "preset": "hiss",
+ "seed": 3
+}

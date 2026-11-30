@@ -1,0 +1,32 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 1.6,
+   "attack": 0.2,
+   "decay": 0.8,
+   "lowpass": 1800,
+   "highpass": 400,
+   "vibrato": [
+    11,
+    0.3
+   ]
+  },
+  {
+   "wave": "sine",
+   "length": 1.6,
+   "freq": 445.15463661686016,
+   "freq_end": 900,
+   "attack": 0.3,
+   "decay": 0.8,
+   "vibrato": [
+    13,
+    0.15
+   ],
+   "volume": 0.25
+  }
+ ],
+ "volume": 0.55,
+ "preset": "pour",
+ "seed": 1
+}

@@ -1,0 +1,61 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 160.25566918206965,
+   "freq_end": 353.3536387459743,
+   "attack": 0.02,
+   "decay": 0.08,
+   "delay": 0.0,
+   "lowpass": 900
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 194.24382942473716,
+   "freq_end": 296.48662647098445,
+   "attack": 0.02,
+   "decay": 0.08,
+   "delay": 0.38,
+   "lowpass": 900
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 179.75349470296482,
+   "freq_end": 315.15114221971885,
+   "attack": 0.02,
+   "decay": 0.08,
+   "delay": 0.74,
+   "lowpass": 900
+  },
+  {
+   "wave": "noise",
+   "length": 0.2,
+   "delay": 0.02,
+   "decay": 0.05,
+   "lowpass": 700,
+   "volume": 0.4
+  },
+  {
+   "wave": "noise",
+   "length": 0.2,
+   "delay": 0.4,
+   "decay": 0.05,
+   "lowpass": 700,
+   "volume": 0.4
+  },
+  {
+   "wave": "noise",
+   "length": 0.2,
+   "delay": 0.76,
+   "decay": 0.05,
+   "lowpass": 700,
+   "volume": 0.4
+  }
+ ],
+ "volume": 0.6,
+ "preset": "drink",
+ "seed": 1
+}

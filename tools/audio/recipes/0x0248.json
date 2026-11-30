@@ -1,0 +1,56 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.05,
+   "decay": 0.01,
+   "highpass": 3000,
+   "delay": 0.0
+  },
+  {
+   "wave": "noise",
+   "length": 0.05,
+   "decay": 0.01,
+   "highpass": 3000,
+   "delay": 0.2
+  },
+  {
+   "wave": "noise",
+   "length": 0.05,
+   "decay": 0.01,
+   "highpass": 3000,
+   "delay": 0.4
+  },
+  {
+   "wave": "sine",
+   "length": 0.1,
+   "freq": 3892.865965054417,
+   "decay": 0.02,
+   "delay": 0.0,
+   "volume": 0.5
+  },
+  {
+   "wave": "sine",
+   "length": 0.1,
+   "freq": 4491.844339027275,
+   "decay": 0.02,
+   "delay": 0.2,
+   "volume": 0.5
+  },
+  {
+   "wave": "sine",
+   "length": 0.1,
+   "freq": 4421.570679940356,
+   "decay": 0.02,
+   "delay": 0.4,
+   "volume": 0.5
+  }
+ ],
+ "volume": 0.55,
+ "preset": "snip",
+ "seed": 1,
+ "repeat": [
+  3,
+  0.9
+ ]
+}

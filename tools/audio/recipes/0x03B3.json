@@ -1,0 +1,27 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "decay": 0.025,
+   "lowpass": 2842.0257039169373
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 888.0875445649267,
+   "decay": 0.05,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 0.2,
+   "freq": 1394.468559208562,
+   "decay": 0.03,
+   "volume": 0.3
+  }
+ ],
+ "volume": 0.6,
+ "preset": "clank",
+ "seed": 2
+}

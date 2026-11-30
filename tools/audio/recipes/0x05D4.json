@@ -1,0 +1,16 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.1842778776255135,
+   "attack": 0.05,
+   "decay": 0.04,
+   "lowpass": 2000,
+   "lowpass_end": 6000,
+   "highpass": 1200
+  }
+ ],
+ "volume": 0.6,
+ "preset": "dart",
+ "seed": 3
+}

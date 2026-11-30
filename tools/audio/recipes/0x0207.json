@@ -1,0 +1,24 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 2.0,
+   "attack": 0.005,
+   "decay": 0.5,
+   "lowpass": 2764.1681643827023,
+   "lowpass_end": 150
+  },
+  {
+   "wave": "sine",
+   "length": 1.2,
+   "freq": 70.92881373121499,
+   "freq_end": 30,
+   "decay": 0.4,
+   "volume": 0.9
+  }
+ ],
+ "reverb": 0.3,
+ "volume": 0.95,
+ "preset": "explosion",
+ "seed": 3
+}

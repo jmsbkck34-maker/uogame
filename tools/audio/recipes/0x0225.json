@@ -1,0 +1,23 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 2.5,
+   "attack": 0.3,
+   "decay": 1.2,
+   "lowpass": 801.2783459103483
+  },
+  {
+   "wave": "crackle",
+   "length": 2.5,
+   "density": 0.004,
+   "attack": 0.2,
+   "decay": 1.2,
+   "highpass": 800,
+   "volume": 0.8
+  }
+ ],
+ "volume": 0.6,
+ "preset": "fire",
+ "seed": 1
+}

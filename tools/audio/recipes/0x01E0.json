@@ -1,0 +1,44 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 1.2,
+   "freq": 523,
+   "attack": 0.05,
+   "decay": 0.5,
+   "delay": 0.0,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 1.2,
+   "freq": 659,
+   "attack": 0.16999999999999998,
+   "decay": 0.5,
+   "delay": 0.12,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 1.2,
+   "freq": 784,
+   "attack": 0.29,
+   "decay": 0.5,
+   "delay": 0.24,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 1.2,
+   "freq": 1047,
+   "attack": 0.41,
+   "decay": 0.5,
+   "delay": 0.36,
+   "volume": 0.6
+  }
+ ],
+ "reverb": 0.4,
+ "volume": 0.7,
+ "preset": "heal",
+ "seed": 2
+}
