@@ -350,7 +350,7 @@ public partial class ChampionSpawn : Item
     {
         get
         {
-            return Level switch
+            var full = Level switch
             {
                 >= 16 => 16,
                 >= 12 => 32,
@@ -358,7 +358,31 @@ public partial class ChampionSpawn : Item
                 >= 4  => 128,
                 _     => 256
             };
+
+            // Shard: fewer kills per level for a small group: a quarter of them for one player, back to the full
+            // count at five or more (players within 40 tiles of the altar; staff don't count).
+            var players = Math.Clamp(PlayersNearby(), 1, 5);
+            return Math.Max(1, (int)Math.Round(full * (0.25 + 0.75 * (players - 1) / 4.0)));
         }
+    }
+
+    private int PlayersNearby()
+    {
+        if (Map == null || Map == Map.Internal)
+        {
+            return 1;
+        }
+
+        var count = 0;
+        foreach (var m in Map.GetMobilesInRange(Location, 40))
+        {
+            if (m is PlayerMobile { AccessLevel: AccessLevel.Player, Alive: true })
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     public void SetWhiteSkullCount(int val)
