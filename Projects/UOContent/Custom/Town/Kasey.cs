@@ -14,7 +14,7 @@ namespace Server.Custom.Town;
 /// the butcher's for scraps, the park, the tavern, asleep by the tavern fire), always trailed by her five cats
 /// (Clipsy, Shadow, Midnight, Marble and Sesame).
 /// She remembers the players she has met and greets them by name, with a remark on what's with them: their
-/// companion (she adores cats, distrusts dogs, is baffled by chickens), their hero, their armour, a big kill in the
+/// companion (she adores cats, loves dogs and misses her own, is baffled by chickens), their hero, their armour, a big kill in the
 /// last half hour, being a ghost or a murderer. Now and then she talks to her cats or passes on gossip.
 /// Say "cats", "news" or "adopt" near her; a player without a companion can adopt a kitten from her.
 /// Model: body 1008 (tools/animforge/models/kasey: the female archmage in white); white robe and hat until it's built.
@@ -307,7 +307,9 @@ public partial class Kasey : BaseCreature
             "Kaelin from the Lycaeum came by once. Lovely woman. Sneezed the whole time, poor thing.",
             "Somebody in this town keeps a chicken as a pet. A chicken! And they call ME odd.",
             $"*scratches {cat} behind the ears*",
-            "Never trust a man who doesn't like cats. Or a woman. Or a dog, come to that."), now);
+            "Never trust anyone who doesn't like cats. Or dogs. I'm not fussy, I love them all.",
+            "I miss my old dog some days. He used to walk me to market. Now these five do. Well, four. Clipsy wanders.",
+            $"*looks at a passing dog wistfully, then scoops up {cat}* You're still my favourite. Today."), now);
     }
 
     public override void OnMovement(Mobile m, Point3D oldLocation)
@@ -419,8 +421,11 @@ public partial class Kasey : BaseCreature
                 Cat => $"Oh, look at {pet.Name}! What a beauty. {pet.Name} and Midnight would get on, I just know it.",
                 Chicken when evolved => "Gracious. That's the biggest hen I've ever seen. Sesame, no. NO chasing.",
                 Chicken => $"Is that... a chicken? Following you? And they call ME odd. Hello, {pet.Name}.",
-                _ when evolved => $"That hound's grown into a horse! Keep {pet.Name} on a short lead near my babies.",
-                _ => $"Hmph. A dog. Keep {pet.Name} away from my babies, if you please."
+                _ when evolved => $"Look at {pet.Name}, big as a pony! Oh, I do miss having a dog. Gently with my babies, now.",
+                _ => Utility.RandomList(
+                    $"A dog! Oh, come here, {pet.Name}. *ruffles its ears* I had a dog once. I still miss him.",
+                    $"{pet.Name}! Good dog. Who's a good dog? Don't tell the cats I said that.",
+                    $"Oh, {pet.Name} reminds me of my old dog. Same eyes. *sniffs* The cats are lovely, but a dog is a dog.")
             });
         }
         else
