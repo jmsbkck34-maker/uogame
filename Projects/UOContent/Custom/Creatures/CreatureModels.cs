@@ -171,7 +171,7 @@ public static class CreatureModels
         [typeof(Lich)] = new[] { 1348 },
         [typeof(ForestOstard)] = new[] { 1350 },
         [typeof(IceSerpent)] = new[] { 1351 },
-        [typeof(Llama)] = new[] { 1352 },
+        [typeof(Llama)] = new[] { 1331 }, // the ridable llama's model (1352 is the Warcat)
         [typeof(HellHound)] = new[] { 1353 },
         [typeof(PoisonElemental)] = new[] { 1354 },
         [typeof(GiantRat)] = new[] { 1355 },
