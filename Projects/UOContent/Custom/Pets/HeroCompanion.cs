@@ -205,6 +205,9 @@ public partial class HeroCompanion : BaseCreature
         _ => new(550, 220, 200, 60, 35, null)
     };
 
+    /// <summary>The role's skills and what each reaches at level 100 (for the hero window).</summary>
+    public (SkillName Skill, double Max)[] SkillPlan => Array.ConvertAll(Start(_role).Skills, s => (s.Skill, s.End));
+
     public static int ExperienceToNext(int level) => (10 + 2 * level * level) * 6 / 5; // 20% slower than at first
 
     public const int MaxHits = 120;
@@ -1193,7 +1196,9 @@ public class HeroGump : DynamicGump
     protected override void BuildLayout(ref DynamicGumpBuilder b)
     {
         const int width = 440;
-        const int height = 470;
+        var plan = _h.SkillPlan;
+        var skillRows = (plan.Length + 1) / 2;
+        var height = 470 + 24 + skillRows * 18;
         b.AddPage();
         b.AddBackground(0, 0, width, height, 9270);
         b.AddAlphaRegion(8, 8, width - 16, height - 16);
@@ -1222,6 +1227,22 @@ public class HeroGump : DynamicGump
         b.AddHtml(150, y, 140, 18, $"<BASEFONT COLOR=#BBBBBB>Mana</BASEFONT> <BASEFONT COLOR=#FFFFFF>{_h.Mana}/{_h.ManaMax}</BASEFONT>");
         b.AddHtml(290, y, 140, 18, $"<BASEFONT COLOR=#BBBBBB>Str/Dex/Int</BASEFONT> <BASEFONT COLOR=#FFFFFF>{_h.Str}/{_h.Dex}/{_h.Int}</BASEFONT>");
         y += 22;
+
+        // Skills: now / at level 100, two columns.
+        b.AddHtml(14, y, width - 28, 20,
+            "<BASEFONT COLOR=#66CCFF><B>Skills</B></BASEFONT><BASEFONT COLOR=#AAAAAA> · now / at level 100</BASEFONT>");
+        y += 22;
+        for (var i = 0; i < plan.Length; i++)
+        {
+            var (skill, max) = plan[i];
+            var x = i % 2 == 0 ? 14 : 14 + (width - 28) / 2;
+            var row = y + i / 2 * 18;
+            b.AddHtml(x, row, (width - 28) / 2, 18,
+                $"<BASEFONT COLOR=#BBBBBB>{SkillLabel(skill)}</BASEFONT> <BASEFONT COLOR=#FFFFFF>{_h.Skills[skill].Base:0.0}</BASEFONT>" +
+                $"<BASEFONT COLOR=#888888> / {max:0}</BASEFONT>");
+        }
+
+        y += skillRows * 18 + 6;
 
         // Talents.
         var points = _h.TalentPoints;
@@ -1278,6 +1299,13 @@ public class HeroGump : DynamicGump
             ? "<BASEFONT COLOR=#FF4444>Sure? Again</BASEFONT>"
             : "<BASEFONT COLOR=#AAAAAA>Dismiss</BASEFONT>");
     }
+
+    private static string SkillLabel(SkillName s) => s switch
+    {
+        SkillName.MagicResist => "Resisting Spells",
+        SkillName.EvalInt => "Eval Int",
+        _ => System.Text.RegularExpressions.Regex.Replace(s.ToString(), "(?<=[a-z])(?=[A-Z])", " ")
+    };
 
     private static string CliName(Item item)
     {
