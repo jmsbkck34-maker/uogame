@@ -405,6 +405,12 @@ public partial class HeroCompanion : BaseCreature
                 break;
         }
 
+        // Swarmed: mage and healer heroes summon blade spirits or energy vortexes (HeroCompanionSummons.cs).
+        if (_role is HeroRole.Mage or HeroRole.Healer)
+        {
+            TrySummon(now);
+        }
+
         if (_owner.Alive && _owner.Hits < _owner.HitsMax * 3 / 10 && !_warnedLow && InRange(_owner, 12))
         {
             _warnedLow = true;

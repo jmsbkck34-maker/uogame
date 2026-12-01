@@ -113,6 +113,33 @@ public partial class Kasey : BaseCreature
 
     public static void Initialize()
     {
+        // Staff: [callkasey brings Kasey (and her cats) to you, making her if there isn't one. She heads back to her
+        // round when the next part of her day begins (or stays put while you're near, chatting).
+        CommandSystem.Register("CallKasey", AccessLevel.GameMaster, e =>
+        {
+            var from = e.Mobile;
+            if (from.Map == null || from.Map == Map.Internal)
+            {
+                return;
+            }
+
+            var k = _all.Count > 0 ? _all[0] : new Kasey();
+            var spot = Prologue.PrologueCamp.FindSpot(from.Map, from.Location, 2);
+            k.MoveToWorld(spot, from.Map);
+            k._dest = spot;
+            k._travelSince = Core.TickCount;
+            k.Home = spot;
+            k.CantWalk = false;
+            k.EnsureCats();
+            foreach (var cat in CatsOf(k))
+            {
+                cat.MoveToWorld(Prologue.PrologueCamp.FindSpot(from.Map, spot, 2), from.Map);
+            }
+
+            Effects.SendLocationParticles(EffectItem.Create(spot, from.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+            k.Say("Oh! Where am I? Clipsy, did you do this?");
+        });
+
         EventSink.ServerStarted += () =>
         {
             if (_all.Count == 0)
