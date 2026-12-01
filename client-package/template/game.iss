@@ -295,19 +295,92 @@ begin
   end;
 end;
 
-// Starts EA's updater (UO.exe in its folder) and waits for the player to say it has finished downloading.
+// True while a process matching the WMI condition runs. Checking fails quietly (then: False, and logged).
+function ProcessRunning(Where: String; var Failed: Boolean): Boolean;
+var
+  Locator, Service, Found: Variant;
+begin
+  Result := False;
+  try
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Service := Locator.ConnectServer('.', 'root\CIMV2');
+    Found := Service.ExecQuery('SELECT ProcessId FROM Win32_Process WHERE ' + Where);
+    Result := Found.Count > 0;
+  except
+    Failed := True;
+    Note('Process check failed: ' + GetExceptionMessage);
+  end;
+end;
+
+// Shows a waiting page (nothing to click) while the matching program runs and returns once it has finished
+// (5 quiet seconds after it was seen). Returns False if it was never seen within StartSeconds, or the check
+// can't run: the caller then asks the player instead.
+function WaitWhileRunning(Title, Text, Where: String; StartSeconds: Integer): Boolean;
+var
+  Page: TOutputMarqueeProgressWizardPage;
+  Ticks, Quiet: Integer;
+  Seen, Failed: Boolean;
+begin
+  Result := False;
+  Seen := False;
+  Failed := False;
+  Quiet := 0;
+  Ticks := 0;
+  Page := CreateOutputMarqueeProgressPage(Title, Text);
+  Page.Show;
+  try
+    while Ticks < 10 * 60 * 90 do // 90 minutes at most
+    begin
+      Page.Animate;
+      Sleep(100);
+      Ticks := Ticks + 1;
+      if Ticks mod 10 <> 0 then Continue;
+      if ProcessRunning(Where, Failed) then
+      begin
+        Seen := True;
+        Quiet := 0;
+      end
+      else
+        Quiet := Quiet + 1;
+      if Failed then Exit;
+      if Seen and (Quiet >= 5) then
+      begin
+        Result := True;
+        Exit;
+      end;
+      if (not Seen) and (Ticks >= StartSeconds * 10) then Exit;
+    end;
+  finally
+    Page.Hide;
+  end;
+end;
+
+// WQL wants backslashes doubled.
+function Wql(S: String): String;
+begin
+  Result := S;
+  StringChangeEx(Result, '\', '\\', True);
+end;
+
+// Starts EA's updater (UO.exe in its folder) and waits until it has been closed.
 procedure RunEAUpdater;
 var
   Code: Integer;
 begin
   Note('Starting EA''s updater in: ' + LauncherDir);
-  SuppressibleMsgBox('EA''s launcher is installed. Now its updater downloads the Ultima Online game files.' + #13#10#13#10 +
-    'Click OK to start it. It can take a while. When it has finished (it shows a Play button), close it ' +
-    '(no need to log in), then come back here.', mbInformation, MB_OK, IDOK);
   // 'runas': EA's updater writes into Program Files, so it needs Windows' permission prompt.
   if not ShellExec('runas', AddBackslash(LauncherDir) + 'UO.exe', '', LauncherDir, SW_SHOWNORMAL, ewNoWait, Code) then
+  begin
     Note('EA''s updater didn''t start: ' + SysErrorMessage(Code));
-  SuppressibleMsgBox('Click OK once EA''s updater has finished downloading and you''ve closed it.', mbInformation, MB_OK, IDOK);
+    Exit;
+  end;
+  if WaitWhileRunning('Downloading the Ultima Online game files',
+    'EA''s updater is open in its own window (it may be behind this one). Let it download; when it shows a ' +
+    'Play button, close it (no need to log in). Setup carries on by itself.',
+    'ExecutablePath LIKE ''' + Wql(AddBackslash(LauncherDir)) + '%''', 60) then
+    Note('EA''s updater has closed')
+  else
+    SuppressibleMsgBox('Click OK once EA''s updater has finished downloading and you''ve closed it.', mbInformation, MB_OK, IDOK);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
@@ -322,13 +395,19 @@ begin
   if (R = 0) and HaveEASetup then
   begin
     Note('Running EA''s installer');
-    SuppressibleMsgBox('Next: EA''s installer for the free Ultima Online files opens.' + #13#10#13#10 +
-      'Keep its suggested choices and click through to the end. If it offers to start Ultima Online at the end, ' +
-      'say no. When EA''s installer has completely finished, come back here and click OK.', mbInformation, MB_OK, IDOK);
     if not ShellExec('open', ExpandConstant('{tmp}\UOClassicSetup.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code) then
-      Note('EA''s installer didn''t start: ' + SysErrorMessage(Code));
-    // EA's setup hands over to another program and exits, so the player tells us when it's done.
-    SuppressibleMsgBox('Click OK once EA''s installer has completely finished.', mbInformation, MB_OK, IDOK);
+      Note('EA''s installer didn''t start: ' + SysErrorMessage(Code))
+    // EA's setup hands over to another program and exits: wait for any EA setup program (its starter, or what it
+    // unpacked into Temp), never our own Setup.
+    else if WaitWhileRunning('Installing the free Ultima Online files',
+      'EA''s installer is open in its own window (it may be behind this one). Keep its suggested choices and ' +
+      'click through to the end; if it offers to start Ultima Online, say no. Setup carries on by itself when ' +
+      'EA''s installer has finished.',
+      '(Name LIKE ''%UOClassic%'' OR CommandLine LIKE ''%UOClassic%'' OR (ExecutablePath LIKE ''%\\Temp\\%'' ' +
+      'AND (Name LIKE ''%setup%'' OR Name LIKE ''%install%'') AND NOT Name LIKE ''%{#ShardName}%''))', 60) then
+      Note('EA''s installer has finished')
+    else
+      SuppressibleMsgBox('Click OK once EA''s installer has completely finished.', mbInformation, MB_OK, IDOK);
     R := ScanAll(True);
   end;
   if R = 1 then
