@@ -7,6 +7,9 @@
   #error Run build-game.ps1 instead of compiling this file directly.
 #endif
 
+; Kept by an update (installed by their own [Files] lines below, only when missing).
+#define KeepConfig "\Server\Configuration\bans.json,\Server\Configuration\ip-allowlist.json,\Server\Configuration\login-allowlist.json,\Server\Configuration\blocklist.json,\Server\Configuration\auto-denylist.json"
+
 [Setup]
 AppId={#AppKey}
 AppName={#ShardName}
@@ -26,13 +29,24 @@ WizardStyle=modern
 UninstallDisplayIcon={app}\ClassicUO\ClassicUO.exe
 UninstallDisplayName={#ShardName}
 CloseApplications=yes
+; Running a newer Setup updates the game in place: same folder (no folder question), new game files; the world,
+; characters, client settings, the saved Ultima Online folder and the host's lists stay as they are.
+UsePreviousAppDir=yes
+DisableDirPage=auto
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 
 [Files]
-; Everything except the world save and the client's own settings.
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\settings.json"; Flags: recursesubdirs createallsubdirs ignoreversion
+; Everything except the world save, the client's own settings and anything personal from the build machine
+; (its UO folder, logs, host key, client profiles).
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\settings.json,\uo-path.txt,\setup-uo.log,\host-key.txt,\Server\Logs,\ClassicUO\Data\Profiles,\ClassicUO\Logs,{#KeepConfig}"; Flags: recursesubdirs createallsubdirs ignoreversion
+; The host's own lists (bans, allow and deny lists): only on a first install, an update keeps the player's.
+Source: "{#SourceDir}\Server\Configuration\bans.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
+Source: "{#SourceDir}\Server\Configuration\ip-allowlist.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
+Source: "{#SourceDir}\Server\Configuration\login-allowlist.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
+Source: "{#SourceDir}\Server\Configuration\blocklist.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
+Source: "{#SourceDir}\Server\Configuration\auto-denylist.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
 ; The starting world: only on a first install, and never removed (it's the player's progress).
 Source: "{#SourceDir}\Server\Saves\*"; DestDir: "{app}\Server\Saves"; Flags: recursesubdirs createallsubdirs onlyifdoesntexist uninsneveruninstall
 Source: "{#SourceDir}\ClassicUO\settings.json"; DestDir: "{app}\ClassicUO"; Flags: onlyifdoesntexist
@@ -190,14 +204,25 @@ function ScanAll(Deep: Boolean): Integer;
 var
   Keys: array[0..4] of String;
   I: Integer;
+  Saved: AnsiString;
 begin
   UODir := ''; LauncherDir := '';
+  Result := 0;
+  // An update: the folder found last time (uo-path.txt in the game folder).
+  if LoadStringFromFile(AddBackslash(WizardDirValue) + 'uo-path.txt', Saved) then
+  begin
+    Result := CheckDir(Trim(String(Saved)));
+    if Result = 2 then
+    begin
+      Note('Found the game files where they were last time: ' + UODir);
+      Exit;
+    end;
+  end;
   Keys[0] := 'SOFTWARE\Electronic Arts\EA Games\Ultima Online Classic';
   Keys[1] := 'SOFTWARE\Electronic Arts\EA Games\Ultima Online';
   Keys[2] := 'SOFTWARE\Origin Worldwide Inc.\Ultima Online Classic';
   Keys[3] := 'SOFTWARE\Broadsword\Ultima Online Classic';
   Keys[4] := 'SOFTWARE\Ultima Online Classic';
-  Result := 0;
   for I := 0 to 4 do
   begin
     Result := Better(Result, CheckRegKey(HKLM32, Keys[I]));
@@ -381,6 +406,35 @@ begin
     Note('EA''s updater has closed')
   else
     SuppressibleMsgBox('Click OK once EA''s updater has finished downloading and you''ve closed it.', mbInformation, MB_OK, IDOK);
+end;
+
+// An update while the game runs: ask the player to close it, then wait for the world to save and stop
+// (the world closes itself shortly after the game window). Nothing is replaced while either still runs.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Dir, Client, World: String;
+  Failed: Boolean;
+begin
+  Result := '';
+  Failed := False;
+  Dir := Wql(AddBackslash(WizardDirValue));
+  Client := 'ExecutablePath LIKE ''' + Dir + 'ClassicUO\\%''';
+  World := 'ExecutablePath LIKE ''' + Dir + 'dotnet\\%''';
+  while ProcessRunning(Client, Failed) do
+    // A silent update can't ask: it stops instead of waiting forever.
+    if WizardSilent or (SuppressibleMsgBox('{#ShardName} is running. Close the game (your world saves itself), then click OK to update.',
+      mbInformation, MB_OKCANCEL, IDOK) <> IDOK) then
+    begin
+      Result := 'Close {#ShardName} and run Setup again to update it.';
+      Exit;
+    end;
+  if ProcessRunning(World, Failed) then
+  begin
+    Note('Waiting for the world to save and stop');
+    WaitWhileRunning('Saving your world', 'Your world is saving and closing. Setup carries on by itself in a moment.', World, 5);
+    if ProcessRunning(World, Failed) then
+      Result := 'Your world is still running. Wait a minute for it to finish saving, then run Setup again.';
+  end;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
