@@ -653,7 +653,7 @@ public partial class Corpse : Container, ICarvable
                 c.DropItem(item);
             }
 
-            if (owner.Player && Core.AOS)
+            if (owner.Player) // shard: in every era, or double-clicking your own corpse gives nothing back
             {
                 c.SetRestoreInfo(item, item.Location);
             }
