@@ -368,7 +368,7 @@ index 57468912c..9e1e7e9d1 100644
                  if (graphic == 0x3E9B || graphic == 0x3E9D)
                  {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..705dd554e 100644
+index 3fe3530f7..37e46ba65 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -440,7 +440,20 @@ index 3fe3530f7..705dd554e 100644
                      {
                          mountOffsetY = mountInfo.OffsetY;
                      }
-@@ -370,7 +405,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -323,6 +358,12 @@ namespace ClassicUO.Game.GameObjects
+                 }
+             }
+ 
++            // Shard: held equipment pilot (Bulwark standing): clean body plus held weapon and shield sprites.
++            if (!charSitting && ShardHeldEquipment.TryDraw(batcher, this, graphic, animGroup, dir, IsFlipped, drawX, drawY, hueVec, overridedHue, depth))
++            {
++                // drawn
++            }
++            else
+             DrawInternal(
+                 batcher,
+                 this,
+@@ -370,7 +411,7 @@ namespace ClassicUO.Game.GameObjects
                          continue;
                      }
  
@@ -449,7 +462,7 @@ index 3fe3530f7..705dd554e 100644
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -699,6 +734,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -699,6 +740,12 @@ namespace ClassicUO.Game.GameObjects
  
              ref var spriteInfo = ref frames[frameIndex % frames.Length];
  
@@ -462,7 +475,7 @@ index 3fe3530f7..705dd554e 100644
              if (spriteInfo.Texture == null)
              {
                  if (!(charIsSitting && entity == null && !hasShadow))
-@@ -711,14 +752,14 @@ namespace ClassicUO.Game.GameObjects
+@@ -711,14 +758,14 @@ namespace ClassicUO.Game.GameObjects
  
              if (mirror)
              {
@@ -480,7 +493,7 @@ index 3fe3530f7..705dd554e 100644
  
              SKIP:
  
-@@ -803,12 +844,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -803,12 +850,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
@@ -495,7 +508,7 @@ index 3fe3530f7..705dd554e 100644
                              rect.Y += rect.Height;
                              rect.Height = remains;
                              remains -= rect.Height;
-@@ -1009,12 +1050,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1056,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -510,7 +523,7 @@ index 3fe3530f7..705dd554e 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1100,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1106,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -519,7 +532,7 @@ index 3fe3530f7..705dd554e 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1136,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1142,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -529,7 +542,7 @@ index 3fe3530f7..705dd554e 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1145,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1151,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
@@ -537,6 +550,269 @@ index 3fe3530f7..705dd554e 100644
                          || (IsDead && (layer == Layer.Hair || layer == Layer.Beard))
                          || IsCovered(this, layer)
                      )
+diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
+new file mode 100644
+index 000000000..2bc2a4eeb
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
+@@ -0,0 +1,257 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: held equipment pilot (male Bulwark, body 1075, standing). The helper's clean standing frames (no
++// painted weapon) are drawn in place of the normal frame, then the equipped weapon and shield sprites at their
++// per-facing grip points (client-package/classicuo-patches/requests/bulwark-equipment). Loaded once from
++// <client>/Data/Client/bulwark-equipment; when that folder isn't there, nothing changes.
++
++using ClassicUO.Assets;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.Managers;
++using ClassicUO.Renderer;
++using ClassicUO.Utility.Logging;
++using Microsoft.Xna.Framework;
++using Microsoft.Xna.Framework.Graphics;
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Text.Json;
++
++namespace ClassicUO.Game.GameObjects
++{
++    internal static class ShardHeldEquipment
++    {
++        // The file's direction slots, in AnimForge's order (tools/animforge/animmul.py DIRECTIONS).
++        private static readonly string[] _dirs = { "down", "downleft", "left", "upleft", "up" };
++
++        private sealed class Placement
++        {
++            public Vector2 Main, Off;
++            public bool OffBehindBody;
++            public float Angle;
++        }
++
++        private sealed class Gear
++        {
++            public Texture2D Art;
++            public bool Shield;
++            public int Hands;
++        }
++
++        private static bool _tried;
++        private static bool _ready;
++        private static ushort _body;
++        private static Vector2 _anchor, _grip;
++        private static readonly Texture2D[] _stand = new Texture2D[5];
++        private static readonly Placement[] _place = new Placement[5];
++        private static readonly Dictionary<ushort, Gear> _gear = new Dictionary<ushort, Gear>();
++
++        private static void Load()
++        {
++            _tried = true;
++            try
++            {
++                string dir = Path.Combine(CUOEnviroment.ExecutablePath, "Data", "Client", "bulwark-equipment");
++                string json = Path.Combine(dir, "pilot.json");
++                if (!File.Exists(json))
++                {
++                    return;
++                }
++
++                using var doc = JsonDocument.Parse(File.ReadAllText(json));
++                var root = doc.RootElement;
++                _body = (ushort)root.GetProperty("body").GetInt32();
++                _anchor = Vec(root.GetProperty("anchor"));
++                _grip = Vec(root.GetProperty("grip"));
++
++                var places = root.GetProperty("placements");
++                for (int i = 0; i < 5; i++)
++                {
++                    var p = places.GetProperty(_dirs[i]);
++                    _place[i] = new Placement
++                    {
++                        Main = Vec(p.GetProperty("main")),
++                        Off = Vec(p.GetProperty("off")),
++                        OffBehindBody = p.GetProperty("offBehindBody").GetBoolean(),
++                        Angle = (float)p.GetProperty("angle").GetDouble()
++                    };
++                    _stand[i] = Png(Path.Combine(dir, "stand", _dirs[i] + ".png"));
++                    if (_stand[i] == null)
++                    {
++                        return;
++                    }
++                }
++
++                foreach (var kv in root.GetProperty("equipment").EnumerateObject())
++                {
++                    var e = kv.Value;
++                    var art = Png(Path.Combine(dir, e.GetProperty("art").GetString().Replace('/', Path.DirectorySeparatorChar)));
++                    if (art == null)
++                    {
++                        continue;
++                    }
++
++                    var gear = new Gear
++                    {
++                        Art = art,
++                        Shield = e.GetProperty("layer").GetString() == "shield",
++                        Hands = e.GetProperty("hands").GetInt32()
++                    };
++                    foreach (var g in e.GetProperty("itemGraphics").EnumerateArray())
++                    {
++                        string s = g.GetString();
++                        if (s.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
++                        {
++                            s = s.Substring(2);
++                        }
++
++                        _gear[ushort.Parse(s, NumberStyles.HexNumber)] = gear;
++                    }
++                }
++
++                _ready = true;
++            }
++            catch (Exception ex)
++            {
++                Log.Error($"Shard held equipment pilot not loaded: {ex.Message}");
++                _ready = false;
++            }
++        }
++
++        private static Vector2 Vec(JsonElement a) => new Vector2(a[0].GetSingle(), a[1].GetSingle());
++
++        private static Texture2D Png(string path)
++        {
++            if (!File.Exists(path))
++            {
++                return null;
++            }
++
++            using var stream = File.OpenRead(path);
++            var tex = Texture2D.FromStream(Client.Game.GraphicsDevice, stream);
++
++            // The batcher expects premultiplied colour (like the game's own textures).
++            var data = new Color[tex.Width * tex.Height];
++            tex.GetData(data);
++            for (int i = 0; i < data.Length; i++)
++            {
++                var c = data[i];
++                if (c.A == 0)
++                {
++                    data[i] = Color.Transparent;
++                }
++                else if (c.A < 255)
++                {
++                    data[i] = new Color(c.R * c.A / 255, c.G * c.A / 255, c.B * c.A / 255, c.A);
++                }
++            }
++
++            tex.SetData(data);
++            return tex;
++        }
++
++        /// <summary>
++        /// Draws the pilot (clean body, then weapon and shield) when this mobile is the pilot body standing and all
++        /// its held items are known; returns false to let the normal path draw the full standing frame.
++        /// </summary>
++        public static bool TryDraw(UltimaBatcher2D batcher, Mobile m, ushort graphic, byte animGroup, byte dir, bool mirror,
++                                   int x, int y, Vector3 hueVec, ushort overridedHue, float depth)
++        {
++            if (!_tried)
++            {
++                Load();
++            }
++
++            if (!_ready || graphic != _body || animGroup != (byte)PeopleAnimationGroup.Stand || m.IsDead || dir > 4 ||
++                m.FindItemByLayer(Layer.Mount) != null)
++            {
++                return false;
++            }
++
++            Item one = m.FindItemByLayer(Layer.OneHanded);
++            Item two = m.FindItemByLayer(Layer.TwoHanded);
++            Gear weapon = null, shield = null;
++            Item weaponItem = null, shieldItem = null;
++
++            foreach (var item in new[] { one, two })
++            {
++                if (item == null)
++                {
++                    continue;
++                }
++
++                if (!_gear.TryGetValue(item.Graphic, out var g))
++                {
++                    return false; // unmapped gear: the complete standing frame
++                }
++
++                if (g.Shield)
++                {
++                    shield = g; shieldItem = item;
++                }
++                else
++                {
++                    weapon = g; weaponItem = item;
++                }
++            }
++
++            if (weapon != null && weapon.Hands >= 2)
++            {
++                shield = null; // a two-handed weapon has no room for a shield in the pilot
++            }
++
++            var place = _place[dir];
++            float wScale = ShardBuilds.WidthScale(m.Serial) * ShardBuilds.SizeScale(m.Serial);
++            float hScale = ShardBuilds.SizeScale(m.Serial);
++            var body = _stand[dir];
++            var topLeft = new Vector2(x - _anchor.X * wScale, y - _anchor.Y * hScale);
++            var effects = mirror ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
++
++            if (shield != null && place.OffBehindBody)
++            {
++                DrawHeld(batcher, shield, shieldItem, place.Off, 0f, topLeft, body.Width, wScale, hScale, mirror, hueVec, overridedHue, depth + 0.5f);
++            }
++
++            ushort bodyHue = overridedHue != 0 ? overridedHue : m.Hue;
++            bool partial = (bodyHue & 0x8000) != 0;
++            var bodyVec = ShaderHueTranslator.GetHueVector(bodyHue & 0x7FFF, partial, hueVec.Z);
++            batcher.Draw(body, topLeft, null, bodyVec, 0f, Vector2.Zero, new Vector2(wScale, hScale), effects, depth + 1f);
++
++            if (weapon != null)
++            {
++                DrawHeld(batcher, weapon, weaponItem, place.Main, place.Angle, topLeft, body.Width, wScale, hScale, mirror, hueVec, overridedHue, depth + 2f);
++            }
++
++            if (shield != null && !place.OffBehindBody)
++            {
++                DrawHeld(batcher, shield, shieldItem, place.Off, 0f, topLeft, body.Width, wScale, hScale, mirror, hueVec, overridedHue, depth + 2.5f);
++            }
++
++            // Selection box, like the normal path.
++            int xx = -(int)_anchor.X, yy = -(int)(_anchor.Y + 3);
++            if (xx < m.FrameInfo.X) m.FrameInfo.X = xx;
++            if (yy < m.FrameInfo.Y) m.FrameInfo.Y = yy;
++            if (m.FrameInfo.Width < xx + body.Width) m.FrameInfo.Width = xx + body.Width;
++            if (m.FrameInfo.Height < yy + body.Height) m.FrameInfo.Height = yy + body.Height;
++            return true;
++        }
++
++        // The held sprite points up on its unmirrored PNG and turns counterclockwise by `angle` around the grip;
++        // the character's mirror is applied to the whole picture afterwards.
++        private static void DrawHeld(UltimaBatcher2D batcher, Gear gear, Item item, Vector2 point, float angle, Vector2 topLeft,
++                                     int bodyWidth, float wScale, float hScale, bool mirror, Vector3 hueVec, ushort overridedHue, float depth)
++        {
++            float px = mirror ? bodyWidth - point.X : point.X;
++            var pos = new Vector2(topLeft.X + px * wScale, topLeft.Y + point.Y * hScale);
++            float rad = MathHelper.ToRadians(angle);
++            float rotation = mirror ? rad : -rad;
++
++            ushort hue = overridedHue != 0 ? overridedHue : item.Hue;
++            bool partial = overridedHue == 0 && (item.ItemData.IsPartialHue || (hue & 0x8000) != 0);
++            var vec = ShaderHueTranslator.GetHueVector(hue & 0x7FFF, partial, hueVec.Z);
++
++            batcher.Draw(gear.Art, pos, null, vec, rotation, _grip, new Vector2(wScale, hScale),
++                         mirror ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth);
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/Managers/CommandManager.cs b/src/ClassicUO.Client/Game/Managers/CommandManager.cs
 index e1730446f..c6d0f998d 100644
 --- a/src/ClassicUO.Client/Game/Managers/CommandManager.cs

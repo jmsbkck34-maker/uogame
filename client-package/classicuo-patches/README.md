@@ -7,6 +7,7 @@ keep its LICENSE.md with any client we distribute.
 |---|---|---|
 | `classicuo-shard.patch` | Shows saddle horse body 1229 under shard player models when its animation is available. Mounted melee uses actions 26 and 29 for one-handed and two-handed attacks. | Client rebuild required |
 | `classicuo-preclass-standing-equipment.patch` | Draws the equipped one- and two-handed items (weapon, shield) on the pre-class body 1072 while it stands. Walking, running, combat and mounted frames are unchanged (they have weapons drawn in). | Test build only, not shipped |
+| (in `classicuo-shard.patch`) Bulwark held equipment pilot | Body 1075 standing: the helper's clean frames plus held weapon and shield sprites at per-facing grips (`ShardHeldEquipment.cs`, art from `requests/bulwark-equipment`, loaded from `ClassicUO/Data/Client/bulwark-equipment`). Other actions and bodies unchanged. | Test build: in the local test client, waiting for an in-game check |
 
 ShardPack includes a world map and minimap palette derived from shard terrain and nature art, plus the shared in-game panel and button sprites. Rebuild the pack and the client to load both. The world map cache uses the palette content to pick the matching cached map.
 
