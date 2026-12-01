@@ -40,6 +40,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1004 | crafter | people | Tobias, the Guild Artisan |
 | 1005 | beastmaster | people | Future Beastmaster mentor |
 | 1006 | cleric | people | Future Cleric mentor |
+| 1009 | blade-spirits | monster | Blade Spirits spell summon |
+| 1013 | energy-vortex | monster | Energy Vortex spell summon |
 | 1010 | moss-wolf | animal | Moss Wolf shapeshift form |
 | 1011 | bark-bear | animal | Bark Bear shapeshift form |
 | 1012 | thorn-drake | animal | Thorn Drake shapeshift form |

@@ -251,6 +251,8 @@ public static class CreatureModels
         [typeof(ChaosDaemon)] = new[] { 1763 },
         [typeof(Moloch)] = new[] { 1764 },
         [typeof(CrystalVortex)] = new[] { 1765 },
+        [typeof(BladeSpirits)] = new[] { 1009 },
+        [typeof(EnergyVortex)] = new[] { 1013 },
         [typeof(AntLion)] = new[] { 1766 },
         [typeof(JukaLord)] = new[] { 1767 },
         [typeof(JukaMage)] = new[] { 1768 },
@@ -313,6 +315,7 @@ public static class CreatureModels
     public static bool Apply(BaseCreature bc)
     {
         if (!Enabled || bc.Deleted || bc.IsDeadPet || Pets.CompanionEvolution.ShowsForm(bc) ||
+            (bc is EnergyVortex && bc.Body == 0xDC) ||
             !_bodies.TryGetValue(bc.GetType(), out var bodies) ||
             Array.IndexOf(bodies, (int)bc.Body) >= 0)
         {

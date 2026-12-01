@@ -1,0 +1,9 @@
+{
+  "name": "Blade Spirits",
+  "body": 1009,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

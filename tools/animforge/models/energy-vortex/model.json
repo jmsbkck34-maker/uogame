@@ -1,0 +1,9 @@
+{
+  "name": "Energy Vortex",
+  "body": 1013,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}
