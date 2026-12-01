@@ -1,0 +1,13 @@
+{
+  "name": "Greater Imp",
+  "body": 1840,
+  "kind": "monster",
+  "anchor": [
+    144,
+    164
+  ],
+  "scaledFrom": {
+    "model": "imp",
+    "factor": 2.0
+  }
+}

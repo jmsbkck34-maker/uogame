@@ -289,24 +289,41 @@ public static class CreatureModels
         [typeof(HarrowerTentacles)] = new[] { 1337 } // shares whipping-vine (bestiary)
     };
 
-    // Stand-ins until these casters' own models are redrawn: the player Archmage (1074) or Bulwark (1075) model in
-    // a colour per creature (hue numbers measured from hues.mul for an even dark-to-light ramp). Wins over _bodies.
-    // The Doppleganger starts as a plain Archmage and then copies the player it sees (DoppelgangerMimic).
-    public const int ArchmageBody = 1074, BulwarkBody = 1075;
+    // Stand-ins until these creatures' own models are redrawn: an existing model in a colour per creature (hue
+    // numbers measured from hues.mul for an even dark-to-light ramp; several = a random one each spawn). Wins over
+    // _bodies. The Doppleganger starts as a plain Archmage and then copies the player it sees (DoppelgangerMimic).
+    public const int ArchmageBody = 1074, BulwarkBody = 1075, KaseyBody = 1008;
+    public const int GreaterImpBody = 1840; // the imp at 200% (tools/animforge/scale_model.py)
 
-    private static readonly Dictionary<Type, (int Body, int Hue)> _standIns = new()
+    private static readonly int[] _purples = { 14, 15, 20, 114, 119, 214, 223, 413, 522, 2662 };
+
+    private static readonly Dictionary<Type, (int Body, int[] Hues)> _standIns = new()
     {
-        [typeof(AncientLich)] = (ArchmageBody, 14),    // purple
-        [typeof(LichLord)] = (ArchmageBody, 33),       // red
-        [typeof(Lich)] = (ArchmageBody, 2662),         // light purple
-        [typeof(EvilMage)] = (ArchmageBody, 25),       // red-violet
-        [typeof(EvilMageLord)] = (ArchmageBody, 522),  // the evil mage's colour, darker
-        [typeof(BoneMagi)] = (ArchmageBody, 1153),     // white
-        [typeof(SkeletalMage)] = (ArchmageBody, 1150), // darker white
-        [typeof(JukaLord)] = (ArchmageBody, 1753),     // dark brown
-        [typeof(JukaMage)] = (ArchmageBody, 1173),     // teal
-        [typeof(JukaWarrior)] = (BulwarkBody, 1265),   // blue
-        [typeof(Doppleganger)] = (ArchmageBody, 0)
+        // Casters
+        [typeof(AncientLich)] = (ArchmageBody, new[] { 14 }),    // purple
+        [typeof(LichLord)] = (ArchmageBody, new[] { 33 }),       // red
+        [typeof(Lich)] = (ArchmageBody, new[] { 2662 }),         // light purple
+        [typeof(EvilMage)] = (ArchmageBody, new[] { 25 }),       // red-violet
+        [typeof(EvilMageLord)] = (ArchmageBody, new[] { 522 }),  // the evil mage's colour, darker
+        [typeof(BoneMagi)] = (ArchmageBody, new[] { 1153 }),     // white
+        [typeof(SkeletalMage)] = (ArchmageBody, new[] { 1150 }), // darker white
+        [typeof(JukaLord)] = (ArchmageBody, new[] { 1753 }),     // dark brown
+        [typeof(JukaMage)] = (ArchmageBody, new[] { 1173 }),     // teal
+        [typeof(JukaWarrior)] = (BulwarkBody, new[] { 1265 }),   // blue
+        [typeof(Doppleganger)] = (ArchmageBody, new[] { 0 }),
+
+        // Daemons and their kin: the Greater Imp, or Kasey's model for the two temptresses
+        [typeof(Balron)] = (GreaterImpBody, new[] { 413 }),        // dark purple
+        [typeof(Daemon)] = (GreaterImpBody, new[] { 1260 }),       // light orange
+        [typeof(ChaosDaemon)] = (GreaterImpBody, new[] { 20 }),    // mid purple
+        [typeof(CrystalDaemon)] = (GreaterImpBody, new[] { 1265 }),// blue
+        [typeof(IceFiend)] = (GreaterImpBody, new[] { 2659 }),     // light blue
+        [typeof(Moloch)] = (GreaterImpBody, new[] { 1259 }),       // orange
+        [typeof(ShadowFiend)] = (GreaterImpBody, _purples),        // a random purple
+        [typeof(Putrefier)] = (GreaterImpBody, new[] { 69 }),      // green
+        [typeof(Changeling)] = (GreaterImpBody, new[] { 467 }),    // darker green
+        [typeof(Succubus)] = (KaseyBody, new[] { 2662 }),          // light purple
+        [typeof(Szavetra)] = (KaseyBody, _purples)                 // a random purple
     };
 
     public static void Initialize()
@@ -343,7 +360,7 @@ public static class CreatureModels
         {
             // A Doppleganger that has copied someone keeps that look.
             if (bc is Doppleganger && DoppelgangerMimic.IsCopying(bc) ||
-                bc.Body == standIn.Body && bc.Hue == standIn.Hue || !Built(standIn.Body))
+                bc.Body == standIn.Body && Array.IndexOf(standIn.Hues, bc.Hue) >= 0 || !Built(standIn.Body))
             {
                 return false;
             }
@@ -356,7 +373,7 @@ public static class CreatureModels
             }
 
             bc.Body = standIn.Body;
-            bc.Hue = standIn.Hue;
+            bc.Hue = standIn.Hues[Utility.Random(standIn.Hues.Length)];
             return true;
         }
 
