@@ -32,7 +32,7 @@ public partial class Gatekeeper : BaseCreature
         Female = Utility.RandomBool();
         Name = NameList.RandomName(Female ? "female" : "male");
         Title = "the Gatekeeper";
-        Blessed = true;
+        // Not Blessed: the client paints blessed mobiles gold. IsInvulnerable keeps her unhurt.
         CantWalk = true;
         SetStr(80);
         SetDex(60);
@@ -58,6 +58,9 @@ public partial class Gatekeeper : BaseCreature
     public override bool ClickTitle => true;
     public override bool CanTeach => false;
     public override bool IsInvulnerable => true;
+
+    [AfterDeserialization]
+    private void AfterDeserialization() => Blessed = false; // made blessed before (gold in the client)
 
     public override void OnDoubleClick(Mobile from)
     {

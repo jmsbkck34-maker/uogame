@@ -368,7 +368,7 @@ index 57468912c..c020f22aa 100644
                  if (graphic == 0x3E9B || graphic == 0x3E9D)
                  {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..37e46ba65 100644
+index 3fe3530f7..9a11b435d 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -378,7 +378,7 @@ index 3fe3530f7..37e46ba65 100644
  using ClassicUO.Assets;
  using ClassicUO.Configuration;
  using ClassicUO.Game.Data;
-@@ -16,6 +17,40 @@ namespace ClassicUO.Game.GameObjects
+@@ -16,6 +17,55 @@ namespace ClassicUO.Game.GameObjects
      internal partial class Mobile
      {
          private const int SIT_OFFSET_Y = 4;
@@ -391,6 +391,21 @@ index 3fe3530f7..37e46ba65 100644
 +            animationGroup == (byte)PeopleAnimationGroup.Stand;
 +
 +        private static bool IsHandEquipmentLayer(Layer layer) => (byte)layer is 1 or 2;
++
++        // Shard: a robe or death shroud on the outer torso (robes, death robes, staff robes, death shrouds).
++        private static bool WearsRobe(Mobile m)
++        {
++            var item = m.FindItemByLayer(Layer.Robe);
++            if (item == null)
++            {
++                return false;
++            }
++
++            var name = item.ItemData.Name;
++            return name != null &&
++                   (name.IndexOf("robe", StringComparison.OrdinalIgnoreCase) >= 0 ||
++                    name.IndexOf("shroud", StringComparison.OrdinalIgnoreCase) >= 0);
++        }
 +
 +        // Shard player bodies (people-type models in the shard's own art, bodies 1000-1238) ride mounts
 +        // like humans: draw the mount under them.
@@ -419,7 +434,17 @@ index 3fe3530f7..37e46ba65 100644
          private static EquipConvData? _equipConvData;
          private static int _characterFrameStartY;
          private static int _startCharacterWaistY;
-@@ -160,9 +195,9 @@ namespace ClassicUO.Game.GameObjects
+@@ -128,7 +178,8 @@ namespace ClassicUO.Game.GameObjects
+                     }
+                     if (ProfileManager.CurrentProfile.HighlightMobilesByInvul)
+                     {
+-                        if (NotorietyFlag != NotorietyFlag.Invulnerable && IsYellowHits)
++                        // Shard: someone in a robe or death shroud (staff, mages) keeps the robe's look.
++                        if (NotorietyFlag != NotorietyFlag.Invulnerable && IsYellowHits && !WearsRobe(this))
+                         {
+                             overridedHue = ProfileManager.CurrentProfile.InvulnerableHue;
+                         }
+@@ -160,9 +211,9 @@ namespace ClassicUO.Game.GameObjects
              Item mount = FindItemByLayer(Layer.Mount);
              sbyte mountOffsetY = 0;
  
@@ -431,7 +456,7 @@ index 3fe3530f7..37e46ba65 100644
                  byte animGroupMount = 0;
  
                  if (
-@@ -170,7 +205,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -170,7 +221,7 @@ namespace ClassicUO.Game.GameObjects
                      && mountGraphic < Client.Game.UO.Animations.MaxAnimationCount
                  )
                  {
@@ -440,7 +465,7 @@ index 3fe3530f7..37e46ba65 100644
                      {
                          mountOffsetY = mountInfo.OffsetY;
                      }
-@@ -323,6 +358,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -323,6 +374,12 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -453,7 +478,7 @@ index 3fe3530f7..37e46ba65 100644
              DrawInternal(
                  batcher,
                  this,
-@@ -370,7 +411,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -370,7 +427,7 @@ namespace ClassicUO.Game.GameObjects
                          continue;
                      }
  
@@ -462,7 +487,7 @@ index 3fe3530f7..37e46ba65 100644
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -699,6 +740,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -699,6 +756,12 @@ namespace ClassicUO.Game.GameObjects
  
              ref var spriteInfo = ref frames[frameIndex % frames.Length];
  
@@ -475,7 +500,7 @@ index 3fe3530f7..37e46ba65 100644
              if (spriteInfo.Texture == null)
              {
                  if (!(charIsSitting && entity == null && !hasShadow))
-@@ -711,14 +758,14 @@ namespace ClassicUO.Game.GameObjects
+@@ -711,14 +774,14 @@ namespace ClassicUO.Game.GameObjects
  
              if (mirror)
              {
@@ -493,7 +518,7 @@ index 3fe3530f7..37e46ba65 100644
  
              SKIP:
  
-@@ -803,12 +850,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -803,12 +866,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
@@ -508,7 +533,7 @@ index 3fe3530f7..37e46ba65 100644
                              rect.Y += rect.Height;
                              rect.Height = remains;
                              remains -= rect.Height;
-@@ -1009,12 +1056,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1072,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -523,7 +548,7 @@ index 3fe3530f7..37e46ba65 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1106,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1122,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -532,7 +557,7 @@ index 3fe3530f7..37e46ba65 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1142,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1158,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -542,7 +567,7 @@ index 3fe3530f7..37e46ba65 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1151,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1167,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null

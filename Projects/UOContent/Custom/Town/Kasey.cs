@@ -64,7 +64,7 @@ public partial class Kasey : BaseCreature
         Female = true;
         Name = "Kasey";
         Title = "the crazy cat lady";
-        Blessed = true;
+        // Not Blessed: the client paints blessed mobiles gold. IsInvulnerable keeps her unhurt.
         SetStr(60);
         SetDex(50);
         SetInt(90);
@@ -96,7 +96,11 @@ public partial class Kasey : BaseCreature
     public bool Asleep => _doing == "asleep";
 
     [AfterDeserialization]
-    private void AfterDeserialization() => _all.Add(this);
+    private void AfterDeserialization()
+    {
+        Blessed = false; // made blessed before (gold in the client)
+        _all.Add(this);
+    }
 
     public override void OnDelete()
     {
@@ -603,7 +607,7 @@ public partial class KaseysCat : Cat
     {
         _lady = lady;
         Name = name;
-        Blessed = true;
+        // Not Blessed: the client paints blessed mobiles gold. IsInvulnerable keeps it unhurt.
         Tamable = false;
         if (new Body(CatModel).Type != BodyType.Empty)
         {
@@ -626,6 +630,7 @@ public partial class KaseysCat : Cat
             return;
         }
 
+        Blessed = false; // made blessed before (gold in the client)
         All.Add(this);
     }
 

@@ -108,7 +108,7 @@ public static class HeroSummons
 {
     public static bool IsFriendly(Mobile m) =>
         m is PlayerMobile ||
-        m is BaseCreature bc && (bc.Controlled || bc.IsStabled || bc.Blessed || bc is BaseVendor or BaseEscortable ||
+        m is BaseCreature bc && (bc.Controlled || bc.IsStabled || bc.Blessed || bc.IsInvulnerable || bc is BaseVendor or BaseEscortable ||
                                  bc is HeroBladeSpirit or HeroVortex ||
                                  bc.Summoned && (bc.SummonMaster is PlayerMobile || bc.SummonMaster is BaseCreature { Controlled: true }));
 
