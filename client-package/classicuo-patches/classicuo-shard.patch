@@ -6091,3 +6091,28 @@ index 0bbc0f550..18b37112a 100644
    </data>
    <data name="SetAsNewDefault" xml:space="preserve">
      <value>Save current settings as defaults for new users</value>
+diff --git a/src/ClassicUO.Renderer/Sounds/Sound.cs b/src/ClassicUO.Renderer/Sounds/Sound.cs
+index 7ea84ebbb..bc5e763c1 100644
+--- a/src/ClassicUO.Renderer/Sounds/Sound.cs
++++ b/src/ClassicUO.Renderer/Sounds/Sound.cs
+@@ -61,7 +61,19 @@ namespace ClassicUO.Renderer.Sounds
+                         path += ".mp3";
+                     }
+ 
+-                    music = new UOMusic(index, name, loop, _soundsLoader.FileManager.GetUOFilePath(path));
++                    // Shard: our own soundtrack first (ShardPack/Music/<name>.mp3), the player's UO files otherwise.
++                    string file = _soundsLoader.FileManager.GetUOFilePath(path);
++                    string pack = _soundsLoader.FileManager.ShardPackPath;
++                    if (!string.IsNullOrEmpty(pack))
++                    {
++                        string ours = Path.Combine(pack, "Music", Path.GetFileName(path));
++                        if (File.Exists(ours))
++                        {
++                            file = ours;
++                        }
++                    }
++
++                    music = new UOMusic(index, name, loop, file);
+                 }
+ 
+                 return music;

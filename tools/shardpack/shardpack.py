@@ -276,7 +276,20 @@ def build(out, uo=None):
     if os.path.exists(text):
         import shutil
         shutil.copyfile(text, os.path.join(out, "Clilocs.txt"))
-    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites, {n_snd} sounds -> {out}")
+    # Music: our soundtrack (tools/audio/soundtrack-drafts/music/<client track name>.mp3) -> <out>/Music.
+    # The client plays ShardPack/Music/<name>.mp3 before the player's own UO music.
+    n_music = 0
+    music_src = os.path.join(TOOLS, "audio", "soundtrack-drafts", "music")
+    if os.path.isdir(music_src):
+        import shutil
+        music_out = os.path.join(out, "Music")
+        os.makedirs(music_out, exist_ok=True)
+        for f in sorted(os.listdir(music_src)):
+            if f.lower().endswith(".mp3"):
+                shutil.copyfile(os.path.join(music_src, f), os.path.join(music_out, f))
+                n_music += 1
+    print(f"ShardPack: {n_art} art, {n_tex} ground textures, {n_gump} interface sprites, {n_snd} sounds, "
+          f"{n_music} music tracks -> {out}")
     if not uo and pngs(os.path.join(WORLD, "land")):
         print("  (no --uo: ground pieces have no hill textures yet)")
 

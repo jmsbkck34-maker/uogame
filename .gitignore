@@ -100,6 +100,7 @@
 /tools/wiki/dist/
 # Sounds rendered to listen to (made again from the recipes).
 /tools/audio/out/
+/tools/audio/soundtrack-drafts/
 /tools/fonts/out/
 /tools/design/out/
 
