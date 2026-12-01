@@ -47,6 +47,7 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1026–1071 | **taken by the official client** (gargoyle weapons, armor, wings) | | **Never use**, except the free 1031, 1052, 1059–1061, which are kept spare |
 | 1072 | preclass-human | people | Player body before choosing a class (live) |
 | 1007 | preclass-human-female | people | Female player body before choosing a class |
+| 1008 | kasey | people | Kasey, the crazy cat lady of Britain: the female archmage recoloured white (`recolour_kasey.py`) |
 | 1073 | lantern-summoner-people | people | Summoner player body (class look, female) |
 | 1074 | archmage-player | people | Archmage player body (class look, male) |
 | 1075 | bulwark-player | people | Bulwark player body (class look, male) |
@@ -143,7 +144,7 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1362 | warhound-saddled | animal | Warhound from level 50: saddled, rideable; reserved, art in progress |
 | 1363 | warfowl | animal | Evolved chicken companion (after level 25): armoured war rooster |
 | 1388 | warfowl-saddled | animal | Warfowl from level 50: saddled, rideable |
-| Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399 (but not 1363 or 1388), 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
+| Free | 1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399 (but not 1363 or 1388), 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |
