@@ -45,5 +45,24 @@ namespace Server.Mobiles
         {
             AddLoot(LootPack.Average);
         }
+
+        // Shard custom: becomes a copy of the player it sees (Custom/Creatures/DoppelgangerMimic).
+        public override void OnThink()
+        {
+            base.OnThink();
+            Server.Custom.Creatures.DoppelgangerMimic.Think(this);
+        }
+
+        public override bool OnBeforeDeath()
+        {
+            Server.Custom.Creatures.DoppelgangerMimic.Strip(this);
+            return base.OnBeforeDeath();
+        }
+
+        public override void OnDelete()
+        {
+            Server.Custom.Creatures.DoppelgangerMimic.Forget(this);
+            base.OnDelete();
+        }
     }
 }

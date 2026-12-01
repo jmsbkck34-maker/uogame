@@ -289,6 +289,26 @@ public static class CreatureModels
         [typeof(HarrowerTentacles)] = new[] { 1337 } // shares whipping-vine (bestiary)
     };
 
+    // Stand-ins until these casters' own models are redrawn: the player Archmage (1074) or Bulwark (1075) model in
+    // a colour per creature (hue numbers measured from hues.mul for an even dark-to-light ramp). Wins over _bodies.
+    // The Doppleganger starts as a plain Archmage and then copies the player it sees (DoppelgangerMimic).
+    public const int ArchmageBody = 1074, BulwarkBody = 1075;
+
+    private static readonly Dictionary<Type, (int Body, int Hue)> _standIns = new()
+    {
+        [typeof(AncientLich)] = (ArchmageBody, 14),    // purple
+        [typeof(LichLord)] = (ArchmageBody, 33),       // red
+        [typeof(Lich)] = (ArchmageBody, 2662),         // light purple
+        [typeof(EvilMage)] = (ArchmageBody, 25),       // red-violet
+        [typeof(EvilMageLord)] = (ArchmageBody, 522),  // the evil mage's colour, darker
+        [typeof(BoneMagi)] = (ArchmageBody, 1153),     // white
+        [typeof(SkeletalMage)] = (ArchmageBody, 1150), // darker white
+        [typeof(JukaLord)] = (ArchmageBody, 1753),     // dark brown
+        [typeof(JukaMage)] = (ArchmageBody, 1173),     // teal
+        [typeof(JukaWarrior)] = (BulwarkBody, 1265),   // blue
+        [typeof(Doppleganger)] = (ArchmageBody, 0)
+    };
+
     public static void Initialize()
     {
         EventSink.ServerStarted += () =>
@@ -314,8 +334,33 @@ public static class CreatureModels
     /// <summary>Gives the creature its shard model if one is built. Returns true if it changed.</summary>
     public static bool Apply(BaseCreature bc)
     {
-        if (!Enabled || bc.Deleted || bc.IsDeadPet || Pets.CompanionEvolution.ShowsForm(bc) ||
-            (bc is EnergyVortex && bc.Body == 0xDC) ||
+        if (!Enabled || bc.Deleted || bc.IsDeadPet || Pets.CompanionEvolution.ShowsForm(bc))
+        {
+            return false;
+        }
+
+        if (_standIns.TryGetValue(bc.GetType(), out var standIn))
+        {
+            // A Doppleganger that has copied someone keeps that look.
+            if (bc is Doppleganger && DoppelgangerMimic.IsCopying(bc) ||
+                bc.Body == standIn.Body && bc.Hue == standIn.Hue || !Built(standIn.Body))
+            {
+                return false;
+            }
+
+            if (bc is Doppleganger)
+            {
+                // Who it copied isn't kept across restarts: back to itself until it sees someone.
+                DoppelgangerMimic.Strip(bc);
+                bc.Name = null;
+            }
+
+            bc.Body = standIn.Body;
+            bc.Hue = standIn.Hue;
+            return true;
+        }
+
+        if ((bc is EnergyVortex && bc.Body == 0xDC) ||
             !_bodies.TryGetValue(bc.GetType(), out var bodies) ||
             Array.IndexOf(bodies, (int)bc.Body) >= 0)
         {
