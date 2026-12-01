@@ -191,9 +191,21 @@ if (-not $NoInstaller) {
         Where-Object { Test-Path $_ } | Select-Object -First 1
     if ($iscc) {
         Step "Building Setup.exe"
-        $version = Get-Date -Format "yyyy.M.d"
+        # Year.month.day.hourminute: every build has its own version, so Setup can tell an older install from this one.
+        $version = Get-Date -Format "yyyy.M.d.HHmm"
+        # Install manifest: every game file with its SHA-256. Setup uses it to replace only the files an update
+        # changed; installed, it marks the folder as a real install.
+        $manifest = Join-Path $staging "install-manifest.txt"
+        if (Test-Path $manifest) { Remove-Item $manifest -Force }
+        $lines = New-Object System.Collections.Generic.List[string]
+        foreach ($f in Get-ChildItem $staging -Recurse -File) {
+            $rel = $f.FullName.Substring($staging.Length + 1)
+            $lines.Add("$rel`t$((Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant())")
+        }
+        [IO.File]::WriteAllLines($manifest, $lines, (New-Object System.Text.UTF8Encoding($false)))
+        $bytes = [long](Get-ChildItem $staging -Recurse -File | Measure-Object Length -Sum).Sum
         & $iscc /Q "/DShardName=$ShardName" "/DAppKey=$folder-Game" "/DSourceDir=$staging" "/DOutputDir=$out" `
-            "/DOutputName=$folder-Setup" "/DAppVersion=$version" (Join-Path $template "game.iss")
+            "/DOutputName=$folder-Setup" "/DAppVersion=$version" "/DGameBytes=$bytes" (Join-Path $template "game.iss")
         if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
         Step "Installer: $(Join-Path $out "$folder-Setup.exe")"
     } else {

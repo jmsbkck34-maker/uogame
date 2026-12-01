@@ -29,10 +29,17 @@ WizardStyle=modern
 UninstallDisplayIcon={app}\ClassicUO\ClassicUO.exe
 UninstallDisplayName={#ShardName}
 CloseApplications=yes
-; Running a newer Setup updates the game in place: same folder (no folder question), new game files; the world,
-; characters, client settings, the saved Ultima Online folder and the host's lists stay as they are.
+; Install or update, decided by Setup (see [Code]): an install it finds is updated in place (no folder question;
+; only changed files are replaced; the world, characters, client settings, the saved Ultima Online folder and the
+; host's lists stay as they are). If it finds none, the player picks a folder; Setup checks it for an install.
 UsePreviousAppDir=yes
-DisableDirPage=auto
+DisableDirPage=no
+; Our own check replaces Inno's "folder already exists" question.
+DirExistsWarning=no
+#ifdef GameBytes
+; Inno leaves files with a Check out of its space estimate: the game's real size (from build-game.ps1).
+ExtraDiskSpaceRequired={#GameBytes}
+#endif
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
@@ -40,7 +47,9 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 ; Everything except the world save, the client's own settings and anything personal from the build machine
 ; (its UO folder, logs, host key, client profiles).
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\settings.json,\uo-path.txt,\setup-uo.log,\host-key.txt,\Server\Logs,\ClassicUO\Data\Profiles,\ClassicUO\Logs,{#KeepConfig}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\Server\Saves,\ClassicUO\settings.json,\uo-path.txt,\setup-uo.log,\host-key.txt,\Server\Logs,\ClassicUO\Data\Profiles,\ClassicUO\Logs,{#KeepConfig}"; Flags: recursesubdirs createallsubdirs ignoreversion; Check: FileNeeded
+; The manifest again, for Setup itself: which files an update has to replace.
+Source: "{#SourceDir}\install-manifest.txt"; Flags: dontcopy
 ; The host's own lists (bans, allow and deny lists): only on a first install, an update keeps the player's.
 Source: "{#SourceDir}\Server\Configuration\bans.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
 Source: "{#SourceDir}\Server\Configuration\ip-allowlist.json"; DestDir: "{app}\Server\Configuration"; Flags: onlyifdoesntexist skipifsourcedoesntexist
@@ -61,6 +70,7 @@ Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir:
 [UninstallDelete]
 Type: files; Name: "{app}\uo-path.txt"
 Type: files; Name: "{app}\setup-uo.log"
+Type: files; Name: "{app}\shard-version.txt"
 
 [Run]
 Filename: "{app}\Play.cmd"; Description: "Play {#ShardName} now"; Flags: postinstall nowait skipifsilent shellexec; Check: UOInstalled
@@ -283,9 +293,325 @@ begin
   end;
 end;
 
+// ---------------------------------------------------------------- install or update
+// Setup decides by itself: it looks for an installed copy (Windows' installed-programs entry, then the default
+// folder). Found and older: Update mode, straight to the Ready page. Found and current: "up to date", nothing
+// changes. Not found: the player picks a folder; an install there is updated, otherwise Setup asks before a full
+// install (Cancel goes back to the folder page). A folder only counts as an install if the game's own files are
+// in it. An update replaces only files whose contents differ from this version (install-manifest.txt, SHA-256)
+// and never deletes anything.
+const
+  NewVersion = '{#AppVersion}';
+  UninstKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#AppKey}_is1';
+
+var
+  PatchMode, AutoFound, Leaving: Boolean;
+  FoundDir, FoundVersion: String;
+  ManPaths, ManHashes, NeedList, SameList: TStringList;
+  Replaced, Unchanged: Integer;
+
+// Versions like 2026.11.30.1958, part by part (a missing part counts as 0): <0 older, 0 same, >0 newer.
+function CompareVersions(A, B: String): Integer;
+var
+  PA, PB, NA, NB: Integer;
+begin
+  Result := 0;
+  while (Result = 0) and ((A <> '') or (B <> '')) do
+  begin
+    PA := Pos('.', A); if PA = 0 then PA := Length(A) + 1;
+    PB := Pos('.', B); if PB = 0 then PB := Length(B) + 1;
+    NA := StrToIntDef(Trim(Copy(A, 1, PA - 1)), 0);
+    NB := StrToIntDef(Trim(Copy(B, 1, PB - 1)), 0);
+    A := Copy(A, PA + 1, Length(A));
+    B := Copy(B, PB + 1, Length(B));
+    if NA < NB then Result := -1
+    else if NA > NB then Result := 1;
+  end;
+end;
+
+function SameDir(A, B: String): Boolean;
+begin
+  Result := CompareText(RemoveBackslashUnlessRoot(Trim(A)), RemoveBackslashUnlessRoot(Trim(B))) = 0;
+end;
+
+// A real install has the game's own files (an empty or unrelated folder doesn't count).
+function IsGameFolder(Dir: String): Boolean;
+begin
+  Result := False;
+  if Trim(Dir) = '' then Exit;
+  Dir := AddBackslash(Trim(Dir));
+  Result := FileExists(Dir + 'Play.cmd') and FileExists(Dir + 'ClassicUO\ClassicUO.exe') and
+    FileExists(Dir + 'Server\ModernUO.dll');
+end;
+
+// shard-version.txt (written by this Setup), or for older installs the version Windows' installed-programs list
+// recorded for that folder; '' when unknown (treated as older than any version).
+function InstalledVersion(Dir: String): String;
+var
+  S: AnsiString;
+  P: String;
+begin
+  Result := '';
+  if LoadStringFromFile(AddBackslash(Dir) + 'shard-version.txt', S) then
+  begin
+    Result := Trim(String(S));
+    if Result <> '' then Exit;
+  end;
+  if RegQueryStringValue(HKCU, UninstKey, 'Inno Setup: App Path', P) and SameDir(P, Dir) and
+    RegQueryStringValue(HKCU, UninstKey, 'DisplayVersion', Result) then Exit;
+  if RegQueryStringValue(HKLM, UninstKey, 'Inno Setup: App Path', P) and SameDir(P, Dir) and
+    RegQueryStringValue(HKLM, UninstKey, 'DisplayVersion', Result) then Exit;
+  Result := '';
+end;
+
+function Plural(N: Integer; Word: String): String;
+begin
+  Result := IntToStr(N) + ' ' + Word;
+  if N <> 1 then Result := Result + 's';
+end;
+
+function VersionText(V: String): String;
+begin
+  if V = '' then Result := 'an earlier version' else Result := 'version ' + V;
+end;
+
+function FindInstall: String;
+var
+  P: String;
+begin
+  Result := '';
+  if RegQueryStringValue(HKCU, UninstKey, 'Inno Setup: App Path', P) and IsGameFolder(P) then Result := P
+  else if RegQueryStringValue(HKLM, UninstKey, 'Inno Setup: App Path', P) and IsGameFolder(P) then Result := P
+  else if IsGameFolder(ExpandConstant('{userpf}\{#ShardName}')) then Result := ExpandConstant('{userpf}\{#ShardName}');
+end;
+
+procedure SayUpToDate(Dir: String);
+begin
+  Log('Already up to date: ' + Dir);
+  SuppressibleTaskDialogMsgBox('{#ShardName} is up to date',
+    '{#ShardName} version ' + NewVersion + ' is already installed in:' + #13#10 + Dir + #13#10#13#10 +
+    'No update is needed. Nothing was changed.', mbInformation, MB_OK, [], 0, IDOK);
+end;
+
+procedure SayNewer(Dir: String);
+begin
+  Log('A newer version (' + FoundVersion + ') is installed: ' + Dir);
+  SuppressibleTaskDialogMsgBox('A newer {#ShardName} is already installed',
+    'The copy in ' + Dir + ' is version ' + FoundVersion + '; this Setup has the older version ' + NewVersion + '.' + #13#10#13#10 +
+    'Nothing was changed. Get the newest Setup from the release page to update.',
+    mbInformation, MB_OK, [], 0, IDOK);
+end;
+
+function InitializeSetup: Boolean;
+var
+  C: Integer;
+begin
+  Result := True;
+  Log('Searching for an existing installation');
+  FoundDir := FindInstall;
+  if FoundDir = '' then
+  begin
+    Log('No installed copy found: the player chooses the folder');
+    Exit;
+  end;
+  FoundVersion := InstalledVersion(FoundDir);
+  Log('Found ' + VersionText(FoundVersion) + ' in ' + FoundDir + ' (this Setup: ' + NewVersion + ')');
+  C := CompareVersions(FoundVersion, NewVersion);
+  if FoundVersion = '' then C := -1;
+  if C = 0 then
+  begin
+    SayUpToDate(FoundDir);
+    Result := False;
+  end
+  else if C > 0 then
+  begin
+    SayNewer(FoundDir);
+    Result := False;
+  end
+  else
+  begin
+    AutoFound := True;
+    PatchMode := True;
+  end;
+end;
+
+// The folder picked on the folder page. True = carry on (Update or Install mode), False = stay on the page.
+function CheckChosenFolder(Dir: String): Boolean;
+var
+  C: Integer;
+begin
+  Result := False;
+  PatchMode := False;
+  Log('Checking the chosen folder for an installed copy: ' + Dir);
+  if IsGameFolder(Dir) then
+  begin
+    FoundDir := Dir;
+    FoundVersion := InstalledVersion(Dir);
+    C := CompareVersions(FoundVersion, NewVersion);
+    if FoundVersion = '' then C := -1;
+    if C = 0 then
+    begin
+      SayUpToDate(Dir);
+      Leaving := True;
+      WizardForm.Close;
+    end
+    else if C > 0 then
+      SayNewer(Dir)
+    else
+    begin
+      Log('Update mode: ' + VersionText(FoundVersion) + ' -> ' + NewVersion);
+      PatchMode := True;
+      Result := True;
+    end;
+    Exit;
+  end;
+  // Nothing is installed, changed or downloaded unless the player says Yes.
+  if SuppressibleTaskDialogMsgBox('An installed version of {#ShardName} was not detected. Do you want to install to this location?',
+    Dir, mbConfirmation, MB_OKCANCEL, ['Yes', 'Cancel'], 0, IDOK) = IDOK then
+  begin
+    Log('Install mode: ' + Dir);
+    Result := True;
+  end
+  else
+    Log('Player cancelled: back to the folder page');
+end;
+
+procedure LoadManifest;
+var
+  Lines: TArrayOfString;
+  I, T: Integer;
+begin
+  if ManPaths <> nil then Exit;
+  ManPaths := TStringList.Create;
+  ManHashes := TStringList.Create;
+  ExtractTemporaryFile('install-manifest.txt');
+  if LoadStringsFromFile(ExpandConstant('{tmp}\install-manifest.txt'), Lines) then
+    for I := 0 to GetArrayLength(Lines) - 1 do
+    begin
+      T := Pos(#9, Lines[I]);
+      if T > 0 then
+      begin
+        ManPaths.Add(Copy(Lines[I], 1, T - 1));
+        ManHashes.Add(Lowercase(Trim(Copy(Lines[I], T + 1, Length(Lines[I])))));
+      end;
+    end;
+  Log(Format('Install manifest: %d files', [ManPaths.Count]));
+end;
+
+// [Files] check: a full install copies everything; an update skips files already identical to this version's.
+// Inno asks more than once per file: each file is hashed and counted once (NeedList/SameList hold the answers).
+function FileNeeded: Boolean;
+var
+  Dest, Rel: String;
+  I: Integer;
+begin
+  Result := True;
+  if not PatchMode then Exit;
+  Dest := ExpandConstant(CurrentFileName);
+  if NeedList = nil then
+  begin
+    NeedList := TStringList.Create; NeedList.Sorted := True;
+    SameList := TStringList.Create; SameList.Sorted := True;
+  end;
+  if NeedList.IndexOf(Dest) >= 0 then Exit;
+  if SameList.IndexOf(Dest) >= 0 then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if FileExists(Dest) then
+  begin
+    LoadManifest;
+    Rel := Copy(Dest, Length(AddBackslash(ExpandConstant('{app}'))) + 1, Length(Dest));
+    I := ManPaths.IndexOf(Rel);
+    if I >= 0 then
+      try
+        Result := Lowercase(GetSHA256OfFile(Dest)) <> ManHashes[I];
+      except
+        Result := True;
+      end;
+  end;
+  if Result then
+  begin
+    NeedList.Add(Dest);
+    Replaced := Replaced + 1;
+  end
+  else
+  begin
+    SameList.Add(Dest);
+    Unchanged := Unchanged + 1;
+  end;
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (AutoFound and (PageID = wpSelectDir)) or (PatchMode and (PageID = wpSelectTasks));
+end;
+
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  if Leaving then Confirm := False;
+end;
+
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo, MemoComponentsInfo,
+  MemoGroupInfo, MemoTasksInfo: String): String;
+begin
+  if PatchMode then
+    Result := 'Updating {#ShardName}' + NewLine + Space + 'from ' + VersionText(FoundVersion) + ' to version ' +
+      NewVersion + NewLine + NewLine + MemoDirInfo + NewLine + NewLine +
+      'Only files that changed are replaced.' + NewLine +
+      'Your world, characters, settings and hosting lists stay as they are.'
+  else
+  begin
+    Result := 'Installing {#ShardName} version ' + NewVersion + NewLine + NewLine + MemoDirInfo;
+    if MemoTasksInfo <> '' then Result := Result + NewLine + NewLine + MemoTasksInfo;
+  end;
+end;
+
+// The page headings say which mode Setup is in.
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectDir then
+  begin
+    WizardForm.PageNameLabel.Caption := 'Selecting Installation Directory';
+    WizardForm.PageDescriptionLabel.Caption := 'Setup searched for an existing installation and didn''t find one. ' +
+      'Choose the folder {#ShardName} is installed in to update it, or a folder to install it in.';
+  end
+  else if (CurPageID = wpReady) or (CurPageID = wpPreparing) or (CurPageID = wpInstalling) then
+  begin
+    if PatchMode then
+    begin
+      WizardForm.PageNameLabel.Caption := 'Updating {#ShardName}';
+      WizardForm.PageDescriptionLabel.Caption := 'Found ' + VersionText(FoundVersion) + ' in ' + WizardDirValue +
+        '. Setup brings it to version ' + NewVersion + '.';
+    end
+    else
+    begin
+      WizardForm.PageNameLabel.Caption := 'Installing {#ShardName}';
+      WizardForm.PageDescriptionLabel.Caption := 'Setup installs {#ShardName} version ' + NewVersion + ' in ' + WizardDirValue + '.';
+    end;
+  end
+  else if CurPageID = wpFinished then
+  begin
+    if PatchMode then
+    begin
+      WizardForm.FinishedHeadingLabel.Caption := 'Update Complete';
+      WizardForm.FinishedLabel.Caption := '{#ShardName} is now version ' + NewVersion + '. ' + Plural(Replaced, 'file') +
+        ' updated, ' + IntToStr(Unchanged) + ' already current. Your world and settings are as you left them.';
+    end
+    else
+    begin
+      WizardForm.FinishedHeadingLabel.Caption := 'Installation Complete';
+      WizardForm.FinishedLabel.Caption := '{#ShardName} version ' + NewVersion + ' is installed.';
+    end;
+  end;
+end;
+
 procedure InitializeWizard;
 begin
-  DownloadPage := CreateDownloadPage('Getting the Ultima Online game files',
+  // Found outside the installed-programs entry (the default folder): point the wizard there.
+  if AutoFound then WizardForm.DirEdit.Text := FoundDir;
+  DownloadPage :=CreateDownloadPage('Getting the Ultima Online game files',
     '{#ShardName} uses the free Ultima Online Classic files from EA. Setup is downloading EA''s installer for them (free, no account needed).', nil);
 end;
 
@@ -295,6 +621,11 @@ var
   Url: String;
 begin
   Result := True;
+  if CurPageID = wpSelectDir then
+  begin
+    Result := CheckChosenFolder(WizardDirValue);
+    Exit;
+  end;
   if CurPageID <> wpReady then Exit;
   R := ScanAll(False);
   UOFound := R = 2;
@@ -442,8 +773,15 @@ var
   Code, R, Tries: Integer;
   Dir: String;
 begin
+  if (CurStep = ssInstall) and PatchMode then LoadManifest;
   if CurStep <> ssPostInstall then Exit;
+  // The version marker: the next Setup reads it to decide between update and "up to date".
+  SaveStringToFile(ExpandConstant('{app}\shard-version.txt'), NewVersion, False);
   LogFile := ExpandConstant('{app}\setup-uo.log');
+  if PatchMode then
+    Note(Format('--- {#ShardName} updated to version %s (%d files replaced, %d unchanged)', [NewVersion, Replaced, Unchanged]))
+  else
+    Note('--- {#ShardName} installed: version ' + NewVersion);
   Note('--- {#ShardName} Setup: looking for Ultima Online');
   R := ScanAll(True);
   if (R = 0) and HaveEASetup then
