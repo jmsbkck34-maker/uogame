@@ -250,7 +250,6 @@ public static class EventDungeons
 
         var boss = (BaseCreature)Activator.CreateInstance(type);
         boss.Name = info.Name ?? boss.Name;
-        boss.Hue = 0x47E;
         boss.HitsMaxSeed = Math.Max(1, boss.HitsMax * 4);
         boss.Hits = boss.HitsMax;
         boss.SetDamage(boss.DamageMin * 2, boss.DamageMax * 2);
@@ -263,6 +262,7 @@ public static class EventDungeons
         boss.Home = spot;
         boss.RangeHome = 12;
         boss.MoveToWorld(spot, Map.Felucca);
+        Bosses.BossLook.Apply(boss); // after the model swap on entering the world
         ev.Boss = boss;
 
         Effects.PlaySound(spot, Map.Felucca, 0x29);

@@ -176,7 +176,6 @@ public partial class BossAltar : Item
         }
 
         boss.Name = BossName;
-        boss.Hue = Hue;
         boss.HitsMaxSeed = Math.Max(1, boss.HitsMax * Math.Max(1, HitsMultiplier));
         boss.Hits = boss.HitsMax;
         boss.SetDamage(boss.DamageMin * 2, boss.DamageMax * 2);
@@ -186,6 +185,7 @@ public partial class BossAltar : Item
 
         var loc = GetWorldLocation();
         boss.MoveToWorld(new Point3D(loc.X + 2, loc.Y + 2, loc.Z), Map);
+        BossLook.Apply(boss); // after the model swap on entering the world
 
         Crystals = 0;
         Boss = boss;

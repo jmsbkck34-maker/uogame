@@ -385,7 +385,7 @@ public static class CreatureModels
         {
             // A Doppleganger that has copied someone keeps that look.
             if (bc is Doppleganger && DoppelgangerMimic.IsCopying(bc) ||
-                bc.Body == standIn.Body && Array.IndexOf(standIn.Hues, bc.Hue) >= 0 || !Built(standIn.Body))
+                bc.Body == standIn.Body && (Array.IndexOf(standIn.Hues, bc.Hue) >= 0 || Bosses.BossLook.IsBoss(bc)) || !Built(standIn.Body))
             {
                 return false;
             }

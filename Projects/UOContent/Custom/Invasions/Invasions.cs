@@ -262,7 +262,7 @@ public static class Invasions
                     boss.HitsMaxSeed = boss.HitsMax * 8;
                     boss.Hits = boss.HitsMax;
                     boss.SetDamage(boss.DamageMin * 2, boss.DamageMax * 2);
-                    boss.Hue = 0x497;
+                    Bosses.BossLook.Apply(boss);
                     World.Broadcast(0x22, false, $"{Force.BossName} has arrived in {Town.Name}!");
                 }
                 else
