@@ -1,0 +1,13 @@
+# piece border (pixels kept unstretched at each edge)
+panel 24
+button 12
+button-hover 12
+button-down 12
+primary 12
+primary-hover 12
+primary-down 12
+button-off 12
+field 10
+field-focus 10
+row-hover 8
+row-selected 8

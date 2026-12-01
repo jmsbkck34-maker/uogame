@@ -78,6 +78,7 @@
 !/tools/design/
 !/tools/gearart/
 !/tools/predoll/
+!/tools/loginui/
 /tools/gearart/local/
 /tools/gearart/out/
 /tools/animforge/templates/
@@ -106,3 +107,4 @@
 /tools/text/local/
 /tools/text/clilocdump/bin/
 /tools/text/clilocdump/obj/
+/tools/loginui/out/

@@ -1157,6 +1157,111 @@ index 0f6fe42c7..bd6168da8 100644
              NetClient.Socket.Disconnected += SocketOnDisconnected;
              _world.MessageManager.MessageReceived += ChatOnMessageReceived;
              UIManager.ContainerScale = ProfileManager.CurrentProfile.ContainersScale / 100f;
+diff --git a/src/ClassicUO.Client/Game/Scenes/LoginScene.cs b/src/ClassicUO.Client/Game/Scenes/LoginScene.cs
+index 2a7695f8c..e0f0d58ee 100644
+--- a/src/ClassicUO.Client/Game/Scenes/LoginScene.cs
++++ b/src/ClassicUO.Client/Game/Scenes/LoginScene.cs
+@@ -7,6 +7,7 @@ using ClassicUO.Game.Managers;
+ using ClassicUO.Game.UI.Gumps;
+ using ClassicUO.Game.UI.Gumps.CharCreation;
+ using ClassicUO.Game.UI.Gumps.Login;
++using ClassicUO.Game.UI.Controls;
+ using ClassicUO.IO;
+ using ClassicUO.Network;
+ using ClassicUO.Resources;
+@@ -71,8 +72,18 @@ namespace ClassicUO.Game.Scenes
+ 
+             _autoLogin = Settings.GlobalSettings.AutoLogin;
+ 
+-            UIManager.Add(new LoginBackground(_world));
+-            UIManager.Add(_currentGump = new LoginGump(_world, this));
++            // Shard: our own front-end screens (ShardUi) in a window sized to their painting.
++            if (ShardUi.Available)
++            {
++                ShardUi.ChooseScreenSize();
++                UIManager.Add(new ShardBackdrop(_world));
++            }
++            else
++            {
++                UIManager.Add(new LoginBackground(_world));
++            }
++
++            UIManager.Add(_currentGump = MakeLoginGump());
+ 
+             Client.Game.Audio.PlayMusic(Client.Game.Audio.LoginMusicIndex, false, true);
+ 
+@@ -91,8 +102,8 @@ namespace ClassicUO.Game.Scenes
+                 Client.Game.RestoreWindow();
+             }
+ 
+-            int width = Client.Game.ScaleWithDpi(640);
+-            int height = Client.Game.ScaleWithDpi(480);
++            int width = Client.Game.ScaleWithDpi(ShardUi.Available ? ShardUi.ScreenWidth : 640);
++            int height = Client.Game.ScaleWithDpi(ShardUi.Available ? ShardUi.ScreenHeight : 480);
+             SDL.SDL_SetWindowMinimumSize(Client.Game.Window.Handle, width, height);
+             Client.Game.SetWindowSize(width, height);
+         }
+@@ -109,6 +120,7 @@ namespace ClassicUO.Game.Scenes
+             Client.Game.Audio?.StopSounds();
+ 
+             UIManager.GetGump<LoginBackground>()?.Dispose();
++            UIManager.GetGump<ShardBackdrop>()?.Dispose();
+ 
+             _currentGump?.Dispose();
+ 
+@@ -194,7 +206,7 @@ namespace ClassicUO.Game.Scenes
+                 case LoginSteps.Main:
+                     PopupMessage = null;
+ 
+-                    return new LoginGump(_world,this);
++                    return MakeLoginGump();
+ 
+                 case LoginSteps.Connecting:
+                 case LoginSteps.VerifyingAccount:
+@@ -206,22 +218,27 @@ namespace ClassicUO.Game.Scenes
+ 
+                     return GetLoadingScreen();
+ 
+-                case LoginSteps.CharacterSelection: return new CharacterSelectionGump(_world);
++                case LoginSteps.CharacterSelection: return MakeCharacterSelectionGump();
+ 
+                 case LoginSteps.ServerSelection:
+                     _pingTime = Time.Ticks + 60000; // reset ping timer
+ 
+-                    return new ServerSelectionGump(_world);
++                    return ShardUi.Available ? new ShardServerGump(_world) : new ServerSelectionGump(_world);
+ 
+                 case LoginSteps.CharacterCreation:
+                     _pingTime = Time.Ticks + 60000; // reset ping timer
+ 
+-                    return new CharCreationGump(_world,this);
++                    return ShardUi.Available ? new ShardCharCreateGump(_world, this) : new CharCreationGump(_world,this);
+             }
+ 
+             return null;
+         }
+ 
++        // Shard: our screens when shard-ui is installed, the original ones otherwise.
++        private Gump MakeLoginGump() => ShardUi.Available ? new ShardLoginGump(_world) : new LoginGump(_world, this);
++
++        private Gump MakeCharacterSelectionGump() => ShardUi.Available ? new ShardCharSelectGump(_world) : new CharacterSelectionGump(_world);
++
+         private LoadingGump GetLoadingScreen()
+         {
+             string labelText = "No Text";
+@@ -582,10 +599,11 @@ namespace ClassicUO.Game.Scenes
+             }
+             CurrentLoginStep = LoginSteps.CharacterSelection;
+             UIManager.GetGump<CharacterSelectionGump>()?.Dispose();
++            UIManager.GetGump<ShardCharSelectGump>()?.Dispose();
+ 
+             _currentGump?.Dispose();
+ 
+-            UIManager.Add(_currentGump = new CharacterSelectionGump(_world));
++            UIManager.Add(_currentGump = MakeCharacterSelectionGump());
+             if (!string.IsNullOrWhiteSpace(PopupMessage))
+             {
+                 Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 index 813d1ec8c..7482cf4ad 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
@@ -1305,6 +1410,876 @@ index 000000000..8c1fa39fd
 +        }
 +    }
 +}
+diff --git a/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
+new file mode 100644
+index 000000000..20b553a2a
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
+@@ -0,0 +1,864 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: the look of every screen before you're in the game (sign in, worlds, characters, creation, messages).
++// Pieces come from <client>/Data/Client/shard-ui (uogame tools/loginui): paintings, 9-slice panels and buttons
++// (borders in ui.txt) and text pre-rendered from our fonts (font-<style>.png + .txt). When the folder isn't there
++// the client keeps its original screens.
++
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Text;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Input;
++using ClassicUO.Renderer;
++using ClassicUO.Utility.Logging;
++using Microsoft.Xna.Framework;
++using Microsoft.Xna.Framework.Graphics;
++using SDL3;
++
++namespace ClassicUO.Game.UI.Controls
++{
++    internal static class ShardUi
++    {
++        private static readonly Dictionary<string, Texture2D> _tex = new Dictionary<string, Texture2D>();
++        private static readonly Dictionary<string, ShardFont> _fonts = new Dictionary<string, ShardFont>();
++        private static Dictionary<string, int> _borders;
++        private static bool? _available;
++        private static string _name;
++
++        public static string Dir => Path.Combine(CUOEnviroment.ExecutablePath, "Data", "Client", "shard-ui");
++
++        public static bool Available => _available ??= File.Exists(Path.Combine(Dir, "panel.png")) && File.Exists(Path.Combine(Dir, "font-body.txt"));
++
++        /// <summary>The game's name (shard-ui/name.txt, written by the game build).</summary>
++        public static string GameName
++        {
++            get
++            {
++                if (_name == null)
++                {
++                    string p = Path.Combine(Dir, "name.txt");
++                    _name = File.Exists(p) ? File.ReadAllText(p).Trim() : "";
++                    if (_name.Length == 0)
++                    {
++                        _name = "My Shard";
++                    }
++                }
++
++                return _name;
++            }
++        }
++
++        // The front-end screens are laid out for this size (the window is set to it while they show).
++        public static int ScreenWidth { get; private set; } = 960;
++        public static int ScreenHeight { get; private set; } = 720;
++
++        /// <summary>Picks the screen size from the sign-in painting's shape (720 high).</summary>
++        public static void ChooseScreenSize()
++        {
++            var bg = Tex("backdrop-login");
++            ScreenHeight = 720;
++            ScreenWidth = bg == null ? 960 : Math.Clamp((int) Math.Round(720.0 * bg.Width / bg.Height), 960, 1280);
++        }
++
++        public static Texture2D Tex(string name)
++        {
++            if (_tex.TryGetValue(name, out var tex))
++            {
++                return tex;
++            }
++
++            try
++            {
++                string path = Path.Combine(Dir, name + ".png");
++                if (File.Exists(path))
++                {
++                    using var stream = File.OpenRead(path);
++                    tex = Texture2D.FromStream(Client.Game.GraphicsDevice, stream);
++                    // The batcher expects premultiplied colour, like the game's own textures.
++                    var data = new Color[tex.Width * tex.Height];
++                    tex.GetData(data);
++                    for (int i = 0; i < data.Length; i++)
++                    {
++                        var c = data[i];
++                        data[i] = c.A == 0 ? Color.Transparent : new Color(c.R * c.A / 255, c.G * c.A / 255, c.B * c.A / 255, c.A);
++                    }
++
++                    tex.SetData(data);
++                }
++            }
++            catch (Exception ex)
++            {
++                Log.Error($"Shard UI picture {name} not loaded: {ex.Message}");
++                tex = null;
++            }
++
++            _tex[name] = tex;
++            return tex;
++        }
++
++        public static ShardFont Font(string style)
++        {
++            if (!_fonts.TryGetValue(style, out var font))
++            {
++                font = ShardFont.Load(Path.Combine(Dir, "font-" + style + ".txt"), Tex("font-" + style));
++                _fonts[style] = font;
++            }
++
++            return font;
++        }
++
++        public static int Border(string name)
++        {
++            if (_borders == null)
++            {
++                _borders = new Dictionary<string, int>();
++                string path = Path.Combine(Dir, "ui.txt");
++                if (File.Exists(path))
++                {
++                    foreach (string line in File.ReadAllLines(path))
++                    {
++                        string[] p = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
++                        if (p.Length == 2 && !p[0].StartsWith("#") && int.TryParse(p[1], out int b))
++                        {
++                            _borders[p[0]] = b;
++                        }
++                    }
++                }
++            }
++
++            return _borders.TryGetValue(name, out int v) ? v : 8;
++        }
++
++        public static Vector3 Hue(float alpha = 1f) => ShaderHueTranslator.GetHueVector(0, false, alpha);
++
++        /// <summary>A 9-slice piece stretched to fill r.</summary>
++        public static void DrawNine(UltimaBatcher2D b, string name, Rectangle r, float depth, float alpha = 1f)
++        {
++            var t = Tex(name);
++            if (t == null || r.Width <= 0 || r.Height <= 0)
++            {
++                return;
++            }
++
++            int bd = Math.Min(Border(name), Math.Min(r.Width, r.Height) / 2);
++            int sb = Border(name);
++            int[] sx = { 0, sb, t.Width - sb, t.Width };
++            int[] sy = { 0, sb, t.Height - sb, t.Height };
++            int[] dx = { r.X, r.X + bd, r.Right - bd, r.Right };
++            int[] dy = { r.Y, r.Y + bd, r.Bottom - bd, r.Bottom };
++            var hue = Hue(alpha);
++            for (int i = 0; i < 3; i++)
++            {
++                for (int j = 0; j < 3; j++)
++                {
++                    var dst = new Rectangle(dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j]);
++                    if (dst.Width > 0 && dst.Height > 0)
++                    {
++                        b.Draw(t, dst, new Rectangle(sx[i], sy[j], sx[i + 1] - sx[i], sy[j + 1] - sy[j]), hue, depth);
++                    }
++                }
++            }
++        }
++
++        /// <summary>The picture scaled to cover r (cropped evenly), like a desktop wallpaper.</summary>
++        public static void DrawCover(UltimaBatcher2D b, Texture2D t, Rectangle r, float depth, float alpha = 1f)
++        {
++            if (t == null)
++            {
++                return;
++            }
++
++            float s = Math.Max((float) r.Width / t.Width, (float) r.Height / t.Height);
++            int sw = (int) (r.Width / s), sh = (int) (r.Height / s);
++            b.Draw(t, r, new Rectangle((t.Width - sw) / 2, (t.Height - sh) / 2, sw, sh), Hue(alpha), depth);
++        }
++
++        public static void DrawRect(UltimaBatcher2D b, Rectangle r, Color c, float depth)
++        {
++            b.Draw(SolidColorTextureCache.GetTexture(c), r, Hue(), depth);
++        }
++    }
++
++    /// <summary>Text pre-rendered from one of our fonts in one colour (tools/loginui writes the atlas and metrics).</summary>
++    internal sealed class ShardFont
++    {
++        private readonly Dictionary<char, (Rectangle src, int xo, int yo, float adv)> _glyphs = new Dictionary<char, (Rectangle, int, int, float)>();
++        private Texture2D _tex;
++
++        public int LineHeight { get; private set; } = 20;
++        public int Ascent { get; private set; } = 16;
++
++        public static ShardFont Load(string metrics, Texture2D tex)
++        {
++            var f = new ShardFont { _tex = tex };
++            try
++            {
++                string[] lines = File.ReadAllLines(metrics);
++                string[] head = lines[0].Split(' ');
++                f.LineHeight = int.Parse(head[0]);
++                f.Ascent = int.Parse(head[1]);
++                for (int i = 1; i < lines.Length; i++)
++                {
++                    string[] p = lines[i].Split(' ');
++                    if (p.Length < 8)
++                    {
++                        continue;
++                    }
++
++                    f._glyphs[(char) int.Parse(p[0])] = (new Rectangle(int.Parse(p[1]), int.Parse(p[2]), int.Parse(p[3]), int.Parse(p[4])),
++                        int.Parse(p[5]), int.Parse(p[6]), float.Parse(p[7], CultureInfo.InvariantCulture));
++                }
++            }
++            catch (Exception ex)
++            {
++                Log.Error($"Shard font {metrics} not loaded: {ex.Message}");
++            }
++
++            return f;
++        }
++
++        private bool Get(char c, out (Rectangle src, int xo, int yo, float adv) g) => _glyphs.TryGetValue(c, out g) || _glyphs.TryGetValue('?', out g);
++
++        public int Measure(string s)
++        {
++            float w = 0;
++            foreach (char c in s ?? "")
++            {
++                if (Get(c, out var g))
++                {
++                    w += g.adv;
++                }
++            }
++
++            return (int) Math.Ceiling(w);
++        }
++
++        public void Draw(UltimaBatcher2D b, string s, int x, int y, float depth, float alpha = 1f)
++        {
++            if (_tex == null || string.IsNullOrEmpty(s))
++            {
++                return;
++            }
++
++            var hue = ShardUi.Hue(alpha);
++            float cx = x;
++            foreach (char c in s)
++            {
++                if (Get(c, out var g))
++                {
++                    b.Draw(_tex, new Vector2((int) cx + g.xo, y + g.yo), g.src, hue, depth);
++                    cx += g.adv;
++                }
++            }
++        }
++
++        /// <summary>Lines of s that fit in width (breaks at spaces, keeps line breaks).</summary>
++        public List<string> Wrap(string s, int width)
++        {
++            var result = new List<string>();
++            foreach (string para in (s ?? "").Replace("\r", "").Split('\n'))
++            {
++                var line = new StringBuilder();
++                foreach (string word in para.Split(' '))
++                {
++                    string trial = line.Length == 0 ? word : line + " " + word;
++                    if (line.Length > 0 && Measure(trial) > width)
++                    {
++                        result.Add(line.ToString());
++                        line.Clear().Append(word);
++                    }
++                    else
++                    {
++                        line.Clear().Append(trial);
++                    }
++                }
++
++                result.Add(line.ToString());
++            }
++
++            return result;
++        }
++    }
++
++    /// <summary>Base for the shard pieces: draws itself, then its children.</summary>
++    internal abstract class ShardControl : Control
++    {
++        protected ShardControl()
++        {
++            CanMove = false;
++            WantUpdateSize = false;
++            CanCloseWithRightClick = false;
++        }
++
++        protected abstract void Draw(UltimaBatcher2D b, int x, int y, float depth);
++
++        public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
++        {
++            float depth = layerDepthRef;
++            renderLists.AddGumpNoAtlas(b =>
++            {
++                Draw(b, x, y, depth);
++                return true;
++            });
++
++            return base.AddToRenderLists(renderLists, x, y, ref layerDepthRef);
++        }
++
++        protected static bool IsLeft(MouseButtonType button) => button == MouseButtonType.Left;
++    }
++
++    internal class ShardBox : ShardControl
++    {
++        public ShardBox(int x, int y, int w, int h, string piece = "panel")
++        {
++            X = x; Y = y; Width = w; Height = h;
++            Piece = piece;
++            AcceptMouseInput = false;
++        }
++
++        public string Piece { get; set; }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth) => ShardUi.DrawNine(b, Piece, new Rectangle(x, y, Width, Height), depth);
++    }
++
++    /// <summary>A picture from shard-ui, stretched to its size (or covering it).</summary>
++    internal class ShardPicture : ShardControl
++    {
++        private readonly bool _cover;
++
++        public ShardPicture(string name, int x, int y, int w, int h, bool cover = false)
++        {
++            Name = name;
++            X = x; Y = y; Width = w; Height = h;
++            _cover = cover;
++            AcceptMouseInput = false;
++        }
++
++        public string Name { get; set; }
++        public float Opacity { get; set; } = 1f;
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            var t = ShardUi.Tex(Name);
++            if (t == null)
++            {
++                return;
++            }
++
++            if (_cover)
++            {
++                ShardUi.DrawCover(b, t, new Rectangle(x, y, Width, Height), depth, Opacity);
++            }
++            else
++            {
++                b.Draw(t, new Rectangle(x, y, Width, Height), ShardUi.Hue(Opacity), depth);
++            }
++        }
++    }
++
++    internal enum ShardAlign { Left, Center, Right }
++
++    internal class ShardLabel : ShardControl
++    {
++        private string _text;
++        private List<string> _lines;
++
++        public ShardLabel(string text, string style, int x, int y, int width = 0, ShardAlign align = ShardAlign.Left, bool wrap = false)
++        {
++            Style = style;
++            X = x; Y = y;
++            Width = width;
++            Align = align;
++            Wrap = wrap;
++            AcceptMouseInput = false;
++            Text = text;
++        }
++
++        public string Style { get; set; }
++        public ShardAlign Align { get; set; }
++        public bool Wrap { get; }
++        public float Opacity { get; set; } = 1f;
++
++        public string Text
++        {
++            get => _text;
++            set
++            {
++                _text = value ?? "";
++                var f = ShardUi.Font(Style);
++                _lines = Wrap && Width > 0 ? f.Wrap(_text, Width) : new List<string>(_text.Replace("\r", "").Split('\n'));
++                Height = _lines.Count * f.LineHeight;
++                if (Width == 0)
++                {
++                    foreach (string l in _lines)
++                    {
++                        Width = Math.Max(Width, f.Measure(l));
++                    }
++                }
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            var f = ShardUi.Font(Style);
++            int ly = y;
++            foreach (string line in _lines)
++            {
++                int w = f.Measure(line);
++                int lx = Align == ShardAlign.Center ? x + (Width - w) / 2 : Align == ShardAlign.Right ? x + Width - w : x;
++                f.Draw(b, line, lx, ly, depth, Opacity);
++                ly += f.LineHeight;
++            }
++        }
++    }
++
++    /// <summary>A button: gold (primary) or dark, with hover and pressed looks.</summary>
++    internal class ShardButton : ShardControl
++    {
++        private bool _down;
++
++        public ShardButton(string label, int x, int y, int w, int h, bool primary = false)
++        {
++            Label = label;
++            X = x; Y = y; Width = w; Height = h;
++            Primary = primary;
++            AcceptMouseInput = true;
++            IsEnabled = true;
++        }
++
++        public string Label { get; set; }
++        public bool Primary { get; set; }
++        public event Action Clicked;
++
++        public void Click()
++        {
++            if (IsEnabled)
++            {
++                Clicked?.Invoke();
++            }
++        }
++
++        protected override void OnMouseDown(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button))
++            {
++                _down = true;
++            }
++        }
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && _down)
++            {
++                _down = false;
++                if (MouseIsOver)
++                {
++                    Client.Game.Audio.PlaySound(0x0041); // a soft click (the client's button sound)
++                    Click();
++                }
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            string piece = Primary ? "primary" : "button";
++            if (!IsEnabled)
++            {
++                piece = "button-off";
++            }
++            else if (_down && MouseIsOver)
++            {
++                piece += "-down";
++            }
++            else if (MouseIsOver)
++            {
++                piece += "-hover";
++            }
++
++            ShardUi.DrawNine(b, piece, new Rectangle(x, y, Width, Height), depth);
++            var f = ShardUi.Font(Primary && IsEnabled ? "button-dark" : "button");
++            int w = f.Measure(Label);
++            int dy = _down && MouseIsOver ? 1 : 0;
++            f.Draw(b, Label, x + (Width - w) / 2, y + (Height - f.Ascent) / 2 - 3 + dy, depth, IsEnabled ? 1f : 0.45f);
++        }
++    }
++
++    /// <summary>A text link (Back, Delete): dim, brighter when pointed at.</summary>
++    internal class ShardLink : ShardControl
++    {
++        public ShardLink(string text, int x, int y)
++        {
++            Text = text;
++            X = x; Y = y;
++            var f = ShardUi.Font("body-dim");
++            Width = f.Measure(text) + 4;
++            Height = f.LineHeight;
++            AcceptMouseInput = true;
++        }
++
++        public string Text { get; }
++        public event Action Clicked;
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && MouseIsOver)
++            {
++                Clicked?.Invoke();
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth) =>
++            ShardUi.Font(MouseIsOver ? "body-gold" : "body-dim").Draw(b, Text, x, y, depth);
++    }
++
++    /// <summary>A one-line text box (account, password, character name).</summary>
++    internal class ShardField : ShardControl
++    {
++        private readonly StringBuilder _text = new StringBuilder();
++
++        public ShardField(int x, int y, int w, int h = 44, bool password = false, int maxLength = 30)
++        {
++            X = x; Y = y; Width = w; Height = h;
++            Password = password;
++            MaxLength = maxLength;
++            AcceptMouseInput = true;
++            AcceptKeyboardInput = true;
++        }
++
++        public bool Password { get; }
++        public int MaxLength { get; }
++        /// <summary>Characters allowed (null: any printable).</summary>
++        public Func<char, bool> Allow { get; set; }
++
++        public string Text
++        {
++            get => _text.ToString();
++            set
++            {
++                _text.Clear();
++                Insert(value ?? "");
++            }
++        }
++
++        public event Action Submitted, TabPressed, Changed;
++
++        private void Insert(string s)
++        {
++            foreach (char c in s)
++            {
++                if (_text.Length >= MaxLength)
++                {
++                    break;
++                }
++
++                if (!char.IsControl(c) && (Allow == null || Allow(c)))
++                {
++                    _text.Append(c);
++                }
++            }
++        }
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button))
++            {
++                SetKeyboardFocus();
++            }
++        }
++
++        protected override void OnTextInput(string c)
++        {
++            int before = _text.Length;
++            Insert(c);
++            if (_text.Length != before)
++            {
++                Changed?.Invoke();
++            }
++        }
++
++        protected override void OnKeyDown(SDL.SDL_Keycode key, SDL.SDL_Keymod mod)
++        {
++            switch (key)
++            {
++                case SDL.SDL_Keycode.SDLK_BACKSPACE:
++                    if (_text.Length > 0)
++                    {
++                        if ((mod & SDL.SDL_Keymod.SDL_KMOD_CTRL) != 0)
++                        {
++                            _text.Clear();
++                        }
++                        else
++                        {
++                            _text.Length--;
++                        }
++
++                        Changed?.Invoke();
++                    }
++
++                    break;
++                case SDL.SDL_Keycode.SDLK_RETURN:
++                case SDL.SDL_Keycode.SDLK_KP_ENTER:
++                    Submitted?.Invoke();
++                    break;
++                case SDL.SDL_Keycode.SDLK_TAB:
++                    TabPressed?.Invoke();
++                    break;
++                case SDL.SDL_Keycode.SDLK_V when (mod & SDL.SDL_Keymod.SDL_KMOD_CTRL) != 0:
++                    string clip = SDL.SDL_GetClipboardText();
++                    if (!string.IsNullOrEmpty(clip))
++                    {
++                        Insert(clip.Trim());
++                        Changed?.Invoke();
++                    }
++
++                    break;
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            bool focus = HasKeyboardFocus;
++            ShardUi.DrawNine(b, focus ? "field-focus" : "field", new Rectangle(x, y, Width, Height), depth);
++            var f = ShardUi.Font("input");
++            string shown = Password ? new string('•', _text.Length) : _text.ToString();
++            int inner = Width - 28;
++            int w = f.Measure(shown);
++            int tx = x + 14 - Math.Max(0, w - inner);
++            int ty = y + (Height - f.Ascent) / 2 - 4;
++            if (b.ClipBegin(x + 8, y + 2, Width - 16, Height - 4))
++            {
++                f.Draw(b, shown, tx, ty, depth);
++                if (focus && Time.Ticks / 530 % 2 == 0)
++                {
++                    ShardUi.DrawRect(b, new Rectangle(tx + w + 2, y + 11, 2, Height - 22), new Color(240, 210, 140), depth);
++                }
++
++                b.ClipEnd();
++            }
++        }
++    }
++
++    /// <summary>A tick box with its label.</summary>
++    internal class ShardCheck : ShardControl
++    {
++        public ShardCheck(string label, int x, int y, bool isChecked)
++        {
++            Label = label;
++            X = x; Y = y;
++            IsChecked = isChecked;
++            Width = 32 + ShardUi.Font("body-dim").Measure(label);
++            Height = 26;
++            AcceptMouseInput = true;
++        }
++
++        public string Label { get; }
++        public bool IsChecked { get; set; }
++        public event Action<bool> Toggled;
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && MouseIsOver)
++            {
++                IsChecked = !IsChecked;
++                Toggled?.Invoke(IsChecked);
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            var box = ShardUi.Tex(IsChecked ? "check-on" : MouseIsOver ? "check-off-hover" : "check-off");
++            if (box != null)
++            {
++                b.Draw(box, new Vector2(x, y), ShardUi.Hue(), depth);
++            }
++
++            ShardUi.Font(MouseIsOver ? "body" : "body-dim").Draw(b, Label, x + 32, y + 1, depth);
++        }
++    }
++
++    /// <summary>A list line (a world, a character): selectable, double-click to choose.</summary>
++    internal class ShardRow : ShardControl
++    {
++        public ShardRow(string text, int x, int y, int w, int h = 40, string right = null)
++        {
++            Text = text;
++            Right = right;
++            X = x; Y = y; Width = w; Height = h;
++            AcceptMouseInput = true;
++        }
++
++        public string Text { get; set; }
++        public string Right { get; set; }
++        public bool Selected { get; set; }
++        public bool Muted { get; set; }
++        public event Action Clicked, DoubleClicked;
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && MouseIsOver)
++            {
++                Clicked?.Invoke();
++            }
++        }
++
++        protected override bool OnMouseDoubleClick(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button))
++            {
++                DoubleClicked?.Invoke();
++                return true;
++            }
++
++            return false;
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            if (Selected)
++            {
++                ShardUi.DrawNine(b, "row-selected", new Rectangle(x, y, Width, Height), depth);
++            }
++            else if (MouseIsOver && !Muted)
++            {
++                ShardUi.DrawNine(b, "row-hover", new Rectangle(x, y, Width, Height), depth);
++            }
++
++            var f = ShardUi.Font(Selected ? "body-gold" : Muted ? "body-dim" : "body");
++            f.Draw(b, Text, x + 18, y + (Height - f.Ascent) / 2 - 4, depth);
++            if (!string.IsNullOrEmpty(Right))
++            {
++                var s = ShardUi.Font("small");
++                s.Draw(b, Right, x + Width - 16 - s.Measure(Right), y + (Height - s.Ascent) / 2 - 3, depth);
++            }
++        }
++    }
++
++    /// <summary>"&lt; choice &gt;": steps through a list of names.</summary>
++    internal class ShardStepper : ShardControl
++    {
++        private string[] _items;
++
++        public ShardStepper(string[] items, int x, int y, int w, int index = 0)
++        {
++            X = x; Y = y; Width = w; Height = 36;
++            AcceptMouseInput = true;
++            SetItems(items, index);
++        }
++
++        public int Index { get; private set; }
++        public event Action<int> Changed;
++
++        public void SetItems(string[] items, int index)
++        {
++            _items = items != null && items.Length > 0 ? items : new[] { "-" };
++            Index = Math.Clamp(index, 0, _items.Length - 1);
++        }
++
++        private bool OverLeft => Mouse.Position.X - ScreenCoordinateX < 34;
++        private bool OverRight => Mouse.Position.X - ScreenCoordinateX > Width - 34;
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (!IsLeft(button) || !MouseIsOver || _items.Length < 2)
++            {
++                return;
++            }
++
++            if (x < 34)
++            {
++                Index = (Index + _items.Length - 1) % _items.Length;
++            }
++            else if (x > Width - 34)
++            {
++                Index = (Index + 1) % _items.Length;
++            }
++            else
++            {
++                return;
++            }
++
++            Client.Game.Audio.PlaySound(0x0041);
++            Changed?.Invoke(Index);
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            ShardUi.DrawNine(b, "field", new Rectangle(x, y, Width, Height), depth);
++            var l = ShardUi.Tex(MouseIsOver && OverLeft ? "arrow-left-hover" : "arrow-left");
++            var r = ShardUi.Tex(MouseIsOver && OverRight ? "arrow-right-hover" : "arrow-right");
++            if (l != null)
++            {
++                b.Draw(l, new Vector2(x + 4, y + (Height - 28) / 2), ShardUi.Hue(), depth);
++            }
++
++            if (r != null)
++            {
++                b.Draw(r, new Vector2(x + Width - 32, y + (Height - 28) / 2), ShardUi.Hue(), depth);
++            }
++
++            var f = ShardUi.Font("body");
++            string s = _items[Index];
++            f.Draw(b, s, x + (Width - f.Measure(s)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
++        }
++    }
++
++    /// <summary>Colour swatches (skin, hair, clothes): game hues drawn through the hue shader.</summary>
++    internal class ShardSwatches : ShardControl
++    {
++        private readonly ushort[] _hues;
++        private readonly int _cell, _cols;
++
++        public ShardSwatches(ushort[] hues, int x, int y, int cols, int cell = 22, int index = 0)
++        {
++            _hues = hues ?? Array.Empty<ushort>();
++            _cols = Math.Max(1, cols);
++            _cell = cell;
++            X = x; Y = y;
++            Width = _cols * (cell + 4);
++            Height = (int) Math.Ceiling(_hues.Length / (double) _cols) * (cell + 4);
++            Index = Math.Clamp(index, 0, Math.Max(0, _hues.Length - 1));
++            AcceptMouseInput = true;
++        }
++
++        public int Index { get; private set; }
++        public ushort Selected => _hues.Length == 0 ? (ushort) 0 : _hues[Index];
++        public event Action<ushort> Changed;
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (!IsLeft(button) || !MouseIsOver)
++            {
++                return;
++            }
++
++            int i = y / (_cell + 4) * _cols + x / (_cell + 4);
++            if (i >= 0 && i < _hues.Length)
++            {
++                Index = i;
++                Changed?.Invoke(_hues[i]);
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            var white = SolidColorTextureCache.GetTexture(Color.White);
++            var gold = new Color(240, 210, 140);
++            for (int i = 0; i < _hues.Length; i++)
++            {
++                int cx = x + i % _cols * (_cell + 4) + 2, cy = y + i / _cols * (_cell + 4) + 2;
++                if (i == Index)
++                {
++                    ShardUi.DrawRect(b, new Rectangle(cx - 2, cy - 2, _cell + 4, _cell + 4), gold, depth);
++                }
++                else
++                {
++                    ShardUi.DrawRect(b, new Rectangle(cx - 1, cy - 1, _cell + 2, _cell + 2), new Color(0, 0, 0, 200), depth);
++                }
++
++                b.Draw(white, new Rectangle(cx, cy, _cell, _cell), ShaderHueTranslator.GetHueVector(_hues[i]), depth);
++            }
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs
 index ca93b8207..3196b105f 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs
@@ -1345,6 +2320,325 @@ index ca93b8207..3196b105f 100644
          }
  
          private void AddCustomColorPicker
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
+new file mode 100644
+index 000000000..f8cc1b983
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
+@@ -0,0 +1,313 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: character creation on one page in our own look (ShardUi). Left: name and appearance. Middle: the
++// pre-class figure. Right: the starting path, which sets the starting skills and stats the server expects
++// (each skill 50 or less, 120 in total; stats total 90). The shard's StarterKit gives the matching weapon and
++// stats, and the prologue moves every new character to the camp, so the starting city is simply the first.
++
++using System;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.GameObjects;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Game.UI.Gumps.Login;
++using ClassicUO.Renderer;
++using Microsoft.Xna.Framework;
++
++namespace ClassicUO.Game.UI.Gumps.CharCreation
++{
++    internal class ShardCharCreateGump : ShardScreen
++    {
++        private sealed class StartPath
++        {
++            public string Name, About;
++            public (int skill, int value)[] Skills;
++            public (int str, int dex, int intel) Stats;
++        }
++
++        // Skill numbers as the server counts them (Swordsmanship 40, Tactics 27, Healing 17, ...).
++        private static readonly StartPath[] Paths =
++        {
++            new StartPath { Name = "Swordsman", About = "Blade and shield. Starts with a broadsword, Swordsmanship, Tactics and Healing.",
++                Skills = new[] { (40, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
++            new StartPath { Name = "Mace Fighter", About = "Crushing blows that wear down armour. Starts with a mace, Mace Fighting, Tactics and Healing.",
++                Skills = new[] { (41, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
++            new StartPath { Name = "Fencer", About = "Quick, precise strikes. Starts with a kryss, Fencing, Tactics and Healing.",
++                Skills = new[] { (42, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
++            new StartPath { Name = "Archer", About = "Fights from a distance. Starts with a bow and arrows, Archery, Tactics and Healing.",
++                Skills = new[] { (31, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
++            new StartPath { Name = "Mage", About = "Spells from the first three circles. Starts with Magery, Evaluating Intelligence and Meditation.",
++                Skills = new[] { (25, 50), (16, 50), (46, 20) }, Stats = (40, 10, 40) },
++        };
++
++        private readonly LoginScene _scene;
++        private readonly PlayerMobile _character;
++        private readonly ShardField _name;
++        private readonly ShardButton _male, _female;
++        private readonly ShardLabel _about, _error, _beardLabel;
++        private readonly ShardRow[] _pathRows;
++        private ShardSwatches _skin, _hairColour, _shirt, _pants;
++        private ShardStepper _hair, _beard;
++        private ShardPicture _figure;
++        private bool _female_;
++        private int _path;
++
++        public ShardCharCreateGump(World world, LoginScene scene) : base(world)
++        {
++            _scene = scene;
++            _character = new PlayerMobile(world, 1);
++            world.Mobiles.Add(_character);
++
++            // ---------------------------------------------------------------- left: name and looks
++            const int lw = 320;
++            int lx = 36, ly = 40, lh = H - 80;
++            Add(new ShardBox(lx, ly, lw, lh));
++            Add(new ShardLabel("Your Hero", "heading", lx, ly + 24, lw, ShardAlign.Center));
++            int cx = lx + 28, cw = lw - 56, y = ly + 74;
++
++            Add(new ShardLabel("NAME", "label", cx + 2, y));
++            Add(_name = new ShardField(cx, y + 20, cw, 42, false, 16)
++            {
++                Allow = c => char.IsLetter(c) || c == ' ' || c == '\''
++            });
++            _name.Changed += () => _error.Text = "";
++            y += 74;
++
++            Add(_male = new ShardButton("Male", cx, y, cw / 2 - 5, 38, true));
++            Add(_female = new ShardButton("Female", cx + cw / 2 + 5, y, cw / 2 - 5, 38));
++            _male.Clicked += () => SetFemale(false);
++            _female.Clicked += () => SetFemale(true);
++            y += 52;
++
++            Add(new ShardLabel("SKIN", "label", cx + 2, y));
++            _skin = AddSwatches(Pallet(CharacterCreationValues.GetSkinPallet(RaceType.HUMAN), 24), cx, y + 18, 12, 18);
++            y += 18 + _skin.Height + 10;
++
++            Add(new ShardLabel("HAIR", "label", cx + 2, y));
++            _hair = new ShardStepper(null, cx, y + 18, cw);
++            _hair.Changed += _ => Rebuild();
++            Add(_hair);
++            y += 62;
++
++            Add(new ShardLabel("HAIR COLOUR", "label", cx + 2, y));
++            _hairColour = AddSwatches(Pallet(CharacterCreationValues.GetHairPallet(RaceType.HUMAN), 24), cx, y + 18, 12, 18, 2);
++            y += 18 + _hairColour.Height + 10;
++
++            Add(_beardLabel = new ShardLabel("BEARD", "label", cx + 2, y));
++            _beard = new ShardStepper(null, cx, y + 18, cw);
++            _beard.Changed += _ => Rebuild();
++            Add(_beard);
++            y += 62;
++
++            // clothing: the same evenly spread dye range the original picker offered
++            var dyes = new ushort[12];
++            for (int i = 0; i < dyes.Length; i++)
++            {
++                dyes[i] = (ushort) (2 + 5 * (i * 16 + 3));
++            }
++
++            Add(new ShardLabel("SHIRT", "label", cx + 2, y));
++            _shirt = AddSwatches(dyes, cx, y + 18, 12, 18, 2);
++            y += 18 + _shirt.Height + 8;
++            Add(new ShardLabel("TROUSERS", "label", cx + 2, y));
++            _pants = AddSwatches(dyes, cx, y + 18, 12, 18, 8);
++
++            // ---------------------------------------------------------------- right: starting path
++            const int rw = 320;
++            int rx = W - rw - 36, ry = 40, rh = H - 80;
++            Add(new ShardBox(rx, ry, rw, rh));
++            Add(new ShardLabel("Starting Path", "heading", rx, ry + 24, rw, ShardAlign.Center));
++            _pathRows = new ShardRow[Paths.Length];
++            for (int i = 0; i < Paths.Length; i++)
++            {
++                int index = i;
++                var row = new ShardRow(Paths[i].Name, rx + 24, ry + 76 + i * 44, rw - 48, 40);
++                row.Clicked += () => SetPath(index);
++                Add(_pathRows[i] = row);
++            }
++
++            int ay = ry + 76 + Paths.Length * 44 + 10;
++            Add(new ShardPicture("divider", rx + (rw - 200) / 2, ay, 200, 9));
++            Add(_about = new ShardLabel("", "body-dim", rx + 28, ay + 22, rw - 56, ShardAlign.Left, true));
++            Add(_error = new ShardLabel("", "error", rx + 28, ry + rh - 150, rw - 56, ShardAlign.Center, true));
++
++            var create = new ShardButton("Begin", rx + 24, ry + rh - 104, rw - 48, 48, true);
++            create.Clicked += Create;
++            Add(create);
++            var back = new ShardButton("Back", rx + 24, ry + rh - 48 - 6, rw - 48, 40);
++            back.Clicked += () => _scene.StepBack();
++            Add(back);
++
++            SetPath(0);
++            SetFemale(false);
++            _name.SetKeyboardFocus();
++        }
++
++        private static ushort[] Pallet(ushort[] pallet, int count)
++        {
++            // The picker shows pallet entry + 1 (the hue the server stores); spread evenly over the pallet.
++            pallet ??= Array.Empty<ushort>();
++            int n = Math.Min(count, pallet.Length);
++            var result = new ushort[n];
++            for (int i = 0; i < n; i++)
++            {
++                result[i] = (ushort) (pallet[i * pallet.Length / n] + 1);
++            }
++
++            return result;
++        }
++
++        private ShardSwatches AddSwatches(ushort[] hues, int x, int y, int cols, int cell, int index = 0)
++        {
++            var s = new ShardSwatches(hues, x, y, cols, cell, index);
++            s.Changed += _ => Rebuild();
++            Add(s);
++            return s;
++        }
++
++        private void SetFemale(bool female)
++        {
++            _female_ = female;
++            _male.Primary = !female;
++            _female.Primary = female;
++            var hair = CharacterCreationValues.GetHairComboContent(female, RaceType.HUMAN);
++            _hair.SetItems(hair.Labels, 1);
++            var beard = CharacterCreationValues.GetFacialHairComboContent(RaceType.HUMAN);
++            _beard.SetItems(beard.Labels, 0);
++            _beard.IsVisible = _beardLabel.IsVisible = !female;
++
++            _figure?.Dispose();
++            var doll = ShardUi.Tex(female ? "../creation-doll/female" : "../creation-doll/male");
++            if (doll != null)
++            {
++                int fh = Math.Min(H - 160, doll.Height * 2), fw = doll.Width * fh / doll.Height;
++                Add(_figure = new ShardPicture(female ? "../creation-doll/female" : "../creation-doll/male", (W - fw) / 2, H - 70 - fh, fw, fh));
++            }
++
++            Rebuild();
++        }
++
++        private void SetPath(int i)
++        {
++            _path = i;
++            for (int r = 0; r < _pathRows.Length; r++)
++            {
++                _pathRows[r].Selected = r == i;
++            }
++
++            _about.Text = Paths[i].About;
++        }
++
++        private Item Dress(int graphic, ushort hue, Layer layer)
++        {
++            // Not server objects: stand-ins keyed by layer, like the original creation screen.
++            Item existing = _character.FindItemByLayer(layer);
++            if (existing != null)
++            {
++                World.RemoveItem(existing, true);
++                _character.Remove(existing);
++            }
++
++            if (graphic == 0)
++            {
++                return null;
++            }
++
++            Item item = World.GetOrCreateItem(0x4000_0000 + (uint) layer);
++            _character.Remove(item);
++            item.Graphic = (ushort) graphic;
++            item.Hue = hue;
++            item.Layer = layer;
++            item.Container = _character;
++            _character.PushToBack(item);
++            return item;
++        }
++
++        /// <summary>The character as chosen: body, skin, clothes, hair and beard.</summary>
++        private void Rebuild()
++        {
++            _character.Race = RaceType.HUMAN;
++            _character.IsFemale = _female_;
++            if (_female_)
++            {
++                _character.Flags |= Flags.Female;
++            }
++            else
++            {
++                _character.Flags &= ~Flags.Female;
++            }
++
++            _character.Graphic = (ushort) (_female_ ? 0x0191 : 0x0190);
++            _character.Hue = _skin.Selected;
++            Dress(0x1710, 0x0384, Layer.Shoes);
++            Dress(_female_ ? 0x1531 : 0x152F, _pants.Selected, _female_ ? Layer.Skirt : Layer.Pants);
++            if (_female_)
++            {
++                Dress(0, 0, Layer.Pants);
++            }
++            else
++            {
++                Dress(0, 0, Layer.Skirt);
++            }
++
++            Dress(0x1518, _shirt.Selected, Layer.Shirt);
++            var hair = CharacterCreationValues.GetHairComboContent(_female_, RaceType.HUMAN);
++            Dress(hair.GetGraphic(_hair.Index), _hairColour.Selected, Layer.Hair);
++            var beard = CharacterCreationValues.GetFacialHairComboContent(RaceType.HUMAN);
++            Dress(_female_ ? 0 : beard.GetGraphic(_beard.Index), _hairColour.Selected, Layer.Beard);
++        }
++
++        private string NameProblem(string name)
++        {
++            if (name.Length < 2)
++            {
++                return "Give your hero a name (at least two letters).";
++            }
++
++            if (!char.IsLetter(name[0]) || name.Contains("  "))
++            {
++                return "Names start with a letter and use single spaces.";
++            }
++
++            return null;
++        }
++
++        private void Create()
++        {
++            string name = _name.Text.Trim();
++            string problem = NameProblem(name);
++            if (problem != null)
++            {
++                _error.Text = problem;
++                _name.SetKeyboardFocus();
++                return;
++            }
++
++            Rebuild();
++            _character.Name = name;
++            foreach (Skill s in _character.Skills)
++            {
++                s.ValueFixed = 0;
++                s.BaseFixed = 0;
++                s.CapFixed = 0;
++                s.Lock = Lock.Locked;
++            }
++
++            var path = Paths[_path];
++            foreach (var (skill, value) in path.Skills)
++            {
++                if (skill < _character.Skills.Length)
++                {
++                    _character.Skills[skill].ValueFixed = (ushort) value; // sent as-is, like the original screen
++                }
++            }
++
++            _character.Strength = (ushort) path.Stats.str;
++            _character.Dexterity = (ushort) path.Stats.dex;
++            _character.Intelligence = (ushort) path.Stats.intel;
++            _scene.CreateCharacter(_character, 0, 0);
++        }
++
++        protected override void OnEnter() => Create();
++        protected override void OnEscape() => _scene.StepBack();
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
 index 000000000..a291bbb0d
@@ -1819,6 +3113,518 @@ index b1fbc5caa..1e56960f4 100644
          }
  
          public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
+index 83aa2b94e..1900589c6 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
+@@ -20,6 +20,7 @@ namespace ClassicUO.Game.UI.Gumps.Login
+     {
+         private readonly Action<int> _buttonClick;
+         private readonly Label _label;
++        private ShardLabel _shardLabel; // Shard: the message in our own look (ShardUi)
+ 
+         public LoadingGump(World world, string labelText, LoginButtons showButtons, Action<int> buttonClick = null) : base(world, 0, 0)
+         {
+@@ -27,6 +28,12 @@ namespace ClassicUO.Game.UI.Gumps.Login
+             CanCloseWithRightClick = false;
+             CanCloseWithEsc = false;
+ 
++            if (ShardUi.Available)
++            {
++                BuildShard(labelText, showButtons);
++                return;
++            }
++
+             bool isAsianLang = string.Compare(Settings.GlobalSettings.Language, "CHT", StringComparison.InvariantCultureIgnoreCase) == 0 ||
+                 string.Compare(Settings.GlobalSettings.Language, "KOR", StringComparison.InvariantCultureIgnoreCase) == 0 ||
+                 string.Compare(Settings.GlobalSettings.Language, "JPN", StringComparison.InvariantCultureIgnoreCase) == 0;
+@@ -101,8 +108,53 @@ namespace ClassicUO.Game.UI.Gumps.Login
+             }
+         }
+ 
++        // Shard: a small panel over the dimmed screen, the message and its OK / Cancel buttons.
++        private void BuildShard(string text, LoginButtons buttons)
++        {
++            int w = ShardUi.ScreenWidth, h = ShardUi.ScreenHeight;
++            Width = w;
++            Height = h;
++            const int pw = 440;
++            _shardLabel = new ShardLabel(text, "body", 0, 0, pw - 60, ShardAlign.Center, true);
++            bool any = buttons == LoginButtons.OK || buttons == LoginButtons.Cancel || buttons == (LoginButtons.OK | LoginButtons.Cancel);
++            int ph = Math.Max(120, 80 + _shardLabel.Height + (any ? 64 : 0));
++            int px = (w - pw) / 2, py = (h - ph) / 2;
++            Add(new ShardBox(0, 0, w, h, "dim"));
++            Add(new ShardBox(px, py, pw, ph));
++            _shardLabel.X = px + 30;
++            _shardLabel.Y = py + (any ? 38 : (ph - _shardLabel.Height) / 2 - 2);
++            Add(_shardLabel);
++
++            void AddButton(LoginButtons id, string label, int x, bool primary)
++            {
++                var b = new ShardButton(label, x, py + ph - 70, 150, 44, primary);
++                b.Clicked += () => OnButtonClick((int) id);
++                Add(b);
++            }
++
++            if (buttons == LoginButtons.OK)
++            {
++                AddButton(LoginButtons.OK, "OK", px + (pw - 150) / 2, true);
++            }
++            else if (buttons == LoginButtons.Cancel)
++            {
++                AddButton(LoginButtons.Cancel, "Cancel", px + (pw - 150) / 2, false);
++            }
++            else if (buttons == (LoginButtons.OK | LoginButtons.Cancel))
++            {
++                AddButton(LoginButtons.OK, "OK", px + pw / 2 - 160, true);
++                AddButton(LoginButtons.Cancel, "Cancel", px + pw / 2 + 10, false);
++            }
++        }
++
+         public void SetText(string text)
+         {
++            if (_shardLabel != null)
++            {
++                _shardLabel.Text = text;
++                return;
++            }
++
+             _label.Text = text;
+         }
+ 
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs b/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs
+new file mode 100644
+index 000000000..1e1a794e2
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs
+@@ -0,0 +1,427 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: our own sign-in, world and character screens (see ShardUi). Same steps and calls as the original
++// LoginGump, ServerSelectionGump and CharacterSelectionGump; LoginScene picks these when shard-ui is installed.
++
++using System;
++using System.Linq;
++using ClassicUO.Configuration;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Renderer;
++using ClassicUO.Utility;
++using Microsoft.Xna.Framework;
++using SDL3;
++
++namespace ClassicUO.Game.UI.Gumps.Login
++{
++    /// <summary>The full-window painting behind every front-end screen.</summary>
++    internal class ShardBackdrop : Gump
++    {
++        public ShardBackdrop(World world) : base(world, 0, 0)
++        {
++            Width = ShardUi.ScreenWidth;
++            Height = ShardUi.ScreenHeight;
++            CanMove = false;
++            CanCloseWithRightClick = false;
++            CanCloseWithEsc = false;
++            AcceptKeyboardInput = false;
++            LayerOrder = UILayer.Under;
++            Add(new Painting(Width, Height));
++        }
++
++        private class Painting : ShardControl
++        {
++            public Painting(int w, int h)
++            {
++                Width = w;
++                Height = h;
++                AcceptMouseInput = false;
++            }
++
++            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++            {
++                var step = Client.Game.GetScene<LoginScene>()?.CurrentLoginStep ?? LoginSteps.Main;
++                bool chars = step == LoginSteps.CharacterSelection || step == LoginSteps.CharacterCreation || step == LoginSteps.CharacterCreationDone;
++                var r = new Rectangle(x, y, Width, Height);
++                ShardUi.DrawCover(b, (chars ? ShardUi.Tex("backdrop-chars") : null) ?? ShardUi.Tex("backdrop-login"), r, depth);
++                if (step == LoginSteps.Main)
++                {
++                    var shade = ShardUi.Tex("shade");
++                    if (shade != null)
++                    {
++                        b.Draw(shade, new Rectangle(x, y, Math.Min(Width, 600), Height), ShardUi.Hue(), depth);
++                    }
++                }
++
++                var v = ShardUi.Tex("vignette");
++                if (v != null)
++                {
++                    b.Draw(v, r, ShardUi.Hue(), depth);
++                }
++            }
++        }
++    }
++
++    /// <summary>Base for the front-end screens: full window, keyboard Enter/Escape handled by the screen.</summary>
++    internal abstract class ShardScreen : Gump
++    {
++        protected ShardScreen(World world) : base(world, 0, 0)
++        {
++            Width = ShardUi.ScreenWidth;
++            Height = ShardUi.ScreenHeight;
++            CanMove = false;
++            CanCloseWithRightClick = false;
++            CanCloseWithEsc = false;
++            AcceptKeyboardInput = true;
++        }
++
++        protected int W => Width;
++        protected int H => Height;
++        protected LoginScene Scene => Client.Game.GetScene<LoginScene>();
++
++        protected void Heading(string text, int px, int py, int pw)
++        {
++            Add(new ShardLabel(text, "heading", px, py + 30, pw, ShardAlign.Center));
++            Add(new ShardPicture("divider", px + (pw - 240) / 2, py + 72, 240, 9));
++        }
++
++        protected virtual void OnEnter() { }
++        protected virtual void OnEscape() { }
++
++        protected override void OnKeyDown(SDL.SDL_Keycode key, SDL.SDL_Keymod mod)
++        {
++            if (key == SDL.SDL_Keycode.SDLK_RETURN || key == SDL.SDL_Keycode.SDLK_KP_ENTER)
++            {
++                OnEnter();
++            }
++            else if (key == SDL.SDL_Keycode.SDLK_ESCAPE)
++            {
++                OnEscape();
++            }
++        }
++    }
++
++    internal class ShardLoginGump : ShardScreen
++    {
++        private readonly ShardField _account, _password;
++        private readonly ShardCheck _remember;
++
++        public ShardLoginGump(World world) : base(world)
++        {
++            const int pw = 380, ph = 470;
++            int px = Math.Max(40, W / 14), py = (H - ph) / 2 + 40;
++
++            Add(new ShardBox(px, py, pw, ph));
++            Add(new ShardPicture("emblem", px + (pw - 132) / 2, py - 92, 132, 132));
++            Add(new ShardLabel(ShardUi.GameName, "title", px, py + 48, pw, ShardAlign.Center));
++            Add(new ShardPicture("divider", px + (pw - 220) / 2, py + 108, 220, 9));
++
++            int fx = px + 36, fw = pw - 72;
++            Add(new ShardLabel("ACCOUNT", "label", fx + 2, py + 130));
++            Add(_account = new ShardField(fx, py + 152, fw, 44, false, 30));
++            Add(new ShardLabel("PASSWORD", "label", fx + 2, py + 208));
++            Add(_password = new ShardField(fx, py + 230, fw, 44, true, 30));
++
++            Add(_remember = new ShardCheck("Remember me", fx + 2, py + 292, Settings.GlobalSettings.SaveAccount));
++            var music = new ShardCheck("Music", fx + 186, py + 292, Settings.GlobalSettings.LoginMusic);
++            music.Toggled += on =>
++            {
++                Settings.GlobalSettings.LoginMusic = on;
++                Client.Game.Audio.UpdateCurrentMusicVolume(true);
++            };
++            Add(music);
++
++            var enter = new ShardButton("Enter the World", fx, py + 336, fw, 48, true);
++            enter.Clicked += Login;
++            Add(enter);
++            var quit = new ShardButton("Quit", fx, py + 396, fw, 40);
++            quit.Clicked += () => Client.Game.Exit();
++            Add(quit);
++
++            Add(new ShardLabel($"Client {Settings.GlobalSettings.ClientVersion}  •  ClassicUO {CUOEnviroment.Version}", "small",
++                W - 420, H - 30, 400, ShardAlign.Right));
++
++            _account.Text = Settings.GlobalSettings.Username;
++            _password.Text = Crypter.Decrypt(Settings.GlobalSettings.Password);
++            _account.Submitted += Login;
++            _password.Submitted += Login;
++            _account.TabPressed += () => _password.SetKeyboardFocus();
++            _password.TabPressed += () => _account.SetKeyboardFocus();
++
++            if (string.IsNullOrEmpty(_account.Text))
++            {
++                _account.SetKeyboardFocus();
++            }
++            else
++            {
++                _password.SetKeyboardFocus();
++            }
++        }
++
++        protected override void OnEnter() => Login();
++
++        private void Login()
++        {
++            Settings.GlobalSettings.SaveAccount = _remember.IsChecked;
++            var ls = Scene;
++            if (ls != null && ls.CurrentLoginStep == LoginSteps.Main && !string.IsNullOrWhiteSpace(_account.Text))
++            {
++                ls.Connect(_account.Text.Trim(), _password.Text);
++            }
++            else if (string.IsNullOrWhiteSpace(_account.Text))
++            {
++                _account.SetKeyboardFocus();
++            }
++        }
++    }
++
++    internal class ShardServerGump : ShardScreen
++    {
++        private readonly ShardRow[] _rows;
++        private int _selected;
++
++        public ShardServerGump(World world) : base(world)
++        {
++            var servers = Scene.Servers ?? Array.Empty<ServerListEntry>();
++            int listH = Math.Min(7, Math.Max(1, servers.Length)) * 44;
++            int pw = 460, ph = 200 + listH;
++            int px = (W - pw) / 2, py = (H - ph) / 2;
++            Add(new ShardBox(px, py, pw, ph));
++            Heading("Choose a World", px, py, pw);
++
++            _selected = servers.Length == 0 ? -1 : Scene.GetServerIndexFromSettings();
++            _rows = new ShardRow[servers.Length];
++            for (int i = 0; i < servers.Length && i < 7; i++)
++            {
++                int index = i;
++                var row = new ShardRow(servers[i].Name, px + 30, py + 100 + i * 44, pw - 60, 40)
++                {
++                    Selected = i == _selected
++                };
++                row.Clicked += () => Select(index);
++                row.DoubleClicked += () =>
++                {
++                    Select(index);
++                    Play();
++                };
++                Add(_rows[i] = row);
++            }
++
++            var play = new ShardButton("Enter", px + pw - 30 - 190, py + ph - 76, 190, 46, true);
++            play.Clicked += Play;
++            Add(play);
++            var back = new ShardButton("Back", px + 30, py + ph - 76, 150, 46);
++            back.Clicked += () => Scene.StepBack();
++            Add(back);
++        }
++
++        private bool _autoChosen;
++
++        // One world (the usual single-player and hosted case): go straight in. Done on the first update, not in the
++        // constructor, so LoginScene has finished switching screens.
++        public override void Update()
++        {
++            base.Update();
++            if (!_autoChosen && !IsDisposed && Scene?.Servers?.Length == 1)
++            {
++                _autoChosen = true;
++                Play();
++            }
++        }
++
++        private void Select(int i)
++        {
++            _selected = i;
++            for (int r = 0; r < _rows.Length; r++)
++            {
++                if (_rows[r] != null)
++                {
++                    _rows[r].Selected = r == i;
++                }
++            }
++        }
++
++        private void Play()
++        {
++            var servers = Scene.Servers;
++            if (servers != null && _selected >= 0 && _selected < servers.Length)
++            {
++                Scene.SelectServer((byte) servers[_selected].Index);
++            }
++        }
++
++        protected override void OnEnter() => Play();
++        protected override void OnEscape() => Scene.StepBack();
++    }
++
++    internal class ShardCharSelectGump : ShardScreen
++    {
++        private readonly ShardRow[] _rows;
++        private readonly ShardButton _play, _create;
++        private readonly ShardLink _delete;
++        private int _selected = -1;
++
++        public ShardCharSelectGump(World world) : base(world)
++        {
++            var scene = Scene;
++            string[] chars = scene.Characters ?? Array.Empty<string>();
++            int slots = Math.Min(7, chars.Length);
++            int pw = 460, ph = 210 + Math.Max(1, slots) * 44;
++            int px = (W - pw) / 2, py = (H - ph) / 2 - 10;
++            Add(new ShardBox(px, py, pw, ph));
++            Heading("Your Characters", px, py, pw);
++
++            string last = LastCharacterManager.GetLastCharacter(LoginScene.Account, World.ServerName);
++            _selected = Array.FindIndex(chars, c => !string.IsNullOrEmpty(c) && c == last);
++            if (_selected < 0)
++            {
++                _selected = Array.FindIndex(chars, c => !string.IsNullOrEmpty(c));
++            }
++
++            _rows = new ShardRow[slots];
++            for (int i = 0; i < slots; i++)
++            {
++                int index = i;
++                bool empty = string.IsNullOrEmpty(chars[i]);
++                var row = new ShardRow(empty ? "Empty slot" : chars[i], px + 30, py + 100 + i * 44, pw - 60, 40)
++                {
++                    Muted = empty,
++                    Selected = i == _selected
++                };
++                row.Clicked += () => Select(index);
++                row.DoubleClicked += () =>
++                {
++                    if (!empty)
++                    {
++                        Select(index);
++                        Play();
++                    }
++                    else
++                    {
++                        Create();
++                    }
++                };
++                Add(_rows[i] = row);
++            }
++
++            int by = py + ph - 76;
++            Add(_play = new ShardButton("Play", px + 30, by, 190, 46, true));
++            _play.Clicked += Play;
++            Add(_create = new ShardButton("New Character", px + pw - 30 - 194, by, 194, 46));
++            _create.Clicked += Create;
++            _create.IsEnabled = CanCreate(scene);
++
++            var back = new ShardLink("Back", px + 30, py + ph + 12);
++            back.Clicked += () => Scene.StepBack();
++            Add(back);
++            Add(_delete = new ShardLink("Delete character", px + pw - 30 - ShardUi.Font("body-dim").Measure("Delete character"), py + ph + 12));
++            _delete.Clicked += AskDelete;
++            UpdateButtons();
++        }
++
++        private bool CanCreate(LoginScene scene)
++        {
++            if (scene.Characters == null)
++            {
++                return false;
++            }
++
++            int used = scene.Characters.Count(c => !string.IsNullOrEmpty(c));
++            return used < World.ClientFeatures.MaxChars && scene.Characters.Any(string.IsNullOrEmpty);
++        }
++
++        private bool HasCharacter => _selected >= 0 && Scene.Characters != null && _selected < Scene.Characters.Length &&
++                                     !string.IsNullOrEmpty(Scene.Characters[_selected]);
++
++        private void Select(int i)
++        {
++            _selected = i;
++            for (int r = 0; r < _rows.Length; r++)
++            {
++                _rows[r].Selected = r == i;
++            }
++
++            UpdateButtons();
++        }
++
++        private void UpdateButtons()
++        {
++            _play.IsEnabled = HasCharacter;
++            _delete.IsVisible = HasCharacter;
++        }
++
++        private void Play()
++        {
++            if (HasCharacter)
++            {
++                Scene.SelectCharacter((uint) _selected);
++            }
++        }
++
++        private void Create()
++        {
++            if (_create.IsEnabled)
++            {
++                Scene.StartCharCreation();
++            }
++        }
++
++        private void AskDelete()
++        {
++            if (!HasCharacter || Children.OfType<ShardConfirm>().Any())
++            {
++                return;
++            }
++
++            uint index = (uint) _selected;
++            string name = Scene.Characters[_selected];
++            Add(new ShardConfirm($"Delete {name}?\nThis can't be undone.", "Delete", "Keep", yes =>
++            {
++                if (yes)
++                {
++                    Scene.DeleteCharacter(index);
++                }
++            }, W, H));
++        }
++
++        protected override void OnEnter() => Play();
++        protected override void OnEscape() => Scene.StepBack();
++    }
++
++    /// <summary>A small question over a dimmed screen, inside another screen.</summary>
++    internal class ShardConfirm : ShardControl
++    {
++        public ShardConfirm(string text, string yes, string no, Action<bool> answer, int w, int h)
++        {
++            Width = w;
++            Height = h;
++            AcceptMouseInput = true;
++            const int pw = 400;
++            var label = new ShardLabel(text, "body", 0, 0, pw - 60, ShardAlign.Center, true);
++            int ph = 130 + label.Height;
++            int px = (w - pw) / 2, py = (h - ph) / 2;
++            Add(new ShardBox(px, py, pw, ph));
++            label.X = px + 30;
++            label.Y = py + 36;
++            Add(label);
++            var y = new ShardButton(yes, px + 30, py + ph - 70, 160, 44, true);
++            var n = new ShardButton(no, px + pw - 190, py + ph - 70, 160, 44);
++            y.Clicked += () =>
++            {
++                Dispose();
++                answer(true);
++            };
++            n.Clicked += () =>
++            {
++                Dispose();
++                answer(false);
++            };
++            Add(y);
++            Add(n);
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth) =>
++            ShardUi.DrawRect(b, new Rectangle(x, y, Width, Height), new Color(0, 0, 0, 140), depth);
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs
 index bb40bc8cb..bbe3e7fcb 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/OptionsGump.cs

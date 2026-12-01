@@ -150,6 +150,13 @@ if (Test-Path $doll) {
     New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
     Copy-Item $doll (Join-Path $cuoDir "Data\Client") -Recurse -Force
 }
+# Our front-end screens (tools\loginui): paintings, panels, buttons, fonts; name.txt is the title on the sign-in panel.
+$ui = Join-Path $root "client-data\shard-ui"
+if (Test-Path $ui) {
+    New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
+    Copy-Item $ui (Join-Path $cuoDir "Data\Client") -Recurse -Force
+    [IO.File]::WriteAllText((Join-Path $cuoDir "Data\Client\shard-ui\name.txt"), $ShardName, $utf8)
+}
 
 # ---------------------------------------------------------------- launcher and read-me
 $play = [IO.File]::ReadAllText((Join-Path $template "PlayGame.cmd"))
