@@ -6,8 +6,8 @@ using Server.Network;
 namespace Server.Custom.Pets;
 
 /// <summary>
-/// After level 25 a cat or dog companion evolves into a new form with its own model:
-/// the cat into a Warcat (body 1352), the dog into a Warhound (body 1358).
+/// After level 25 a companion evolves into a new form with its own model:
+/// the cat into a Warcat (body 1352), the dog into a Warhound (body 1358), the chicken into a Warfowl (body 1363).
 /// It keeps its name, coat colour, stats and trait. Until the helper's art is built the
 /// companion keeps its old look; it takes the new form at the next restart once the model exists.
 /// The growth from CompanionSize stops at the evolution: the new model is drawn bigger itself.
@@ -17,11 +17,13 @@ public static class CompanionEvolution
     public const int EvolveAtLevel = 26; // "after level 25"
     public const int WarcatBody = 1352;
     public const int WarhoundBody = 1358;
+    public const int WarfowlBody = 1363;
 
     // From level 50 it wears a saddle and can be ridden (CompanionRide).
     public const int RideLevel = 50;
     public const int WarcatSaddledBody = 1359;
     public const int WarhoundSaddledBody = 1362;
+    public const int WarfowlSaddledBody = 1388;
 
     public static void Initialize()
     {
@@ -45,9 +47,10 @@ public static class CompanionEvolution
     public static bool IsEvolved(BaseCreature c) =>
         c is { Controlled: true } && Companions.IsCompanion(c) && Companions.LevelOf(c) >= EvolveAtLevel;
 
-    public static int PlainBody(BaseCreature c) => c is Cat ? WarcatBody : WarhoundBody;
+    public static int PlainBody(BaseCreature c) => c switch { Cat => WarcatBody, Chicken => WarfowlBody, _ => WarhoundBody };
 
-    public static int SaddledBody(BaseCreature c) => c is Cat ? WarcatSaddledBody : WarhoundSaddledBody;
+    public static int SaddledBody(BaseCreature c) =>
+        c switch { Cat => WarcatSaddledBody, Chicken => WarfowlSaddledBody, _ => WarhoundSaddledBody };
 
     private static bool Built(int body) => new Body(body).Type != BodyType.Empty;
 
@@ -57,8 +60,8 @@ public static class CompanionEvolution
 
     public static string FormName(BaseCreature c) =>
         !Companions.IsCompanion(c) ? null :
-        IsEvolved(c) ? c is Cat ? "Warcat" : "Warhound" :
-        c is Cat ? "Cat" : "Dog";
+        IsEvolved(c) ? c switch { Cat => "Warcat", Chicken => "Warfowl", _ => "Warhound" } :
+        c switch { Cat => "Cat", Chicken => "Chicken", _ => "Dog" };
 
     /// <summary>One line of lore for the companion window.</summary>
     public static string Flavour(BaseCreature c, int level) => level switch

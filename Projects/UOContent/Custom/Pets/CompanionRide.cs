@@ -5,15 +5,19 @@ using Server.Mobiles;
 namespace Server.Custom.Pets;
 
 /// <summary>
-/// From level 50 an evolved companion (Warcat, Warhound) can be ridden: double-click it, or [ride.
+/// From level 50 an evolved companion (Warcat, Warhound, Warfowl) can be ridden: double-click it, or [ride.
 /// While you ride, the companion is carried as a mount item on you (like a horse's); getting off
 /// (double-click yourself) puts it back beside you, following.
-/// Our client draws the mount items 0x3EF0 (Warcat) and 0x3EF1 (Warhound) with the saddled models.
+/// Our client draws the mount items 0x3EF0 (Warcat), 0x3EF1 (Warhound) and 0x3EF2 (Warfowl) with the saddled models.
 /// </summary>
 public static class CompanionRide
 {
     public const int WarcatMountItem = 0x3EF0;
     public const int WarhoundMountItem = 0x3EF1;
+    public const int WarfowlMountItem = 0x3EF2;
+
+    public static int MountItemFor(BaseCreature pet) =>
+        pet switch { Cat => WarcatMountItem, Chicken => WarfowlMountItem, _ => WarhoundMountItem };
 
     public static void Configure()
     {
@@ -113,7 +117,7 @@ public partial class CompanionMountItem : Item, IMount, IMountItem
     [SerializableField(0)]
     private BaseCreature _pet;
 
-    public CompanionMountItem(BaseCreature pet) : base(pet is Cat ? CompanionRide.WarcatMountItem : CompanionRide.WarhoundMountItem)
+    public CompanionMountItem(BaseCreature pet) : base(CompanionRide.MountItemFor(pet))
     {
         _pet = pet;
         Layer = Layer.Mount;

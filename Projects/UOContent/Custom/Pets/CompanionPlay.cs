@@ -5,10 +5,11 @@ using Server.Mobiles;
 namespace Server.Custom.Pets;
 
 /// <summary>
-/// Flavour: when all is calm, a cat or dog companion now and then runs off to play with a small animal nearby
-/// (cats: rats, birds, rabbits, squirrels, frogs; dogs: chickens, rabbits, squirrels, rats, sheep, stray cats).
+/// Flavour: when all is calm, a companion now and then runs off to play with a small animal nearby
+/// (cats: rats, birds, rabbits, squirrels, frogs; dogs: chickens, rabbits, squirrels, rats, sheep, stray cats;
+/// chickens: frogs, rats, birds, rabbits, squirrels).
 /// It runs over, plays (nobody gets hurt: the critter scampers off), then trots back to you.
-/// Cats also hiss at other cats, and dogs bark at other dogs, when they meet.
+/// Cats also hiss at other cats, dogs bark at other dogs, and chickens squawk at other chickens, when they meet.
 /// </summary>
 public static class CompanionPlay
 {
@@ -39,6 +40,9 @@ public static class CompanionPlay
         typeof(Goat), typeof(Pig), typeof(Cat)
     };
 
+    private static readonly Type[] ChickenPrey =
+        { typeof(BullFrog), typeof(Rat), typeof(SewerRat), typeof(Bird), typeof(Rabbit), typeof(Squirrel) };
+
     public static bool IsPlaying(BaseCreature c) => _playing.ContainsKey(c);
 
     /// <summary>Called from the companion's AI tick. True while it is off playing (the tick is spent).</summary>
@@ -63,7 +67,7 @@ public static class CompanionPlay
                     {
                         c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false,
                             Utility.RandomList($"*{c.Name} trots back, very pleased with itself*",
-                                $"*{c.Name} comes back to you, tail held high*",
+                                $"*{c.Name} comes back to you, head held high*",
                                 $"*{c.Name} returns, looking innocent*"));
                     }
                 });
@@ -106,11 +110,15 @@ public static class CompanionPlay
 
         _playing[c] = new Play { Target = target, Until = now + ChaseMaxMs };
         var what = Short(target);
-        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c is Dog
-            ? Utility.RandomList($"*{c.Name} runs to play with {what}*", $"*{c.Name} bounds after {what}, barking happily!*",
-                $"*{c.Name} spots {what} and is off like a shot!*")
-            : Utility.RandomList($"*{c.Name} runs to play with {what}*", $"*{c.Name}'s tail twitches... it stalks {what}*",
-                $"*{c.Name} spots {what} and gives chase!*"));
+        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c switch
+        {
+            Dog => Utility.RandomList($"*{c.Name} runs to play with {what}*", $"*{c.Name} bounds after {what}, barking happily!*",
+                $"*{c.Name} spots {what} and is off like a shot!*"),
+            Chicken => Utility.RandomList($"*{c.Name} flaps off after {what}*", $"*{c.Name} charges {what}, wings out!*",
+                $"*{c.Name} spots {what} and runs at it, clucking*"),
+            _ => Utility.RandomList($"*{c.Name} runs to play with {what}*", $"*{c.Name}'s tail twitches... it stalks {what}*",
+                $"*{c.Name} spots {what} and gives chase!*")
+        });
         return true;
     }
 
@@ -122,7 +130,7 @@ public static class CompanionPlay
 
     private static Mobile FindPrey(BaseCreature c)
     {
-        var types = c is Cat ? CatPrey : DogPrey;
+        var types = c switch { Cat => CatPrey, Chicken => ChickenPrey, _ => DogPrey };
         Mobile best = null;
         var bestDist = int.MaxValue;
         foreach (var m in c.GetMobilesInRange(LookRange))
@@ -163,11 +171,15 @@ public static class CompanionPlay
         var what = Short(rival);
         c.Direction = c.GetDirectionTo(rival);
         c.PlaySound(c.GetAngerSound());
-        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c is Cat
-            ? Utility.RandomList($"*{c.Name} hisses at {what}*", $"*{c.Name} arches its back and hisses at {what}*",
-                $"*{c.Name} flattens its ears at {what}*")
-            : Utility.RandomList($"*{c.Name} barks at {what}*", $"*{c.Name} growls and barks at {what}*",
-                $"*{c.Name} stiffens and barks at {what}*"));
+        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c switch
+        {
+            Cat => Utility.RandomList($"*{c.Name} hisses at {what}*", $"*{c.Name} arches its back and hisses at {what}*",
+                $"*{c.Name} flattens its ears at {what}*"),
+            Chicken => Utility.RandomList($"*{c.Name} squawks at {what}*", $"*{c.Name} fluffs up and squawks at {what}*",
+                $"*{c.Name} lowers its head and glares at {what}*"),
+            _ => Utility.RandomList($"*{c.Name} barks at {what}*", $"*{c.Name} growls and barks at {what}*",
+                $"*{c.Name} stiffens and barks at {what}*")
+        });
 
         // Half the time the other one answers back.
         if (Utility.RandomBool())
@@ -181,9 +193,12 @@ public static class CompanionPlay
 
                 rival.Direction = rival.GetDirectionTo(c);
                 rival.PlaySound(rival.GetAngerSound());
-                rival.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, rival is Cat
-                    ? Utility.RandomList("*hisses back*", "*spits and puffs up its tail*")
-                    : Utility.RandomList("*barks back*", "*barks back even louder*"));
+                rival.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, rival switch
+                {
+                    Cat => Utility.RandomList("*hisses back*", "*spits and puffs up its tail*"),
+                    Chicken => Utility.RandomList("*squawks back*", "*flaps its wings and squawks back*"),
+                    _ => Utility.RandomList("*barks back*", "*barks back even louder*")
+                });
             });
         }
     }
@@ -192,15 +207,19 @@ public static class CompanionPlay
     {
         var what = Short(t);
         c.Direction = c.GetDirectionTo(t);
-        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c is Dog
-            ? Utility.RandomList($"*sniffs {what} excitedly*", $"*barks at {what}, tail wagging*", $"*play-bows at {what}*")
-            : Utility.RandomList($"*bats at {what}*", $"*pounces on {what}... and lets it go*", $"*chatters at {what}*"));
+        c.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, c switch
+        {
+            Dog => Utility.RandomList($"*sniffs {what} excitedly*", $"*barks at {what}, tail wagging*", $"*play-bows at {what}*"),
+            Chicken => Utility.RandomList($"*pecks at {what}*", $"*chases {what} in a circle, clucking*", $"*flaps at {what}*"),
+            _ => Utility.RandomList($"*bats at {what}*", $"*pounces on {what}... and lets it go*", $"*chatters at {what}*")
+        });
 
         t.PublicOverheadMessage(MessageType.Emote, 0x3B2, false, t switch
         {
             Chicken => "*flaps away, clucking*",
             Rat or SewerRat => "*squeaks and scurries away*",
             Bird => "*flutters off*",
+            BullFrog => "*croaks and hops away*",
             Sheep or Goat => "*bleats indignantly*",
             Pig => "*oinks and trots off*",
             Cat => "*hisses and bolts*",

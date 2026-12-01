@@ -3,7 +3,7 @@ using Server.Mobiles;
 namespace Server.Custom.Creatures;
 
 /// <summary>
-/// Shard custom: cats and dogs come in a spread of real coat colours (the stock animal hues are all near
+/// Shard custom: cats, dogs and chickens come in a spread of real coat colours (the stock animal hues are all near
 /// the same brown). Hue 0 keeps the model's own painted colours. Existing wild ones get re-rolled at start.
 /// </summary>
 public static class PetCoats
@@ -18,6 +18,14 @@ public static class PetCoats
     {
         0, 0, 0, 1109, 1175, 948, 946, 1153, 46, 50, 1850, 1810, 1854, 1845, 1117, 1141
     };
+
+    // White, black, grey, cream, ginger, red-brown, browns (hue 0: the model's own colours).
+    private static readonly int[] _chicken =
+    {
+        0, 0, 0, 1153, 1153, 1109, 1175, 946, 1502, 46, 44, 1850, 1810
+    };
+
+    public static int ChickenHue() => _chicken[Utility.Random(_chicken.Length)];
 
     public static int CatHue() => _cat[Utility.Random(_cat.Length)];
 
@@ -41,12 +49,17 @@ public static class PetCoats
                     bc.Hue = DogHue();
                     n++;
                 }
+                else if (bc is Chicken)
+                {
+                    bc.Hue = ChickenHue();
+                    n++;
+                }
             }
         }
 
         if (n > 0)
         {
-            Logger.Information("Pet coats: {Count} cats and dogs recoloured", n);
+            Logger.Information("Pet coats: {Count} cats, dogs and chickens recoloured", n);
         }
     }
 

@@ -6,7 +6,7 @@ using Server.Network;
 namespace Server.Custom.Pets;
 
 /// <summary>
-/// A cat or dog companion grows 1% bigger per level, up to level 25 (25% bigger).
+/// A companion grows 1% bigger per level, up to level 25 (25% bigger).
 /// Creatures with a fixed size override use that size regardless of companion level.
 /// Our client draws it scaled (0xBF sub 0x5EB1: serial, size percent as a ushort).
 /// </summary>

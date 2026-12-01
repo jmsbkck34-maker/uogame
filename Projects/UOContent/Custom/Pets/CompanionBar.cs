@@ -392,7 +392,7 @@ public abstract class CompanionPlateGump : DynamicGump
     }
 }
 
-/// <summary>The cat or dog's nameplate.</summary>
+/// <summary>The companion's nameplate.</summary>
 public class CompanionBarGump : CompanionPlateGump
 {
     public CompanionBarGump(PlayerMobile pm, BaseCreature pet) : base(pm, pet, 140)

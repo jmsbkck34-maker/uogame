@@ -18,9 +18,9 @@ public enum CompanionTrait
 }
 
 /// <summary>
-/// Shard custom: companions (cats and dogs). Anyone can tame one, every time, with no Animal Taming or Animal Lore
-/// needed. They start at level 1 (25 hits, 25 str, 25 dex, 15 int) and level to 100, ending near a tamed dragon:
-/// dogs tanky, cats quick. Experience comes from kills they help with, plus half of what you kill near them.
+/// Shard custom: companions (cats, dogs and chickens). Anyone can tame one, every time, with no Animal Taming or Animal
+/// Lore needed. They start at level 1 (25 hits, 25 str, 25 dex, 15 int) and level to 100, ending near a tamed dragon:
+/// dogs tanky, cats quick, chickens plucky (in between, best at resisting magic, and they lay eggs). Experience comes from kills they help with, plus half of what you kill near them.
 /// They bond on reaching level 2, pick one trait when tamed, and have a [companion window.
 /// Companions use this system instead of the general PetLeveling one.
 /// </summary>
@@ -44,6 +44,7 @@ public class Companions : GenericPersistence
     private static readonly Growth _start = new(25, 25, 25, 15, 3, 6, 8, 25, 25, 20, 0);
     private static readonly Growth _dogEnd = new(550, 550, 110, 60, 16, 22, 60, 100, 100, 95, 80);
     private static readonly Growth _catEnd = new(400, 350, 250, 80, 14, 20, 45, 115, 100, 90, 90);
+    private static readonly Growth _chickenEnd = new(475, 420, 180, 70, 15, 21, 52, 110, 100, 105, 85);
 
     private static readonly Dictionary<BaseCreature, Data> _data = new();
     private static Companions _persistence;
@@ -74,12 +75,12 @@ public class Companions : GenericPersistence
             }
         });
 
-        // Staff testing: [setcomplevel 26 sets your cat or dog's level (size, stats and evolution follow).
+        // Staff testing: [setcomplevel 26 sets your companion's level (size, stats and evolution follow).
         CommandSystem.Register("SetCompLevel", AccessLevel.GameMaster, e =>
         {
             if (e.Mobile is not PlayerMobile pm || OwnedBy(pm) is not { Count: > 0 } list)
             {
-                e.Mobile.SendMessage("You have no cat or dog companion.");
+                e.Mobile.SendMessage("You have no companion.");
                 return;
             }
 
@@ -99,7 +100,7 @@ public class Companions : GenericPersistence
                 (pet.Body == CompanionEvolution.PlainBody(pet) || pet.Body == CompanionEvolution.SaddledBody(pet)))
             {
                 var coat = pet.Hue;
-                pet.Body = pet is Cat ? 0xC9 : 0xD9; // back to a plain cat or dog; the reskin picks its model
+                pet.Body = PlainAnimalBody(pet); // back to the plain animal; the reskin picks its model
                 Creatures.CreatureModels.Apply(pet);
                 pet.Hue = coat;
             }
@@ -122,7 +123,7 @@ public class Companions : GenericPersistence
             }
             else if (m is BaseCreature { Controlled: true } owned && IsCompanion(owned) && !_data.ContainsKey(owned))
             {
-                // Cats and dogs tamed before companions existed join at level 1.
+                // Ones tamed before companions existed join at level 1.
                 Apply(owned, DataOf(owned).Level);
                 n++;
             }
@@ -131,21 +132,39 @@ public class Companions : GenericPersistence
         if (n > 0)
         {
             Server.Logging.LogFactory.GetLogger(typeof(Companions))
-                .Information("Companions: {Count} cats and dogs set to companion stats", n);
+                .Information("Companions: {Count} cats, dogs and chickens set to companion stats", n);
         }
 
         Timer.DelayCall(TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(4), Tick);
     }
 
-    public static bool IsCompanion(BaseCreature c) => c is Cat or Dog;
+    public static bool IsCompanion(BaseCreature c) => c is Cat or Dog or Chicken;
 
-    // Character travel (Custom/Travel/CharacterTravel.cs): a cat or dog comes along with its owner.
+    /// <summary>"cat", "dog" or "chicken" (also the key used by character travel).</summary>
+    public static string KindKey(BaseCreature c) => c switch { Cat => "cat", Chicken => "chicken", _ => "dog" };
+
+    public static BaseCreature NewOfKind(string key) => key switch
+    {
+        "cat" => new Cat(),
+        "chicken" => new Chicken(),
+        _ => new Dog()
+    };
+
+    /// <summary>The stock body of the plain animal (the reskin then picks its model).</summary>
+    public static int PlainAnimalBody(BaseCreature c) => c switch { Cat => 0xC9, Chicken => 0xD0, _ => 0xD9 };
+
+    /// <summary>Its call: a meow, a bark or a cluck.</summary>
+    public static int CallSound(BaseCreature c) => c switch { Cat => 0x69, Chicken => 0x6E, _ => 0x85 };
+
+    public const string TameHint = "Tame a cat, a dog or a chicken: anyone can, no skill needed.";
+
+    // Character travel (Custom/Travel/CharacterTravel.cs): the companion comes along with its owner.
     public static System.Text.Json.Nodes.JsonObject TravelOut(BaseCreature pet)
     {
         var d = DataOf(pet);
         return new System.Text.Json.Nodes.JsonObject
         {
-            ["t"] = pet is Cat ? "cat" : "dog",
+            ["t"] = KindKey(pet),
             ["name"] = pet.Name,
             ["hue"] = pet.Hue,
             ["level"] = d.Level,
@@ -158,7 +177,7 @@ public class Companions : GenericPersistence
 
     public static void TravelIn(PlayerMobile owner, System.Text.Json.Nodes.JsonObject o)
     {
-        BaseCreature pet = (string)o["t"] == "cat" ? new Cat() : new Dog();
+        var pet = NewOfKind((string)o["t"]);
         var d = DataOf(pet);
         d.Level = Math.Clamp((int?)o["level"] ?? 1, 1, MaxLevel);
         d.Experience = (int?)o["xp"] ?? 0;
@@ -228,7 +247,7 @@ public class Companions : GenericPersistence
 
     private static void Apply(BaseCreature c, int level)
     {
-        var end = c is Cat ? _catEnd : _dogEnd;
+        var end = c switch { Cat => _catEnd, Chicken => _chickenEnd, _ => _dogEnd };
         var t = (Math.Clamp(level, 1, MaxLevel) - 1) / (double)(MaxLevel - 1);
 
         int I(int a, int b) => (int)Math.Round(a + (b - a) * t);
@@ -483,6 +502,11 @@ public class Companions : GenericPersistence
 
             Rest(pet);
 
+            if (pet is Chicken)
+            {
+                LayEgg(pet, owner, d.Level);
+            }
+
             switch (d.Trait)
             {
                 case CompanionTrait.Guardian:
@@ -513,7 +537,7 @@ public class Companions : GenericPersistence
         }
 
         pet.IssueOrder(OrderType.Attack, null, foe);
-        pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*growls*" : "*hisses*");
+        pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet switch { Dog => "*growls*", Chicken => "*squawks and puffs up*", _ => "*hisses*" });
     }
 
     private static void Mend(BaseCreature pet, PlayerMobile owner, int level)
@@ -559,7 +583,8 @@ public class Companions : GenericPersistence
 
         if (found > 0)
         {
-            pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, pet is Dog ? "*barks at something*" : "*hisses at something*");
+            pet.PublicOverheadMessage(MessageType.Regular, 0x3B2, false,
+                pet switch { Dog => "*barks at something*", Chicken => "*clucks loudly at something*", _ => "*hisses at something*" });
         }
     }
 
@@ -568,7 +593,7 @@ public class Companions : GenericPersistence
     private static readonly Dictionary<BaseCreature, long> _lastTreat = new();
     private const int TreatCooldownMs = 30000;
 
-    /// <summary>Favourite food (meat for dogs, fish for cats) heals a quarter of its hits, once every 30 seconds.</summary>
+    /// <summary>Favourite food (meat for dogs, fish for cats, grain for chickens) heals a quarter of its hits, once every 30 seconds.</summary>
     public static void OnFed(BaseCreature pet, Mobile from)
     {
         if (!IsCompanion(pet) || pet.IsDeadPet)
@@ -599,6 +624,36 @@ public class Companions : GenericPersistence
         {
             pet.Hits = Math.Min(pet.HitsMax, pet.Hits + Math.Max(1, pet.HitsMax / 50));
         }
+    }
+
+    // A chicken companion lays an egg in your backpack now and then (about every 10 minutes while it's calm near you;
+    // from level 26 sometimes two).
+    private static readonly Dictionary<BaseCreature, long> _nextEgg = new();
+    private const int EggEveryMs = 10 * 60 * 1000;
+
+    private static void LayEgg(BaseCreature pet, PlayerMobile owner, int level)
+    {
+        var now = Core.TickCount;
+        if (!_nextEgg.TryGetValue(pet, out var next))
+        {
+            _nextEgg[pet] = now + EggEveryMs / 2 + Utility.Random(EggEveryMs);
+            return;
+        }
+
+        if (now < next || pet.Combatant != null || owner.Combatant != null || !owner.Alive || !pet.InRange(owner, 6) ||
+            CompanionRide.IsRidden(pet) || owner.Backpack == null)
+        {
+            return;
+        }
+
+        _nextEgg[pet] = now + EggEveryMs / 2 + Utility.Random(EggEveryMs);
+        var amount = level >= CompanionEvolution.EvolveAtLevel && Utility.RandomBool() ? 2 : 1;
+        var eggs = new Server.Items.Eggs(amount);
+        var inPack = owner.AddToBackpack(eggs); // a full pack: at your feet
+        pet.PlaySound(0x6E);
+        pet.PublicOverheadMessage(MessageType.Emote, 0x3B2, false,
+            amount > 1 ? $"*{pet.Name} proudly lays two eggs*" : $"*{pet.Name} lays an egg and looks very pleased*");
+        owner.SendMessage(0x3F, (amount > 1 ? "Two eggs go" : "An egg goes") + (inPack ? " into your backpack." : " on the ground: your pack is full."));
     }
 
     // ------------------------------------------------------------------ calling a lost companion
@@ -680,7 +735,7 @@ public class Companions : GenericPersistence
                 var stabled = OwnedBy(pm);
                 pm.SendMessage(0x22, stabled.Count > 0
                     ? $"{stabled[0].Name} is in the stable: claim it from a stable master."
-                    : "You have no companion. Tame a cat or a dog: anyone can, no skill needed.");
+                    : "You have no companion. " + TameHint);
             }
 
             return;
@@ -708,7 +763,7 @@ public class Companions : GenericPersistence
             pet.ControlOrder = OrderType.Follow;
         }
         Effects.SendLocationParticles(Server.Items.EffectItem.Create(pet.Location, pet.Map, Server.Items.EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
-        pet.PlaySound(pet is Dog ? 0x85 : 0x69);
+        pet.PlaySound(CallSound(pet));
         pet.PublicOverheadMessage(MessageType.Regular, 0x3F, false, $"*{pet.Name} suddenly appears*");
     }
 
@@ -719,7 +774,7 @@ public class Companions : GenericPersistence
         var list = OwnedBy(pm);
         if (list.Count == 0)
         {
-            pm.SendMessage("You have no companion. Tame a cat or a dog: anyone can, no skill needed.");
+            pm.SendMessage("You have no companion. " + TameHint);
             return;
         }
 
@@ -831,7 +886,7 @@ public class CompanionGump : DynamicGump
         b.AddHtml(240, y + 1, 50, 20, "<BASEFONT COLOR=#AAAAAA>Rename</BASEFONT>");
         y += 24;
 
-        var kind = $"{CompanionEvolution.FormName(_pet)} ({(_pet is Cat ? "quick" : "tough")})";
+        var kind = $"{CompanionEvolution.FormName(_pet)} ({_pet switch { Cat => "quick", Chicken => "plucky", _ => "tough" }})";
         var state = _pet.IsDeadPet ? " · <BASEFONT COLOR=#FF6666>spirit</BASEFONT>" : _pet.IsStabled ? " · stabled" : "";
         b.AddHtml(14, y, width - 28, 20,
             $"<BASEFONT COLOR=#FFD700><B>Level {level}</B></BASEFONT><BASEFONT COLOR=#AAAAAA> · {kind}{state}</BASEFONT>");

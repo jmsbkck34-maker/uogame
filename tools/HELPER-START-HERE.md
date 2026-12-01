@@ -10,8 +10,9 @@ Branch: `shard/custom-features`. **Run `git pull` before you start and before ev
 
 Done: monsters rounds 1-3, world rounds 1-4, buildings and furniture rounds 5-9.
 
-**First, before anything else: the two evolved companions (section 0 below).** The game code is already in
-and waiting for them. Then carry on with the list below where you left off.
+**First, before anything else: the evolved companions (section 0 below).** The Warcat and Warhound are done;
+still wanted: their **saddled** versions and the new **Warfowl** (the chicken's form) with its saddled version.
+The game code is already in and waiting for them. Then carry on with the list below where you left off.
 
 Then, in this order (section 4, `tools/worldart/GAME-ART-LIST.md`):
 
@@ -31,7 +32,7 @@ Push as you go. A partly finished round is fine; each piece shows up in game on 
 
 ## 0. Evolved companions (priority)
 
-Players tame a cat or a dog as their companion. It levels to 100; up to level 25 it grows 1% bigger per level.
+Players tame a cat, a dog or a chicken as their companion. It levels to 100; up to level 25 it grows 1% bigger per level.
 **After level 25 it evolves** into a new form with its own model. These two models are that form:
 
 | Folder | Body | Kind | Evolves from | Look |
@@ -85,7 +86,23 @@ barding). It's shown walking beside the player from level 50, and it's what the 
 { "name": "Warhound (saddled)", "body": 1362, "kind": "animal", "anchor": [72, 82] }
 ```
 
-All four rows are already in `tools/animforge/MODELS.md` (reserved): leave them as they are. Check with
+**Then the Warfowl (new).** Chickens are companions too now, so the chicken gets the same two models:
+
+| Folder | Body | Kind | Evolves from | Look |
+|---|---|---|---|---|
+| `warfowl` | 1363 | animal | the chicken (`models/chicken`, body 1317) | The chicken grown into a huge **armoured war rooster**, standing about as tall as a pony: thick strong legs with big spurs and talons, a proud high comb and wattle, a full sweeping tail, wings half-spread when it charges. It wears **war gear in the same style as the Warcat and Warhound** (the three are a set): a battle helm over the head and beak (comb sticking out through it), and plate barding over the chest and shoulders. Fierce and a little funny, it struts. Original design: don't copy any existing game's giant bird. |
+| `warfowl-saddled` | 1388 | animal | the Warfowl | The Warfowl with its **war saddle** (same rules as the saddled models above: seat at our horse's saddle height, seat left empty). |
+
+- Same size rule: about **1.6 times** the level-25 chicken (which is drawn at 125%), and big enough that a rider fits on the saddled one. Use a bigger canvas only if it doesn't fit; anchor `[72, 82]`, feet on the anchor.
+- **Coat colours** work the same way (white, black, grey, cream, ginger, browns): draw the natural look (a red-brown rooster with a red comb and steel-grey gear) with strong light and dark contrast.
+- Actions: `walk`, `run`, `stand`, `attack1`, `gethit`, `die1`; `attack2` (a flying spur kick) and `fidget1` (a crow, wings out) if you have time. Five directions as always.
+
+```json
+{ "name": "Warfowl", "body": 1363, "kind": "animal", "anchor": [72, 82] }
+{ "name": "Warfowl (saddled)", "body": 1388, "kind": "animal", "anchor": [72, 82] }
+```
+
+All six rows are already in `tools/animforge/MODELS.md` (reserved): leave them as they are. Check with
 `animforge.py check --models models` and push as usual. Once deployed, a companion past level 25 switches to its
 new form at the next restart; the owner can test any level with the staff command `[setcomplevel 26`.
 

@@ -32,7 +32,7 @@ public static class ShardGuide
         new("The Shard Hub",
             "The <B>Shard Hub</B> is the row of buttons along the bottom of the world view: one place for everything this " +
             "shard adds.<BR><BR>" +
-            "<B>Guide</B> this book · <B>Journey</B> your story, Virtues and Class Trials · <B>Companion</B> your cat or dog · " +
+            "<B>Guide</B> this book · <B>Journey</B> your story, Virtues and Class Trials · <B>Companion</B> your cat, dog or chicken · " +
             "<B>Hero</B> your hero companion · <B>Skills</B> your skills · <B>Gear</B> gear condition · <B>Assist</B> the " +
             "built-in assistant · <B>Scripts</B> your macros · <B>Shop</B> the Shard Shop · <B>Events</B> rifts, invasions " +
             "and the dungeon adventure · <B>Commands</B> every command as buttons.<BR><BR>" +
@@ -58,7 +58,7 @@ public static class ShardGuide
             "it by itself. Share it only with friends. To lock out everyone who has the old code, delete host-key.txt in " +
             "the game folder and host again.<BR><BR>" +
             "<B>Your character travels with you.</B> In a friend's world you make a new character and your traveller takes its " +
-            "place: stats, skills, class, story and Virtues, everything you wear and carry, your cat or dog and your hero. " +
+            "place: stats, skills, class, story and Virtues, everything you wear and carry, your companion and your hero. " +
             "Progress made there comes home with you: the world you play in keeps sending your character back to your " +
             "computer, and your own world picks it up next time. Bank boxes stay in each world. <B>[travelsave</B> " +
             "refreshes your character's travel copy now.<BR><BR>" +
@@ -108,29 +108,30 @@ public static class ShardGuide
             "talisman levels. The second opens after Act I, the third after Act II.<BR><BR>" +
             "Talismans never work against players."),
         new("Companions",
-            "Tame a <B>cat or a dog</B>: anyone can, every time, with no skill needed. One companion per player. They come " +
-            "in many coat colours.<BR><BR>" +
+            "Tame a <B>cat, a dog or a chicken</B>: anyone can, every time, with no skill needed. One companion per player. " +
+            "They come in many coat colours.<BR><BR>" +
             "Companions level from <B>1 to 100</B>, from kills they help with and half of what you kill near them, ending near " +
-            "a tamed dragon: dogs tough, cats quick. They <B>bond</B> at level 2. When tamed you pick one <B>trait</B> for " +
+            "a tamed dragon: dogs tough, cats quick, chickens plucky (in between, they shrug off magic, and lay you an egg now " +
+            "and then). They <B>bond</B> at level 2. When tamed you pick one <B>trait</B> for " +
             "life: Guardian, Hunter, Nimble, Mender or Tracker.<BR><BR>" +
             "The <B>companion bar</B> shows its health and level, with Call, Follow, Guard, Stay, Attack and Info. Lost it? " +
             "<B>Call</B> brings it; it also follows you through recalls, gates, moongates and dungeon stairs. All the " +
             "usual pet commands work.<BR><BR>" +
             "<B>Healing:</B> bandages use your Healing or Veterinary, whichever is better; companions heal slowly at rest; " +
-            "drop their favourite food on them (meat, or fish for cats) to heal a quarter, every 30 seconds.<BR><BR>" +
+            "drop their favourite food on them (meat, fish for cats, grain or fruit for chickens) to heal a quarter, every 30 seconds.<BR><BR>" +
             "<B>[companion</B>, <B>[companionbar</B>, <B>[callcompanion</B>.<BR><BR>" +
             "<B>Hero companion:</B> once the prologue is done, Kaelin sends a sworn warden of the Lycaeum with you. Pick " +
             "its role: <B>Warden</B> (a tank that taunts what attacks you), <B>Lifekeeper</B> (heals and cures you), " +
             "<B>Spellwright</B> (attack spells) or <B>Ranger</B> (arrows). Kaelin suggests the one your class lacks: a " +
-            "healer for tanks, a tank for mages. You can have a hero and a cat or dog. Heroes level to 100, pick a " +
+            "healer for tanks, a tank for mages. You can have a hero and a companion. Heroes level to 100, pick a " +
             "<B>talent</B> every 10 levels, wear any gear you drop on them, and chat as you travel. <B>[hero</B>, <B>[callhero</B>."),
         new("Warbeasts",
             "<I>A Shardwalker carries a trace of the Gem's power. The animals that bond with one slowly drink it in: they grow " +
             "with every battle shared, and at last the power wakes them into something older. The ranger orders of old " +
-            "Sosaria rode such beasts to war, armoured cats and hounds the size of ponies, and every one was thought lost when " +
+            "Sosaria rode such beasts to war, armoured cats, hounds and fowl the size of ponies, and every one was thought lost when " +
             "the Gem shattered. Kaelin has read of them. She did not expect to see one.</I><BR><BR>" +
-            "<B>Growing:</B> your cat or dog grows a little bigger with every level, up to level 25.<BR><BR>" +
-            "<B>Awakening (level 26):</B> the cat becomes a <B>Warcat</B>, the dog a <B>Warhound</B>: armoured war-beasts with " +
+            "<B>Growing:</B> your companion grows a little bigger with every level, up to level 25.<BR><BR>" +
+            "<B>Awakening (level 26):</B> the cat becomes a <B>Warcat</B>, the dog a <B>Warhound</B>, the chicken a <B>Warfowl</B>: armoured war-beasts with " +
             "the same name, coat, trait and strength.<BR><BR>" +
             "<B>Riding (level 50):</B> the Warbeast takes a war saddle and can carry you. <B>Double-click it</B> (or " +
             "<B>[ride</B>) to ride; double-click yourself to get off. Not in the middle of a fight. Your hero rides beside you."),

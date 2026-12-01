@@ -68,7 +68,7 @@ public static class CompanionMovement
 
         var now = Core.TickCount;
 
-        // Cats and dogs never hold aggro: whatever targets them turns on their owner instead.
+        // Companions never hold aggro: whatever targets them turns on their owner instead.
         if (Companions.IsCompanion(c) && now >= _nextAggro.GetValueOrDefault(c))
         {
             _nextAggro[c] = now + 400;
@@ -94,7 +94,7 @@ public static class CompanionMovement
             return true;
         }
 
-        // Cats and dogs: now and then, run off to play with a rat, a chicken... (CompanionPlay).
+        // Companions: now and then, run off to play with a rat, a chicken... (CompanionPlay).
         if (Companions.IsCompanion(c))
         {
             return CompanionPlay.Tick(c, owner, now, (d, run) => Step(c, ai, d, run));

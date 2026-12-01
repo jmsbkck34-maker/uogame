@@ -22,7 +22,7 @@ public enum HeroRole
 
 /// <summary>
 /// Shard custom: the hero companion, a sworn warden of the Lycaeum that Kaelin sends with you once the prologue is
-/// done. You pick its role (a healer suits a tank, a tank suits a mage). One per player, alongside a cat or dog.
+/// done. You pick its role (a healer suits a tank, a tank suits a mage). One per player, alongside a cat, dog or chicken companion.
 /// It levels 1-100 like the pet companions, picks a talent every 10 levels, wears the gear you hand it (drop a
 /// weapon, armor, shield or clothing on it), talks now and then, and follows you through gates and teleports.
 /// [hero opens its window.
