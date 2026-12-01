@@ -6140,7 +6140,13 @@ namespace Server.Mobiles
                 {
                     c.OwnerAbandonTime = DateTime.MinValue;
 
-                    if (c.Map != Map.Internal)
+                    // Shard custom: companions (cat, dog, chicken) and heroes are for life: they never get hungry
+                    // enough to leave. Without this an unfed companion went wild after ~10 hours of play.
+                    if (Server.Custom.Pets.Companions.NeverLeaves(c))
+                    {
+                        c.Loyalty = BaseCreature.MaxLoyalty;
+                    }
+                    else if (c.Map != Map.Internal)
                     {
                         c.Loyalty -= BaseCreature.MaxLoyalty / 10;
 

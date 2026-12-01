@@ -127,6 +127,12 @@ public class Companions : GenericPersistence
                 Apply(owned, DataOf(owned).Level);
                 n++;
             }
+
+            // Companions are bonded from taming now; older unbonded ones bond here.
+            if (m is BaseCreature { Controlled: true, IsBonded: false } tame && IsCompanion(tame))
+            {
+                tame.IsBonded = true;
+            }
         }
 
         if (n > 0)
@@ -139,6 +145,9 @@ public class Companions : GenericPersistence
     }
 
     public static bool IsCompanion(BaseCreature c) => c is Cat or Dog or Chicken;
+
+    /// <summary>Companions and heroes never lose loyalty (BaseCreature.LoyaltyTimer): they stay until dismissed.</summary>
+    public static bool NeverLeaves(BaseCreature c) => IsCompanion(c) || c is HeroCompanion;
 
     /// <summary>"cat", "dog" or "chicken" (also the key used by character travel).</summary>
     public static string KindKey(BaseCreature c) => c switch { Cat => "cat", Chicken => "chicken", _ => "dog" };
@@ -295,7 +304,9 @@ public class Companions : GenericPersistence
 
         var d = DataOf(c);
         Apply(c, d.Level); // undo the taming skill scaling
-        pm.SendMessage(0x3F, $"{c.Name} is your companion now. It bonds with you when it reaches level 2.");
+        // Bonded from the start: an early death leaves its spirit to bring back instead of deleting it.
+        c.IsBonded = true;
+        pm.SendMessage(0x3F, $"{c.Name} is your companion now and has bonded with you.");
         Open(pm, c);
         CompanionBar.Open(pm, true);
     }
