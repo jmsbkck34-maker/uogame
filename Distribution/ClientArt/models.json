@@ -11798,6 +11798,134 @@
         "land": "stand",
         "dieinflight": "die1"
       }
+    },
+    {
+      "name": "Ophidian (lizardman stand-in)",
+      "body": 1843,
+      "kind": "monster",
+      "slot": 150,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Ophidian Matriarch (lizardman stand-in)",
+      "body": 1844,
+      "kind": "monster",
+      "slot": 151,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Giant Toad (75%)",
+      "body": 1845,
+      "kind": "monster",
+      "slot": 152,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Hydra (swamp dragon stand-in)",
+      "body": 1846,
+      "kind": "monster",
+      "slot": 153,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
     }
   ]
 }

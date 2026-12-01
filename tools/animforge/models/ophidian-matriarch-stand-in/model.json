@@ -1,0 +1,13 @@
+{
+  "name": "Ophidian Matriarch (lizardman stand-in)",
+  "body": 1844,
+  "kind": "monster",
+  "anchor": [
+    108,
+    123
+  ],
+  "scaledFrom": {
+    "model": "lizardman",
+    "factor": 1.5
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Hydra (swamp dragon stand-in)",
+  "body": 1846,
+  "kind": "monster",
+  "anchor": [
+    108,
+    123
+  ],
+  "scaledFrom": {
+    "model": "swamp-dragon",
+    "factor": 1.5
+  }
+}

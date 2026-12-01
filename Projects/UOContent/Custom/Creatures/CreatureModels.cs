@@ -296,6 +296,8 @@ public static class CreatureModels
     public const int GreaterImpBody = 1840; // the imp at 200% (tools/animforge/scale_model.py)
     public const int TerathanSpiderBody = 1841, TerathanElderBody = 1842; // giant / dread spider at 150%
     public const int ScorpionBody = 1328, LlamaBody = 1331;
+    public const int OphidianBody = 1843, OphidianMatriarchBody = 1844; // lizardman at 125% / 150%
+    public const int SmallGiantToadBody = 1845, HydraBody = 1846;       // giant toad at 75% / swamp dragon at 150%
 
     private static readonly int[] _purples = { 14, 15, 20, 114, 119, 214, 223, 413, 522, 2662 };
 
@@ -337,7 +339,16 @@ public static class CreatureModels
         // Ostards: llamas until they are redrawn with Scenario (tools/animforge/REDO-LIST.md)
         [typeof(DesertOstard)] = (LlamaBody, new[] { 1169 }),  // sand
         [typeof(ForestOstard)] = (LlamaBody, new[] { 467 }),   // green
-        [typeof(FrenziedOstard)] = (LlamaBody, new[] { 33 })   // red
+        [typeof(FrenziedOstard)] = (LlamaBody, new[] { 33 }),  // red
+
+        // Ophidians on the Lizardman (bigger), the Giant Toad smaller, the Hydra on a big Swamp Dragon
+        [typeof(OphidianWarrior)] = (OphidianBody, new[] { 70 }),             // green
+        [typeof(OphidianKnight)] = (OphidianBody, new[] { 1154 }),            // steel grey
+        [typeof(OphidianMage)] = (OphidianBody, new[] { 100 }),               // blue
+        [typeof(OphidianArchmage)] = (OphidianBody, new[] { 15 }),            // violet
+        [typeof(OphidianMatriarch)] = (OphidianMatriarchBody, new[] { 1360 }),// gold
+        [typeof(GiantToad)] = (SmallGiantToadBody, new[] { 0 }),
+        [typeof(Hydra)] = (HydraBody, new[] { 387 })                          // deep teal
     };
 
     public static void Initialize()

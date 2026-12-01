@@ -1,0 +1,13 @@
+{
+  "name": "Ophidian (lizardman stand-in)",
+  "body": 1843,
+  "kind": "monster",
+  "anchor": [
+    90,
+    102
+  ],
+  "scaledFrom": {
+    "model": "lizardman",
+    "factor": 1.25
+  }
+}

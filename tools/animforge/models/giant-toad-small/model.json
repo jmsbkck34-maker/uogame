@@ -1,0 +1,13 @@
+{
+  "name": "Giant Toad (75%)",
+  "body": 1845,
+  "kind": "monster",
+  "anchor": [
+    54,
+    62
+  ],
+  "scaledFrom": {
+    "model": "giant-toad",
+    "factor": 0.75
+  }
+}
