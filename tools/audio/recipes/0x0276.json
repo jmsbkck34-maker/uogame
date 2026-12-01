@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 1.83,
+   "freq": 463.98977674931456,
+   "freq_end": 547.5079365641911,
+   "attack": 0.12,
+   "decay": 0.9516000000000001,
+   "lowpass": 1800,
+   "vibrato": [
+    12,
+    0.09
+   ],
+   "volume": 0.72
+  },
+  {
+   "wave": "noise",
+   "length": 1.83,
+   "attack": 0.12,
+   "decay": 0.9516000000000001,
+   "lowpass": 3200,
+   "volume": 0.35
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 630,
+ "preset": "creature-ostard-notice"
+}

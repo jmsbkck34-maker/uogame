@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 1.47,
+   "freq": 507.3777136272107,
+   "freq_end": 586.5,
+   "attack": 0.12,
+   "decay": 0.7644,
+   "vibrato": [
+    5,
+    0.04
+   ],
+   "volume": 0.6
+  },
+  {
+   "wave": "noise",
+   "length": 1.47,
+   "attack": 0.12,
+   "decay": 0.7644,
+   "highpass": 1300,
+   "lowpass": 5500,
+   "volume": 0.26
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 882,
+ "preset": "creature-ethereal-idle"
+}

@@ -1,0 +1,20 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 2085.630146577498,
+   "freq_end": 2853.2009958667472,
+   "attack": 0.01,
+   "decay": 0.08,
+   "vibrato": [
+    40,
+    0.05
+   ]
+  }
+ ],
+ "volume": 0.6,
+ "preset": "squeak",
+ "seed": 750,
+ "stretch": 1.6
+}

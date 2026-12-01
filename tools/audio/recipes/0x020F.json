@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 1.0,
+   "freq": 228.66110249960775,
+   "freq_end": 1806.5064064276964,
+   "attack": 0.05,
+   "decay": 0.4,
+   "vibrato": [
+    18,
+    0.06
+   ]
+  },
+  {
+   "wave": "noise",
+   "length": 1.0,
+   "attack": 0.3,
+   "decay": 0.3,
+   "lowpass": 200,
+   "lowpass_end": 8000,
+   "volume": 0.4
+  }
+ ],
+ "reverb": 0.3,
+ "volume": 0.75,
+ "preset": "teleport",
+ "seed": 527,
+ "stretch": 4.03
+}

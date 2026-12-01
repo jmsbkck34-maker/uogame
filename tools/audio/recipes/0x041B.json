@@ -1,0 +1,99 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.0,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.12,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.24,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.36,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.48,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.6,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.72,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.84,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 0.96,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  },
+  {
+   "wave": "noise",
+   "length": 0.12,
+   "delay": 1.08,
+   "attack": 0.003,
+   "decay": 0.035,
+   "lowpass": 2300,
+   "volume": 0.55
+  }
+ ],
+ "reverb": 0.1,
+ "volume": 0.55,
+ "preset": "applause",
+ "seed": 1051,
+ "stretch": 1.217
+}

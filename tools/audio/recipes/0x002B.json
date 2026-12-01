@@ -1,0 +1,17 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.7,
+   "attack": 0.18,
+   "decay": 0.3,
+   "lowpass": 1600,
+   "lowpass_end": 500,
+   "volume": 0.5
+  }
+ ],
+ "volume": 0.55,
+ "preset": "bellows",
+ "seed": 43,
+ "stretch": 0.857
+}

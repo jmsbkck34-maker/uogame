@@ -1,0 +1,31 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 0.35,
+   "freq": 247.80923071136795,
+   "freq_end": 221.8397077915795,
+   "attack": 0.002,
+   "decay": 0.09,
+   "vibrato": [
+    9,
+    0.04
+   ]
+  },
+  {
+   "wave": "noise",
+   "length": 0.25,
+   "attack": 0.04,
+   "decay": 0.06,
+   "lowpass": 1200,
+   "lowpass_end": 4000,
+   "highpass": 500,
+   "delay": 0.03,
+   "volume": 0.6
+  }
+ ],
+ "volume": 0.7,
+ "preset": "bow",
+ "seed": 689,
+ "stretch": 1.4
+}

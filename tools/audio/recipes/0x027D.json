@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 2.32,
+   "attack": 0.0464,
+   "decay": 0.696,
+   "highpass": 2100,
+   "lowpass": 8200,
+   "lowpass_end": 3000,
+   "volume": 0.8
+  },
+  {
+   "wave": "saw",
+   "length": 1.8559999999999999,
+   "freq": 114.83543678268542,
+   "freq_end": 63.75,
+   "attack": 0.0464,
+   "decay": 0.696,
+   "lowpass": 800,
+   "volume": 0.2
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 637,
+ "preset": "creature-serpent-hurt"
+}

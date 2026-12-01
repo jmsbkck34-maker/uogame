@@ -1,0 +1,29 @@
+{
+ "layers": [
+  {
+   "wave": "saw",
+   "length": 0.9,
+   "freq": 96.23431762119417,
+   "freq_end": 57.192103694247045,
+   "attack": 0.08,
+   "decay": 0.4,
+   "lowpass": 700,
+   "vibrato": [
+    31,
+    0.12
+   ]
+  },
+  {
+   "wave": "noise",
+   "length": 0.9,
+   "attack": 0.08,
+   "decay": 0.4,
+   "lowpass": 500,
+   "volume": 0.5
+  }
+ ],
+ "volume": 0.8,
+ "preset": "growl",
+ "seed": 600,
+ "stretch": 3.356
+}

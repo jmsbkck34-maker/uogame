@@ -101,6 +101,8 @@
 # Sounds rendered to listen to (made again from the recipes).
 /tools/audio/out/
 /tools/audio/soundtrack-drafts/
+# The helper's finished WAVs (50 MB): each one has its recipe in recipes/, which renders it again.
+/tools/audio/sounds/
 /tools/fonts/out/
 /tools/design/out/
 

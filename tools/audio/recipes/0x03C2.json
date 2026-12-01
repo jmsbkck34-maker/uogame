@@ -1,0 +1,31 @@
+{
+ "layers": [
+  {
+   "wave": "saw",
+   "length": 0.36,
+   "freq": 240,
+   "freq_end": 155,
+   "attack": 0.009,
+   "decay": 0.08639999999999999,
+   "lowpass": 1500,
+   "vibrato": [
+    32,
+    0.12
+   ],
+   "volume": 0.42
+  },
+  {
+   "wave": "crackle",
+   "length": 0.36,
+   "density": 0.045,
+   "attack": 0.009,
+   "decay": 0.08639999999999999,
+   "highpass": 1800,
+   "volume": 0.8
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 962,
+ "preset": "solen-hurt"
+}

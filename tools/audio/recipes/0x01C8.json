@@ -1,0 +1,26 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 1.98,
+   "attack": 0.12,
+   "decay": 1.0296,
+   "lowpass": 1200,
+   "lowpass_end": 400,
+   "volume": 0.7
+  },
+  {
+   "wave": "sine",
+   "length": 1.98,
+   "attack": 0.12,
+   "decay": 1.0296,
+   "freq": 187.1482330332932,
+   "freq_end": 153.0,
+   "volume": 0.45
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 456,
+ "preset": "creature-liquid-idle"
+}

@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 5.22,
+   "attack": 0.12,
+   "decay": 2.7144,
+   "highpass": 2100,
+   "lowpass": 8200,
+   "lowpass_end": 3000,
+   "volume": 0.8
+  },
+  {
+   "wave": "saw",
+   "length": 4.176,
+   "freq": 106.13350799842861,
+   "freq_end": 88.5,
+   "attack": 0.12,
+   "decay": 2.7144,
+   "lowpass": 800,
+   "volume": 0.2
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 640,
+ "preset": "creature-serpent-notice"
+}

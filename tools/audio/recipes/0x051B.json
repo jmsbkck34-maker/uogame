@@ -1,0 +1,17 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.35,
+   "attack": 0.12,
+   "decay": 0.08,
+   "lowpass": 715.6584485384358,
+   "lowpass_end": 3000,
+   "highpass": 300
+  }
+ ],
+ "volume": 0.7,
+ "preset": "swing",
+ "seed": 1307,
+ "stretch": 2.114
+}

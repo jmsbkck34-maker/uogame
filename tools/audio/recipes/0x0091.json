@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 0.85,
+   "freq": 991.4824442064657,
+   "freq_end": 842.7600775754959,
+   "attack": 0.017,
+   "decay": 0.255,
+   "lowpass": 6000,
+   "vibrato": [
+    12,
+    0.09
+   ],
+   "volume": 0.72
+  },
+  {
+   "wave": "noise",
+   "length": 0.85,
+   "attack": 0.017,
+   "decay": 0.255,
+   "lowpass": 3200,
+   "volume": 0.35
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 145,
+ "preset": "creature-bird-attack"
+}

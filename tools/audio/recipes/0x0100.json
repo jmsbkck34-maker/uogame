@@ -1,0 +1,69 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 1.4,
+   "freq": 327.79238995499145,
+   "attack": 0.04,
+   "decay": 0.5,
+   "delay": 0.0,
+   "volume": 0.55,
+   "vibrato": [
+    6,
+    0.01
+   ]
+  },
+  {
+   "wave": "triangle",
+   "length": 1.4,
+   "freq": 409.7404874437393,
+   "attack": 0.04,
+   "decay": 0.5,
+   "delay": 0.09,
+   "volume": 0.55,
+   "vibrato": [
+    6,
+    0.01
+   ]
+  },
+  {
+   "wave": "triangle",
+   "length": 1.4,
+   "freq": 491.6885849324872,
+   "attack": 0.04,
+   "decay": 0.5,
+   "delay": 0.18,
+   "volume": 0.55,
+   "vibrato": [
+    6,
+    0.01
+   ]
+  },
+  {
+   "wave": "triangle",
+   "length": 1.4,
+   "freq": 655.5847799099829,
+   "attack": 0.04,
+   "decay": 0.5,
+   "delay": 0.27,
+   "volume": 0.55,
+   "vibrato": [
+    6,
+    0.01
+   ]
+  },
+  {
+   "wave": "noise",
+   "length": 1.2,
+   "attack": 0.3,
+   "decay": 0.4,
+   "highpass": 5000,
+   "volume": 0.2
+  }
+ ],
+ "reverb": 0.4,
+ "volume": 0.7,
+ "preset": "bless",
+ "seed": 256,
+ "stretch": 2.072
+}

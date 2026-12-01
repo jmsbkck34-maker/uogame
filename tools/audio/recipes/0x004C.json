@@ -1,0 +1,63 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "freq": 196,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 0.0,
+   "volume": 0.55
+  },
+  {
+   "wave": "triangle",
+   "freq": 246.94,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 0.24,
+   "volume": 0.55
+  },
+  {
+   "wave": "triangle",
+   "freq": 293.66,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 0.48,
+   "volume": 0.55
+  },
+  {
+   "wave": "triangle",
+   "freq": 392,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 0.72,
+   "volume": 0.55
+  },
+  {
+   "wave": "triangle",
+   "freq": 293.66,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 0.96,
+   "volume": 0.55
+  },
+  {
+   "wave": "triangle",
+   "freq": 246.94,
+   "length": 0.8,
+   "attack": 0.003,
+   "decay": 0.2,
+   "delay": 1.2,
+   "volume": 0.55
+  }
+ ],
+ "reverb": 0.2,
+ "volume": 0.55,
+ "preset": "lute",
+ "seed": 76,
+ "stretch": 3.145
+}

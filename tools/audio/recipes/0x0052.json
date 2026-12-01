@@ -1,0 +1,81 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.0,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.19,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.38,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.5700000000000001,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.76,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 0.95,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 1.1400000000000001,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.15,
+   "attack": 0.002,
+   "decay": 0.04,
+   "highpass": 3200,
+   "delay": 1.33,
+   "volume": 0.5
+  }
+ ],
+ "reverb": 0.1,
+ "volume": 0.5,
+ "preset": "tambourine",
+ "seed": 82,
+ "stretch": 3.831
+}

@@ -1,0 +1,49 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 3198.4234040055053,
+   "decay": 0.06,
+   "delay": 0.0,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 3050.351182766426,
+   "decay": 0.06,
+   "delay": 0.05,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 3287.9431433239624,
+   "decay": 0.06,
+   "delay": 0.09,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 3035.187042677608,
+   "decay": 0.06,
+   "delay": 0.15,
+   "volume": 0.6
+  },
+  {
+   "wave": "sine",
+   "length": 0.25,
+   "freq": 3182.8278911919715,
+   "decay": 0.06,
+   "delay": 0.2,
+   "volume": 0.6
+  }
+ ],
+ "reverb": 0.1,
+ "volume": 0.6,
+ "preset": "coins",
+ "seed": 50,
+ "stretch": 1.6
+}

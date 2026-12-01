@@ -1,0 +1,65 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.4,
+   "attack": 0.001,
+   "decay": 0.08,
+   "highpass": 2500
+  },
+  {
+   "wave": "sine",
+   "length": 0.5,
+   "freq": 2644.1872444574733,
+   "decay": 0.13974455270858277,
+   "delay": 0.20374494458167086,
+   "volume": 0.4
+  },
+  {
+   "wave": "sine",
+   "length": 0.5,
+   "freq": 3407.737238113987,
+   "decay": 0.17629675390161972,
+   "delay": 0.07230331560849268,
+   "volume": 0.4
+  },
+  {
+   "wave": "sine",
+   "length": 0.5,
+   "freq": 4427.702435027915,
+   "decay": 0.19925577968890684,
+   "delay": 0.1285398015528098,
+   "volume": 0.4
+  },
+  {
+   "wave": "sine",
+   "length": 0.5,
+   "freq": 4881.855208335542,
+   "decay": 0.16199840860385614,
+   "delay": 0.20028736018947635,
+   "volume": 0.4
+  },
+  {
+   "wave": "sine",
+   "length": 0.5,
+   "freq": 6909.540211692098,
+   "decay": 0.10641945576010337,
+   "delay": 0.15258836324655203,
+   "volume": 0.4
+  },
+  {
+   "wave": "crackle",
+   "length": 0.7,
+   "density": 0.01,
+   "decay": 0.25,
+   "highpass": 2000,
+   "delay": 0.05,
+   "volume": 0.6
+  }
+ ],
+ "reverb": 0.1,
+ "volume": 0.7,
+ "preset": "glass",
+ "seed": 909,
+ "stretch": 2.16
+}

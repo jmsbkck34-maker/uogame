@@ -1,0 +1,35 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.54,
+   "attack": 0.013500000000000002,
+   "decay": 0.1296,
+   "lowpass": 650,
+   "lowpass_end": 160,
+   "volume": 0.75
+  },
+  {
+   "wave": "sine",
+   "length": 0.54,
+   "freq": 78,
+   "freq_end": 39,
+   "attack": 0.013500000000000002,
+   "decay": 0.1296,
+   "volume": 0.65
+  },
+  {
+   "wave": "crackle",
+   "length": 0.378,
+   "density": 0.018,
+   "lowpass": 2200,
+   "attack": 0.013500000000000002,
+   "decay": 0.0648,
+   "volume": 0.5
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 271,
+ "preset": "earth-elemental-hurt"
+}

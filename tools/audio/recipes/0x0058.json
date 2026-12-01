@@ -1,0 +1,26 @@
+{
+ "layers": [
+  {
+   "wave": "crackle",
+   "length": 0.5815479978566623,
+   "density": 0.06,
+   "attack": 0.1,
+   "decay": 0.2,
+   "lowpass": 3500,
+   "highpass": 600
+  },
+  {
+   "wave": "noise",
+   "length": 0.5,
+   "attack": 0.1,
+   "decay": 0.15,
+   "lowpass": 2000,
+   "highpass": 700,
+   "volume": 0.3
+  }
+ ],
+ "volume": 0.5,
+ "preset": "rustle",
+ "seed": 88,
+ "stretch": 1.874
+}

@@ -1,0 +1,26 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 4.66,
+   "attack": 0.0932,
+   "decay": 1.398,
+   "lowpass": 4800,
+   "lowpass_end": 1100,
+   "volume": 0.7
+  },
+  {
+   "wave": "sine",
+   "length": 4.66,
+   "attack": 0.0932,
+   "decay": 1.398,
+   "freq": 304.5663940842921,
+   "freq_end": 255.0,
+   "volume": 0.45
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 657,
+ "preset": "creature-wind-attack"
+}

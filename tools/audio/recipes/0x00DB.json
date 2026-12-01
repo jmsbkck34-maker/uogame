@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 1.99,
+   "attack": 0.12,
+   "decay": 0.8955,
+   "highpass": 2200,
+   "lowpass": 8500,
+   "lowpass_end": 3000,
+   "volume": 0.8
+  },
+  {
+   "wave": "saw",
+   "length": 1.592,
+   "freq": 115,
+   "freq_end": 80,
+   "attack": 0.12,
+   "decay": 0.8955,
+   "lowpass": 800,
+   "volume": 0.2
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 219,
+ "preset": "serpent-idle"
+}

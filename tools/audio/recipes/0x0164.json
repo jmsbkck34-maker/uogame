@@ -1,0 +1,34 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 1.52,
+   "attack": 0.12,
+   "decay": 0.7904,
+   "lowpass": 1600,
+   "lowpass_end": 500,
+   "volume": 0.7
+  },
+  {
+   "wave": "sine",
+   "length": 1.52,
+   "attack": 0.12,
+   "decay": 0.7904,
+   "freq": 97.27856908311965,
+   "freq_end": 49.4,
+   "volume": 0.45
+  },
+  {
+   "wave": "crackle",
+   "length": 1.2160000000000002,
+   "density": 0.022,
+   "attack": 0.12,
+   "decay": 0.51376,
+   "volume": 0.38
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 356,
+ "preset": "creature-plant-death"
+}

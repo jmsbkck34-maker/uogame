@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 1.33,
+   "freq": 881.0882745681835,
+   "freq_end": 748.9250333829559,
+   "attack": 0.026600000000000002,
+   "decay": 0.399,
+   "lowpass": 6000,
+   "vibrato": [
+    12,
+    0.09
+   ],
+   "volume": 0.72
+  },
+  {
+   "wave": "noise",
+   "length": 1.33,
+   "attack": 0.026600000000000002,
+   "decay": 0.399,
+   "lowpass": 3200,
+   "volume": 0.35
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 146,
+ "preset": "creature-bird-hurt"
+}

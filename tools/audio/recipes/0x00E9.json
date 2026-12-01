@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "wave": "saw",
+   "length": 1.56,
+   "freq": 143.06561215431552,
+   "freq_end": 77.0,
+   "attack": 0.12,
+   "decay": 0.7020000000000001,
+   "lowpass": 1800,
+   "vibrato": [
+    18,
+    0.09
+   ],
+   "volume": 0.8
+  },
+  {
+   "wave": "noise",
+   "length": 1.56,
+   "attack": 0.12,
+   "decay": 0.7020000000000001,
+   "lowpass": 2200,
+   "volume": 0.42
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 233,
+ "preset": "wolf-death"
+}

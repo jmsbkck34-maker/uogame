@@ -1,0 +1,74 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "freq": 447.50150802142616,
+   "length": 0.45,
+   "attack": 0.05,
+   "decay": 0.25,
+   "delay": 0.0,
+   "volume": 0.7,
+   "vibrato": [
+    5,
+    0.012
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": 521.5414747444223,
+   "length": 0.45,
+   "attack": 0.05,
+   "decay": 0.25,
+   "delay": 0.26,
+   "volume": 0.7,
+   "vibrato": [
+    5,
+    0.012
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": 665.8619592290656,
+   "length": 0.45,
+   "attack": 0.05,
+   "decay": 0.25,
+   "delay": 0.52,
+   "volume": 0.7,
+   "vibrato": [
+    5,
+    0.012
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": 595.4969747641843,
+   "length": 0.45,
+   "attack": 0.05,
+   "decay": 0.25,
+   "delay": 0.78,
+   "volume": 0.7,
+   "vibrato": [
+    5,
+    0.012
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": 447.68829019662155,
+   "length": 0.45,
+   "attack": 0.05,
+   "decay": 0.25,
+   "delay": 1.04,
+   "volume": 0.7,
+   "vibrato": [
+    5,
+    0.012
+   ]
+  }
+ ],
+ "reverb": 0.18,
+ "volume": 0.55,
+ "preset": "flute",
+ "seed": 1420,
+ "stretch": 3.738
+}

@@ -1,0 +1,26 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 1.32,
+   "attack": 0.026400000000000003,
+   "decay": 0.396,
+   "lowpass": 1200,
+   "lowpass_end": 400,
+   "volume": 0.7
+  },
+  {
+   "wave": "sine",
+   "length": 1.32,
+   "attack": 0.026400000000000003,
+   "decay": 0.396,
+   "freq": 166.36855173583302,
+   "freq_end": 153.0,
+   "volume": 0.45
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 616,
+ "preset": "creature-liquid-attack"
+}

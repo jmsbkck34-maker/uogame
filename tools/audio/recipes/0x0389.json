@@ -1,0 +1,31 @@
+{
+ "layers": [
+  {
+   "wave": "saw",
+   "length": 1.08,
+   "freq": 262.510494998896,
+   "freq_end": 206.5,
+   "attack": 0.10800000000000001,
+   "decay": 0.5616000000000001,
+   "lowpass": 1700,
+   "vibrato": [
+    31,
+    0.12
+   ],
+   "volume": 0.48
+  },
+  {
+   "wave": "crackle",
+   "length": 1.08,
+   "density": 0.04,
+   "attack": 0.10800000000000001,
+   "decay": 0.5616000000000001,
+   "highpass": 1600,
+   "volume": 0.72
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 905,
+ "preset": "creature-insect-notice"
+}

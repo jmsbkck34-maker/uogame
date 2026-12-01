@@ -1,0 +1,39 @@
+{
+ "layers": [
+  {
+   "wave": "saw",
+   "length": 1.13,
+   "freq": 198.06849724708528,
+   "freq_end": 168.35822266002248,
+   "attack": 0.0226,
+   "decay": 0.33899999999999997,
+   "lowpass": 1800,
+   "vibrato": [
+    12,
+    0.09
+   ],
+   "volume": 0.72
+  },
+  {
+   "wave": "noise",
+   "length": 1.13,
+   "attack": 0.0226,
+   "decay": 0.33899999999999997,
+   "lowpass": 3200,
+   "volume": 0.35
+  },
+  {
+   "wave": "sine",
+   "length": 1.13,
+   "freq": 495.1712431177132,
+   "freq_end": 336.71644532004495,
+   "attack": 0.0226,
+   "decay": 0.33899999999999997,
+   "volume": 0.28
+  }
+ ],
+ "reverb": 0.15,
+ "volume": 0.65,
+ "seed": 1013,
+ "preset": "creature-beast-attack"
+}

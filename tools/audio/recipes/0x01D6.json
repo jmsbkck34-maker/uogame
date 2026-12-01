@@ -1,0 +1,39 @@
+{
+ "layers": [
+  {
+   "wave": "triangle",
+   "length": 0.9,
+   "freq": 258.71454011887334,
+   "freq_end": 1144.5896257872212,
+   "attack": 0.1,
+   "decay": 0.4,
+   "vibrato": [
+    7,
+    0.03
+   ]
+  },
+  {
+   "wave": "sine",
+   "length": 0.9,
+   "freq": 533.7733713751624,
+   "freq_end": 2687.414165797663,
+   "attack": 0.15,
+   "decay": 0.35,
+   "volume": 0.5
+  },
+  {
+   "wave": "noise",
+   "length": 0.8,
+   "attack": 0.2,
+   "decay": 0.3,
+   "lowpass": 6000,
+   "highpass": 3000,
+   "volume": 0.3
+  }
+ ],
+ "reverb": 0.35,
+ "volume": 0.8,
+ "preset": "magic",
+ "seed": 470,
+ "stretch": 1.444
+}

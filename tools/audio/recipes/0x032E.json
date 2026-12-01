@@ -1,0 +1,94 @@
+{
+ "layers": [
+  {
+   "wave": "sine",
+   "freq": 240,
+   "freq_end": 211.2,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.7
+  },
+  {
+   "wave": "sine",
+   "freq": 480,
+   "freq_end": 422.4,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.35
+  },
+  {
+   "wave": "sine",
+   "freq": 720,
+   "freq_end": 633.6,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.2333333333333333
+  },
+  {
+   "wave": "sine",
+   "freq": 960,
+   "freq_end": 844.8,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.175
+  },
+  {
+   "wave": "sine",
+   "freq": 1200,
+   "freq_end": 1056.0,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.13999999999999999
+  },
+  {
+   "wave": "sine",
+   "freq": 1440,
+   "freq_end": 1267.2,
+   "length": 0.8,
+   "attack": 0.05,
+   "decay": 0.3,
+   "vibrato": [
+    6,
+    0.035
+   ],
+   "volume": 0.11666666666666665
+  },
+  {
+   "wave": "noise",
+   "length": 0.6,
+   "attack": 0.08,
+   "decay": 0.2,
+   "lowpass": 2500,
+   "volume": 0.15
+  }
+ ],
+ "volume": 0.55,
+ "preset": "voice",
+ "seed": 814,
+ "stretch": 0.963
+}

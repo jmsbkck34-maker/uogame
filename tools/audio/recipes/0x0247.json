@@ -1,0 +1,25 @@
+{
+ "layers": [
+  {
+   "wave": "noise",
+   "length": 0.6,
+   "attack": 0.01,
+   "decay": 0.2,
+   "lowpass": 4000,
+   "lowpass_end": 300
+  },
+  {
+   "wave": "square",
+   "length": 0.4,
+   "freq": 404.55624512943047,
+   "freq_end": 80,
+   "decay": 0.15,
+   "volume": 0.3,
+   "duty": 0.3
+  }
+ ],
+ "volume": 0.6,
+ "preset": "fizzle",
+ "seed": 583,
+ "stretch": 2.433
+}
