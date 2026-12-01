@@ -247,11 +247,11 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1340 | ratman-archer | monster | ratman rig with new sprite details |
 | 1365 | ratman-mage | monster | ratman rig with new sprite details |
 | 1353 | hell-hound | monster | wolf-grey rig with new sprite details |
-| 1348 | lich | monster | Original undead caster rig |
-| 1660 | bone-magi | monster | Original undead caster rig |
-| 1747 | lich-lord | monster | Original undead caster rig |
-| 1757 | skeletal-mage | monster | Original undead caster rig |
-| 1806 | ancient-lich | monster | Original undead caster rig |
+| 1348 | lich | monster | Hooded grave-robes and violet staff |
+| 1660 | bone-magi | monster | Rib armor and a bony totem |
+| 1747 | lich-lord | monster | Crimson cape, crown, and sceptre |
+| 1757 | skeletal-mage | monster | Exposed skeleton with a blue mantle and spellbook |
+| 1806 | ancient-lich | monster | Floating court robes, golden halo, and hand-cast sparks |
 | 1343 | daemon | monster | Winged daemon rig |
 | 1369 | balron | monster | Winged daemon rig |
 | 1373 | succubus | monster | Winged daemon rig |
