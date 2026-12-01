@@ -117,6 +117,16 @@ public static class HeroSummons
         m is BaseCreature bc && !bc.Deleted && bc.Alive && !IsFriendly(bc) &&
         (bc.Karma < 0 || bc.AlwaysMurderer || bc.Combatant is Mobile c && IsFriendly(c));
 
+    // The reskin matches exact types only, so the hero's own summons pick up the shard model here.
+    internal static void UseModel(BaseCreature s, int body)
+    {
+        if (new Body(body).Type != BodyType.Empty)
+        {
+            s.Body = body;
+            s.Hue = 0;
+        }
+    }
+
     // Shared by both summons: drop a friendly target, never hurt one.
     internal static void Think(BaseCreature s)
     {
@@ -133,6 +143,7 @@ public partial class HeroBladeSpirit : BladeSpirits
 {
     public HeroBladeSpirit()
     {
+        HeroSummons.UseModel(this, 1009); // the helper's blade spirits (models/blade-spirits)
     }
 
     public override double GetFightModeRanking(Mobile m, FightMode acqType, bool bPlayerOnly) =>
@@ -165,6 +176,7 @@ public partial class HeroVortex : EnergyVortex
 {
     public HeroVortex()
     {
+        HeroSummons.UseModel(this, 1013); // the helper's energy vortex (models/energy-vortex)
     }
 
     public override double GetFightModeRanking(Mobile m, FightMode acqType, bool bPlayerOnly) =>
