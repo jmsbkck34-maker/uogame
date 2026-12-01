@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Town.KaseysCat",
+  "properties": [
+    {
+      "name": "Lady",
+      "type": "Server.Custom.Town.Kasey",
+      "rule": "SerializableInterfaceMigrationRule"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 0,
+  "type": "Server.Custom.Items.StatNecklace",
+  "properties": [
+    {
+      "name": "Stat",
+      "type": "Server.StatType",
+      "rule": "EnumMigrationRule"
+    },
+    {
+      "name": "Bonus",
+      "type": "int",
+      "rule": "PrimitiveTypeMigrationRule",
+      "ruleArguments": [
+        ""
+      ]
+    }
+  ]
+}

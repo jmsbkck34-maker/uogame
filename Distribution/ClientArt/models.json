@@ -291,6 +291,127 @@
       }
     },
     {
+      "name": "Preclass Human Female",
+      "body": 1007,
+      "kind": "people",
+      "slot": 405,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_attack",
+        "onmount_attack_bow",
+        "onmount_attack_crossbow",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_slap_horse",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "turn",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {}
+    },
+    {
+      "name": "Kasey",
+      "body": 1008,
+      "kind": "people",
+      "slot": 406,
+      "drawn": [
+        "die1",
+        "emote_bow",
+        "fidget1",
+        "fidget2",
+        "gethit",
+        "run_unarmed",
+        "stand",
+        "turn",
+        "walk_unarmed"
+      ],
+      "borrowed": {
+        "walk_armed": "walk_unarmed",
+        "run_armed": "run_unarmed",
+        "stand_onehanded": "stand",
+        "stand_twohanded": "stand",
+        "attack_onehanded": "walk_unarmed",
+        "attack_unarmed1": "walk_unarmed",
+        "attack_unarmed2": "walk_unarmed",
+        "attack_twohanded_down": "walk_unarmed",
+        "attack_twohanded_wide": "walk_unarmed",
+        "attack_twohanded_jab": "walk_unarmed",
+        "walk_warmode": "walk_unarmed",
+        "cast_directed": "walk_unarmed",
+        "cast_area": "walk_unarmed",
+        "attack_bow": "walk_unarmed",
+        "attack_crossbow": "walk_unarmed",
+        "die2": "die1",
+        "onmount_ride_slow": "stand",
+        "onmount_ride_fast": "stand",
+        "onmount_stand": "stand",
+        "onmount_attack": "walk_unarmed",
+        "onmount_attack_bow": "walk_unarmed",
+        "onmount_attack_crossbow": "walk_unarmed",
+        "onmount_slap_horse": "stand",
+        "attack_unarmed_walk": "walk_unarmed",
+        "emote_salute": "stand",
+        "fidget3": "fidget1"
+      }
+    },
+    {
+      "name": "Blade Spirits",
+      "body": 1009,
+      "kind": "monster",
+      "slot": 2,
+      "drawn": [
+        "attack1",
+        "attack2",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Moss Wolf",
       "body": 1010,
       "kind": "animal",
@@ -360,10 +481,42 @@
       }
     },
     {
+      "name": "Energy Vortex",
+      "body": 1013,
+      "kind": "monster",
+      "slot": 3,
+      "drawn": [
+        "attack1",
+        "attack2",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "Preclass Human",
       "body": 1072,
       "kind": "people",
-      "slot": 405,
+      "slot": 407,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -407,7 +560,7 @@
       "name": "Lantern Summoner",
       "body": 1073,
       "kind": "people",
-      "slot": 406,
+      "slot": 408,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -451,7 +604,7 @@
       "name": "Archmage Player",
       "body": 1074,
       "kind": "people",
-      "slot": 407,
+      "slot": 409,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -495,7 +648,7 @@
       "name": "Bulwark Player",
       "body": 1075,
       "kind": "people",
-      "slot": 408,
+      "slot": 410,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -539,7 +692,7 @@
       "name": "Blacksmith A",
       "body": 1076,
       "kind": "people",
-      "slot": 409,
+      "slot": 411,
       "drawn": [
         "attack_onehanded",
         "attack_unarmed1",
@@ -584,7 +737,7 @@
       "name": "Blacksmith B",
       "body": 1077,
       "kind": "people",
-      "slot": 410,
+      "slot": 412,
       "drawn": [
         "attack_onehanded",
         "attack_unarmed1",
@@ -629,7 +782,7 @@
       "name": "Blacksmith C",
       "body": 1078,
       "kind": "people",
-      "slot": 411,
+      "slot": 413,
       "drawn": [
         "attack_onehanded",
         "attack_unarmed1",
@@ -674,7 +827,7 @@
       "name": "Mage A",
       "body": 1079,
       "kind": "people",
-      "slot": 412,
+      "slot": 414,
       "drawn": [
         "die1",
         "fidget1",
@@ -719,7 +872,7 @@
       "name": "Mage B",
       "body": 1080,
       "kind": "people",
-      "slot": 413,
+      "slot": 415,
       "drawn": [
         "die1",
         "fidget1",
@@ -764,7 +917,7 @@
       "name": "Mage C",
       "body": 1081,
       "kind": "people",
-      "slot": 414,
+      "slot": 416,
       "drawn": [
         "die1",
         "fidget1",
@@ -809,7 +962,7 @@
       "name": "Tailor A",
       "body": 1082,
       "kind": "people",
-      "slot": 415,
+      "slot": 417,
       "drawn": [
         "die1",
         "fidget1",
@@ -854,7 +1007,7 @@
       "name": "Tailor B",
       "body": 1083,
       "kind": "people",
-      "slot": 416,
+      "slot": 418,
       "drawn": [
         "die1",
         "fidget1",
@@ -899,7 +1052,7 @@
       "name": "Tailor C",
       "body": 1084,
       "kind": "people",
-      "slot": 417,
+      "slot": 419,
       "drawn": [
         "die1",
         "fidget1",
@@ -944,7 +1097,7 @@
       "name": "Alchemist A",
       "body": 1085,
       "kind": "people",
-      "slot": 418,
+      "slot": 420,
       "drawn": [
         "die1",
         "fidget1",
@@ -989,7 +1142,7 @@
       "name": "Alchemist B",
       "body": 1086,
       "kind": "people",
-      "slot": 419,
+      "slot": 421,
       "drawn": [
         "die1",
         "fidget1",
@@ -1034,7 +1187,7 @@
       "name": "Alchemist C",
       "body": 1087,
       "kind": "people",
-      "slot": 420,
+      "slot": 422,
       "drawn": [
         "die1",
         "fidget1",
@@ -1079,7 +1232,7 @@
       "name": "Warlord Player",
       "body": 1088,
       "kind": "people",
-      "slot": 421,
+      "slot": 423,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1123,7 +1276,7 @@
       "name": "Hunter Player",
       "body": 1089,
       "kind": "people",
-      "slot": 422,
+      "slot": 424,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1167,7 +1320,7 @@
       "name": "Assassin Player",
       "body": 1090,
       "kind": "people",
-      "slot": 423,
+      "slot": 425,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1211,7 +1364,7 @@
       "name": "Cleric Player",
       "body": 1091,
       "kind": "people",
-      "slot": 424,
+      "slot": 426,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1255,7 +1408,7 @@
       "name": "Bard Player",
       "body": 1092,
       "kind": "people",
-      "slot": 425,
+      "slot": 427,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1299,7 +1452,7 @@
       "name": "Beastmaster Player",
       "body": 1093,
       "kind": "people",
-      "slot": 426,
+      "slot": 428,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1343,7 +1496,7 @@
       "name": "Shapeshifter Player",
       "body": 1094,
       "kind": "people",
-      "slot": 427,
+      "slot": 429,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1387,7 +1540,7 @@
       "name": "Archmage Female Player",
       "body": 1095,
       "kind": "people",
-      "slot": 428,
+      "slot": 430,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1431,7 +1584,7 @@
       "name": "Cleric Male Player",
       "body": 1096,
       "kind": "people",
-      "slot": 429,
+      "slot": 431,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1475,7 +1628,7 @@
       "name": "Summoner Male Player",
       "body": 1097,
       "kind": "people",
-      "slot": 430,
+      "slot": 432,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1519,7 +1672,7 @@
       "name": "Bulwark Female Player",
       "body": 1098,
       "kind": "people",
-      "slot": 431,
+      "slot": 433,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1563,7 +1716,7 @@
       "name": "Warlord Female Player",
       "body": 1099,
       "kind": "people",
-      "slot": 432,
+      "slot": 434,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -1607,7 +1760,7 @@
       "name": "Innkeeper A",
       "body": 1100,
       "kind": "people",
-      "slot": 433,
+      "slot": 435,
       "drawn": [
         "die1",
         "fidget1",
@@ -1652,7 +1805,7 @@
       "name": "Innkeeper B",
       "body": 1101,
       "kind": "people",
-      "slot": 434,
+      "slot": 436,
       "drawn": [
         "die1",
         "fidget1",
@@ -1697,7 +1850,7 @@
       "name": "Innkeeper C",
       "body": 1102,
       "kind": "people",
-      "slot": 435,
+      "slot": 437,
       "drawn": [
         "die1",
         "fidget1",
@@ -1742,7 +1895,7 @@
       "name": "Armorer A",
       "body": 1103,
       "kind": "people",
-      "slot": 436,
+      "slot": 438,
       "drawn": [
         "die1",
         "fidget1",
@@ -1787,7 +1940,7 @@
       "name": "Armorer B",
       "body": 1104,
       "kind": "people",
-      "slot": 437,
+      "slot": 439,
       "drawn": [
         "die1",
         "fidget1",
@@ -1832,7 +1985,7 @@
       "name": "Armorer C",
       "body": 1105,
       "kind": "people",
-      "slot": 438,
+      "slot": 440,
       "drawn": [
         "die1",
         "fidget1",
@@ -1877,7 +2030,7 @@
       "name": "Weaponsmith A",
       "body": 1106,
       "kind": "people",
-      "slot": 439,
+      "slot": 441,
       "drawn": [
         "die1",
         "fidget1",
@@ -1922,7 +2075,7 @@
       "name": "Weaponsmith B",
       "body": 1107,
       "kind": "people",
-      "slot": 440,
+      "slot": 442,
       "drawn": [
         "die1",
         "fidget1",
@@ -1967,7 +2120,7 @@
       "name": "Weaponsmith C",
       "body": 1108,
       "kind": "people",
-      "slot": 441,
+      "slot": 443,
       "drawn": [
         "die1",
         "fidget1",
@@ -2012,7 +2165,7 @@
       "name": "Banker A",
       "body": 1109,
       "kind": "people",
-      "slot": 442,
+      "slot": 444,
       "drawn": [
         "die1",
         "fidget1",
@@ -2057,7 +2210,7 @@
       "name": "Banker B",
       "body": 1110,
       "kind": "people",
-      "slot": 443,
+      "slot": 445,
       "drawn": [
         "die1",
         "fidget1",
@@ -2102,7 +2255,7 @@
       "name": "Banker C",
       "body": 1111,
       "kind": "people",
-      "slot": 444,
+      "slot": 446,
       "drawn": [
         "die1",
         "fidget1",
@@ -2147,7 +2300,7 @@
       "name": "Minter A",
       "body": 1112,
       "kind": "people",
-      "slot": 445,
+      "slot": 447,
       "drawn": [
         "die1",
         "fidget1",
@@ -2192,7 +2345,7 @@
       "name": "Minter B",
       "body": 1113,
       "kind": "people",
-      "slot": 446,
+      "slot": 448,
       "drawn": [
         "die1",
         "fidget1",
@@ -2237,7 +2390,7 @@
       "name": "Minter C",
       "body": 1114,
       "kind": "people",
-      "slot": 447,
+      "slot": 449,
       "drawn": [
         "die1",
         "fidget1",
@@ -2282,7 +2435,7 @@
       "name": "Provisioner A",
       "body": 1115,
       "kind": "people",
-      "slot": 448,
+      "slot": 450,
       "drawn": [
         "die1",
         "fidget1",
@@ -2327,7 +2480,7 @@
       "name": "Provisioner B",
       "body": 1116,
       "kind": "people",
-      "slot": 449,
+      "slot": 451,
       "drawn": [
         "die1",
         "fidget1",
@@ -2372,7 +2525,7 @@
       "name": "Provisioner C",
       "body": 1117,
       "kind": "people",
-      "slot": 450,
+      "slot": 452,
       "drawn": [
         "die1",
         "fidget1",
@@ -2417,7 +2570,7 @@
       "name": "Cobbler A",
       "body": 1118,
       "kind": "people",
-      "slot": 451,
+      "slot": 453,
       "drawn": [
         "die1",
         "fidget1",
@@ -2462,7 +2615,7 @@
       "name": "Cobbler B",
       "body": 1119,
       "kind": "people",
-      "slot": 452,
+      "slot": 454,
       "drawn": [
         "die1",
         "fidget1",
@@ -2507,7 +2660,7 @@
       "name": "Cobbler C",
       "body": 1120,
       "kind": "people",
-      "slot": 453,
+      "slot": 455,
       "drawn": [
         "die1",
         "fidget1",
@@ -2552,7 +2705,7 @@
       "name": "Fisherman A",
       "body": 1121,
       "kind": "people",
-      "slot": 454,
+      "slot": 456,
       "drawn": [
         "die1",
         "fidget1",
@@ -2597,7 +2750,7 @@
       "name": "Fisherman B",
       "body": 1122,
       "kind": "people",
-      "slot": 455,
+      "slot": 457,
       "drawn": [
         "die1",
         "fidget1",
@@ -2642,7 +2795,7 @@
       "name": "Fisherman C",
       "body": 1123,
       "kind": "people",
-      "slot": 456,
+      "slot": 458,
       "drawn": [
         "die1",
         "fidget1",
@@ -2687,7 +2840,7 @@
       "name": "Butcher A",
       "body": 1124,
       "kind": "people",
-      "slot": 457,
+      "slot": 459,
       "drawn": [
         "die1",
         "fidget1",
@@ -2732,7 +2885,7 @@
       "name": "Butcher B",
       "body": 1125,
       "kind": "people",
-      "slot": 458,
+      "slot": 460,
       "drawn": [
         "die1",
         "fidget1",
@@ -2777,7 +2930,7 @@
       "name": "Butcher C",
       "body": 1126,
       "kind": "people",
-      "slot": 459,
+      "slot": 461,
       "drawn": [
         "die1",
         "fidget1",
@@ -2822,7 +2975,7 @@
       "name": "Healer A",
       "body": 1127,
       "kind": "people",
-      "slot": 460,
+      "slot": 462,
       "drawn": [
         "die1",
         "fidget1",
@@ -2867,7 +3020,7 @@
       "name": "Healer B",
       "body": 1128,
       "kind": "people",
-      "slot": 461,
+      "slot": 463,
       "drawn": [
         "die1",
         "fidget1",
@@ -2912,7 +3065,7 @@
       "name": "Healer C",
       "body": 1129,
       "kind": "people",
-      "slot": 462,
+      "slot": 464,
       "drawn": [
         "die1",
         "fidget1",
@@ -2957,7 +3110,7 @@
       "name": "Tavernkeeper A",
       "body": 1130,
       "kind": "people",
-      "slot": 463,
+      "slot": 465,
       "drawn": [
         "die1",
         "fidget1",
@@ -3002,7 +3155,7 @@
       "name": "Tavernkeeper B",
       "body": 1131,
       "kind": "people",
-      "slot": 464,
+      "slot": 466,
       "drawn": [
         "die1",
         "fidget1",
@@ -3047,7 +3200,7 @@
       "name": "Tavernkeeper C",
       "body": 1132,
       "kind": "people",
-      "slot": 465,
+      "slot": 467,
       "drawn": [
         "die1",
         "fidget1",
@@ -3092,7 +3245,7 @@
       "name": "Waiter A",
       "body": 1133,
       "kind": "people",
-      "slot": 466,
+      "slot": 468,
       "drawn": [
         "die1",
         "fidget1",
@@ -3137,7 +3290,7 @@
       "name": "Waiter B",
       "body": 1134,
       "kind": "people",
-      "slot": 467,
+      "slot": 469,
       "drawn": [
         "die1",
         "fidget1",
@@ -3182,7 +3335,7 @@
       "name": "Waiter C",
       "body": 1135,
       "kind": "people",
-      "slot": 468,
+      "slot": 470,
       "drawn": [
         "die1",
         "fidget1",
@@ -3227,7 +3380,7 @@
       "name": "Cook A",
       "body": 1136,
       "kind": "people",
-      "slot": 469,
+      "slot": 471,
       "drawn": [
         "die1",
         "fidget1",
@@ -3272,7 +3425,7 @@
       "name": "Cook B",
       "body": 1137,
       "kind": "people",
-      "slot": 470,
+      "slot": 472,
       "drawn": [
         "die1",
         "fidget1",
@@ -3317,7 +3470,7 @@
       "name": "Cook C",
       "body": 1138,
       "kind": "people",
-      "slot": 471,
+      "slot": 473,
       "drawn": [
         "die1",
         "fidget1",
@@ -3362,7 +3515,7 @@
       "name": "Baker A",
       "body": 1139,
       "kind": "people",
-      "slot": 472,
+      "slot": 474,
       "drawn": [
         "die1",
         "fidget1",
@@ -3407,7 +3560,7 @@
       "name": "Baker B",
       "body": 1140,
       "kind": "people",
-      "slot": 473,
+      "slot": 475,
       "drawn": [
         "die1",
         "fidget1",
@@ -3452,7 +3605,7 @@
       "name": "Baker C",
       "body": 1141,
       "kind": "people",
-      "slot": 474,
+      "slot": 476,
       "drawn": [
         "die1",
         "fidget1",
@@ -3497,7 +3650,7 @@
       "name": "Animaltrainer A",
       "body": 1142,
       "kind": "people",
-      "slot": 475,
+      "slot": 477,
       "drawn": [
         "die1",
         "fidget1",
@@ -3542,7 +3695,7 @@
       "name": "Animaltrainer B",
       "body": 1143,
       "kind": "people",
-      "slot": 476,
+      "slot": 478,
       "drawn": [
         "die1",
         "fidget1",
@@ -3587,7 +3740,7 @@
       "name": "Animaltrainer C",
       "body": 1144,
       "kind": "people",
-      "slot": 477,
+      "slot": 479,
       "drawn": [
         "die1",
         "fidget1",
@@ -3632,7 +3785,7 @@
       "name": "Shipwright A",
       "body": 1145,
       "kind": "people",
-      "slot": 478,
+      "slot": 480,
       "drawn": [
         "die1",
         "fidget1",
@@ -3677,7 +3830,7 @@
       "name": "Shipwright B",
       "body": 1146,
       "kind": "people",
-      "slot": 479,
+      "slot": 481,
       "drawn": [
         "die1",
         "fidget1",
@@ -3722,7 +3875,7 @@
       "name": "Shipwright C",
       "body": 1147,
       "kind": "people",
-      "slot": 480,
+      "slot": 482,
       "drawn": [
         "die1",
         "fidget1",
@@ -3767,7 +3920,7 @@
       "name": "Herbalist A",
       "body": 1148,
       "kind": "people",
-      "slot": 481,
+      "slot": 483,
       "drawn": [
         "die1",
         "fidget1",
@@ -3812,7 +3965,7 @@
       "name": "Herbalist B",
       "body": 1149,
       "kind": "people",
-      "slot": 482,
+      "slot": 484,
       "drawn": [
         "die1",
         "fidget1",
@@ -3857,7 +4010,7 @@
       "name": "Herbalist C",
       "body": 1150,
       "kind": "people",
-      "slot": 483,
+      "slot": 485,
       "drawn": [
         "die1",
         "fidget1",
@@ -3902,7 +4055,7 @@
       "name": "Carpenter A",
       "body": 1151,
       "kind": "people",
-      "slot": 484,
+      "slot": 486,
       "drawn": [
         "die1",
         "fidget1",
@@ -3947,7 +4100,7 @@
       "name": "Carpenter B",
       "body": 1152,
       "kind": "people",
-      "slot": 485,
+      "slot": 487,
       "drawn": [
         "die1",
         "fidget1",
@@ -3992,7 +4145,7 @@
       "name": "Carpenter C",
       "body": 1153,
       "kind": "people",
-      "slot": 486,
+      "slot": 488,
       "drawn": [
         "die1",
         "fidget1",
@@ -4037,7 +4190,7 @@
       "name": "Architect A",
       "body": 1154,
       "kind": "people",
-      "slot": 487,
+      "slot": 489,
       "drawn": [
         "die1",
         "fidget1",
@@ -4082,7 +4235,7 @@
       "name": "Architect B",
       "body": 1155,
       "kind": "people",
-      "slot": 488,
+      "slot": 490,
       "drawn": [
         "die1",
         "fidget1",
@@ -4127,7 +4280,7 @@
       "name": "Architect C",
       "body": 1156,
       "kind": "people",
-      "slot": 489,
+      "slot": 491,
       "drawn": [
         "die1",
         "fidget1",
@@ -4172,7 +4325,7 @@
       "name": "Mapmaker A",
       "body": 1157,
       "kind": "people",
-      "slot": 490,
+      "slot": 492,
       "drawn": [
         "die1",
         "fidget1",
@@ -4217,7 +4370,7 @@
       "name": "Mapmaker B",
       "body": 1158,
       "kind": "people",
-      "slot": 491,
+      "slot": 493,
       "drawn": [
         "die1",
         "fidget1",
@@ -4262,7 +4415,7 @@
       "name": "Mapmaker C",
       "body": 1159,
       "kind": "people",
-      "slot": 492,
+      "slot": 494,
       "drawn": [
         "die1",
         "fidget1",
@@ -4307,7 +4460,7 @@
       "name": "Tinker A",
       "body": 1160,
       "kind": "people",
-      "slot": 493,
+      "slot": 495,
       "drawn": [
         "die1",
         "fidget1",
@@ -4352,7 +4505,7 @@
       "name": "Tinker B",
       "body": 1161,
       "kind": "people",
-      "slot": 494,
+      "slot": 496,
       "drawn": [
         "die1",
         "fidget1",
@@ -4397,7 +4550,7 @@
       "name": "Tinker C",
       "body": 1162,
       "kind": "people",
-      "slot": 495,
+      "slot": 497,
       "drawn": [
         "die1",
         "fidget1",
@@ -4442,7 +4595,7 @@
       "name": "Jeweler A",
       "body": 1163,
       "kind": "people",
-      "slot": 496,
+      "slot": 498,
       "drawn": [
         "die1",
         "fidget1",
@@ -4487,7 +4640,7 @@
       "name": "Jeweler B",
       "body": 1164,
       "kind": "people",
-      "slot": 497,
+      "slot": 499,
       "drawn": [
         "die1",
         "fidget1",
@@ -4532,7 +4685,7 @@
       "name": "Jeweler C",
       "body": 1165,
       "kind": "people",
-      "slot": 498,
+      "slot": 500,
       "drawn": [
         "die1",
         "fidget1",
@@ -4577,7 +4730,7 @@
       "name": "Tanner A",
       "body": 1166,
       "kind": "people",
-      "slot": 499,
+      "slot": 501,
       "drawn": [
         "die1",
         "fidget1",
@@ -4622,7 +4775,7 @@
       "name": "Tanner B",
       "body": 1167,
       "kind": "people",
-      "slot": 500,
+      "slot": 502,
       "drawn": [
         "die1",
         "fidget1",
@@ -4667,7 +4820,7 @@
       "name": "Tanner C",
       "body": 1168,
       "kind": "people",
-      "slot": 501,
+      "slot": 503,
       "drawn": [
         "die1",
         "fidget1",
@@ -4712,7 +4865,7 @@
       "name": "Hairstylist A",
       "body": 1169,
       "kind": "people",
-      "slot": 502,
+      "slot": 504,
       "drawn": [
         "die1",
         "fidget1",
@@ -4757,7 +4910,7 @@
       "name": "Hairstylist B",
       "body": 1170,
       "kind": "people",
-      "slot": 503,
+      "slot": 505,
       "drawn": [
         "die1",
         "fidget1",
@@ -4802,7 +4955,7 @@
       "name": "Hairstylist C",
       "body": 1171,
       "kind": "people",
-      "slot": 504,
+      "slot": 506,
       "drawn": [
         "die1",
         "fidget1",
@@ -4847,7 +5000,7 @@
       "name": "Scribe A",
       "body": 1172,
       "kind": "people",
-      "slot": 505,
+      "slot": 507,
       "drawn": [
         "die1",
         "fidget1",
@@ -4892,7 +5045,7 @@
       "name": "Scribe B",
       "body": 1173,
       "kind": "people",
-      "slot": 506,
+      "slot": 508,
       "drawn": [
         "die1",
         "fidget1",
@@ -4937,7 +5090,7 @@
       "name": "Scribe C",
       "body": 1174,
       "kind": "people",
-      "slot": 507,
+      "slot": 509,
       "drawn": [
         "die1",
         "fidget1",
@@ -4982,7 +5135,7 @@
       "name": "Bowyer A",
       "body": 1175,
       "kind": "people",
-      "slot": 508,
+      "slot": 510,
       "drawn": [
         "die1",
         "fidget1",
@@ -5027,7 +5180,7 @@
       "name": "Bowyer B",
       "body": 1176,
       "kind": "people",
-      "slot": 509,
+      "slot": 511,
       "drawn": [
         "die1",
         "fidget1",
@@ -5072,7 +5225,7 @@
       "name": "Bowyer C",
       "body": 1177,
       "kind": "people",
-      "slot": 510,
+      "slot": 512,
       "drawn": [
         "die1",
         "fidget1",
@@ -5117,7 +5270,7 @@
       "name": "Farmer A",
       "body": 1178,
       "kind": "people",
-      "slot": 511,
+      "slot": 513,
       "drawn": [
         "die1",
         "fidget1",
@@ -5162,7 +5315,7 @@
       "name": "Farmer B",
       "body": 1179,
       "kind": "people",
-      "slot": 512,
+      "slot": 514,
       "drawn": [
         "die1",
         "fidget1",
@@ -5207,7 +5360,7 @@
       "name": "Farmer C",
       "body": 1180,
       "kind": "people",
-      "slot": 513,
+      "slot": 515,
       "drawn": [
         "die1",
         "fidget1",
@@ -5252,7 +5405,7 @@
       "name": "Bard Vendor A",
       "body": 1181,
       "kind": "people",
-      "slot": 514,
+      "slot": 516,
       "drawn": [
         "die1",
         "fidget1",
@@ -5297,7 +5450,7 @@
       "name": "Bard Vendor B",
       "body": 1182,
       "kind": "people",
-      "slot": 515,
+      "slot": 517,
       "drawn": [
         "die1",
         "fidget1",
@@ -5342,7 +5495,7 @@
       "name": "Bard Vendor C",
       "body": 1183,
       "kind": "people",
-      "slot": 516,
+      "slot": 518,
       "drawn": [
         "die1",
         "fidget1",
@@ -5387,7 +5540,7 @@
       "name": "Warriorguildmaster A",
       "body": 1184,
       "kind": "people",
-      "slot": 517,
+      "slot": 519,
       "drawn": [
         "die1",
         "fidget1",
@@ -5432,7 +5585,7 @@
       "name": "Warriorguildmaster B",
       "body": 1185,
       "kind": "people",
-      "slot": 518,
+      "slot": 520,
       "drawn": [
         "die1",
         "fidget1",
@@ -5477,7 +5630,7 @@
       "name": "Warriorguildmaster C",
       "body": 1186,
       "kind": "people",
-      "slot": 519,
+      "slot": 521,
       "drawn": [
         "die1",
         "fidget1",
@@ -5522,7 +5675,7 @@
       "name": "Minerguildmaster A",
       "body": 1187,
       "kind": "people",
-      "slot": 520,
+      "slot": 522,
       "drawn": [
         "die1",
         "fidget1",
@@ -5567,7 +5720,7 @@
       "name": "Minerguildmaster B",
       "body": 1188,
       "kind": "people",
-      "slot": 521,
+      "slot": 523,
       "drawn": [
         "die1",
         "fidget1",
@@ -5612,7 +5765,7 @@
       "name": "Minerguildmaster C",
       "body": 1189,
       "kind": "people",
-      "slot": 522,
+      "slot": 524,
       "drawn": [
         "die1",
         "fidget1",
@@ -5657,7 +5810,7 @@
       "name": "Thiefguildmaster A",
       "body": 1190,
       "kind": "people",
-      "slot": 523,
+      "slot": 525,
       "drawn": [
         "die1",
         "fidget1",
@@ -5702,7 +5855,7 @@
       "name": "Thiefguildmaster B",
       "body": 1191,
       "kind": "people",
-      "slot": 524,
+      "slot": 526,
       "drawn": [
         "die1",
         "fidget1",
@@ -5747,7 +5900,7 @@
       "name": "Thiefguildmaster C",
       "body": 1192,
       "kind": "people",
-      "slot": 525,
+      "slot": 527,
       "drawn": [
         "die1",
         "fidget1",
@@ -5792,7 +5945,7 @@
       "name": "Hunter Male Player",
       "body": 1193,
       "kind": "people",
-      "slot": 526,
+      "slot": 528,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -5836,7 +5989,7 @@
       "name": "Assassin Female Player",
       "body": 1194,
       "kind": "people",
-      "slot": 527,
+      "slot": 529,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -5880,7 +6033,7 @@
       "name": "Bard Female Player",
       "body": 1195,
       "kind": "people",
-      "slot": 528,
+      "slot": 530,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -5924,7 +6077,7 @@
       "name": "Beastmaster Female Player",
       "body": 1196,
       "kind": "people",
-      "slot": 529,
+      "slot": 531,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -5968,7 +6121,7 @@
       "name": "Shapeshifter Male Player",
       "body": 1197,
       "kind": "people",
-      "slot": 530,
+      "slot": 532,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -6012,7 +6165,7 @@
       "name": "Orc",
       "body": 1198,
       "kind": "monster",
-      "slot": 2,
+      "slot": 4,
       "drawn": [
         "attack1",
         "die1",
@@ -6044,7 +6197,7 @@
       "name": "Ettin",
       "body": 1199,
       "kind": "monster",
-      "slot": 3,
+      "slot": 5,
       "drawn": [
         "attack1",
         "die1",
@@ -6076,7 +6229,7 @@
       "name": "Troll",
       "body": 1200,
       "kind": "monster",
-      "slot": 4,
+      "slot": 6,
       "drawn": [
         "attack1",
         "die1",
@@ -6108,7 +6261,7 @@
       "name": "Ogre",
       "body": 1201,
       "kind": "monster",
-      "slot": 5,
+      "slot": 7,
       "drawn": [
         "attack1",
         "die1",
@@ -6140,7 +6293,7 @@
       "name": "Lizardman",
       "body": 1202,
       "kind": "monster",
-      "slot": 6,
+      "slot": 8,
       "drawn": [
         "attack1",
         "die1",
@@ -6172,7 +6325,7 @@
       "name": "Ratman",
       "body": 1203,
       "kind": "monster",
-      "slot": 7,
+      "slot": 9,
       "drawn": [
         "attack1",
         "die1",
@@ -6204,7 +6357,7 @@
       "name": "Headless One",
       "body": 1204,
       "kind": "monster",
-      "slot": 8,
+      "slot": 10,
       "drawn": [
         "attack1",
         "die1",
@@ -6236,7 +6389,7 @@
       "name": "Skeleton",
       "body": 1205,
       "kind": "monster",
-      "slot": 9,
+      "slot": 11,
       "drawn": [
         "attack1",
         "die1",
@@ -6268,7 +6421,7 @@
       "name": "Zombie",
       "body": 1206,
       "kind": "monster",
-      "slot": 10,
+      "slot": 12,
       "drawn": [
         "attack1",
         "die1",
@@ -6300,7 +6453,7 @@
       "name": "Ghoul",
       "body": 1207,
       "kind": "monster",
-      "slot": 11,
+      "slot": 13,
       "drawn": [
         "attack1",
         "die1",
@@ -6332,7 +6485,7 @@
       "name": "Harpy",
       "body": 1208,
       "kind": "monster",
-      "slot": 12,
+      "slot": 14,
       "drawn": [
         "attack1",
         "die1",
@@ -6364,7 +6517,7 @@
       "name": "Giant Spider",
       "body": 1209,
       "kind": "monster",
-      "slot": 13,
+      "slot": 15,
       "drawn": [
         "attack1",
         "die1",
@@ -6396,7 +6549,7 @@
       "name": "Gazer",
       "body": 1210,
       "kind": "monster",
-      "slot": 14,
+      "slot": 16,
       "drawn": [
         "attack1",
         "cast",
@@ -6428,7 +6581,7 @@
       "name": "Gargoyle",
       "body": 1211,
       "kind": "monster",
-      "slot": 15,
+      "slot": 17,
       "drawn": [
         "attack1",
         "die1",
@@ -6460,7 +6613,7 @@
       "name": "Corpser",
       "body": 1212,
       "kind": "monster",
-      "slot": 16,
+      "slot": 18,
       "drawn": [
         "attack1",
         "die1",
@@ -6492,7 +6645,7 @@
       "name": "Reaper",
       "body": 1213,
       "kind": "monster",
-      "slot": 17,
+      "slot": 19,
       "drawn": [
         "attack1",
         "cast",
@@ -6524,7 +6677,7 @@
       "name": "Water Elemental",
       "body": 1214,
       "kind": "monster",
-      "slot": 18,
+      "slot": 20,
       "drawn": [
         "attack1",
         "cast",
@@ -6809,7 +6962,7 @@
       "name": "Kraken",
       "body": 1226,
       "kind": "monster",
-      "slot": 19,
+      "slot": 21,
       "drawn": [
         "attack1",
         "die1",
@@ -6841,7 +6994,7 @@
       "name": "Sea Serpent",
       "body": 1227,
       "kind": "monster",
-      "slot": 20,
+      "slot": 22,
       "drawn": [
         "attack1",
         "die1",
@@ -6965,7 +7118,7 @@
       "name": "Bird",
       "body": 1232,
       "kind": "monster",
-      "slot": 21,
+      "slot": 23,
       "drawn": [
         "attack1",
         "die1",
@@ -7066,7 +7219,7 @@
       "name": "Eagle",
       "body": 1236,
       "kind": "monster",
-      "slot": 22,
+      "slot": 24,
       "drawn": [
         "attack1",
         "die1",
@@ -7098,7 +7251,7 @@
       "name": "Giant Serpent",
       "body": 1237,
       "kind": "monster",
-      "slot": 23,
+      "slot": 25,
       "drawn": [
         "attack1",
         "die1",
@@ -7199,7 +7352,7 @@
       "name": "Snake",
       "body": 1312,
       "kind": "monster",
-      "slot": 24,
+      "slot": 26,
       "drawn": [
         "attack1",
         "die1",
@@ -7231,7 +7384,7 @@
       "name": "Mongbat",
       "body": 1313,
       "kind": "monster",
-      "slot": 25,
+      "slot": 27,
       "drawn": [
         "attack1",
         "die1",
@@ -7263,7 +7416,7 @@
       "name": "Air Elemental",
       "body": 1314,
       "kind": "monster",
-      "slot": 26,
+      "slot": 28,
       "drawn": [
         "attack1",
         "cast",
@@ -7318,7 +7471,7 @@
       "name": "Orcish Mage",
       "body": 1316,
       "kind": "monster",
-      "slot": 27,
+      "slot": 29,
       "drawn": [
         "attack1",
         "cast",
@@ -7373,7 +7526,7 @@
       "name": "Wisp",
       "body": 1318,
       "kind": "monster",
-      "slot": 28,
+      "slot": 30,
       "drawn": [
         "attack1",
         "cast",
@@ -7405,7 +7558,7 @@
       "name": "Plague Spawn",
       "body": 1319,
       "kind": "monster",
-      "slot": 29,
+      "slot": 31,
       "drawn": [
         "attack1",
         "die1",
@@ -7437,7 +7590,7 @@
       "name": "Plague Beast",
       "body": 1320,
       "kind": "monster",
-      "slot": 30,
+      "slot": 32,
       "drawn": [
         "attack1",
         "die1",
@@ -7469,7 +7622,7 @@
       "name": "Silver Serpent",
       "body": 1321,
       "kind": "monster",
-      "slot": 31,
+      "slot": 33,
       "drawn": [
         "attack1",
         "die1",
@@ -7501,7 +7654,7 @@
       "name": "Slime",
       "body": 1322,
       "kind": "monster",
-      "slot": 32,
+      "slot": 34,
       "drawn": [
         "attack1",
         "die1",
@@ -7533,7 +7686,7 @@
       "name": "Bogling",
       "body": 1323,
       "kind": "monster",
-      "slot": 33,
+      "slot": 35,
       "drawn": [
         "attack1",
         "die1",
@@ -7565,7 +7718,7 @@
       "name": "Spectre",
       "body": 1324,
       "kind": "monster",
-      "slot": 34,
+      "slot": 36,
       "drawn": [
         "attack1",
         "cast",
@@ -7597,7 +7750,7 @@
       "name": "Earth Elemental",
       "body": 1326,
       "kind": "monster",
-      "slot": 35,
+      "slot": 37,
       "drawn": [
         "attack1",
         "cast",
@@ -7629,7 +7782,7 @@
       "name": "Imp",
       "body": 1327,
       "kind": "monster",
-      "slot": 36,
+      "slot": 38,
       "drawn": [
         "attack1",
         "cast",
@@ -7661,7 +7814,7 @@
       "name": "Scorpion",
       "body": 1328,
       "kind": "monster",
-      "slot": 37,
+      "slot": 39,
       "drawn": [
         "attack1",
         "die1",
@@ -7693,7 +7846,7 @@
       "name": "Acid Elemental",
       "body": 1329,
       "kind": "monster",
-      "slot": 38,
+      "slot": 40,
       "drawn": [
         "attack1",
         "cast",
@@ -7771,7 +7924,7 @@
       "name": "Gorilla",
       "body": 1332,
       "kind": "monster",
-      "slot": 39,
+      "slot": 41,
       "drawn": [
         "attack1",
         "die1",
@@ -7803,7 +7956,7 @@
       "name": "White Wolf",
       "body": 1333,
       "kind": "monster",
-      "slot": 40,
+      "slot": 42,
       "drawn": [
         "attack1",
         "die1",
@@ -7881,7 +8034,7 @@
       "name": "Titan",
       "body": 1336,
       "kind": "monster",
-      "slot": 41,
+      "slot": 43,
       "drawn": [
         "attack1",
         "die1",
@@ -7913,7 +8066,7 @@
       "name": "Whipping Vine",
       "body": 1337,
       "kind": "monster",
-      "slot": 42,
+      "slot": 44,
       "drawn": [
         "attack1",
         "die1",
@@ -7945,7 +8098,7 @@
       "name": "Bog Thing",
       "body": 1338,
       "kind": "monster",
-      "slot": 43,
+      "slot": 45,
       "drawn": [
         "attack1",
         "die1",
@@ -7977,7 +8130,7 @@
       "name": "Orcish Lord",
       "body": 1339,
       "kind": "monster",
-      "slot": 44,
+      "slot": 46,
       "drawn": [
         "attack1",
         "die1",
@@ -8009,7 +8162,7 @@
       "name": "Ratman Archer",
       "body": 1340,
       "kind": "monster",
-      "slot": 45,
+      "slot": 47,
       "drawn": [
         "attack1",
         "die1",
@@ -8041,7 +8194,7 @@
       "name": "Snow Leopard",
       "body": 1341,
       "kind": "monster",
-      "slot": 46,
+      "slot": 48,
       "drawn": [
         "attack1",
         "die1",
@@ -8073,7 +8226,7 @@
       "name": "Strong Mongbat",
       "body": 1342,
       "kind": "monster",
-      "slot": 47,
+      "slot": 49,
       "drawn": [
         "attack1",
         "die1",
@@ -8105,7 +8258,7 @@
       "name": "Daemon",
       "body": 1343,
       "kind": "monster",
-      "slot": 48,
+      "slot": 50,
       "drawn": [
         "attack1",
         "cast",
@@ -8137,7 +8290,7 @@
       "name": "Ice Snake",
       "body": 1344,
       "kind": "monster",
-      "slot": 49,
+      "slot": 51,
       "drawn": [
         "attack1",
         "die1",
@@ -8169,7 +8322,7 @@
       "name": "Tropical Bird",
       "body": 1345,
       "kind": "monster",
-      "slot": 50,
+      "slot": 52,
       "drawn": [
         "attack1",
         "die1",
@@ -8201,7 +8354,7 @@
       "name": "Corrosive Slime",
       "body": 1346,
       "kind": "monster",
-      "slot": 51,
+      "slot": 53,
       "drawn": [
         "attack1",
         "die1",
@@ -8233,7 +8386,7 @@
       "name": "Fire Elemental",
       "body": 1347,
       "kind": "monster",
-      "slot": 52,
+      "slot": 54,
       "drawn": [
         "attack1",
         "cast",
@@ -8265,7 +8418,7 @@
       "name": "Lich",
       "body": 1348,
       "kind": "monster",
-      "slot": 53,
+      "slot": 55,
       "drawn": [
         "attack1",
         "cast",
@@ -8320,7 +8473,7 @@
       "name": "Ice Serpent",
       "body": 1351,
       "kind": "monster",
-      "slot": 54,
+      "slot": 56,
       "drawn": [
         "attack1",
         "die1",
@@ -8349,10 +8502,33 @@
       }
     },
     {
+      "name": "Warcat",
+      "body": 1352,
+      "kind": "animal",
+      "slot": 231,
+      "drawn": [
+        "attack1",
+        "attack2",
+        "die1",
+        "fidget1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "fidget2": "fidget1",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
       "name": "Hell Hound",
       "body": 1353,
       "kind": "monster",
-      "slot": 55,
+      "slot": 57,
       "drawn": [
         "attack1",
         "die1",
@@ -8384,7 +8560,7 @@
       "name": "Poison Elemental",
       "body": 1354,
       "kind": "monster",
-      "slot": 56,
+      "slot": 58,
       "drawn": [
         "attack1",
         "cast",
@@ -8416,7 +8592,7 @@
       "name": "Giant Rat",
       "body": 1355,
       "kind": "animal",
-      "slot": 231,
+      "slot": 232,
       "drawn": [
         "attack1",
         "die1",
@@ -8439,7 +8615,7 @@
       "name": "Doppleganger",
       "body": 1356,
       "kind": "monster",
-      "slot": 57,
+      "slot": 59,
       "drawn": [
         "attack1",
         "die1",
@@ -8471,7 +8647,7 @@
       "name": "Changeling",
       "body": 1357,
       "kind": "animal",
-      "slot": 232,
+      "slot": 233,
       "drawn": [
         "attack1",
         "die1",
@@ -8491,42 +8667,33 @@
       }
     },
     {
-      "name": "Drake",
-      "body": 1360,
-      "kind": "monster",
-      "slot": 58,
+      "name": "Warhound",
+      "body": 1358,
+      "kind": "animal",
+      "slot": 234,
       "drawn": [
         "attack1",
+        "attack2",
         "die1",
-        "gethit1",
+        "fidget1",
+        "gethit",
+        "run",
         "stand",
         "walk"
       ],
       "borrowed": {
-        "die2": "die1",
-        "attack2": "attack1",
-        "attack3": "attack1",
-        "misc1": "stand",
-        "misc2": "stand",
-        "misc3": "stand",
-        "stumble": "gethit1",
-        "slapground": "attack1",
-        "cast": "attack1",
-        "misc4": "stand",
-        "gethit2": "gethit1",
-        "gethit3": "gethit1",
-        "fidget1": "stand",
-        "fidget2": "stand",
-        "fly": "walk",
-        "land": "stand",
-        "dieinflight": "die1"
+        "eat": "stand",
+        "alert": "stand",
+        "fidget2": "fidget1",
+        "liedown": "die1",
+        "die2": "die1"
       }
     },
     {
-      "name": "Snow Elemental",
-      "body": 1361,
+      "name": "Drake",
+      "body": 1360,
       "kind": "monster",
-      "slot": 59,
+      "slot": 60,
       "drawn": [
         "attack1",
         "cast",
@@ -8555,10 +8722,65 @@
       }
     },
     {
+      "name": "Snow Elemental",
+      "body": 1361,
+      "kind": "monster",
+      "slot": 61,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
+      "name": "Warfowl",
+      "body": 1363,
+      "kind": "animal",
+      "slot": 235,
+      "drawn": [
+        "attack1",
+        "attack2",
+        "die1",
+        "fidget1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "fidget2": "fidget1",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
       "name": "Wyvern",
       "body": 1364,
       "kind": "monster",
-      "slot": 60,
+      "slot": 62,
       "drawn": [
         "attack1",
         "die1",
@@ -8590,7 +8812,7 @@
       "name": "Ratman Mage",
       "body": 1365,
       "kind": "monster",
-      "slot": 61,
+      "slot": 63,
       "drawn": [
         "attack1",
         "cast",
@@ -8622,7 +8844,7 @@
       "name": "Bull Frog",
       "body": 1366,
       "kind": "monster",
-      "slot": 62,
+      "slot": 64,
       "drawn": [
         "attack1",
         "die1",
@@ -8654,7 +8876,7 @@
       "name": "Wraith",
       "body": 1367,
       "kind": "monster",
-      "slot": 63,
+      "slot": 65,
       "drawn": [
         "attack1",
         "cast",
@@ -8686,7 +8908,7 @@
       "name": "Cyclops",
       "body": 1368,
       "kind": "monster",
-      "slot": 64,
+      "slot": 66,
       "drawn": [
         "attack1",
         "die1",
@@ -8718,7 +8940,7 @@
       "name": "Balron",
       "body": 1369,
       "kind": "monster",
-      "slot": 65,
+      "slot": 67,
       "drawn": [
         "attack1",
         "cast",
@@ -8750,7 +8972,7 @@
       "name": "Ophidian Warrior",
       "body": 1370,
       "kind": "monster",
-      "slot": 66,
+      "slot": 68,
       "drawn": [
         "attack1",
         "die1",
@@ -8782,7 +9004,7 @@
       "name": "Frost Troll",
       "body": 1371,
       "kind": "monster",
-      "slot": 67,
+      "slot": 69,
       "drawn": [
         "attack1",
         "die1",
@@ -8814,7 +9036,7 @@
       "name": "Black Solen Worker",
       "body": 1372,
       "kind": "monster",
-      "slot": 68,
+      "slot": 70,
       "drawn": [
         "attack1",
         "die1",
@@ -8846,7 +9068,7 @@
       "name": "Succubus",
       "body": 1373,
       "kind": "monster",
-      "slot": 69,
+      "slot": 71,
       "drawn": [
         "attack1",
         "cast",
@@ -8878,7 +9100,7 @@
       "name": "Giant Toad",
       "body": 1374,
       "kind": "monster",
-      "slot": 70,
+      "slot": 72,
       "drawn": [
         "attack1",
         "die1",
@@ -8910,7 +9132,7 @@
       "name": "Shade",
       "body": 1375,
       "kind": "monster",
-      "slot": 71,
+      "slot": 73,
       "drawn": [
         "attack1",
         "cast",
@@ -8942,7 +9164,7 @@
       "name": "Lava Snake",
       "body": 1376,
       "kind": "monster",
-      "slot": 72,
+      "slot": 74,
       "drawn": [
         "attack1",
         "die1",
@@ -8974,7 +9196,7 @@
       "name": "Ice Elemental",
       "body": 1377,
       "kind": "monster",
-      "slot": 73,
+      "slot": 75,
       "drawn": [
         "attack1",
         "cast",
@@ -9006,7 +9228,7 @@
       "name": "Ophidian Knight",
       "body": 1378,
       "kind": "monster",
-      "slot": 74,
+      "slot": 76,
       "drawn": [
         "attack1",
         "die1",
@@ -9038,7 +9260,7 @@
       "name": "Evil Mage",
       "body": 1379,
       "kind": "monster",
-      "slot": 75,
+      "slot": 77,
       "drawn": [
         "attack1",
         "cast",
@@ -9070,7 +9292,7 @@
       "name": "Juka Warrior",
       "body": 1380,
       "kind": "monster",
-      "slot": 76,
+      "slot": 78,
       "drawn": [
         "attack1",
         "die1",
@@ -9102,9 +9324,10 @@
       "name": "Dragon",
       "body": 1381,
       "kind": "monster",
-      "slot": 77,
+      "slot": 79,
       "drawn": [
         "attack1",
+        "cast",
         "die1",
         "gethit1",
         "stand",
@@ -9119,7 +9342,6 @@
         "misc3": "stand",
         "stumble": "gethit1",
         "slapground": "attack1",
-        "cast": "attack1",
         "misc4": "stand",
         "gethit2": "gethit1",
         "gethit3": "gethit1",
@@ -9134,7 +9356,7 @@
       "name": "Plague Beast Lord",
       "body": 1382,
       "kind": "monster",
-      "slot": 78,
+      "slot": 80,
       "drawn": [
         "attack1",
         "die1",
@@ -9166,7 +9388,7 @@
       "name": "Szavetra",
       "body": 1383,
       "kind": "monster",
-      "slot": 79,
+      "slot": 81,
       "drawn": [
         "attack1",
         "cast",
@@ -9198,7 +9420,7 @@
       "name": "Ophidian Mage",
       "body": 1384,
       "kind": "monster",
-      "slot": 80,
+      "slot": 82,
       "drawn": [
         "attack1",
         "cast",
@@ -9230,7 +9452,7 @@
       "name": "Terathan Drone",
       "body": 1385,
       "kind": "monster",
-      "slot": 81,
+      "slot": 83,
       "drawn": [
         "attack1",
         "die1",
@@ -9262,7 +9484,7 @@
       "name": "Terathan Warrior",
       "body": 1386,
       "kind": "monster",
-      "slot": 82,
+      "slot": 84,
       "drawn": [
         "attack1",
         "die1",
@@ -9294,7 +9516,7 @@
       "name": "Chiikkaha",
       "body": 1387,
       "kind": "monster",
-      "slot": 83,
+      "slot": 85,
       "drawn": [
         "attack1",
         "cast",
@@ -9323,10 +9545,33 @@
       }
     },
     {
+      "name": "Warfowl (saddled)",
+      "body": 1388,
+      "kind": "animal",
+      "slot": 236,
+      "drawn": [
+        "attack1",
+        "attack2",
+        "die1",
+        "fidget1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "fidget2": "fidget1",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
       "name": "Mummy",
       "body": 1389,
       "kind": "monster",
-      "slot": 84,
+      "slot": 86,
       "drawn": [
         "attack1",
         "die1",
@@ -9358,7 +9603,7 @@
       "name": "Lava Lizard",
       "body": 1390,
       "kind": "animal",
-      "slot": 233,
+      "slot": 237,
       "drawn": [
         "attack1",
         "die1",
@@ -9381,7 +9626,7 @@
       "name": "Ophidian Matriarch",
       "body": 1391,
       "kind": "monster",
-      "slot": 85,
+      "slot": 87,
       "drawn": [
         "attack1",
         "cast",
@@ -9413,7 +9658,7 @@
       "name": "Ophidian Archmage",
       "body": 1392,
       "kind": "monster",
-      "slot": 86,
+      "slot": 88,
       "drawn": [
         "attack1",
         "cast",
@@ -9445,7 +9690,7 @@
       "name": "Crystal Wisp",
       "body": 1393,
       "kind": "monster",
-      "slot": 87,
+      "slot": 89,
       "drawn": [
         "attack1",
         "cast",
@@ -9477,7 +9722,7 @@
       "name": "Dread Spider",
       "body": 1394,
       "kind": "monster",
-      "slot": 88,
+      "slot": 90,
       "drawn": [
         "attack1",
         "die1",
@@ -9509,7 +9754,7 @@
       "name": "Bone Knight",
       "body": 1395,
       "kind": "monster",
-      "slot": 89,
+      "slot": 91,
       "drawn": [
         "attack1",
         "die1",
@@ -9541,7 +9786,7 @@
       "name": "Ogre Lord",
       "body": 1396,
       "kind": "monster",
-      "slot": 90,
+      "slot": 92,
       "drawn": [
         "attack1",
         "die1",
@@ -9573,7 +9818,7 @@
       "name": "Hell Cat",
       "body": 1397,
       "kind": "animal",
-      "slot": 234,
+      "slot": 238,
       "drawn": [
         "attack1",
         "die1",
@@ -9596,7 +9841,7 @@
       "name": "Evil Mage Lord",
       "body": 1398,
       "kind": "monster",
-      "slot": 91,
+      "slot": 93,
       "drawn": [
         "attack1",
         "cast",
@@ -9628,7 +9873,7 @@
       "name": "Orc Captain",
       "body": 1399,
       "kind": "monster",
-      "slot": 92,
+      "slot": 94,
       "drawn": [
         "attack1",
         "die1",
@@ -9660,7 +9905,7 @@
       "name": "Black Solen Warrior",
       "body": 1653,
       "kind": "monster",
-      "slot": 93,
+      "slot": 95,
       "drawn": [
         "attack1",
         "die1",
@@ -9692,7 +9937,7 @@
       "name": "Skeletal Knight",
       "body": 1654,
       "kind": "monster",
-      "slot": 94,
+      "slot": 96,
       "drawn": [
         "attack1",
         "die1",
@@ -9724,7 +9969,7 @@
       "name": "Dull Copper Elemental",
       "body": 1655,
       "kind": "monster",
-      "slot": 95,
+      "slot": 97,
       "drawn": [
         "attack1",
         "cast",
@@ -9756,7 +10001,7 @@
       "name": "Shadow Fiend",
       "body": 1657,
       "kind": "monster",
-      "slot": 96,
+      "slot": 98,
       "drawn": [
         "attack1",
         "cast",
@@ -9788,7 +10033,7 @@
       "name": "Gazer Larva",
       "body": 1659,
       "kind": "monster",
-      "slot": 97,
+      "slot": 99,
       "drawn": [
         "attack1",
         "cast",
@@ -9820,7 +10065,7 @@
       "name": "Bone Magi",
       "body": 1660,
       "kind": "monster",
-      "slot": 98,
+      "slot": 100,
       "drawn": [
         "attack1",
         "cast",
@@ -9852,7 +10097,7 @@
       "name": "Desert Ostard",
       "body": 1661,
       "kind": "animal",
-      "slot": 235,
+      "slot": 239,
       "drawn": [
         "attack1",
         "die1",
@@ -9875,7 +10120,7 @@
       "name": "Terathan Avenger",
       "body": 1662,
       "kind": "monster",
-      "slot": 99,
+      "slot": 101,
       "drawn": [
         "attack1",
         "cast",
@@ -9907,7 +10152,7 @@
       "name": "Orc Bomber",
       "body": 1663,
       "kind": "monster",
-      "slot": 100,
+      "slot": 102,
       "drawn": [
         "attack1",
         "die1",
@@ -9939,7 +10184,7 @@
       "name": "Stone Harpy",
       "body": 1664,
       "kind": "monster",
-      "slot": 101,
+      "slot": 103,
       "drawn": [
         "attack1",
         "die1",
@@ -9971,7 +10216,7 @@
       "name": "Swamp Dragon",
       "body": 1665,
       "kind": "monster",
-      "slot": 102,
+      "slot": 104,
       "drawn": [
         "attack1",
         "die1",
@@ -10003,7 +10248,7 @@
       "name": "Terathan Matriarch",
       "body": 1666,
       "kind": "monster",
-      "slot": 103,
+      "slot": 105,
       "drawn": [
         "attack1",
         "cast",
@@ -10035,7 +10280,7 @@
       "name": "Lava Serpent",
       "body": 1667,
       "kind": "monster",
-      "slot": 104,
+      "slot": 106,
       "drawn": [
         "attack1",
         "die1",
@@ -10067,7 +10312,7 @@
       "name": "Stone Gargoyle",
       "body": 1668,
       "kind": "monster",
-      "slot": 105,
+      "slot": 107,
       "drawn": [
         "attack1",
         "die1",
@@ -10099,7 +10344,7 @@
       "name": "Moug Guur",
       "body": 1670,
       "kind": "monster",
-      "slot": 106,
+      "slot": 108,
       "drawn": [
         "attack1",
         "die1",
@@ -10131,7 +10376,7 @@
       "name": "Blood Elemental",
       "body": 1671,
       "kind": "monster",
-      "slot": 107,
+      "slot": 109,
       "drawn": [
         "attack1",
         "cast",
@@ -10163,7 +10408,7 @@
       "name": "Nightmare",
       "body": 1744,
       "kind": "monster",
-      "slot": 108,
+      "slot": 110,
       "drawn": [
         "attack1",
         "attack2",
@@ -10195,7 +10440,7 @@
       "name": "Thrasher",
       "body": 1745,
       "kind": "animal",
-      "slot": 236,
+      "slot": 240,
       "drawn": [
         "attack1",
         "die1",
@@ -10218,7 +10463,7 @@
       "name": "Coil",
       "body": 1746,
       "kind": "monster",
-      "slot": 109,
+      "slot": 111,
       "drawn": [
         "attack1",
         "die1",
@@ -10250,7 +10495,7 @@
       "name": "Lich Lord",
       "body": 1747,
       "kind": "monster",
-      "slot": 110,
+      "slot": 112,
       "drawn": [
         "attack1",
         "cast",
@@ -10282,7 +10527,7 @@
       "name": "Gargoyle Enforcer",
       "body": 1749,
       "kind": "monster",
-      "slot": 111,
+      "slot": 113,
       "drawn": [
         "attack1",
         "die1",
@@ -10314,7 +10559,7 @@
       "name": "Gargoyle Destroyer",
       "body": 1750,
       "kind": "monster",
-      "slot": 112,
+      "slot": 114,
       "drawn": [
         "attack1",
         "die1",
@@ -10346,7 +10591,7 @@
       "name": "Efreet",
       "body": 1752,
       "kind": "monster",
-      "slot": 113,
+      "slot": 115,
       "drawn": [
         "attack1",
         "cast",
@@ -10378,7 +10623,7 @@
       "name": "Frenzied Ostard",
       "body": 1753,
       "kind": "animal",
-      "slot": 237,
+      "slot": 241,
       "drawn": [
         "attack1",
         "die1",
@@ -10401,7 +10646,7 @@
       "name": "Orc Brute",
       "body": 1754,
       "kind": "monster",
-      "slot": 114,
+      "slot": 116,
       "drawn": [
         "attack1",
         "die1",
@@ -10433,7 +10678,7 @@
       "name": "Saliva",
       "body": 1756,
       "kind": "monster",
-      "slot": 115,
+      "slot": 117,
       "drawn": [
         "attack1",
         "die1",
@@ -10465,7 +10710,7 @@
       "name": "Skeletal Mage",
       "body": 1757,
       "kind": "monster",
-      "slot": 116,
+      "slot": 118,
       "drawn": [
         "attack1",
         "cast",
@@ -10497,7 +10742,7 @@
       "name": "Chaos Daemon",
       "body": 1763,
       "kind": "monster",
-      "slot": 117,
+      "slot": 119,
       "drawn": [
         "attack1",
         "cast",
@@ -10529,7 +10774,7 @@
       "name": "Moloch",
       "body": 1764,
       "kind": "monster",
-      "slot": 118,
+      "slot": 120,
       "drawn": [
         "attack1",
         "cast",
@@ -10561,7 +10806,7 @@
       "name": "Crystal Vortex",
       "body": 1765,
       "kind": "monster",
-      "slot": 119,
+      "slot": 121,
       "drawn": [
         "attack1",
         "cast",
@@ -10593,7 +10838,7 @@
       "name": "Ant Lion",
       "body": 1766,
       "kind": "monster",
-      "slot": 120,
+      "slot": 122,
       "drawn": [
         "attack1",
         "die1",
@@ -10625,7 +10870,7 @@
       "name": "Juka Lord",
       "body": 1767,
       "kind": "monster",
-      "slot": 121,
+      "slot": 123,
       "drawn": [
         "attack1",
         "die1",
@@ -10657,7 +10902,7 @@
       "name": "Juka Mage",
       "body": 1768,
       "kind": "monster",
-      "slot": 122,
+      "slot": 124,
       "drawn": [
         "attack1",
         "cast",
@@ -10689,7 +10934,7 @@
       "name": "Elder Gazer",
       "body": 1769,
       "kind": "monster",
-      "slot": 123,
+      "slot": 125,
       "drawn": [
         "attack1",
         "cast",
@@ -10721,7 +10966,7 @@
       "name": "Frost Ooze",
       "body": 1771,
       "kind": "monster",
-      "slot": 124,
+      "slot": 126,
       "drawn": [
         "attack1",
         "die1",
@@ -10753,7 +10998,7 @@
       "name": "Frost Spider",
       "body": 1772,
       "kind": "monster",
-      "slot": 125,
+      "slot": 127,
       "drawn": [
         "attack1",
         "die1",
@@ -10785,7 +11030,7 @@
       "name": "Shadow Wisp",
       "body": 1773,
       "kind": "monster",
-      "slot": 126,
+      "slot": 128,
       "drawn": [
         "attack1",
         "cast",
@@ -10817,7 +11062,7 @@
       "name": "Red Solen Infiltrator Warrior",
       "body": 1774,
       "kind": "monster",
-      "slot": 127,
+      "slot": 129,
       "drawn": [
         "attack1",
         "die1",
@@ -10849,7 +11094,7 @@
       "name": "Golem",
       "body": 1785,
       "kind": "monster",
-      "slot": 128,
+      "slot": 130,
       "drawn": [
         "attack1",
         "die1",
@@ -10881,7 +11126,7 @@
       "name": "Hydra",
       "body": 1787,
       "kind": "animal",
-      "slot": 238,
+      "slot": 242,
       "drawn": [
         "attack1",
         "die1",
@@ -10904,7 +11149,7 @@
       "name": "Fire Gargoyle",
       "body": 1788,
       "kind": "monster",
-      "slot": 129,
+      "slot": 131,
       "drawn": [
         "attack1",
         "die1",
@@ -10936,7 +11181,7 @@
       "name": "Beetle",
       "body": 1789,
       "kind": "monster",
-      "slot": 130,
+      "slot": 132,
       "drawn": [
         "attack1",
         "die1",
@@ -10968,7 +11213,7 @@
       "name": "Insane Dryad",
       "body": 1792,
       "kind": "animal",
-      "slot": 239,
+      "slot": 243,
       "drawn": [
         "attack1",
         "die1",
@@ -10991,7 +11236,7 @@
       "name": "Grobu",
       "body": 1797,
       "kind": "animal",
-      "slot": 240,
+      "slot": 244,
       "drawn": [
         "attack1",
         "die1",
@@ -11014,7 +11259,7 @@
       "name": "Putrefier",
       "body": 1799,
       "kind": "monster",
-      "slot": 131,
+      "slot": 133,
       "drawn": [
         "attack1",
         "cast",
@@ -11046,7 +11291,7 @@
       "name": "Crystal Daemon",
       "body": 1800,
       "kind": "monster",
-      "slot": 132,
+      "slot": 134,
       "drawn": [
         "attack1",
         "cast",
@@ -11078,7 +11323,7 @@
       "name": "Red Solen Infiltrator Queen",
       "body": 1801,
       "kind": "monster",
-      "slot": 133,
+      "slot": 135,
       "drawn": [
         "attack1",
         "cast",
@@ -11110,7 +11355,7 @@
       "name": "Rotting Corpse",
       "body": 1802,
       "kind": "monster",
-      "slot": 134,
+      "slot": 136,
       "drawn": [
         "attack1",
         "die1",
@@ -11142,7 +11387,7 @@
       "name": "Shadow Wyrm",
       "body": 1803,
       "kind": "monster",
-      "slot": 135,
+      "slot": 137,
       "drawn": [
         "attack1",
         "die1",
@@ -11174,7 +11419,7 @@
       "name": "Ice Fiend",
       "body": 1804,
       "kind": "monster",
-      "slot": 136,
+      "slot": 138,
       "drawn": [
         "attack1",
         "cast",
@@ -11206,7 +11451,7 @@
       "name": "Arctic Ogre Lord",
       "body": 1805,
       "kind": "monster",
-      "slot": 137,
+      "slot": 139,
       "drawn": [
         "attack1",
         "die1",
@@ -11238,7 +11483,7 @@
       "name": "Ancient Lich",
       "body": 1806,
       "kind": "monster",
-      "slot": 138,
+      "slot": 140,
       "drawn": [
         "attack1",
         "cast",
@@ -11270,7 +11515,7 @@
       "name": "Jwilson",
       "body": 1807,
       "kind": "monster",
-      "slot": 139,
+      "slot": 141,
       "drawn": [
         "attack1",
         "die1",
@@ -11302,7 +11547,7 @@
       "name": "Unfrozen Mummy",
       "body": 1808,
       "kind": "monster",
-      "slot": 140,
+      "slot": 142,
       "drawn": [
         "attack1",
         "die1",
@@ -11334,7 +11579,7 @@
       "name": "Crystal Sea Serpent",
       "body": 1810,
       "kind": "monster",
-      "slot": 141,
+      "slot": 143,
       "drawn": [
         "attack1",
         "die1",
@@ -11366,7 +11611,7 @@
       "name": "Black Solen Queen",
       "body": 1811,
       "kind": "monster",
-      "slot": 142,
+      "slot": 144,
       "drawn": [
         "attack1",
         "cast",
@@ -11398,7 +11643,7 @@
       "name": "Ancient Wyrm",
       "body": 1813,
       "kind": "monster",
-      "slot": 143,
+      "slot": 145,
       "drawn": [
         "attack1",
         "die1",
@@ -11430,7 +11675,7 @@
       "name": "White Wyrm",
       "body": 1814,
       "kind": "monster",
-      "slot": 144,
+      "slot": 146,
       "drawn": [
         "attack1",
         "die1",

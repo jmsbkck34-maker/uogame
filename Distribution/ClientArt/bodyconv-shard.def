@@ -7,152 +7,156 @@
 1004	-1	-1	-1	-1	-1	402	# Crafter
 1005	-1	-1	-1	-1	-1	403	# Beastmaster
 1006	-1	-1	-1	-1	-1	404	# Cleric
+1007	-1	-1	-1	-1	-1	405	# Preclass Human Female
+1008	-1	-1	-1	-1	-1	406	# Kasey
+1009	-1	-1	-1	-1	-1	2	# Blade Spirits
 1010	-1	-1	-1	-1	-1	200	# Moss Wolf
 1011	-1	-1	-1	-1	-1	201	# Bark Bear
 1012	-1	-1	-1	-1	-1	202	# Thorn Drake
-1072	-1	-1	-1	-1	-1	405	# Preclass Human
-1073	-1	-1	-1	-1	-1	406	# Lantern Summoner
-1074	-1	-1	-1	-1	-1	407	# Archmage Player
-1075	-1	-1	-1	-1	-1	408	# Bulwark Player
-1076	-1	-1	-1	-1	-1	409	# Blacksmith A
-1077	-1	-1	-1	-1	-1	410	# Blacksmith B
-1078	-1	-1	-1	-1	-1	411	# Blacksmith C
-1079	-1	-1	-1	-1	-1	412	# Mage A
-1080	-1	-1	-1	-1	-1	413	# Mage B
-1081	-1	-1	-1	-1	-1	414	# Mage C
-1082	-1	-1	-1	-1	-1	415	# Tailor A
-1083	-1	-1	-1	-1	-1	416	# Tailor B
-1084	-1	-1	-1	-1	-1	417	# Tailor C
-1085	-1	-1	-1	-1	-1	418	# Alchemist A
-1086	-1	-1	-1	-1	-1	419	# Alchemist B
-1087	-1	-1	-1	-1	-1	420	# Alchemist C
-1088	-1	-1	-1	-1	-1	421	# Warlord Player
-1089	-1	-1	-1	-1	-1	422	# Hunter Player
-1090	-1	-1	-1	-1	-1	423	# Assassin Player
-1091	-1	-1	-1	-1	-1	424	# Cleric Player
-1092	-1	-1	-1	-1	-1	425	# Bard Player
-1093	-1	-1	-1	-1	-1	426	# Beastmaster Player
-1094	-1	-1	-1	-1	-1	427	# Shapeshifter Player
-1095	-1	-1	-1	-1	-1	428	# Archmage Female Player
-1096	-1	-1	-1	-1	-1	429	# Cleric Male Player
-1097	-1	-1	-1	-1	-1	430	# Summoner Male Player
-1098	-1	-1	-1	-1	-1	431	# Bulwark Female Player
-1099	-1	-1	-1	-1	-1	432	# Warlord Female Player
-1100	-1	-1	-1	-1	-1	433	# Innkeeper A
-1101	-1	-1	-1	-1	-1	434	# Innkeeper B
-1102	-1	-1	-1	-1	-1	435	# Innkeeper C
-1103	-1	-1	-1	-1	-1	436	# Armorer A
-1104	-1	-1	-1	-1	-1	437	# Armorer B
-1105	-1	-1	-1	-1	-1	438	# Armorer C
-1106	-1	-1	-1	-1	-1	439	# Weaponsmith A
-1107	-1	-1	-1	-1	-1	440	# Weaponsmith B
-1108	-1	-1	-1	-1	-1	441	# Weaponsmith C
-1109	-1	-1	-1	-1	-1	442	# Banker A
-1110	-1	-1	-1	-1	-1	443	# Banker B
-1111	-1	-1	-1	-1	-1	444	# Banker C
-1112	-1	-1	-1	-1	-1	445	# Minter A
-1113	-1	-1	-1	-1	-1	446	# Minter B
-1114	-1	-1	-1	-1	-1	447	# Minter C
-1115	-1	-1	-1	-1	-1	448	# Provisioner A
-1116	-1	-1	-1	-1	-1	449	# Provisioner B
-1117	-1	-1	-1	-1	-1	450	# Provisioner C
-1118	-1	-1	-1	-1	-1	451	# Cobbler A
-1119	-1	-1	-1	-1	-1	452	# Cobbler B
-1120	-1	-1	-1	-1	-1	453	# Cobbler C
-1121	-1	-1	-1	-1	-1	454	# Fisherman A
-1122	-1	-1	-1	-1	-1	455	# Fisherman B
-1123	-1	-1	-1	-1	-1	456	# Fisherman C
-1124	-1	-1	-1	-1	-1	457	# Butcher A
-1125	-1	-1	-1	-1	-1	458	# Butcher B
-1126	-1	-1	-1	-1	-1	459	# Butcher C
-1127	-1	-1	-1	-1	-1	460	# Healer A
-1128	-1	-1	-1	-1	-1	461	# Healer B
-1129	-1	-1	-1	-1	-1	462	# Healer C
-1130	-1	-1	-1	-1	-1	463	# Tavernkeeper A
-1131	-1	-1	-1	-1	-1	464	# Tavernkeeper B
-1132	-1	-1	-1	-1	-1	465	# Tavernkeeper C
-1133	-1	-1	-1	-1	-1	466	# Waiter A
-1134	-1	-1	-1	-1	-1	467	# Waiter B
-1135	-1	-1	-1	-1	-1	468	# Waiter C
-1136	-1	-1	-1	-1	-1	469	# Cook A
-1137	-1	-1	-1	-1	-1	470	# Cook B
-1138	-1	-1	-1	-1	-1	471	# Cook C
-1139	-1	-1	-1	-1	-1	472	# Baker A
-1140	-1	-1	-1	-1	-1	473	# Baker B
-1141	-1	-1	-1	-1	-1	474	# Baker C
-1142	-1	-1	-1	-1	-1	475	# Animaltrainer A
-1143	-1	-1	-1	-1	-1	476	# Animaltrainer B
-1144	-1	-1	-1	-1	-1	477	# Animaltrainer C
-1145	-1	-1	-1	-1	-1	478	# Shipwright A
-1146	-1	-1	-1	-1	-1	479	# Shipwright B
-1147	-1	-1	-1	-1	-1	480	# Shipwright C
-1148	-1	-1	-1	-1	-1	481	# Herbalist A
-1149	-1	-1	-1	-1	-1	482	# Herbalist B
-1150	-1	-1	-1	-1	-1	483	# Herbalist C
-1151	-1	-1	-1	-1	-1	484	# Carpenter A
-1152	-1	-1	-1	-1	-1	485	# Carpenter B
-1153	-1	-1	-1	-1	-1	486	# Carpenter C
-1154	-1	-1	-1	-1	-1	487	# Architect A
-1155	-1	-1	-1	-1	-1	488	# Architect B
-1156	-1	-1	-1	-1	-1	489	# Architect C
-1157	-1	-1	-1	-1	-1	490	# Mapmaker A
-1158	-1	-1	-1	-1	-1	491	# Mapmaker B
-1159	-1	-1	-1	-1	-1	492	# Mapmaker C
-1160	-1	-1	-1	-1	-1	493	# Tinker A
-1161	-1	-1	-1	-1	-1	494	# Tinker B
-1162	-1	-1	-1	-1	-1	495	# Tinker C
-1163	-1	-1	-1	-1	-1	496	# Jeweler A
-1164	-1	-1	-1	-1	-1	497	# Jeweler B
-1165	-1	-1	-1	-1	-1	498	# Jeweler C
-1166	-1	-1	-1	-1	-1	499	# Tanner A
-1167	-1	-1	-1	-1	-1	500	# Tanner B
-1168	-1	-1	-1	-1	-1	501	# Tanner C
-1169	-1	-1	-1	-1	-1	502	# Hairstylist A
-1170	-1	-1	-1	-1	-1	503	# Hairstylist B
-1171	-1	-1	-1	-1	-1	504	# Hairstylist C
-1172	-1	-1	-1	-1	-1	505	# Scribe A
-1173	-1	-1	-1	-1	-1	506	# Scribe B
-1174	-1	-1	-1	-1	-1	507	# Scribe C
-1175	-1	-1	-1	-1	-1	508	# Bowyer A
-1176	-1	-1	-1	-1	-1	509	# Bowyer B
-1177	-1	-1	-1	-1	-1	510	# Bowyer C
-1178	-1	-1	-1	-1	-1	511	# Farmer A
-1179	-1	-1	-1	-1	-1	512	# Farmer B
-1180	-1	-1	-1	-1	-1	513	# Farmer C
-1181	-1	-1	-1	-1	-1	514	# Bard Vendor A
-1182	-1	-1	-1	-1	-1	515	# Bard Vendor B
-1183	-1	-1	-1	-1	-1	516	# Bard Vendor C
-1184	-1	-1	-1	-1	-1	517	# Warriorguildmaster A
-1185	-1	-1	-1	-1	-1	518	# Warriorguildmaster B
-1186	-1	-1	-1	-1	-1	519	# Warriorguildmaster C
-1187	-1	-1	-1	-1	-1	520	# Minerguildmaster A
-1188	-1	-1	-1	-1	-1	521	# Minerguildmaster B
-1189	-1	-1	-1	-1	-1	522	# Minerguildmaster C
-1190	-1	-1	-1	-1	-1	523	# Thiefguildmaster A
-1191	-1	-1	-1	-1	-1	524	# Thiefguildmaster B
-1192	-1	-1	-1	-1	-1	525	# Thiefguildmaster C
-1193	-1	-1	-1	-1	-1	526	# Hunter Male Player
-1194	-1	-1	-1	-1	-1	527	# Assassin Female Player
-1195	-1	-1	-1	-1	-1	528	# Bard Female Player
-1196	-1	-1	-1	-1	-1	529	# Beastmaster Female Player
-1197	-1	-1	-1	-1	-1	530	# Shapeshifter Male Player
-1198	-1	-1	-1	-1	-1	2	# Orc
-1199	-1	-1	-1	-1	-1	3	# Ettin
-1200	-1	-1	-1	-1	-1	4	# Troll
-1201	-1	-1	-1	-1	-1	5	# Ogre
-1202	-1	-1	-1	-1	-1	6	# Lizardman
-1203	-1	-1	-1	-1	-1	7	# Ratman
-1204	-1	-1	-1	-1	-1	8	# Headless One
-1205	-1	-1	-1	-1	-1	9	# Skeleton
-1206	-1	-1	-1	-1	-1	10	# Zombie
-1207	-1	-1	-1	-1	-1	11	# Ghoul
-1208	-1	-1	-1	-1	-1	12	# Harpy
-1209	-1	-1	-1	-1	-1	13	# Giant Spider
-1210	-1	-1	-1	-1	-1	14	# Gazer
-1211	-1	-1	-1	-1	-1	15	# Gargoyle
-1212	-1	-1	-1	-1	-1	16	# Corpser
-1213	-1	-1	-1	-1	-1	17	# Reaper
-1214	-1	-1	-1	-1	-1	18	# Water Elemental
+1013	-1	-1	-1	-1	-1	3	# Energy Vortex
+1072	-1	-1	-1	-1	-1	407	# Preclass Human
+1073	-1	-1	-1	-1	-1	408	# Lantern Summoner
+1074	-1	-1	-1	-1	-1	409	# Archmage Player
+1075	-1	-1	-1	-1	-1	410	# Bulwark Player
+1076	-1	-1	-1	-1	-1	411	# Blacksmith A
+1077	-1	-1	-1	-1	-1	412	# Blacksmith B
+1078	-1	-1	-1	-1	-1	413	# Blacksmith C
+1079	-1	-1	-1	-1	-1	414	# Mage A
+1080	-1	-1	-1	-1	-1	415	# Mage B
+1081	-1	-1	-1	-1	-1	416	# Mage C
+1082	-1	-1	-1	-1	-1	417	# Tailor A
+1083	-1	-1	-1	-1	-1	418	# Tailor B
+1084	-1	-1	-1	-1	-1	419	# Tailor C
+1085	-1	-1	-1	-1	-1	420	# Alchemist A
+1086	-1	-1	-1	-1	-1	421	# Alchemist B
+1087	-1	-1	-1	-1	-1	422	# Alchemist C
+1088	-1	-1	-1	-1	-1	423	# Warlord Player
+1089	-1	-1	-1	-1	-1	424	# Hunter Player
+1090	-1	-1	-1	-1	-1	425	# Assassin Player
+1091	-1	-1	-1	-1	-1	426	# Cleric Player
+1092	-1	-1	-1	-1	-1	427	# Bard Player
+1093	-1	-1	-1	-1	-1	428	# Beastmaster Player
+1094	-1	-1	-1	-1	-1	429	# Shapeshifter Player
+1095	-1	-1	-1	-1	-1	430	# Archmage Female Player
+1096	-1	-1	-1	-1	-1	431	# Cleric Male Player
+1097	-1	-1	-1	-1	-1	432	# Summoner Male Player
+1098	-1	-1	-1	-1	-1	433	# Bulwark Female Player
+1099	-1	-1	-1	-1	-1	434	# Warlord Female Player
+1100	-1	-1	-1	-1	-1	435	# Innkeeper A
+1101	-1	-1	-1	-1	-1	436	# Innkeeper B
+1102	-1	-1	-1	-1	-1	437	# Innkeeper C
+1103	-1	-1	-1	-1	-1	438	# Armorer A
+1104	-1	-1	-1	-1	-1	439	# Armorer B
+1105	-1	-1	-1	-1	-1	440	# Armorer C
+1106	-1	-1	-1	-1	-1	441	# Weaponsmith A
+1107	-1	-1	-1	-1	-1	442	# Weaponsmith B
+1108	-1	-1	-1	-1	-1	443	# Weaponsmith C
+1109	-1	-1	-1	-1	-1	444	# Banker A
+1110	-1	-1	-1	-1	-1	445	# Banker B
+1111	-1	-1	-1	-1	-1	446	# Banker C
+1112	-1	-1	-1	-1	-1	447	# Minter A
+1113	-1	-1	-1	-1	-1	448	# Minter B
+1114	-1	-1	-1	-1	-1	449	# Minter C
+1115	-1	-1	-1	-1	-1	450	# Provisioner A
+1116	-1	-1	-1	-1	-1	451	# Provisioner B
+1117	-1	-1	-1	-1	-1	452	# Provisioner C
+1118	-1	-1	-1	-1	-1	453	# Cobbler A
+1119	-1	-1	-1	-1	-1	454	# Cobbler B
+1120	-1	-1	-1	-1	-1	455	# Cobbler C
+1121	-1	-1	-1	-1	-1	456	# Fisherman A
+1122	-1	-1	-1	-1	-1	457	# Fisherman B
+1123	-1	-1	-1	-1	-1	458	# Fisherman C
+1124	-1	-1	-1	-1	-1	459	# Butcher A
+1125	-1	-1	-1	-1	-1	460	# Butcher B
+1126	-1	-1	-1	-1	-1	461	# Butcher C
+1127	-1	-1	-1	-1	-1	462	# Healer A
+1128	-1	-1	-1	-1	-1	463	# Healer B
+1129	-1	-1	-1	-1	-1	464	# Healer C
+1130	-1	-1	-1	-1	-1	465	# Tavernkeeper A
+1131	-1	-1	-1	-1	-1	466	# Tavernkeeper B
+1132	-1	-1	-1	-1	-1	467	# Tavernkeeper C
+1133	-1	-1	-1	-1	-1	468	# Waiter A
+1134	-1	-1	-1	-1	-1	469	# Waiter B
+1135	-1	-1	-1	-1	-1	470	# Waiter C
+1136	-1	-1	-1	-1	-1	471	# Cook A
+1137	-1	-1	-1	-1	-1	472	# Cook B
+1138	-1	-1	-1	-1	-1	473	# Cook C
+1139	-1	-1	-1	-1	-1	474	# Baker A
+1140	-1	-1	-1	-1	-1	475	# Baker B
+1141	-1	-1	-1	-1	-1	476	# Baker C
+1142	-1	-1	-1	-1	-1	477	# Animaltrainer A
+1143	-1	-1	-1	-1	-1	478	# Animaltrainer B
+1144	-1	-1	-1	-1	-1	479	# Animaltrainer C
+1145	-1	-1	-1	-1	-1	480	# Shipwright A
+1146	-1	-1	-1	-1	-1	481	# Shipwright B
+1147	-1	-1	-1	-1	-1	482	# Shipwright C
+1148	-1	-1	-1	-1	-1	483	# Herbalist A
+1149	-1	-1	-1	-1	-1	484	# Herbalist B
+1150	-1	-1	-1	-1	-1	485	# Herbalist C
+1151	-1	-1	-1	-1	-1	486	# Carpenter A
+1152	-1	-1	-1	-1	-1	487	# Carpenter B
+1153	-1	-1	-1	-1	-1	488	# Carpenter C
+1154	-1	-1	-1	-1	-1	489	# Architect A
+1155	-1	-1	-1	-1	-1	490	# Architect B
+1156	-1	-1	-1	-1	-1	491	# Architect C
+1157	-1	-1	-1	-1	-1	492	# Mapmaker A
+1158	-1	-1	-1	-1	-1	493	# Mapmaker B
+1159	-1	-1	-1	-1	-1	494	# Mapmaker C
+1160	-1	-1	-1	-1	-1	495	# Tinker A
+1161	-1	-1	-1	-1	-1	496	# Tinker B
+1162	-1	-1	-1	-1	-1	497	# Tinker C
+1163	-1	-1	-1	-1	-1	498	# Jeweler A
+1164	-1	-1	-1	-1	-1	499	# Jeweler B
+1165	-1	-1	-1	-1	-1	500	# Jeweler C
+1166	-1	-1	-1	-1	-1	501	# Tanner A
+1167	-1	-1	-1	-1	-1	502	# Tanner B
+1168	-1	-1	-1	-1	-1	503	# Tanner C
+1169	-1	-1	-1	-1	-1	504	# Hairstylist A
+1170	-1	-1	-1	-1	-1	505	# Hairstylist B
+1171	-1	-1	-1	-1	-1	506	# Hairstylist C
+1172	-1	-1	-1	-1	-1	507	# Scribe A
+1173	-1	-1	-1	-1	-1	508	# Scribe B
+1174	-1	-1	-1	-1	-1	509	# Scribe C
+1175	-1	-1	-1	-1	-1	510	# Bowyer A
+1176	-1	-1	-1	-1	-1	511	# Bowyer B
+1177	-1	-1	-1	-1	-1	512	# Bowyer C
+1178	-1	-1	-1	-1	-1	513	# Farmer A
+1179	-1	-1	-1	-1	-1	514	# Farmer B
+1180	-1	-1	-1	-1	-1	515	# Farmer C
+1181	-1	-1	-1	-1	-1	516	# Bard Vendor A
+1182	-1	-1	-1	-1	-1	517	# Bard Vendor B
+1183	-1	-1	-1	-1	-1	518	# Bard Vendor C
+1184	-1	-1	-1	-1	-1	519	# Warriorguildmaster A
+1185	-1	-1	-1	-1	-1	520	# Warriorguildmaster B
+1186	-1	-1	-1	-1	-1	521	# Warriorguildmaster C
+1187	-1	-1	-1	-1	-1	522	# Minerguildmaster A
+1188	-1	-1	-1	-1	-1	523	# Minerguildmaster B
+1189	-1	-1	-1	-1	-1	524	# Minerguildmaster C
+1190	-1	-1	-1	-1	-1	525	# Thiefguildmaster A
+1191	-1	-1	-1	-1	-1	526	# Thiefguildmaster B
+1192	-1	-1	-1	-1	-1	527	# Thiefguildmaster C
+1193	-1	-1	-1	-1	-1	528	# Hunter Male Player
+1194	-1	-1	-1	-1	-1	529	# Assassin Female Player
+1195	-1	-1	-1	-1	-1	530	# Bard Female Player
+1196	-1	-1	-1	-1	-1	531	# Beastmaster Female Player
+1197	-1	-1	-1	-1	-1	532	# Shapeshifter Male Player
+1198	-1	-1	-1	-1	-1	4	# Orc
+1199	-1	-1	-1	-1	-1	5	# Ettin
+1200	-1	-1	-1	-1	-1	6	# Troll
+1201	-1	-1	-1	-1	-1	7	# Ogre
+1202	-1	-1	-1	-1	-1	8	# Lizardman
+1203	-1	-1	-1	-1	-1	9	# Ratman
+1204	-1	-1	-1	-1	-1	10	# Headless One
+1205	-1	-1	-1	-1	-1	11	# Skeleton
+1206	-1	-1	-1	-1	-1	12	# Zombie
+1207	-1	-1	-1	-1	-1	13	# Ghoul
+1208	-1	-1	-1	-1	-1	14	# Harpy
+1209	-1	-1	-1	-1	-1	15	# Giant Spider
+1210	-1	-1	-1	-1	-1	16	# Gazer
+1211	-1	-1	-1	-1	-1	17	# Gargoyle
+1212	-1	-1	-1	-1	-1	18	# Corpser
+1213	-1	-1	-1	-1	-1	19	# Reaper
+1214	-1	-1	-1	-1	-1	20	# Water Elemental
 1215	-1	-1	-1	-1	-1	203	# Wolf Grey
 1216	-1	-1	-1	-1	-1	204	# Wolf Brown
 1217	-1	-1	-1	-1	-1	205	# Bear Light
@@ -164,156 +168,160 @@
 1223	-1	-1	-1	-1	-1	211	# Great Hart
 1224	-1	-1	-1	-1	-1	212	# Boar
 1225	-1	-1	-1	-1	-1	213	# Wolf Reddish
-1226	-1	-1	-1	-1	-1	19	# Kraken
-1227	-1	-1	-1	-1	-1	20	# Sea Serpent
+1226	-1	-1	-1	-1	-1	21	# Kraken
+1227	-1	-1	-1	-1	-1	22	# Sea Serpent
 1228	-1	-1	-1	-1	-1	214	# Sheep
 1229	-1	-1	-1	-1	-1	215	# Horse
 1230	-1	-1	-1	-1	-1	216	# Pig
 1231	-1	-1	-1	-1	-1	217	# Goat
-1232	-1	-1	-1	-1	-1	21	# Bird
+1232	-1	-1	-1	-1	-1	23	# Bird
 1233	-1	-1	-1	-1	-1	218	# Cow
 1234	-1	-1	-1	-1	-1	219	# Bull
 1235	-1	-1	-1	-1	-1	220	# Rat
-1236	-1	-1	-1	-1	-1	22	# Eagle
-1237	-1	-1	-1	-1	-1	23	# Giant Serpent
+1236	-1	-1	-1	-1	-1	24	# Eagle
+1237	-1	-1	-1	-1	-1	25	# Giant Serpent
 1238	-1	-1	-1	-1	-1	221	# Dog
 1310	-1	-1	-1	-1	-1	222	# Alligator
 1311	-1	-1	-1	-1	-1	223	# Cat
-1312	-1	-1	-1	-1	-1	24	# Snake
-1313	-1	-1	-1	-1	-1	25	# Mongbat
-1314	-1	-1	-1	-1	-1	26	# Air Elemental
+1312	-1	-1	-1	-1	-1	26	# Snake
+1313	-1	-1	-1	-1	-1	27	# Mongbat
+1314	-1	-1	-1	-1	-1	28	# Air Elemental
 1315	-1	-1	-1	-1	-1	224	# Rabbit
-1316	-1	-1	-1	-1	-1	27	# Orcish Mage
+1316	-1	-1	-1	-1	-1	29	# Orcish Mage
 1317	-1	-1	-1	-1	-1	225	# Chicken
-1318	-1	-1	-1	-1	-1	28	# Wisp
-1319	-1	-1	-1	-1	-1	29	# Plague Spawn
-1320	-1	-1	-1	-1	-1	30	# Plague Beast
-1321	-1	-1	-1	-1	-1	31	# Silver Serpent
-1322	-1	-1	-1	-1	-1	32	# Slime
-1323	-1	-1	-1	-1	-1	33	# Bogling
-1324	-1	-1	-1	-1	-1	34	# Spectre
-1326	-1	-1	-1	-1	-1	35	# Earth Elemental
-1327	-1	-1	-1	-1	-1	36	# Imp
-1328	-1	-1	-1	-1	-1	37	# Scorpion
-1329	-1	-1	-1	-1	-1	38	# Acid Elemental
+1318	-1	-1	-1	-1	-1	30	# Wisp
+1319	-1	-1	-1	-1	-1	31	# Plague Spawn
+1320	-1	-1	-1	-1	-1	32	# Plague Beast
+1321	-1	-1	-1	-1	-1	33	# Silver Serpent
+1322	-1	-1	-1	-1	-1	34	# Slime
+1323	-1	-1	-1	-1	-1	35	# Bogling
+1324	-1	-1	-1	-1	-1	36	# Spectre
+1326	-1	-1	-1	-1	-1	37	# Earth Elemental
+1327	-1	-1	-1	-1	-1	38	# Imp
+1328	-1	-1	-1	-1	-1	39	# Scorpion
+1329	-1	-1	-1	-1	-1	40	# Acid Elemental
 1330	-1	-1	-1	-1	-1	226	# Sewer Rat
 1331	-1	-1	-1	-1	-1	227	# Ridable Llama
-1332	-1	-1	-1	-1	-1	39	# Gorilla
-1333	-1	-1	-1	-1	-1	40	# White Wolf
+1332	-1	-1	-1	-1	-1	41	# Gorilla
+1333	-1	-1	-1	-1	-1	42	# White Wolf
 1334	-1	-1	-1	-1	-1	228	# Polar Bear
 1335	-1	-1	-1	-1	-1	229	# Walrus
-1336	-1	-1	-1	-1	-1	41	# Titan
-1337	-1	-1	-1	-1	-1	42	# Whipping Vine
-1338	-1	-1	-1	-1	-1	43	# Bog Thing
-1339	-1	-1	-1	-1	-1	44	# Orcish Lord
-1340	-1	-1	-1	-1	-1	45	# Ratman Archer
-1341	-1	-1	-1	-1	-1	46	# Snow Leopard
-1342	-1	-1	-1	-1	-1	47	# Strong Mongbat
-1343	-1	-1	-1	-1	-1	48	# Daemon
-1344	-1	-1	-1	-1	-1	49	# Ice Snake
-1345	-1	-1	-1	-1	-1	50	# Tropical Bird
-1346	-1	-1	-1	-1	-1	51	# Corrosive Slime
-1347	-1	-1	-1	-1	-1	52	# Fire Elemental
-1348	-1	-1	-1	-1	-1	53	# Lich
+1336	-1	-1	-1	-1	-1	43	# Titan
+1337	-1	-1	-1	-1	-1	44	# Whipping Vine
+1338	-1	-1	-1	-1	-1	45	# Bog Thing
+1339	-1	-1	-1	-1	-1	46	# Orcish Lord
+1340	-1	-1	-1	-1	-1	47	# Ratman Archer
+1341	-1	-1	-1	-1	-1	48	# Snow Leopard
+1342	-1	-1	-1	-1	-1	49	# Strong Mongbat
+1343	-1	-1	-1	-1	-1	50	# Daemon
+1344	-1	-1	-1	-1	-1	51	# Ice Snake
+1345	-1	-1	-1	-1	-1	52	# Tropical Bird
+1346	-1	-1	-1	-1	-1	53	# Corrosive Slime
+1347	-1	-1	-1	-1	-1	54	# Fire Elemental
+1348	-1	-1	-1	-1	-1	55	# Lich
 1350	-1	-1	-1	-1	-1	230	# Forest Ostard
-1351	-1	-1	-1	-1	-1	54	# Ice Serpent
-1353	-1	-1	-1	-1	-1	55	# Hell Hound
-1354	-1	-1	-1	-1	-1	56	# Poison Elemental
-1355	-1	-1	-1	-1	-1	231	# Giant Rat
-1356	-1	-1	-1	-1	-1	57	# Doppleganger
-1357	-1	-1	-1	-1	-1	232	# Changeling
-1360	-1	-1	-1	-1	-1	58	# Drake
-1361	-1	-1	-1	-1	-1	59	# Snow Elemental
-1364	-1	-1	-1	-1	-1	60	# Wyvern
-1365	-1	-1	-1	-1	-1	61	# Ratman Mage
-1366	-1	-1	-1	-1	-1	62	# Bull Frog
-1367	-1	-1	-1	-1	-1	63	# Wraith
-1368	-1	-1	-1	-1	-1	64	# Cyclops
-1369	-1	-1	-1	-1	-1	65	# Balron
-1370	-1	-1	-1	-1	-1	66	# Ophidian Warrior
-1371	-1	-1	-1	-1	-1	67	# Frost Troll
-1372	-1	-1	-1	-1	-1	68	# Black Solen Worker
-1373	-1	-1	-1	-1	-1	69	# Succubus
-1374	-1	-1	-1	-1	-1	70	# Giant Toad
-1375	-1	-1	-1	-1	-1	71	# Shade
-1376	-1	-1	-1	-1	-1	72	# Lava Snake
-1377	-1	-1	-1	-1	-1	73	# Ice Elemental
-1378	-1	-1	-1	-1	-1	74	# Ophidian Knight
-1379	-1	-1	-1	-1	-1	75	# Evil Mage
-1380	-1	-1	-1	-1	-1	76	# Juka Warrior
-1381	-1	-1	-1	-1	-1	77	# Dragon
-1382	-1	-1	-1	-1	-1	78	# Plague Beast Lord
-1383	-1	-1	-1	-1	-1	79	# Szavetra
-1384	-1	-1	-1	-1	-1	80	# Ophidian Mage
-1385	-1	-1	-1	-1	-1	81	# Terathan Drone
-1386	-1	-1	-1	-1	-1	82	# Terathan Warrior
-1387	-1	-1	-1	-1	-1	83	# Chiikkaha
-1389	-1	-1	-1	-1	-1	84	# Mummy
-1390	-1	-1	-1	-1	-1	233	# Lava Lizard
-1391	-1	-1	-1	-1	-1	85	# Ophidian Matriarch
-1392	-1	-1	-1	-1	-1	86	# Ophidian Archmage
-1393	-1	-1	-1	-1	-1	87	# Crystal Wisp
-1394	-1	-1	-1	-1	-1	88	# Dread Spider
-1395	-1	-1	-1	-1	-1	89	# Bone Knight
-1396	-1	-1	-1	-1	-1	90	# Ogre Lord
-1397	-1	-1	-1	-1	-1	234	# Hell Cat
-1398	-1	-1	-1	-1	-1	91	# Evil Mage Lord
-1399	-1	-1	-1	-1	-1	92	# Orc Captain
-1653	-1	-1	-1	-1	-1	93	# Black Solen Warrior
-1654	-1	-1	-1	-1	-1	94	# Skeletal Knight
-1655	-1	-1	-1	-1	-1	95	# Dull Copper Elemental
-1657	-1	-1	-1	-1	-1	96	# Shadow Fiend
-1659	-1	-1	-1	-1	-1	97	# Gazer Larva
-1660	-1	-1	-1	-1	-1	98	# Bone Magi
-1661	-1	-1	-1	-1	-1	235	# Desert Ostard
-1662	-1	-1	-1	-1	-1	99	# Terathan Avenger
-1663	-1	-1	-1	-1	-1	100	# Orc Bomber
-1664	-1	-1	-1	-1	-1	101	# Stone Harpy
-1665	-1	-1	-1	-1	-1	102	# Swamp Dragon
-1666	-1	-1	-1	-1	-1	103	# Terathan Matriarch
-1667	-1	-1	-1	-1	-1	104	# Lava Serpent
-1668	-1	-1	-1	-1	-1	105	# Stone Gargoyle
-1670	-1	-1	-1	-1	-1	106	# Moug Guur
-1671	-1	-1	-1	-1	-1	107	# Blood Elemental
-1744	-1	-1	-1	-1	-1	108	# Nightmare
-1745	-1	-1	-1	-1	-1	236	# Thrasher
-1746	-1	-1	-1	-1	-1	109	# Coil
-1747	-1	-1	-1	-1	-1	110	# Lich Lord
-1749	-1	-1	-1	-1	-1	111	# Gargoyle Enforcer
-1750	-1	-1	-1	-1	-1	112	# Gargoyle Destroyer
-1752	-1	-1	-1	-1	-1	113	# Efreet
-1753	-1	-1	-1	-1	-1	237	# Frenzied Ostard
-1754	-1	-1	-1	-1	-1	114	# Orc Brute
-1756	-1	-1	-1	-1	-1	115	# Saliva
-1757	-1	-1	-1	-1	-1	116	# Skeletal Mage
-1763	-1	-1	-1	-1	-1	117	# Chaos Daemon
-1764	-1	-1	-1	-1	-1	118	# Moloch
-1765	-1	-1	-1	-1	-1	119	# Crystal Vortex
-1766	-1	-1	-1	-1	-1	120	# Ant Lion
-1767	-1	-1	-1	-1	-1	121	# Juka Lord
-1768	-1	-1	-1	-1	-1	122	# Juka Mage
-1769	-1	-1	-1	-1	-1	123	# Elder Gazer
-1771	-1	-1	-1	-1	-1	124	# Frost Ooze
-1772	-1	-1	-1	-1	-1	125	# Frost Spider
-1773	-1	-1	-1	-1	-1	126	# Shadow Wisp
-1774	-1	-1	-1	-1	-1	127	# Red Solen Infiltrator Warrior
-1785	-1	-1	-1	-1	-1	128	# Golem
-1787	-1	-1	-1	-1	-1	238	# Hydra
-1788	-1	-1	-1	-1	-1	129	# Fire Gargoyle
-1789	-1	-1	-1	-1	-1	130	# Beetle
-1792	-1	-1	-1	-1	-1	239	# Insane Dryad
-1797	-1	-1	-1	-1	-1	240	# Grobu
-1799	-1	-1	-1	-1	-1	131	# Putrefier
-1800	-1	-1	-1	-1	-1	132	# Crystal Daemon
-1801	-1	-1	-1	-1	-1	133	# Red Solen Infiltrator Queen
-1802	-1	-1	-1	-1	-1	134	# Rotting Corpse
-1803	-1	-1	-1	-1	-1	135	# Shadow Wyrm
-1804	-1	-1	-1	-1	-1	136	# Ice Fiend
-1805	-1	-1	-1	-1	-1	137	# Arctic Ogre Lord
-1806	-1	-1	-1	-1	-1	138	# Ancient Lich
-1807	-1	-1	-1	-1	-1	139	# Jwilson
-1808	-1	-1	-1	-1	-1	140	# Unfrozen Mummy
-1810	-1	-1	-1	-1	-1	141	# Crystal Sea Serpent
-1811	-1	-1	-1	-1	-1	142	# Black Solen Queen
-1813	-1	-1	-1	-1	-1	143	# Ancient Wyrm
-1814	-1	-1	-1	-1	-1	144	# White Wyrm
+1351	-1	-1	-1	-1	-1	56	# Ice Serpent
+1352	-1	-1	-1	-1	-1	231	# Warcat
+1353	-1	-1	-1	-1	-1	57	# Hell Hound
+1354	-1	-1	-1	-1	-1	58	# Poison Elemental
+1355	-1	-1	-1	-1	-1	232	# Giant Rat
+1356	-1	-1	-1	-1	-1	59	# Doppleganger
+1357	-1	-1	-1	-1	-1	233	# Changeling
+1358	-1	-1	-1	-1	-1	234	# Warhound
+1360	-1	-1	-1	-1	-1	60	# Drake
+1361	-1	-1	-1	-1	-1	61	# Snow Elemental
+1363	-1	-1	-1	-1	-1	235	# Warfowl
+1364	-1	-1	-1	-1	-1	62	# Wyvern
+1365	-1	-1	-1	-1	-1	63	# Ratman Mage
+1366	-1	-1	-1	-1	-1	64	# Bull Frog
+1367	-1	-1	-1	-1	-1	65	# Wraith
+1368	-1	-1	-1	-1	-1	66	# Cyclops
+1369	-1	-1	-1	-1	-1	67	# Balron
+1370	-1	-1	-1	-1	-1	68	# Ophidian Warrior
+1371	-1	-1	-1	-1	-1	69	# Frost Troll
+1372	-1	-1	-1	-1	-1	70	# Black Solen Worker
+1373	-1	-1	-1	-1	-1	71	# Succubus
+1374	-1	-1	-1	-1	-1	72	# Giant Toad
+1375	-1	-1	-1	-1	-1	73	# Shade
+1376	-1	-1	-1	-1	-1	74	# Lava Snake
+1377	-1	-1	-1	-1	-1	75	# Ice Elemental
+1378	-1	-1	-1	-1	-1	76	# Ophidian Knight
+1379	-1	-1	-1	-1	-1	77	# Evil Mage
+1380	-1	-1	-1	-1	-1	78	# Juka Warrior
+1381	-1	-1	-1	-1	-1	79	# Dragon
+1382	-1	-1	-1	-1	-1	80	# Plague Beast Lord
+1383	-1	-1	-1	-1	-1	81	# Szavetra
+1384	-1	-1	-1	-1	-1	82	# Ophidian Mage
+1385	-1	-1	-1	-1	-1	83	# Terathan Drone
+1386	-1	-1	-1	-1	-1	84	# Terathan Warrior
+1387	-1	-1	-1	-1	-1	85	# Chiikkaha
+1388	-1	-1	-1	-1	-1	236	# Warfowl (saddled)
+1389	-1	-1	-1	-1	-1	86	# Mummy
+1390	-1	-1	-1	-1	-1	237	# Lava Lizard
+1391	-1	-1	-1	-1	-1	87	# Ophidian Matriarch
+1392	-1	-1	-1	-1	-1	88	# Ophidian Archmage
+1393	-1	-1	-1	-1	-1	89	# Crystal Wisp
+1394	-1	-1	-1	-1	-1	90	# Dread Spider
+1395	-1	-1	-1	-1	-1	91	# Bone Knight
+1396	-1	-1	-1	-1	-1	92	# Ogre Lord
+1397	-1	-1	-1	-1	-1	238	# Hell Cat
+1398	-1	-1	-1	-1	-1	93	# Evil Mage Lord
+1399	-1	-1	-1	-1	-1	94	# Orc Captain
+1653	-1	-1	-1	-1	-1	95	# Black Solen Warrior
+1654	-1	-1	-1	-1	-1	96	# Skeletal Knight
+1655	-1	-1	-1	-1	-1	97	# Dull Copper Elemental
+1657	-1	-1	-1	-1	-1	98	# Shadow Fiend
+1659	-1	-1	-1	-1	-1	99	# Gazer Larva
+1660	-1	-1	-1	-1	-1	100	# Bone Magi
+1661	-1	-1	-1	-1	-1	239	# Desert Ostard
+1662	-1	-1	-1	-1	-1	101	# Terathan Avenger
+1663	-1	-1	-1	-1	-1	102	# Orc Bomber
+1664	-1	-1	-1	-1	-1	103	# Stone Harpy
+1665	-1	-1	-1	-1	-1	104	# Swamp Dragon
+1666	-1	-1	-1	-1	-1	105	# Terathan Matriarch
+1667	-1	-1	-1	-1	-1	106	# Lava Serpent
+1668	-1	-1	-1	-1	-1	107	# Stone Gargoyle
+1670	-1	-1	-1	-1	-1	108	# Moug Guur
+1671	-1	-1	-1	-1	-1	109	# Blood Elemental
+1744	-1	-1	-1	-1	-1	110	# Nightmare
+1745	-1	-1	-1	-1	-1	240	# Thrasher
+1746	-1	-1	-1	-1	-1	111	# Coil
+1747	-1	-1	-1	-1	-1	112	# Lich Lord
+1749	-1	-1	-1	-1	-1	113	# Gargoyle Enforcer
+1750	-1	-1	-1	-1	-1	114	# Gargoyle Destroyer
+1752	-1	-1	-1	-1	-1	115	# Efreet
+1753	-1	-1	-1	-1	-1	241	# Frenzied Ostard
+1754	-1	-1	-1	-1	-1	116	# Orc Brute
+1756	-1	-1	-1	-1	-1	117	# Saliva
+1757	-1	-1	-1	-1	-1	118	# Skeletal Mage
+1763	-1	-1	-1	-1	-1	119	# Chaos Daemon
+1764	-1	-1	-1	-1	-1	120	# Moloch
+1765	-1	-1	-1	-1	-1	121	# Crystal Vortex
+1766	-1	-1	-1	-1	-1	122	# Ant Lion
+1767	-1	-1	-1	-1	-1	123	# Juka Lord
+1768	-1	-1	-1	-1	-1	124	# Juka Mage
+1769	-1	-1	-1	-1	-1	125	# Elder Gazer
+1771	-1	-1	-1	-1	-1	126	# Frost Ooze
+1772	-1	-1	-1	-1	-1	127	# Frost Spider
+1773	-1	-1	-1	-1	-1	128	# Shadow Wisp
+1774	-1	-1	-1	-1	-1	129	# Red Solen Infiltrator Warrior
+1785	-1	-1	-1	-1	-1	130	# Golem
+1787	-1	-1	-1	-1	-1	242	# Hydra
+1788	-1	-1	-1	-1	-1	131	# Fire Gargoyle
+1789	-1	-1	-1	-1	-1	132	# Beetle
+1792	-1	-1	-1	-1	-1	243	# Insane Dryad
+1797	-1	-1	-1	-1	-1	244	# Grobu
+1799	-1	-1	-1	-1	-1	133	# Putrefier
+1800	-1	-1	-1	-1	-1	134	# Crystal Daemon
+1801	-1	-1	-1	-1	-1	135	# Red Solen Infiltrator Queen
+1802	-1	-1	-1	-1	-1	136	# Rotting Corpse
+1803	-1	-1	-1	-1	-1	137	# Shadow Wyrm
+1804	-1	-1	-1	-1	-1	138	# Ice Fiend
+1805	-1	-1	-1	-1	-1	139	# Arctic Ogre Lord
+1806	-1	-1	-1	-1	-1	140	# Ancient Lich
+1807	-1	-1	-1	-1	-1	141	# Jwilson
+1808	-1	-1	-1	-1	-1	142	# Unfrozen Mummy
+1810	-1	-1	-1	-1	-1	143	# Crystal Sea Serpent
+1811	-1	-1	-1	-1	-1	144	# Black Solen Queen
+1813	-1	-1	-1	-1	-1	145	# Ancient Wyrm
+1814	-1	-1	-1	-1	-1	146	# White Wyrm
