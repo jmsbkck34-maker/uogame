@@ -1,0 +1,134 @@
+{
+  "action": "stand",
+  "frame": "01",
+  "anchor": [
+    72,
+    82
+  ],
+  "canvas": [
+    144,
+    112
+  ],
+  "equipmentRoot": "../bulwark-equipment/pilot.json",
+  "drawOrder": [
+    "legs",
+    "arms",
+    "chest",
+    "hands",
+    "head"
+  ],
+  "bodies": {
+    "1072": {
+      "baseModel": "preclass-human",
+      "facings": {
+        "down": {
+          "main": [
+            62,
+            59
+          ],
+          "off": [
+            82,
+            59
+          ]
+        },
+        "downleft": {
+          "main": [
+            64,
+            58
+          ],
+          "off": [
+            81,
+            59
+          ]
+        },
+        "left": {
+          "main": [
+            68,
+            58
+          ],
+          "off": [
+            75,
+            59
+          ]
+        },
+        "upleft": {
+          "main": [
+            81,
+            59
+          ],
+          "off": [
+            65,
+            58
+          ]
+        },
+        "up": {
+          "main": [
+            82,
+            59
+          ],
+          "off": [
+            62,
+            59
+          ]
+        }
+      },
+      "pathPattern": "1072/{material}/{direction}/{slot}.png"
+    },
+    "1007": {
+      "baseModel": "preclass-human-female",
+      "facings": {
+        "down": {
+          "main": [
+            62,
+            59
+          ],
+          "off": [
+            82,
+            59
+          ]
+        },
+        "downleft": {
+          "main": [
+            64,
+            58
+          ],
+          "off": [
+            81,
+            59
+          ]
+        },
+        "left": {
+          "main": [
+            68,
+            58
+          ],
+          "off": [
+            75,
+            59
+          ]
+        },
+        "upleft": {
+          "main": [
+            81,
+            59
+          ],
+          "off": [
+            65,
+            58
+          ]
+        },
+        "up": {
+          "main": [
+            82,
+            59
+          ],
+          "off": [
+            62,
+            59
+          ]
+        }
+      },
+      "pathPattern": "1007/{material}/{direction}/{slot}.png"
+    }
+  }
+}
