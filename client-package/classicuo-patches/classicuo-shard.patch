@@ -4666,12 +4666,462 @@ index 000000000..5c5b448b3
 +        }
 +    }
 +}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
+new file mode 100644
+index 000000000..c4487534e
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
+@@ -0,0 +1,444 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: our own hotkey editor (Options > Controls > Hotkeys), replacing the original macro page. Every macro is a row:
++// its key (click, then press the key; Backspace clears, Escape cancels), its action (any of the client's actions, from
++// a picker), the action's option (skill, spell, window, potion... from a second picker) or its text (say, emote...),
++// and Delete. "+ Add hotkey" makes a new one. Macros with several steps show and edit their first step here.
++
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.RegularExpressions;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Input;
++using ClassicUO.Renderer;
++using Microsoft.Xna.Framework;
++using SDL3;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal class ShardHotkeysGump : Gump
++    {
++        private const int W = 900, H = 720;
++        private const int PerPage = 9, Top = 150, RowH = 52;
++        private const int KeyX = 36, KeyW = 150, ActX = 200, ActW = 270, OptX = 484, OptW = 300, DelX = 800;
++
++        private readonly List<Control> _rows = new List<Control>();
++        private readonly ShardLabel _page;
++        private int _pageIndex;
++
++        public ShardHotkeysGump(World world) : base(world, 0, 0)
++        {
++            Width = W;
++            Height = H;
++            CanMove = true;
++            CanCloseWithRightClick = true;
++            CanCloseWithEsc = false; // Escape cancels a key being set
++            AcceptMouseInput = true;
++
++            Add(new ShardBox(0, 0, W, H));
++            if (ShardUi.Tex("logo") != null)
++            {
++                Add(new ShardPicture("logo", 18, 10, 150, 75));
++            }
++
++            Add(new ShardLabel("Hotkeys", "heading", 0, 26, W, ShardAlign.Center));
++            Add(new ShardPicture("divider", (W - 240) / 2, 70, 240, 9));
++            Add(new ShardLabel("Click a key and press the key you want (Ctrl, Alt and Shift work too; Backspace clears it). " +
++                               "Click an action to choose what it does.", "small", 40, 86, W - 80, ShardAlign.Center, true));
++            Add(new ShardLabel("KEY", "label", KeyX + 2, Top - 26));
++            Add(new ShardLabel("ACTION", "label", ActX + 2, Top - 26));
++            Add(new ShardLabel("OPTION", "label", OptX + 2, Top - 26));
++
++            var add = new ShardButton("+ Add hotkey", 36, H - 66, 200, 42);
++            add.Clicked += AddHotkey;
++            Add(add);
++
++            var prev = new ShardLink("< Previous", 300, H - 56);
++            prev.Clicked += () => Page(_pageIndex - 1);
++            Add(prev);
++            Add(_page = new ShardLabel("", "body-dim", 400, H - 56, 100, ShardAlign.Center));
++            var next = new ShardLink("Next >", 510, H - 56);
++            next.Clicked += () => Page(_pageIndex + 1);
++            Add(next);
++
++            var close = new ShardButton("Close", W - 32 - 150, H - 66, 150, 42, true);
++            close.Clicked += Dispose;
++            Add(close);
++
++            Build();
++        }
++
++        private MacroManager Macros => World.Macros;
++
++        public override void Dispose()
++        {
++            Macros?.Save();
++            UIManager.GetGump<ShardPickerGump>()?.Dispose();
++            base.Dispose();
++        }
++
++        // ---------------------------------------------------------------- names
++
++        private static readonly Dictionary<MacroType, string> _actionNames = new Dictionary<MacroType, string>
++        {
++            [MacroType.None] = "(nothing)",
++            [MacroType.WarPeace] = "War / peace",
++            [MacroType.AttackLast] = "Attack last target",
++            [MacroType.LastTarget] = "Target last",
++            [MacroType.TargetSelf] = "Target self",
++            [MacroType.LastObject] = "Use last object",
++            [MacroType.CircleTrans] = "See-through circle",
++            [MacroType.KillGumpOpen] = "Close all windows",
++            [MacroType.RazorMacro] = "Assistant macro",
++            [MacroType.UseCounterBarSlot] = "Use counter slot",
++        };
++
++        public static string Pretty(string enumName)
++        {
++            string s = Regex.Replace(enumName, "(?<=[a-z0-9])(?=[A-Z])", " ");
++            return s.Length > 1 ? s[0] + s.Substring(1).ToLowerInvariant() : s;
++        }
++
++        public static string ActionName(MacroType t) => _actionNames.TryGetValue(t, out var n) ? n : Pretty(t.ToString());
++
++        private static readonly MacroType[] _actions = Enum.GetValues(typeof(MacroType)).Cast<MacroType>()
++            .Where(t => t != MacroType.INVALID).Distinct().ToArray();
++
++        private static MacroSubType[] Options(MacroType t)
++        {
++            int count = 0, offset = 0;
++            Macro.GetBoundByCode(t, ref count, ref offset);
++            return count <= 0 ? Array.Empty<MacroSubType>() : Enumerable.Range(offset, count).Select(i => (MacroSubType) i).ToArray();
++        }
++
++        public static string KeyText(Macro m)
++        {
++            if (m == null)
++            {
++                return "-";
++            }
++
++            string mods = (m.Ctrl ? "Ctrl+" : "") + (m.Alt ? "Alt+" : "") + (m.Shift ? "Shift+" : "");
++            if (m.Key != SDL.SDL_Keycode.SDLK_UNKNOWN)
++            {
++                string name = SDL.SDL_GetKeyName((uint) m.Key);
++                return mods + (string.IsNullOrEmpty(name) ? ((int) m.Key).ToString() : name);
++            }
++
++            if (m.WheelScroll)
++            {
++                return mods + (m.WheelUp ? "Wheel up" : "Wheel down");
++            }
++
++            if (m.MouseButton != MouseButtonType.None)
++            {
++                return mods + "Mouse " + m.MouseButton;
++            }
++
++            return "-";
++        }
++
++        // ---------------------------------------------------------------- rows
++
++        private void Page(int index)
++        {
++            int pages = Math.Max(1, (Macros.GetAllMacros().Count + PerPage - 1) / PerPage);
++            _pageIndex = Math.Clamp(index, 0, pages - 1);
++            Build();
++        }
++
++        private void Build()
++        {
++            foreach (var c in _rows)
++            {
++                c.Dispose();
++            }
++
++            _rows.Clear();
++            var all = Macros.GetAllMacros();
++            int pages = Math.Max(1, (all.Count + PerPage - 1) / PerPage);
++            _pageIndex = Math.Clamp(_pageIndex, 0, pages - 1);
++            _page.Text = $"{_pageIndex + 1} / {pages}";
++
++            if (all.Count == 0)
++            {
++                Put(new ShardLabel("No hotkeys yet: press + Add hotkey.", "body-dim", KeyX, Top + 10));
++                return;
++            }
++
++            int y = Top;
++            foreach (var m in all.Skip(_pageIndex * PerPage).Take(PerPage))
++            {
++                Row(m, y);
++                y += RowH;
++            }
++        }
++
++        private void Put(Control c)
++        {
++            _rows.Add(c);
++            Add(c);
++        }
++
++        private void Row(Macro m, int y)
++        {
++            Put(new KeyButton(this, m, KeyX, y, KeyW));
++
++            var step = m.Items as MacroObject;
++            var type = step?.Code ?? MacroType.None;
++            var act = new ShardButton(ActionName(type), ActX, y, ActW, 38);
++            act.Clicked += () => ShardPickerGump.Open(World, "Choose an action", _actions.Select(ActionName).ToArray(),
++                Array.IndexOf(_actions, type), i => SetAction(m, _actions[i]));
++            Put(act);
++
++            if (step != null && step.SubMenuType == 1)
++            {
++                var opts = Options(step.Code);
++                var opt = new ShardButton(Pretty(step.SubCode.ToString()), OptX, y, OptW, 38);
++                opt.Clicked += () => ShardPickerGump.Open(World, ActionName(step.Code), opts.Select(o => Pretty(o.ToString())).ToArray(),
++                    Array.IndexOf(opts, step.SubCode), i =>
++                    {
++                        step.SubCode = opts[i];
++                        Macros.Save();
++                        Build();
++                    });
++                Put(opt);
++            }
++            else if (step is MacroObjectString s)
++            {
++                var field = new ShardField(OptX, y, OptW, 38, false, 200) { Text = s.Text ?? "" };
++                field.Changed += () => s.Text = field.Text;
++                Put(field);
++            }
++
++            if (m.Items?.Next != null)
++            {
++                int extra = 0;
++                for (var o = m.Items.Next; o != null; o = o.Next)
++                {
++                    extra++;
++                }
++
++                Put(new ShardLabel($"+{extra} step{(extra == 1 ? "" : "s")}", "small", OptX + OptW - 70, y + 40));
++            }
++
++            var del = new ShardLink("Delete", DelX, y + 8);
++            del.Clicked += () =>
++            {
++                UIManager.Gumps.OfType<MacroButtonGump>().FirstOrDefault(g => g._macro == m)?.Dispose();
++                Macros.Remove(m);
++                Macros.Save();
++                Build();
++            };
++            Put(del);
++        }
++
++        private void SetAction(Macro m, MacroType type)
++        {
++            var obj = Macro.Create(type);
++            if (m.Items == null)
++            {
++                m.PushToBack(obj);
++            }
++            else
++            {
++                var first = m.Items;
++                m.Insert(first, obj);
++                m.Remove(first);
++            }
++
++            Macros.Save();
++            Build();
++        }
++
++        private void AddHotkey()
++        {
++            var names = new HashSet<string>(Macros.GetAllMacros().Select(x => x.Name));
++            int n = 1;
++            while (names.Contains($"Hotkey {n}"))
++            {
++                n++;
++            }
++
++            Macros.PushToBack(Macro.CreateEmptyMacro($"Hotkey {n}"));
++            Macros.Save();
++            Page(int.MaxValue);
++        }
++
++        private void Assign(Macro m, SDL.SDL_Keycode key, bool ctrl, bool alt, bool shift)
++        {
++            // The key leaves any other hotkey that had it.
++            foreach (var other in Macros.GetAllMacros())
++            {
++                if (other != m && other.Key == key && other.Ctrl == ctrl && other.Alt == alt && other.Shift == shift)
++                {
++                    other.Key = SDL.SDL_Keycode.SDLK_UNKNOWN;
++                    other.Ctrl = other.Alt = other.Shift = false;
++                }
++            }
++
++            m.Key = key;
++            m.Ctrl = ctrl;
++            m.Alt = alt;
++            m.Shift = shift;
++            m.MouseButton = MouseButtonType.None;
++            m.WheelScroll = false;
++            Macros.Save();
++        }
++
++        private void ClearKey(Macro m)
++        {
++            m.Key = SDL.SDL_Keycode.SDLK_UNKNOWN;
++            m.Ctrl = m.Alt = m.Shift = false;
++            m.MouseButton = MouseButtonType.None;
++            m.WheelScroll = false;
++            Macros.Save();
++        }
++
++        /// <summary>A hotkey's key: click it, then press a key.</summary>
++        private sealed class KeyButton : ShardControl
++        {
++            private readonly ShardHotkeysGump _owner;
++            private readonly Macro _macro;
++
++            public KeyButton(ShardHotkeysGump owner, Macro macro, int x, int y, int w)
++            {
++                _owner = owner;
++                _macro = macro;
++                X = x; Y = y; Width = w; Height = 38;
++                AcceptMouseInput = true;
++                AcceptKeyboardInput = true;
++            }
++
++            protected override void OnMouseUp(int x, int y, MouseButtonType button)
++            {
++                if (IsLeft(button))
++                {
++                    SetKeyboardFocus();
++                    Client.Game.Audio.PlaySound(0x0041);
++                }
++            }
++
++            protected override void OnKeyDown(SDL.SDL_Keycode key, SDL.SDL_Keymod mod)
++            {
++                switch (key)
++                {
++                    case SDL.SDL_Keycode.SDLK_ESCAPE:
++                        UIManager.KeyboardFocusControl = null;
++                        return;
++                    case SDL.SDL_Keycode.SDLK_BACKSPACE:
++                    case SDL.SDL_Keycode.SDLK_DELETE:
++                        _owner.ClearKey(_macro);
++                        UIManager.KeyboardFocusControl = null;
++                        return;
++                    // A modifier alone waits for the real key; lock keys toggle a state and make poor hotkeys.
++                    case SDL.SDL_Keycode.SDLK_LCTRL:
++                    case SDL.SDL_Keycode.SDLK_RCTRL:
++                    case SDL.SDL_Keycode.SDLK_LALT:
++                    case SDL.SDL_Keycode.SDLK_RALT:
++                    case SDL.SDL_Keycode.SDLK_LSHIFT:
++                    case SDL.SDL_Keycode.SDLK_RSHIFT:
++                    case SDL.SDL_Keycode.SDLK_LGUI:
++                    case SDL.SDL_Keycode.SDLK_RGUI:
++                    case SDL.SDL_Keycode.SDLK_NUMLOCKCLEAR:
++                    case SDL.SDL_Keycode.SDLK_CAPSLOCK:
++                    case SDL.SDL_Keycode.SDLK_SCROLLLOCK:
++                        return;
++                }
++
++                _owner.Assign(_macro, key, (mod & SDL.SDL_Keymod.SDL_KMOD_CTRL) != 0, (mod & SDL.SDL_Keymod.SDL_KMOD_ALT) != 0,
++                    (mod & SDL.SDL_Keymod.SDL_KMOD_SHIFT) != 0);
++                Client.Game.Audio.PlaySound(0x0041);
++                UIManager.KeyboardFocusControl = null;
++            }
++
++            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++            {
++                bool listen = HasKeyboardFocus;
++                ShardUi.DrawNine(b, listen ? "field-focus" : MouseIsOver ? "button-hover" : "field", new Rectangle(x, y, Width, Height), depth);
++                string text = listen ? "press a key..." : KeyText(_macro);
++                var f = ShardUi.Font(listen ? "body-gold" : text == "-" ? "body-dim" : "body");
++                f.Draw(b, text, x + (Width - f.Measure(text)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
++            }
++        }
++    }
++
++    /// <summary>A grid of choices in our look (the shard's own drop-down): click one to choose it.</summary>
++    internal class ShardPickerGump : Gump
++    {
++        private const int W = 880, H = 640, Cols = 4, Rows = 13, CellW = 205, CellH = 36;
++        private readonly string[] _items;
++        private readonly Action<int> _picked;
++        private readonly List<Control> _cells = new List<Control>();
++        private readonly ShardLabel _page;
++        private readonly int _selected;
++        private int _pageIndex;
++
++        public static void Open(World world, string title, string[] items, int selected, Action<int> picked)
++        {
++            UIManager.GetGump<ShardPickerGump>()?.Dispose();
++            var g = new ShardPickerGump(world, title, items, selected, picked);
++            g.X = (Client.Game.ClientBounds.Width - W) >> 1;
++            g.Y = (Client.Game.ClientBounds.Height - H) >> 1;
++            UIManager.Add(g);
++        }
++
++        private ShardPickerGump(World world, string title, string[] items, int selected, Action<int> picked) : base(world, 0, 0)
++        {
++            Width = W;
++            Height = H;
++            CanMove = true;
++            CanCloseWithRightClick = true;
++            CanCloseWithEsc = true;
++            AcceptMouseInput = true;
++            _items = items;
++            _picked = picked;
++            _selected = selected;
++            _pageIndex = Math.Max(0, selected) / (Cols * Rows);
++
++            Add(new ShardBox(0, 0, W, H));
++            Add(new ShardLabel(title, "heading", 0, 22, W, ShardAlign.Center));
++            Add(new ShardPicture("divider", (W - 240) / 2, 66, 240, 9));
++
++            var prev = new ShardLink("< Previous", 36, H - 52);
++            prev.Clicked += () => Show(_pageIndex - 1);
++            Add(prev);
++            Add(_page = new ShardLabel("", "body-dim", 140, H - 52, 100, ShardAlign.Center));
++            var next = new ShardLink("Next >", 250, H - 52);
++            next.Clicked += () => Show(_pageIndex + 1);
++            Add(next);
++            var cancel = new ShardButton("Cancel", W - 32 - 150, H - 62, 150, 42);
++            cancel.Clicked += Dispose;
++            Add(cancel);
++
++            Show(_pageIndex);
++        }
++
++        private void Show(int index)
++        {
++            int per = Cols * Rows;
++            int pages = Math.Max(1, (_items.Length + per - 1) / per);
++            _pageIndex = Math.Clamp(index, 0, pages - 1);
++            _page.Text = $"{_pageIndex + 1} / {pages}";
++            foreach (var c in _cells)
++            {
++                c.Dispose();
++            }
++
++            _cells.Clear();
++            for (int i = _pageIndex * per, k = 0; i < _items.Length && k < per; i++, k++)
++            {
++                int idx = i;
++                var row = new ShardRow(_items[i], 30 + k / Rows * CellW, 90 + k % Rows * CellH, CellW - 6, CellH - 4) { Selected = i == _selected };
++                row.Clicked += () =>
++                {
++                    Dispose();
++                    _picked(idx);
++                };
++                _cells.Add(row);
++                Add(row);
++            }
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs
 new file mode 100644
-index 000000000..ceec64dcc
+index 000000000..76ba788a6
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,304 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: our own Options window, in the front-end look (ShardUi). Five tabs and only the settings a player
 +// needs; every change applies at once (same side effects as OptionsGump.Apply). "Advanced..." opens the
@@ -4881,11 +5331,19 @@ index 000000000..ceec64dcc
 +            Check("Ctrl + mouse wheel zooms", P.EnableMousewheelScaleZoom, v => P.EnableMousewheelScaleZoom = v);
 +            Check("Click the map to walk there (pathfinding)", P.EnablePathfind, v => P.EnablePathfind = v);
 +            _y += 12;
-+            Note("Hotkeys and macros keep their own editor.");
-+            Button("Edit hotkeys and macros", () =>
++            Button("Hotkeys", () =>
 +            {
++                var g = UIManager.GetGump<ShardHotkeysGump>();
++                if (g == null)
++                {
++                    g = new ShardHotkeysGump(World);
++                    g.X = (Client.Game.ClientBounds.Width - g.Width) >> 1;
++                    g.Y = (Client.Game.ClientBounds.Height - g.Height) >> 1;
++                    UIManager.Add(g);
++                }
++
++                g.BringOnTop();
 +                Dispose();
-+                GameActions.OpenClassicSettings(World, 4);
 +            });
 +        }
 +
