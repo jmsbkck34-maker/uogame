@@ -1412,7 +1412,7 @@ index 000000000..8c1fa39fd
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
 new file mode 100644
-index 000000000..20b553a2a
+index 000000000..9161c20ef
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
 @@ -0,0 +1,864 @@
@@ -1460,7 +1460,7 @@ index 000000000..20b553a2a
 +                    _name = File.Exists(p) ? File.ReadAllText(p).Trim() : "";
 +                    if (_name.Length == 0)
 +                    {
-+                        _name = "My Shard";
++                        _name = "Shardwalker";
 +                    }
 +                }
 +

@@ -7,12 +7,12 @@
   Usage (from this folder):
     .\build-client.ps1                                   # placeholder address
     .\build-client.ps1 -ServerHost play.myshard.com      # real address
-    .\build-client.ps1 -ServerHost 127.0.0.1 -ShardName "My Shard (local test)"
+    .\build-client.ps1 -ServerHost 127.0.0.1 -ShardName "Shardwalker (local test)"
 #>
 param(
     [string]$ServerHost = "SERVER.ADDRESS.HERE",
     [int]$ServerPort = 2593,
-    [string]$ShardName = "My Shard",
+    [string]$ShardName = "Shardwalker",
     [string]$ClientVersion = "7.0.108.0",
     [switch]$WithRazor
 )

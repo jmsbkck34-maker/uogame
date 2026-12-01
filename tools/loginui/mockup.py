@@ -100,7 +100,7 @@ def login(W=960, H=720):
     nine(c, "panel", px, py, pw, ph)
     em = tex("emblem").resize((132, 132), Image.LANCZOS)
     c.alpha_composite(em, (px + (pw - 132) // 2, py - 92))
-    text(c, "My Shard", "title", px, py + 48, "center", pw)
+    text(c, "Shardwalker", "title", px, py + 48, "center", pw)
     c.alpha_composite(tex("divider").resize((220, 9)), (px + (pw - 220) // 2, py + 108))
     field(c, "Account", "hero", px + 36, py + 130, pw - 72)
     field(c, "Password", "•" * 8, px + 36, py + 208, pw - 72, focus=True)

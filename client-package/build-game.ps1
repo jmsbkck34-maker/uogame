@@ -11,10 +11,12 @@
   pets or player houses). The live server and its files are only read, never changed.
   The official UO game files are NOT included; players install the free client from uo.com.
 
-  Usage (from this folder):  .\build-game.ps1 [-ShardName "My Shard"]
+  Usage (from this folder):  .\build-game.ps1 [-ShardName "Shardwalker"]
 #>
 param(
-    [string]$ShardName = "My Shard",
+    [string]$ShardName = "Shardwalker",
+    # Setup's identity: kept from the first release ("My Shard") so earlier installs are found and updated in place.
+    [string]$AppKey = "My Shard-Game",
     [string]$ClientVersion = "7.0.108.0",
     [string]$Runtime = "11.0.0",
     [int]$Port = 2595,   # its own port, so it never clashes with a dev/test server on 2593
@@ -65,6 +67,8 @@ $cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccountPrompt" -
 $cfg.settings | Add-Member -Force -NotePropertyName "accountHandler.enableAutoAccountCreation" -NotePropertyValue "True"
 # The live server's owner list is for testing; in a shipped world (or one hosted for friends) nobody is promoted.
 $cfg.settings | Add-Member -Force -NotePropertyName "shard.ownerAccounts" -NotePropertyValue ""
+# The world's name in the world list is the game's name.
+$cfg.settings | Add-Member -Force -NotePropertyName "serverListing.serverName" -NotePropertyValue $ShardName
 # Hosting: Play.cmd fills in the world's join key (host-key.txt) in host mode, nothing otherwise.
 $cfg.settings | Add-Member -Force -NotePropertyName "shard.host.joinKey" -NotePropertyValue "__JOINKEY__"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -211,7 +215,7 @@ if (-not $NoInstaller) {
         }
         [IO.File]::WriteAllLines($manifest, $lines, (New-Object System.Text.UTF8Encoding($false)))
         $bytes = [long](Get-ChildItem $staging -Recurse -File | Measure-Object Length -Sum).Sum
-        & $iscc /Q "/DShardName=$ShardName" "/DAppKey=$folder-Game" "/DSourceDir=$staging" "/DOutputDir=$out" `
+        & $iscc /Q "/DShardName=$ShardName" "/DAppKey=$AppKey" "/DSourceDir=$staging" "/DOutputDir=$out" `
             "/DOutputName=$folder-Setup" "/DAppVersion=$version" "/DGameBytes=$bytes" (Join-Path $template "game.iss")
         if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
         Step "Installer: $(Join-Path $out "$folder-Setup.exe")"

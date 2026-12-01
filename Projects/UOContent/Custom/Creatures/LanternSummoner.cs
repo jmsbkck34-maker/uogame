@@ -8,7 +8,7 @@ namespace Server.Custom.Creatures;
 /// Shard custom: the Lantern Summoner, a bone-hung caster with a violet lantern (body 1001, art in
 /// tools/animforge/models/lantern-summoner: stand, walk and death are drawn; the rest is borrowed).
 /// For now a hostile mage that calls skeletons; later the look of the Summoner class mentor.
-/// Only looks right in the shard's client (Play My Shard). Spawn it with [add LanternSummoner.
+/// Only looks right in the shard's client (Play Shardwalker). Spawn it with [add LanternSummoner.
 /// </summary>
 [SerializationGenerator(0, false)]
 public partial class LanternSummoner : BaseCreature

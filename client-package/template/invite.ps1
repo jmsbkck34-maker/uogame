@@ -1,8 +1,8 @@
 <#
   Hosting and joining friends' games. Called by Play.cmd:
-    invite.ps1 -HostGame -Port 2595 -Name "My Shard"   opens the port on the router (UPnP, if it allows it) and shows
+    invite.ps1 -HostGame -Port 2595 -Name "Shardwalker"   opens the port on the router (UPnP, if it allows it) and shows
                                                    the join codes (copied to the clipboard)
-    invite.ps1 -JoinGame -Port 2595 -Name "My Shard"   asks for a friend's join code; prints "address port" for Play.cmd
+    invite.ps1 -JoinGame -Port 2595 -Name "Shardwalker"   asks for a friend's join code; prints "address port" for Play.cmd
                                                    (nothing if cancelled)
   A join code is the host's address and port and the world's join key, e.g. 81.2.69.160:2595#K7M2QX4P. The key
   (host-key.txt, made by Play.cmd) keeps everyone without the code out. Joining with a key prints

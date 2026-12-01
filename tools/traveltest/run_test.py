@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uoclient import Client, LoginRejected  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DOTNET = r'C:\Users\jmsbl\uo-shard\client-package\build\My Shard-Game\dotnet\dotnet.exe'
+DOTNET = r'C:\Users\jmsbl\uo-shard\client-package\build\Shardwalker-Game\dotnet\dotnet.exe'
 PORTS = {'A': 2601, 'B': 2602}
 CLIENT = os.path.join(HERE, 'client')
 procs = {}

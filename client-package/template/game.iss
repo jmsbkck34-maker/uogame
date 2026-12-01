@@ -382,7 +382,9 @@ begin
   Result := '';
   if RegQueryStringValue(HKCU, UninstKey, 'Inno Setup: App Path', P) and IsGameFolder(P) then Result := P
   else if RegQueryStringValue(HKLM, UninstKey, 'Inno Setup: App Path', P) and IsGameFolder(P) then Result := P
-  else if IsGameFolder(ExpandConstant('{userpf}\{#ShardName}')) then Result := ExpandConstant('{userpf}\{#ShardName}');
+  else if IsGameFolder(ExpandConstant('{userpf}\{#ShardName}')) then Result := ExpandConstant('{userpf}\{#ShardName}')
+  // The first release was called My Shard.
+  else if IsGameFolder(ExpandConstant('{userpf}\My Shard')) then Result := ExpandConstant('{userpf}\My Shard');
 end;
 
 procedure SayUpToDate(Dir: String);

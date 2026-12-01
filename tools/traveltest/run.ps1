@@ -13,7 +13,7 @@ param([string]$ContentDll)
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$game = Join-Path $repo "client-package\build\My Shard-Game"
+$game = Join-Path $repo "client-package\build\Shardwalker-Game"
 $work = Join-Path $env:TEMP "traveltest"
 if (-not (Test-Path "$game\Server")) { throw "No packaged game at ${game}: run client-package\build-game.ps1 first." }
 

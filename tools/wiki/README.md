@@ -7,7 +7,7 @@ A static website built from the game itself (the in-game guide, the player comma
 From `tools/wiki`:
 
 ```
-..\.venv\Scripts\python.exe build_wiki.py --name "My Shard" --download "https://link-to-your-installer"
+..\.venv\Scripts\python.exe build_wiki.py --name "Shardwalker" --download "https://link-to-your-installer"
 ```
 
 The site lands in `tools/wiki/dist` (about 2 MB). Rebuild it whenever the guide or models change.

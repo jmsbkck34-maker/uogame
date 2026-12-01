@@ -7,7 +7,7 @@ Content comes from the game itself, so the wiki stays in step with it:
   - hand-written pages           (tools/wiki/pages/*.html, e.g. download and install)
 
 Usage (from tools/wiki):
-    ..\\.venv\\Scripts\\python.exe build_wiki.py [--out dist] [--name "My Shard"] [--download URL] [--commands PATH]
+    ..\\.venv\\Scripts\\python.exe build_wiki.py [--out dist] [--name "Shardwalker"] [--download URL] [--commands PATH]
 Then upload the dist folder to Cloudflare Pages (see README.md).
 """
 import argparse
@@ -351,7 +351,7 @@ Electronic Arts; this project is not affiliated with or endorsed by EA.</footer>
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(HERE, 'dist'))
-    ap.add_argument('--name', default='My Shard')
+    ap.add_argument('--name', default='Shardwalker')
     ap.add_argument('--download', default='', help='where players download the installer (shown on the install page)')
     ap.add_argument('--commands', default=DEFAULT_COMMANDS)
     a = ap.parse_args()

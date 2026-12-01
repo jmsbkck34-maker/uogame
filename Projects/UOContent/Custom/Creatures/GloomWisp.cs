@@ -6,7 +6,7 @@ namespace Server.Custom.Creatures;
 /// <summary>
 /// Shard custom: the first creature with its own art (body 1000, drawn by
 /// tools/animforge/placeholder_wisp.py). It's a placeholder that proves custom models load;
-/// it only looks right in the shard's client (Play My Shard), which ships anim7.mul.
+/// it only looks right in the shard's client (Play Shardwalker), which ships anim7.mul.
 /// Spawn it with [add GloomWisp.
 /// </summary>
 [SerializationGenerator(0, false)]
