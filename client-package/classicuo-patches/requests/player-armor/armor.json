@@ -12,8 +12,8 @@
   "equipmentRoot": "../bulwark-equipment/pilot.json",
   "drawOrder": [
     "legs",
-    "arms",
     "chest",
+    "arms",
     "hands",
     "head"
   ],
@@ -29,7 +29,9 @@
           "off": [
             82,
             59
-          ]
+          ],
+          "weaponAngle": 170,
+          "offBehindBody": false
         },
         "downleft": {
           "main": [
@@ -39,7 +41,9 @@
           "off": [
             81,
             59
-          ]
+          ],
+          "weaponAngle": 150,
+          "offBehindBody": false
         },
         "left": {
           "main": [
@@ -49,7 +53,9 @@
           "off": [
             75,
             59
-          ]
+          ],
+          "weaponAngle": 142,
+          "offBehindBody": false
         },
         "upleft": {
           "main": [
@@ -59,7 +65,9 @@
           "off": [
             65,
             58
-          ]
+          ],
+          "weaponAngle": -160,
+          "offBehindBody": true
         },
         "up": {
           "main": [
@@ -69,7 +77,9 @@
           "off": [
             62,
             59
-          ]
+          ],
+          "weaponAngle": -171,
+          "offBehindBody": true
         }
       },
       "pathPattern": "1072/{material}/{direction}/{slot}.png"
@@ -85,7 +95,9 @@
           "off": [
             82,
             59
-          ]
+          ],
+          "weaponAngle": 170,
+          "offBehindBody": false
         },
         "downleft": {
           "main": [
@@ -95,7 +107,9 @@
           "off": [
             81,
             59
-          ]
+          ],
+          "weaponAngle": 150,
+          "offBehindBody": false
         },
         "left": {
           "main": [
@@ -105,7 +119,9 @@
           "off": [
             75,
             59
-          ]
+          ],
+          "weaponAngle": 142,
+          "offBehindBody": false
         },
         "upleft": {
           "main": [
@@ -115,7 +131,9 @@
           "off": [
             65,
             58
-          ]
+          ],
+          "weaponAngle": -160,
+          "offBehindBody": true
         },
         "up": {
           "main": [
@@ -125,10 +143,13 @@
           "off": [
             62,
             59
-          ]
+          ],
+          "weaponAngle": -171,
+          "offBehindBody": true
         }
       },
       "pathPattern": "1007/{material}/{direction}/{slot}.png"
     }
-  }
+  },
+  "closedHelmetBasePath": "{body}/helmet-base/{direction}.png"
 }
