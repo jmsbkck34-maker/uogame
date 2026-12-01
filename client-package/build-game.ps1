@@ -144,6 +144,12 @@ if (Test-Path $markers) {
     New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
     Copy-Item $markers (Join-Path $cuoDir "Data\Client")
 }
+# Character-creation pictures (tools\predoll): the pre-class figure in place of the paperdoll body.
+$doll = Join-Path $root "client-data\creation-doll"
+if (Test-Path $doll) {
+    New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
+    Copy-Item $doll (Join-Path $cuoDir "Data\Client") -Recurse -Force
+}
 
 # ---------------------------------------------------------------- launcher and read-me
 $play = [IO.File]::ReadAllText((Join-Path $template "PlayGame.cmd"))

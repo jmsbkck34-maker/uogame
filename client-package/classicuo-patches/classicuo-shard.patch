@@ -1176,6 +1176,150 @@ index 813d1ec8c..7482cf4ad 100644
          private static bool IsGargoyleBody(ushort graphic)
          {
              return graphic == 0x029A || graphic == 0x029B
+diff --git a/src/ClassicUO.Client/Game/UI/Controls/ShardCreationDoll.cs b/src/ClassicUO.Client/Game/UI/Controls/ShardCreationDoll.cs
+new file mode 100644
+index 000000000..8c1fa39fd
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Controls/ShardCreationDoll.cs
+@@ -0,0 +1,98 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: the character-creation screen shows a large picture of the pre-class figure (male or female) in
++// place of the paperdoll body. Pictures come from <client>/Data/Client/creation-doll/{male,female}.png
++// (uogame tools/predoll); when they aren't there the normal paperdoll is used.
++
++using System;
++using System.Collections.Generic;
++using System.IO;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Renderer;
++using ClassicUO.Utility.Logging;
++using Microsoft.Xna.Framework;
++using Microsoft.Xna.Framework.Graphics;
++
++namespace ClassicUO.Game.UI.Controls
++{
++    internal class ShardCreationDoll : Control
++    {
++        // Where the old paperdoll body stood inside its 260x237 area: centre x and feet y.
++        private const int CentreX = 90, FeetY = 224;
++
++        private static readonly Dictionary<bool, Texture2D> _cache = new Dictionary<bool, Texture2D>();
++        private readonly Texture2D _tex;
++
++        private ShardCreationDoll(Texture2D tex, int areaX, int areaY)
++        {
++            _tex = tex;
++            CanMove = false;
++            AcceptMouseInput = false;
++            WantUpdateSize = false;
++            Width = tex.Width;
++            Height = tex.Height;
++            X = areaX + CentreX - tex.Width / 2;
++            Y = areaY + FeetY - tex.Height;
++        }
++
++        /// <summary>The picture for this gender placed in the paperdoll area, or null to keep the paperdoll.</summary>
++        public static ShardCreationDoll TryCreate(bool female, int areaX, int areaY)
++        {
++            var tex = Load(female);
++            return tex == null ? null : new ShardCreationDoll(tex, areaX, areaY);
++        }
++
++        private static Texture2D Load(bool female)
++        {
++            if (_cache.TryGetValue(female, out var tex))
++            {
++                return tex;
++            }
++
++            try
++            {
++                string path = Path.Combine(CUOEnviroment.ExecutablePath, "Data", "Client", "creation-doll", female ? "female.png" : "male.png");
++                if (File.Exists(path))
++                {
++                    using var stream = File.OpenRead(path);
++                    tex = Texture2D.FromStream(Client.Game.GraphicsDevice, stream);
++
++                    // The batcher expects premultiplied colour, like the game's own textures.
++                    var data = new Color[tex.Width * tex.Height];
++                    tex.GetData(data);
++                    for (int i = 0; i < data.Length; i++)
++                    {
++                        var c = data[i];
++                        data[i] = c.A == 0 ? Color.Transparent : new Color(c.R * c.A / 255, c.G * c.A / 255, c.B * c.A / 255, c.A);
++                    }
++
++                    tex.SetData(data);
++                }
++            }
++            catch (Exception ex)
++            {
++                Log.Error($"Shard creation picture not loaded: {ex.Message}");
++                tex = null;
++            }
++
++            _cache[female] = tex;
++            return tex;
++        }
++
++        public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
++        {
++            float layerDepth = layerDepthRef;
++            Vector3 hueVector = ShaderHueTranslator.GetHueVector(0, false, Alpha);
++
++            renderLists.AddGumpNoAtlas
++            (
++                batcher =>
++                {
++                    batcher.Draw(_tex, new Rectangle(x, y, Width, Height), hueVector, layerDepth);
++                    return true;
++                }
++            );
++
++            return base.AddToRenderLists(renderLists, x, y, ref layerDepthRef);
++        }
++    }
++}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs
+index ca93b8207..3196b105f 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/CreateCharAppearanceGump.cs
+@@ -33,6 +33,7 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
+         private Label _hairLabel, _facialLabel;
+         private readonly StbTextBox _nameTextBox;
+         private PaperDollInteractable _paperDoll;
++        private ShardCreationDoll _shardDoll; // Shard: pre-class picture in place of the paperdoll body
+         private readonly Button _nextButton;
+         private readonly Dictionary<Layer, Tuple<int, ushort>> CurrentColorOption = new Dictionary<Layer, Tuple<int, ushort>>();
+         private readonly Dictionary<Layer, int> CurrentOption = new Dictionary<Layer, int>
+@@ -401,6 +402,12 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
+                 Remove(_paperDoll);
+             }
+ 
++            if (_shardDoll != null)
++            {
++                Remove(_shardDoll);
++                _shardDoll = null;
++            }
++
+             if (_hairCombobox != null)
+             {
+                 Remove(_hairCombobox);
+@@ -574,6 +581,14 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
+             );
+ 
+             _paperDoll.RequestUpdate();
++
++            // Shard: the pre-class picture for humans; the paperdoll stays (hidden) so the colour and hair
++            // choices still go to the character that gets created.
++            if (race == RaceType.HUMAN && (_shardDoll = ShardCreationDoll.TryCreate(_characterInfo.IsFemale, 262, 135)) != null)
++            {
++                _paperDoll.IsVisible = false;
++                Add(_shardDoll, 1);
++            }
+         }
+ 
+         private void AddCustomColorPicker
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
 index 000000000..a291bbb0d
