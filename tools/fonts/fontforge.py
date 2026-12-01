@@ -45,23 +45,23 @@ def c16(rgb):
 # The client tints hued text by each pixel's brightness, so the bodies are kept bright: mid-grey bodies came out
 # dim on the login, server list and character creation screens.
 ASCII = [
-    (J15, 15, (208, 208, 208), (248, 248, 248), (32, 24, 32)),   # 0 big bold (titles, names)
-    (J15, 15, (232, 236, 236), None, None),                      # 1 small
-    (J15, 15, (204, 204, 204), (248, 244, 248), None),           # 2 normal, shaded
-    (J15, 15, (208, 208, 208), (248, 248, 248), (16, 16, 32)),   # 3 normal with outline (most used)
-    (J15, 15, (40, 200, 200), (120, 240, 240), (24, 24, 104)),   # 4 cyan
-    (J15, 15, (208, 188, 140), (248, 228, 170), (48, 48, 48)),   # 5 gold, big
-    (J15, 15, (216, 216, 216), None, (0, 16, 80)),               # 6
-    (J15, 15, (204, 204, 204), (244, 244, 248), None),           # 7
-    (J15, 15, (204, 204, 204), (252, 252, 248), None),           # 8
-    (J15, 15, (224, 224, 224), None, None),                      # 9 small
+    (BOLD, 16, (208, 208, 208), (248, 248, 248), (32, 24, 32)),   # 0 big bold (titles, names)
+    (BOLD, 16, (232, 236, 236), None, None),                      # 1 small
+    (BOLD, 16, (204, 204, 204), (248, 244, 248), None),           # 2 normal, shaded
+    (BOLD, 16, (208, 208, 208), (248, 248, 248), (16, 16, 32)),   # 3 normal with outline (most used)
+    (BOLD, 16, (40, 200, 200), (120, 240, 240), (24, 24, 104)),   # 4 cyan
+    (BOLD, 16, (208, 188, 140), (248, 228, 170), (48, 48, 48)),   # 5 gold, big
+    (BOLD, 16, (216, 216, 216), None, (0, 16, 80)),               # 6
+    (BOLD, 16, (204, 204, 204), (244, 244, 248), None),           # 7
+    (BOLD, 16, (204, 204, 204), (252, 252, 248), None),           # 8
+    (BOLD, 16, (224, 224, 224), None, None),                      # 9 small
 ]
 CHAR_OFFSET = [2, 0, 2, 2, 0, 0, 2, 2, 0, 0]     # the client's _offsetCharTable (lowercase a-z)
 SYMBOL_OFFSET = [1, 0, 1, 1, -1, 0, 1, 1, 0, 0]  # _offsetSymbolTable (everything else but capitals)
 
 # Unicode fonts 0-12: (ttf, px). 0-2 are the classic small fonts (1 is speech); 3-12 the larger ones.
-UNICODE = [(J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15), (J15, 15),
-           (J, 20), (J15, 15), (J, 20), (J15, 30)]
+UNICODE = [(BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16), (BOLD, 16),
+           (J, 20), (BOLD, 16), (J, 20), (J15, 30)]
 
 # Characters to include in the Unicode fonts (the source fonts cover Latin, Greek and Cyrillic).
 RANGES = [(0x21, 0x7E), (0xA0, 0x24F), (0x370, 0x3FF), (0x400, 0x4FF), (0x2010, 0x2027), (0x2030, 0x203A),

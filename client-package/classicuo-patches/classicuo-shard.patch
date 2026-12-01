@@ -2322,10 +2322,10 @@ index ca93b8207..3196b105f 100644
          private void AddCustomColorPicker
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
 new file mode 100644
-index 000000000..f8cc1b983
+index 000000000..3b3d65b88
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
-@@ -0,0 +1,313 @@
+@@ -0,0 +1,364 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: character creation on one page in our own look (ShardUi). Left: name and appearance. Middle: the
 +// pre-class figure. Right: the starting path, which sets the starting skills and stats the server expects
@@ -2375,7 +2375,57 @@ index 000000000..f8cc1b983
 +        private readonly ShardRow[] _pathRows;
 +        private ShardSwatches _skin, _hairColour, _shirt, _pants;
 +        private ShardStepper _hair, _beard;
-+        private ShardPicture _figure;
++        private Figure _figure;
++
++        /// <summary>
++        /// The pre-class figure in the chosen colours: tools/predoll/layers.py splits the picture into a base (kept as
++        /// drawn) and grey skin, hair, shirt and trouser layers, drawn here through the game's hue shader with the
++        /// selected hues, the way the game colours clothes. Without the layers the plain picture shows.
++        /// </summary>
++        private sealed class Figure : ShardControl
++        {
++            private readonly ShardCharCreateGump _g;
++            private readonly string _name;
++
++            public Figure(ShardCharCreateGump g, string name, int x, int y, int w, int h)
++            {
++                _g = g;
++                _name = name;
++                X = x; Y = y; Width = w; Height = h;
++                AcceptMouseInput = false;
++            }
++
++            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++            {
++                var r = new Rectangle(x, y, Width, Height);
++                var baseTex = ShardUi.Tex(_name + "-base");
++                if (baseTex == null)
++                {
++                    var plain = ShardUi.Tex(_name);
++                    if (plain != null)
++                    {
++                        b.Draw(plain, r, ShardUi.Hue(), depth);
++                    }
++
++                    return;
++                }
++
++                b.Draw(baseTex, r, ShardUi.Hue(), depth);
++                Layer("-skin", _g._skin.Selected);
++                Layer("-hair", _g._hairColour.Selected);
++                Layer("-shirt", _g._shirt.Selected);
++                Layer("-pants", _g._pants.Selected);
++
++                void Layer(string part, ushort hue)
++                {
++                    var t = ShardUi.Tex(_name + part);
++                    if (t != null)
++                    {
++                        b.Draw(t, r, ShaderHueTranslator.GetHueVector(hue), depth);
++                    }
++                }
++            }
++        }
 +        private bool _female_;
 +        private int _path;
 +
@@ -2504,11 +2554,12 @@ index 000000000..f8cc1b983
 +            _beard.IsVisible = _beardLabel.IsVisible = !female;
 +
 +            _figure?.Dispose();
-+            var doll = ShardUi.Tex(female ? "../creation-doll/female" : "../creation-doll/male");
-+            if (doll != null)
++            string doll = female ? "../creation-doll/female" : "../creation-doll/male";
++            var tex = ShardUi.Tex(doll);
++            if (tex != null)
 +            {
-+                int fh = Math.Min(H - 160, doll.Height * 2), fw = doll.Width * fh / doll.Height;
-+                Add(_figure = new ShardPicture(female ? "../creation-doll/female" : "../creation-doll/male", (W - fw) / 2, H - 70 - fh, fw, fh));
++                int fh = Math.Min(H - 160, tex.Height * 2), fw = tex.Width * fh / tex.Height;
++                Add(_figure = new Figure(this, doll, (W - fw) / 2, H - 70 - fh, fw, fh));
 +            }
 +
 +            Rebuild();
