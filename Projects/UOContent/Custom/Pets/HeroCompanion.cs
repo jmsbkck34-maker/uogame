@@ -362,6 +362,11 @@ public partial class HeroCompanion : BaseCreature
     {
         base.OnThink();
 
+        if (!Deleted && Alive && !IsDeadPet && Map != null && Map != Map.Internal)
+        {
+            Relink(false);
+        }
+
         if (Deleted || IsDeadPet || !Alive || _owner == null || _owner.Deleted || Map == null || Map == Map.Internal ||
             ControlMaster != _owner)
         {
@@ -734,11 +739,61 @@ public partial class HeroCompanion : BaseCreature
 
     // ------------------------------------------------------------------ calling
 
+    private long _nextRelinkTry;
+
+    /// <summary>
+    /// Heals a hero that has lost its link to its owner (it then neither follows nor obeys): while the owner is
+    /// online and the hero isn't waiting at Kaelin's or stabled, the owner becomes its master again and it follows.
+    /// Returns true when the hero is (now) linked.
+    /// </summary>
+    public bool Relink(bool tell)
+    {
+        if (_owner == null || _owner.Deleted || _owner.NetState == null || IsStabled || IsAway(_owner))
+        {
+            return false;
+        }
+
+        var linked = Controlled && ControlMaster == _owner;
+        if (linked && (ControlOrder != OrderType.Follow || ControlTarget == _owner || ControlTarget == null))
+        {
+            return true;
+        }
+
+        var now = Core.TickCount;
+        if (!tell && now < _nextRelinkTry)
+        {
+            return linked;
+        }
+
+        _nextRelinkTry = now + 10000;
+        if (!linked && !SetControlMaster(_owner))
+        {
+            if (tell)
+            {
+                _owner.SendMessage(0x22, $"{Name} can't join you: you have too many followers ({_owner.Followers}/{_owner.FollowersMax}).");
+            }
+
+            return false;
+        }
+
+        ControlTarget = _owner;
+        ControlOrder = OrderType.Follow;
+        Server.Logging.LogFactory.GetLogger(typeof(HeroCompanion)).Information(
+            "Shard: hero {Hero} relinked to {Owner}", Name, _owner.Name);
+        if (tell || !linked)
+        {
+            _owner.SendMessage(0x3F, $"{Name} is at your side again and follows your orders.");
+        }
+
+        return true;
+    }
+
     public static void Call(PlayerMobile pm, bool auto)
     {
         try
         {
             var h = Of(pm);
+            h?.Relink(!auto);
             if (h == null || pm.NetState == null || pm.Map == null || pm.Map == Map.Internal)
             {
                 if (!auto && h == null)
