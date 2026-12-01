@@ -347,20 +347,20 @@ index 4ab2ecd26..1dcc18374 100644
          public Vector2 GetScreenPosition()
          {
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Item.cs b/src/ClassicUO.Client/Game/GameObjects/Item.cs
-index 57468912c..9e1e7e9d1 100644
+index 57468912c..c020f22aa 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Item.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Item.cs
 @@ -378,6 +378,16 @@ namespace ClassicUO.Game.GameObjects
  
              if (Layer == Layer.Mount)
              {
-+                // Shard: ridden companions (Warcat 0x3EF0, Warhound 0x3EF1): the saddled model, or the plain form
-+                // until the saddled art is in.
-+                if (graphic == 0x3EF0 || graphic == 0x3EF1)
++                // Shard: ridden companions (Warcat 0x3EF0, Warhound 0x3EF1, Warfowl 0x3EF2): the saddled model, or
++                // the plain form until the saddled art is in.
++                if (graphic >= 0x3EF0 && graphic <= 0x3EF2)
 +                {
 +                    var anims = Client.Game.UO.Animations;
-+                    ushort saddled = graphic == 0x3EF0 ? (ushort)1359 : (ushort)1362;
-+                    ushort plain = graphic == 0x3EF0 ? (ushort)1352 : (ushort)1358;
++                    ushort saddled = graphic == 0x3EF0 ? (ushort)1359 : graphic == 0x3EF1 ? (ushort)1362 : (ushort)1388;
++                    ushort plain = graphic == 0x3EF0 ? (ushort)1352 : graphic == 0x3EF1 ? (ushort)1358 : (ushort)1363;
 +                    return saddled < anims.MaxAnimationCount && anims.AnimationExists(saddled, 0) ? saddled : plain;
 +                }
 +
