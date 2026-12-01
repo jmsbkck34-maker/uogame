@@ -277,10 +277,52 @@ index e3f3b55d0..1214653a8 100644
          public bool ShowNewMobileNameIncoming { get; set; } = true;
          public bool ShowNewCorpseNameIncoming { get; set; } = true;
 diff --git a/src/ClassicUO.Client/Game/GameActions.cs b/src/ClassicUO.Client/Game/GameActions.cs
-index 988fc4a27..4fe8f956c 100644
+index 988fc4a27..ee388187f 100644
 --- a/src/ClassicUO.Client/Game/GameActions.cs
 +++ b/src/ClassicUO.Client/Game/GameActions.cs
-@@ -133,6 +133,14 @@ namespace ClassicUO.Game
+@@ -6,6 +6,7 @@ using ClassicUO.Game.Data;
+ using ClassicUO.Game.GameObjects;
+ using ClassicUO.Game.Managers;
+ using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
+ using ClassicUO.Game.UI.Gumps;
+ using ClassicUO.Input;
+ using ClassicUO.Network;
+@@ -73,6 +74,33 @@ namespace ClassicUO.Game
+         }
+ 
+         public static void OpenSettings(World world, int page = 0)
++        {
++            // Shard: our own short Options window; a specific page (the macro editor) still opens the original.
++            if (page == 0 && ShardUi.Available)
++            {
++                var shard = UIManager.GetGump<ShardOptionsGump>();
++                if (shard == null)
++                {
++                    shard = new ShardOptionsGump(world);
++                    shard.X = (Client.Game.ClientBounds.Width - shard.Width) >> 1;
++                    shard.Y = (Client.Game.ClientBounds.Height - shard.Height) >> 1;
++                    UIManager.Add(shard);
++                    shard.SetInScreen();
++                }
++                else
++                {
++                    shard.SetInScreen();
++                    shard.BringOnTop();
++                }
++
++                return;
++            }
++
++            OpenClassicSettings(world, page);
++        }
++
++        /// <summary>The original Options window with every setting (the shard window's "Advanced...").</summary>
++        public static void OpenClassicSettings(World world, int page = 0)
+         {
+             OptionsGump opt = UIManager.GetGump<OptionsGump>();
+ 
+@@ -133,6 +161,14 @@ namespace ClassicUO.Game
  
          public static void OpenSkills(World world)
          {
@@ -1412,10 +1454,10 @@ index 000000000..8c1fa39fd
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
 new file mode 100644
-index 000000000..9161c20ef
+index 000000000..5574132ec
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
-@@ -0,0 +1,864 @@
+@@ -0,0 +1,942 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: the look of every screen before you're in the game (sign in, worlds, characters, creation, messages).
 +// Pieces come from <client>/Data/Client/shard-ui (uogame tools/loginui): paintings, 9-slice panels and buttons
@@ -2219,6 +2261,84 @@ index 000000000..9161c20ef
 +            var f = ShardUi.Font("body");
 +            string s = _items[Index];
 +            f.Draw(b, s, x + (Width - f.Measure(s)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
++        }
++    }
++
++    /// <summary>A sliding value (volume, zoom): click or drag along the track; the value shows at the right.</summary>
++    internal class ShardSlider : ShardControl
++    {
++        private const int ValueW = 52;
++        private bool _drag;
++
++        public ShardSlider(int x, int y, int w, int min, int max, int value)
++        {
++            X = x; Y = y; Width = w; Height = 26;
++            Min = min;
++            Max = Math.Max(min + 1, max);
++            Value = Math.Clamp(value, Min, Max);
++            AcceptMouseInput = true;
++        }
++
++        public int Min { get; }
++        public int Max { get; }
++        public int Value { get; private set; }
++        /// <summary>The text shown for a value (default: the number).</summary>
++        public Func<int, string> Format { get; set; }
++        public event Action<int> Changed;
++
++        private int TrackW => Width - ValueW;
++
++        private void SetFromMouse()
++        {
++            int px = Mouse.Position.X - ScreenCoordinateX;
++            int v = Min + (int) Math.Round((Max - Min) * Math.Clamp(px - 8, 0, TrackW - 16) / (double) (TrackW - 16));
++            if (v != Value)
++            {
++                Value = v;
++                Changed?.Invoke(v);
++            }
++        }
++
++        protected override void OnMouseDown(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && x < TrackW)
++            {
++                _drag = true;
++                SetFromMouse();
++            }
++        }
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button) => _drag = false;
++
++        public override void Update()
++        {
++            base.Update();
++            if (_drag)
++            {
++                if (Mouse.LButtonPressed)
++                {
++                    SetFromMouse();
++                }
++                else
++                {
++                    _drag = false;
++                }
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            int ty = y + Height / 2 - 3;
++            int span = TrackW - 16;
++            int kx = x + 8 + (int) Math.Round(span * (Value - Min) / (double) (Max - Min));
++            ShardUi.DrawRect(b, new Rectangle(x + 8, ty, span, 6), new Color(10, 14, 24), depth);
++            ShardUi.DrawRect(b, new Rectangle(x + 8, ty, kx - x - 8, 6), new Color(168, 130, 62), depth);
++            var edge = MouseIsOver || _drag ? new Color(255, 236, 180) : new Color(214, 180, 106);
++            ShardUi.DrawRect(b, new Rectangle(kx - 7, y + 2, 14, Height - 4), edge, depth);
++            ShardUi.DrawRect(b, new Rectangle(kx - 5, y + 4, 10, Height - 8), new Color(226, 190, 114), depth);
++            string s = Format != null ? Format(Value) : Value.ToString(CultureInfo.InvariantCulture);
++            var f = ShardUi.Font("body-dim");
++            f.Draw(b, s, x + Width - f.Measure(s), y + 1, depth);
 +        }
 +    }
 +
@@ -4543,6 +4663,308 @@ index 000000000..5c5b448b3
 +        private void RefreshButtons()
 +        {
 +            _editButton.TextLabel.Text = Editing ? "Lock layout" : "Edit layout";
++        }
++    }
++}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs
+new file mode 100644
+index 000000000..ceec64dcc
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardOptionsGump.cs
+@@ -0,0 +1,296 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: our own Options window, in the front-end look (ShardUi). Five tabs and only the settings a player
++// needs; every change applies at once (same side effects as OptionsGump.Apply). "Advanced..." opens the
++// original window, which still holds every setting.
++
++using System;
++using System.Collections.Generic;
++using ClassicUO.Configuration;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.Scenes;
++using ClassicUO.Game.UI.Controls;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal class ShardOptionsGump : Gump
++    {
++        private const int W = 720, H = 580;
++        private const int TabX = 24, TabW = 170;
++        private const int CX = 222, CW = W - CX - 32;
++        private const int Top = 96;
++        private static readonly string[] Tabs = { "Game", "Display", "Sound", "Controls", "Chat" };
++        private static int _lastTab;
++
++        private readonly List<ShardRow> _tabRows = new List<ShardRow>();
++        private readonly List<Control> _content = new List<Control>();
++        private int _y;
++
++        public ShardOptionsGump(World world) : base(world, 0, 0)
++        {
++            Width = W;
++            Height = H;
++            CanMove = true;
++            CanCloseWithRightClick = true;
++            CanCloseWithEsc = true;
++            AcceptMouseInput = true;
++
++            Add(new ShardBox(0, 0, W, H));
++            if (ShardUi.Tex("logo") != null)
++            {
++                Add(new ShardPicture("logo", 18, 10, 150, 75));
++            }
++
++            Add(new ShardLabel("Options", "heading", 0, 26, W, ShardAlign.Center));
++            Add(new ShardPicture("divider", (W - 240) / 2, 70, 240, 9));
++
++            for (int i = 0; i < Tabs.Length; i++)
++            {
++                int tab = i;
++                var row = new ShardRow(Tabs[i], TabX, Top + i * 46, TabW, 40);
++                row.Clicked += () => ShowTab(tab);
++                _tabRows.Add(row);
++                Add(row);
++            }
++
++            var advanced = new ShardLink("Advanced...", TabX + 18, H - 58);
++            advanced.Clicked += () =>
++            {
++                Dispose();
++                GameActions.OpenClassicSettings(World);
++            };
++            Add(advanced);
++
++            var close = new ShardButton("Close", W - 32 - 150, H - 66, 150, 42, true);
++            close.Clicked += Dispose;
++            Add(close);
++
++            ShowTab(_lastTab);
++        }
++
++        private static Profile P => ProfileManager.CurrentProfile;
++
++        private void ShowTab(int tab)
++        {
++            _lastTab = tab;
++            for (int i = 0; i < _tabRows.Count; i++)
++            {
++                _tabRows[i].Selected = i == tab;
++            }
++
++            foreach (var c in _content)
++            {
++                c.Dispose();
++            }
++
++            _content.Clear();
++            _y = Top + 4;
++            switch (tab)
++            {
++                case 0: GameTab(); break;
++                case 1: DisplayTab(); break;
++                case 2: SoundTab(); break;
++                case 3: ControlsTab(); break;
++                default: ChatTab(); break;
++            }
++        }
++
++        // ---------------------------------------------------------------- tabs
++
++        private void GameTab()
++        {
++            Check("Always run", P.AlwaysRun, v => P.AlwaysRun = v);
++            Check("Open doors as you walk into them", P.AutoOpenDoors, v => P.AutoOpenDoors = v);
++            Check("Open corpses you walk over", P.AutoOpenCorpses, v => P.AutoOpenCorpses = v);
++            Check("Ask before attacking an innocent", P.EnabledCriminalActionQuery, v => P.EnabledCriminalActionQuery = v);
++            Check("Show item details when pointing at them", P.UseTooltip, v => P.UseTooltip = v);
++            Check("Highlight what the mouse is over", P.HighlightGameObjects, v => P.HighlightGameObjects = v);
++            Check("Always show names over heads", P.NameOverheadToggled, v => P.NameOverheadToggled = v);
++            Check("Health bars over creatures", P.ShowMobilesHP, v => P.ShowMobilesHP = v);
++            Stepper("Health bar style", new[] { "Percent", "Bar", "Both" }, P.MobileHPType, v => P.MobileHPType = v);
++            Stepper("Show health bars", new[] { "Always", "When hurt", "Smart" }, P.MobileHPShowWhen, v => P.MobileHPShowWhen = v);
++        }
++
++        private void DisplayTab()
++        {
++            var camera = Client.Game.Scene?.Camera;
++            if (camera != null && camera.ZoomStep > 0)
++            {
++                int steps = (int) Math.Round((camera.ZoomMax - camera.ZoomMin) / camera.ZoomStep);
++                int now = (int) Math.Round((camera.Zoom - camera.ZoomMin) / camera.ZoomStep);
++                Slider("Zoom", 0, steps, now, v =>
++                {
++                    P.DefaultScale = camera.Zoom = v * camera.ZoomStep + camera.ZoomMin;
++                }, v => $"{(v * camera.ZoomStep + camera.ZoomMin) * 100:0}%");
++            }
++
++            Check("Borderless window", P.WindowBorderless, v =>
++            {
++                P.WindowBorderless = v;
++                Client.Game.SetWindowBorderless(v);
++            });
++            Check("Fixed brightness (ignore night and dungeons)", P.UseCustomLightLevel, v =>
++            {
++                P.UseCustomLightLevel = v;
++                ApplyLight();
++            });
++            Slider("Brightness", 0, 0x1E, 0x1E - P.LightLevel, v =>
++            {
++                P.LightLevel = (byte) (0x1E - v);
++                ApplyLight();
++            });
++            Check("See-through circle around you", P.UseCircleOfTransparency, v => P.UseCircleOfTransparency = v);
++            Slider("Circle size", Constants.MIN_CIRCLE_OF_TRANSPARENCY_RADIUS, Constants.MAX_CIRCLE_OF_TRANSPARENCY_RADIUS,
++                P.CircleOfTransparencyRadius, v => P.CircleOfTransparencyRadius = v);
++            Check("Hide roofs when indoors", !P.DrawRoofs, v =>
++            {
++                P.DrawRoofs = !v;
++                Client.Game.GetScene<GameScene>()?.UpdateMaxDrawZ(true);
++            });
++            Check("Show trees as stumps", P.TreeToStumps, v =>
++            {
++                StaticFilters.CleanTreeTextures();
++                P.TreeToStumps = v;
++            });
++            Check("Shadows", P.ShadowsEnabled, v => P.ShadowsEnabled = v);
++            Check("Death screen", P.EnableDeathScreen, v => P.EnableDeathScreen = v);
++        }
++
++        private void SoundTab()
++        {
++            Check("Sound effects", P.EnableSound, v =>
++            {
++                P.EnableSound = v;
++                if (!v)
++                {
++                    Client.Game.Audio.StopSounds();
++                }
++            });
++            Slider("Effects volume", 0, 100, P.SoundVolume, v =>
++            {
++                P.SoundVolume = v;
++                Client.Game.Audio.UpdateCurrentSoundsVolume();
++            }, v => v + "%");
++            Check("Music", P.EnableMusic, v =>
++            {
++                P.EnableMusic = v;
++                if (!v)
++                {
++                    Client.Game.Audio.StopMusic();
++                }
++                else
++                {
++                    Client.Game.Audio.UpdateCurrentMusicVolume();
++                }
++            });
++            Slider("Music volume", 0, 100, P.MusicVolume, v =>
++            {
++                P.MusicVolume = v;
++                Client.Game.Audio.UpdateCurrentMusicVolume();
++            }, v => v + "%");
++            Check("Footsteps", P.EnableFootstepsSound, v => P.EnableFootstepsSound = v);
++            Check("Battle music", P.EnableCombatMusic, v => P.EnableCombatMusic = v);
++            Check("Keep playing when the game is in the background", P.ReproduceSoundsInBackground, v => P.ReproduceSoundsInBackground = v);
++        }
++
++        private void ControlsTab()
++        {
++            Check("Press Enter before typing to chat", P.ActivateChatAfterEnter, v =>
++            {
++                if (UIManager.SystemChat != null)
++                {
++                    UIManager.SystemChat.IsActive = !v;
++                }
++
++                P.ActivateChatAfterEnter = v;
++            });
++            Check("Ctrl + mouse wheel zooms", P.EnableMousewheelScaleZoom, v => P.EnableMousewheelScaleZoom = v);
++            Check("Click the map to walk there (pathfinding)", P.EnablePathfind, v => P.EnablePathfind = v);
++            _y += 12;
++            Note("Hotkeys and macros keep their own editor.");
++            Button("Edit hotkeys and macros", () =>
++            {
++                Dispose();
++                GameActions.OpenClassicSettings(World, 4);
++            });
++        }
++
++        private void ChatTab()
++        {
++            Slider("Speech stays for", 0, 1000, P.SpeechDelay, v => P.SpeechDelay = v, v => v + "%");
++            Check("Longer messages stay longer", P.ScaleSpeechDelay, v => P.ScaleSpeechDelay = v);
++            Check("Save the journal to a file", P.SaveJournalToFile, v => P.SaveJournalToFile = v);
++            Check("Hide guild messages", P.IgnoreGuildMessages, v => P.IgnoreGuildMessages = v);
++            Check("Hide alliance messages", P.IgnoreAllianceMessages, v => P.IgnoreAllianceMessages = v);
++            _y += 12;
++            Button("Ignore list", () =>
++            {
++                UIManager.GetGump<IgnoreManagerGump>()?.Dispose();
++                UIManager.Add(new IgnoreManagerGump(World));
++            });
++        }
++
++        // ---------------------------------------------------------------- pieces
++
++        private void ApplyLight()
++        {
++            if (P.UseCustomLightLevel)
++            {
++                World.Light.Overall = P.LightLevelType == 1 ? Math.Min(World.Light.RealOverall, P.LightLevel) : P.LightLevel;
++                World.Light.Personal = 0;
++            }
++            else
++            {
++                World.Light.Overall = World.Light.RealOverall;
++                World.Light.Personal = World.Light.RealPersonal;
++            }
++        }
++
++        private void Put(Control c)
++        {
++            _content.Add(c);
++            Add(c);
++        }
++
++        private void Check(string label, bool value, Action<bool> set)
++        {
++            var c = new ShardCheck(label, CX, _y, value);
++            c.Toggled += set;
++            Put(c);
++            _y += 36;
++        }
++
++        private void Slider(string label, int min, int max, int value, Action<int> set, Func<int, string> format = null)
++        {
++            Put(new ShardLabel(label, "body-dim", CX, _y + 1));
++            var s = new ShardSlider(CX + 200, _y, CW - 200, min, max, value) { Format = format };
++            s.Changed += set;
++            Put(s);
++            _y += 38;
++        }
++
++        private void Stepper(string label, string[] items, int index, Action<int> set)
++        {
++            Put(new ShardLabel(label, "body-dim", CX, _y + 6));
++            var s = new ShardStepper(items, CX + 200, _y, CW - 200, index);
++            s.Changed += set;
++            Put(s);
++            _y += 44;
++        }
++
++        private void Note(string text)
++        {
++            var l = new ShardLabel(text, "small", CX, _y, CW, ShardAlign.Left, true);
++            Put(l);
++            _y += l.Height + 8;
++        }
++
++        private void Button(string label, Action click)
++        {
++            var b = new ShardButton(label, CX, _y, 280, 40);
++            b.Clicked += click;
++            Put(b);
++            _y += 50;
 +        }
 +    }
 +}
