@@ -1,0 +1,10 @@
+{
+  "name": "Solen Queen",
+  "body": 1849,
+  "kind": "monster",
+  "anchor": [
+    88,
+    79
+  ],
+  "note": "Rendered in Blender from a Scenario 3D model, finished by pixel_finish.py"
+}

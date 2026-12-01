@@ -1,0 +1,10 @@
+{
+  "name": "Solen Worker",
+  "body": 1847,
+  "kind": "monster",
+  "anchor": [
+    46,
+    41
+  ],
+  "note": "Rendered in Blender from a Scenario 3D model, finished by pixel_finish.py"
+}

@@ -298,6 +298,8 @@ public static class CreatureModels
     public const int ScorpionBody = 1328, LlamaBody = 1331;
     public const int OphidianBody = 1843, OphidianMatriarchBody = 1844; // lizardman at 125% / 150%
     public const int SmallGiantToadBody = 1845, HydraBody = 1846;       // giant toad at 75% / swamp dragon at 150%
+    public const int SolenWorkerBody = 1847, SolenWarriorBody = 1848, SolenQueenBody = 1849; // the Scenario ant
+    public const int FrogBody = 1850, SmallFrogBody = 1851;                                   // the Scenario frog
 
     private static readonly int[] _purples = { 14, 15, 20, 114, 119, 214, 223, 413, 522, 2662 };
 
@@ -347,8 +349,21 @@ public static class CreatureModels
         [typeof(OphidianMage)] = (OphidianBody, new[] { 100 }),               // blue
         [typeof(OphidianArchmage)] = (OphidianBody, new[] { 15 }),            // violet
         [typeof(OphidianMatriarch)] = (OphidianMatriarchBody, new[] { 1360 }),// gold
-        [typeof(GiantToad)] = (SmallGiantToadBody, new[] { 0 }),
-        [typeof(Hydra)] = (HydraBody, new[] { 387 })                          // deep teal
+        [typeof(GiantToad)] = (FrogBody, new[] { 0 }),      // the frog model as drawn (olive)
+        [typeof(BullFrog)] = (SmallFrogBody, new[] { 70 }), // smaller, bright green
+        [typeof(Hydra)] = (HydraBody, new[] { 387 }),                         // deep teal
+
+        // Solens: one ant model in three sizes, every kind its own colour
+        [typeof(RedSolenWorker)] = (SolenWorkerBody, new[] { 39 }),                // red-orange
+        [typeof(RedSolenWarrior)] = (SolenWarriorBody, new[] { 33 }),              // red
+        [typeof(RedSolenQueen)] = (SolenQueenBody, new[] { 34 }),                  // crimson
+        [typeof(RedSolenInfiltratorWarrior)] = (SolenWarriorBody, new[] { 44 }),   // rust
+        [typeof(RedSolenInfiltratorQueen)] = (SolenQueenBody, new[] { 1259 }),     // orange
+        [typeof(BlackSolenWorker)] = (SolenWorkerBody, new[] { 1154 }),            // steel grey
+        [typeof(BlackSolenWarrior)] = (SolenWarriorBody, new[] { 387 }),           // dark teal
+        [typeof(BlackSolenQueen)] = (SolenQueenBody, new[] { 1175 }),              // black
+        [typeof(BlackSolenInfiltratorWarrior)] = (SolenWarriorBody, new[] { 413 }),// dark purple
+        [typeof(BlackSolenInfiltratorQueen)] = (SolenQueenBody, new[] { 100 })     // dark blue
     };
 
     public static void Initialize()

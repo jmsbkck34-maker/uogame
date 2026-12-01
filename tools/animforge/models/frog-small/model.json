@@ -1,0 +1,10 @@
+{
+  "name": "Frog (small)",
+  "body": 1851,
+  "kind": "monster",
+  "anchor": [
+    26,
+    32
+  ],
+  "note": "Rendered in Blender from a Scenario 3D model, finished by pixel_finish.py"
+}
