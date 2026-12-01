@@ -3853,10 +3853,40 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..305b119fe 100644
+index dff3b7402..a8e177dd2 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-@@ -282,6 +282,20 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
+         private Label _titleLabel;
+         private GumpPic _virtueMenuPic;
+         private Button _warModeBtn;
++        private ShardButton _shardWar;
+ 
+         public PaperDollGump(World world) : base(world, 0, 0)
+         {
+@@ -56,7 +57,7 @@ namespace ClassicUO.Game.UI.Gumps
+             get => _isMinimized;
+             set
+             {
+-                if (_isMinimized != value)
++                if (_isMinimized != value && _picBase != null)
+                 {
+                     _isMinimized = value;
+ 
+@@ -108,6 +109,12 @@ namespace ClassicUO.Game.UI.Gumps
+ 
+         private void BuildGump()
+         {
++            if (ShardUi.Available)
++            {
++                BuildShardGump();
++                return;
++            }
++
+             _picBase?.Dispose();
+             _hitBox?.Dispose();
+ 
+@@ -282,6 +289,20 @@ namespace ClassicUO.Game.UI.Gumps
              _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 4, Layer.Cloak, this));
              _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 5, Layer.Shoes, this));
  
@@ -3877,6 +3907,146 @@ index dff3b7402..305b119fe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
+@@ -319,6 +340,110 @@ namespace ClassicUO.Game.UI.Gumps
+             RequestUpdateContents();
+         }
+ 
++        // Shard: the paperdoll in our look (ShardUi): navy panel, name and title on top, the doll with its equipment
++        // slots, our buttons down the right. Same slots, doll control and button handlers as the original layout.
++        private const int ShardW = 440, ShardH = 400;
++
++        private void BuildShardGump()
++        {
++            bool mine = LocalSerial == World.Player;
++            Width = ShardW;
++            Height = ShardH;
++            Add(new ShardBox(0, 0, ShardW, ShardH));
++
++            // Name and title (the server's title line, e.g. "Boss, the Archmage").
++            _titleLabel = new Label("", false, 0x0386, 0, font: 1) { X = 0, Y = 0, IsVisible = false };
++            Add(_titleLabel);
++            Add(_shardName = new ShardLabel("", "body-gold", 20, 16, ShardW - 40, ShardAlign.Center));
++            Add(new ShardPicture("divider", (ShardW - 200) / 2, 44, 200, 9));
++
++            int dollX = 44, dollY = 58;
++            void Btn(string text, Buttons id, int row)
++            {
++                var b = new ShardButton(text, ShardW - 138, dollY + row * 40, 118, 34);
++                b.Clicked += () => OnButtonClick((int)id);
++                Add(b);
++                if (id == Buttons.PeaceWarToggle)
++                {
++                    _shardWar = b;
++                }
++            }
++
++            if (mine)
++            {
++                Mobile me = World.Mobiles.Get(LocalSerial);
++                _isWarMode = me?.InWarMode ?? false;
++                Btn("Help", Buttons.Help, 0);
++                Btn("Options", Buttons.Options, 1);
++                Btn("Log out", Buttons.LogOut, 2);
++                Btn(Client.Game.UO.Version < ClientVersion.CV_500A ? "Journal" : "Quests",
++                    Client.Game.UO.Version < ClientVersion.CV_500A ? Buttons.Journal : Buttons.Quests, 3);
++                Btn("Skills", Buttons.Skills, 4);
++                Btn("Guild", Buttons.Guild, 5);
++                Btn(_isWarMode ? "War" : "Peace", Buttons.PeaceWarToggle, 6);
++            }
++
++            Btn("Status", Buttons.Status, 7);
++
++            // Equipment slots: left and right of the doll.
++            int leftX = 12, rightX = dollX + 196, slotY = dollY + 8, step = 24;
++            Layer[] left = { Layer.Helmet, Layer.Earrings, Layer.Necklace, Layer.Ring, Layer.Bracelet, Layer.Tunic, Layer.OneHanded, Layer.TwoHanded, Layer.Talisman };
++            Layer[] right = { Layer.Robe, Layer.Gloves, Layer.Pants, Layer.Arms, Layer.Cloak, Layer.Shoes };
++            for (int i = 0; i < left.Length; i++)
++            {
++                _slots.Add(new EquipmentSlot(0, leftX, slotY + step * i, left[i], this));
++            }
++
++            for (int i = 0; i < right.Length; i++)
++            {
++                _slots.Add(new EquipmentSlot(0, rightX, slotY + step * i, right[i], this));
++            }
++
++            Mobile portraitMobile = World.Mobiles.Get(LocalSerial);
++            if (portraitMobile != null && PaperDollInteractable.ShardPortrait(portraitMobile.Graphic) != 0)
++            {
++                Layer[] extra = { Layer.Shirt, Layer.Torso, Layer.Waist, Layer.Legs, Layer.Skirt };
++                for (int i = 0; i < extra.Length; i++)
++                {
++                    _slots.Add(new EquipmentSlot(0, rightX, slotY + step * (right.Length + i), extra[i], this));
++                }
++            }
++
++            foreach (var slot in _slots)
++            {
++                Add(slot);
++            }
++
++            _paperDollInteractable = new PaperDollInteractable(dollX, dollY, LocalSerial, this);
++            Add(_paperDollInteractable);
++
++            // Profile, party and virtues as links along the bottom.
++            int ly = ShardH - 46;
++            var profile = new ShardLink("Profile", 24, ly);
++            profile.Clicked += () => GameActions.RequestProfile(LocalSerial);
++            Add(profile);
++            if (mine)
++            {
++                var party = new ShardLink("Party", 110, ly);
++                party.Clicked += () => UIManager.Add(new PartyGump(World, 200, 200, World.Party.CanLoot));
++                Add(party);
++                var virtues = new ShardLink("Virtues", 186, ly);
++                virtues.Clicked += () => GameActions.ReplyGump(World.Player, 0x000001CD, 0x00000001, new[] { LocalSerial },
++                    new Tuple<ushort, string>[0]);
++                Add(virtues);
++                if (World.ClientFeatures.PaperdollBooks)
++                {
++                    var book = new ShardLink("Abilities", 268, ly);
++                    book.Clicked += () => GameActions.OpenAbilitiesBook(World);
++                    Add(book);
++                }
++            }
++
++            RequestUpdateContents();
++        }
++
++        private ShardLabel _shardName;
++
+         private void _picBase_MouseDoubleClick(object sender, MouseDoubleClickEventArgs e)
+         {
+             if (e.Button == MouseButtonType.Left && IsMinimized)
+@@ -330,6 +455,10 @@ namespace ClassicUO.Game.UI.Gumps
+         public void UpdateTitle(string text)
+         {
+             _titleLabel.Text = text;
++            if (_shardName != null)
++            {
++                _shardName.Text = text ?? "";
++            }
+         }
+ 
+         private void VirtueMenu_MouseDoubleClickEvent(object sender, MouseDoubleClickEventArgs args)
+@@ -397,9 +526,17 @@ namespace ClassicUO.Game.UI.Gumps
+             {
+                 _isWarMode = mobile.InWarMode;
+                 ushort[] btngumps = _isWarMode ? WarModeBtnGumps : PeaceModeBtnGumps;
++                if (_shardWar != null)
++                {
++                    _shardWar.Label = _isWarMode ? "War" : "Peace";
++                }
++
++                if (_warModeBtn != null)
++                {
+                 _warModeBtn.ButtonGraphicNormal = btngumps[0];
+                 _warModeBtn.ButtonGraphicPressed = btngumps[1];
+                 _warModeBtn.ButtonGraphicOver = btngumps[2];
++                }
+             }
+ 
+             base.Update();
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs
 new file mode 100644
 index 000000000..4a25a42c2
