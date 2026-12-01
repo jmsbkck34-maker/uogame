@@ -3245,10 +3245,10 @@ index 83aa2b94e..1900589c6 100644
  
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs b/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs
 new file mode 100644
-index 000000000..1e1a794e2
+index 000000000..4f0e76ee3
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/Login/ShardLoginScreens.cs
-@@ -0,0 +1,427 @@
+@@ -0,0 +1,436 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: our own sign-in, world and character screens (see ShardUi). Same steps and calls as the original
 +// LoginGump, ServerSelectionGump and CharacterSelectionGump; LoginScene picks these when shard-ui is installed.
@@ -3364,8 +3364,17 @@ index 000000000..1e1a794e2
 +            int px = Math.Max(40, W / 14), py = (H - ph) / 2 + 40;
 +
 +            Add(new ShardBox(px, py, pw, ph));
-+            Add(new ShardPicture("emblem", px + (pw - 132) / 2, py - 92, 132, 132));
-+            Add(new ShardLabel(ShardUi.GameName, "title", px, py + 48, pw, ShardAlign.Center));
++            if (ShardUi.Tex("logo") != null)
++            {
++                // The game's logo (2:1, name included): crystal above the panel, name across its top, a little wider.
++                const int lw = 440, lh = 220;
++                Add(new ShardPicture("logo", px + (pw - lw) / 2, py - 120, lw, lh));
++            }
++            else
++            {
++                Add(new ShardPicture("emblem", px + (pw - 132) / 2, py - 92, 132, 132));
++                Add(new ShardLabel(ShardUi.GameName, "title", px, py + 48, pw, ShardAlign.Center));
++            }
 +            Add(new ShardPicture("divider", px + (pw - 220) / 2, py + 108, 220, 9));
 +
 +            int fx = px + 36, fw = pw - 72;

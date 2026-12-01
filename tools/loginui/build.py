@@ -248,6 +248,16 @@ def pictures():
     emblem = Image.open(SRC / "emblem-a.png").convert("RGBA")
     emblem = emblem.crop(emblem.getbbox()).resize((220, 220), Image.LANCZOS)
     emblem.save(OUT / "emblem.png")
+    # The game's logo (user-supplied, transparent). The client stretches it into 440x220 on sign-in, so pad it to
+    # exactly 2:1 (centred) and keep it at 2x for sharpness.
+    logo_src = SRC / "logo.png"
+    if logo_src.exists():
+        logo = Image.open(logo_src).convert("RGBA")
+        logo = logo.crop(logo.getbbox())
+        cw = max(logo.width, logo.height * 2)
+        canvas = Image.new("RGBA", (cw, cw // 2), (0, 0, 0, 0))
+        canvas.paste(logo, ((cw - logo.width) // 2, (cw // 2 - logo.height) // 2))
+        canvas.resize((880, 440), Image.LANCZOS).save(OUT / "logo.png")
     for name in ("backdrop-login", "backdrop-chars"):
         src = SRC / f"{name}.png"
         if src.exists():
