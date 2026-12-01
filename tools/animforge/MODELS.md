@@ -141,8 +141,8 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1358 | warhound | animal | Evolved dog companion (after level 25): armoured war dog; reserved, art in progress |
 | 1359 | warcat-saddled | animal | Warcat from level 50: saddled, rideable; reserved, art in progress |
 | 1362 | warhound-saddled | animal | Warhound from level 50: saddled, rideable; reserved, art in progress |
-| 1363 | warfowl | animal | Evolved chicken companion (after level 25): armoured war rooster; reserved, art wanted |
-| 1388 | warfowl-saddled | animal | Warfowl from level 50: saddled, rideable; reserved, art wanted |
+| 1363 | warfowl | animal | Evolved chicken companion (after level 25): armoured war rooster |
+| 1388 | warfowl-saddled | animal | Warfowl from level 50: saddled, rideable |
 | Free | 1007–1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399 (but not 1363 or 1388), 1652–1671, 1744–1758, 1763–1899, 1930–1970, 1974–2047 | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
