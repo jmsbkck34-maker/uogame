@@ -10,9 +10,12 @@ Branch: `shard/custom-features`. **Run `git pull` before you start and before ev
 
 Done: monsters rounds 1-3, world rounds 1-4, buildings and furniture rounds 5-9.
 
-**First, before anything else: the evolved companions (section 0 below).** The Warcat and Warhound are done;
-still wanted: their **saddled** versions and the new **Warfowl** (the chicken's form) with its saddled version.
-The game code is already in and waiting for them. Then carry on with the list below where you left off.
+**First, before anything else: the creature redo list, `tools/animforge/REDO-LIST.md`.** The owner marked 46
+creatures that look like placeholders (the same small robed figure for every lich and mage, one daemon shape
+recoloured eleven times, flat two-tone insects, tiny wyrms). Work it top to bottom; the rules are at its top.
+
+**Then the companions' saddled models (section 0 below):** the Warcat, Warhound and Warfowl are done; still
+wanted: `warcat-saddled` (1359) and `warhound-saddled` (1362). Then carry on with the list below where you left off.
 
 Then, in this order (section 4, `tools/worldart/GAME-ART-LIST.md`):
 
