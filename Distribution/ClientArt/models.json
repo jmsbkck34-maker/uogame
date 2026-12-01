@@ -11702,6 +11702,38 @@
         "land": "stand",
         "dieinflight": "die1"
       }
+    },
+    {
+      "name": "Greater Imp",
+      "body": 1840,
+      "kind": "monster",
+      "slot": 147,
+      "drawn": [
+        "attack1",
+        "cast",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
     }
   ]
 }
