@@ -80,9 +80,9 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 | 1813 | ancient-wyrm | to do | The biggest dragon in the game: **larger than the Dragon (1381)**, ancient gold-bronze scales, a horn crown, tattered wings, battle scars. A boss. |
 | 1814 | white-wyrm | to do | A dragon-sized white/ice-blue wyrm, frost on the scales, icy breath; as big as the Dragon. |
 | 1803 | shadow-wyrm | to do | A dragon-sized black wyrm wreathed in shadow smoke, purple glow in the throat and eyes. |
-| 1661 | desert-ostard | to do | Ostards are riding lizards (bipedal, like a big raptor), not birds. Sand-coloured, a saddle-ready back, long tail, horse-sized. |
-| 1350 | forest-ostard | to do | The same build, green and mottled, a small crest. |
-| 1753 | frenzied-ostard | to do | The same build, red, wild-eyed, spines along the back, foam at the mouth. |
+| 1661 | desert-ostard | to do (Scenario; llama stand-in meanwhile) | Ostards are riding lizards (bipedal, like a big raptor), not birds. Sand-coloured, a saddle-ready back, long tail, horse-sized. |
+| 1350 | forest-ostard | to do (Scenario; llama stand-in meanwhile) | The same build, green and mottled, a small crest. |
+| 1753 | frenzied-ostard | to do (Scenario; llama stand-in meanwhile) | The same build, red, wild-eyed, spines along the back, foam at the mouth. |
 | 1392 | ophidian-archmage | to do | Ophidians are snake-people: a cobra hood, a scaled humanoid torso on a snake tail. The archmage: violet robes, a glowing orb. |
 | 1378 | ophidian-knight | to do | A snake-man in scale armour with a curved blade and shield, a big tail coiled behind. |
 | 1384 | ophidian-mage | to do | A snake-man in blue robes with a short staff, a smaller hood than the archmage. |

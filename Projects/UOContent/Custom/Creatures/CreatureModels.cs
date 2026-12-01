@@ -295,7 +295,7 @@ public static class CreatureModels
     public const int ArchmageBody = 1074, BulwarkBody = 1075, KaseyBody = 1008;
     public const int GreaterImpBody = 1840; // the imp at 200% (tools/animforge/scale_model.py)
     public const int TerathanSpiderBody = 1841, TerathanElderBody = 1842; // giant / dread spider at 150%
-    public const int ScorpionBody = 1328;
+    public const int ScorpionBody = 1328, LlamaBody = 1331;
 
     private static readonly int[] _purples = { 14, 15, 20, 114, 119, 214, 223, 413, 522, 2662 };
 
@@ -332,7 +332,12 @@ public static class CreatureModels
         [typeof(TerathanDrone)] = (TerathanSpiderBody, new[] { 145 }),  // tan-brown
         [typeof(TerathanWarrior)] = (TerathanSpiderBody, new[] { 44 }), // rust
         [typeof(TerathanAvenger)] = (TerathanElderBody, new[] { 34 }),  // crimson
-        [typeof(TerathanMatriarch)] = (TerathanElderBody, new[] { 15 }) // violet
+        [typeof(TerathanMatriarch)] = (TerathanElderBody, new[] { 15 }), // violet
+
+        // Ostards: llamas until they are redrawn with Scenario (tools/animforge/REDO-LIST.md)
+        [typeof(DesertOstard)] = (LlamaBody, new[] { 1169 }),  // sand
+        [typeof(ForestOstard)] = (LlamaBody, new[] { 467 }),   // green
+        [typeof(FrenziedOstard)] = (LlamaBody, new[] { 33 })   // red
     };
 
     public static void Initialize()
