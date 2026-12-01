@@ -4668,15 +4668,15 @@ index 000000000..5c5b448b3
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
 new file mode 100644
-index 000000000..c4487534e
+index 000000000..9e6bd88c6
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
-@@ -0,0 +1,444 @@
+@@ -0,0 +1,737 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: our own hotkey editor (Options > Controls > Hotkeys), replacing the original macro page. Every macro is a row:
-+// its key (click, then press the key; Backspace clears, Escape cancels), its action (any of the client's actions, from
-+// a picker), the action's option (skill, spell, window, potion... from a second picker) or its text (say, emote...),
-+// and Delete. "+ Add hotkey" makes a new one. Macros with several steps show and edit their first step here.
++// its key (click, then press the key; Backspace clears, Escape cancels), what it does (its steps in short), Edit and
++// Delete. Edit opens ShardHotkeyStepsGump: one line per step - its action (any of the client's actions, from a picker),
++// the action's option (skill, spell, window, potion...) or its text (say, emote...), move up/down, remove, add step.
 +
 +using System;
 +using System.Collections.Generic;
@@ -4695,7 +4695,7 @@ index 000000000..c4487534e
 +    {
 +        private const int W = 900, H = 720;
 +        private const int PerPage = 9, Top = 150, RowH = 52;
-+        private const int KeyX = 36, KeyW = 150, ActX = 200, ActW = 270, OptX = 484, OptW = 300, DelX = 800;
++        private const int KeyX = 36, KeyW = 150, ActX = 200, DelX = 800;
 +
 +        private readonly List<Control> _rows = new List<Control>();
 +        private readonly ShardLabel _page;
@@ -4721,18 +4721,21 @@ index 000000000..c4487534e
 +            Add(new ShardLabel("Click a key and press the key you want (Ctrl, Alt and Shift work too; Backspace clears it). " +
 +                               "Click an action to choose what it does.", "small", 40, 86, W - 80, ShardAlign.Center, true));
 +            Add(new ShardLabel("KEY", "label", KeyX + 2, Top - 26));
-+            Add(new ShardLabel("ACTION", "label", ActX + 2, Top - 26));
-+            Add(new ShardLabel("OPTION", "label", OptX + 2, Top - 26));
++            Add(new ShardLabel("WHAT IT DOES", "label", ActX + 2, Top - 26));
 +
-+            var add = new ShardButton("+ Add hotkey", 36, H - 66, 200, 42);
++            var add = new ShardButton("+ Add hotkey", 36, H - 66, 190, 42);
 +            add.Clicked += AddHotkey;
 +            Add(add);
++            var ready = new ShardButton("Ready-made...", 236, H - 66, 190, 42);
++            ready.Clicked += () => ShardPickerGump.Open(World, "Ready-made hotkeys", Presets.Select(x => x.Name).ToArray(), -1,
++                i => AddPreset(Presets[i]));
++            Add(ready);
 +
-+            var prev = new ShardLink("< Previous", 300, H - 56);
++            var prev = new ShardLink("< Previous", 450, H - 56);
 +            prev.Clicked += () => Page(_pageIndex - 1);
 +            Add(prev);
-+            Add(_page = new ShardLabel("", "body-dim", 400, H - 56, 100, ShardAlign.Center));
-+            var next = new ShardLink("Next >", 510, H - 56);
++            Add(_page = new ShardLabel("", "body-dim", 545, H - 56, 80, ShardAlign.Center));
++            var next = new ShardLink("Next >", 630, H - 56);
 +            next.Clicked += () => Page(_pageIndex + 1);
 +            Add(next);
 +
@@ -4776,10 +4779,10 @@ index 000000000..c4487534e
 +
 +        public static string ActionName(MacroType t) => _actionNames.TryGetValue(t, out var n) ? n : Pretty(t.ToString());
 +
-+        private static readonly MacroType[] _actions = Enum.GetValues(typeof(MacroType)).Cast<MacroType>()
++        internal static readonly MacroType[] Actions = Enum.GetValues(typeof(MacroType)).Cast<MacroType>()
 +            .Where(t => t != MacroType.INVALID).Distinct().ToArray();
 +
-+        private static MacroSubType[] Options(MacroType t)
++        internal static MacroSubType[] Options(MacroType t)
 +        {
 +            int count = 0, offset = 0;
 +            Macro.GetBoundByCode(t, ref count, ref offset);
@@ -4858,49 +4861,17 @@ index 000000000..c4487534e
 +        private void Row(Macro m, int y)
 +        {
 +            Put(new KeyButton(this, m, KeyX, y, KeyW));
++            Put(new ShardLabel(Summary(m), "body", ActX, y + 8, DelX - ActX - 110));
 +
-+            var step = m.Items as MacroObject;
-+            var type = step?.Code ?? MacroType.None;
-+            var act = new ShardButton(ActionName(type), ActX, y, ActW, 38);
-+            act.Clicked += () => ShardPickerGump.Open(World, "Choose an action", _actions.Select(ActionName).ToArray(),
-+                Array.IndexOf(_actions, type), i => SetAction(m, _actions[i]));
-+            Put(act);
-+
-+            if (step != null && step.SubMenuType == 1)
-+            {
-+                var opts = Options(step.Code);
-+                var opt = new ShardButton(Pretty(step.SubCode.ToString()), OptX, y, OptW, 38);
-+                opt.Clicked += () => ShardPickerGump.Open(World, ActionName(step.Code), opts.Select(o => Pretty(o.ToString())).ToArray(),
-+                    Array.IndexOf(opts, step.SubCode), i =>
-+                    {
-+                        step.SubCode = opts[i];
-+                        Macros.Save();
-+                        Build();
-+                    });
-+                Put(opt);
-+            }
-+            else if (step is MacroObjectString s)
-+            {
-+                var field = new ShardField(OptX, y, OptW, 38, false, 200) { Text = s.Text ?? "" };
-+                field.Changed += () => s.Text = field.Text;
-+                Put(field);
-+            }
-+
-+            if (m.Items?.Next != null)
-+            {
-+                int extra = 0;
-+                for (var o = m.Items.Next; o != null; o = o.Next)
-+                {
-+                    extra++;
-+                }
-+
-+                Put(new ShardLabel($"+{extra} step{(extra == 1 ? "" : "s")}", "small", OptX + OptW - 70, y + 40));
-+            }
++            var edit = new ShardButton("Edit", DelX - 100, y, 90, 38);
++            edit.Clicked += () => ShardHotkeyStepsGump.Open(World, m, this);
++            Put(edit);
 +
 +            var del = new ShardLink("Delete", DelX, y + 8);
 +            del.Clicked += () =>
 +            {
 +                UIManager.Gumps.OfType<MacroButtonGump>().FirstOrDefault(g => g._macro == m)?.Dispose();
++                UIManager.GetGump<ShardHotkeyStepsGump>()?.Dispose();
 +                Macros.Remove(m);
 +                Macros.Save();
 +                Build();
@@ -4908,22 +4879,124 @@ index 000000000..c4487534e
 +            Put(del);
 +        }
 +
-+        private void SetAction(Macro m, MacroType type)
++        /// <summary>One step in words: "Use potion: heal potion", "Say: hello".</summary>
++        public static string StepText(MacroObject o)
 +        {
-+            var obj = Macro.Create(type);
-+            if (m.Items == null)
++            if (o == null)
 +            {
-+                m.PushToBack(obj);
-+            }
-+            else
-+            {
-+                var first = m.Items;
-+                m.Insert(first, obj);
-+                m.Remove(first);
++                return "(nothing)";
 +            }
 +
++            string a = ActionName(o.Code);
++            if (o.SubMenuType == 1)
++            {
++                return $"{a}: {Pretty(o.SubCode.ToString()).ToLowerInvariant()}";
++            }
++
++            return o is MacroObjectString s && !string.IsNullOrEmpty(s.Text) ? $"{a}: {s.Text}" : a;
++        }
++
++        /// <summary>The steps in short, cut to fit a row.</summary>
++        public static string Summary(Macro m)
++        {
++            var parts = new List<string>();
++            for (var o = m.Items as MacroObject; o != null; o = o.Next as MacroObject)
++            {
++                parts.Add(StepText(o));
++            }
++
++            string s = parts.Count == 0 ? "(nothing)" : string.Join(", then ", parts);
++            return s.Length > 52 ? s.Substring(0, 50) + "..." : s;
++        }
++
++        public void Refresh() => Build();
++
++        // ---------------------------------------------------------------- ready-made hotkeys
++
++        private sealed record Step(MacroType Type, MacroSubType Sub = MacroSubType.MSC_NONE, string Text = null);
++
++        /// <summary>A ready-made hotkey. Choose = it needs a spell or skill picked after adding (the steps open).</summary>
++        private sealed record Preset(string Name, bool Choose, params Step[] Steps);
++
++        private static readonly Preset[] Presets = BuildPresets();
++
++        private static Preset[] BuildPresets()
++        {
++            var list = new List<Preset>
++            {
++                new("Bandage yourself", false, new Step(MacroType.BandageSelf)),
++                new("Bandage a target", false, new Step(MacroType.BandageTarget)),
++                new("Attack nearest enemy", false, new Step(MacroType.SelectNearest, MacroSubType.Hostile), new Step(MacroType.AttackSelectedTarget)),
++                new("Target next enemy", false, new Step(MacroType.SelectNext, MacroSubType.Hostile)),
++                new("Attack last target", false, new Step(MacroType.AttackLast)),
++                new("Hunt enemies (assistant)", false, new Step(MacroType.Say, Text: "[a attack")),
++                new("War / peace", false, new Step(MacroType.WarPeace)),
++                new("Cast a spell, then target last", true, new Step(MacroType.CastSpell), new Step(MacroType.WaitForTarget), new Step(MacroType.LastTarget)),
++                new("Cast a spell, then target yourself", true, new Step(MacroType.CastSpell), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),
++                new("Heal yourself (spell)", false, new Step(MacroType.CastSpell, MacroSubType.Heal), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),
++                new("Greater heal yourself (spell)", false, new Step(MacroType.CastSpell, MacroSubType.GreaterHeal), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),
++                new("Cure yourself (spell)", false, new Step(MacroType.CastSpell, MacroSubType.Cure), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),
++                new("Cast last spell", false, new Step(MacroType.LastSpell)),
++                new("Use a skill, then target last", true, new Step(MacroType.UseSkill), new Step(MacroType.WaitForTarget), new Step(MacroType.LastTarget)),
++                new("Use last skill", false, new Step(MacroType.LastSkill)),
++                new("Open backpack", false, new Step(MacroType.Open, MacroSubType.Backpack)),
++                new("Open paperdoll", false, new Step(MacroType.Open, MacroSubType.Paperdoll)),
++                new("Open journal", false, new Step(MacroType.Open, MacroSubType.Journal)),
++                new("Open skills", false, new Step(MacroType.Open, MacroSubType.Skills)),
++                new("Open world map", false, new Step(MacroType.Open, MacroSubType.WorldMap)),
++                new("Open assistant", false, new Step(MacroType.Say, Text: "[assist")),
++                new("Always run on / off", false, new Step(MacroType.AlwaysRun)),
++                new("Open door", false, new Step(MacroType.OpenDoor)),
++                new("Show all names", false, new Step(MacroType.AllNames)),
++            };
++
++            // Every potion and usable item the client knows: drink by kind, or use the best one you carry.
++            foreach (var sub in Options(MacroType.UsePotion))
++            {
++                list.Add(new Preset("Drink " + Pretty(sub.ToString()).ToLowerInvariant(), false, new Step(MacroType.UsePotion, sub)));
++            }
++
++            foreach (var sub in Options(MacroType.UseObject))
++            {
++                list.Add(new Preset("Use " + Pretty(sub.ToString()).ToLowerInvariant(), false, new Step(MacroType.UseObject, sub)));
++            }
++
++            return list.ToArray();
++        }
++
++        private void AddPreset(Preset p)
++        {
++            var names = new HashSet<string>(Macros.GetAllMacros().Select(x => x.Name));
++            string name = p.Name;
++            for (int n = 2; names.Contains(name); n++)
++            {
++                name = $"{p.Name} {n}";
++            }
++
++            var m = new Macro(name, (SDL.SDL_Keycode) 0, false, false, false);
++            foreach (var st in p.Steps)
++            {
++                var o = Macro.Create(st.Type);
++                if (st.Sub != MacroSubType.MSC_NONE)
++                {
++                    o.SubCode = st.Sub;
++                }
++
++                if (st.Text != null && o is MacroObjectString os)
++                {
++                    os.Text = st.Text;
++                }
++
++                m.PushToBack(o);
++            }
++
++            Macros.PushToBack(m);
 +            Macros.Save();
-+            Build();
++            Page(int.MaxValue);
++            if (p.Choose)
++            {
++                ShardHotkeyStepsGump.Open(World, m, this);
++            }
 +        }
 +
 +        private void AddHotkey()
@@ -4935,9 +5008,11 @@ index 000000000..c4487534e
 +                n++;
 +            }
 +
-+            Macros.PushToBack(Macro.CreateEmptyMacro($"Hotkey {n}"));
++            var m = Macro.CreateEmptyMacro($"Hotkey {n}");
++            Macros.PushToBack(m);
 +            Macros.Save();
 +            Page(int.MaxValue);
++            ShardHotkeyStepsGump.Open(World, m, this);
 +        }
 +
 +        private void Assign(Macro m, SDL.SDL_Keycode key, bool ctrl, bool alt, bool shift)
@@ -5035,6 +5110,224 @@ index 000000000..c4487534e
 +                var f = ShardUi.Font(listen ? "body-gold" : text == "-" ? "body-dim" : "body");
 +                f.Draw(b, text, x + (Width - f.Measure(text)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
 +            }
++        }
++    }
++
++    /// <summary>One hotkey's steps, one line each: action, option or text, move up/down, remove; + Add step.</summary>
++    internal class ShardHotkeyStepsGump : Gump
++    {
++        private const int W = 900, H = 720, Top = 140, RowH = 50, PerPage = 10;
++        private const int NumX = 36, ActX = 76, ActW = 280, OptX = 370, OptW = 300, UpX = 690, DownX = 730, RemX = 796;
++        private readonly Macro _macro;
++        private readonly ShardHotkeysGump _list;
++        private readonly List<Control> _rows = new List<Control>();
++        private readonly ShardLabel _title, _page;
++        private int _pageIndex;
++
++        public static void Open(World world, Macro macro, ShardHotkeysGump list)
++        {
++            UIManager.GetGump<ShardHotkeyStepsGump>()?.Dispose();
++            var g = new ShardHotkeyStepsGump(world, macro, list);
++            g.X = (Client.Game.ClientBounds.Width - W) >> 1;
++            g.Y = (Client.Game.ClientBounds.Height - H) >> 1;
++            UIManager.Add(g);
++        }
++
++        private ShardHotkeyStepsGump(World world, Macro macro, ShardHotkeysGump list) : base(world, 0, 0)
++        {
++            _macro = macro;
++            _list = list;
++            Width = W;
++            Height = H;
++            CanMove = true;
++            CanCloseWithRightClick = true;
++            CanCloseWithEsc = true;
++            AcceptMouseInput = true;
++
++            Add(new ShardBox(0, 0, W, H));
++            Add(_title = new ShardLabel("", "heading", 0, 24, W, ShardAlign.Center));
++            Add(new ShardPicture("divider", (W - 240) / 2, 68, 240, 9));
++            Add(new ShardLabel("The steps run in order when you press the key (for example: use a skill, then target).",
++                "small", 40, 84, W - 80, ShardAlign.Center, true));
++            Add(new ShardLabel("ACTION", "label", ActX + 2, Top - 24));
++            Add(new ShardLabel("OPTION", "label", OptX + 2, Top - 24));
++
++            var add = new ShardButton("+ Add step", 36, H - 66, 180, 42);
++            add.Clicked += AddStep;
++            Add(add);
++            var prev = new ShardLink("< Previous", 280, H - 56);
++            prev.Clicked += () => { _pageIndex--; Build(); };
++            Add(prev);
++            Add(_page = new ShardLabel("", "body-dim", 380, H - 56, 100, ShardAlign.Center));
++            var next = new ShardLink("Next >", 490, H - 56);
++            next.Clicked += () => { _pageIndex++; Build(); };
++            Add(next);
++            var done = new ShardButton("Done", W - 32 - 150, H - 66, 150, 42, true);
++            done.Clicked += Dispose;
++            Add(done);
++
++            Build();
++        }
++
++        public override void Dispose()
++        {
++            World.Macros?.Save();
++            if (_list != null && !_list.IsDisposed)
++            {
++                _list.Refresh();
++            }
++
++            base.Dispose();
++        }
++
++        private List<MacroObject> Steps()
++        {
++            var list = new List<MacroObject>();
++            for (var o = _macro.Items as MacroObject; o != null; o = o.Next as MacroObject)
++            {
++                list.Add(o);
++            }
++
++            return list;
++        }
++
++        private void Put(Control c)
++        {
++            _rows.Add(c);
++            Add(c);
++        }
++
++        private void Build()
++        {
++            foreach (var c in _rows)
++            {
++                c.Dispose();
++            }
++
++            _rows.Clear();
++            _title.Text = $"Hotkey {ShardHotkeysGump.KeyText(_macro)}";
++            var steps = Steps();
++            int pages = Math.Max(1, (steps.Count + PerPage - 1) / PerPage);
++            _pageIndex = Math.Clamp(_pageIndex, 0, pages - 1);
++            _page.Text = $"{_pageIndex + 1} / {pages}";
++
++            int y = Top;
++            for (int i = _pageIndex * PerPage; i < steps.Count && i < (_pageIndex + 1) * PerPage; i++)
++            {
++                Line(steps[i], i, steps.Count, y);
++                y += RowH;
++            }
++        }
++
++        private void Line(MacroObject step, int index, int count, int y)
++        {
++            Put(new ShardLabel($"{index + 1}.", "body-dim", NumX, y + 8));
++
++            var act = new ShardButton(ShardHotkeysGump.ActionName(step.Code), ActX, y, ActW, 38);
++            act.Clicked += () => ShardPickerGump.Open(World, "Choose an action", ShardHotkeysGump.Actions.Select(ShardHotkeysGump.ActionName).ToArray(),
++                Array.IndexOf(ShardHotkeysGump.Actions, step.Code), i => Replace(step, ShardHotkeysGump.Actions[i]));
++            Put(act);
++
++            if (step.SubMenuType == 1)
++            {
++                var opts = ShardHotkeysGump.Options(step.Code);
++                var opt = new ShardButton(ShardHotkeysGump.Pretty(step.SubCode.ToString()), OptX, y, OptW, 38);
++                opt.Clicked += () => ShardPickerGump.Open(World, ShardHotkeysGump.ActionName(step.Code),
++                    opts.Select(o => ShardHotkeysGump.Pretty(o.ToString())).ToArray(), Array.IndexOf(opts, step.SubCode), i =>
++                    {
++                        step.SubCode = opts[i];
++                        World.Macros.Save();
++                        Build();
++                    });
++                Put(opt);
++            }
++            else if (step is MacroObjectString s)
++            {
++                var field = new ShardField(OptX, y, OptW, 38, false, 200) { Text = s.Text ?? "" };
++                field.Changed += () => s.Text = field.Text;
++                Put(field);
++            }
++
++            if (index > 0)
++            {
++                var up = new ShardLink("Up", UpX, y + 8);
++                up.Clicked += () => Move(step, -1);
++                Put(up);
++            }
++
++            if (index < count - 1)
++            {
++                var down = new ShardLink("Down", DownX, y + 8);
++                down.Clicked += () => Move(step, 1);
++                Put(down);
++            }
++
++            var rem = new ShardLink("Remove", RemX, y + 8);
++            rem.Clicked += () =>
++            {
++                _macro.Remove(step);
++                if (_macro.Items == null)
++                {
++                    _macro.PushToBack(Macro.Create(MacroType.None)); // a hotkey keeps at least one (empty) step
++                }
++
++                World.Macros.Save();
++                Build();
++            };
++            Put(rem);
++        }
++
++        private void Replace(MacroObject old, MacroType type)
++        {
++            var obj = Macro.Create(type);
++            _macro.Insert(old, obj);
++            _macro.Remove(old);
++            World.Macros.Save();
++            Build();
++        }
++
++        private void Move(MacroObject step, int dir)
++        {
++            var steps = Steps();
++            int i = steps.IndexOf(step), j = i + dir;
++            if (i < 0 || j < 0 || j >= steps.Count)
++            {
++                return;
++            }
++
++            (steps[i], steps[j]) = (steps[j], steps[i]);
++            foreach (var o in steps)
++            {
++                _macro.Remove(o);
++            }
++
++            foreach (var o in steps)
++            {
++                _macro.PushToBack(o);
++            }
++
++            World.Macros.Save();
++            Build();
++        }
++
++        private void AddStep()
++        {
++            // A new hotkey's single empty step is filled in instead of adding a second one.
++            var steps = Steps();
++            if (steps.Count == 1 && steps[0].Code == MacroType.None)
++            {
++                ShardPickerGump.Open(World, "Choose an action", ShardHotkeysGump.Actions.Select(ShardHotkeysGump.ActionName).ToArray(), 0,
++                    i => Replace(steps[0], ShardHotkeysGump.Actions[i]));
++                return;
++            }
++
++            var none = Macro.Create(MacroType.None);
++            _macro.PushToBack(none);
++            World.Macros.Save();
++            _pageIndex = int.MaxValue;
++            Build();
++            ShardPickerGump.Open(World, "Choose an action", ShardHotkeysGump.Actions.Select(ShardHotkeysGump.ActionName).ToArray(), 0,
++                i => Replace(none, ShardHotkeysGump.Actions[i]));
 +        }
 +    }
 +
