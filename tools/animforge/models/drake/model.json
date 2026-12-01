@@ -3,7 +3,9 @@
   "body": 1360,
   "kind": "monster",
   "anchor": [
-    72,
-    82
-  ]
+    35,
+    50
+  ],
+  "note": "Rendered in Blender from a Scenario 3D model, finished by pixel_finish.py",
+  "recolouredFrom": "dragon (rendered at 50%)"
 }
