@@ -1,0 +1,13 @@
+{
+  "name": "Terathan (spider stand-in)",
+  "body": 1841,
+  "kind": "monster",
+  "anchor": [
+    108,
+    123
+  ],
+  "scaledFrom": {
+    "model": "giant-spider",
+    "factor": 1.5
+  }
+}

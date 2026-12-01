@@ -294,6 +294,8 @@ public static class CreatureModels
     // _bodies. The Doppleganger starts as a plain Archmage and then copies the player it sees (DoppelgangerMimic).
     public const int ArchmageBody = 1074, BulwarkBody = 1075, KaseyBody = 1008;
     public const int GreaterImpBody = 1840; // the imp at 200% (tools/animforge/scale_model.py)
+    public const int TerathanSpiderBody = 1841, TerathanElderBody = 1842; // giant / dread spider at 150%
+    public const int ScorpionBody = 1328;
 
     private static readonly int[] _purples = { 14, 15, 20, 114, 119, 214, 223, 413, 522, 2662 };
 
@@ -323,7 +325,14 @@ public static class CreatureModels
         [typeof(Putrefier)] = (GreaterImpBody, new[] { 69 }),      // green
         [typeof(Changeling)] = (GreaterImpBody, new[] { 467 }),    // darker green
         [typeof(Succubus)] = (KaseyBody, new[] { 2662 }),          // light purple
-        [typeof(Szavetra)] = (KaseyBody, _purples)                 // a random purple
+        [typeof(Szavetra)] = (KaseyBody, _purples),                // a random purple
+
+        // Insects and spider-folk (the solens and the beetle keep their own models: no other ant to borrow)
+        [typeof(AntLion)] = (ScorpionBody, new[] { 1169 }),             // sand
+        [typeof(TerathanDrone)] = (TerathanSpiderBody, new[] { 145 }),  // tan-brown
+        [typeof(TerathanWarrior)] = (TerathanSpiderBody, new[] { 44 }), // rust
+        [typeof(TerathanAvenger)] = (TerathanElderBody, new[] { 34 }),  // crimson
+        [typeof(TerathanMatriarch)] = (TerathanElderBody, new[] { 15 }) // violet
     };
 
     public static void Initialize()

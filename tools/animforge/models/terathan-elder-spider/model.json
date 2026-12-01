@@ -1,0 +1,13 @@
+{
+  "name": "Terathan Elder (spider stand-in)",
+  "body": 1842,
+  "kind": "monster",
+  "anchor": [
+    108,
+    123
+  ],
+  "scaledFrom": {
+    "model": "dread-spider",
+    "factor": 1.5
+  }
+}
