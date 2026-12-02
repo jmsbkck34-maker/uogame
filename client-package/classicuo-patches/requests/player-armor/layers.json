@@ -37,6 +37,43 @@
     "hands": 1883,
     "head": 1884
    }
+  },
+  "1007": {
+   "leather": {
+    "legs": 1930,
+    "chest": 1931,
+    "arms": 1932,
+    "hands": 1933,
+    "head": 1934
+   },
+   "studded": {
+    "legs": 1935,
+    "chest": 1936,
+    "arms": 1937,
+    "hands": 1938,
+    "head": 1939
+   },
+   "chainmail": {
+    "legs": 1940,
+    "chest": 1941,
+    "arms": 1942,
+    "hands": 1943,
+    "head": 1944
+   },
+   "plate": {
+    "legs": 1945,
+    "chest": 1946,
+    "arms": 1947,
+    "hands": 1948,
+    "head": 1949
+   },
+   "bone": {
+    "legs": 1950,
+    "chest": 1951,
+    "arms": 1952,
+    "hands": 1953,
+    "head": 1954
+   }
   }
  }
 }
