@@ -25,13 +25,33 @@ import animmul as am  # noqa: E402
 CHARS = {
     # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
     "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "robe": 1886, "rig": "base.fbx",
-                      "moves": "preclass-male", "height": 1.75},
+                      "moves": "preclass-male", "height": 1.75, "px": 71},
     # the female pre-class body: the male rigs reshaped (shoulders in, hips out, a chest shape) with a woman's skin;
     # the armour sets are the male ones on the same reshaped skeleton, so they fit her
     "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "robe": 1887, "rig": "base.fbx",
-                        "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65,
+                        "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65, "px": 71,
                         "skin": "preclass-male/skins/female.png",
                         "morph": {"shoulder": 0.86, "hip": 1.14, "chest": 0.022}},
+    # Mixamo's own prebuilt characters (already rigged; kept out of git in "3d/prebuilt models")
+    "castle-guard": {"model": "guard-3d", "body": 1888, "layers": None, "rig": "castle_guard_01.fbx",
+                     "rig_dir": "prebuilt models", "moves": "preclass-male", "height": 1.8, "px": 71,
+                     "name": "Castle guard (Mixamo, town guards)"},
+    "warrok": {"model": "orc-3d", "body": 1889, "layers": None, "rig": "Warrok W Kurniawan.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 2.0, "px": 62, "name": "Orcs (Mixamo Warrok)", "grips": True},
+    "mutant": {"model": "ogre-3d", "body": 1890, "layers": None, "rig": "Mutant.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 2.2, "px": 62, "name": "Ogres (Mixamo Mutant)", "grips": True},
+    "skeletonzombie": {"model": "zombie-3d", "body": 1891, "layers": None, "rig": "Skeletonzombie T Avelange.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 1.75, "px": 62, "name": "Zombies and ghouls (Mixamo)", "grips": True},
+    "vampire": {"model": "vampire-3d", "body": 1892, "layers": None, "rig": "Vampire A Lusth.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 1.85, "px": 62, "name": "Evil mage lords (Mixamo Vampire)", "grips": True},
+    "parasite": {"model": "parasite-3d", "body": 1893, "layers": None, "rig": "Parasite L Starkie.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 1.9, "px": 62, "name": "Rotting corpses (Mixamo Parasite)", "grips": True},
+    "paladin": {"model": "paladin-3d", "body": 1894, "layers": None, "rig": "Paladin WProp J Nordstrom.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 1.8, "px": 71, "name": "Paladin hirelings (Mixamo, own sword and shield)", "grips": False},
+    "erika": {"model": "erika-3d", "body": 1895, "layers": None, "rig": "Erika Archer With Bow Arrow.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 1.7, "px": 71, "name": "Ranger hirelings (Mixamo Erika, own bow)", "grips": False},
+    "pumpkinhulk": {"model": "pumpkinhulk-3d", "body": 1896, "layers": None, "rig": "Pumpkinhulk L Shaw.fbx", "rig_dir": "prebuilt models",
+                 "moves": "preclass-male", "height": 2.2, "px": 62, "name": "Pumpkin hulk (Mixamo, a Halloween boss)", "grips": True},
     "monster-biped": {"model": "brute-3d", "body": 1885, "layers": None, "rig": "brute.fbx",
                       "moves": "preclass-male", "height": 2.1, "name": "Brute (3D monster base)"},
 }
@@ -90,7 +110,7 @@ def find_moves(mixamo):
     return found
 
 
-def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=None):
+def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=None, px=62):
     actions = {}
     for action, path in moves.items():
         frames, _, opts = ACTIONS[action]
@@ -101,7 +121,7 @@ def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=No
             cfg["end"] = True
         actions[action] = cfg
     spec = {"character": str(character).replace("\\", "/"), "out": str(out).replace("\\", "/"), "actions": actions,
-            "height_m": height}
+            "height_m": height, "height_px": px}
     if layer:
         spec["layer"] = str(layer).replace("\\", "/")
     if morph:
@@ -128,7 +148,7 @@ def main():
     a = ap.parse_args()
     ch = CHARS[a.char]
     model_name, body, first_layer = ch["model"], ch["body"], ch["layers"]
-    src = HERE / "3d" / ch.get("rigs_from", a.char) / "mixamo"
+    src = HERE / "3d" / ch["rig_dir"] if ch.get("rig_dir") else HERE / "3d" / ch.get("rigs_from", a.char) / "mixamo"
     moves = find_moves(HERE / "3d" / ch["moves"] / "mixamo")
     all_moves = dict(moves)
     if a.actions:
@@ -146,7 +166,7 @@ def main():
         if not (model_dir / "model.json").exists():
             (model_dir / "model.json").write_text(json.dumps({"name": ch.get("name", a.char), "body": body, "kind": "people",
                                                               "anchor": [72, 82]}, indent=2))
-        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], morph=ch.get("morph"),
+        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph"),
                         skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") else None))
         (HERE / "3d" / a.char).mkdir(parents=True, exist_ok=True)
         hp = HERE / "3d" / a.char / "hands.json"
@@ -163,7 +183,7 @@ def main():
                 layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
             continue
         tmp = Path(tempfile.mkdtemp())
-        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"], morph=ch.get("morph")))
+        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph")))
         for si, slot in enumerate(SLOTS):
             n = first_layer + mi * 5 + si
             md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"
@@ -187,7 +207,7 @@ def main():
     if ch.get("robe") and robe.exists():
         if not only or "robe" in only:
             tmp = Path(tempfile.mkdtemp())
-            render(spec_for(robe, moves, tmp, layer=model_dir, height=ch["height"], morph=ch.get("morph")))
+            render(spec_for(robe, moves, tmp, layer=model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph")))
             md = HERE / "models" / f"robe3d-{a.char}"
             if md.exists() and not a.actions:
                 shutil.rmtree(md)
@@ -219,6 +239,9 @@ def main():
         allx["bodies"].setdefault(str(body), {}).update(layers)
     lj.write_text(json.dumps(allx, indent=1))
 
+    if ch.get("grips") is False:
+        print("done (no weapon grips: this character carries its own): run animforge.py build next")
+        return
     # weapon grips for every action the client can play: borrowed actions use the grips of the action they borrow
     hands = json.loads((HERE / "3d" / a.char / "hands.json").read_text())
     model = animforge.load_model(str(model_dir))

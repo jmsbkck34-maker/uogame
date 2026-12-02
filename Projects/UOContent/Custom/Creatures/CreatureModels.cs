@@ -42,10 +42,10 @@ public static class CreatureModels
     private static readonly Dictionary<Type, int[]> _bodies = new()
     {
         [typeof(HireFighter)] = _fighters,
-        [typeof(HirePaladin)] = _fighters,
+        [typeof(HirePaladin)] = new[] { 1894 },   // Mixamo paladin (3D)
         [typeof(HireMage)] = _mages,
-        [typeof(HireRanger)] = _rangers,
-        [typeof(HireRangerArcher)] = _rangers,
+        [typeof(HireRanger)] = new[] { 1895 },    // Mixamo Erika (3D)
+        [typeof(HireRangerArcher)] = new[] { 1895 },
         [typeof(HireThief)] = _thieves,
         [typeof(HireBard)] = _bards,
         [typeof(HireBardArcher)] = _bards,
@@ -84,16 +84,16 @@ public static class CreatureModels
         [typeof(SavageRider)] = _outdoorsfolk,
         [typeof(SavageShaman)] = _outdoorsfolk,
 
-        [typeof(Orc)] = new[] { 1198 },
+        [typeof(Orc)] = new[] { 1889 },          // Mixamo Warrok (3D); 1198 the drawn orc
         [typeof(Ettin)] = new[] { 1199 },
         [typeof(Troll)] = new[] { 1200 },
-        [typeof(Ogre)] = new[] { 1201 },
+        [typeof(Ogre)] = new[] { 1890 },         // Mixamo Mutant (3D)
         [typeof(Lizardman)] = new[] { 1202 },
         [typeof(Ratman)] = new[] { 1203 },
         [typeof(HeadlessOne)] = new[] { 1204 },
         [typeof(Skeleton)] = new[] { 1205 },
-        [typeof(Zombie)] = new[] { 1206 },
-        [typeof(Ghoul)] = new[] { 1207 },
+        [typeof(Zombie)] = new[] { 1891 },       // Mixamo Skeletonzombie (3D)
+        [typeof(Ghoul)] = new[] { 1891 },
         [typeof(Harpy)] = new[] { 1208 },
         [typeof(GiantSpider)] = new[] { 1209 },
         [typeof(Gazer)] = new[] { 1210 },
@@ -159,7 +159,7 @@ public static class CreatureModels
         [typeof(Titan)] = new[] { 1336 },
         [typeof(WhippingVine)] = new[] { 1337 },
         [typeof(BogThing)] = new[] { 1338 },
-        [typeof(OrcishLord)] = new[] { 1339 },
+        [typeof(OrcishLord)] = new[] { 1889 },
         [typeof(RatmanArcher)] = new[] { 1340 },
         [typeof(SnowLeopard)] = new[] { 1341 },
         [typeof(StrongMongbat)] = new[] { 1342 },
@@ -212,10 +212,10 @@ public static class CreatureModels
         [typeof(CrystalWisp)] = new[] { 1393 },
         [typeof(DreadSpider)] = new[] { 1394 },
         [typeof(BoneKnight)] = new[] { 1395 },
-        [typeof(OgreLord)] = new[] { 1396 },
+        [typeof(OgreLord)] = new[] { 1890 },
         [typeof(HellCat)] = new[] { 1397 },
-        [typeof(EvilMageLord)] = new[] { 1398 },
-        [typeof(OrcCaptain)] = new[] { 1399 },
+        [typeof(EvilMageLord)] = new[] { 1892 }, // Mixamo Vampire (3D)
+        [typeof(OrcCaptain)] = new[] { 1889 },
         [typeof(HordeMinion)] = new[] { 1327 }, // shares imp (bestiary)
         [typeof(BlackSolenWarrior)] = new[] { 1653 },
         [typeof(SkeletalKnight)] = new[] { 1654 },
@@ -274,7 +274,7 @@ public static class CreatureModels
         [typeof(Putrefier)] = new[] { 1320 }, // shares plague-beast (bestiary)
         [typeof(CrystalDaemon)] = new[] { 1800 },
         [typeof(RedSolenInfiltratorQueen)] = new[] { 1801 },
-        [typeof(RottingCorpse)] = new[] { 1802 },
+        [typeof(RottingCorpse)] = new[] { 1893 }, // Mixamo Parasite (3D)
         [typeof(ShadowWyrm)] = new[] { 1803 },
         [typeof(IceFiend)] = new[] { 1804 },
         [typeof(ArcticOgreLord)] = new[] { 1805 },
@@ -310,7 +310,6 @@ public static class CreatureModels
         [typeof(LichLord)] = (ArchmageBody, new[] { 33 }),       // red
         [typeof(Lich)] = (ArchmageBody, new[] { 2662 }),         // light purple
         [typeof(EvilMage)] = (ArchmageBody, new[] { 25 }),       // red-violet
-        [typeof(EvilMageLord)] = (ArchmageBody, new[] { 522 }),  // the evil mage's colour, darker
         [typeof(BoneMagi)] = (ArchmageBody, new[] { 1153 }),     // white
         [typeof(SkeletalMage)] = (ArchmageBody, new[] { 1150 }), // darker white
         [typeof(JukaLord)] = (ArchmageBody, new[] { 1753 }),     // dark brown

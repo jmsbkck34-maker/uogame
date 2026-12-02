@@ -25,6 +25,12 @@ public static class Human3D
 
     public static bool Is3D(int body) => body is MaleBody or FemaleBody;
 
+    /// <summary>Town guards: Mixamo's castle guard (helm, red tabard), rendered like the 3D bodies (body 1888).</summary>
+    public const int GuardBody = 1888;
+
+    public static int GuardBodyFor(bool female) =>
+        Enabled && new Body(GuardBody).Type == BodyType.Human ? GuardBody : BodyFor(female);
+
     // Who gets dressed how. Each piece is a real item the client draws (material from its name, slot from its layer).
     private static readonly Dictionary<Type, Action<BaseCreature>> _outfits = new()
     {
@@ -34,7 +40,6 @@ public static class Human3D
         [typeof(SavageRider)] = m => Mixed(m, 3, Bone),
         [typeof(SavageShaman)] = m => Mixed(m, 2, Bone),
         [typeof(HireFighter)] = m => Mixed(m, 4, Studded, Chain),
-        [typeof(HirePaladin)] = m => Full(m, Plate, 0),
         [typeof(OrderGuard)] = m => Full(m, Plate, 0),
         [typeof(ChaosGuard)] = m => Full(m, Plate, 1109), // black plate
         [typeof(Protector)] = m => Full(m, Chain, 0)

@@ -17,12 +17,12 @@ public partial class ArcherGuard : BaseGuard
 
         if (Female = Utility.RandomBool())
         {
-            Body = Server.Custom.Creatures.Human3D.BodyFor(true);
+            Body = Server.Custom.Creatures.Human3D.GuardBodyFor(true);
             Name = NameList.RandomName("female");
         }
         else
         {
-            Body = Server.Custom.Creatures.Human3D.BodyFor(false);
+            Body = Server.Custom.Creatures.Human3D.GuardBodyFor(false);
             Name = NameList.RandomName("male");
         }
 
