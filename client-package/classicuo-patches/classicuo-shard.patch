@@ -2881,10 +2881,10 @@ index 000000000..e08339db0
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
-index 000000000..a291bbb0d
+index 000000000..b04c6bd77
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
-@@ -0,0 +1,451 @@
+@@ -0,0 +1,487 @@
 +﻿// SPDX-License-Identifier: BSD-2-Clause
 +
 +using System;
@@ -2902,7 +2902,9 @@ index 000000000..a291bbb0d
 +namespace ClassicUO.Game.UI.Gumps
 +{
 +    /// <summary>
-+    /// Shard: the backpack as a resizable grid of item slots. Drag the corner to resize; the mouse wheel
++    /// Shard: containers as a resizable grid of item slots, in our look (ShardUi): the backpack (docked in the game
++    /// frame, its size and place remembered) and, with shard-ui installed, every other container too (bank box,
++    /// chests, corpses, bags in bags) with its name as the title and a close button. Drag the corner to resize; the mouse wheel
 +    /// scrolls. Items show in the order of their position in the container (row by row), which the server's
 +    /// [organizeme sets; dropping an item on a slot puts it there. Drop on a matching stack to merge, or on a
 +    /// container to put it inside.
@@ -2912,24 +2914,31 @@ index 000000000..a291bbb0d
 +        public const int Slot = 46;
 +        public const int Gap = 2;
 +        private const int Pad = 8;
-+        private const int Top = 26;
++        private const int Top = 34;
 +
 +        // Container position that encodes a grid index (the server stores it).
 +        public const int GridX = 44;
 +        public const int GridY = 65;
 +        public const int PerRow = 100;
 +
-+        private readonly AlphaBlendControl _background;
-+        private readonly Label _title;
++        private readonly ShardBox _background;
++        private readonly ShardLabel _title;
++        private readonly ShardCloseButton _close;
++        private readonly bool _isBackpack;
++        private readonly string _name;
 +        private readonly List<Control> _slots = new List<Control>();
 +        private int _signature;
 +        private int _scrollRow;
 +        private uint _nextCheck;
 +
-+        public GridContainerGump(World world, uint serial) : base(
++        public GridContainerGump(World world, uint serial) : this(world, serial, IsBackpack(world, serial))
++        {
++        }
++
++        private GridContainerGump(World world, uint serial, bool backpack) : base(
 +            world,
-+            Math.Max(MinWidth, ProfileManager.CurrentProfile?.GridBackpackSize.X ?? 0),
-+            Math.Max(MinHeight, ProfileManager.CurrentProfile?.GridBackpackSize.Y ?? 0),
++            backpack ? Math.Max(MinWidth, ProfileManager.CurrentProfile?.GridBackpackSize.X ?? 0) : 2 * Pad + 6 * (Slot + Gap),
++            backpack ? Math.Max(MinHeight, ProfileManager.CurrentProfile?.GridBackpackSize.Y ?? 0) : Top + Pad + 4 * (Slot + Gap),
 +            MinWidth,
 +            MinHeight,
 +            serial,
@@ -2939,19 +2948,25 @@ index 000000000..a291bbb0d
 +            CanMove = true;
 +            AcceptMouseInput = true;
 +            CanCloseWithRightClick = true;
++            ShowBorder = false; // no resize corner: the backpack fills its spot in the frame and scrolls
++            _isBackpack = backpack;
++            _name = backpack ? "Backpack" : NameOf(world, serial);
 +
-+            var pos = ProfileManager.CurrentProfile?.GridBackpackPosition ?? new Point(100, 100);
++            var pos = backpack ? ProfileManager.CurrentProfile?.GridBackpackPosition ?? new Point(100, 100)
++                : new Point(Mouse.Position.X - 60, Mouse.Position.Y - 40);
 +            X = pos.X;
 +            Y = pos.Y;
 +
-+            _background = new AlphaBlendControl(0.85f) { Width = Width, Height = Height };
++            _background = new ShardBox(0, 0, Width, Height);
 +            Insert(0, _background);
-+            _title = new Label("Backpack", true, 0x0035, 0, 1) { X = Pad, Y = 5 };
++            _title = new ShardLabel(_name, "body-gold", Pad + 4, 4, 0);
 +            Add(_title);
++            _close = new ShardCloseButton(Width - 32, 2) { IsVisible = !backpack };
++            Add(_close);
 +
 +            ResizeCompleted += (sender, e) =>
 +            {
-+                if (ProfileManager.CurrentProfile != null)
++                if (_isBackpack && ProfileManager.CurrentProfile != null)
 +                {
 +                    ProfileManager.CurrentProfile.GridBackpackSize = new Point(Width, Height);
 +                }
@@ -2960,6 +2975,21 @@ index 000000000..a291bbb0d
 +            };
 +
 +            Rebuild();
++        }
++
++        private static bool IsBackpack(World world, uint serial) =>
++            world.Player != null && serial == world.Player.FindItemByLayer(Layer.Backpack)?.Serial;
++
++        private static string NameOf(World world, uint serial)
++        {
++            string n = world.Items.Get(serial)?.Name;
++            if (string.IsNullOrWhiteSpace(n))
++            {
++                return "Container";
++            }
++
++            n = n.Trim();
++            return char.ToUpperInvariant(n[0]) + n.Substring(1);
 +        }
 +
 +        private static int MinWidth => 2 * Pad + 4 * (Slot + Gap);
@@ -3035,8 +3065,8 @@ index 000000000..a291bbb0d
 +            }
 +
 +            _title.Text = totalRows > rows
-+                ? $"Backpack ({items.Count} items, rows {_scrollRow + 1}-{Math.Min(totalRows, _scrollRow + rows)} of {totalRows})"
-+                : $"Backpack ({items.Count} items)";
++                ? $"{_name} ({items.Count} items, rows {_scrollRow + 1}-{Math.Min(totalRows, _scrollRow + rows)} of {totalRows})"
++                : $"{_name} ({items.Count} items)";
 +
 +            var first = _scrollRow * cols;
 +            for (var r = 0; r < rows; r++)
@@ -3064,6 +3094,11 @@ index 000000000..a291bbb0d
 +            {
 +                _background.Width = Width;
 +                _background.Height = Height;
++            }
++
++            if (_close != null)
++            {
++                _close.X = Width - 32;
 +            }
 +        }
 +
@@ -3126,7 +3161,7 @@ index 000000000..a291bbb0d
 +        {
 +            base.OnDragEnd(x, y);
 +
-+            if (ProfileManager.CurrentProfile != null)
++            if (_isBackpack && ProfileManager.CurrentProfile != null)
 +            {
 +                ProfileManager.CurrentProfile.GridBackpackPosition = new Point(X, Y);
 +            }
@@ -3294,9 +3329,10 @@ index 000000000..a291bbb0d
 +                {
 +                    Vector3 bg = plain;
 +                    bg.Z = 0.55f;
-+                    batcher.Draw(SolidColorTextureCache.GetTexture(hover ? new Color(70, 64, 40) : new Color(28, 30, 26)),
++                    batcher.Draw(SolidColorTextureCache.GetTexture(hover ? new Color(44, 52, 74) : new Color(12, 17, 30)),
 +                        new Rectangle(x, y, Width, Height), bg, layerDepth);
-+                    batcher.DrawRectangle(SolidColorTextureCache.GetTexture(new Color(120, 104, 64)), x, y, Width, Height, plain, layerDepth);
++                    batcher.DrawRectangle(SolidColorTextureCache.GetTexture(hover ? new Color(214, 180, 106) : new Color(96, 82, 52)),
++                        x, y, Width, Height, plain, layerDepth);
 +
 +                    return true;
 +                });
@@ -4532,10 +4568,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..dbfb048de
+index 000000000..24dfbbb2d
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,704 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -5029,6 +5065,11 @@ index 000000000..dbfb048de
 +            {
 +                jg.SetSize(size.X, size.Y);
 +                return;
++            }
++
++            if (g is WorldMapGump wm)
++            {
++                wm.ShowBorder = false; // docked: its spot sets the size, no resize corner
 +            }
 +
 +            // Only when its spot changed: a window that adjusts the size it's given (the world map keeps its border and
@@ -6697,18 +6738,20 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..f4c1f168a 100644
+index aa27630c8..706ec0c2d 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
-@@ -1534,6 +1534,24 @@ namespace ClassicUO.Network
+@@ -1534,6 +1534,26 @@ namespace ClassicUO.Network
                      );
  
                      UIManager.RemovePosition(serial);
 +
-+                    // Shard: the player's backpack shows as a resizable grid instead.
-+                    if (ProfileManager.CurrentProfile?.GridBackpack == true
-+                        && world.Player != null
-+                        && serial == world.Player.FindItemByLayer(Layer.Backpack)?.Serial)
++                    // Shard: the player's backpack shows as a resizable grid instead, and with our look installed every
++                    // other container too (bank box, chests, corpses, bags in bags).
++                    bool isPack = world.Player != null && serial == world.Player.FindItemByLayer(Layer.Backpack)?.Serial;
++                    if (world.Player != null
++                        && (isPack && ProfileManager.CurrentProfile?.GridBackpack == true
++                            || !isPack && ClassicUO.Game.UI.Controls.ShardUi.Available))
 +                    {
 +                        UIManager.GetGump<ContainerGump>(serial)?.Dispose();
 +                        var grid = UIManager.GetGump<GridContainerGump>(serial);
@@ -6725,7 +6768,7 @@ index aa27630c8..f4c1f168a 100644
                  }
                  else
                  {
-@@ -4721,6 +4739,43 @@ namespace ClassicUO.Network
+@@ -4721,6 +4741,43 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -6769,7 +6812,7 @@ index aa27630c8..f4c1f168a 100644
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6594,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6596,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  
