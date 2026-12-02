@@ -54,8 +54,12 @@ window.setup = async (o) => {
     model.traverse((m) => { if (m.isMesh) { m.material = new THREE.MeshStandardMaterial({ map, roughness: 0.9, metalness: 0.0 });
       if (m.isSkinnedMesh) m.material.skinning = true; } });
   } else {
-    model.traverse((m) => { if (m.isMesh) { const mm = m.material; m.material = new THREE.MeshStandardMaterial({ map: mm.map || null,
-      color: mm.map ? 0xffffff : (mm.color || 0xcccccc), roughness: 0.9, metalness: 0.0 }); } });
+    // a plain lit material per part, keeping its colour texture (several per mesh, and only real textures: some FBX
+    // files list texture slots that aren't, which crashed the draw)
+    const plain = (mm) => { const map = mm && mm.map && mm.map.isTexture ? mm.map : null;
+      return new THREE.MeshStandardMaterial({ map, color: map ? 0xffffff : (mm && mm.color ? mm.color : 0xcccccc),
+        roughness: 0.9, metalness: 0.0, skinning: true }); };
+    model.traverse((m) => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(plain) : plain(m.material); });
   }
   if (o.texture) {
     // a new skin painted for this model's own UVs (Scenario retexture); loaded as a plain image so it orients as the FBX's own
