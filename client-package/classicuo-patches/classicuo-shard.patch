@@ -3126,10 +3126,10 @@ index 000000000..e08339db0
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
-index 000000000..b04c6bd77
+index 000000000..a4888c571
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
-@@ -0,0 +1,487 @@
+@@ -0,0 +1,497 @@
 +﻿// SPDX-License-Identifier: BSD-2-Clause
 +
 +using System;
@@ -3559,6 +3559,16 @@ index 000000000..b04c6bd77
 +                }
 +
 +                _gump.World.DelayedObjectClickManager.Clear();
++
++                // Shard: in a corpse, a double-click takes the item into your backpack (looting); elsewhere it uses it.
++                var container = _gump.World.Items.Get(_gump.LocalSerial);
++                var item = _gump.World.Items.Get(_serial);
++                if (container != null && container.IsCorpse && item != null)
++                {
++                    GameActions.GrabItem(_gump.World, _serial, item.Amount);
++                    return true;
++                }
++
 +                GameActions.DoubleClick(_gump.World, _serial);
 +
 +                return true;
@@ -7216,7 +7226,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..0fbae5e1b 100644
+index aa27630c8..2cc8f53de 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1323,6 +1323,22 @@ namespace ClassicUO.Network
@@ -7242,7 +7252,15 @@ index aa27630c8..0fbae5e1b 100644
                  SpellbookGump spellbookGump = new SpellbookGump(world, spellBookItem);
  
                  if (!UIManager.GetGumpCachePosition(spellBookItem, out Point location))
-@@ -1534,6 +1550,26 @@ namespace ClassicUO.Network
+@@ -1404,6 +1420,7 @@ namespace ClassicUO.Network
+                 {
+                     if (
+                         item.IsCorpse
++                        && !ClassicUO.Game.UI.Controls.ShardUi.Available // Shard: our grid is the loot window
+                         && (
+                             ProfileManager.CurrentProfile.GridLootType == 1
+                             || ProfileManager.CurrentProfile.GridLootType == 2
+@@ -1534,6 +1551,26 @@ namespace ClassicUO.Network
                      );
  
                      UIManager.RemovePosition(serial);
@@ -7269,7 +7287,7 @@ index aa27630c8..0fbae5e1b 100644
                  }
                  else
                  {
-@@ -4721,6 +4757,43 @@ namespace ClassicUO.Network
+@@ -4721,6 +4758,43 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -7313,7 +7331,7 @@ index aa27630c8..0fbae5e1b 100644
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6612,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6613,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  
