@@ -1,4 +1,4 @@
-diff --git a/src/ClassicUO.Assets/ArtLoader.cs b/src/ClassicUO.Assets/ArtLoader.cs
+﻿diff --git a/src/ClassicUO.Assets/ArtLoader.cs b/src/ClassicUO.Assets/ArtLoader.cs
 index ffd27b793..38aeae448 100644
 --- a/src/ClassicUO.Assets/ArtLoader.cs
 +++ b/src/ClassicUO.Assets/ArtLoader.cs
@@ -4807,7 +4807,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..2cf9f8ffe 100644
+index dff3b7402..46311d380 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
@@ -4861,13 +4861,13 @@ index dff3b7402..2cf9f8ffe 100644
              foreach (var slot in _slots)
                  Add(slot);
  
-@@ -319,6 +340,116 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -319,6 +340,118 @@ namespace ClassicUO.Game.UI.Gumps
              RequestUpdateContents();
          }
  
 +        // Shard: the paperdoll in our look (ShardUi): navy panel, name and title on top, the doll with its equipment
 +        // slots, our buttons down the right. Same slots, doll control and button handlers as the original layout.
-+        private const int ShardW = 440, ShardH = 400;
++        private const int ShardW = 440, ShardH = 440;
 +
 +        private void BuildShardGump()
 +        {
@@ -4910,6 +4910,13 @@ index dff3b7402..2cf9f8ffe 100644
 +            }
 +
 +            Btn(mine ? "Nameplate" : "Status", Buttons.Status, 7);
++            if (mine)
++            {
++                // Shard: cycle class look -> pre-class look -> gear look (server [look).
++                var look = new ShardButton("Look", ShardW - 156, dollY + 8 * 40, 140, 34);
++                look.Clicked += () => GameActions.Say("[look");
++                Add(look);
++            }
 +
 +            // Equipment slots: left and right of the doll.
 +            int leftX = 12, rightX = dollX + 196, slotY = dollY + 8, step = 24;
@@ -4963,11 +4970,6 @@ index dff3b7402..2cf9f8ffe 100644
 +                    book.Clicked += () => GameActions.OpenAbilitiesBook(World);
 +                    Add(book);
 +                }
-+
-+                // Shard: cycle class look -> pre-class look -> gear look (server [look).
-+                var look = new ShardLink("Look", 360, ly);
-+                look.Clicked += () => GameActions.Say("[look");
-+                Add(look);
 +            }
 +
 +            RequestUpdateContents();
@@ -4978,7 +4980,7 @@ index dff3b7402..2cf9f8ffe 100644
          private void _picBase_MouseDoubleClick(object sender, MouseDoubleClickEventArgs e)
          {
              if (e.Button == MouseButtonType.Left && IsMinimized)
-@@ -330,6 +461,10 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -330,6 +463,10 @@ namespace ClassicUO.Game.UI.Gumps
          public void UpdateTitle(string text)
          {
              _titleLabel.Text = text;
@@ -4989,7 +4991,7 @@ index dff3b7402..2cf9f8ffe 100644
          }
  
          private void VirtueMenu_MouseDoubleClickEvent(object sender, MouseDoubleClickEventArgs args)
-@@ -397,9 +532,17 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -397,9 +534,17 @@ namespace ClassicUO.Game.UI.Gumps
              {
                  _isWarMode = mobile.InWarMode;
                  ushort[] btngumps = _isWarMode ? WarModeBtnGumps : PeaceModeBtnGumps;
@@ -5007,7 +5009,7 @@ index dff3b7402..2cf9f8ffe 100644
              }
  
              base.Update();
-@@ -625,7 +768,11 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -625,7 +770,11 @@ namespace ClassicUO.Game.UI.Gumps
  
                  case Buttons.Status:
  
