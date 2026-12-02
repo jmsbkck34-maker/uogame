@@ -92,6 +92,13 @@ public static partial class TalismanSystem
     /// <summary>The body for a form: the shard's own model once its art exists (1010-1012), else the classic creature.</summary>
     private static int FormBody(SigilKind form)
     {
+        // The forms at 125% (1852-1854), then the shard's models at normal size (1010-1012).
+        var big = form switch { SigilKind.WolfForm => 1852, SigilKind.BearForm => 1853, _ => 1854 };
+        if (new Body(big).Type != BodyType.Empty)
+        {
+            return big;
+        }
+
         var custom = form switch { SigilKind.WolfForm => 1010, SigilKind.BearForm => 1011, _ => 1012 };
         if (new Body(custom).Type != BodyType.Empty)
         {
@@ -105,6 +112,11 @@ public static partial class TalismanSystem
 
     private static bool IsFormBody(int body)
     {
+        if (body is >= 1852 and <= 1854 or >= 1010 and <= 1012)
+        {
+            return true;
+        }
+
         foreach (var k in _formKinds)
         {
             if (body == FormBody(k))

@@ -1,0 +1,13 @@
+{
+  "name": "Bark Bear form",
+  "body": 1853,
+  "kind": "animal",
+  "anchor": [
+    90,
+    102
+  ],
+  "scaledFrom": {
+    "model": "bark-bear",
+    "factor": 1.25
+  }
+}

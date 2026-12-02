@@ -1,0 +1,13 @@
+{
+  "name": "Thorn Drake form",
+  "body": 1854,
+  "kind": "animal",
+  "anchor": [
+    90,
+    102
+  ],
+  "scaledFrom": {
+    "model": "thorn-drake",
+    "factor": 1.25
+  }
+}

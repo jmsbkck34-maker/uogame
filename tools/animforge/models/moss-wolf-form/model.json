@@ -1,0 +1,13 @@
+{
+  "name": "Moss Wolf form",
+  "body": 1852,
+  "kind": "animal",
+  "anchor": [
+    90,
+    102
+  ],
+  "scaledFrom": {
+    "model": "moss-wolf",
+    "factor": 1.25
+  }
+}

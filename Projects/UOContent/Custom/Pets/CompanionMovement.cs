@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Server.Mobiles;
+using Server.Network;
 
 namespace Server.Custom.Pets;
 
@@ -28,6 +29,7 @@ public static class CompanionMovement
     private static readonly Dictionary<BaseCreature, long> _cooldown = new();
     private static readonly Dictionary<BaseCreature, long> _nextKite = new();
     private static readonly Dictionary<BaseCreature, long> _nextAggro = new();
+    private static readonly Dictionary<BaseCreature, long> _nextChase = new();
 
     private static readonly (int X, int Y)[] Offsets =
         { (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1) };
@@ -39,6 +41,81 @@ public static class CompanionMovement
 
     // Heroes that fight from range: healer, mage and archer. They stay behind you and keep their distance.
     public static bool IsCaster(BaseCreature c) => c is HeroCompanion { Role: HeroRole.Healer or HeroRole.Mage or HeroRole.Archer };
+
+    /// <summary>
+    /// A cat, dog or chicken on Follow or Guard goes after a monster that is fleeing from a fight with its owner
+    /// (or with the pet) and keeps after it until it dies, escapes out of sight, or the owner gives another order.
+    /// </summary>
+    private static bool ChaseFleeing(BaseCreature c, Mobile owner)
+    {
+        // A chase that runs too far from the owner is called off: back to following.
+        if (c.ControlOrder == OrderType.Attack && !c.InRange(owner, 20))
+        {
+            c.Combatant = null;
+            c.ControlTarget = owner;
+            c.ControlOrder = OrderType.Follow;
+            return false;
+        }
+
+        if (c.ControlOrder is not (OrderType.Follow or OrderType.Guard) || !owner.Alive || !c.InRange(owner, 12))
+        {
+            return false;
+        }
+
+        if (c.Combatant is Mobile current && !current.Deleted && current.Alive)
+        {
+            return false;
+        }
+
+        BaseCreature best = null;
+        var bestDist = int.MaxValue;
+        foreach (var m in c.GetMobilesInRange(12))
+        {
+            if (m is not BaseCreature foe || foe == c || foe.Controlled || foe.Summoned && foe.SummonMaster != null ||
+                !foe.Alive || foe.Deleted || foe.Hidden || foe.Blessed || foe.AIObject?.Action != ActionType.Flee ||
+                !FoughtWith(foe, owner, c) || !c.InLOS(foe))
+            {
+                continue;
+            }
+
+            var dist = (int)c.GetDistanceToSqrt(foe);
+            if (dist < bestDist)
+            {
+                best = foe;
+                bestDist = dist;
+            }
+        }
+
+        if (best == null)
+        {
+            return false;
+        }
+
+        c.IssueOrder(OrderType.Attack, null, best);
+        c.PublicOverheadMessage(MessageType.Regular, 0x3B2, false, "*gives chase*");
+        return true;
+    }
+
+    private static bool FoughtWith(Mobile foe, Mobile owner, Mobile pet)
+    {
+        foreach (var a in foe.Aggressors)
+        {
+            if (a.Attacker == owner || a.Attacker == pet)
+            {
+                return true;
+            }
+        }
+
+        foreach (var a in foe.Aggressed)
+        {
+            if (a.Defender == owner || a.Defender == pet)
+            {
+                return true;
+            }
+        }
+
+        return foe.Combatant == owner || foe.Combatant == pet;
+    }
 
     /// <summary>Called by BaseAI.Obey before the pet's orders run.</summary>
     public static bool Tick(BaseCreature c, BaseAI ai)
@@ -63,6 +140,7 @@ public static class CompanionMovement
             _nextKite.Remove(c);
             _cooldown.Remove(c);
             _nextAggro.Remove(c);
+            _nextChase.Remove(c);
             return false;
         }
 
@@ -92,6 +170,16 @@ public static class CompanionMovement
             StartFlee(c, owner, now);
             Flee(c, ai, owner, _fleeing[c]);
             return true;
+        }
+
+        // Companions: a monster that fought you or the pet and is now running away gets chased down.
+        if (Companions.IsCompanion(c) && now >= _nextChase.GetValueOrDefault(c))
+        {
+            _nextChase[c] = now + 500;
+            if (ChaseFleeing(c, owner))
+            {
+                return false; // the Attack order runs this tick
+            }
         }
 
         // Companions: now and then, run off to play with a rat, a chicken... (CompanionPlay).
