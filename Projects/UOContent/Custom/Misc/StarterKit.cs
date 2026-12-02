@@ -12,7 +12,7 @@ namespace Server.Custom.Misc;
 /// - Stats by the starting choice: mages 40/10/40, everyone else 40/40/10. (A custom skill set counts as a mage
 ///   when it includes Magery.)
 /// - An empty backpack, then: an armour ticket (pick leather, studded, chainmail or plate), 30 of each reagent,
-///   a spellbook with every first- to third-circle spell, and one weapon for the weapon skill they picked
+///   a spellbook with every first- to third-circle spell, 50 bandages, and one weapon for the weapon skill they picked
 ///   (Swordsmanship: broadsword, Mace Fighting: mace, Fencing: kryss, Archery: bow and arrows). No weapon skill, no
 ///   weapon. Clothes, hair and the bank stay as they are.
 /// </summary>
@@ -67,6 +67,7 @@ public static class StarterKit
 
         pm.AddToBackpack(regs);
         pm.AddToBackpack(new Spellbook(0xFFFFFFul) { LootType = LootType.Blessed }); // circles 1 to 3
+        pm.AddToBackpack(new Bandage(50)); // everyone can heal themselves from the start
 
         var weapon = WeaponFor(skills);
         if (weapon != null)
