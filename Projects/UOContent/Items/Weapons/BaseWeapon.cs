@@ -1663,6 +1663,11 @@ public abstract partial class BaseWeapon
         {
             damage = shield.OnHit(this, damage);
         }
+        else
+        {
+            // Shard custom: two-handed weapons parry too, at half a shield's chance (Custom/Combat/TwoHandedParry).
+            damage = Server.Custom.Combat.TwoHandedParry.OnHit(defender, this, damage);
+        }
 
         var chance = Utility.RandomDouble();
 
