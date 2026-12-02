@@ -49,6 +49,7 @@ public static class ShardClasses
 
         var player = Enabled && pm.AccessLevel < AccessLevel.GameMaster;
         var cls = GetClass(pm);
+        ClassGear.Enforce(pm);
         int wanted;
 
         // The stock client draws no mount under custom bodies, so riders show their normal body (with their
@@ -63,6 +64,10 @@ public static class ShardClasses
             wanted = pm.Race.AliveBody(pm);
         }
         else if (player && cls == null && PreclassLook)
+        {
+            wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
+        }
+        else if (player && cls != null && ShardData.HasFlag(pm, PreclassLookFlag))
         {
             wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
         }
@@ -180,7 +185,15 @@ public static class ShardClasses
     /// <summary>On by default; [classlook switches between the class model and the gear-showing human body.</summary>
     public static bool WantsClassLook(PlayerMobile pm) => !ShardData.HasFlag(pm, GearLookFlag);
 
-    private static void ToggleClassLook(PlayerMobile pm)
+    private const string PreclassLookFlag = "classlook:preclass";
+
+    /// <summary>The three looks a character with a class can pick ([class, [classlook, [preclass).</summary>
+    public enum Look { Class, Preclass, Gear }
+
+    public static Look CurrentLook(PlayerMobile pm) =>
+        ShardData.HasFlag(pm, PreclassLookFlag) ? Look.Preclass : WantsClassLook(pm) ? Look.Class : Look.Gear;
+
+    public static void SetLook(PlayerMobile pm, Look look)
     {
         var cls = GetClass(pm);
         if (cls == null)
@@ -195,24 +208,35 @@ public static class ShardClasses
             return;
         }
 
-        if (WantsClassLook(pm))
+        ShardData.TakeFlagsWithPrefix(pm, GearLookFlag);
+        ShardData.TakeFlagsWithPrefix(pm, PreclassLookFlag);
+        if (look == Look.Gear)
         {
             ShardData.SetFlag(pm, GearLookFlag);
-            ApplyLook(pm);
-            pm.SendMessage(0x8A5, "You now show your gear. Type [classlook to take your class's look again.");
         }
-        else
+        else if (look == Look.Preclass)
         {
-            ShardData.TakeFlagsWithPrefix(pm, GearLookFlag);
-            ApplyLook(pm);
-            pm.SendMessage(0x8A5, ClassBodyAvailable(cls.Value)
-                ? $"You take the look of the {cls.Value}. Worn gear isn't shown in this look. Type [classlook to show your gear again."
-                : $"The {cls.Value} look isn't ready yet; you'll take it as soon as it is. Type [classlook to switch back.");
+            ShardData.SetFlag(pm, PreclassLookFlag);
         }
 
+        ApplyLook(pm);
+        pm.SendMessage(0x8A5, look switch
+        {
+            Look.Gear => "You now show your gear. Type [class to change your look.",
+            Look.Preclass => "You take the starting look; it shows the weapon you hold. Type [class to change your look.",
+            _ => ClassBodyAvailable(cls.Value)
+                ? $"You take the look of the {cls.Value}. Type [class to change your look."
+                : $"The {cls.Value} look isn't ready yet; you'll take it as soon as it is."
+        });
         pm.FixedParticles(0x376A, 9, 20, 5030, EffectLayer.Waist);
         pm.PlaySound(0x1F7);
     }
+
+    private static void ToggleClassLook(PlayerMobile pm) =>
+        SetLook(pm, CurrentLook(pm) == Look.Class ? Look.Gear : Look.Class);
+
+    private static void TogglePreclassLook(PlayerMobile pm) =>
+        SetLook(pm, CurrentLook(pm) == Look.Preclass ? Look.Class : Look.Preclass);
 
     private const string ClassSkillFlag = "classskill:";
 
@@ -643,6 +667,14 @@ public static class ShardClasses
             if (e.Mobile is PlayerMobile pm)
             {
                 ToggleClassLook(pm);
+            }
+        });
+
+        CommandSystem.Register("PreClass", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                TogglePreclassLook(pm);
             }
         });
 

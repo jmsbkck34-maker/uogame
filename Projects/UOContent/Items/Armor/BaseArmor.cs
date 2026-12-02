@@ -1073,6 +1073,12 @@ namespace Server.Items
                 return false;
             }
 
+            // Shard: a class only uses the gear its look is drawn with (Custom/Classes/ClassGear.cs).
+            if (!Server.Custom.Classes.ClassGear.CheckEquip(from, this))
+            {
+                return false;
+            }
+
             if (!AllowMaleWearer && !from.Female)
             {
                 if (AllowFemaleWearer)

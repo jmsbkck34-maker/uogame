@@ -104,14 +104,17 @@ public class ClassChoiceGump : DynamicGump
             }
         }
 
-        var height = 240 + sigils.Count * 22 + ShardClasses.SkillSlots * 26 + 90;
+        var height = 240 + sigils.Count * 22 + ShardClasses.SkillSlots * 26 + 112;
         Frame(ref b, 720, height, $"The {ShardClasses.ClassName(_kind)}");
         b.AddItem(30, 55, info.ItemId, info.Hue);
         b.AddHtml(80, 55, 610, 44, $"<BASEFONT COLOR=#FFFFFF>{info.Style}. {info.Bonus}</BASEFONT>");
         b.AddHtml(80, 95, 610, 18,
             $"<BASEFONT COLOR=#88AAFF>{ShardClasses.LookLabel(_kind)}. [classlook switches to your normal body, which shows your gear.</BASEFONT>");
 
-        var y = 120;
+        b.AddHtml(80, 117, 610, 18,
+            $"<BASEFONT COLOR=#FF9966>Uses only {ClassGear.WeaponsText(_kind)}; armour: {ClassGear.ArmourText(_kind)}.</BASEFONT>");
+
+        var y = 142;
         b.AddHtml(30, y, 660, 22, "<BASEFONT COLOR=#FFD700>Sigil abilities you can unlock:</BASEFONT>");
         y += 24;
         foreach (var s in sigils)

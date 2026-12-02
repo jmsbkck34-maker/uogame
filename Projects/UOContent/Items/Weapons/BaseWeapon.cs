@@ -1023,6 +1023,12 @@ public abstract partial class BaseWeapon
             return false;
         }
 
+        // Shard: a class only uses the gear its look is drawn with (Custom/Classes/ClassGear.cs).
+        if (!Server.Custom.Classes.ClassGear.CheckEquip(from, this))
+        {
+            return false;
+        }
+
         if (from.Dex < DexRequirement)
         {
             from.SendMessage("You are not nimble enough to equip that.");

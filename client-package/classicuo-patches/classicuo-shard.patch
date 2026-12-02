@@ -6806,10 +6806,10 @@ index 000000000..76ba788a6
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..b153e0a42
+index 000000000..23df47e83
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
-@@ -0,0 +1,357 @@
+@@ -0,0 +1,358 @@
 +// Shard: your own nameplate, and the game's only status window. Name, health / mana / stamina bars, Str / Dex / Int
 +// with their raise / lower / lock marker (click to change), the info bar's values (whatever you picked for the info bar
 +// in Options: armour, weight, gold, followers...), and the buttons of ClassicUO's top menu bar. With the game frame on it
@@ -6881,6 +6881,7 @@ index 000000000..b153e0a42
 +            ("Backpack", w => GameActions.OpenBackpack(w)),
 +            ("Skills", w => GameActions.OpenSkills(w)),
 +            ("Journal", w => GameActions.OpenJournal(w)),
++            ("Class", w => GameActions.Say("[class")), // Shard: your class, what it can use, and your look
 +            ("Minimap", w => GameActions.OpenMiniMap(w)),
 +            ("World map", w => GameActions.OpenWorldMap(w)),
 +            ("Options", w => GameActions.OpenSettings(w)),
