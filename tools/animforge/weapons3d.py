@@ -14,7 +14,7 @@ import animmul as am  # noqa: E402
 import build3d as B  # noqa: E402
 
 RIGHT, LEFT = {}, {"hand": "left"}
-SHIELD = {"hand": "left", "rot": [0, 90, 0], "offset": [0, 0.05, 0.05]}
+SHIELD = {"hand": "left", "rot": [180, 0, 90], "offset": [0, 0.05, -0.05]}  # upright on the forearm, face out
 KINDS = {  # kind -> the weapon spec on the hand
     "katana": {"kind": "katana"}, "sword": {"kind": "sword"}, "dagger": {"kind": "dagger"}, "mace": {"kind": "mace"},
     "hammer": {"kind": "hammer"}, "axe2": {"kind": "axe:2"}, "staff": {"kind": "staff"}, "spear": {"kind": "spear"},

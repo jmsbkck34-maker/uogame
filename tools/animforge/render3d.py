@@ -189,9 +189,16 @@ const WEAPONS = {
   shield_round: () => { const g = new THREE.Group();
     g.add(part(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 20), mat(WOOD), 0, 0, 0));
     g.add(part(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12), mat(STEEL, 1), 0, 0.02, 0)); g.children.forEach((c) => c.rotation.x = Math.PI / 2); return g; },
-  shield_kite: () => { const g = new THREE.Group(), sh = new THREE.Shape();
-    sh.moveTo(-0.24, 0.3); sh.lineTo(0.24, 0.3); sh.lineTo(0.22, -0.05); sh.quadraticCurveTo(0.1, -0.35, 0, -0.45); sh.quadraticCurveTo(-0.1, -0.35, -0.22, -0.05);
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }), mat(STEEL, 1)); m.position.z = -0.015; g.add(m); return g; },
+  shield_kite: () => { const g = new THREE.Group();
+    const kite = (k) => { const sh = new THREE.Shape();
+      sh.moveTo(-0.24 * k, 0.3 * k); sh.lineTo(0.24 * k, 0.3 * k); sh.lineTo(0.22 * k, -0.05 * k);
+      sh.quadraticCurveTo(0.1 * k, -0.35 * k, 0, -0.45 * k); sh.quadraticCurveTo(-0.1 * k, -0.35 * k, -0.22 * k, -0.05 * k); return sh; };
+    // a steel rim, a painted face standing proud of it, a gold cross and a boss: reads as a shield from any side
+    const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(kite(1), { depth: 0.045, bevelEnabled: false }), mat(DARK, 1)); rim.position.z = -0.03; g.add(rim);
+    const face = new THREE.Mesh(new THREE.ExtrudeGeometry(kite(0.86), { depth: 0.02, bevelEnabled: false }), mat(0x8a1f1f)); face.position.set(0, -0.01, 0.012); g.add(face);
+    g.add(part(new THREE.BoxGeometry(0.05, 0.56, 0.02), mat(GOLD, 1), 0, -0.06, 0.035));
+    g.add(part(new THREE.BoxGeometry(0.34, 0.05, 0.02), mat(GOLD, 1), 0, 0.1, 0.035));
+    return g; },
 };
 let weapon = null;
 function attachWeapon(w) {
