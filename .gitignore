@@ -113,3 +113,7 @@
 /tools/text/clilocdump/bin/
 /tools/text/clilocdump/obj/
 /tools/loginui/out/
+
+# Mixamo rigs and moves may be used but not redistributed: keep them out of this public repo
+tools/animforge/3d/**/mixamo/
+tools/animforge/3d/**/rig*.glb
