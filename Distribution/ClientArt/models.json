@@ -12086,6 +12086,75 @@
         "land": "stand",
         "dieinflight": "die1"
       }
+    },
+    {
+      "name": "Moss Wolf form",
+      "body": 1852,
+      "kind": "animal",
+      "slot": 245,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Bark Bear form",
+      "body": 1853,
+      "kind": "animal",
+      "slot": 246,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
+    },
+    {
+      "name": "Thorn Drake form",
+      "body": 1854,
+      "kind": "animal",
+      "slot": 247,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit",
+        "run",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "eat": "stand",
+        "alert": "stand",
+        "attack2": "attack1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "liedown": "die1",
+        "die2": "die1"
+      }
     }
   ]
 }
