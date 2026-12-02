@@ -15,7 +15,7 @@ public static class BossLook
     private static readonly Dictionary<string, int> _hues = new()
     {
         ["the Arch Demon"] = 34,          // crimson (boss altar's default Balron)
-        ["the Crypt King"] = 1360,        // royal gold (Ancient Lich)
+        ["the Crypt Queen"] = 1360,       // royal gold (Ancient Lich; was the Crypt King)
         ["Vyrathax the Undying"] = 33,    // blood red (Ancient Wyrm)
         ["the Winter Tyrant"] = 1265,     // deep ice blue (Ice Fiend)
         ["Grubnak the Warlord"] = 44,     // war-paint rust (Ogre Lord)
@@ -37,6 +37,15 @@ public static class BossLook
         "Grubnak the Warlord", "Old Grumbleguts", "the Orc Warlord", "the Ratman Chieftain"
     };
 
+    /// <summary>Bosses on their own Mixamo models (tools/animforge/build3d.py, "3d/prebuilt models"): body per boss.</summary>
+    private static readonly Dictionary<string, int> _models = new()
+    {
+        ["the Winter Tyrant"] = 1897, // the horned blue-furred beast (boss1)
+        ["the Crypt Queen"] = 1898,   // the crowned sorceress queen (boss2)
+        ["the Bone King"] = 1899,     // the gaunt grey warlord (boss3)
+        ["the Daemon Prince"] = 1955  // the horned daemon
+    };
+
     public static bool IsBoss(Mobile m) => m?.Name != null && _hues.ContainsKey(m.Name);
 
     /// <summary>Gives a boss its colour; call after MoveToWorld. Unlisted names keep their normal colour.</summary>
@@ -45,6 +54,12 @@ public static class BossLook
         if (boss?.Name != null && _hues.TryGetValue(boss.Name, out var hue))
         {
             boss.Hue = hue;
+        }
+
+        if (boss?.Name != null && _models.TryGetValue(boss.Name, out var model) && new Body(model).Type == BodyType.Human)
+        {
+            boss.Body = model;
+            boss.Hue = 0; // a detailed model keeps its own colours (a hue would tint all of it)
         }
 
         if (boss?.Name != null && _brutes.Contains(boss.Name) && new Body(BruteBody).Type == BodyType.Human)
