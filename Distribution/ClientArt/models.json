@@ -13281,6 +13281,51 @@
         "turn": "stand",
         "attack_unarmed_walk": "walk_warmode"
       }
+    },
+    {
+      "name": "Brute (3D monster base)",
+      "body": 1885,
+      "kind": "people",
+      "slot": 558,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand",
+        "attack_unarmed_walk": "walk_warmode"
+      }
     }
   ]
 }

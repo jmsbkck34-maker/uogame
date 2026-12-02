@@ -57,10 +57,16 @@ window.setup = async (o) => {
     model.traverse((m) => { if (m.isMesh) { const mm = m.material; m.material = new THREE.MeshStandardMaterial({ map: mm.map || null,
       color: mm.map ? 0xffffff : (mm.color || 0xcccccc), roughness: 0.9, metalness: 0.0 }); } });
   }
+  if (o.texture) {
+    // a new skin painted for this model's own UVs (Scenario retexture); loaded as a plain image so it orients as the FBX's own
+    const tex = await new THREE.TextureLoader().loadAsync(o.texture); tex.colorSpace = THREE.SRGBColorSpace;
+    model.traverse((m) => { if (m.isMesh) { const ms = Array.isArray(m.material) ? m.material : [m.material];
+      ms.forEach((mm) => { mm.map = tex; mm.needsUpdate = true; }); } });
+  }
   scene.add(model);
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model);
-  const s = 1.75 / (box.max.y - box.min.y);         // stand the model 1.75 m tall, feet on the ground at the origin
+  const s = (o.height_m || 1.75) / (box.max.y - box.min.y);   // stand the model its height tall, feet on the ground at the origin
   model.scale.multiplyScalar(s); model.updateMatrixWorld(true);
   const b2 = new THREE.Box3().setFromObject(model), c = b2.getCenter(new THREE.Vector3());
   model.position.x -= c.x; model.position.z -= c.z; model.position.y -= b2.min.y;
@@ -241,6 +247,8 @@ def main():
         files.append(rel(spec["texture_from"]))
     clip_names = sorted({v["clip"] for v in actions.values() if v.get("clip")})
     files += [rel(c) for c in clip_names]
+    if spec.get("texture"):
+        files.append(rel(spec["texture"]))
 
     tmp = tempfile.mkdtemp()
     Path(tmp, "index.html").write_text(PAGE, encoding="utf-8")
@@ -259,7 +267,8 @@ def main():
         page.wait_for_function("window.setup !== undefined")
         ci = 2 if spec.get("texture_from") else 1
         durations = page.evaluate("(o) => window.setup(o)", {
-            "w": W * scale, "h": H * scale,
+            "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75),
+            "texture": url(len(files) - 1, spec["texture"]) if spec.get("texture") else None,
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
             "clips": {c: url(ci + i, c) for i, c in enumerate(clip_names)}})

@@ -23,8 +23,11 @@ import animforge  # noqa: E402
 import animmul as am  # noqa: E402
 
 CHARS = {
-    # 3D character -> (body model folder, body number, first armour layer body)
-    "preclass-male": ("preclass-human", 1072, 1860),
+    # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
+    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx",
+                      "moves": "preclass-male", "height": 1.75},
+    "monster-biped": {"model": "brute-3d", "body": 1885, "layers": None, "rig": "brute.fbx",
+                      "moves": "preclass-male", "height": 2.1, "name": "Brute (3D monster base)"},
 }
 MATERIALS = ["leather", "studded", "chain", "plate", "bone"]
 MAT_NAME = {"chain": "chainmail"}  # the client's material names
@@ -81,7 +84,7 @@ def find_moves(mixamo):
     return found
 
 
-def spec_for(character, moves, out, layer=None):
+def spec_for(character, moves, out, layer=None, height=1.75):
     actions = {}
     for action, path in moves.items():
         frames, _, opts = ACTIONS[action]
@@ -91,7 +94,8 @@ def spec_for(character, moves, out, layer=None):
         if opts.get("end"):
             cfg["end"] = True
         actions[action] = cfg
-    spec = {"character": str(character).replace("\\", "/"), "out": str(out).replace("\\", "/"), "actions": actions}
+    spec = {"character": str(character).replace("\\", "/"), "out": str(out).replace("\\", "/"), "actions": actions,
+            "height_m": height}
     if layer:
         spec["layer"] = str(layer).replace("\\", "/")
     return spec
@@ -109,30 +113,35 @@ def main():
     ap.add_argument("--char", default="preclass-male")
     ap.add_argument("--only", help="base and/or materials, e.g. base,leather")
     a = ap.parse_args()
-    model_name, body, first_layer = CHARS[a.char]
+    ch = CHARS[a.char]
+    model_name, body, first_layer = ch["model"], ch["body"], ch["layers"]
     src = HERE / "3d" / a.char / "mixamo"
-    moves = find_moves(src)
+    moves = find_moves(HERE / "3d" / ch["moves"] / "mixamo")
     print(f"{len(moves)} actions have a move: {', '.join(moves)}")
     only = set(a.only.split(",")) if a.only else None
     model_dir = HERE / "models" / model_name
 
     if not only or "base" in only:
         # the body: clear the old action folders (they're in git), render the new ones
+        model_dir.mkdir(parents=True, exist_ok=True)
         for d in model_dir.iterdir():
             if d.is_dir():
                 shutil.rmtree(d)
-        render(spec_for(src / "base.fbx", moves, model_dir))
+        if not (model_dir / "model.json").exists():
+            (model_dir / "model.json").write_text(json.dumps({"name": ch.get("name", a.char), "body": body, "kind": "people",
+                                                              "anchor": [72, 82]}, indent=2))
+        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"]))
         shutil.move(str(model_dir / "hands.json"), str(HERE / "3d" / a.char / "hands.json"))
 
     layers = {}
-    for mi, mat in enumerate(MATERIALS):
+    for mi, mat in enumerate(MATERIALS if first_layer else []):
         rig = src / f"{mat}.fbx"
         if not rig.exists() or (only and mat not in only):
             if rig.exists():
                 layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
             continue
         tmp = Path(tempfile.mkdtemp())
-        render(spec_for(rig, moves, tmp, layer=model_dir))
+        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"]))
         for si, slot in enumerate(SLOTS):
             n = first_layer + mi * 5 + si
             md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"
@@ -152,7 +161,8 @@ def main():
     req = REPO / "client-package" / "classicuo-patches" / "requests" / "player-armor"
     lj = req / "layers.json"
     allx = json.loads(lj.read_text()) if lj.exists() else {"note": "3D armour layer bodies per body, material and slot (build3d.py)", "bodies": {}}
-    allx["bodies"].setdefault(str(body), {}).update(layers)
+    if layers:
+        allx["bodies"].setdefault(str(body), {}).update(layers)
     lj.write_text(json.dumps(allx, indent=1))
 
     # weapon grips for every action the client can play: borrowed actions use the grips of the action they borrow
