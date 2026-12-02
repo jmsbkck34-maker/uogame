@@ -253,7 +253,7 @@ index 0dfac5283..92686e081 100644
  
          public string GetUOFilePath(string file)
 diff --git a/src/ClassicUO.Client/Configuration/Profile.cs b/src/ClassicUO.Client/Configuration/Profile.cs
-index e3f3b55d0..1214653a8 100644
+index e3f3b55d0..993e8904a 100644
 --- a/src/ClassicUO.Client/Configuration/Profile.cs
 +++ b/src/ClassicUO.Client/Configuration/Profile.cs
 @@ -249,6 +249,19 @@ namespace ClassicUO.Configuration
@@ -276,8 +276,18 @@ index e3f3b55d0..1214653a8 100644
  
          public bool ShowNewMobileNameIncoming { get; set; } = true;
          public bool ShowNewCorpseNameIncoming { get; set; } = true;
+@@ -609,7 +622,8 @@ namespace ClassicUO.Configuration
+                                     break;
+ 
+                                 case GumpType.StatusGump:
+-                                    gump = StatusGumpBase.AddStatusGump(world, 0, 0);
++                                    // Shard: the nameplate is the status window; an old saved status window isn't reopened.
++                                    gump = ClassicUO.Game.UI.Controls.ShardUi.Available ? null : StatusGumpBase.AddStatusGump(world, 0, 0);
+ 
+                                     break;
+ 
 diff --git a/src/ClassicUO.Client/Game/GameActions.cs b/src/ClassicUO.Client/Game/GameActions.cs
-index 988fc4a27..ee388187f 100644
+index 988fc4a27..dec9f02ac 100644
 --- a/src/ClassicUO.Client/Game/GameActions.cs
 +++ b/src/ClassicUO.Client/Game/GameActions.cs
 @@ -6,6 +6,7 @@ using ClassicUO.Game.Data;
@@ -322,7 +332,20 @@ index 988fc4a27..ee388187f 100644
          {
              OptionsGump opt = UIManager.GetGump<OptionsGump>();
  
-@@ -133,6 +161,14 @@ namespace ClassicUO.Game
+@@ -99,6 +127,12 @@ namespace ClassicUO.Game
+         {
+             Client.Game.Audio.StopWarMusic();
+ 
++            if (ShardUi.Available)
++            {
++                ShardPlayerBarGump.ShowFor(world); // Shard: the nameplate is the status window
++                return;
++            }
++
+             if (StatusGumpBase.GetStatusGump() == null)
+             {
+                 UIManager.Add(StatusGumpBase.AddStatusGump(world, 100, 100));
+@@ -133,6 +167,14 @@ namespace ClassicUO.Game
  
          public static void OpenSkills(World world)
          {
@@ -901,6 +924,23 @@ index e1730446f..c6d0f998d 100644
              Register
              (
                  "info",
+diff --git a/src/ClassicUO.Client/Game/Managers/MacroManager.cs b/src/ClassicUO.Client/Game/Managers/MacroManager.cs
+index bd14da55c..a37c7b2fa 100644
+--- a/src/ClassicUO.Client/Game/Managers/MacroManager.cs
++++ b/src/ClassicUO.Client/Game/Managers/MacroManager.cs
+@@ -726,7 +726,11 @@ namespace ClassicUO.Game.Managers
+                                         {
+                                             BaseHealthBarGump healthbar = UIManager.GetGump<BaseHealthBarGump>(_world.Player);
+ 
+-                                            if (healthbar != null)
++                                            if (ClassicUO.Game.UI.Controls.ShardUi.Available)
++                                            {
++                                                ClassicUO.Game.UI.Gumps.ShardPlayerBarGump.ShowFor(_world); // Shard: the nameplate is the status window
++                                            }
++                                            else if (healthbar != null)
+                                             {
+                                                 UIManager.Add(StatusGumpBase.AddStatusGump(_world, healthbar.ScreenCoordinateX, healthbar.ScreenCoordinateY));
+                                             }
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 new file mode 100644
 index 000000000..f6a04ef1f
@@ -2442,10 +2482,10 @@ index ca93b8207..3196b105f 100644
          private void AddCustomColorPicker
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
 new file mode 100644
-index 000000000..3b3d65b88
+index 000000000..e08339db0
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
-@@ -0,0 +1,364 @@
+@@ -0,0 +1,362 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: character creation on one page in our own look (ShardUi). Left: name and appearance. Middle: the
 +// pre-class figure. Right: the starting path, which sets the starting skills and stats the server expects
@@ -2580,21 +2620,19 @@ index 000000000..3b3d65b88
 +            _skin = AddSwatches(Pallet(CharacterCreationValues.GetSkinPallet(RaceType.HUMAN), 24), cx, y + 18, 12, 18);
 +            y += 18 + _skin.Height + 10;
 +
-+            Add(new ShardLabel("HAIR", "label", cx + 2, y));
-+            _hair = new ShardStepper(null, cx, y + 18, cw);
-+            _hair.Changed += _ => Rebuild();
++            // Hair style and beard aren't shown on the creation picture, so they aren't offered (the character gets the
++            // default style and no beard); the hidden pickers keep their defaults. Hair colour does tint the picture.
++            _hair = new ShardStepper(null, cx, y, cw) { IsVisible = false };
 +            Add(_hair);
-+            y += 62;
 +
 +            Add(new ShardLabel("HAIR COLOUR", "label", cx + 2, y));
 +            _hairColour = AddSwatches(Pallet(CharacterCreationValues.GetHairPallet(RaceType.HUMAN), 24), cx, y + 18, 12, 18, 2);
 +            y += 18 + _hairColour.Height + 10;
 +
-+            Add(_beardLabel = new ShardLabel("BEARD", "label", cx + 2, y));
-+            _beard = new ShardStepper(null, cx, y + 18, cw);
-+            _beard.Changed += _ => Rebuild();
++            _beardLabel = new ShardLabel("", "label", cx + 2, y) { IsVisible = false };
++            Add(_beardLabel);
++            _beard = new ShardStepper(null, cx, y, cw) { IsVisible = false };
 +            Add(_beard);
-+            y += 62;
 +
 +            // clothing: the same evenly spread dye range the original picker offered
 +            var dyes = new ushort[12];
@@ -2671,7 +2709,7 @@ index 000000000..3b3d65b88
 +            _hair.SetItems(hair.Labels, 1);
 +            var beard = CharacterCreationValues.GetFacialHairComboContent(RaceType.HUMAN);
 +            _beard.SetItems(beard.Labels, 0);
-+            _beard.IsVisible = _beardLabel.IsVisible = !female;
++            _beard.IsVisible = _beardLabel.IsVisible = false; // not offered (see above)
 +
 +            _figure?.Dispose();
 +            string doll = female ? "../creation-doll/female" : "../creation-doll/male";
@@ -3284,6 +3322,21 @@ index b1fbc5caa..1e56960f4 100644
          }
  
          public override bool AddToRenderLists(RenderLists renderLists, int x, int y, ref float layerDepthRef)
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/HealthBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/HealthBarGump.cs
+index ee70b2bd5..198e4c40d 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/HealthBarGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/HealthBarGump.cs
+@@ -243,7 +243,9 @@ namespace ClassicUO.Game.UI.Gumps
+                 }
+                 else
+                 {
+-                    if(StatusGumpBase.GetStatusGump() is null)
++                    if (ShardUi.Available)
++                        ShardPlayerBarGump.ShowFor(World); // Shard: the nameplate is the status window
++                    else if(StatusGumpBase.GetStatusGump() is null)
+                         UIManager.Add(StatusGumpBase.AddStatusGump(World, ScreenCoordinateX, ScreenCoordinateY));
+ 
+                     if (ProfileManager.CurrentProfile.StatusGumpBarMutuallyExclusive)
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
 index 83aa2b94e..1900589c6 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
@@ -3853,7 +3906,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..a8e177dd2 100644
+index dff3b7402..3f2db849b 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
@@ -3954,7 +4007,7 @@ index dff3b7402..a8e177dd2 100644
 +                Btn(_isWarMode ? "War" : "Peace", Buttons.PeaceWarToggle, 6);
 +            }
 +
-+            Btn("Status", Buttons.Status, 7);
++            Btn(mine ? "Nameplate" : "Status", Buttons.Status, 7);
 +
 +            // Equipment slots: left and right of the doll.
 +            int leftX = 12, rightX = dollX + 196, slotY = dollY + 8, step = 24;
@@ -4047,6 +4100,19 @@ index dff3b7402..a8e177dd2 100644
              }
  
              base.Update();
+@@ -625,7 +762,11 @@ namespace ClassicUO.Game.UI.Gumps
+ 
+                 case Buttons.Status:
+ 
+-                    if (LocalSerial == World.Player)
++                    if (LocalSerial == World.Player && ShardUi.Available)
++                    {
++                        ShardPlayerBarGump.ShowFor(World); // Shard: the nameplate is the status window
++                    }
++                    else if (LocalSerial == World.Player)
+                     {
+                         UIManager.GetGump<BaseHealthBarGump>(LocalSerial)?.Dispose();
+ 
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs
 new file mode 100644
 index 000000000..4a25a42c2
@@ -5891,36 +5957,38 @@ index 000000000..76ba788a6
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..81d45b49d
+index 000000000..1b4c1a21c
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
-@@ -0,0 +1,250 @@
-+// Shard: your own nameplate, in the style of the companion plates: name, health / mana / stamina bars, the info bar's
-+// values (whatever you picked for the info bar in Options), and the buttons of ClassicUO's top menu bar. With the game
-+// frame on, it replaces both the info bar and the top bar, and sits at the top of the left column.
+@@ -0,0 +1,349 @@
++// Shard: your own nameplate, and the game's only status window. Name, health / mana / stamina bars, Str / Dex / Int
++// with their raise / lower / lock marker (click to change), the info bar's values (whatever you picked for the info bar
++// in Options: armour, weight, gold, followers...), and the buttons of ClassicUO's top menu bar. With the game frame on it
++// sits at the top of the left column; "Nameplate" on the paperdoll, the Status macro and double-clicking your health bar
++// bring it up (ShowFor). Drawn in our look (ShardUi).
 +
 +using System;
 +using System.Collections.Generic;
 +using ClassicUO.Game.Managers;
 +using ClassicUO.Game.UI.Controls;
-+using ClassicUO.Assets;
++using ClassicUO.Input;
++using ClassicUO.Renderer;
++using Microsoft.Xna.Framework;
 +
 +namespace ClassicUO.Game.UI.Gumps
 +{
 +    internal class ShardPlayerBarGump : Gump
 +    {
 +        private const int W = 264;
-+        private const int BarW = 160;
++        private const int Pad = 12;
 +
-+        private readonly ResizePic _back;
-+        private readonly AlphaBlendControl _shade;
-+        private readonly Label _name, _mode;
-+        private readonly (ColorBox Fill, Label Text, ushort Hue)[] _bars = new (ColorBox, Label, ushort)[3];
-+        private readonly List<(Label Text, InfoBarVars Var, string Caption)> _info = new();
++        private readonly ShardBox _back;
++        private readonly ShardLabel _name, _mode;
++        private readonly List<(ShardLabel Text, InfoBarVars Var, string Caption)> _info = new();
++        private readonly List<Control> _dynamic = new();
 +        private int _infoCount = -1;
-+        private readonly Label[] _statText = new Label[3];
-+        private readonly GumpPic[] _statLock = new GumpPic[3];
 +        private uint _nextRefresh;
++        private uint _flashUntil;
 +
 +        public ShardPlayerBarGump(World world) : base(world, 0, 0)
 +        {
@@ -5929,26 +5997,31 @@ index 000000000..81d45b49d
 +            CanCloseWithEsc = false;
 +            AcceptMouseInput = true;
 +
-+            Add(_back = new ResizePic(9270) { Width = W, Height = 100 });
-+            Add(_shade = new AlphaBlendControl(0.6f) { X = 6, Y = 6, Width = W - 12, Height = 88 });
-+            Add(_name = new Label("", true, 0x0035, W - 90, 1, FontStyle.BlackBorder) { X = 12, Y = 9 });
-+            Add(_mode = new Label("", true, 0x03B2, 70, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 82, Y = 9 });
++            Add(_back = new ShardBox(0, 0, W, 100));
++            Add(_name = new ShardLabel("", "body-gold", Pad, 8, W - 2 * Pad - 50));
++            Add(_mode = new ShardLabel("", "error", W - Pad - 50, 10, 50, ShardAlign.Right));
 +
-+            string[] names = { "HP", "MP", "SP" };
-+            ushort[] hues = { 0x0026, 0x005A, 0x0035 };
-+            for (int i = 0; i < 3; i++)
-+            {
-+                int y = 32 + i * 15;
-+                Add(new Label(names[i], true, 0x0481, 0, 1, FontStyle.BlackBorder) { X = 12, Y = y - 3 });
-+                Add(new ColorBox(BarW, 9, 0x0001) { X = 36, Y = y });
-+                var fill = new ColorBox(BarW, 9, hues[i]) { X = 36, Y = y };
-+                Add(fill);
-+                var text = new Label("", true, 0x0481, 58, 1, FontStyle.BlackBorder, TEXT_ALIGN_TYPE.TS_RIGHT) { X = W - 68, Y = y - 3 };
-+                Add(text);
-+                _bars[i] = (fill, text, hues[i]);
-+            }
++            var p = World.Player;
++            Add(new Meter("Health", new Color(178, 44, 44), () => p.Hits, () => p.HitsMax, () => p.IsPoisoned, Pad, 36, W - 2 * Pad));
++            Add(new Meter("Mana", new Color(52, 96, 196), () => p.Mana, () => p.ManaMax, null, Pad, 62, W - 2 * Pad));
++            Add(new Meter("Stamina", new Color(206, 168, 52), () => p.Stamina, () => p.StaminaMax, null, Pad, 88, W - 2 * Pad));
 +
 +            BuildInfo();
++        }
++
++        /// <summary>Brings your nameplate up (opens it when the game frame is off), with a short gold flash.</summary>
++        public static void ShowFor(World world)
++        {
++            var g = UIManager.GetGump<ShardPlayerBarGump>();
++            if (g == null)
++            {
++                g = new ShardPlayerBarGump(world) { X = 100, Y = 100 };
++                UIManager.Add(g);
++            }
++
++            g.SetInScreen();
++            g.BringOnTop();
++            g._flashUntil = Time.Ticks + 900;
 +        }
 +
 +        // ------------------------------------------------------------------ layout
@@ -5965,8 +6038,6 @@ index 000000000..81d45b49d
 +            ("Help", w => GameActions.RequestHelp())
 +        };
 +
-+        private readonly List<Control> _dynamic = new();
-+
 +        private void BuildInfo()
 +        {
 +            foreach (var c in _dynamic)
@@ -5976,6 +6047,18 @@ index 000000000..81d45b49d
 +
 +            _dynamic.Clear();
 +            _info.Clear();
++
++            // Str / Dex / Int with their lock (click: raise, lower, locked).
++            int y = 118;
++            int cellW = (W - 2 * Pad) / 3;
++            for (int i = 0; i < 3; i++)
++            {
++                var cell = new StatCell(World, i, Pad + i * cellW, y, cellW - 4);
++                Add(cell);
++                _dynamic.Add(cell);
++            }
++
++            y += 30;
 +
 +            // The info bar's entries, minus what the bars already show.
 +            var items = new List<InfoBarItem>();
@@ -5988,48 +6071,17 @@ index 000000000..81d45b49d
 +            }
 +
 +            _infoCount = World.InfoBars.GetInfoBars().Count;
-+            // Str / Dex / Int with their lock (click: up, down, locked), like the status window.
-+            string[] stat = { "Str", "Dex", "Int" };
-+            for (int i = 0; i < 3; i++)
-+            {
-+                int x = 12 + i * 84;
-+                byte index = (byte)i;
-+                var pic = new GumpPic(x, 81, LockArt(StatLock(i)), 0) { AcceptMouseInput = true };
-+                pic.MouseUp += (s, e) =>
-+                {
-+                    var next = (Data.Lock)(((byte)StatLock(index) + 1) % 3);
-+                    if (index == 0) World.Player.StrLock = next;
-+                    else if (index == 1) World.Player.DexLock = next;
-+                    else World.Player.IntLock = next;
-+                    GameActions.ChangeStatLock(index, next);
-+                    pic.Graphic = LockArt(next);
-+                };
-+                pic.SetTooltip("Click: raise / lower / lock this stat");
-+                Add(pic);
-+                _dynamic.Add(pic);
-+                _statLock[i] = pic;
-+
-+                var label = new Label(stat[i], true, 0x0481, 66, 1, FontStyle.BlackBorder) { X = x + 16, Y = 79 };
-+                Add(label);
-+                _dynamic.Add(label);
-+                _statText[i] = label;
-+            }
-+
-+            int y = 100;
++            int colW = (W - 2 * Pad) / 2;
 +            for (int i = 0; i < items.Count; i++)
 +            {
 +                int col = i % 2;
 +                if (col == 0 && i > 0)
 +                {
-+                    y += 16;
++                    y += 20;
 +                }
 +
 +                var it = items[i];
-+                var label = new Label("", true, it.hue == 0 ? (ushort)0x0481 : it.hue, (W - 24) / 2, 1, FontStyle.BlackBorder)
-+                {
-+                    X = 12 + col * ((W - 24) / 2),
-+                    Y = y
-+                };
++                var label = new ShardLabel("", "small", Pad + col * colW, y, colW - 4);
 +                Add(label);
 +                _dynamic.Add(label);
 +                _info.Add((label, it.var, it.label));
@@ -6037,24 +6089,24 @@ index 000000000..81d45b49d
 +
 +            if (items.Count > 0)
 +            {
-+                y += 20;
++                y += 26;
 +            }
 +
 +            // The menu bar's buttons, two rows of four.
++            int bw = (W - 2 * Pad - 9) / 4;
 +            for (int i = 0; i < Buttons.Length; i++)
 +            {
 +                var (text, act) = Buttons[i];
-+                var b = new NiceButton(10 + (i % 4) * 61, y + (i / 4) * 21, 59, 19, ButtonAction.Activate, text, 0, TEXT_ALIGN_TYPE.TS_CENTER, 0x0481);
-+                b.MouseUp += (s, e) => act(World);
++                var b = new MiniButton(text, Pad + (i % 4) * (bw + 3), y + (i / 4) * 27, bw, 24);
++                b.Clicked += () => act(World);
 +                Add(b);
 +                _dynamic.Add(b);
 +            }
 +
-+            y += 2 * 21 + 8;
++            y += 2 * 27 + 10;
 +            Width = W;
 +            Height = y;
 +            _back.Height = y;
-+            _shade.Height = y - 12;
 +            WantUpdateSize = false;
 +        }
 +
@@ -6063,7 +6115,13 @@ index 000000000..81d45b49d
 +        public override void Update()
 +        {
 +            base.Update();
-+            if (IsDisposed || World?.Player == null || Time.Ticks < _nextRefresh)
++            if (IsDisposed || World?.Player == null)
++            {
++                return;
++            }
++
++            _back.Piece = Time.Ticks < _flashUntil ? "field-focus" : "panel";
++            if (Time.Ticks < _nextRefresh)
 +            {
 +                return;
 +            }
@@ -6078,44 +6136,11 @@ index 000000000..81d45b49d
 +
 +            _name.Text = p.Name ?? "";
 +            _mode.Text = p.InWarMode ? "War" : "";
-+            _mode.Hue = 0x0026;
-+
-+            _statText[0].Text = $"Str {p.Strength}";
-+            _statText[1].Text = $"Dex {p.Dexterity}";
-+            _statText[2].Text = $"Int {p.Intelligence}";
-+            for (int i = 0; i < 3; i++)
-+            {
-+                _statLock[i].Graphic = LockArt(StatLock(i));
-+            }
-+
-+            SetBar(0, p.Hits, p.HitsMax, p.IsPoisoned ? (ushort)0x0044 : (ushort)0);
-+            SetBar(1, p.Mana, p.ManaMax, 0);
-+            SetBar(2, p.Stamina, p.StaminaMax, 0);
 +
 +            foreach (var (text, var, caption) in _info)
 +            {
 +                text.Text = $"{caption} {Value(p, var)}";
 +            }
-+        }
-+
-+        private Data.Lock StatLock(int i) =>
-+            i == 0 ? World.Player.StrLock : i == 1 ? World.Player.DexLock : World.Player.IntLock;
-+
-+        private static ushort LockArt(Data.Lock l) => l switch
-+        {
-+            Data.Lock.Up => 0x0984,
-+            Data.Lock.Down => 0x0986,
-+            _ => 0x082C
-+        };
-+
-+        private void SetBar(int i, int value, int max, ushort overrideHue)
-+        {
-+            var (fill, text, hue) = _bars[i];
-+            int w = max > 0 ? Math.Clamp(value * BarW / max, 0, BarW) : 0;
-+            fill.Width = Math.Max(w, 0);
-+            fill.IsVisible = w > 0;
-+            fill.Hue = overrideHue != 0 ? overrideHue : hue;
-+            text.Text = $"{value}/{max}";
 +        }
 +
 +        private static string Value(GameObjects.PlayerMobile p, InfoBarVars var) => var switch
@@ -6143,127 +6168,25 @@ index 000000000..81d45b49d
 +            InfoBarVars.TithingPoints => p.TithingPoints.ToString(),
 +            _ => ""
 +        };
-+    }
-+}
-diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardStatusGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardStatusGump.cs
-new file mode 100644
-index 000000000..a17b9dadd
---- /dev/null
-+++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardStatusGump.cs
-@@ -0,0 +1,176 @@
-+// SPDX-License-Identifier: BSD-2-Clause
-+// Shard: the status window in our look (ShardUi). Health, mana and stamina bars; strength, dexterity and
-+// intelligence with their raise / lower / lock setting (click to change, as in the original); armour, weight,
-+// gold, followers, total stats against the cap and weapon damage. StatusGumpBase.AddStatusGump opens this one
-+// when shard-ui is installed. Values refresh four times a second.
 +
-+using System;
-+using ClassicUO.Game.Data;
-+using ClassicUO.Game.UI.Controls;
-+using ClassicUO.Input;
-+using ClassicUO.Renderer;
-+using Microsoft.Xna.Framework;
++        // ------------------------------------------------------------------ pieces
 +
-+namespace ClassicUO.Game.UI.Gumps
-+{
-+    internal class ShardStatusGump : StatusGumpBase
-+    {
-+        private const int W = 380, H = 390;
-+        private readonly ShardLabel _name, _str, _dex, _int, _armor, _weight, _gold, _followers, _stats, _damage;
-+        private long _next;
-+
-+        public ShardStatusGump(World world) : base(world)
-+        {
-+            Width = W;
-+            Height = H;
-+            _point = new Point(int.MaxValue, int.MaxValue); // a click here doesn't turn it into a health bar
-+
-+            Add(new ShardBox(0, 0, W, H));
-+            Add(_name = new ShardLabel("", "body-gold", 20, 16, W - 40, ShardAlign.Center));
-+            Add(new ShardPicture("divider", (W - 200) / 2, 44, 200, 9));
-+
-+            var p = World.Player;
-+            Add(new ShardBar("Health", new Color(178, 44, 44), () => p.Hits, () => p.HitsMax, 24, 62, W - 48));
-+            Add(new ShardBar("Mana", new Color(52, 96, 196), () => p.Mana, () => p.ManaMax, 24, 100, W - 48));
-+            Add(new ShardBar("Stamina", new Color(206, 168, 52), () => p.Stamina, () => p.StaminaMax, 24, 138, W - 48));
-+
-+            int y = 184;
-+            _str = StatRow("Strength", 0, y);
-+            _dex = StatRow("Dexterity", 1, y + 34);
-+            _int = StatRow("Intelligence", 2, y + 68);
-+
-+            int c1 = 24, c2 = W / 2 + 8, gy = y + 116;
-+            _armor = Pair("Armour", c1, gy);
-+            _weight = Pair("Weight", c2, gy);
-+            _gold = Pair("Gold", c1, gy + 28);
-+            _followers = Pair("Followers", c2, gy + 28);
-+            _stats = Pair("Stats", c1, gy + 56);
-+            _damage = Pair("Damage", c2, gy + 56);
-+
-+            Refresh();
-+        }
-+
-+        private ShardLabel StatRow(string label, int stat, int y)
-+        {
-+            Add(new ShardLabel(label, "body-dim", 24, y));
-+            var value = new ShardLabel("", "body", 180, y, 60, ShardAlign.Right);
-+            Add(value);
-+            Add(new StatLock(World, stat, 260, y));
-+            return value;
-+        }
-+
-+        private ShardLabel Pair(string label, int x, int y)
-+        {
-+            Add(new ShardLabel(label, "small", x, y + 3));
-+            var value = new ShardLabel("", "body", x + 80, y, 90);
-+            Add(value);
-+            return value;
-+        }
-+
-+        public override void Update()
-+        {
-+            base.Update();
-+            if (Time.Ticks >= _next)
-+            {
-+                _next = Time.Ticks + 250;
-+                Refresh();
-+            }
-+        }
-+
-+        private void Refresh()
-+        {
-+            var p = World.Player;
-+            if (p == null)
-+            {
-+                return;
-+            }
-+
-+            _name.Text = p.Name ?? "";
-+            _str.Text = p.Strength.ToString();
-+            _dex.Text = p.Dexterity.ToString();
-+            _int.Text = p.Intelligence.ToString();
-+            _armor.Text = p.PhysicalResistance.ToString();
-+            _weight.Text = $"{p.Weight} / {p.WeightMax}";
-+            _gold.Text = p.Gold.ToString("N0");
-+            _followers.Text = $"{p.Followers} / {p.FollowersMax}";
-+            _stats.Text = $"{p.Strength + p.Dexterity + p.Intelligence} / {p.StatsCap}";
-+            _damage.Text = $"{p.DamageMin} - {p.DamageMax}";
-+        }
-+
-+        /// <summary>A labelled bar: name on the left, value on the right, filled to cur / max.</summary>
-+        private sealed class ShardBar : ShardControl
++        /// <summary>Name and value on one line, a thin bar under it.</summary>
++        private sealed class Meter : ShardControl
 +        {
 +            private readonly string _label;
 +            private readonly Color _color;
 +            private readonly Func<int> _cur, _max;
++            private readonly Func<bool> _poisoned;
 +
-+            public ShardBar(string label, Color color, Func<int> cur, Func<int> max, int x, int y, int w)
++            public Meter(string label, Color color, Func<int> cur, Func<int> max, Func<bool> poisoned, int x, int y, int w)
 +            {
 +                _label = label;
 +                _color = color;
 +                _cur = cur;
 +                _max = max;
-+                X = x; Y = y; Width = w; Height = 32;
++                _poisoned = poisoned;
++                X = x; Y = y; Width = w; Height = 24;
 +                AcceptMouseInput = false;
 +            }
 +
@@ -6271,32 +6194,36 @@ index 000000000..a17b9dadd
 +            {
 +                int cur = _cur(), max = Math.Max(1, _max());
 +                var f = ShardUi.Font("small");
-+                f.Draw(b, _label, x, y, depth);
++                f.Draw(b, _label, x, y - 2, depth);
 +                string v = $"{cur} / {max}";
-+                f.Draw(b, v, x + Width - f.Measure(v), y, depth);
-+                int by = y + 16, bw = Width;
-+                ShardUi.DrawRect(b, new Rectangle(x, by, bw, 12), new Color(10, 14, 24), depth);
-+                int fill = (int) Math.Round(bw * Math.Clamp(cur / (double) max, 0, 1));
-+                ShardUi.DrawRect(b, new Rectangle(x, by, fill, 12), _color, depth);
-+                ShardUi.DrawRect(b, new Rectangle(x, by, fill, 3), Color.Lerp(_color, Color.White, 0.35f), depth);
++                f.Draw(b, v, x + Width - f.Measure(v), y - 2, depth);
++                var color = _poisoned != null && _poisoned() ? new Color(60, 160, 60) : _color;
++                ShardUi.DrawRect(b, new Rectangle(x, y + 14, Width, 8), new Color(10, 14, 24), depth);
++                int fill = (int) Math.Round(Width * Math.Clamp(cur / (double) max, 0, 1));
++                ShardUi.DrawRect(b, new Rectangle(x, y + 14, fill, 8), color, depth);
++                ShardUi.DrawRect(b, new Rectangle(x, y + 14, fill, 2), Color.Lerp(color, Color.White, 0.35f), depth);
 +            }
 +        }
 +
-+        /// <summary>Raise / lower / locked for one stat; a click moves to the next, as the original lock icon.</summary>
-+        private sealed class StatLock : ShardControl
++        /// <summary>"Str 40" with its lock marker: up arrow = raise, down = lower, bar = locked. Click to change.</summary>
++        private sealed class StatCell : ShardControl
 +        {
 +            private readonly World _world;
 +            private readonly int _stat;
++            private static readonly string[] Names = { "Str", "Dex", "Int" };
 +
-+            public StatLock(World world, int stat, int x, int y)
++            public StatCell(World world, int stat, int x, int y, int w)
 +            {
 +                _world = world;
 +                _stat = stat;
-+                X = x; Y = y; Width = 96; Height = 26;
++                X = x; Y = y; Width = w; Height = 24;
 +                AcceptMouseInput = true;
++                SetTooltip("Click: raise / lower / lock this stat");
 +            }
 +
-+            private Lock Current => _stat == 0 ? _world.Player.StrLock : _stat == 1 ? _world.Player.DexLock : _world.Player.IntLock;
++            private Data.Lock Current => _stat == 0 ? _world.Player.StrLock : _stat == 1 ? _world.Player.DexLock : _world.Player.IntLock;
++
++            private int Value => _stat == 0 ? _world.Player.Strength : _stat == 1 ? _world.Player.Dexterity : _world.Player.Intelligence;
 +
 +            protected override void OnMouseUp(int x, int y, MouseButtonType button)
 +            {
@@ -6305,7 +6232,7 @@ index 000000000..a17b9dadd
 +                    return;
 +                }
 +
-+                var next = (Lock) (((byte) Current + 1) % 3);
++                var next = (Data.Lock) (((byte) Current + 1) % 3);
 +                switch (_stat)
 +                {
 +                    case 0: _world.Player.StrLock = next; break;
@@ -6319,16 +6246,72 @@ index 000000000..a17b9dadd
 +
 +            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
 +            {
-+                string text = Current switch { Lock.Up => "raise", Lock.Down => "lower", _ => "locked" };
-+                ShardUi.DrawNine(b, MouseIsOver ? "button-hover" : "button", new Rectangle(x, y, Width, Height), depth);
-+                var f = ShardUi.Font(Current == Lock.Up ? "body-gold" : "body-dim");
-+                f.Draw(b, text, x + (Width - f.Measure(text)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
++                if (MouseIsOver)
++                {
++                    ShardUi.DrawNine(b, "row-hover", new Rectangle(x, y, Width, Height), depth);
++                }
++
++                // The marker: a small arrow (raise / lower) or a bar (locked); gold when raising.
++                var lockState = Current;
++                var c = lockState == Data.Lock.Up ? new Color(240, 210, 140) : lockState == Data.Lock.Down ? new Color(200, 120, 110) : new Color(150, 150, 160);
++                int mx = x + 6, my = y + 7;
++                if (lockState == Data.Lock.Locked)
++                {
++                    ShardUi.DrawRect(b, new Rectangle(mx, my + 4, 9, 3), c, depth);
++                }
++                else
++                {
++                    for (int r = 0; r < 5; r++)
++                    {
++                        int row = lockState == Data.Lock.Up ? r : 4 - r; // width grows downward for an up arrow
++                        ShardUi.DrawRect(b, new Rectangle(mx + 4 - row, my + r * 2, 1 + row * 2, 2), c, depth);
++                    }
++                }
++
++                var f = ShardUi.Font("body");
++                f.Draw(b, $"{Names[_stat]} {Value}", x + 20, y + (Height - f.Ascent) / 2 - 4, depth);
++            }
++        }
++
++        /// <summary>A small button with the small font (the frame's menu buttons).</summary>
++        private sealed class MiniButton : ShardControl
++        {
++            private readonly string _text;
++            private bool _down;
++
++            public MiniButton(string text, int x, int y, int w, int h)
++            {
++                _text = text;
++                X = x; Y = y; Width = w; Height = h;
++                AcceptMouseInput = true;
++            }
++
++            public event Action Clicked;
++
++            protected override void OnMouseDown(int x, int y, MouseButtonType button) => _down = IsLeft(button);
++
++            protected override void OnMouseUp(int x, int y, MouseButtonType button)
++            {
++                if (IsLeft(button) && _down && MouseIsOver)
++                {
++                    Client.Game.Audio.PlaySound(0x0041);
++                    Clicked?.Invoke();
++                }
++
++                _down = false;
++            }
++
++            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++            {
++                ShardUi.DrawNine(b, _down && MouseIsOver ? "button-down" : MouseIsOver ? "button-hover" : "button", new Rectangle(x, y, Width, Height), depth);
++                var f = ShardUi.Font(MouseIsOver ? "body-gold" : "small");
++                f.Draw(b, _text, x + (Width - f.Measure(_text)) / 2, y + (Height - f.Ascent) / 2 - 3, depth);
 +            }
 +        }
 +    }
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs
-index 6c9e0ee47..806012055 100644
+index 6c9e0ee47..0d925cc43 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs
 @@ -105,7 +105,11 @@ namespace ClassicUO.Game.UI.Gumps
@@ -6338,7 +6321,7 @@ index 6c9e0ee47..806012055 100644
 -            if (ProfileManager.CurrentProfile.UseOldStatusGump)
 +            if (ShardUi.Available)
 +            {
-+                gump = UIManager.GetGump<ShardStatusGump>(); // Shard: our own status window
++                gump = null; // Shard: the nameplate (ShardPlayerBarGump) is the status window
 +            }
 +            else if (ProfileManager.CurrentProfile.UseOldStatusGump)
              {
@@ -6351,7 +6334,7 @@ index 6c9e0ee47..806012055 100644
 -            if (Client.Game.UO.Version < ClientVersion.CV_308Z || ProfileManager.CurrentProfile.UseOldStatusGump)
 +            if (ShardUi.Available)
 +            {
-+                gump = new ShardStatusGump(world); // Shard: our own status window
++                gump = new StatusGumpModern(world); // Shard: callers bring up the nameplate instead (ShardPlayerBarGump.ShowFor)
 +            }
 +            else if (Client.Game.UO.Version < ClientVersion.CV_308Z || ProfileManager.CurrentProfile.UseOldStatusGump)
              {
