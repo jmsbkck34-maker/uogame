@@ -4849,10 +4849,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..3f1342f9a
+index 000000000..9203299c6
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,704 @@
+@@ -0,0 +1,708 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -5365,13 +5365,10 @@ index 000000000..3f1342f9a
 +        // Windows you open over the world (paperdoll, skills, books, other bags...) open at fixed spots inside it.
 +        private void PlacePopup(Gump g)
 +        {
++            // Placed once, then left alone: windows over the world can be dragged anywhere (only the docked panels are
++            // locked).
 +            if (_placedPopups.Contains(g))
 +            {
-+                if (!Editing)
-+                {
-+                    g.CanMove = false;
-+                }
-+
 +                return;
 +            }
 +
@@ -5400,8 +5397,15 @@ index 000000000..3f1342f9a
 +                    x = _world.X + g.X;
 +                    y = _world.Y + g.Y;
 +                    break;
++                case GridContainerGump or ContainerGump:
++                    // Corpses and other bags: where they opened (next to the click), kept inside the world view.
++                    x = g.X;
++                    y = g.Y;
++                    g.X = Math.Clamp(x, _world.X, Math.Max(_world.X, _world.Right - g.Width));
++                    g.Y = Math.Clamp(y, _world.Y, Math.Max(_world.Y, _world.Bottom - g.Height));
++                    return;
 +                default:
-+                    // Other bags and windows: cascade from the middle of the world.
++                    // Other windows: cascade from the middle of the world.
 +                    _popupCascade = (_popupCascade + 1) % 8;
 +                    x = _world.X + _world.Width / 2 - g.Width / 2 + _popupCascade * 24 - 84;
 +                    y = _world.Y + _world.Height / 3 - g.Height / 3 + _popupCascade * 24 - 84;
