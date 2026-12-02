@@ -139,7 +139,11 @@ window.setup = async (o) => {
 // One frame: clip at time t, the body turned to facing yaw, an orthographic camera at pitch; returns a PNG data URL.
 window.frame = (o) => {
   mixer.stopAllAction();
-  if (o.clip) { const a = mixer.clipAction(clips[o.clip]); a.reset(); a.play(); mixer.setTime(o.t); }
+  if (o.clip) {
+    // played once and held at its end (a looping action wrapped the last frame of a death back to its first)
+    const a = mixer.clipAction(clips[o.clip]); a.reset(); a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; a.play();
+    mixer.setTime(Math.min(o.t, clips[o.clip].duration - 0.001));
+  }
   // the reshaped joints: their rest offsets scaled sideways (after the clip, which doesn't move these bones' positions)
   for (const [b, p0, f] of rest) { b.position.set(p0.x * f, p0.y, p0.z); }
   model.rotation.y = o.yaw * Math.PI / 180;

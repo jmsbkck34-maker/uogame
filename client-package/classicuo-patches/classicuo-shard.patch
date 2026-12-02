@@ -693,10 +693,10 @@ index 3fe3530f7..99a5ba431 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..772d7824b
+index 000000000..b96e1f291
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,667 @@
+@@ -0,0 +1,673 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -791,6 +791,12 @@ index 000000000..772d7824b
 +            if (!_layered.Contains(body))
 +            {
 +                return false;
++            }
++
++            if (layer == Layer.Robe)
++            {
++                // robes, shrouds, dresses: the one 3D robe, in the item's own dye
++                return _layerBodies.TryGetValue((body, "robe", "robe"), out eq);
 +            }
 +
 +            string slot = SlotOf(layer);

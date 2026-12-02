@@ -13329,10 +13329,100 @@
       }
     },
     {
+      "name": "preclass-male robe (3D clothing layer)",
+      "body": 1886,
+      "kind": "people",
+      "slot": 559,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand",
+        "attack_unarmed_walk": "walk_warmode"
+      }
+    },
+    {
+      "name": "preclass-female robe (3D clothing layer)",
+      "body": 1887,
+      "kind": "people",
+      "slot": 560,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand",
+        "attack_unarmed_walk": "walk_warmode"
+      }
+    },
+    {
       "name": "preclass-female leather legs (3D armour layer)",
       "body": 1930,
       "kind": "people",
-      "slot": 559,
+      "slot": 561,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13377,7 +13467,7 @@
       "name": "preclass-female leather chest (3D armour layer)",
       "body": 1931,
       "kind": "people",
-      "slot": 560,
+      "slot": 562,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13422,7 +13512,7 @@
       "name": "preclass-female leather arms (3D armour layer)",
       "body": 1932,
       "kind": "people",
-      "slot": 561,
+      "slot": 563,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13467,7 +13557,7 @@
       "name": "preclass-female leather hands (3D armour layer)",
       "body": 1933,
       "kind": "people",
-      "slot": 562,
+      "slot": 564,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13512,7 +13602,7 @@
       "name": "preclass-female leather head (3D armour layer)",
       "body": 1934,
       "kind": "people",
-      "slot": 563,
+      "slot": 565,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13557,7 +13647,7 @@
       "name": "preclass-female studded legs (3D armour layer)",
       "body": 1935,
       "kind": "people",
-      "slot": 564,
+      "slot": 566,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13602,7 +13692,7 @@
       "name": "preclass-female studded chest (3D armour layer)",
       "body": 1936,
       "kind": "people",
-      "slot": 565,
+      "slot": 567,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13647,7 +13737,7 @@
       "name": "preclass-female studded arms (3D armour layer)",
       "body": 1937,
       "kind": "people",
-      "slot": 566,
+      "slot": 568,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13692,7 +13782,7 @@
       "name": "preclass-female studded hands (3D armour layer)",
       "body": 1938,
       "kind": "people",
-      "slot": 567,
+      "slot": 569,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13737,7 +13827,7 @@
       "name": "preclass-female studded head (3D armour layer)",
       "body": 1939,
       "kind": "people",
-      "slot": 568,
+      "slot": 570,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13782,7 +13872,7 @@
       "name": "preclass-female chain legs (3D armour layer)",
       "body": 1940,
       "kind": "people",
-      "slot": 569,
+      "slot": 571,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13827,7 +13917,7 @@
       "name": "preclass-female chain chest (3D armour layer)",
       "body": 1941,
       "kind": "people",
-      "slot": 570,
+      "slot": 572,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13872,7 +13962,7 @@
       "name": "preclass-female chain arms (3D armour layer)",
       "body": 1942,
       "kind": "people",
-      "slot": 571,
+      "slot": 573,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13917,7 +14007,7 @@
       "name": "preclass-female chain hands (3D armour layer)",
       "body": 1943,
       "kind": "people",
-      "slot": 572,
+      "slot": 574,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -13962,7 +14052,7 @@
       "name": "preclass-female chain head (3D armour layer)",
       "body": 1944,
       "kind": "people",
-      "slot": 573,
+      "slot": 575,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14007,7 +14097,7 @@
       "name": "preclass-female plate legs (3D armour layer)",
       "body": 1945,
       "kind": "people",
-      "slot": 574,
+      "slot": 576,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14052,7 +14142,7 @@
       "name": "preclass-female plate chest (3D armour layer)",
       "body": 1946,
       "kind": "people",
-      "slot": 575,
+      "slot": 577,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14097,7 +14187,7 @@
       "name": "preclass-female plate arms (3D armour layer)",
       "body": 1947,
       "kind": "people",
-      "slot": 576,
+      "slot": 578,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14142,7 +14232,7 @@
       "name": "preclass-female plate hands (3D armour layer)",
       "body": 1948,
       "kind": "people",
-      "slot": 577,
+      "slot": 579,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14187,7 +14277,7 @@
       "name": "preclass-female plate head (3D armour layer)",
       "body": 1949,
       "kind": "people",
-      "slot": 578,
+      "slot": 580,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14232,7 +14322,7 @@
       "name": "preclass-female bone legs (3D armour layer)",
       "body": 1950,
       "kind": "people",
-      "slot": 579,
+      "slot": 581,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14277,7 +14367,7 @@
       "name": "preclass-female bone chest (3D armour layer)",
       "body": 1951,
       "kind": "people",
-      "slot": 580,
+      "slot": 582,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14322,7 +14412,7 @@
       "name": "preclass-female bone arms (3D armour layer)",
       "body": 1952,
       "kind": "people",
-      "slot": 581,
+      "slot": 583,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14367,7 +14457,7 @@
       "name": "preclass-female bone hands (3D armour layer)",
       "body": 1953,
       "kind": "people",
-      "slot": 582,
+      "slot": 584,
       "drawn": [
         "attack_bow",
         "attack_crossbow",
@@ -14412,7 +14502,7 @@
       "name": "preclass-female bone head (3D armour layer)",
       "body": 1954,
       "kind": "people",
-      "slot": 583,
+      "slot": 585,
       "drawn": [
         "attack_bow",
         "attack_crossbow",

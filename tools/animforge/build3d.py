@@ -24,11 +24,11 @@ import animmul as am  # noqa: E402
 
 CHARS = {
     # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
-    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx",
+    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "robe": 1886, "rig": "base.fbx",
                       "moves": "preclass-male", "height": 1.75},
     # the female pre-class body: the male rigs reshaped (shoulders in, hips out, a chest shape) with a woman's skin;
     # the armour sets are the male ones on the same reshaped skeleton, so they fit her
-    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "rig": "base.fbx",
+    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "robe": 1887, "rig": "base.fbx",
                         "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65,
                         "skin": "preclass-male/skins/female.png",
                         "morph": {"shoulder": 0.86, "hip": 1.14, "chest": 0.022}},
@@ -124,11 +124,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--char", default="preclass-male")
     ap.add_argument("--only", help="base and/or materials, e.g. base,leather")
+    ap.add_argument("--actions", help="re-render only these actions, e.g. die1,die2 (the others are kept)")
     a = ap.parse_args()
     ch = CHARS[a.char]
     model_name, body, first_layer = ch["model"], ch["body"], ch["layers"]
     src = HERE / "3d" / ch.get("rigs_from", a.char) / "mixamo"
     moves = find_moves(HERE / "3d" / ch["moves"] / "mixamo")
+    all_moves = dict(moves)
+    if a.actions:
+        moves = {k: v for k, v in moves.items() if k in a.actions.split(",")}
     print(f"{len(moves)} actions have a move: {', '.join(moves)}")
     only = set(a.only.split(",")) if a.only else None
     model_dir = HERE / "models" / model_name
@@ -137,7 +141,7 @@ def main():
         # the body: clear the old action folders (they're in git), render the new ones
         model_dir.mkdir(parents=True, exist_ok=True)
         for d in model_dir.iterdir():
-            if d.is_dir():
+            if d.is_dir() and (not a.actions or d.name in moves):
                 shutil.rmtree(d)
         if not (model_dir / "model.json").exists():
             (model_dir / "model.json").write_text(json.dumps({"name": ch.get("name", a.char), "body": body, "kind": "people",
@@ -145,7 +149,11 @@ def main():
         render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], morph=ch.get("morph"),
                         skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") else None))
         (HERE / "3d" / a.char).mkdir(parents=True, exist_ok=True)
-        shutil.move(str(model_dir / "hands.json"), str(HERE / "3d" / a.char / "hands.json"))
+        hp = HERE / "3d" / a.char / "hands.json"
+        new = json.loads((model_dir / "hands.json").read_text())
+        if a.actions and hp.exists():
+            old = json.loads(hp.read_text()); old.update(new); new = old
+        hp.write_text(json.dumps(new)); (model_dir / "hands.json").unlink()
 
     layers = {}
     for mi, mat in enumerate(MATERIALS if first_layer else []):
@@ -159,11 +167,13 @@ def main():
         for si, slot in enumerate(SLOTS):
             n = first_layer + mi * 5 + si
             md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"
-            if md.exists():
+            if md.exists() and not a.actions:
                 shutil.rmtree(md)
             for action in moves:
                 for d in am.DIRECTIONS:
                     o = md / action / d
+                    if o.exists():
+                        shutil.rmtree(o)
                     o.mkdir(parents=True, exist_ok=True)
                     for f in sorted((tmp / action / d).glob(f"*-{slot}.png")):
                         shutil.copy(f, o / (f.name.split("-")[0] + ".png"))
@@ -171,6 +181,36 @@ def main():
                 "name": f"{a.char} {mat} {slot} (3D armour layer)", "body": n, "kind": "people", "anchor": [72, 82]}, indent=2))
         layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
         shutil.rmtree(tmp)
+
+    # the robe: one whole piece over everything (UO's outer torso layer), so one layer body, not five
+    robe = src / "robe.fbx"
+    if ch.get("robe") and robe.exists():
+        if not only or "robe" in only:
+            tmp = Path(tempfile.mkdtemp())
+            render(spec_for(robe, moves, tmp, layer=model_dir, height=ch["height"], morph=ch.get("morph")))
+            md = HERE / "models" / f"robe3d-{a.char}"
+            if md.exists() and not a.actions:
+                shutil.rmtree(md)
+            from PIL import Image
+            for action in moves:
+                for d in am.DIRECTIONS:
+                    o = md / action / d
+                    if o.exists():
+                        shutil.rmtree(o)
+                    o.mkdir(parents=True, exist_ok=True)
+                    for f in sorted((tmp / action / d).glob("[0-9][0-9].png")):
+                        # everything but the head: the face and hair stay the body's, never dyed with the robe
+                        im = None
+                        for slot in SLOTS:
+                            if slot == "head":
+                                continue
+                            part = Image.open(tmp / action / d / f"{f.stem}-{slot}.png").convert("RGBA")
+                            im = part if im is None else Image.alpha_composite(im, part)
+                        im.save(o / f.name)
+            (md / "model.json").write_text(json.dumps({
+                "name": f"{a.char} robe (3D clothing layer)", "body": ch["robe"], "kind": "people", "anchor": [72, 82]}, indent=2))
+            shutil.rmtree(tmp)
+        layers["robe"] = {"robe": ch["robe"]}
 
     req = REPO / "client-package" / "classicuo-patches" / "requests" / "player-armor"
     lj = req / "layers.json"
