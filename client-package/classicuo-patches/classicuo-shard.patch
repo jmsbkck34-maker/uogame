@@ -435,6 +435,32 @@ index 57468912c..c020f22aa 100644
                  // ethereal unicorn
                  if (graphic == 0x3E9B || graphic == 0x3E9D)
                  {
+diff --git a/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs b/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs
+index 0ccfa8c69..83353d2fe 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs
+@@ -1435,6 +1435,21 @@ namespace ClassicUO.Game.GameObjects
+                 }
+             }
+ 
++
++            // Shard: the pre-class bodies (1072, 1007) have a short sword painted into their armed walk and run frames,
++            // so any weapon looked like that sword while moving. Their unarmed walk and run have no weapon: use those.
++            if ((mobile.Graphic == 1072 || mobile.Graphic == 1007) && !mobile.IsMounted)
++            {
++                if (result == (byte)PeopleAnimationGroup.WalkArmed)
++                {
++                    result = (byte)PeopleAnimationGroup.WalkUnarmed;
++                }
++                else if (result == (byte)PeopleAnimationGroup.RunArmed)
++                {
++                    result = (byte)PeopleAnimationGroup.RunUnarmed;
++                }
++            }
++
+             return result;
+         }
+ 
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 index 3fe3530f7..f39c02344 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs

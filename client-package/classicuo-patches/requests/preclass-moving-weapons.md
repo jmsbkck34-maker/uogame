@@ -24,4 +24,5 @@ Armour layers for these frames can come later; first the weapon-free bodies and 
 ## Client side (Claude does this when the art is in)
 
 `ShardHeldEquipment` already draws standing; it will take the same path for these actions, reading the per-frame grips.
-Until then the painted sword stays in those actions.
+Until then the client uses the unarmed walk and run frames on these bodies even when a weapon is held (no weapon
+shows while moving, rather than the wrong one); attacks still show the painted sword.
