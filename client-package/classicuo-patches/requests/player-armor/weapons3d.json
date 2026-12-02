@@ -1,0 +1,39 @@
+{
+ "note": "3D weapon/shield layer bodies per body and held item (tools/animforge/weapons3d.py)",
+ "bodies": {
+  "1072": {
+   "Katana": 1974,
+   "Broadsword": 1975,
+   "Dagger": 1976,
+   "Kryss": 1976,
+   "Mace": 1977,
+   "WarHammer": 1978,
+   "DoubleAxe": 1979,
+   "QuarterStaff": 1980,
+   "Spear": 1981,
+   "Bow": 1982,
+   "Crossbow": 1983,
+   "HeavyCrossbow": 1983,
+   "Buckler": 1984,
+   "HeaterShield": 1985,
+   "MetalKiteShield": 1985
+  },
+  "1007": {
+   "Katana": 1986,
+   "Broadsword": 1987,
+   "Dagger": 1988,
+   "Kryss": 1988,
+   "Mace": 1989,
+   "WarHammer": 1990,
+   "DoubleAxe": 1991,
+   "QuarterStaff": 1992,
+   "Spear": 1993,
+   "Bow": 1994,
+   "Crossbow": 1995,
+   "HeavyCrossbow": 1995,
+   "Buckler": 1996,
+   "HeaterShield": 1997,
+   "MetalKiteShield": 1997
+  }
+ }
+}

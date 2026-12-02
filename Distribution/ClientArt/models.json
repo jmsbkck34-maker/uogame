@@ -304,6 +304,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -331,8 +332,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -527,6 +527,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -554,8 +555,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12172,6 +12172,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12199,8 +12200,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12217,6 +12217,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12244,8 +12245,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12262,6 +12262,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12289,8 +12290,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12307,6 +12307,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12334,8 +12335,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12352,6 +12352,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12379,8 +12380,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12397,6 +12397,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12424,8 +12425,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12442,6 +12442,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12469,8 +12470,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12487,6 +12487,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12514,8 +12515,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12532,6 +12532,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12559,8 +12560,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12577,6 +12577,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12604,8 +12605,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12622,6 +12622,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12649,8 +12650,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12667,6 +12667,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12694,8 +12695,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12712,6 +12712,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12739,8 +12740,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12757,6 +12757,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12784,8 +12785,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12802,6 +12802,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12829,8 +12830,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12847,6 +12847,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12874,8 +12875,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12892,6 +12892,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12919,8 +12920,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12937,6 +12937,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -12964,8 +12965,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -12982,6 +12982,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13009,8 +13010,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13027,6 +13027,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13054,8 +13055,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13072,6 +13072,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13099,8 +13100,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13117,6 +13117,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13144,8 +13145,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13162,6 +13162,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13189,8 +13190,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13207,6 +13207,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13234,8 +13235,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13252,6 +13252,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13279,8 +13280,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13297,6 +13297,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13324,8 +13325,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13342,6 +13342,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13369,8 +13370,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13387,6 +13387,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13414,8 +13415,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13432,6 +13432,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13459,8 +13460,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13477,6 +13477,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13504,8 +13505,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13522,6 +13522,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13549,8 +13550,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13567,6 +13567,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13594,8 +13595,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13612,6 +13612,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13639,8 +13640,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13657,6 +13657,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13684,8 +13685,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13702,6 +13702,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13729,8 +13730,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13747,6 +13747,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13774,8 +13775,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13792,6 +13792,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13819,8 +13820,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13837,6 +13837,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13864,8 +13865,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13882,6 +13882,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13909,8 +13910,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13927,6 +13927,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13954,8 +13955,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -13972,6 +13972,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -13999,8 +14000,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14017,6 +14017,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14044,8 +14045,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14062,6 +14062,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14089,8 +14090,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14107,6 +14107,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14134,8 +14135,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14152,6 +14152,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14179,8 +14180,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14197,6 +14197,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14224,8 +14225,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14242,6 +14242,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14269,8 +14270,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14287,6 +14287,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14314,8 +14315,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14332,6 +14332,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14359,8 +14360,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14377,6 +14377,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14404,8 +14405,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14422,6 +14422,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14449,8 +14450,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14467,6 +14467,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14494,8 +14495,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14512,6 +14512,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14539,8 +14540,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14557,6 +14557,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14584,8 +14585,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14602,6 +14602,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14629,8 +14630,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14647,6 +14647,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14674,8 +14675,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14692,6 +14692,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14719,8 +14720,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14737,6 +14737,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14764,8 +14765,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14782,6 +14782,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14809,8 +14810,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14827,6 +14827,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14854,8 +14855,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14872,6 +14872,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14899,8 +14900,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14917,6 +14917,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14944,8 +14945,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -14962,6 +14962,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -14989,8 +14990,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -15007,6 +15007,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -15034,8 +15035,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -15052,6 +15052,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -15079,8 +15080,7 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
       }
     },
     {
@@ -15097,6 +15097,7 @@
         "attack_twohanded_wide",
         "attack_unarmed1",
         "attack_unarmed2",
+        "attack_unarmed_walk",
         "cast_area",
         "cast_directed",
         "die1",
@@ -15124,8 +15125,1087 @@
         "onmount_attack_bow": "attack_bow",
         "onmount_attack_crossbow": "attack_crossbow",
         "onmount_slap_horse": "onmount_stand",
-        "turn": "stand",
-        "attack_unarmed_walk": "walk_warmode"
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male katana (3D weapon layer)",
+      "body": 1974,
+      "kind": "people",
+      "slot": 599,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male sword (3D weapon layer)",
+      "body": 1975,
+      "kind": "people",
+      "slot": 600,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male dagger (3D weapon layer)",
+      "body": 1976,
+      "kind": "people",
+      "slot": 601,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male mace (3D weapon layer)",
+      "body": 1977,
+      "kind": "people",
+      "slot": 602,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male hammer (3D weapon layer)",
+      "body": 1978,
+      "kind": "people",
+      "slot": 603,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male axe2 (3D weapon layer)",
+      "body": 1979,
+      "kind": "people",
+      "slot": 604,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male staff (3D weapon layer)",
+      "body": 1980,
+      "kind": "people",
+      "slot": 605,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male spear (3D weapon layer)",
+      "body": 1981,
+      "kind": "people",
+      "slot": 606,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male bow (3D weapon layer)",
+      "body": 1982,
+      "kind": "people",
+      "slot": 607,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male crossbow (3D weapon layer)",
+      "body": 1983,
+      "kind": "people",
+      "slot": 608,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male shield_round (3D weapon layer)",
+      "body": 1984,
+      "kind": "people",
+      "slot": 609,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-male shield_kite (3D weapon layer)",
+      "body": 1985,
+      "kind": "people",
+      "slot": 610,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female katana (3D weapon layer)",
+      "body": 1986,
+      "kind": "people",
+      "slot": 611,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female sword (3D weapon layer)",
+      "body": 1987,
+      "kind": "people",
+      "slot": 612,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female dagger (3D weapon layer)",
+      "body": 1988,
+      "kind": "people",
+      "slot": 613,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female mace (3D weapon layer)",
+      "body": 1989,
+      "kind": "people",
+      "slot": 614,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female hammer (3D weapon layer)",
+      "body": 1990,
+      "kind": "people",
+      "slot": 615,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female axe2 (3D weapon layer)",
+      "body": 1991,
+      "kind": "people",
+      "slot": 616,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female staff (3D weapon layer)",
+      "body": 1992,
+      "kind": "people",
+      "slot": 617,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female spear (3D weapon layer)",
+      "body": 1993,
+      "kind": "people",
+      "slot": 618,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female bow (3D weapon layer)",
+      "body": 1994,
+      "kind": "people",
+      "slot": 619,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female crossbow (3D weapon layer)",
+      "body": 1995,
+      "kind": "people",
+      "slot": 620,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female shield_round (3D weapon layer)",
+      "body": 1996,
+      "kind": "people",
+      "slot": 621,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
+      }
+    },
+    {
+      "name": "preclass-female shield_kite (3D weapon layer)",
+      "body": 1997,
+      "kind": "people",
+      "slot": 622,
+      "drawn": [
+        "attack_bow",
+        "attack_crossbow",
+        "attack_onehanded",
+        "attack_twohanded_down",
+        "attack_twohanded_jab",
+        "attack_twohanded_wide",
+        "attack_unarmed1",
+        "attack_unarmed2",
+        "attack_unarmed_walk",
+        "cast_area",
+        "cast_directed",
+        "die1",
+        "die2",
+        "emote_bow",
+        "emote_salute",
+        "fidget1",
+        "fidget2",
+        "fidget3",
+        "gethit",
+        "onmount_ride_fast",
+        "onmount_ride_slow",
+        "onmount_stand",
+        "run_armed",
+        "run_unarmed",
+        "stand",
+        "stand_onehanded",
+        "stand_twohanded",
+        "walk_armed",
+        "walk_unarmed",
+        "walk_warmode"
+      ],
+      "borrowed": {
+        "onmount_attack": "attack_onehanded",
+        "onmount_attack_bow": "attack_bow",
+        "onmount_attack_crossbow": "attack_crossbow",
+        "onmount_slap_horse": "onmount_stand",
+        "turn": "stand"
       }
     }
   ]
