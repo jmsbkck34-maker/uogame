@@ -3152,10 +3152,10 @@ index 000000000..e08339db0
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
-index 000000000..a4888c571
+index 000000000..9ef83a79e
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
-@@ -0,0 +1,497 @@
+@@ -0,0 +1,510 @@
 +﻿// SPDX-License-Identifier: BSD-2-Clause
 +
 +using System;
@@ -3564,6 +3564,19 @@ index 000000000..a4888c571
 +                    return;
 +                }
 +
++                // Shard: in a corpse, one click takes the item into your backpack.
++                if (button == MouseButtonType.Left && _serial != 0)
++                {
++                    var corpse = _gump.World.Items.Get(_gump.LocalSerial);
++                    var loot = _gump.World.Items.Get(_serial);
++                    if (corpse != null && corpse.IsCorpse && loot != null)
++                    {
++                        GameActions.GrabItem(_gump.World, _serial, loot.Amount);
++                        Mouse.CancelDoubleClick = true;
++                        return;
++                    }
++                }
++
 +                if (button == MouseButtonType.Left && _serial != 0 && !_gump.World.DelayedObjectClickManager.IsEnabled)
 +                {
 +                    _gump.World.DelayedObjectClickManager.Set(
@@ -3586,7 +3599,7 @@ index 000000000..a4888c571
 +
 +                _gump.World.DelayedObjectClickManager.Clear();
 +
-+                // Shard: in a corpse, a double-click takes the item into your backpack (looting); elsewhere it uses it.
++                // Shard: in a corpse, a double-click also loots (a single click already does); elsewhere it uses it.
 +                var container = _gump.World.Items.Get(_gump.LocalSerial);
 +                var item = _gump.World.Items.Get(_serial);
 +                if (container != null && container.IsCorpse && item != null)
