@@ -78,8 +78,11 @@ ACTIONS = {
     "stand_onehanded": (1, ["stand_onehanded", "Sword And Shield Idle", "Fight Idle"], {"t0": 0, "t1": 0.01}),
     "stand_twohanded": (1, ["stand_twohanded", "Great Sword Idle"], {"t0": 0, "t1": 0.01}),
     "attack_onehanded": (7, ["slash", "Sword And Shield Slash"], {}),
-    "attack_unarmed1": (7, ["attack_unarmed1", "Punching"], {}),
-    "attack_unarmed2": (7, ["attack_unarmed2", "Hook Punch", "Punching Bag"], {}),
+    # UO's actions 10 and 11 are the one-handed PIERCE (daggers, kryss) and BASH (maces) swings, not punches;
+    # fists use 31 (attack_unarmed_walk in animmul's names)
+    "attack_unarmed1": (7, ["attack_unarmed1", "Bayonet Stab"], {}),
+    "attack_unarmed2": (7, ["attack_unarmed2", "Sword And Shield Slash upslash"], {}),
+    "attack_unarmed_walk": (6, ["attack_unarmed_walk", "Punching"], {}),
     "attack_twohanded_down": (6, ["attack_twohanded_down", "Great Sword Slash", "Great Sword Attack"], {}),
     "attack_twohanded_wide": (6, ["attack_twohanded_wide", "Great Sword High Spin Attack", "Sword And Shield Slash upslash"], {}),
     "attack_twohanded_jab": (6, ["attack_twohanded_jab", "Bayonet Stab", "Standing Melee Attack Horizontal"], {}),

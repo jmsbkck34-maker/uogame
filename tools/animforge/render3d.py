@@ -137,10 +137,81 @@ window.setup = async (o) => {
       window.morphInfo = { chest: chest.length, H, zFront, yc, cx, bb: [bb.min.toArray(), bb.max.toArray()] };
     });
   }
+  if (o.weapon) (Array.isArray(o.weapon) ? o.weapon : [o.weapon]).forEach(attachWeapon);
   const dur = {}; for (const [k, c] of Object.entries(clips)) dur[k] = c.duration;
   return dur;
 };
 // One frame: clip at time t, the body turned to facing yaw, an orthographic camera at pitch; returns a PNG data URL.
+// ---- 3D weapons: simple shapes on the hand bone, rendered as their own layer (the body hides what's behind it)
+const mat = (c, metal) => new THREE.MeshStandardMaterial({ color: c, roughness: metal ? 0.35 : 0.85, metalness: metal ? 0.6 : 0 });
+const STEEL = 0xc9ced8, DARK = 0x5a5f68, WOOD = 0x6b4a2b, LEATHER = 0x3b2a20, GOLD = 0xb8923a;
+function part(geo, m, x, y, z) { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); return me; }
+function blade(len, w, tip, m) {
+  // a flat blade along +Y from 0 to len, pointed
+  const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, len - tip); sh.lineTo(0, len);
+  sh.lineTo(-w / 2, len - tip); sh.lineTo(-w / 2, 0);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.003, bevelSegments: 1 });
+  g.translate(0, 0, -0.004); return new THREE.Mesh(g, m);
+}
+const WEAPONS = {
+  // each: a group whose origin is the middle of the grip and whose +Y runs from the hand toward the tip
+  sword: (L = 0.9, W = 0.075) => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.016, 0.016, 0.2, 8), mat(LEATHER), 0, 0, 0));
+    g.add(part(new THREE.BoxGeometry(0.2, 0.03, 0.04), mat(GOLD, 1), 0, 0.11, 0));
+    g.add(part(new THREE.SphereGeometry(0.028, 8, 6), mat(GOLD, 1), 0, -0.11, 0));
+    const b = blade(L, W, 0.12, mat(STEEL, 1)); b.position.y = 0.125; g.add(b); return g; },
+  dagger: () => WEAPONS.sword(0.36, 0.06),
+  katana: () => { const g = WEAPONS.sword(0.85, 0.055); return g; },
+  axe: (two) => { const g = new THREE.Group(), L = two ? 1.0 : 0.7;
+    g.add(part(new THREE.CylinderGeometry(0.018, 0.02, L, 8), mat(WOOD), 0, L / 2 - 0.15, 0));
+    const head = new THREE.Shape(); head.moveTo(0, -0.09); head.quadraticCurveTo(0.22, -0.14, 0.24, 0); head.quadraticCurveTo(0.22, 0.14, 0, 0.09);
+    const hg = new THREE.ExtrudeGeometry(head, { depth: 0.02, bevelEnabled: false }); hg.translate(0, 0, -0.01);
+    const h1 = new THREE.Mesh(hg, mat(STEEL, 1)); h1.position.set(0.01, L - 0.25, 0); g.add(h1);
+    if (two) { const h2 = h1.clone(); h2.rotation.y = Math.PI; h2.position.x = -0.01; g.add(h2); } return g; },
+  mace: () => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.018, 0.018, 0.6, 8), mat(WOOD), 0, 0.15, 0));
+    g.add(part(new THREE.DodecahedronGeometry(0.09), mat(DARK, 1), 0, 0.5, 0)); return g; },
+  hammer: () => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 8), mat(WOOD), 0, 0.35, 0));
+    g.add(part(new THREE.BoxGeometry(0.28, 0.13, 0.13), mat(DARK, 1), 0, 0.82, 0)); return g; },
+  staff: () => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.02, 0.024, 1.7, 8), mat(WOOD), 0, 0.25, 0)); return g; },
+  spear: () => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.018, 0.018, 1.8, 8), mat(WOOD), 0, 0.45, 0));
+    const b = blade(0.26, 0.06, 0.13, mat(STEEL, 1)); b.position.y = 1.35; g.add(b); return g; },
+  bow: () => { const g = new THREE.Group(), pts = [];
+    for (let i = 0; i <= 16; i++) { const t = i / 16 - 0.5; pts.push(new THREE.Vector3(-0.12 * Math.cos(t * Math.PI) + 0.12, t * 1.3, 0)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.016, 6), mat(WOOD)));
+    g.add(part(new THREE.CylinderGeometry(0.003, 0.003, 1.3, 4), mat(0xdddddd), 0.0, 0, 0)); g.rotation.x = 0; return g; },
+  crossbow: () => { const g = new THREE.Group();
+    g.add(part(new THREE.BoxGeometry(0.05, 0.6, 0.05), mat(WOOD), 0, 0.2, 0));
+    g.add(part(new THREE.BoxGeometry(0.6, 0.04, 0.04), mat(DARK, 1), 0, 0.45, 0)); return g; },
+  shield_round: () => { const g = new THREE.Group();
+    g.add(part(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 20), mat(WOOD), 0, 0, 0));
+    g.add(part(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12), mat(STEEL, 1), 0, 0.02, 0)); g.children.forEach((c) => c.rotation.x = Math.PI / 2); return g; },
+  shield_kite: () => { const g = new THREE.Group(), sh = new THREE.Shape();
+    sh.moveTo(-0.24, 0.3); sh.lineTo(0.24, 0.3); sh.lineTo(0.22, -0.05); sh.quadraticCurveTo(0.1, -0.35, 0, -0.45); sh.quadraticCurveTo(-0.1, -0.35, -0.22, -0.05);
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }), mat(STEEL, 1)); m.position.z = -0.015; g.add(m); return g; },
+};
+let weapon = null;
+function attachWeapon(w) {
+  const bone = bones[w.hand === 'left' ? 'LeftHand' : 'RightHand']; if (!bone) return;
+  const [kind, arg] = w.kind.split(':');
+  weapon = WEAPONS[kind](arg === '2' ? true : undefined);
+  model.updateMatrixWorld(true);
+  const ws = bone.getWorldScale(new THREE.Vector3());
+  weapon.scale.setScalar((w.scale || 1.15) / ws.x);
+  const r = (w.rot || [0, 0, 0]).map((d) => d * Math.PI / 180);
+  const holder = new THREE.Group(); holder.rotation.set(r[0], r[1], r[2], 'XYZ');
+  const off = w.offset || [0, 0.08, 0]; holder.position.set(off[0] / ws.x, off[1] / ws.x, off[2] / ws.x);
+  holder.add(weapon); bone.add(holder);
+  if (w.only) {
+    // the weapon's own layer: the body draws only into depth, so it hides the parts of the weapon behind it
+    model.traverse((m) => { if (m.isMesh && !weapon.getObjectById(m.id)) {
+      let inWeapon = false; m.traverseAncestors((a) => { if (a === holder) inWeapon = true; });
+      if (!inWeapon) { m.material = new THREE.MeshBasicMaterial({ colorWrite: false }); m.renderOrder = -1; } } });
+  }
+}
 window.frame = (o) => {
   mixer.stopAllAction();
   if (o.clip) {
@@ -313,6 +384,7 @@ def main():
         ci = 2 if spec.get("texture_from") else 1
         durations = page.evaluate("(o) => window.setup(o)", {
             "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75), "morph": spec.get("morph"),
+            "weapon": spec.get("weapon"),
             "texture": url(len(files) - 1, spec["texture"]) if spec.get("texture") else None,
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
