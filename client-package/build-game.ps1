@@ -154,6 +154,26 @@ if (Test-Path $doll) {
     New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
     Copy-Item $doll (Join-Path $cuoDir "Data\Client") -Recurse -Force
 }
+# Equipment drawn on player bodies while standing (ShardHeldEquipment): the helper's Bulwark pilot (held weapon and
+# shield sprites) and the pre-class armour layers, plus each pre-class body's plain standing frame as the base.
+$requests = Join-Path $root "classicuo-patches\requests"
+foreach ($pack in "bulwark-equipment", "player-armor") {
+    $from = Join-Path $requests $pack
+    if (Test-Path $from) {
+        New-Item -ItemType Directory -Force (Join-Path $cuoDir "Data\Client") | Out-Null
+        Copy-Item $from (Join-Path $cuoDir "Data\Client") -Recurse -Force
+    }
+}
+foreach ($pair in @(@("1072", "preclass-human"), @("1007", "preclass-human-female"))) {
+    $models = Join-Path $repo "tools\animforge\models\$($pair[1])\stand"
+    $base = Join-Path $cuoDir "Data\Client\player-armor\$($pair[0])\base"
+    if (Test-Path $models) {
+        New-Item -ItemType Directory -Force $base | Out-Null
+        foreach ($d in "down", "downleft", "left", "upleft", "up") {
+            Copy-Item (Join-Path $models "$d\01.png") (Join-Path $base "$d.png") -Force
+        }
+    }
+}
 # Our front-end screens (tools\loginui): paintings, panels, buttons, fonts; name.txt is the title on the sign-in panel.
 $ui = Join-Path $root "client-data\shard-ui"
 if (Test-Path $ui) {
