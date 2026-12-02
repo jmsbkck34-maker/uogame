@@ -62,7 +62,7 @@ public static class CompanionSize
         }
     }
 
-    private static void Send(NetState ns, Mobile m, int pct)
+    internal static void Send(NetState ns, Mobile m, int pct)
     {
         if (ns.CannotSendPackets())
         {

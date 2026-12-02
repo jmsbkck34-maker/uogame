@@ -29,7 +29,30 @@ def steel(im):
     return im
 
 
+def grey(im):
+    """The robe: a dyeable item, hued in game by brightness. Rendered cream it sat at the white end of every dye
+    (a grey robe came out a glowing white ghost); neutral mid-grey shading puts dyes in the middle of their ramp."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a == 0 or (r < 40 and g < 30 and b < 30):
+                continue
+            lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255
+            v = int(255 * max(0.08, min(0.8, 0.45 + (lum - 0.76) * 1.2)))
+            px[x, y] = (v, v, v, a)
+    return im
+
+
 def main():
+    for md in sorted((HERE / "models").glob("robe3d-*")):
+        mark = md / ".grey"
+        if mark.exists():
+            continue
+        for p in md.rglob("*.png"):
+            grey(Image.open(p).convert("RGBA")).save(p)
+        mark.write_text("dye-neutral grey applied" + chr(10))
+        print("grey:", md.name)
     for md in sorted((HERE / "models").glob("armor3d-*-plate-*")):
         mark = md / ".steel"
         if mark.exists():

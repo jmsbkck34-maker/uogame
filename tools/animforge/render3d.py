@@ -37,6 +37,34 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 let R, scene, model, mixer, clips = {}, heightM = 1.75; const bones = {}; let morph = null; const rest = [];
 const load = async (url) => url.endsWith('.fbx') ? await new FBXLoader().loadAsync(url) : (await new GLTFLoader().loadAsync(url)).scene;
+// an armoured model sized by the plain body's skeleton, not its own outline (a helmet crest made it taller, so it was
+// shrunk and the body showed through); then its surface pushed out a little, so armour sits on top of the body
+const boneAt = (root, re) => { let p = null; root.updateMatrixWorld(true);
+  root.traverse((b) => { if (!p && b.isBone && re.test(b.name)) p = b.getWorldPosition(new THREE.Vector3()); }); return p; };
+async function fitTo(url, h, inflate) {
+  const ref = await load(url); ref.updateMatrixWorld(true);
+  const rb = new THREE.Box3().setFromObject(ref); ref.scale.multiplyScalar(h / (rb.max.y - rb.min.y)); ref.updateMatrixWorld(true);
+  const rb2 = new THREE.Box3().setFromObject(ref), rc = rb2.getCenter(new THREE.Vector3());
+  ref.position.set(-rc.x, -rb2.min.y, -rc.z); ref.updateMatrixWorld(true);
+  const HEAD = /HeadTop_End$/, HIPS = /Hips$/;
+  const rh = boneAt(ref, HEAD), rp = boneAt(ref, HIPS), mh = boneAt(model, HEAD), mp = boneAt(model, HIPS);
+  if (!rh || !rp || !mh || !mp) { console.log('fit: bones missing'); return; }
+  model.scale.multiplyScalar((rh.y - rp.y) / (mh.y - mp.y)); model.updateMatrixWorld(true);
+  model.position.add(rp.clone().sub(boneAt(model, HIPS))); model.updateMatrixWorld(true);
+  if (inflate) {
+    const ws = model.getWorldScale(new THREE.Vector3()).x;
+    model.traverse((m) => { if (!m.isMesh) return; const g = m.geometry; if (!g.attributes.normal) g.computeVertexNormals();
+      const pos = g.attributes.position, nor = g.attributes.normal, d = inflate / m.getWorldScale(new THREE.Vector3()).x;
+      // one direction per point: vertices split along seams share their normals, or the seams crack open
+      const key = (i) => `${pos.getX(i).toFixed(4)},${pos.getY(i).toFixed(4)},${pos.getZ(i).toFixed(4)}`, sum = new Map();
+      for (let i = 0; i < pos.count; i++) { const k = key(i), v = sum.get(k) || [0, 0, 0];
+        v[0] += nor.getX(i); v[1] += nor.getY(i); v[2] += nor.getZ(i); sum.set(k, v); }
+      const ks = []; for (let i = 0; i < pos.count; i++) ks.push(key(i));
+      for (let i = 0; i < pos.count; i++) { const v = sum.get(ks[i]), l = Math.hypot(v[0], v[1], v[2]) || 1;
+        pos.setXYZ(i, pos.getX(i) + v[0] / l * d, pos.getY(i) + v[1] / l * d, pos.getZ(i) + v[2] / l * d); }
+      pos.needsUpdate = true; });
+  }
+}
 window.setup = async (o) => {
   R = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
   R.setSize(o.w, o.h); R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x000000, 0);
@@ -74,6 +102,7 @@ window.setup = async (o) => {
   model.scale.multiplyScalar(s); model.updateMatrixWorld(true);
   const b2 = new THREE.Box3().setFromObject(model), c = b2.getCenter(new THREE.Vector3());
   model.position.x -= c.x; model.position.z -= c.z; model.position.y -= b2.min.y;
+  if (o.fit_ref) await fitTo(o.fit_ref, o.height_m || 1.75, o.inflate || 0);
   mixer = new THREE.AnimationMixer(model);
   for (const [name, url] of Object.entries(o.clips)) {
     const f = await new FBXLoader().loadAsync(url);
@@ -372,6 +401,8 @@ def main():
     files += [rel(c) for c in clip_names]
     if spec.get("texture"):
         files.append(rel(spec["texture"]))
+    if spec.get("fit_ref"):
+        files.append(rel(spec["fit_ref"]))
 
     tmp = tempfile.mkdtemp()
     Path(tmp, "index.html").write_text(PAGE, encoding="utf-8")
@@ -392,7 +423,8 @@ def main():
         durations = page.evaluate("(o) => window.setup(o)", {
             "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75), "morph": spec.get("morph"),
             "weapon": spec.get("weapon"),
-            "texture": url(len(files) - 1, spec["texture"]) if spec.get("texture") else None,
+            "texture": url(files.index(rel(spec["texture"])), spec["texture"]) if spec.get("texture") else None,
+            "fit_ref": url(len(files) - 1, spec["fit_ref"]) if spec.get("fit_ref") else None, "inflate": spec.get("inflate", 0),
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
             "clips": {c: url(ci + i, c) for i, c in enumerate(clip_names)}})
