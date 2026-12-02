@@ -4532,10 +4532,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..b04ea6b43
+index 000000000..dbfb048de
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,681 @@
+@@ -0,0 +1,699 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -4629,15 +4629,11 @@ index 000000000..b04ea6b43
 +
 +            UIManager.GetGump<BuffGump>()?.Dispose(); // replaced by the buffs panel
 +
-+            // A filled-out screen on every login: journal, minimap, and your backpack once the server has sent it.
++            // A filled-out screen on every login: journal, world map, hotbar, and your backpack once the server has sent it.
++            // (The minimap isn't opened: the world map covers it; open it from the nameplate if wanted.)
 +            if (UIManager.GetGump<ResizableJournal>() == null && UIManager.GetGump<JournalGump>() == null)
 +            {
 +                GameActions.OpenJournal(world);
-+            }
-+
-+            if (UIManager.GetGump<MiniMapGump>() == null)
-+            {
-+                GameActions.OpenMiniMap(world);
 +            }
 +
 +            if (UIManager.GetGump<WorldMapGump>() == null)
@@ -4837,6 +4833,23 @@ index 000000000..b04ea6b43
 +            _docked.Clear();
 +            var backpack = World.Player.FindItemByLayer(Layer.Backpack);
 +
++            if (_lastFit.Count > 0)
++            {
++                var gone = new List<Gump>();
++                foreach (var key in _lastFit.Keys)
++                {
++                    if (key.IsDisposed)
++                    {
++                        gone.Add(key);
++                    }
++                }
++
++                foreach (var key in gone)
++                {
++                    _lastFit.Remove(key);
++                }
++            }
++
 +            // One of each docked window: the frame opens them on login and the client also reopens the ones saved
 +            // from last time, which made two journals (or maps, hotbars).
 +            var seen = new HashSet<Type>();
@@ -4997,6 +5010,8 @@ index 000000000..b04ea6b43
 +            }
 +        }
 +
++        private static readonly Dictionary<Gump, Point> _lastFit = new();
++
 +        private static void Fit(Gump g, Point size)
 +        {
 +            if (size.X <= 0 || size.Y <= 0)
@@ -5016,8 +5031,11 @@ index 000000000..b04ea6b43
 +                return;
 +            }
 +
-+            if (g is ResizableGump r && (g.Width != size.X || g.Height != size.Y))
++            // Only when its spot changed: a window that adjusts the size it's given (the world map keeps its border and
++            // minimum) never matches it exactly, and resizing it every layout made the map redraw and flicker.
++            if (g is ResizableGump r && (!_lastFit.TryGetValue(g, out var last) || last != size))
 +            {
++                _lastFit[g] = size;
 +                r.ResizeWindow(size);
 +            }
 +        }
