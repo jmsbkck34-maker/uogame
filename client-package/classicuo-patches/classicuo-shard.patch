@@ -1,4 +1,4 @@
-﻿diff --git a/src/ClassicUO.Assets/ArtLoader.cs b/src/ClassicUO.Assets/ArtLoader.cs
+diff --git a/src/ClassicUO.Assets/ArtLoader.cs b/src/ClassicUO.Assets/ArtLoader.cs
 index ffd27b793..38aeae448 100644
 --- a/src/ClassicUO.Assets/ArtLoader.cs
 +++ b/src/ClassicUO.Assets/ArtLoader.cs
@@ -716,10 +716,10 @@ index 3fe3530f7..405029798 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..d15af5dcc
+index 000000000..ff3be056a
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,703 @@
+@@ -0,0 +1,723 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -767,6 +767,10 @@ index 000000000..d15af5dcc
 +
 +        private static bool _tried;
 +        private static bool _ready;
++
++        // The Bulwark standing pilot (clean body + held sprites) left holes where the painted gear was cut out; the class
++        // art keeps its own painted weapon and shield (class gear limits keep it true). The gear table stays for the 3D bodies.
++        private const bool PilotOnClassBody = false;
 +        private static ushort _body;
 +        private static Vector2 _anchor, _grip;
 +        private static readonly Texture2D[] _stand = new Texture2D[5];
@@ -806,6 +810,12 @@ index 000000000..d15af5dcc
 +        // 3D weapons and shields: a layer body per body and held item (player-armor/weapons3d.json, by the pilot's names)
 +        private static readonly Dictionary<(ushort Body, string Name), ushort> _weapon3d = new();
 +
++        // more item graphics onto those shapes (any sword -> Broadsword, any round shield -> Buckler...), from weapons3d.json
++        private static readonly Dictionary<ushort, string> _shape3d = new();
++
++        private static string Name3D(ushort graphic) =>
++            _gear.TryGetValue(graphic, out var g) && g.Name != null ? g.Name : _shape3d.TryGetValue(graphic, out var n) ? n : null;
++
 +        private static bool Has3D(ushort body, Gear g) => g != null && _weapon3d.ContainsKey((body, g.Name));
 +
 +        /// <summary>The armour layer body for this worn item on this body, if the body has 3D layers.</summary>
@@ -824,7 +834,7 @@ index 000000000..d15af5dcc
 +
 +            if (layer is Layer.OneHanded or Layer.TwoHanded)
 +            {
-+                return _gear.TryGetValue(item.Graphic, out var held) && _weapon3d.TryGetValue((body, held.Name), out eq);
++                return Name3D(item.Graphic) is { } held && _weapon3d.TryGetValue((body, held), out eq);
 +            }
 +
 +            if (layer == Layer.Robe)
@@ -853,6 +863,7 @@ index 000000000..d15af5dcc
 +                string json = Path.Combine(dir, "pilot.json");
 +                if (!File.Exists(json))
 +                {
++                    LoadArmor();
 +                    return;
 +                }
 +
@@ -876,6 +887,7 @@ index 000000000..d15af5dcc
 +                    _stand[i] = Png(Path.Combine(dir, "stand", _dirs[i] + ".png"));
 +                    if (_stand[i] == null)
 +                    {
++                        LoadArmor();
 +                        return;
 +                    }
 +                }
@@ -1007,6 +1019,14 @@ index 000000000..d15af5dcc
 +                foreach (var w in b.Value.EnumerateObject())
 +                {
 +                    _weapon3d[(ushort.Parse(b.Name), w.Name)] = (ushort)w.Value.GetInt32();
++                }
++            }
++
++            if (doc.RootElement.TryGetProperty("graphics", out var gr))
++            {
++                foreach (var g in gr.EnumerateObject())
++                {
++                    _shape3d[ushort.Parse(g.Name.Substring(2), NumberStyles.HexNumber)] = g.Value.GetString();
 +                }
 +            }
 +        }
@@ -1158,7 +1178,7 @@ index 000000000..d15af5dcc
 +            if (n.Contains("studded")) return "studded";
 +            if (n.Contains("leather")) return "leather";
 +            if (n.Contains("chain") || n.Contains("ring")) return "chainmail";
-+            if (n.Contains("plate")) return "plate";
++            if (n.Contains("plate") || n.Contains("helm") || n.Contains("bascinet")) return "plate";
 +            if (n.Contains("bone")) return "bone";
 +            return null;
 +        }
@@ -1224,7 +1244,7 @@ index 000000000..d15af5dcc
 +                return DrawArmored(batcher, m, armorBody, dir, mirror, x, y, hueVec, overridedHue, depth);
 +            }
 +
-+            if (!_ready || graphic != _body)
++            if (!PilotOnClassBody || !_ready || graphic != _body)
 +            {
 +                return false;
 +            }

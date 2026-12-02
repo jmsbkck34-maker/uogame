@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using ModernUO.Serialization;
 using Server.Gumps;
 using Server.Items;
@@ -124,8 +125,37 @@ public abstract partial class BaseHealer : BaseVendor
         }
     }
 
+    /// <summary>Shard: healers bring back dead pets and hero companions (bonded spirits) for free.</summary>
+    public virtual bool TryResurrectPet(BaseCreature pet)
+    {
+        if (pet is not { IsDeadPet: true, Deleted: false } || pet.Map != Map || !InRange(pet, 8) || !InLOS(pet))
+        {
+            return false;
+        }
+
+        Direction = GetDirectionTo(pet);
+        pet.PlaySound(0x214);
+        pet.FixedEffect(0x376A, 10, 16);
+        pet.ResurrectPet();
+        pet.Hits = pet.HitsMax;
+        pet.ControlMaster?.SendMessage(0x59, $"{Name} has brought {pet.Name} back to life.");
+        return true;
+    }
+
     public override void OnMovement(Mobile m, Point3D oldLocation)
     {
+        if (m is BaseCreature { IsDeadPet: true } deadPet && InRange(m, 4) && !InRange(oldLocation, 4))
+        {
+            TryResurrectPet(deadPet);
+        }
+        else if (m is PlayerMobile owner && InRange(m, 4) && !InRange(oldLocation, 4))
+        {
+            foreach (var pet in owner.AllFollowers?.ToArray() ?? [])
+            {
+                TryResurrectPet(pet as BaseCreature);
+            }
+        }
+
         if (!m.Frozen && Core.Now >= _nextResurrect && InRange(m, 4) && !InRange(oldLocation, 4) && InLOS(m))
         {
             if (!m.Alive)

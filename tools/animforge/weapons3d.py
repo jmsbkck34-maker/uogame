@@ -26,6 +26,18 @@ ITEMS = {  # the pilot's held-item names -> kind
     "DoubleAxe": "axe2", "QuarterStaff": "staff", "Spear": "spear", "Bow": "bow", "Crossbow": "crossbow",
     "HeavyCrossbow": "crossbow", "Buckler": "shield_round", "HeaterShield": "shield_kite", "MetalKiteShield": "shield_kite",
 }
+SHAPES = {  # every other common weapon or shield graphic -> the held-item name whose 3D shape stands in for it
+    "Broadsword": "0F61 0F60 13B9 13BA 1441 1440 13B6 13B5 0F5E 0F5F",  # longsword, viking sword, cutlass, scimitar
+    "Katana": "13FF 13FE", "Dagger": "0F52 0F51", "Kryss": "1401 1400",
+    "Mace": "0F5C 0F5D 1407 1406 13B4 13B3 143D 143C 143B 143A",  # war mace, club, hammer pick, maul
+    "WarHammer": "1439 1438",
+    "DoubleAxe": "0F49 0F4A 0F47 0F48 0F4B 0F4C 0F45 0F46 13FB 13FA 1443 1442 13B0 13AF",
+    "QuarterStaff": "0E89 0E8A 13F8 13F9 0DF0 0DF1 0E81 0E82",
+    "Spear": "0F62 0F63 1403 1402 0E87 0E88 1405 1404 143E 143F 0F4D 0F4E",  # polearms too
+    "Bow": "13B2 13B1 26C2 26CC", "Crossbow": "0F50 0F4F 26C3 26CD", "HeavyCrossbow": "13FD 13FC",
+    "Buckler": "1B73 1B72 1B7A 1B7B",  # bronze, wooden, metal: round
+    "HeaterShield": "1B76 1B74 1B78 1B79 1BC4 1BC3 1B75 1B77",  # kites, order, chaos
+}
 FIRST = {"preclass-male": 1974, "preclass-female": 1986}  # 12 bodies each
 
 
@@ -79,6 +91,7 @@ def main():
     data = json.loads(out.read_text()) if out.exists() else {}
     data["note"] = "3D weapon/shield layer bodies per body and held item (tools/animforge/weapons3d.py)"
     data.setdefault("bodies", {}).update(mapping)
+    data["graphics"] = {f"0x{g}": name for name, gs in SHAPES.items() for g in gs.split()}
     out.write_text(json.dumps(data, indent=1))
 
 
