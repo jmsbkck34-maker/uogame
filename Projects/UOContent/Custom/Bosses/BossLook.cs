@@ -26,6 +26,17 @@ public static class BossLook
         ["the Ratman Chieftain"] = 387    // plague teal (Troll)
     };
 
+    /// <summary>
+    /// Bosses drawn on the 3D brute (tools/animforge/models/brute-3d, body 1885): the big humanoids. Their colour above
+    /// tints the brute's grey-green skin.
+    /// </summary>
+    public const int BruteBody = 1885;
+
+    private static readonly HashSet<string> _brutes = new()
+    {
+        "Grubnak the Warlord", "Old Grumbleguts", "the Orc Warlord", "the Ratman Chieftain"
+    };
+
     public static bool IsBoss(Mobile m) => m?.Name != null && _hues.ContainsKey(m.Name);
 
     /// <summary>Gives a boss its colour; call after MoveToWorld. Unlisted names keep their normal colour.</summary>
@@ -34,6 +45,11 @@ public static class BossLook
         if (boss?.Name != null && _hues.TryGetValue(boss.Name, out var hue))
         {
             boss.Hue = hue;
+        }
+
+        if (boss?.Name != null && _brutes.Contains(boss.Name) && new Body(BruteBody).Type == BodyType.Human)
+        {
+            boss.Body = BruteBody;
         }
     }
 }

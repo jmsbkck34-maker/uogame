@@ -35,7 +35,7 @@ PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-let R, scene, model, mixer, clips = {}, heightM = 1.75; const bones = {};
+let R, scene, model, mixer, clips = {}, heightM = 1.75; const bones = {}; let morph = null; const rest = [];
 const load = async (url) => url.endsWith('.fbx') ? await new FBXLoader().loadAsync(url) : (await new GLTFLoader().loadAsync(url)).scene;
 window.setup = async (o) => {
   R = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
@@ -98,6 +98,41 @@ window.setup = async (o) => {
     m.userData.slots = new THREE.MeshBasicMaterial({ vertexColors: true });
   });
   model.traverse((b) => { if (b.isBone) { const k = b.name.replace(/^mixamorig[0-9]*:?/, ''); if (!bones[k]) bones[k] = b; } });
+  // a reshaped body (the female build from the male rig): shoulders in, hips out, a chest shape on the plain body
+  morph = o.morph || null;
+  if (morph) {
+    for (const [name, f] of [['LeftShoulder', morph.shoulder], ['RightShoulder', morph.shoulder],
+                             ['LeftArm', morph.shoulder], ['RightArm', morph.shoulder],
+                             ['LeftUpLeg', morph.hip], ['RightUpLeg', morph.hip]]) {
+      const b = bones[name]; if (b && f) rest.push([b, b.position.clone(), f]);
+    }
+    if (morph.chest) model.traverse((m) => {
+      if (!m.isSkinnedMesh) return;
+      const g = m.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+      // the mesh's own axes: up is its longest side (Y in a GLB, Z in Mixamo's FBX); its front is +Z for Y-up, -Y for Z-up
+      g.computeBoundingBox(); const bb = g.boundingBox;
+      const zUp = (bb.max.z - bb.min.z) > (bb.max.y - bb.min.y);
+      const up = (i) => zUp ? pos.getZ(i) : pos.getY(i);
+      const fwd = (i) => zUp ? -pos.getY(i) : pos.getZ(i);
+      const setFwd = (i, v) => zUp ? pos.setY(i, -v) : pos.setZ(i, v);
+      const lo = zUp ? bb.min.z : bb.min.y, H = zUp ? bb.max.z - bb.min.z : bb.max.y - bb.min.y, cx = (bb.min.x + bb.max.x) / 2;
+      let zFront = -1e9; const chest = [];
+      for (let i = 0; i < pos.count; i++) {
+        let best = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+        if (/Spine2|Spine1/.test(m.skeleton.bones[best].name)) { chest.push(i); zFront = Math.max(zFront, fwd(i)); }
+      }
+      const yc = lo + 0.735 * H, dx = 0.052 * H, r = 0.045 * H, amp = morph.chest * H;
+      for (const i of chest) {
+        const x = pos.getX(i), y = up(i), z = fwd(i);
+        if (z < zFront - 0.09 * H) continue;               // the back stays as it is
+        let bump = 0;
+        for (const sx of [cx - dx, cx + dx]) { const d2 = ((x - sx) ** 2 + ((y - yc) * 1.2) ** 2) / (r * r); bump += Math.exp(-d2 * 1.5); }
+        setFwd(i, z + amp * Math.min(1, bump));
+      }
+      pos.needsUpdate = true; g.computeVertexNormals();
+      window.morphInfo = { chest: chest.length, H, zFront, yc, cx, bb: [bb.min.toArray(), bb.max.toArray()] };
+    });
+  }
   const dur = {}; for (const [k, c] of Object.entries(clips)) dur[k] = c.duration;
   return dur;
 };
@@ -105,6 +140,8 @@ window.setup = async (o) => {
 window.frame = (o) => {
   mixer.stopAllAction();
   if (o.clip) { const a = mixer.clipAction(clips[o.clip]); a.reset(); a.play(); mixer.setTime(o.t); }
+  // the reshaped joints: their rest offsets scaled sideways (after the clip, which doesn't move these bones' positions)
+  for (const [b, p0, f] of rest) { b.position.set(p0.x * f, p0.y, p0.z); }
   model.rotation.y = o.yaw * Math.PI / 180;
   model.updateMatrixWorld(true);
   const ppm = o.ppm;                                    // pixels per metre (on the supersampled frame)
@@ -267,11 +304,13 @@ def main():
         page.wait_for_function("window.setup !== undefined")
         ci = 2 if spec.get("texture_from") else 1
         durations = page.evaluate("(o) => window.setup(o)", {
-            "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75),
+            "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75), "morph": spec.get("morph"),
             "texture": url(len(files) - 1, spec["texture"]) if spec.get("texture") else None,
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
             "clips": {c: url(ci + i, c) for i, c in enumerate(clip_names)}})
+        if spec.get("morph"):
+            print("morph:", page.evaluate("() => window.morphInfo || null"))
         ppm = height_px * scale / 1.75 / (1 if pitch == 0 else 1)
         for action, cfg in actions.items():
             n = cfg.get("frames", 1)

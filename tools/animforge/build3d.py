@@ -26,6 +26,12 @@ CHARS = {
     # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
     "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx",
                       "moves": "preclass-male", "height": 1.75},
+    # the female pre-class body: the male rigs reshaped (shoulders in, hips out, a chest shape) with a woman's skin;
+    # the armour sets are the male ones on the same reshaped skeleton, so they fit her
+    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "rig": "base.fbx",
+                        "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65,
+                        "skin": "preclass-male/skins/female.png",
+                        "morph": {"shoulder": 0.86, "hip": 1.14, "chest": 0.022}},
     "monster-biped": {"model": "brute-3d", "body": 1885, "layers": None, "rig": "brute.fbx",
                       "moves": "preclass-male", "height": 2.1, "name": "Brute (3D monster base)"},
 }
@@ -84,7 +90,7 @@ def find_moves(mixamo):
     return found
 
 
-def spec_for(character, moves, out, layer=None, height=1.75):
+def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=None):
     actions = {}
     for action, path in moves.items():
         frames, _, opts = ACTIONS[action]
@@ -98,6 +104,12 @@ def spec_for(character, moves, out, layer=None, height=1.75):
             "height_m": height}
     if layer:
         spec["layer"] = str(layer).replace("\\", "/")
+    if morph:
+        spec["morph"] = dict(morph)
+        if layer:
+            spec["morph"].pop("chest", None)  # armour keeps its own shape; the chest shape is for the plain body
+    if skin:
+        spec["texture"] = str(skin).replace("\\", "/")
     return spec
 
 
@@ -115,7 +127,7 @@ def main():
     a = ap.parse_args()
     ch = CHARS[a.char]
     model_name, body, first_layer = ch["model"], ch["body"], ch["layers"]
-    src = HERE / "3d" / a.char / "mixamo"
+    src = HERE / "3d" / ch.get("rigs_from", a.char) / "mixamo"
     moves = find_moves(HERE / "3d" / ch["moves"] / "mixamo")
     print(f"{len(moves)} actions have a move: {', '.join(moves)}")
     only = set(a.only.split(",")) if a.only else None
@@ -130,7 +142,9 @@ def main():
         if not (model_dir / "model.json").exists():
             (model_dir / "model.json").write_text(json.dumps({"name": ch.get("name", a.char), "body": body, "kind": "people",
                                                               "anchor": [72, 82]}, indent=2))
-        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"]))
+        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], morph=ch.get("morph"),
+                        skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") else None))
+        (HERE / "3d" / a.char).mkdir(parents=True, exist_ok=True)
         shutil.move(str(model_dir / "hands.json"), str(HERE / "3d" / a.char / "hands.json"))
 
     layers = {}
@@ -141,7 +155,7 @@ def main():
                 layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
             continue
         tmp = Path(tempfile.mkdtemp())
-        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"]))
+        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"], morph=ch.get("morph")))
         for si, slot in enumerate(SLOTS):
             n = first_layer + mi * 5 + si
             md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"

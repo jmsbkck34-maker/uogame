@@ -15,7 +15,7 @@ public partial class WarriorGuard : BaseGuard
 
         if (Female = Utility.RandomBool())
         {
-            Body = 0x191;
+            Body = Server.Custom.Creatures.Human3D.BodyFor(true);
             Name = NameList.RandomName("female");
 
             AddItem(Utility.RandomBool() ? new LeatherSkirt() : new LeatherShorts());
@@ -33,7 +33,7 @@ public partial class WarriorGuard : BaseGuard
         }
         else
         {
-            Body = 0x190;
+            Body = Server.Custom.Creatures.Human3D.BodyFor(false);
             Name = NameList.RandomName("male");
 
             AddItem(new PlateChest());

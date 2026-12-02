@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using Server.Items;
+using Server.Mobiles;
+
+namespace Server.Custom.Creatures;
+
+/// <summary>
+/// Shard custom: people drawn on the 3D pre-class bodies (1072 male, 1007 female; tools/animforge/build3d.py). The client
+/// draws whatever armour they wear as layers in every move, and their real weapon in hand - so these NPCs are dressed in
+/// real armour pieces, not painted. Guards (Mobiles/Guards), hero companions (HeroCompanion) and the armoured classes
+/// (ShardClasses) use the same bodies. Turn off with shard.npc3d = false (they keep their drawn townsfolk models).
+/// </summary>
+public static class Human3D
+{
+    public const int MaleBody = 1072, FemaleBody = 1007;
+
+    public static bool Enabled => ServerConfiguration.GetSetting("shard.npc3d", true);
+
+    public static bool Available => new Body(MaleBody).Type == BodyType.Human;
+
+    /// <summary>The 3D body for this gender, or the plain human body when the 3D art isn't installed.</summary>
+    public static int BodyFor(bool female) =>
+        Enabled && Available ? female ? FemaleBody : MaleBody : female ? 0x191 : 0x190;
+
+    public static bool Is3D(int body) => body is MaleBody or FemaleBody;
+
+    // Who gets dressed how. Each piece is a real item the client draws (material from its name, slot from its layer).
+    private static readonly Dictionary<Type, Action<BaseCreature>> _outfits = new()
+    {
+        [typeof(Brigand)] = m => Mixed(m, 3, Leather, Studded),
+        [typeof(Cursed)] = m => Mixed(m, 2, Leather, Studded),
+        [typeof(Savage)] = m => Mixed(m, 3, Bone),
+        [typeof(SavageRider)] = m => Mixed(m, 3, Bone),
+        [typeof(SavageShaman)] = m => Mixed(m, 2, Bone),
+        [typeof(HireFighter)] = m => Mixed(m, 4, Studded, Chain),
+        [typeof(HirePaladin)] = m => Full(m, Plate, 0),
+        [typeof(OrderGuard)] = m => Full(m, Plate, 0),
+        [typeof(ChaosGuard)] = m => Full(m, Plate, 1109), // black plate
+        [typeof(Protector)] = m => Full(m, Chain, 0)
+    };
+
+    private static readonly Func<Item>[] Leather =
+        { () => new LeatherCap(), () => new LeatherChest(), () => new LeatherArms(), () => new LeatherGloves(), () => new LeatherLegs() };
+    private static readonly Func<Item>[] Studded =
+        { () => new LeatherCap(), () => new StuddedChest(), () => new StuddedArms(), () => new StuddedGloves(), () => new StuddedLegs() };
+    private static readonly Func<Item>[] Chain =
+        { () => new ChainCoif(), () => new ChainChest(), () => new RingmailArms(), () => new RingmailGloves(), () => new ChainLegs() };
+    private static readonly Func<Item>[] Plate =
+        { () => new PlateHelm(), () => new PlateChest(), () => new PlateArms(), () => new PlateGloves(), () => new PlateLegs() };
+    private static readonly Func<Item>[] Bone =
+        { () => new BoneHelm(), () => new BoneChest(), () => new BoneArms(), () => new BoneGloves(), () => new BoneLegs() };
+
+    public static bool Handles(BaseCreature bc) => _outfits.ContainsKey(bc.GetType());
+
+    /// <summary>Puts one of the listed people on the 3D body and dresses them; true if it changed.</summary>
+    public static bool Apply(BaseCreature bc)
+    {
+        if (!Enabled || !Available || !_outfits.TryGetValue(bc.GetType(), out var dress) || Is3D(bc.Body))
+        {
+            return false;
+        }
+
+        bc.Body = BodyFor(bc.Female);
+        bc.Hue = 0; // a skin hue would tint the whole drawn body
+        dress(bc);
+        return true;
+    }
+
+    /// <summary>A whole matched set (guards, paladins), optionally dyed.</summary>
+    private static void Full(BaseCreature m, Func<Item>[] set, int hue)
+    {
+        foreach (var make in set)
+        {
+            Wear(m, make(), hue);
+        }
+    }
+
+    /// <summary>A few mismatched pieces from the given sets (brigands, savages): each one looks a little different.</summary>
+    private static void Mixed(BaseCreature m, int pieces, params Func<Item>[][] sets)
+    {
+        var slots = new List<int> { 0, 1, 2, 3, 4 };
+        for (var i = 0; i < pieces && slots.Count > 0; i++)
+        {
+            var s = slots[Utility.Random(slots.Count)];
+            slots.Remove(s);
+            Wear(m, sets[Utility.Random(sets.Length)][s](), 0);
+        }
+    }
+
+    private static void Wear(BaseCreature m, Item item, int hue)
+    {
+        var old = m.FindItemOnLayer(item.Layer);
+        if (old != null)
+        {
+            old.Delete(); // trousers under leggings, a shirt under a chest piece: the armour replaces them
+        }
+
+        item.Movable = false; // dressing, not loot
+        if (hue != 0)
+        {
+            item.Hue = hue;
+        }
+
+        m.AddItem(item);
+    }
+}

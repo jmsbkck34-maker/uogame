@@ -112,6 +112,9 @@ public partial class HeroCompanion : BaseCreature
     // the townsfolk models only stand, walk and die, so a hero on one couldn't ride or swing.
     private int[] LookPool(HeroRole r) => r switch
     {
+        // fighters and archers: the 3D body, showing the armour and weapon they actually wear (Human3D)
+        HeroRole.Fighter when Creatures.Human3D.Enabled && Creatures.Human3D.Available => new[] { Creatures.Human3D.BodyFor(Female) },
+        HeroRole.Archer when Creatures.Human3D.Enabled && Creatures.Human3D.Available => new[] { Creatures.Human3D.BodyFor(Female) },
         HeroRole.Fighter => Female ? new[] { 1098, 1099 } : new[] { 1075, 1088 }, // bulwark, warlord
         HeroRole.Healer => Female ? new[] { 1091 } : new[] { 1096 },               // cleric
         HeroRole.Mage => Female ? new[] { 1095 } : new[] { 1074 },                 // archmage
@@ -999,7 +1002,8 @@ public partial class HeroCompanion : BaseCreature
         Timer.DelayCall(Apply); // stats for its level, with the current caps
 
         // Heroes made before the new models: give them one.
-        if (IsOldLook(Body))
+        if (IsOldLook(Body) || _role is HeroRole.Fighter or HeroRole.Archer && Creatures.Human3D.Enabled &&
+            Creatures.Human3D.Available && !Creatures.Human3D.Is3D(Body))
         {
             PickLook();
         }

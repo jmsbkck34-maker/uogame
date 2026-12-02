@@ -149,7 +149,17 @@ public static class ShardClasses
 
     /// <summary>The class body for a character of this gender: their own gender's model if drawn, else the main one.</summary>
     public static int ClassBodyFor(TalismanKind kind, bool female) =>
-        _genderBodies.TryGetValue((kind, female), out var b) && BodyAvailable(b) ? b : ClassBody(kind);
+        IsCostumeClass(kind) ? Creatures.Human3D.BodyFor(female)
+        : _genderBodies.TryGetValue((kind, female), out var b) && BodyAvailable(b) ? b : ClassBody(kind);
+
+    /// <summary>
+    /// The armoured classes' look is the 3D body in their real gear (Creatures/Human3D): the client draws the armour they
+    /// wear and the weapon in their hand, which their class limits keep true to the class. The robed classes keep their
+    /// drawn models until there are robes for the 3D body.
+    /// </summary>
+    public static bool IsCostumeClass(TalismanKind kind) =>
+        kind is TalismanKind.Bulwark or TalismanKind.Warlord or TalismanKind.Hunter or TalismanKind.Assassin &&
+        Creatures.Human3D.Enabled && Creatures.Human3D.Available;
 
     private static bool HasBothGenders(TalismanKind kind) =>
         _genderBodies.TryGetValue((kind, ModelGender(kind) != "female"), out var b) && BodyAvailable(b);

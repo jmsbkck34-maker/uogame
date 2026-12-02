@@ -396,6 +396,12 @@ public static class CreatureModels
             return false;
         }
 
+        // People on the 3D bodies, dressed in real armour (Human3D)
+        if (Human3D.Handles(bc))
+        {
+            return Human3D.Apply(bc);
+        }
+
         if (_standIns.TryGetValue(bc.GetType(), out var standIn))
         {
             // A Doppleganger that has copied someone keeps that look.
