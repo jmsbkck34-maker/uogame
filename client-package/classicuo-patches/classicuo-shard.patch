@@ -3152,10 +3152,10 @@ index 000000000..e08339db0
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
 new file mode 100644
-index 000000000..9ef83a79e
+index 000000000..32c337dec
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/GridContainerGump.cs
-@@ -0,0 +1,510 @@
+@@ -0,0 +1,527 @@
 +﻿// SPDX-License-Identifier: BSD-2-Clause
 +
 +using System;
@@ -3501,6 +3501,23 @@ index 000000000..9ef83a79e
 +                    if (gump.World.ClientFeatures.TooltipsEnabled)
 +                    {
 +                        SetTooltip(serial);
++                    }
++                    else
++                    {
++                        // Shard: the world has no item tooltips (pre-AOS rules), so show the name on hover.
++                        string name = string.IsNullOrWhiteSpace(item.Name)
++                            ? ClassicUO.Utility.StringHelper.GetPluralAdjustedString(item.ItemData.Name ?? "", item.Amount > 1)
++                            : item.Name;
++                        name = ClassicUO.Utility.StringHelper.CapitalizeAllWords(name.Trim());
++                        if (item.Amount > 1 && !name.StartsWith(item.Amount.ToString()))
++                        {
++                            name = $"{item.Amount} {name}";
++                        }
++
++                        if (name.Length > 0)
++                        {
++                            SetTooltip(name);
++                        }
 +                    }
 +
 +                    if (item.ItemData.IsStackable && item.Amount > 1)
