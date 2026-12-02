@@ -686,10 +686,10 @@ index 3fe3530f7..f39c02344 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..013d0cf4a
+index 000000000..124d56c81
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,489 @@
+@@ -0,0 +1,492 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -749,6 +749,7 @@ index 000000000..013d0cf4a
 +            public readonly Dictionary<(string Material, int Dir, string Slot), Texture2D> Layers = new();
 +        }
 +
++        private static readonly bool ArmorOnModel = false;
 +        private static readonly Dictionary<ushort, ArmorBody> _armor = new Dictionary<ushort, ArmorBody>();
 +        private static string[] _drawOrder = { "legs", "chest", "arms", "hands", "head" };
 +        private static readonly string[] _materials = { "leather", "studded", "chainmail", "plate", "bone" };
@@ -975,7 +976,9 @@ index 000000000..013d0cf4a
 +                return false;
 +            }
 +
-+            if (_armor.TryGetValue(graphic, out var armorBody))
++            // Off for now (owner, 2 Dec 2026): the armour only had standing art, so the model changed look whenever it
++            // moved. Pre-class bodies use their normal frames; worn armour shows on the paperdoll instead.
++            if (ArmorOnModel && _armor.TryGetValue(graphic, out var armorBody))
 +            {
 +                return DrawArmored(batcher, m, armorBody, dir, mirror, x, y, hueVec, overridedHue, depth);
 +            }
@@ -1635,9 +1638,18 @@ index 2a7695f8c..e0f0d58ee 100644
              {
                  Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
-index 813d1ec8c..55ff558ab 100644
+index 813d1ec8c..4fb2f73d5 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 +++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
+@@ -102,7 +102,7 @@ namespace ClassicUO.Game.UI.Controls
+                 body = 0x000C;
+                 hue = 0x03EA;
+             }
+-            else if (mobile.IsFemale)
++            else if (IsFemaleBody(mobile))
+             {
+                 body = 0x000D;
+             }
 @@ -111,6 +111,17 @@ namespace ClassicUO.Game.UI.Controls
                  body = 0x000C;
              }
@@ -1656,7 +1668,34 @@ index 813d1ec8c..55ff558ab 100644
              // body
              Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
  
-@@ -310,6 +321,30 @@ namespace ClassicUO.Game.UI.Controls
+@@ -149,7 +160,7 @@ namespace ClassicUO.Game.UI.Controls
+                 }
+             }
+ 
+-            bool altTorso = mobile.IsFemale || IsGargoyleBody(mobile.Graphic);
++            bool altTorso = IsFemaleBody(mobile) || IsGargoyleBody(mobile.Graphic);
+ 
+             Span<Layer> order = stackalloc Layer[PaperdollOrder.N];
+             PaperdollOrder.Build(layerGraphics, altTorso, order);
+@@ -176,7 +187,7 @@ namespace ClassicUO.Game.UI.Controls
+                         mobile.Graphic,
+                         equipItem.Graphic,
+                         equipItem.ItemData.AnimID,
+-                        mobile.IsFemale
++                        IsFemaleBody(mobile)
+                     );
+ 
+                     Add(
+@@ -213,7 +224,7 @@ namespace ClassicUO.Game.UI.Controls
+                         mobile.Graphic,
+                         Client.Game.UO.GameCursor.ItemHold.Graphic,
+                         Client.Game.UO.GameCursor.ItemHold.ItemData.AnimID,
+-                        mobile.IsFemale
++                        IsFemaleBody(mobile)
+                     );
+ 
+                     Add(
+@@ -310,6 +321,34 @@ namespace ClassicUO.Game.UI.Controls
              _updateUI = true;
          }
  
@@ -1665,7 +1704,8 @@ index 813d1ec8c..55ff558ab 100644
 +        /// <summary>Shard: the portrait gump for a shard model body, or 0 when there isn't one.</summary>
 +        public static ushort ShardPortrait(ushort graphic)
 +        {
-+            if (graphic < 1000 || graphic > 2047)
++            // Pre-class bodies (1072 male, 1007 female) use the classic doll, so their worn armour is drawn on it.
++            if (graphic < 1000 || graphic > 2047 || graphic == 1072 || graphic == 1007)
 +            {
 +                return 0;
 +            }
@@ -1683,6 +1723,9 @@ index 813d1ec8c..55ff558ab 100644
 +
 +            return Client.Game.UO.Gumps.GetGump(id).Texture != null ? id : (ushort)0;
 +        }
++
++        // Shard: the female pre-class body (1007) wears the women's paperdoll art.
++        private static bool IsFemaleBody(Mobile mobile) => mobile.IsFemale || mobile.Graphic == 1007;
 +
          private static bool IsGargoyleBody(ushort graphic)
          {
