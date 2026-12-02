@@ -8,6 +8,34 @@
     "arms": 1862,
     "hands": 1863,
     "head": 1864
+   },
+   "studded": {
+    "legs": 1865,
+    "chest": 1866,
+    "arms": 1867,
+    "hands": 1868,
+    "head": 1869
+   },
+   "chainmail": {
+    "legs": 1870,
+    "chest": 1871,
+    "arms": 1872,
+    "hands": 1873,
+    "head": 1874
+   },
+   "plate": {
+    "legs": 1875,
+    "chest": 1876,
+    "arms": 1877,
+    "hands": 1878,
+    "head": 1879
+   },
+   "bone": {
+    "legs": 1880,
+    "chest": 1881,
+    "arms": 1882,
+    "hands": 1883,
+    "head": 1884
    }
   }
  }
