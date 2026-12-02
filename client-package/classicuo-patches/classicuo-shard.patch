@@ -289,6 +289,20 @@ index e3f3b55d0..993e8904a 100644
  
                                      break;
  
+diff --git a/src/ClassicUO.Client/Game/Data/ClientFeatures.cs b/src/ClassicUO.Client/Game/Data/ClientFeatures.cs
+index 7bc7b15e6..41045ba88 100644
+--- a/src/ClassicUO.Client/Game/Data/ClientFeatures.cs
++++ b/src/ClassicUO.Client/Game/Data/ClientFeatures.cs
+@@ -54,7 +54,8 @@ namespace ClassicUO.Game.Data
+ 
+             PopupEnabled = (flags & CharacterListFlags.CLF_CONTEXT_MENU) != 0;
+ 
+-            TooltipsEnabled = (flags & CharacterListFlags.CLF_PALADIN_NECROMANCER_TOOLTIPS) != 0 && Client.Game.UO.Version >= ClientVersion.CV_308Z;
++            // Shard: our worlds always send item and creature tooltips, whatever the era's login flags say.
++            TooltipsEnabled = Client.Game.UO.Version >= ClientVersion.CV_308Z;
+ 
+             PaperdollBooks = (flags & CharacterListFlags.CLF_PALADIN_NECROMANCER_TOOLTIPS) != 0;
+         }
 diff --git a/src/ClassicUO.Client/Game/GameActions.cs b/src/ClassicUO.Client/Game/GameActions.cs
 index 988fc4a27..dec9f02ac 100644
 --- a/src/ClassicUO.Client/Game/GameActions.cs
@@ -1186,6 +1200,20 @@ index e1730446f..c6d0f998d 100644
              Register
              (
                  "info",
+diff --git a/src/ClassicUO.Client/Game/Managers/DelayedObjectClickManager.cs b/src/ClassicUO.Client/Game/Managers/DelayedObjectClickManager.cs
+index 9417c8710..6749e37da 100644
+--- a/src/ClassicUO.Client/Game/Managers/DelayedObjectClickManager.cs
++++ b/src/ClassicUO.Client/Game/Managers/DelayedObjectClickManager.cs
+@@ -31,7 +31,8 @@ namespace ClassicUO.Game.Managers
+ 
+             if (entity != null)
+             {
+-                if (!_world.ClientFeatures.TooltipsEnabled || SerialHelper.IsItem(Serial) && ((Item) entity).IsLocked && ((Item) entity).ItemData.Weight == 255 && !((Item) entity).ItemData.IsContainer)
++                // Shard: a click on a creature still shows its name overhead (the tooltip is on hover).
++                if (!_world.ClientFeatures.TooltipsEnabled || SerialHelper.IsMobile(Serial) || SerialHelper.IsItem(Serial) && ((Item) entity).IsLocked && ((Item) entity).ItemData.Weight == 255 && !((Item) entity).ItemData.IsContainer)
+                 {
+                     GameActions.SingleClick(_world, Serial);
+                 }
 diff --git a/src/ClassicUO.Client/Game/Managers/MacroManager.cs b/src/ClassicUO.Client/Game/Managers/MacroManager.cs
 index bd14da55c..a37c7b2fa 100644
 --- a/src/ClassicUO.Client/Game/Managers/MacroManager.cs

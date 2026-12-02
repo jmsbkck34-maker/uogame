@@ -81,6 +81,7 @@ namespace Server.Items
 
         private bool ShouldSerializeEnergyBonus() => _energyBonus != 0;
 
+        [InvalidateProperties]
         [SerializableField(7)]
         [SaveFlag(nameof(ShouldSerializeIdentified))]
         [SerializedCommandProperty(AccessLevel.GameMaster)]
@@ -1268,6 +1269,31 @@ namespace Server.Items
         public override void GetProperties(IPropertyList list)
         {
             base.GetProperties(list);
+
+            // Shard: before AOS the magic shows in the name (single click); put it in the tooltip too.
+            if (!Core.AOS)
+            {
+                var isMagicItem = _durability != ArmorDurabilityLevel.Regular ||
+                                  _protectionLevel != ArmorProtectionLevel.Regular;
+                if (isMagicItem && !_identified)
+                {
+                    list.Add("unidentified");
+                }
+                else if (isMagicItem)
+                {
+                    var protection = ProtectionText;
+                    if (protection != null)
+                    {
+                        list.Add($"of {protection}");
+                    }
+
+                    var durability = DurabilityText(out _);
+                    if (durability != null)
+                    {
+                        list.Add(durability);
+                    }
+                }
+            }
 
             if (_crafter != null)
             {

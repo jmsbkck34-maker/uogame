@@ -7,7 +7,8 @@ namespace Server
     {
         public static void Configure()
         {
-            ObjectPropertyList.Enabled = ServerConfiguration.GetSetting("opl.enable", Core.AOS);
+            // Shard: item and creature tooltips on hover in every era (old-style magic names are added to them).
+            ObjectPropertyList.Enabled = ServerConfiguration.GetSetting("opl.enable", true);
             var visibleDamage = ServerConfiguration.GetSetting("visibleDamage", Core.AOS);
             Mobile.VisibleDamageType = visibleDamage ? VisibleDamageType.Related : VisibleDamageType.None;
             Mobile.GuildClickMessage = ServerConfiguration.GetSetting("guildClickMessage", !Core.AOS);

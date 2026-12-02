@@ -2981,6 +2981,39 @@ public abstract partial class BaseWeapon
     {
         base.GetProperties(list);
 
+        // Shard: before AOS the magic shows in the name (single click); put it in the tooltip too.
+        if (!Core.AOS)
+        {
+            var isMagicItem = _durabilityLevel > WeaponDurabilityLevel.Regular ||
+                              _accuracyLevel > WeaponAccuracyLevel.Regular ||
+                              _damageLevel > WeaponDamageLevel.Regular ||
+                              _slayer != SlayerName.None;
+            if (isMagicItem && !_identified)
+            {
+                list.Add("unidentified");
+            }
+            else if (isMagicItem)
+            {
+                var durability = DurabilityText(out _);
+                var accuracy = AccuracyText(out _);
+                var damage = WeaponDamageText;
+                if (damage != null)
+                {
+                    list.Add($"of {damage}");
+                }
+
+                if (accuracy != null)
+                {
+                    list.Add(accuracy);
+                }
+
+                if (durability != null)
+                {
+                    list.Add(durability);
+                }
+            }
+        }
+
         if (_crafter != null)
         {
             list.Add(1050043, _crafter); // crafted by ~1_NAME~
