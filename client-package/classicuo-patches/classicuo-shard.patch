@@ -4568,7 +4568,7 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..24dfbbb2d
+index 000000000..3f1342f9a
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 @@ -0,0 +1,704 @@
@@ -5109,7 +5109,7 @@ index 000000000..24dfbbb2d
 +                    x = _world.Right - g.Width - 12;
 +                    y = _world.Bottom - g.Height - 12;
 +                    break;
-+                case StandardSkillsGump or SkillGumpAdvanced or SpellbookGump:
++                case StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ShardSpellbookGump:
 +                    x = _world.Right - g.Width - 20;
 +                    y = _world.Y + 20;
 +                    break;
@@ -5175,7 +5175,7 @@ index 000000000..24dfbbb2d
 +                    return D(ShardPanel.Bottom, 100, true); // the hotbar: the rest, to the right edge
 +                case WorldMapGump when ShardUi.Available:
 +                    return D(ShardPanel.Right, 90, true); // the rest of the right column, under the quest tracker
-+                case WorldMapGump or JournalGump or PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
++                case WorldMapGump or JournalGump or PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ShardSpellbookGump or ContainerGump
 +                    or GridContainerGump or ProfileGump or MapGump:
 +                    return D(ShardPanel.Popup, 0);
 +            }
@@ -6692,6 +6692,239 @@ index 000000000..b153e0a42
 +        }
 +    }
 +}
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardSpellbookGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardSpellbookGump.cs
+new file mode 100644
+index 000000000..ea478932d
+--- /dev/null
++++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardSpellbookGump.cs
+@@ -0,0 +1,227 @@
++// SPDX-License-Identifier: BSD-2-Clause
++// Shard: the Magery spellbook in our look (ShardUi). Tabs for the eight circles; each circle's spells in two columns
++// with their picture, name, mana, reagents and power words. Spells not in the book are dimmed. Double-click a spell to
++// cast it; drag it out to make a spell button (as the original book). Opened instead of SpellbookGump for a Magery
++// book when shard-ui is installed; follows the book's contents as spells are added.
++
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.RegularExpressions;
++using ClassicUO.Game.Data;
++using ClassicUO.Game.GameObjects;
++using ClassicUO.Game.Managers;
++using ClassicUO.Game.UI.Controls;
++using ClassicUO.Input;
++using ClassicUO.Renderer;
++using Microsoft.Xna.Framework;
++
++namespace ClassicUO.Game.UI.Gumps
++{
++    internal class ShardSpellbookGump : Gump
++    {
++        public const ushort MageryBookGraphic = 0x0EFA;
++        private const int W = 720, H = 560, Top = 132, ColW = 330, RowH = 92;
++        private static readonly int[] ManaByCircle = { 4, 6, 9, 11, 14, 20, 40, 50 };
++        private static int _lastCircle;
++
++        private readonly bool[] _owned = new bool[64];
++        private readonly List<Control> _cells = new List<Control>();
++        private readonly List<ShardRow> _tabs = new List<ShardRow>();
++        private readonly ShardLabel _count;
++        private int _circle;
++        private int _signature;
++        private uint _nextCheck;
++
++        public ShardSpellbookGump(World world, uint book) : base(world, 0, 0)
++        {
++            LocalSerial = book;
++            Width = W;
++            Height = H;
++            CanMove = true;
++            CanCloseWithRightClick = true;
++            AcceptMouseInput = true;
++
++            Add(new ShardBox(0, 0, W, H));
++            Add(new ShardLabel("Spellbook", "heading", 0, 16, W, ShardAlign.Center));
++            Add(new ShardPicture("divider", (W - 200) / 2, 58, 200, 9));
++            Add(new ShardCloseButton(W - 38, 12));
++            Add(_count = new ShardLabel("", "small", 24, 24, 200));
++
++            int tabW = (W - 48) / 8;
++            for (int i = 0; i < 8; i++)
++            {
++                int c = i;
++                var tab = new ShardRow($"{i + 1}", 24 + i * tabW, 76, tabW - 4, 36);
++                tab.Clicked += () => Show(c);
++                tab.SetTooltip(SpellsMagery.CircleNames[i]);
++                _tabs.Add(tab);
++                Add(tab);
++            }
++
++            ReadBook();
++            Show(_lastCircle);
++            Client.Game.Audio.PlaySound(0x0055);
++        }
++
++        public override GumpType GumpType => GumpType.SpellBook;
++
++        private Item Book => World.Items.Get(LocalSerial);
++
++        private void ReadBook()
++        {
++            Array.Clear(_owned);
++            int hash = 17, total = 0;
++            var book = Book;
++            if (book != null)
++            {
++                for (LinkedObject i = book.Items; i != null; i = i.Next)
++                {
++                    int n = ((Item) i).Amount;
++                    if (n > 0 && n <= 64)
++                    {
++                        _owned[n - 1] = true;
++                        hash = hash * 31 + n;
++                        total++;
++                    }
++                }
++            }
++
++            _signature = hash;
++            _count.Text = $"{total} of 64 spells";
++        }
++
++        private void Show(int circle)
++        {
++            _circle = _lastCircle = Math.Clamp(circle, 0, 7);
++            for (int i = 0; i < _tabs.Count; i++)
++            {
++                _tabs[i].Selected = i == _circle;
++            }
++
++            foreach (var c in _cells)
++            {
++                c.Dispose();
++            }
++
++            _cells.Clear();
++            var name = new ShardLabel(SpellsMagery.CircleNames[_circle], "body-gold", 24, Top - 6, W - 48, ShardAlign.Center);
++            _cells.Add(name);
++            Add(name);
++
++            for (int k = 0; k < 8; k++)
++            {
++                int index = _circle * 8 + k;          // 0-based spell number
++                var def = SpellsMagery.GetSpell(index + 1);
++                if (def == null || def == SpellDefinition.EmptySpell)
++                {
++                    continue;
++                }
++
++                var cell = new SpellCell(this, def, _owned[index], ManaByCircle[_circle], 24 + k % 2 * (ColW + 12), Top + 26 + k / 2 * RowH);
++                _cells.Add(cell);
++                Add(cell);
++            }
++        }
++
++        public override void Update()
++        {
++            base.Update();
++            if (IsDisposed)
++            {
++                return;
++            }
++
++            if (Book == null)
++            {
++                Dispose();
++                return;
++            }
++
++            if (Time.Ticks >= _nextCheck)
++            {
++                _nextCheck = Time.Ticks + 500;
++                int before = _signature;
++                ReadBook();
++                if (before != _signature)
++                {
++                    Show(_circle);
++                }
++            }
++        }
++
++        private static string Words(string s) => Regex.Replace(s, "(?<=[a-z])(?=[A-Z])", " ");
++
++        /// <summary>One spell: picture, name, mana, reagents, power words. Double-click casts; drag makes a button.</summary>
++        private sealed class SpellCell : ShardControl
++        {
++            private readonly ShardSpellbookGump _book;
++            private readonly SpellDefinition _def;
++            private readonly bool _owned;
++            private readonly int _mana;
++            private readonly string _regs;
++
++            public SpellCell(ShardSpellbookGump book, SpellDefinition def, bool owned, int mana, int x, int y)
++            {
++                _book = book;
++                _def = def;
++                _owned = owned;
++                _mana = mana;
++                _regs = def.Regs == null ? "" : string.Join(", ", def.Regs.Select(r => Words(r.ToString())));
++                X = x; Y = y; Width = ColW; Height = RowH - 8;
++                AcceptMouseInput = true;
++                CanMove = true;
++                SetTooltip(owned ? "Double-click to cast; drag out to make a spell button" : "Not in your spellbook yet");
++            }
++
++            protected override bool OnMouseDoubleClick(int x, int y, MouseButtonType button)
++            {
++                if (IsLeft(button) && _owned)
++                {
++                    GameActions.CastSpell(_def.ID);
++                    return true;
++                }
++
++                return false;
++            }
++
++            protected override void OnDragBegin(int x, int y)
++            {
++                if (!_owned || UIManager.IsDragging)
++                {
++                    return;
++                }
++
++                // A spell button on the screen, as the original book makes.
++                var gump = new UseSpellButtonGump(_book.World, _def)
++                {
++                    X = Mouse.LClickPosition.X - 22,
++                    Y = Mouse.LClickPosition.Y - 22
++                };
++                UIManager.Add(gump);
++                UIManager.AttemptDragControl(gump, true);
++            }
++
++            protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++            {
++                if (MouseIsOver && _owned)
++                {
++                    ShardUi.DrawNine(b, "row-hover", new Rectangle(x, y, Width, Height), depth);
++                }
++
++                float alpha = _owned ? 1f : 0.35f;
++                ref readonly var icon = ref Client.Game.UO.Gumps.GetGump((ushort) _def.GumpIconID);
++                if (icon.Texture != null)
++                {
++                    b.Draw(icon.Texture, new Rectangle(x + 6, y + 8, 44, 44), icon.UV, ShardUi.Hue(alpha), depth);
++                }
++
++                int tx = x + 60;
++                ShardUi.Font(_owned ? "body" : "body-dim").Draw(b, _def.Name, tx, y + 4, depth, alpha);
++                var small = ShardUi.Font("small");
++                small.Draw(b, $"{_mana} mana  -  {_def.PowerWords}", tx, y + 30, depth, alpha);
++                small.Draw(b, _regs, tx, y + 50, depth, alpha);
++            }
++        }
++    }
++}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs
 index 6c9e0ee47..0d925cc43 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/StatusGump.cs
@@ -6738,10 +6971,33 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..706ec0c2d 100644
+index aa27630c8..0fbae5e1b 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
-@@ -1534,6 +1534,26 @@ namespace ClassicUO.Network
+@@ -1323,6 +1323,22 @@ namespace ClassicUO.Network
+ 
+                 UIManager.GetGump<SpellbookGump>(serial)?.Dispose();
+ 
++                // Shard: the Magery book in our look.
++                if (ClassicUO.Game.UI.Controls.ShardUi.Available
++                    && world.Items.Get(spellBookItem)?.Graphic == ShardSpellbookGump.MageryBookGraphic)
++                {
++                    UIManager.GetGump<ShardSpellbookGump>(spellBookItem)?.Dispose();
++                    var shardBook = new ShardSpellbookGump(world, spellBookItem);
++                    if (!UIManager.GetGumpCachePosition(spellBookItem, out Point shardAt))
++                    {
++                        shardAt = new Point(64, 64);
++                    }
++
++                    shardBook.Location = shardAt;
++                    UIManager.Add(shardBook);
++                    return;
++                }
++
+                 SpellbookGump spellbookGump = new SpellbookGump(world, spellBookItem);
+ 
+                 if (!UIManager.GetGumpCachePosition(spellBookItem, out Point location))
+@@ -1534,6 +1550,26 @@ namespace ClassicUO.Network
                      );
  
                      UIManager.RemovePosition(serial);
@@ -6768,7 +7024,7 @@ index aa27630c8..706ec0c2d 100644
                  }
                  else
                  {
-@@ -4721,6 +4741,43 @@ namespace ClassicUO.Network
+@@ -4721,6 +4757,43 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -6812,7 +7068,7 @@ index aa27630c8..706ec0c2d 100644
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6596,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6612,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  
