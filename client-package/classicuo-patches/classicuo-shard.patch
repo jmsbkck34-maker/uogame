@@ -3368,6 +3368,217 @@ index ee70b2bd5..198e4c40d 100644
                          UIManager.Add(StatusGumpBase.AddStatusGump(World, ScreenCoordinateX, ScreenCoordinateY));
  
                      if (ProfileManager.CurrentProfile.StatusGumpBarMutuallyExclusive)
+diff --git a/src/ClassicUO.Client/Game/UI/Gumps/JournalGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/JournalGump.cs
+index 9a2fa418c..0717c0894 100644
+--- a/src/ClassicUO.Client/Game/UI/Gumps/JournalGump.cs
++++ b/src/ClassicUO.Client/Game/UI/Gumps/JournalGump.cs
+@@ -9,6 +9,7 @@ using ClassicUO.Input;
+ using ClassicUO.Resources;
+ using ClassicUO.Utility.Collections;
+ using System;
++using System.Collections.Generic;
+ using System.Xml;
+ 
+ namespace ClassicUO.Game.UI.Gumps
+@@ -16,19 +17,28 @@ namespace ClassicUO.Game.UI.Gumps
+     internal class JournalGump : Gump
+     {
+         private const int DIFF_Y = 22;
+-        private readonly ExpandableScroll _background;
++        private ExpandableScroll _background;
+         private readonly Checkbox[] _filters_chekboxes = new Checkbox[4];
+-        private readonly GumpPic _gumpPic;
+-        private readonly HitBox _hitBox;
++        private GumpPic _gumpPic;
++        private HitBox _hitBox;
+         private bool _isMinimized;
+-        private readonly RenderedTextList _journalEntries;
+-        private readonly ScrollFlag _scrollBar;
++        private RenderedTextList _journalEntries;
++        private ScrollFlag _scrollBar;
+ 
+         public JournalGump(World world) : base(world, 0, 0)
+         {
+             Height = 300;
+             CanMove = true;
+             CanCloseWithRightClick = true;
++
++            if (ShardUi.Available)
++            {
++                BuildShard();
++                InitializeJournalEntries();
++                World.Journal.EntryAdded += AddJournalEntry;
++                return;
++            }
++
+             Add(_gumpPic = new GumpPic(160, 0, 0x82D, 0));
+ 
+             Add
+@@ -198,12 +208,106 @@ namespace ClassicUO.Game.UI.Gumps
+             World.Journal.EntryAdded += AddJournalEntry;
+         }
+ 
++        // Shard: the journal in our look (ShardUi): navy panel, title, close button, the message list and its
++        // scroll bar, and the four filters as our tick boxes. Same message list as the original. Docked in the game
++        // frame's bottom bar it's resized there (SetSize) and drops the title to give the messages the room.
++        private const int ShardW = 560, ShardH = 440;
++        private ShardBox _shardBox;
++        private ShardLabel _shardTitle;
++        private ShardPicture _shardDivider;
++        private ShardCloseButton _shardClose;
++        private readonly List<ShardCheck> _shardFilters = new List<ShardCheck>();
++
++        private void BuildShard()
++        {
++            Add(_shardBox = new ShardBox(0, 0, ShardW, ShardH));
++            Add(_shardTitle = new ShardLabel("Journal", "heading", 0, 16, ShardW, ShardAlign.Center));
++            Add(_shardDivider = new ShardPicture("divider", (ShardW - 200) / 2, 58, 200, 9));
++            Add(_shardClose = new ShardCloseButton(ShardW - 38, 12));
++
++            _scrollBar = new ScrollFlag(ShardW - 34, 76, 200, true);
++            Add(_journalEntries = new RenderedTextList(24, 76, ShardW - 70, 200, _scrollBar));
++            Add(_scrollBar);
++
++            (string Label, TextType Type, bool On)[] filters =
++            {
++                ("System", TextType.SYSTEM, ProfileManager.CurrentProfile.ShowJournalSystem),
++                ("Objects", TextType.OBJECT, ProfileManager.CurrentProfile.ShowJournalObjects),
++                ("Client", TextType.CLIENT, ProfileManager.CurrentProfile.ShowJournalClient),
++                ("Guild", TextType.GUILD_ALLY, ProfileManager.CurrentProfile.ShowJournalGuildAlly)
++            };
++            foreach (var (label, type, on) in filters)
++            {
++                var c = new ShardCheck(label, 0, 0, on);
++                c.Toggled += v =>
++                {
++                    switch (type)
++                    {
++                        case TextType.SYSTEM: ProfileManager.CurrentProfile.ShowJournalSystem = v; break;
++                        case TextType.OBJECT: ProfileManager.CurrentProfile.ShowJournalObjects = v; break;
++                        case TextType.CLIENT: ProfileManager.CurrentProfile.ShowJournalClient = v; break;
++                        case TextType.GUILD_ALLY: ProfileManager.CurrentProfile.ShowJournalGuildAlly = v; break;
++                    }
++                };
++                Add(c);
++                _shardFilters.Add(c);
++            }
++
++            SetSize(ShardW, ShardH);
++        }
++
++        /// <summary>Our layout at a new size (the game frame docks the journal in its bottom bar).</summary>
++        public void SetSize(int w, int h)
++        {
++            if (_shardBox == null)
++            {
++                return;
++            }
++
++            w = Math.Max(280, w);
++            h = Math.Max(140, h);
++            Width = w;
++            Height = h;
++            _shardBox.Width = w;
++            _shardBox.Height = h;
++
++            bool compact = h < 300; // docked: no title, the messages get the room
++            _shardTitle.IsVisible = _shardDivider.IsVisible = _shardClose.IsVisible = !compact;
++            _shardTitle.Width = w;
++            _shardDivider.X = (w - 200) / 2;
++            _shardClose.X = w - 38;
++
++            int top = compact ? 12 : 76, bottom = compact ? 40 : 58;
++            int listH = Math.Max(40, h - top - bottom);
++            _journalEntries.X = compact ? 16 : 24;
++            _journalEntries.Y = top;
++            _journalEntries.Width = w - _journalEntries.X - 46;
++            _journalEntries.Height = listH;
++            _scrollBar.X = w - 34;
++            _scrollBar.Y = top;
++            _scrollBar.Height = listH;
++
++            int x = _journalEntries.X;
++            foreach (var c in _shardFilters)
++            {
++                c.X = x;
++                c.Y = h - (compact ? 32 : 44);
++                x += c.Width + 22;
++            }
++        }
++
+         public override GumpType GumpType => GumpType.Journal;
+ 
+         public ushort Hue
+         {
+-            get => _background.Hue;
+-            set => _background.Hue = value;
++            get => _background?.Hue ?? 0;
++            set
++            {
++                if (_background != null)
++                {
++                    _background.Hue = value;
++                }
++            }
+         }
+ 
+         public bool IsMinimized
+@@ -211,7 +315,7 @@ namespace ClassicUO.Game.UI.Gumps
+             get => _isMinimized;
+             set
+             {
+-                if (_isMinimized != value)
++                if (_isMinimized != value && _gumpPic != null)
+                 {
+                     _isMinimized = value;
+ 
+@@ -253,6 +357,11 @@ namespace ClassicUO.Game.UI.Gumps
+         {
+             base.Update();
+ 
++            if (_background == null)
++            {
++                return; // our layout is fixed (BuildShard)
++            }
++
+             WantUpdateSize = true;
+             _journalEntries.Height = Height - (98 + DIFF_Y);
+ 
+@@ -291,7 +400,7 @@ namespace ClassicUO.Game.UI.Gumps
+         public override void Save(XmlTextWriter writer)
+         {
+             base.Save(writer);
+-            writer.WriteAttributeString("height", _background.SpecialHeight.ToString());
++            writer.WriteAttributeString("height", (_background?.SpecialHeight ?? Height).ToString());
+             writer.WriteAttributeString("isminimized", IsMinimized.ToString());
+         }
+ 
+@@ -299,6 +408,11 @@ namespace ClassicUO.Game.UI.Gumps
+         {
+             base.Restore(xml);
+ 
++            if (_background == null)
++            {
++                return;
++            }
++
+             _background.Height = _background.SpecialHeight = int.Parse(xml.GetAttribute("height"));
+             IsMinimized = bool.Parse(xml.GetAttribute("isminimized"));
+         }
+@@ -393,6 +507,13 @@ namespace ClassicUO.Game.UI.Gumps
+                             {
+                                 int yy = height - _scrollBar.Value;
+ 
++                                if (yy < 0 && ShardUi.Available)
++                                {
++                                    // Shard: only whole lines; a half-scrolled line is left out.
++                                    height += t.Height;
++                                    continue;
++                                }
++
+                                 if (yy < 0)
+                                 {
+                                     // this entry starts above the renderable area, but exists partially within it.
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
 index 83aa2b94e..1900589c6 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/Login/LoadingGump.cs
@@ -4321,10 +4532,10 @@ index 000000000..4a25a42c2
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
 new file mode 100644
-index 000000000..5c5b448b3
+index 000000000..b04ea6b43
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardFrameGump.cs
-@@ -0,0 +1,609 @@
+@@ -0,0 +1,681 @@
 +// Shard: one game UI. The world sits in a window in the middle; decorated panels on the left, right and bottom
 +// hold everything else in fixed places, and pop-up windows open at fixed spots over the world.
 +//
@@ -4418,10 +4629,30 @@ index 000000000..5c5b448b3
 +
 +            UIManager.GetGump<BuffGump>()?.Dispose(); // replaced by the buffs panel
 +
-+            if (UIManager.GetGump<ResizableJournal>() == null)
++            // A filled-out screen on every login: journal, minimap, and your backpack once the server has sent it.
++            if (UIManager.GetGump<ResizableJournal>() == null && UIManager.GetGump<JournalGump>() == null)
 +            {
 +                GameActions.OpenJournal(world);
 +            }
++
++            if (UIManager.GetGump<MiniMapGump>() == null)
++            {
++                GameActions.OpenMiniMap(world);
++            }
++
++            if (UIManager.GetGump<WorldMapGump>() == null)
++            {
++                GameActions.OpenWorldMap(world);
++            }
++
++            // The hotbar (counter bar) fills the right end of the bottom bar, so every spot shows what it's for.
++            ProfileManager.CurrentProfile.CounterBarEnabled = true;
++            if (UIManager.GetGump<CounterBarGump>() == null)
++            {
++                UIManager.Add(new CounterBarGump(world, 200, 200, ProfileManager.CurrentProfile.CounterBarCellSize));
++            }
++
++            ShardFrameGump.OpenBackpackAt = Time.Ticks + 2500;
 +
 +            ProfileManager.CurrentProfile.TopbarGumpIsDisabled = true;
 +            ProfileManager.CurrentProfile.ShowInfoBar = false;
@@ -4464,6 +4695,7 @@ index 000000000..5c5b448b3
 +        private Point _screen;
 +        private Rectangle _world, _leftArea, _rightArea, _bottomArea;
 +        private readonly HashSet<Gump> _placedPopups = new();
++        internal static uint OpenBackpackAt; // set on login (ShardFrame.Open): open the backpack once it has arrived
 +        private int _popupCascade;
 +
 +        public ShardFrameGump(World world) : base(world, 0, 0)
@@ -4509,6 +4741,16 @@ index 000000000..5c5b448b3
 +        public override void Update()
 +        {
 +            base.Update();
++
++            if (OpenBackpackAt != 0 && Time.Ticks >= OpenBackpackAt)
++            {
++                OpenBackpackAt = 0;
++                var pack = World.Player?.FindItemByLayer(Data.Layer.Backpack);
++                if (pack != null && UIManager.GetGump<ContainerGump>(pack.Serial) == null && UIManager.GetGump<GridContainerGump>(pack.Serial) == null)
++                {
++                    GameActions.OpenBackpack(World);
++                }
++            }
 +            if (IsDisposed || World?.Player == null)
 +            {
 +                return;
@@ -4595,6 +4837,27 @@ index 000000000..5c5b448b3
 +            _docked.Clear();
 +            var backpack = World.Player.FindItemByLayer(Layer.Backpack);
 +
++            // One of each docked window: the frame opens them on login and the client also reopens the ones saved
++            // from last time, which made two journals (or maps, hotbars).
++            var seen = new HashSet<Type>();
++            List<Gump> extra = null;
++            foreach (var g in UIManager.Gumps)
++            {
++                if (!g.IsDisposed && g is JournalGump or ResizableJournal or MiniMapGump or WorldMapGump or CounterBarGump
++                    or ShardBuffPanelGump or ShardPlayerBarGump && !seen.Add(g.GetType()))
++                {
++                    (extra ??= new List<Gump>()).Add(g);
++                }
++            }
++
++            if (extra != null)
++            {
++                foreach (var g in extra)
++                {
++                    g.Dispose();
++                }
++            }
++
 +            foreach (var g in UIManager.Gumps)
 +            {
 +                if (g == this || g.IsDisposed || g is WorldViewportGump)
@@ -4618,7 +4881,12 @@ index 000000000..5c5b448b3
 +                _docked.Add(d);
 +            }
 +
-+            _docked.Sort((a, b) => a.Panel != b.Panel ? a.Panel.CompareTo(b.Panel) : a.Order.CompareTo(b.Order));
++            // In the right column the filling window (the world map) comes after everything else, whatever its order,
++            // so server panels that arrive later (assist, trackers) stack above it instead of covering it.
++            _docked.Sort((a, b) =>
++                a.Panel != b.Panel ? a.Panel.CompareTo(b.Panel)
++                : a.Panel == ShardPanel.Right && a.Fill != b.Fill ? a.Fill.CompareTo(b.Fill)
++                : a.Order.CompareTo(b.Order));
 +
 +            int leftY = _leftArea.Y + Pad, rightY = _rightArea.Y + Pad;
 +            int flowX = _bottomArea.X + Pad, flowY = _bottomArea.Y + Pad, rowH = 0;
@@ -4637,12 +4905,17 @@ index 000000000..5c5b448b3
 +                        leftY = _leftArea.Bottom;
 +                        break;
 +                    case ShardPanel.Left:
++                        if (g is ShardBuffPanelGump buffs)
++                        {
++                            buffs.SetSize(_leftArea.Width - Pad * 2, 70);
++                        }
++
 +                        at = new Point(_leftArea.X + Pad, leftY);
 +                        leftY += g.Height + Gap;
 +                        break;
 +                    case ShardPanel.Right when d.Fill:
 +                        {
-+                            var top = Math.Max(rightY, _rightArea.Y + _rightArea.Height / 2);
++                            var top = rightY; // right under the last panel above it
 +                            Fit(g, new Point(_rightArea.Width - Pad * 2, _rightArea.Bottom - Pad - top));
 +                            at = new Point(_rightArea.X + Pad, top);
 +                            break;
@@ -4737,6 +5010,12 @@ index 000000000..5c5b448b3
 +                return;
 +            }
 +
++            if (g is JournalGump jg)
++            {
++                jg.SetSize(size.X, size.Y);
++                return;
++            }
++
 +            if (g is ResizableGump r && (g.Width != size.X || g.Height != size.Y))
 +            {
 +                r.ResizeWindow(size);
@@ -4822,17 +5101,21 @@ index 000000000..5c5b448b3
 +                    return default;
 +                // The bottom bar, left to right: backpack | buffs | gear (server, order 20) | journal | hotbar.
 +                case GridContainerGump or ContainerGump when g.LocalSerial == backpack && backpack != 0:
-+                    return D(ShardPanel.Bottom, 0, true, 0.30f);
++                    return D(ShardPanel.Bottom, 0, true, 0.24f);
 +                case ShardBuffPanelGump:
-+                    return D(ShardPanel.Bottom, 10, true, 0.15f);
++                    return D(ShardPanel.Left, 0); // a slim strip above your nameplate
 +                case ResizableJournal:
 +                    return D(ShardPanel.Bottom, 30, true, 0.20f);
++                case JournalGump when ShardUi.Available:
++                    return D(ShardPanel.Bottom, 30, true, 0.30f); // our journal lives in the bottom bar
 +                case BaseHealthBarGump:
 +                    return D(ShardPanel.Right, 60); // targets and others, stacked
 +                case MiniMapGump:
 +                    return D(ShardPanel.Right, 0);
 +                case CounterBarGump:
 +                    return D(ShardPanel.Bottom, 100, true); // the hotbar: the rest, to the right edge
++                case WorldMapGump when ShardUi.Available:
++                    return D(ShardPanel.Right, 90, true); // the rest of the right column, under the quest tracker
 +                case WorldMapGump or JournalGump or PaperDollGump or StandardSkillsGump or SkillGumpAdvanced or SpellbookGump or ContainerGump
 +                    or GridContainerGump or ProfileGump or MapGump:
 +                    return D(ShardPanel.Popup, 0);
@@ -5989,10 +6272,10 @@ index 000000000..76ba788a6
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..c3883dc7b
+index 000000000..b153e0a42
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
-@@ -0,0 +1,356 @@
+@@ -0,0 +1,357 @@
 +// Shard: your own nameplate, and the game's only status window. Name, health / mana / stamina bars, Str / Dex / Int
 +// with their raise / lower / lock marker (click to change), the info bar's values (whatever you picked for the info bar
 +// in Options: armour, weight, gold, followers...), and the buttons of ClassicUO's top menu bar. With the game frame on it
@@ -6067,7 +6350,8 @@ index 000000000..c3883dc7b
 +            ("Minimap", w => GameActions.OpenMiniMap(w)),
 +            ("World map", w => GameActions.OpenWorldMap(w)),
 +            ("Options", w => GameActions.OpenSettings(w)),
-+            ("Help", w => GameActions.RequestHelp())
++            ("Help", w => GameActions.RequestHelp()),
++            ("Log out", w => Client.Game.GetScene<Scenes.GameScene>()?.RequestQuitGame())
 +        };
 +
 +        private void BuildInfo()
