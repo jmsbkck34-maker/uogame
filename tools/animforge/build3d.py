@@ -38,33 +38,40 @@ ACTIONS = {
     "run_unarmed": (8, ["run", "Running"], {}),
     "run_armed": (8, ["run_armed", "Sword And Shield Run"], {}),
     "walk_warmode": (8, ["walk_warmode", "Sword And Shield Walk", "walk_armed"], {}),
-    "stand_onehanded": (1, ["stand_onehanded", "Sword And Shield Idle"], {"t0": 0, "t1": 0.01}),
+    "stand_onehanded": (1, ["stand_onehanded", "Sword And Shield Idle", "Fight Idle"], {"t0": 0, "t1": 0.01}),
     "stand_twohanded": (1, ["stand_twohanded", "Great Sword Idle"], {"t0": 0, "t1": 0.01}),
     "attack_onehanded": (7, ["slash", "Sword And Shield Slash"], {}),
     "attack_unarmed1": (7, ["attack_unarmed1", "Punching"], {}),
-    "attack_unarmed2": (7, ["attack_unarmed2", "Hook Punch"], {}),
-    "attack_twohanded_down": (6, ["attack_twohanded_down", "Great Sword Slash"], {}),
+    "attack_unarmed2": (7, ["attack_unarmed2", "Hook Punch", "Punching Bag"], {}),
+    "attack_twohanded_down": (6, ["attack_twohanded_down", "Great Sword Slash", "Great Sword Attack"], {}),
     "attack_twohanded_wide": (6, ["attack_twohanded_wide", "Great Sword High Spin Attack", "Sword And Shield Slash upslash"], {}),
-    "attack_twohanded_jab": (6, ["attack_twohanded_jab", "Standing Melee Attack Horizontal"], {}),
+    "attack_twohanded_jab": (6, ["attack_twohanded_jab", "Bayonet Stab", "Standing Melee Attack Horizontal"], {}),
     "attack_bow": (6, ["attack_bow", "Standing Draw Arrow"], {}),
-    "attack_crossbow": (6, ["attack_crossbow", "Shooting Arrow"], {}),
-    "cast_directed": (6, ["cast_directed", "Standing 1H Magic Attack 01"], {}),
-    "cast_area": (6, ["cast_area", "Standing 2H Magic Area Attack 01"], {}),
-    "gethit": (6, ["gethit", "Hit Reaction"], {}),
+    "attack_crossbow": (6, ["attack_crossbow", "Shooting Arrow", "Firing Rifle"], {}),
+    "cast_directed": (6, ["cast_directed", "Standing 1H Magic Attack 01", "standing 1H cast spell 01"], {}),
+    "cast_area": (6, ["cast_area", "Standing 2H Magic Area Attack 01", "Standing 2H Cast Spell 01", "Standing 2H Magic Attack 01"], {}),
+    "gethit": (6, ["gethit", "Hit Reaction", "Reaction"], {}),
     "die1": (6, ["die1", "Dying", "Sword And Shield Death"], {"end": True}),
-    "die2": (6, ["die2", "Falling Back Death"], {"end": True}),
-    "fidget1": (6, ["fidget1", "Looking Around"], {}),
-    "fidget2": (6, ["fidget2", "Bored"], {}),
-    "fidget3": (6, ["fidget3", "Arm Stretching"], {}),
+    "die2": (6, ["die2", "Falling Back Death", "Dying Backwards"], {"end": True}),
+    "fidget1": (6, ["fidget1", "Looking Around", "Happy Idle"], {}),
+    "fidget2": (6, ["fidget2", "Bored", "Sad Idle"], {}),
+    "fidget3": (6, ["fidget3", "Arm Stretching", "Fight Idle"], {}),
     "emote_bow": (6, ["emote_bow", "Quick Formal Bow"], {}),
     "emote_salute": (6, ["emote_salute", "Salute"], {}),
+    # mounted: a sitting pose over the saddle (the client draws the horse under shard bodies)
+    "onmount_stand": (1, ["ride", "Male Sitting Pose"], {"t0": 0, "t1": 0.01}),
+    "onmount_ride_slow": (6, ["ride", "Male Sitting Pose"], {}),
+    "onmount_ride_fast": (6, ["ride", "Male Sitting Pose"], {}),
 }
 
 PY = str(Path.home() / ".cache/spritecast/venv/Scripts/python.exe")
 
 
 def find_moves(mixamo):
-    files = {f.stem.lower(): f for f in mixamo.glob("*.fbx")}
+    files = {}
+    for f in sorted(mixamo.rglob("*.fbx"), key=lambda f: len(f.parts)):  # top-level files win over packs
+        if f.stem.lower() not in files and f.stem.lower() not in ("base", "leather", "studded", "chain", "plate", "bone"):
+            files[f.stem.lower()] = f
     found = {}
     for action, (frames, names, opts) in ACTIONS.items():
         for n in names:
