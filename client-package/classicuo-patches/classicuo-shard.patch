@@ -1494,10 +1494,10 @@ index 000000000..8c1fa39fd
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
 new file mode 100644
-index 000000000..5574132ec
+index 000000000..7ddf87e86
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Controls/ShardUi.cs
-@@ -0,0 +1,942 @@
+@@ -0,0 +1,973 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: the look of every screen before you're in the game (sign in, worlds, characters, creation, messages).
 +// Pieces come from <client>/Data/Client/shard-ui (uogame tools/loginui): paintings, 9-slice panels and buttons
@@ -2301,6 +2301,37 @@ index 000000000..5574132ec
 +            var f = ShardUi.Font("body");
 +            string s = _items[Index];
 +            f.Draw(b, s, x + (Width - f.Measure(s)) / 2, y + (Height - f.Ascent) / 2 - 4, depth);
++        }
++    }
++
++    /// <summary>The close button in a window's top-right corner: an X, gold when pointed at. Closes its gump.</summary>
++    internal class ShardCloseButton : ShardControl
++    {
++        public ShardCloseButton(int x, int y)
++        {
++            X = x; Y = y; Width = 26; Height = 26;
++            AcceptMouseInput = true;
++            SetTooltip("Close");
++        }
++
++        protected override void OnMouseUp(int x, int y, MouseButtonType button)
++        {
++            if (IsLeft(button) && MouseIsOver)
++            {
++                Client.Game.Audio.PlaySound(0x0041);
++                RootParent?.Dispose();
++            }
++        }
++
++        protected override void Draw(UltimaBatcher2D b, int x, int y, float depth)
++        {
++            var c = MouseIsOver ? new Color(255, 236, 180) : new Color(170, 150, 110);
++            // Two diagonal strokes, drawn as small squares.
++            for (int i = 0; i < 14; i++)
++            {
++                ShardUi.DrawRect(b, new Rectangle(x + 6 + i, y + 6 + i, 2, 2), c, depth);
++                ShardUi.DrawRect(b, new Rectangle(x + 19 - i, y + 6 + i, 2, 2), c, depth);
++            }
 +        }
 +    }
 +
@@ -3906,7 +3937,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..3f2db849b 100644
+index dff3b7402..24898330e 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
@@ -3960,7 +3991,7 @@ index dff3b7402..3f2db849b 100644
              foreach (var slot in _slots)
                  Add(slot);
  
-@@ -319,6 +340,110 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -319,6 +340,111 @@ namespace ClassicUO.Game.UI.Gumps
              RequestUpdateContents();
          }
  
@@ -3974,6 +4005,7 @@ index dff3b7402..3f2db849b 100644
 +            Width = ShardW;
 +            Height = ShardH;
 +            Add(new ShardBox(0, 0, ShardW, ShardH));
++            Add(new ShardCloseButton(ShardW - 38, 12));
 +
 +            // Name and title (the server's title line, e.g. "Boss, the Archmage").
 +            _titleLabel = new Label("", false, 0x0386, 0, font: 1) { X = 0, Y = 0, IsVisible = false };
@@ -3984,7 +4016,7 @@ index dff3b7402..3f2db849b 100644
 +            int dollX = 44, dollY = 58;
 +            void Btn(string text, Buttons id, int row)
 +            {
-+                var b = new ShardButton(text, ShardW - 138, dollY + row * 40, 118, 34);
++                var b = new ShardButton(text, ShardW - 156, dollY + row * 40, 140, 34);
 +                b.Clicked += () => OnButtonClick((int)id);
 +                Add(b);
 +                if (id == Buttons.PeaceWarToggle)
@@ -4071,7 +4103,7 @@ index dff3b7402..3f2db849b 100644
          private void _picBase_MouseDoubleClick(object sender, MouseDoubleClickEventArgs e)
          {
              if (e.Button == MouseButtonType.Left && IsMinimized)
-@@ -330,6 +455,10 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -330,6 +456,10 @@ namespace ClassicUO.Game.UI.Gumps
          public void UpdateTitle(string text)
          {
              _titleLabel.Text = text;
@@ -4082,7 +4114,7 @@ index dff3b7402..3f2db849b 100644
          }
  
          private void VirtueMenu_MouseDoubleClickEvent(object sender, MouseDoubleClickEventArgs args)
-@@ -397,9 +526,17 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -397,9 +527,17 @@ namespace ClassicUO.Game.UI.Gumps
              {
                  _isWarMode = mobile.InWarMode;
                  ushort[] btngumps = _isWarMode ? WarModeBtnGumps : PeaceModeBtnGumps;
@@ -4100,7 +4132,7 @@ index dff3b7402..3f2db849b 100644
              }
  
              base.Update();
-@@ -625,7 +762,11 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -625,7 +763,11 @@ namespace ClassicUO.Game.UI.Gumps
  
                  case Buttons.Status:
  
@@ -5957,10 +5989,10 @@ index 000000000..76ba788a6
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
 new file mode 100644
-index 000000000..1b4c1a21c
+index 000000000..c3883dc7b
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardPlayerBarGump.cs
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,356 @@
 +// Shard: your own nameplate, and the game's only status window. Name, health / mana / stamina bars, Str / Dex / Int
 +// with their raise / lower / lock marker (click to change), the info bar's values (whatever you picked for the info bar
 +// in Options: armour, weight, gold, followers...), and the buttons of ClassicUO's top menu bar. With the game frame on it
@@ -6060,13 +6092,19 @@ index 000000000..1b4c1a21c
 +
 +            y += 30;
 +
-+            // The info bar's entries, minus what the bars already show.
-+            var items = new List<InfoBarItem>();
++            // Armour, weight and followers always; then the info bar's other entries (minus what the bars show).
++            var items = new List<(InfoBarVars Var, string Label)>
++            {
++                (InfoBarVars.Armor, "Armour"),
++                (InfoBarVars.Followers, "Followers"),
++                (InfoBarVars.Weight, "Weight")
++            };
 +            foreach (var it in World.InfoBars.GetInfoBars())
 +            {
-+                if (it.var is not (InfoBarVars.HP or InfoBarVars.Mana or InfoBarVars.Stamina or InfoBarVars.NameNotoriety))
++                if (it.var is not (InfoBarVars.HP or InfoBarVars.Mana or InfoBarVars.Stamina or InfoBarVars.NameNotoriety
++                    or InfoBarVars.Armor or InfoBarVars.Followers or InfoBarVars.Weight))
 +                {
-+                    items.Add(it);
++                    items.Add((it.var, it.label));
 +                }
 +            }
 +
@@ -6084,7 +6122,7 @@ index 000000000..1b4c1a21c
 +                var label = new ShardLabel("", "small", Pad + col * colW, y, colW - 4);
 +                Add(label);
 +                _dynamic.Add(label);
-+                _info.Add((label, it.var, it.label));
++                _info.Add((label, it.Var, it.Label));
 +            }
 +
 +            if (items.Count > 0)
@@ -6092,18 +6130,19 @@ index 000000000..1b4c1a21c
 +                y += 26;
 +            }
 +
-+            // The menu bar's buttons, two rows of four.
-+            int bw = (W - 2 * Pad - 9) / 4;
++            // The menu bar's buttons, three to a row.
++            const int perRow = 3;
++            int bw = (W - 2 * Pad - 2 * 4) / perRow;
 +            for (int i = 0; i < Buttons.Length; i++)
 +            {
 +                var (text, act) = Buttons[i];
-+                var b = new MiniButton(text, Pad + (i % 4) * (bw + 3), y + (i / 4) * 27, bw, 24);
++                var b = new MiniButton(text, Pad + (i % perRow) * (bw + 4), y + (i / perRow) * 27, bw, 24);
 +                b.Clicked += () => act(World);
 +                Add(b);
 +                _dynamic.Add(b);
 +            }
 +
-+            y += 2 * 27 + 10;
++            y += (Buttons.Length + perRow - 1) / perRow * 27 + 10;
 +            Width = W;
 +            Height = y;
 +            _back.Height = y;
