@@ -181,7 +181,7 @@ index 3e05739e9..11071a752 100644
              }
  
 diff --git a/src/ClassicUO.Assets/UOFileManager.cs b/src/ClassicUO.Assets/UOFileManager.cs
-index 0dfac5283..92686e081 100644
+index 0dfac5283..2d340c410 100644
 --- a/src/ClassicUO.Assets/UOFileManager.cs
 +++ b/src/ClassicUO.Assets/UOFileManager.cs
 @@ -5,6 +5,7 @@ using ClassicUO.Utility;
@@ -192,7 +192,7 @@ index 0dfac5283..92686e081 100644
  using System.Diagnostics;
  using System.IO;
  using System.Runtime.InteropServices;
-@@ -99,6 +100,59 @@ namespace ClassicUO.Assets
+@@ -99,6 +100,62 @@ namespace ClassicUO.Assets
              Professions.Dispose();
              TileArt.Dispose();
              StringDictionary.Dispose();
@@ -210,6 +210,9 @@ index 0dfac5283..92686e081 100644
 +
 +        /// <summary>Shard: the content pack folder, or null when none is configured.</summary>
 +        public string ShardPackPath => _overrideMap.TryGetValue("shardpack", out string dir) ? dir : null;
++
++        /// <summary>Shard: whether an entry comes from our own pack (not the player's UO files).</summary>
++        public bool IsShardPackEntry(in UOFileIndex entry) => entry.File != null && _shardPackFiles.Contains(entry.File);
 +
 +        public int ApplyShardPack(UOFile target, string name)
 +        {
@@ -1345,7 +1348,7 @@ index 2a7695f8c..e0f0d58ee 100644
              {
                  Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
-index 813d1ec8c..7482cf4ad 100644
+index 813d1ec8c..55ff558ab 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 +++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 @@ -111,6 +111,17 @@ namespace ClassicUO.Game.UI.Controls
@@ -1366,7 +1369,7 @@ index 813d1ec8c..7482cf4ad 100644
              // body
              Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
  
-@@ -310,6 +321,21 @@ namespace ClassicUO.Game.UI.Controls
+@@ -310,6 +321,30 @@ namespace ClassicUO.Game.UI.Controls
              _updateUI = true;
          }
  
@@ -1381,6 +1384,15 @@ index 813d1ec8c..7482cf4ad 100644
 +            }
 +
 +            ushort id = (ushort)(SHARD_PORTRAIT_BASE + graphic - 1000);
++
++            // Only our own portraits: for a body without one (a staff body, say) the same number can hold an unrelated
++            // picture from the player's UO files, which showed a stranger in the paperdoll.
++            var files = Client.Game.UO.FileManager;
++            var gumps = files.Gumps.File;
++            if (gumps == null || id >= gumps.Entries.Length || !files.IsShardPackEntry(gumps.Entries[id]))
++            {
++                return 0;
++            }
 +
 +            return Client.Game.UO.Gumps.GetGump(id).Texture != null ? id : (ushort)0;
 +        }
