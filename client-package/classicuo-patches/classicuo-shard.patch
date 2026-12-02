@@ -686,7 +686,7 @@ index 3fe3530f7..f39c02344 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..8720bd554
+index 000000000..013d0cf4a
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 @@ -0,0 +1,489 @@
@@ -1098,7 +1098,7 @@ index 000000000..8720bd554
 +                if (material != null && set.Layers.TryGetValue((material, dir, slot), out var tex))
 +                {
 +                    worn[slot] = (tex, item);
-+                    if (slot == "head" && material != "leather")
++                    if (slot == "head" && material is "plate" or "bone") // closed helms; leather, studded and mail show the face
 +                    {
 +                        closedHelmet = true;
 +                    }
