@@ -1,0 +1,14 @@
+{
+ "note": "3D armour layer bodies per body, material and slot (build3d.py)",
+ "bodies": {
+  "1072": {
+   "leather": {
+    "legs": 1860,
+    "chest": 1861,
+    "arms": 1862,
+    "hands": 1863,
+    "head": 1864
+   }
+  }
+ }
+}

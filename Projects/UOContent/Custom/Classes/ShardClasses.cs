@@ -670,6 +670,19 @@ public static class ShardClasses
             }
         });
 
+        CommandSystem.Register("Look", AccessLevel.Player, e =>
+        {
+            if (e.Mobile is PlayerMobile pm)
+            {
+                SetLook(pm, CurrentLook(pm) switch
+                {
+                    Look.Class => Look.Preclass,
+                    Look.Preclass => Look.Gear,
+                    _ => Look.Class
+                });
+            }
+        });
+
         CommandSystem.Register("PreClass", AccessLevel.Player, e =>
         {
             if (e.Mobile is PlayerMobile pm)

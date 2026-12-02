@@ -1,0 +1,185 @@
+"""Builds the 3D pre-class character into game art: the body, every armour piece as its own layer, and the hand grips.
+
+    C:/Users/jmsbl/.cache/spritecast/venv/Scripts/python.exe tools/animforge/build3d.py [--char preclass-male] [--only base,leather]
+
+From tools/animforge/3d/<char>/mixamo/ (Mixamo rigs and moves - kept out of git):
+  base.fbx                    the plain body, rigged ("With Skin")
+  leather.fbx, studded.fbx, chain.fbx, plate.fbx, bone.fbx   the same body in each armour set, rigged
+  the moves ("Without Skin"), by Mixamo's name or the action's own name (see ACTIONS)
+Writes:
+  models/<body model>/<action>/<dir>/NN.png          the body (missing actions borrow at build time, as for any model)
+  models/armor3d-<char>-<material>-<slot>/...       one people-kind model per material and slot: only that piece's pixels
+  client-package/classicuo-patches/requests/player-armor/layers.json   body -> material -> slot -> armour layer body
+  client-package/classicuo-patches/requests/player-armor/moving.json   per-frame weapon grips (from the 3D hands)
+Then run animforge.py build as usual.
+"""
+import argparse, json, math, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import animforge  # noqa: E402
+import animmul as am  # noqa: E402
+
+CHARS = {
+    # 3D character -> (body model folder, body number, first armour layer body)
+    "preclass-male": ("preclass-human", 1072, 1860),
+}
+MATERIALS = ["leather", "studded", "chain", "plate", "bone"]
+MAT_NAME = {"chain": "chainmail"}  # the client's material names
+SLOTS = ["legs", "chest", "arms", "hands", "head"]
+
+# action -> (frames, candidate move files (first found wins), options)
+ACTIONS = {
+    "stand": (1, ["idle", "Idle", "Standing Idle"], {"t0": 0, "t1": 0.01}),
+    "walk_unarmed": (8, ["walk", "Walking"], {}),
+    "walk_armed": (8, ["walk_armed", "Sword And Shield Walk"], {}),
+    "run_unarmed": (8, ["run", "Running"], {}),
+    "run_armed": (8, ["run_armed", "Sword And Shield Run"], {}),
+    "walk_warmode": (8, ["walk_warmode", "Sword And Shield Walk", "walk_armed"], {}),
+    "stand_onehanded": (1, ["stand_onehanded", "Sword And Shield Idle"], {"t0": 0, "t1": 0.01}),
+    "stand_twohanded": (1, ["stand_twohanded", "Great Sword Idle"], {"t0": 0, "t1": 0.01}),
+    "attack_onehanded": (7, ["slash", "Sword And Shield Slash"], {}),
+    "attack_unarmed1": (7, ["attack_unarmed1", "Punching"], {}),
+    "attack_unarmed2": (7, ["attack_unarmed2", "Hook Punch"], {}),
+    "attack_twohanded_down": (6, ["attack_twohanded_down", "Great Sword Slash"], {}),
+    "attack_twohanded_wide": (6, ["attack_twohanded_wide", "Great Sword High Spin Attack", "Sword And Shield Slash upslash"], {}),
+    "attack_twohanded_jab": (6, ["attack_twohanded_jab", "Standing Melee Attack Horizontal"], {}),
+    "attack_bow": (6, ["attack_bow", "Standing Draw Arrow"], {}),
+    "attack_crossbow": (6, ["attack_crossbow", "Shooting Arrow"], {}),
+    "cast_directed": (6, ["cast_directed", "Standing 1H Magic Attack 01"], {}),
+    "cast_area": (6, ["cast_area", "Standing 2H Magic Area Attack 01"], {}),
+    "gethit": (6, ["gethit", "Hit Reaction"], {}),
+    "die1": (6, ["die1", "Dying", "Sword And Shield Death"], {"end": True}),
+    "die2": (6, ["die2", "Falling Back Death"], {"end": True}),
+    "fidget1": (6, ["fidget1", "Looking Around"], {}),
+    "fidget2": (6, ["fidget2", "Bored"], {}),
+    "fidget3": (6, ["fidget3", "Arm Stretching"], {}),
+    "emote_bow": (6, ["emote_bow", "Quick Formal Bow"], {}),
+    "emote_salute": (6, ["emote_salute", "Salute"], {}),
+}
+
+PY = str(Path.home() / ".cache/spritecast/venv/Scripts/python.exe")
+
+
+def find_moves(mixamo):
+    files = {f.stem.lower(): f for f in mixamo.glob("*.fbx")}
+    found = {}
+    for action, (frames, names, opts) in ACTIONS.items():
+        for n in names:
+            if n.lower() in files:
+                found[action] = files[n.lower()]
+                break
+    return found
+
+
+def spec_for(character, moves, out, layer=None):
+    actions = {}
+    for action, path in moves.items():
+        frames, _, opts = ACTIONS[action]
+        cfg = {"clip": str(path).replace("\\", "/"), "frames": frames}
+        if "t0" in opts:
+            cfg["t0"], cfg["t1"] = opts["t0"], opts["t1"]
+        if opts.get("end"):
+            cfg["end"] = True
+        actions[action] = cfg
+    spec = {"character": str(character).replace("\\", "/"), "out": str(out).replace("\\", "/"), "actions": actions}
+    if layer:
+        spec["layer"] = str(layer).replace("\\", "/")
+    return spec
+
+
+def render(spec):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(spec, f)
+        path = f.name
+    subprocess.run([PY, str(HERE / "render3d.py"), path], check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--char", default="preclass-male")
+    ap.add_argument("--only", help="base and/or materials, e.g. base,leather")
+    a = ap.parse_args()
+    model_name, body, first_layer = CHARS[a.char]
+    src = HERE / "3d" / a.char / "mixamo"
+    moves = find_moves(src)
+    print(f"{len(moves)} actions have a move: {', '.join(moves)}")
+    only = set(a.only.split(",")) if a.only else None
+    model_dir = HERE / "models" / model_name
+
+    if not only or "base" in only:
+        # the body: clear the old action folders (they're in git), render the new ones
+        for d in model_dir.iterdir():
+            if d.is_dir():
+                shutil.rmtree(d)
+        render(spec_for(src / "base.fbx", moves, model_dir))
+        shutil.move(str(model_dir / "hands.json"), str(HERE / "3d" / a.char / "hands.json"))
+
+    layers = {}
+    for mi, mat in enumerate(MATERIALS):
+        rig = src / f"{mat}.fbx"
+        if not rig.exists() or (only and mat not in only):
+            if rig.exists():
+                layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
+            continue
+        tmp = Path(tempfile.mkdtemp())
+        render(spec_for(rig, moves, tmp, layer=model_dir))
+        for si, slot in enumerate(SLOTS):
+            n = first_layer + mi * 5 + si
+            md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"
+            if md.exists():
+                shutil.rmtree(md)
+            for action in moves:
+                for d in am.DIRECTIONS:
+                    o = md / action / d
+                    o.mkdir(parents=True, exist_ok=True)
+                    for f in sorted((tmp / action / d).glob(f"*-{slot}.png")):
+                        shutil.copy(f, o / (f.name.split("-")[0] + ".png"))
+            (md / "model.json").write_text(json.dumps({
+                "name": f"{a.char} {mat} {slot} (3D armour layer)", "body": n, "kind": "people", "anchor": [72, 82]}, indent=2))
+        layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
+        shutil.rmtree(tmp)
+
+    req = REPO / "client-package" / "classicuo-patches" / "requests" / "player-armor"
+    lj = req / "layers.json"
+    allx = json.loads(lj.read_text()) if lj.exists() else {"note": "3D armour layer bodies per body, material and slot (build3d.py)", "bodies": {}}
+    allx["bodies"].setdefault(str(body), {}).update(layers)
+    lj.write_text(json.dumps(allx, indent=1))
+
+    # weapon grips for every action the client can play: borrowed actions use the grips of the action they borrow
+    hands = json.loads((HERE / "3d" / a.char / "hands.json").read_text())
+    model = animforge.load_model(str(model_dir))
+    resolved = animforge.resolve(model)
+    grips = {}
+    for action in am.PEOPLE_ACTIONS:
+        use = resolved.get(action)
+        if use not in hands:
+            continue
+        g = {}
+        for d, frames in hands[use].items():
+            row = []
+            for h in frames:
+                if not h.get("hand") or not h.get("fore"):
+                    row.append(None)
+                    continue
+                hx, hy = h["hand"][0], h["hand"][1]
+                ix, iy = (h["index"] or h["hand"])[0], (h["index"] or h["hand"])[1]
+                tx, ty = hx - h["fore"][0], hy - h["fore"][1]
+                ang = math.degrees(math.atan2(-tx, -ty)) if abs(tx) + abs(ty) > 0.01 else 0.0
+                off = [round(h["lhand"][0], 1), round(h["lhand"][1], 1)] if h.get("lhand") else None
+                row.append([round((hx + ix) / 2, 1), round((hy + iy) / 2, 1), round(ang, 1), off])
+            g[d] = row
+        grips[action] = g
+    mj = req / "moving.json"
+    mv = json.loads(mj.read_text()) if mj.exists() else {"bodies": {}}
+    mv["note"] = ("Per-frame grips [x, y, weaponAngle, offHand [x, y]] on the 144x112 frame (anchor 72,82), by body, "
+                  "action, facing; 3D bodies from build3d.py, painted ones from sword_grips.py")
+    mv["bodies"][str(body)] = grips
+    mj.write_text(json.dumps(mv, indent=1))
+    print("done: run animforge.py build next")
+
+
+if __name__ == "__main__":
+    main()

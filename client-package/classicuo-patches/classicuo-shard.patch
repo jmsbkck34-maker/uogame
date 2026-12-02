@@ -462,7 +462,7 @@ index 0ccfa8c69..c6dc70e1e 100644
          }
  
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..8fb4a3a7f 100644
+index 3fe3530f7..99a5ba431 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -481,7 +481,7 @@ index 3fe3530f7..8fb4a3a7f 100644
 +        // Hand equipment uses standard player frames. Scope the trial to the
 +        // custom standing pose, which has no held item baked into its body frame.
 +        private bool DrawShardHandEquipment(byte animationGroup) =>
-+            Graphic == ShardPreclassBody && !IsDead &&
++            Graphic == ShardPreclassBody && !IsDead && !ShardHeldEquipment.IsLayered(Graphic) &&
 +            animationGroup == (byte)PeopleAnimationGroup.Stand;
 +
 +        private static bool IsHandEquipmentLayer(Layer layer) => (byte)layer is 1 or 2;
@@ -586,16 +586,24 @@ index 3fe3530f7..8fb4a3a7f 100644
              if (!IsEmpty)
              {
                  // draw order built from the layer algorithm (PaperdollOrder), keyed on
-@@ -370,7 +434,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -370,7 +434,15 @@ namespace ClassicUO.Game.GameObjects
                          continue;
                      }
  
 -                    if (isHuman)
++                    // Shard: a 3D body's worn armour piece is its own layer body, drawn on this frame.
++                    if (!isHuman && ShardHeldEquipment.TryArmorLayer(Graphic, item, layer, out ushort armourBody))
++                    {
++                        DrawInternal(batcher, this, item, drawX, drawY, hueVec, IsFlipped, animIndex, false, armourBody, animGroup,
++                                     dir, isHuman, true, false, isGargoyle, depth, mountOffsetY, overridedHue, charSitting);
++                        continue;
++                    }
++
 +                    if (isHuman || (!shardHeld && DrawShardHandEquipment(animGroup) && IsHandEquipmentLayer(layer))) // our layers already drew the hands
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -699,6 +763,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -699,6 +771,12 @@ namespace ClassicUO.Game.GameObjects
  
              ref var spriteInfo = ref frames[frameIndex % frames.Length];
  
@@ -608,7 +616,7 @@ index 3fe3530f7..8fb4a3a7f 100644
              if (spriteInfo.Texture == null)
              {
                  if (!(charIsSitting && entity == null && !hasShadow))
-@@ -711,14 +781,14 @@ namespace ClassicUO.Game.GameObjects
+@@ -711,14 +789,14 @@ namespace ClassicUO.Game.GameObjects
  
              if (mirror)
              {
@@ -626,7 +634,7 @@ index 3fe3530f7..8fb4a3a7f 100644
  
              SKIP:
  
-@@ -803,12 +873,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -803,12 +881,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
@@ -641,7 +649,7 @@ index 3fe3530f7..8fb4a3a7f 100644
                              rect.Y += rect.Height;
                              rect.Height = remains;
                              remains -= rect.Height;
-@@ -1009,12 +1079,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1087,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -656,7 +664,7 @@ index 3fe3530f7..8fb4a3a7f 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1129,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1137,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -665,7 +673,7 @@ index 3fe3530f7..8fb4a3a7f 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1165,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1173,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -675,7 +683,7 @@ index 3fe3530f7..8fb4a3a7f 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1174,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1182,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
@@ -685,10 +693,10 @@ index 3fe3530f7..8fb4a3a7f 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..61e0c42ff
+index 000000000..772d7824b
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,582 @@
+@@ -0,0 +1,667 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -752,12 +760,46 @@ index 000000000..61e0c42ff
 +
 +        // Per-frame main-hand grips for the pre-class bodies' armed actions (player-armor/moving.json): x, y, angle.
 +        private static readonly Dictionary<(ushort Body, byte Group, int Dir), float[][]> _moving = new();
-+        private static readonly (string Name, PeopleAnimationGroup Group)[] _movingActions =
++        // The people actions in file order (group number = index), as named in moving.json.
++        private static readonly string[] _peopleActions =
 +        {
-+            ("walk_armed", PeopleAnimationGroup.WalkArmed), ("run_armed", PeopleAnimationGroup.RunArmed),
-+            ("walk_warmode", PeopleAnimationGroup.WalkWarmode), ("stand_onehanded", PeopleAnimationGroup.StandOnehandedAttack),
-+            ("attack_onehanded", PeopleAnimationGroup.AttackOnehanded)
++            "walk_unarmed", "walk_armed", "run_unarmed", "run_armed", "stand", "fidget1", "fidget2", "stand_onehanded",
++            "stand_twohanded", "attack_onehanded", "attack_unarmed1", "attack_unarmed2", "attack_twohanded_down",
++            "attack_twohanded_wide", "attack_twohanded_jab", "walk_warmode", "cast_directed", "cast_area", "attack_bow",
++            "attack_crossbow", "gethit", "die1", "die2", "onmount_ride_slow", "onmount_ride_fast", "onmount_stand",
++            "onmount_attack", "onmount_attack_bow", "onmount_attack_crossbow", "onmount_slap_horse", "turn",
++            "attack_unarmed_walk", "emote_bow", "emote_salute", "fidget3"
 +        };
++
++        // Off-hand points (shields) per frame, where moving.json has them.
++        private static readonly Dictionary<(ushort Body, byte Group, int Dir), Vector2?[]> _offHand = new();
++
++        // 3D bodies: every worn armour piece is its own animation body (player-armor/layers.json), drawn on the body's
++        // frame by the mobile's layer loop - all actions, all frames, dyed like the item.
++        private static readonly Dictionary<(ushort Body, string Material, string Slot), ushort> _layerBodies = new();
++        private static readonly HashSet<ushort> _layered = new();
++
++        /// <summary>The armour layer body for this worn item on this body, if the body has 3D layers.</summary>
++        public static bool TryArmorLayer(ushort body, Item item, Layer layer, out ushort eq)
++        {
++            eq = 0;
++            if (!_tried)
++            {
++                Load();
++            }
++
++            if (!_layered.Contains(body))
++            {
++                return false;
++            }
++
++            string slot = SlotOf(layer);
++            string material = slot == null ? null : MaterialOf(item);
++            return material != null && _layerBodies.TryGetValue((body, material, slot), out eq);
++        }
++
++        /// <summary>A 3D body: the worn armour is drawn as layers, not by the standing pilot.</summary>
++        public static bool IsLayered(ushort body) => _layered.Contains(body);
 +        private static readonly Dictionary<ushort, ArmorBody> _armor = new Dictionary<ushort, ArmorBody>();
 +        private static string[] _drawOrder = { "legs", "chest", "arms", "hands", "head" };
 +        private static readonly string[] _materials = { "leather", "studded", "chainmail", "plate", "bone" };
@@ -900,12 +942,35 @@ index 000000000..61e0c42ff
 +                }
 +
 +                LoadMoving(Path.Combine(dir, "moving.json"));
++                LoadLayers(Path.Combine(dir, "layers.json"));
 +                Log.Info($"Shard player armour: {_armor.Count} bodies, {_moving.Count} moving grip sets");
 +            }
 +            catch (Exception ex)
 +            {
 +                Log.Error($"Shard player armour not loaded: {ex.Message}");
 +                _armor.Clear();
++            }
++        }
++
++        private static void LoadLayers(string path)
++        {
++            if (!File.Exists(path))
++            {
++                return;
++            }
++
++            using var doc = JsonDocument.Parse(File.ReadAllText(path));
++            foreach (var b in doc.RootElement.GetProperty("bodies").EnumerateObject())
++            {
++                ushort body = ushort.Parse(b.Name);
++                foreach (var mat in b.Value.EnumerateObject())
++                {
++                    foreach (var slot in mat.Value.EnumerateObject())
++                    {
++                        _layerBodies[(body, mat.Name, slot.Name)] = (ushort)slot.Value.GetInt32();
++                        _layered.Add(body);
++                    }
++                }
 +            }
 +        }
 +
@@ -920,8 +985,10 @@ index 000000000..61e0c42ff
 +            foreach (var b in doc.RootElement.GetProperty("bodies").EnumerateObject())
 +            {
 +                ushort body = ushort.Parse(b.Name);
-+                foreach (var (name, group) in _movingActions)
++                for (int gi = 0; gi < _peopleActions.Length; gi++)
 +                {
++                    string name = _peopleActions[gi];
++                    byte group = (byte)gi;
 +                    if (!b.Value.TryGetProperty(name, out var act))
 +                    {
 +                        continue;
@@ -935,14 +1002,19 @@ index 000000000..61e0c42ff
 +                        }
 +
 +                        var list = new List<float[]>();
++                        var off = new List<Vector2?>();
 +                        foreach (var f in frames.EnumerateArray())
 +                        {
 +                            list.Add(f.ValueKind == JsonValueKind.Array
 +                                ? new[] { f[0].GetSingle(), f[1].GetSingle(), f[2].GetSingle() }
 +                                : null);
++                            off.Add(f.ValueKind == JsonValueKind.Array && f.GetArrayLength() > 3 && f[3].ValueKind == JsonValueKind.Array
++                                ? new Vector2(f[3][0].GetSingle(), f[3][1].GetSingle())
++                                : null);
 +                        }
 +
-+                        _moving[(body, (byte)group, i)] = list.ToArray();
++                        _moving[(body, group, i)] = list.ToArray();
++                        _offHand[(body, group, i)] = off.ToArray();
 +                    }
 +                }
 +            }
@@ -977,14 +1049,30 @@ index 000000000..61e0c42ff
 +                }
 +            }
 +
-+            if (weapon == null)
++            Gear shield = null;
++            Item shieldItem = null;
++            foreach (var item in new[] { m.FindItemByLayer(Layer.OneHanded), m.FindItemByLayer(Layer.TwoHanded) })
 +            {
-+                return;
++                if (item != null && _gear.TryGetValue(item.Graphic, out var g) && g.Shield)
++                {
++                    shield = g; shieldItem = item;
++                }
 +            }
 +
 +            float wScale = ShardBuilds.WidthScale(m.Serial) * ShardBuilds.SizeScale(m.Serial);
 +            float hScale = ShardBuilds.SizeScale(m.Serial);
 +            var topLeft = new Vector2(x - 72 * wScale, y - 82 * hScale);
++            if (shield != null && _offHand.TryGetValue((graphic, animGroup, dir), out var offs) &&
++                offs[Math.Clamp(frame, 0, offs.Length - 1)] is { } offPoint)
++            {
++                DrawHeld(batcher, shield, shieldItem, offPoint, 0f, topLeft, 144, wScale, hScale, mirror, hueVec, overridedHue, depth + 1.5f);
++            }
++
++            if (weapon == null)
++            {
++                return;
++            }
++
 +            DrawHeld(batcher, weapon, weaponItem, new Vector2(grip[0], grip[1]), grip[2], topLeft, 144, wScale, hScale, mirror,
 +                     hueVec, overridedHue, depth + 2f);
 +        }
@@ -1067,6 +1155,11 @@ index 000000000..61e0c42ff
 +
 +            // Off for now (owner, 2 Dec 2026): the armour only had standing art, so the model changed look whenever it
 +            // moved. Pre-class bodies use their normal frames; worn armour shows on the paperdoll instead.
++            if (_layered.Contains(graphic))
++            {
++                return false; // a 3D body: the frame, its armour layers and the held gear come from the normal path
++            }
++
 +            if (_armor.TryGetValue(graphic, out var armorBody))
 +            {
 +                return DrawArmored(batcher, m, armorBody, dir, mirror, x, y, hueVec, overridedHue, depth);
@@ -4655,7 +4748,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..24898330e 100644
+index dff3b7402..2cf9f8ffe 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
@@ -4709,7 +4802,7 @@ index dff3b7402..24898330e 100644
              foreach (var slot in _slots)
                  Add(slot);
  
-@@ -319,6 +340,111 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -319,6 +340,116 @@ namespace ClassicUO.Game.UI.Gumps
              RequestUpdateContents();
          }
  
@@ -4811,6 +4904,11 @@ index dff3b7402..24898330e 100644
 +                    book.Clicked += () => GameActions.OpenAbilitiesBook(World);
 +                    Add(book);
 +                }
++
++                // Shard: cycle class look -> pre-class look -> gear look (server [look).
++                var look = new ShardLink("Look", 360, ly);
++                look.Clicked += () => GameActions.Say("[look");
++                Add(look);
 +            }
 +
 +            RequestUpdateContents();
@@ -4821,7 +4919,7 @@ index dff3b7402..24898330e 100644
          private void _picBase_MouseDoubleClick(object sender, MouseDoubleClickEventArgs e)
          {
              if (e.Button == MouseButtonType.Left && IsMinimized)
-@@ -330,6 +456,10 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -330,6 +461,10 @@ namespace ClassicUO.Game.UI.Gumps
          public void UpdateTitle(string text)
          {
              _titleLabel.Text = text;
@@ -4832,7 +4930,7 @@ index dff3b7402..24898330e 100644
          }
  
          private void VirtueMenu_MouseDoubleClickEvent(object sender, MouseDoubleClickEventArgs args)
-@@ -397,9 +527,17 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -397,9 +532,17 @@ namespace ClassicUO.Game.UI.Gumps
              {
                  _isWarMode = mobile.InWarMode;
                  ushort[] btngumps = _isWarMode ? WarModeBtnGumps : PeaceModeBtnGumps;
@@ -4850,7 +4948,7 @@ index dff3b7402..24898330e 100644
              }
  
              base.Update();
-@@ -625,7 +763,11 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -625,7 +768,11 @@ namespace ClassicUO.Game.UI.Gumps
  
                  case Buttons.Status:
  

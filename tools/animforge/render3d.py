@@ -35,7 +35,7 @@ PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-let R, scene, model, mixer, clips = {}, heightM = 1.75;
+let R, scene, model, mixer, clips = {}, heightM = 1.75; const bones = {};
 const load = async (url) => url.endsWith('.fbx') ? await new FBXLoader().loadAsync(url) : (await new GLTFLoader().loadAsync(url)).scene;
 window.setup = async (o) => {
   R = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
@@ -48,6 +48,9 @@ window.setup = async (o) => {
   if (o.texture_from) {
     const src = (await new GLTFLoader().loadAsync(o.texture_from)).scene; let map = null;
     src.traverse((m) => { if (m.isMesh && m.material.map && !map) map = m.material.map; });
+    // a GLB's texture is stored for glTF's UVs (not flipped); an FBX's UVs expect it flipped
+    if (map && o.character.endsWith('.fbx')) { map = map.clone(); map.flipY = true; map.needsUpdate = true; }
+    if (map) map.colorSpace = THREE.SRGBColorSpace;
     model.traverse((m) => { if (m.isMesh) { m.material = new THREE.MeshStandardMaterial({ map, roughness: 0.9, metalness: 0.0 });
       if (m.isSkinnedMesh) m.material.skinning = true; } });
   } else {
@@ -71,7 +74,26 @@ window.setup = async (o) => {
     }
     clips[name] = clip;
   }
-  return true;
+  // the slot pass: every vertex coloured by the body part of the bone that moves it most
+  const SLOT = { head: [1, 0, 1], chest: [0, 1, 0], arms: [0, 0, 1], hands: [1, 1, 0], legs: [1, 0, 0] };
+  const slotOf = (n) => /Head|Neck/.test(n) ? 'head' : /Hand/.test(n) ? 'hands' : /Arm/.test(n) ? 'arms'
+    : /Leg|Foot|Toe/.test(n) ? 'legs' : 'chest';
+  model.traverse((m) => {
+    if (!m.isSkinnedMesh) return;
+    const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = si.count, col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      let best = 0, bw = -1;
+      for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+      const c = SLOT[slotOf(m.skeleton.bones[best].name)];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    m.userData.look = m.material;
+    m.userData.slots = new THREE.MeshBasicMaterial({ vertexColors: true });
+  });
+  model.traverse((b) => { if (b.isBone) { const k = b.name.replace(/^mixamorig[0-9]*:?/, ''); if (!bones[k]) bones[k] = b; } });
+  const dur = {}; for (const [k, c] of Object.entries(clips)) dur[k] = c.duration;
+  return dur;
 };
 // One frame: clip at time t, the body turned to facing yaw, an orthographic camera at pitch; returns a PNG data URL.
 window.frame = (o) => {
@@ -88,7 +110,20 @@ window.frame = (o) => {
   const dx = (o.ax - o.w / 2) / ppm, dy = (o.h / 2 - o.ay) / ppm;
   cam.left -= dx; cam.right -= dx; cam.top -= dy; cam.bottom -= dy; cam.updateProjectionMatrix();
   R.render(scene, cam);
-  return R.domElement.toDataURL('image/png');
+  const out = { img: R.domElement.toDataURL('image/png') };
+  if (o.slots) {
+    model.traverse((m) => { if (m.userData.slots) m.material = m.userData.slots; });
+    R.render(scene, cam);
+    out.slots = R.domElement.toDataURL('image/png');
+    model.traverse((m) => { if (m.userData.look) m.material = m.userData.look; });
+  }
+  // the right hand on the frame: its bone and its fingers' bases (supersampled pixels; z for in front / behind)
+  const px = (b) => { if (!b) return null; const v = b.getWorldPosition(new THREE.Vector3()).project(cam);
+    return [(v.x + 1) / 2 * o.w, (1 - v.y) / 2 * o.h, v.z]; };
+  out.hand = { hand: px(bones.RightHand), finger: px(bones.RightHandMiddle1), thumb: px(bones.RightHandThumb1),
+               index: px(bones.RightHandIndex1), pinky: px(bones.RightHandPinky1), fore: px(bones.RightForeArm),
+               lhand: px(bones.LeftHand), lfinger: px(bones.LeftHandMiddle1), spine: px(bones.Spine1) };
+  return out;
 };
 </script></body></html>"""
 
@@ -124,6 +159,66 @@ def finish(img, scale):
     return small
 
 
+SLOT_COLOURS = {"head": (255, 0, 255), "chest": (0, 255, 0), "arms": (0, 0, 255), "hands": (255, 255, 0), "legs": (255, 0, 0)}
+
+
+def armour_layer(fr, under):
+    """The armoured frame minus what matches the plain body under it; small holes inside the armour filled back in."""
+    fp, up = fr.load(), under.load()
+    keep = [[False] * H for _ in range(W)]
+    for y in range(H):
+        for x in range(W):
+            c, u = fp[x, y], up[x, y]
+            keep[x][y] = c[3] > 0 and not (u[3] and abs(c[0] - u[0]) + abs(c[1] - u[1]) + abs(c[2] - u[2]) < 24)
+    for _ in range(3):  # close holes: a dropped pixel mostly surrounded by armour is armour (same-coloured leggings)
+        add = []
+        for y in range(1, H - 1):
+            for x in range(1, W - 1):
+                if not keep[x][y] and fp[x, y][3]:
+                    n = sum(keep[x + dx][y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
+                    if n >= 5:
+                        add.append((x, y))
+        for x, y in add:
+            keep[x][y] = True
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    op = out.load()
+    for y in range(H):
+        for x in range(W):
+            if keep[x][y]:
+                op[x, y] = fp[x, y]
+    return out
+
+
+def split_slots(layer, slots, folder, n):
+    """One PNG per body slot (NN-head.png ...): each armour pixel goes to the slot its body part has on the slot pass
+    (outline and edge pixels the pass misses: the nearest slot within 3 px)."""
+    lp, sp = layer.load(), slots.load()
+    parts = {k: Image.new("RGBA", (W, H), (0, 0, 0, 0)) for k in SLOT_COLOURS}
+    pp = {k: v.load() for k, v in parts.items()}
+
+    def slot_at(x, y):
+        c = sp[x, y]
+        if c[3] > 0:
+            return min(SLOT_COLOURS, key=lambda k: sum(abs(c[i] - SLOT_COLOURS[k][i]) for i in range(3)))
+        return None
+
+    for y in range(H):
+        for x in range(W):
+            if not lp[x, y][3]:
+                continue
+            k = slot_at(x, y)
+            r = 1
+            while k is None and r <= 3:
+                for yy in range(max(0, y - r), min(H, y + r + 1)):
+                    for xx in range(max(0, x - r), min(W, x + r + 1)):
+                        k = k or slot_at(xx, yy)
+                r += 1
+            pp[k or "chest"][x, y] = lp[x, y]
+    folder.mkdir(parents=True, exist_ok=True)
+    for k, im in parts.items():
+        im.save(folder / f"{n:02d}-{k}.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -156,13 +251,14 @@ def main():
 
     from playwright.sync_api import sync_playwright
     previews = []
+    hands = {}
     with sync_playwright() as pw:
         b = BROWSER.launch(pw)
         page = b.new_page()
         page.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
         page.wait_for_function("window.setup !== undefined")
         ci = 2 if spec.get("texture_from") else 1
-        page.evaluate("(o) => window.setup(o)", {
+        durations = page.evaluate("(o) => window.setup(o)", {
             "w": W * scale, "h": H * scale,
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
@@ -171,26 +267,26 @@ def main():
         for action, cfg in actions.items():
             n = cfg.get("frames", 1)
             t0, t1 = cfg.get("t0", 0.0), cfg.get("t1")
-            dur = cfg.get("duration")
+            dur = cfg.get("duration") or (durations.get(cfg["clip"]) if cfg.get("clip") else None)
             for d, dirname in enumerate(DIRS):
                 # UO's "down" faces the viewer; each next facing turns 45 degrees toward the viewer's left
                 yaw = -45 * d
                 for i in range(n):
-                    t = t0 + ((t1 if t1 is not None else (dur or 1.0)) - t0) * i / max(1, n)
-                    data = page.evaluate("(o) => window.frame(o)", {
-                        "clip": cfg.get("clip"), "t": t, "yaw": yaw, "pitch": pitch, "ppm": ppm,
+                    t = t0 + ((t1 if t1 is not None else (dur or 1.0)) - t0) * i / max(1, (n - 1) if cfg.get("end") else n)
+                    res = page.evaluate("(o) => window.frame(o)", {
+                        "clip": cfg.get("clip"), "t": t, "yaw": yaw, "pitch": pitch, "ppm": ppm, "slots": bool(layer_of),
                         "w": W * scale, "h": H * scale, "ax": AX * scale, "ay": AY * scale})
                     from io import BytesIO
-                    img = Image.open(BytesIO(base64.b64decode(data.split(",", 1)[1]))).convert("RGBA")
-                    fr = finish(img, scale)
+                    png = lambda d: Image.open(BytesIO(base64.b64decode(d.split(",", 1)[1]))).convert("RGBA")
+                    fr = finish(png(res["img"]), scale)
+                    hands.setdefault(action, {}).setdefault(dirname, []).append(
+                        {k: (None if v is None else [round(v[0] / scale, 1), round(v[1] / scale, 1), round(v[2], 4)])
+                         for k, v in res["hand"].items()})
                     if layer_of:
                         under = Image.open(layer_of / action / dirname / f"{i + 1:02d}.png").convert("RGBA")
-                        fp, up = fr.load(), under.load()
-                        for y in range(H):
-                            for x in range(W):
-                                c, u = fp[x, y], up[x, y]
-                                if u[3] and abs(c[0] - u[0]) + abs(c[1] - u[1]) + abs(c[2] - u[2]) < 24:
-                                    fp[x, y] = (0, 0, 0, 0)
+                        fr = armour_layer(fr, under)
+                        slots = png(res["slots"]).resize((W, H), Image.NEAREST)
+                        split_slots(fr, slots, out / action / dirname, i + 1)
                     o = out / action / dirname
                     o.mkdir(parents=True, exist_ok=True)
                     fr.save(o / f"{i + 1:02d}.png")
@@ -198,6 +294,8 @@ def main():
         b.close()
     srv.shutdown()
 
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "hands.json").write_text(json.dumps(hands))
     if a.preview:
         rows = {}
         for action, dirname, i, fr in previews:
