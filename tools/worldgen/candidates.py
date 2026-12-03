@@ -101,6 +101,13 @@ def main():
     write_png(os.path.join(out, "overview-marked.png"), len(grid[0]) * 2, len(grid) * 2,
               [[channel for colour in row for channel in colour] for row in pixels])
     json.dump(picks, open(os.path.join(out, "candidates.json"), "w"), indent=1)
+    recipes = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recipes")
+    os.makedirs(recipes, exist_ok=True)
+    for item in picks:
+        name = "candidate-%02d-%s" % (item["id"], item["kind"].split()[0])
+        if not any(f.startswith("candidate-%02d-" % item["id"]) for f in os.listdir(recipes)):
+            json.dump({"name": name, "from": item["from"], "kind": item["kind"], "notes": item["reason"]},
+                      open(os.path.join(recipes, name + ".json"), "w"), indent=2)
     for item in picks:
         print(item["id"], item["kind"], item["from"])
 
