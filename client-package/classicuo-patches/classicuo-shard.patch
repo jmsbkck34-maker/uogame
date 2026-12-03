@@ -5026,10 +5026,14 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..f19041852 100644
+index dff3b7402..cba7f5fec 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-@@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -32,9 +32,11 @@ namespace ClassicUO.Game.UI.Gumps
+         private GumpPic _picBase;
+         private GumpPic _profilePic;
+         private readonly List<EquipmentSlot> _slots = new List<EquipmentSlot>();
++        private ushort _dollGraphic;
          private Label _titleLabel;
          private GumpPic _virtueMenuPic;
          private Button _warModeBtn;
@@ -5037,7 +5041,7 @@ index dff3b7402..f19041852 100644
  
          public PaperDollGump(World world) : base(world, 0, 0)
          {
-@@ -56,7 +57,7 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -56,7 +58,7 @@ namespace ClassicUO.Game.UI.Gumps
              get => _isMinimized;
              set
              {
@@ -5046,7 +5050,7 @@ index dff3b7402..f19041852 100644
                  {
                      _isMinimized = value;
  
-@@ -108,6 +109,12 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -108,6 +110,12 @@ namespace ClassicUO.Game.UI.Gumps
  
          private void BuildGump()
          {
@@ -5059,7 +5063,7 @@ index dff3b7402..f19041852 100644
              _picBase?.Dispose();
              _hitBox?.Dispose();
  
-@@ -282,6 +289,20 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -282,6 +290,20 @@ namespace ClassicUO.Game.UI.Gumps
              _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 4, Layer.Cloak, this));
              _slots.Add(new EquipmentSlot(0, initialPos.X, initialPos.Y + 21 * 5, Layer.Shoes, this));
  
@@ -5080,7 +5084,7 @@ index dff3b7402..f19041852 100644
              foreach (var slot in _slots)
                  Add(slot);
  
-@@ -319,6 +340,118 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -319,6 +341,118 @@ namespace ClassicUO.Game.UI.Gumps
              RequestUpdateContents();
          }
  
@@ -5199,7 +5203,7 @@ index dff3b7402..f19041852 100644
          private void _picBase_MouseDoubleClick(object sender, MouseDoubleClickEventArgs e)
          {
              if (e.Button == MouseButtonType.Left && IsMinimized)
-@@ -330,6 +463,10 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -330,6 +464,10 @@ namespace ClassicUO.Game.UI.Gumps
          public void UpdateTitle(string text)
          {
              _titleLabel.Text = text;
@@ -5210,7 +5214,35 @@ index dff3b7402..f19041852 100644
          }
  
          private void VirtueMenu_MouseDoubleClickEvent(object sender, MouseDoubleClickEventArgs args)
-@@ -397,9 +534,17 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -392,14 +530,45 @@ namespace ClassicUO.Game.UI.Gumps
+                 return;
+             }
+ 
++            // Shard: the doll and its extra slots depend on the body (a class portrait, the 3D doll with armour, or
++            // the old UO body), so rebuild when the body changes ([look, a class change, resurrection). Without this
++            // the doll kept the look it was opened with.
++            if (mobile != null && _dollGraphic != mobile.Graphic)
++            {
++                if (_dollGraphic != 0)
++                {
++                    string title = _shardName?.Text ?? _titleLabel?.Text;
++                    Clear();
++                    _slots.Clear();
++                    _paperDollInteractable = null;
++                    BuildGump();
++                    if (title != null)
++                    {
++                        UpdateTitle(title);
++                    }
++
++                    _isWarMode = !mobile.InWarMode; // refresh the new war button below
++                }
++
++                _dollGraphic = mobile.Graphic;
++            }
++
+             // This is to update the state of the war mode button.
+             if (mobile != null && _isWarMode != mobile.InWarMode && LocalSerial == World.Player)
              {
                  _isWarMode = mobile.InWarMode;
                  ushort[] btngumps = _isWarMode ? WarModeBtnGumps : PeaceModeBtnGumps;
@@ -5228,7 +5260,7 @@ index dff3b7402..f19041852 100644
              }
  
              base.Update();
-@@ -625,7 +770,11 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -625,7 +794,11 @@ namespace ClassicUO.Game.UI.Gumps
  
                  case Buttons.Status:
  
@@ -5241,7 +5273,7 @@ index dff3b7402..f19041852 100644
                      {
                          UIManager.GetGump<BaseHealthBarGump>(LocalSerial)?.Dispose();
  
-@@ -745,6 +894,9 @@ namespace ClassicUO.Game.UI.Gumps
+@@ -745,6 +918,9 @@ namespace ClassicUO.Game.UI.Gumps
  
                  Mobile mobile = _paperDollGump.World.Mobiles.Get(_paperDollGump.LocalSerial);
  
