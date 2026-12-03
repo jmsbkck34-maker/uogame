@@ -45,7 +45,7 @@ Today: one small winged daemon in different colours. Each should be recognisable
 |---|---|---|---|
 | 1369 | balron | done | The greatest daemon: **huge (Dragon-sized)**, black-red skin, vast bat wings, curled horns, a flaming whip and a sword, fire licking off the shoulders. |
 | 1343 | daemon | done | Big (Troll-sized) red-skinned daemon, ram horns, leathery wings, clawed hands, a heavy tail. The "standard" daemon the others vary from. |
-| 1763 | chaos-daemon | to do | Wingless, lean and twisted, too many joints, purple-black skin with shifting runes, long blades for forearms. |
+| 1763 | chaos-daemon | done | Wingless, lean and twisted, too many joints, purple-black skin with shifting runes, long blades for forearms. |
 | 1800 | crystal-daemon | to do | A daemon made of pale blue crystal: faceted body and wings, light shining through it. |
 | 1804 | ice-fiend | to do | Frost-blue daemon with icicle horns, frost breath, ice crusted on the wings; big and hunched. |
 | 1764 | moloch | to do | A huge, fat, bull-headed fire daemon, no wings, a brazier glowing in its belly, smoke from the nostrils. |
