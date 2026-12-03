@@ -33,10 +33,23 @@ SCATTER = {
     "palm": [(0x0C99,), (0x0C9A,), (0x0C9B,)],
 }
 HEAVY = ("tree", "willow", "rock", "log", "palm")  # keep off roads, the green and building plots
-BUILDING = {"floor": 0x0406, "wallX": 0x0006, "wallY": 0x0007, "corner": 0x0008, "door": 0x06A5,
-            "roofs": [0x05A4, 0x05C3], "roofZ": 20}
-BUILDING_SIZES = [(7, 6), (6, 5), (8, 6), (7, 5), (9, 7), (6, 6), (8, 7)]
-BUILDING_IDS = {BUILDING["wallX"], BUILDING["wallY"], BUILDING["corner"], BUILDING["door"], *BUILDING["roofs"]}
+# A wall kit is a run of ids: base = corner chevron, base+1 runs along x, base+2 along y, base+3 = post.
+# "win" are the matching window pieces (along x, along y). Checked by rendering, see render.py.
+KITS = [
+    {"name": "timber", "base": 0x0006, "win": (0x000E, 0x000F), "roof": 0x05A4, "floor": 0x0406},
+    {"name": "plaster", "base": 0x0127, "win": None, "roof": 0x05C3, "floor": 0x0406},
+    {"name": "stone", "base": 0x001A, "win": None, "roof": 0x059A, "floor": 0x0201},
+]
+DOORS = (0x06A5, 0x06A6)  # door in a wall running along x, along y
+ROOF_Z = 20
+# (kind, width, height) of the footprint when the door is on a north or south wall; swapped for east and west doors
+SHAPES = [("inn", 9, 7), ("cottage", 6, 5), ("longhouse", 11, 5), ("tworoom", 8, 6), ("cottage", 7, 5),
+          ("longhouse", 10, 5), ("tworoom", 9, 6), ("cottage", 6, 6)]
+FENCE = {"x": 0x0836, "y": 0x0837, "corner": 0x0835}
+PROPS = {"fountain": 0x090D, "lamp": 0x0B20, "sign": 0x0B97, "bench": 0x0B2C, "counter": (0x0B3D, 0x0B3E),
+         "crate": 0x0E3C, "barrel": 0x0E77, "hedge": (0x0C8F, 0x0C90), "pot": (0x11CA, 0x11C6), "trough": 0x0B41}
+BUILDING_IDS = ({k["base"] + n for k in KITS for n in range(4)} | {n for k in KITS if k["win"] for n in k["win"]}
+                | set(DOORS) | {k["roof"] for k in KITS})
 
 
 class Piece:
@@ -186,24 +199,144 @@ def _road(p):
     return set(best)
 
 
-def _build(p, bx, by, w, h, index):
-    z = p.z[by][bx]
+def _door_tile(bx, by, w, h, side):
+    return {"s": (bx + w // 2, by + h - 1), "n": (bx + w // 2, by),
+            "e": (bx + w - 1, by + h // 2), "w": (bx, by + h // 2)}[side]
+
+
+def _build(p, bx, by, w, h, kit, shape, side):
+    """One building: floor, four walls (with windows), a door on `side`, an inner wall for two-room houses, a roof."""
+    z, base = p.z[by][bx], kit["base"]
+    door = _door_tile(bx, by, w, h, side)
     for x in range(bx, bx + w):
         for y in range(by, by + h):
-            p.override[(x, y)] = BUILDING["floor"]
-            p.statics.append((BUILDING["roofs"][index % len(BUILDING["roofs"])], x, y, z + BUILDING["roofZ"], 0, "town"))
+            p.override[(x, y)] = kit["floor"]
+            p.statics.append((kit["roof"], x, y, z + ROOF_Z, 0, "town"))
             edge_x, edge_y = x in (bx, bx + w - 1), y in (by, by + h - 1)
-            if edge_x and edge_y:
-                piece = BUILDING["corner"]
-            elif y == by + h - 1 and x == bx + w // 2:
-                piece = BUILDING["door"]
+            if (x, y) == door:
+                piece = DOORS[0 if side in "sn" else 1]
+            elif edge_x and edge_y:
+                piece = base if (x, y) == (bx + w - 1, by + h - 1) else base + 3
             elif edge_y:
-                piece = BUILDING["wallX"]
+                piece = kit["win"][0] if kit["win"] and (x - bx) % 3 == 1 else base + 1
             elif edge_x:
-                piece = BUILDING["wallY"]
+                piece = kit["win"][1] if kit["win"] and (y - by) % 3 == 1 else base + 2
+            elif shape == "tworoom" and x == bx + w // 2 + 1 and y != by + h // 2:
+                piece = base + 2
             else:
                 continue
             p.statics.append((piece, x, y, z, 0, "town"))
+    return door
+
+
+def _narrow_roads(p, road, center, core):
+    """Side roads shrink to 2-3 tiles along their middle; the crossroads core stays wide for the plaza."""
+    dist, frontier = {}, []
+    for x, y in road:
+        if any(p.inside(nx, ny) and (nx, ny) not in road for nx, ny in p.neighbours(x, y)):
+            dist[(x, y)] = 1
+            frontier.append((x, y))
+    while frontier:
+        nxt = []
+        for x, y in frontier:
+            for n in p.neighbours(x, y):
+                if n in road and n not in dist:
+                    dist[n] = dist[(x, y)] + 1
+                    nxt.append(n)
+        frontier = nxt
+    ridge = [t for t in road if all(dist.get(n, 0) <= dist.get(t, 0) for n in p.neighbours(*t) if n in road)]
+    keep = {(x + dx, y + dy) for x, y in ridge for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1))} & road
+    cx, cy = center
+    keep |= {(x, y) for x, y in road if max(abs(x - cx), abs(y - cy)) <= core}
+    for x, y in road - keep:
+        votes = Counter(p.kind[ny][nx] for nx, ny in p.neighbours(x, y, 3) if p.kind[ny][nx] not in ("dirt", "water"))
+        p.kind[y][x] = votes.most_common(1)[0][0] if votes else "grass"
+
+
+def _add(p, tile, x, y):
+    p.statics.append((tile, x, y, p.z[y][x], 0, "town"))
+
+
+def _dress_green(p, gx, gy, gw, gh):
+    """Cobbled cross, hedge edge, one tree, benches, flower beds and a pot on the village green."""
+    mx, my = gx + gw // 2, gy + gh // 2
+    for i in range(gw):
+        p.override[(gx + i, my)] = None
+    for j in range(gh):
+        p.override[(mx, gy + j)] = None
+    for x in range(gx, gx + gw):
+        for y in range(gy, gy + gh):
+            if (x in (gx, gx + gw - 1) or y in (gy, gy + gh - 1)) and x != mx and y != my:
+                _add(p, p.rng.choice(PROPS["hedge"]), x, y)
+    taken = {(gx + 3, gy + 2), (gx + gw - 4, gy + 2), (gx + 3, gy + gh - 3), (gx + gw - 4, gy + gh - 3)}
+    for tile in p.rng.choice(TREES):
+        _add(p, tile, gx + 3, gy + 2)
+    _add(p, PROPS["bench"], gx + gw - 4, gy + 2)
+    _add(p, PROPS["bench"], gx + 3, gy + gh - 3)
+    _add(p, PROPS["pot"][0], gx + gw - 4, gy + gh - 3)
+    for x in range(gx + 1, gx + gw - 1):
+        for y in range(gy + 1, gy + gh - 1):
+            if x != mx and y != my and (x, y) not in taken and p.rng.random() < 0.45:
+                _add(p, p.rng.choice(SCATTER["flower"])[0], x, y)
+
+
+def _dress_town(p, center, houses, road):
+    """Plaza fountain, lamp posts, market stalls, an inn sign and fenced gardens."""
+    cx, cy = center
+    cells = {(x, y) for bx, by, w, h, *_ in houses for x in range(bx, bx + w) for y in range(by, by + h)}
+    used = {(x, y) for _t, x, y, _z, _h, _o in p.statics}
+
+    def free(x, y):
+        return p.inside(x, y) and p.kind[y][x] != "water" and (x, y) not in cells and (x, y) not in used
+
+    def put(tile, x, y):
+        if free(x, y):
+            _add(p, tile, x, y)
+            used.add((x, y))
+            return True
+        return False
+
+    put(PROPS["fountain"], cx, cy)
+    for dx, dy in ((4, 4), (-4, 4), (4, -4), (-4, -4)):
+        put(PROPS["lamp"], cx + dx, cy + dy)
+    put(PROPS["bench"], cx - 2, cy + 2)
+    put(PROPS["bench"], cx + 2, cy - 2)
+    for ax, ay in ((cx - 3, cy - 3), (cx + 2, cy - 3), (cx - 3, cy + 3)):
+        if all(free(x, y) for x, y in ((ax, ay), (ax + 1, ay), (ax, ay - 1), (ax + 2, ay))):
+            put(PROPS["counter"][0], ax, ay)
+            put(PROPS["counter"][1], ax + 1, ay)
+            put(PROPS["crate"], ax, ay - 1)
+            put(PROPS["barrel"], ax + 2, ay)
+    for index, (bx, by, w, h, shape, side, (sx, sy)) in enumerate(houses):
+        px, py = (1, 0) if side in "sn" else (0, 1)
+        if shape == "inn":
+            put(PROPS["sign"], sx + px, sy + py)
+        elif index % 3 == 0:
+            put(PROPS["lamp"], sx - px, sy - py)
+    gardens = 0
+    for bx, by, w, h, shape, _side, _front in houses:
+        if gardens >= 3 or shape == "inn":
+            continue
+        gw, gh = 6, 5
+        for gx, gy in ((bx - gw - 1, by), (bx + w + 1, by), (bx, by - gh - 1), (bx, by + h + 1)):
+            rect = [(x, y) for x in range(gx - 1, gx + gw + 1) for y in range(gy - 1, gy + gh + 1)]
+            if not all(p.inside(x, y) and p.kind[y][x] != "water" and (x, y) not in cells and (x, y) not in road
+                       and (x, y) not in p.green and (x, y) not in used for x, y in rect):
+                continue
+            for x in range(gx, gx + gw):
+                for y in range(gy, gy + gh):
+                    edge_x, edge_y = x in (gx, gx + gw - 1), y in (gy, gy + gh - 1)
+                    if edge_x and edge_y:
+                        put(FENCE["corner"], x, y)
+                    elif edge_y:
+                        put(FENCE["x"], x, y)
+                    elif edge_x:
+                        put(FENCE["y"], x, y)
+                    elif p.rng.random() < 0.55:
+                        put(p.rng.choice(SCATTER["flower"])[0], x, y)
+            p.plots.update(rect)
+            gardens += 1
+            break
 
 
 def op_town(p, cfg):
@@ -212,6 +345,8 @@ def op_town(p, cfg):
         raise ValueError(f"{p.name}: no road to build a town around")
     cx, cy = max(road, key=lambda t: sum(1 for dx in range(-7, 8) for dy in range(-7, 8) if (t[0] + dx, t[1] + dy) in road))
     p.markers["center"] = [cx, cy]
+    _narrow_roads(p, road, (cx, cy), cfg.get("core", 8))
+    road = _road(p)
     reach, blend = cfg.get("flatten", 34), 12
     flat = sorted(p.z[y][x] for y in range(p.h) for x in range(p.w)
                   if p.kind[y][x] != "water" and math.hypot(x - cx, y - cy) <= reach)
@@ -223,7 +358,7 @@ def op_town(p, cfg):
                 continue
             p.z[y][x] = base if d <= reach else round(base + (p.z[y][x] - base) * (d - reach) / blend)
     for x, y in list(road):
-        if max(abs(x - cx), abs(y - cy)) <= cfg.get("plaza", 3):
+        if max(abs(x - cx), abs(y - cy)) <= cfg.get("plaza", 4):
             p.override[(x, y)] = None  # paved later, once the ground tiles are chosen
     gw, gh = 13, 9
     spots = [(abs(gx - cx + gw // 2) + abs(gy - cy + gh // 2), gx, gy)
@@ -238,6 +373,7 @@ def op_town(p, cfg):
                 p.kind[gy + j][gx + i] = "grass"
                 p.green.add((gx + i, gy + j))
         p.markers["green"] = [gx, gy, gw, gh]
+        _dress_green(p, gx, gy, gw, gh)
     streets = {s for s in road | p.green if math.hypot(s[0] - cx, s[1] - cy) <= reach - 4}
     # Every door gets a short cobbled footpath (found by search) to the nearest road or the green.
     parent, frontier = {s: None for s in streets}, list(streets)
@@ -252,9 +388,10 @@ def op_town(p, cfg):
                     nxt.append((nx, ny))
         frontier = nxt
     fronts = sorted(parent, key=lambda s: math.hypot(s[0] - cx, s[1] - cy) + depth[s] * 2 + p.rng.random() * 8)
-    built, paths = [], set()
+    built, paths, houses = [], set(), []
+    sides = list("snew")
     for sx, sy in fronts:
-        if len(built) >= cfg.get("buildings", 13):
+        if len(built) >= cfg.get("buildings", 14):
             break
         trail, step = [], (sx, sy)
         while step is not None and step not in streets:
@@ -262,23 +399,36 @@ def op_town(p, cfg):
             step = parent[step]
         if any(t in p.plots or t in p.green for t in trail):
             continue
-        for offset in range(len(BUILDING_SIZES)):
-            w, h = BUILDING_SIZES[(len(built) + offset) % len(BUILDING_SIZES)]
-            bx, by = sx - w // 2, sy - h
-            cells = [(x, y) for x in range(bx, bx + w) for y in range(by, by + h)]
-            if all(p.inside(x, y) and p.kind[y][x] != "water" and (x, y) not in road and (x, y) not in p.green
-                   and (x, y) not in p.plots and (x, y) not in paths
-                   and math.hypot(x - cx, y - cy) <= reach - 2 for x, y in cells):
-                _build(p, bx, by, w, h, len(built))
-                p.plots.update((x, y) for x in range(bx - 1, bx + w + 1) for y in range(by - 1, by + h + 1)
-                               if (x, y) not in paths)
-                paths.update(trail)
-                built.append([bx, by, w, h])
+        p.rng.shuffle(sides)
+        placed = False
+        for side in sides:
+            for offset in range(len(SHAPES)):
+                shape, w, h = SHAPES[(len(built) + offset) % len(SHAPES)]
+                if side in "ew":
+                    w, h = h, w
+                bx, by = {"s": (sx - w // 2, sy - h), "n": (sx - w // 2, sy + 1),
+                          "e": (sx - w, sy - h // 2), "w": (sx + 1, sy - h // 2)}[side]
+                cells = {(x, y) for x in range(bx, bx + w) for y in range(by, by + h)}
+                if not any(t in cells for t in trail) and all(
+                        p.inside(x, y) and p.kind[y][x] != "water" and (x, y) not in road and (x, y) not in p.green
+                        and (x, y) not in p.plots and (x, y) not in paths
+                        and math.hypot(x - cx, y - cy) <= reach - 2 for x, y in cells):
+                    kit = KITS[(len(built) + (1 if shape == "inn" else 0)) % len(KITS)]
+                    _build(p, bx, by, w, h, kit, shape, side)
+                    p.plots.update((x, y) for x in range(bx - 1, bx + w + 1) for y in range(by - 1, by + h + 1)
+                                   if (x, y) not in paths)
+                    paths.update(trail)
+                    built.append([bx, by, w, h])
+                    houses.append((bx, by, w, h, shape, side, (sx, sy)))
+                    placed = True
+                    break
+            if placed:
                 break
     for tile in paths:
         p.override[tile] = None  # cobbled, like the plaza
     p.plots |= paths
     p.markers["buildings"] = built
+    _dress_town(p, (cx, cy), houses, road)
 
 
 def op_place(p, rules):

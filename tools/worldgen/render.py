@@ -24,16 +24,18 @@ def load_preview():
 class PieceWorld:
     def __init__(self, land, statics):
         self.land_rows, self.h, self.w = land, len(land), len(land[0])
+        # The canvas has 200px of headroom (50 height units); lower the whole piece so tall ridges are not cut off.
+        self.drop = max(0, max(z for row in land for _t, z in row) + 25 - 50)
         self.blocks = {}
         for tile, x, y, z, _hue in statics:
             gx, gy = ORIGIN[0] + x, ORIGIN[1] + y
-            self.blocks.setdefault((gx >> 3, gy >> 3), []).append((gx, gy, z, tile))
+            self.blocks.setdefault((gx >> 3, gy >> 3), []).append((gx, gy, z - self.drop, tile))
 
     def land(self, x, y):
         x = min(max(x - ORIGIN[0], 0), self.w - 1)
         y = min(max(y - ORIGIN[1], 0), self.h - 1)
         tile, z = self.land_rows[y][x]
-        return tile, z
+        return tile, z - self.drop
 
     def block_statics(self, bx, by):
         return self.blocks.get((bx, by), [])
@@ -45,7 +47,21 @@ def main():
     land = json.load(open(os.path.join(final, "land.json")))
     statics = json.load(open(os.path.join(final, "statics.json")))
     markers = json.load(open(os.path.join(final, "markers.json")))
-    size = int(sys.argv[2]) if len(sys.argv) > 2 else 48
+    arg = sys.argv[2] if len(sys.argv) > 2 else "48"
+    if arg == "full":  # the whole piece, shrunk to fit a screen
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        out = os.path.join(HERE, "out", "closeups")
+        os.makedirs(out, exist_ok=True)
+        path = os.path.join(out, name + "-full.png")
+        preview = load_preview()
+        side = max(len(land), len(land[0]))
+        preview.render(PieceWorld(land, statics), preview.Art(None), ORIGIN[0], ORIGIN[1], side, path)
+        image = Image.open(path)
+        image.thumbnail((2400, 2400), Image.LANCZOS)
+        image.save(path)
+        return
+    size = int(arg)
     focus = markers.get("center") or markers.get("dock")
     cx, cy = (focus[0], focus[1]) if focus else (len(land[0]) // 2, len(land) // 2)
     x0 = min(max(cx - size // 2, 0), len(land[0]) - size)

@@ -7,7 +7,7 @@
     {"flip": "x"},
     {"heights": {"scale": 1.0, "smooth": 1}},
     {"statics": "strip"},
-    {"town": {"buildings": 13}},
+    {"town": {"buildings": 14}},
     {"land_remap": "remaps/ground.json"},
     {"place": [
       {"scatter": "tree", "on": ["forest"], "density": 0.14},
