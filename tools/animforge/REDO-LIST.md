@@ -26,7 +26,7 @@ Today they are all the same tiny hooded figure with a staff in a different colou
 | Body | Folder | Status | What it should be |
 |---|---|---|---|
 | 1806 | ancient-lich | done | The oldest undead sorcerer: **tall (Troll height)**, skeletal, a tattered royal robe, a crown fused to the skull, green soul-fire in the eye sockets and hands, floating a little off the ground. A boss: it must look like one. |
-| 1747 | lich-lord | to do | Between the two liches in size (taller than a man): skeletal, heavy dark robes with bone ornaments, a horned iron circlet, a staff topped with a skull, purple fire. |
+| 1747 | lich-lord | done | Between the two liches in size (taller than a man): skeletal, heavy dark robes with bone ornaments, a horned iron circlet, a staff topped with a skull, purple fire. |
 | 1348 | lich | to do | Man-sized skeletal mage: a hooded robe hanging off a ribcage, bony hands, a bone staff, faint blue glow in the eyes. |
 | 1379 | evil-mage | to do | A living human dark mage, not undead: a hooded red-and-black robe, pale face, a glowing tome in one hand. Man-sized. |
 | 1398 | evil-mage-lord | skip (now a 3D model, kept by the owner) | The evil mage's master: taller, ornate black robe with gold trim and a high collar, a jewelled staff, crackling red magic. |
