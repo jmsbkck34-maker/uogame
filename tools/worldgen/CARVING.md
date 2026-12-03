@@ -88,9 +88,10 @@ which has no statics and only filler land, and sits above the custom dungeons (y
 write if the area has statics. Pieces stay west to east, equal height; only pieces without walls or fences may be
 turned with `"rotate"` (the coast is).
 
-Loading in a play-test COPY (never the running one): stop that server, copy the three files from `out/MapData/` over
-the server's `Distribution/MapData` and over the same three files in the client folder the player uses, restart
-both, then go to the coordinates in `out/region/region-1.json`.
+Loading is done by the owner at a deploy, never by the map helper: do not copy anything into `Distribution/MapData`
+(that is the live server). The owner's steps for loading custom map files are in `UO Shard Docs\Custom Dungeons.md`
+(owner's docs folder, not in the repo). The three files to hand over are in `out/MapData/`; the coordinates to go to
+are in `out/region/region-1.json`.
 
 That's the first playable result: one small region of our own, built from reshaped pieces, that the owner can
 walk around in game.
