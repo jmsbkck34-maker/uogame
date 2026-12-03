@@ -2,5 +2,19 @@
   "name": "town-site-1",
   "from": [2016, 736, 2207, 927],
   "kind": "town",
-  "notes": "flat green ground at a village edge: room for a road and 10-15 buildings"
+  "notes": "crossroads hamlet: flat ground, two roads, a green and 10-15 of our buildings",
+  "changes": [
+    {"flip": "x"},
+    {"heights": {"scale": 1.0, "smooth": 1}},
+    {"statics": "strip"},
+    {"town": {"buildings": 13}},
+    {"land_remap": "remaps/ground.json"},
+    {"place": [
+      {"scatter": "tree", "on": ["forest"], "density": 0.14},
+      {"scatter": "tree", "on": ["grass"], "density": 0.012},
+      {"scatter": "grass", "on": ["grass"], "density": 0.05},
+      {"scatter": "flower", "on": ["grass"], "density": 0.015},
+      {"scatter": "rock", "on": ["grass"], "density": 0.003}
+    ]}
+  ]
 }

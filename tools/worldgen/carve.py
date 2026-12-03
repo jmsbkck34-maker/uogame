@@ -10,6 +10,7 @@ import os
 import struct
 import sys
 
+import reshape
 from overview import COLORS, HEIGHT, KINDS, WIDTH, building_flag_ids, land_kinds, write_png
 from uofiles import LandMap, Statics  # noqa: F401 (overview puts mapforge on sys.path)
 
@@ -46,6 +47,13 @@ def carve(recipe, source, root):
     json.dump(rows, open(os.path.join(out, "land.json"), "w"))
     json.dump(items, open(os.path.join(out, "statics.json"), "w"))
     write_png(os.path.join(out, "preview.png"), len(rows[0]) * SCALE, len(rows) * SCALE, image)
+    if recipe.get("changes"):
+        piece = reshape.Piece(rows, items, lambda tile: KINDS[kinds[tile]], recipe["name"])
+        reshape.apply_changes(piece, recipe["changes"], root)
+        problems = reshape.validate(piece)
+        if problems:
+            raise SystemExit(f"{recipe['name']} is not ours yet: " + "; ".join(problems))
+        reshape.write_final(piece, os.path.join(out, "final"))
     return out, len(items), sum(1 for item in items if item[0] in buildings)
 
 

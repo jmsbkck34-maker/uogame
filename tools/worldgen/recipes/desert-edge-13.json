@@ -1,1 +1,19 @@
-{"name":"desert-edge-13","from":[1824,768,2015,959],"kind":"desert","notes":"dry sand meeting green land"}
+{
+  "name": "desert-edge-13",
+  "from": [1824, 768, 2015, 959],
+  "kind": "desert",
+  "notes": "dune edge: a wide sand flat with an oasis, green land and rock around it",
+  "changes": [
+    {"rotate": 270},
+    {"heights": {"scale": 1.2, "smooth": 2}},
+    {"land_remap": "remaps/ground.json"},
+    {"statics": "strip"},
+    {"place": [
+      {"scatter": "palm", "on": ["sand"], "density": 0.004},
+      {"scatter": "rock", "on": ["sand"], "density": 0.004},
+      {"scatter": "tree", "on": ["forest"], "density": 0.12},
+      {"scatter": "tree", "on": ["grass"], "density": 0.02},
+      {"scatter": "grass", "on": ["grass"], "density": 0.05}
+    ]}
+  ]
+}
