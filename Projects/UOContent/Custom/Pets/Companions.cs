@@ -205,7 +205,7 @@ public class Companions : GenericPersistence
     }
 
     /// <summary>Seconds per step while following you: running pace, a horse's pace when you ride.</summary>
-    public static double FollowSpeed(BaseCreature c) => c.ControlMaster is { Mounted: true } ? 0.05 : 0.1;
+    public static double FollowSpeed(BaseCreature c) => (c.ControlMaster ?? c.SummonMaster) is { Mounted: true } ? 0.05 : 0.1;
 
     public static void ApplyStartStats(BaseCreature c)
     {
@@ -214,6 +214,56 @@ public class Companions : GenericPersistence
     }
 
     public static int LevelOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Level : 1;
+
+    /// <summary>The owner's companion that's out and alive (the first found), or null.</summary>
+    public static BaseCreature ActiveCompanionOf(Mobile owner)
+    {
+        if (owner is not PlayerMobile pm || pm.AllFollowers == null)
+        {
+            return null;
+        }
+
+        foreach (var f in pm.AllFollowers)
+        {
+            if (f is BaseCreature { Deleted: false, Alive: true, IsDeadPet: false, Controlled: true } bc && IsCompanion(bc))
+            {
+                return bc;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// A summoned wolf matches the owner's current companion: the same level's strength, dexterity, intelligence, hit
+    /// points, damage, armour and fighting skills. False (stats untouched) when no companion is out.
+    /// </summary>
+    public static bool MatchCompanion(Mobile owner, BaseCreature summon)
+    {
+        var pet = ActiveCompanionOf(owner);
+        if (pet == null)
+        {
+            return false;
+        }
+
+        summon.RawStr = pet.RawStr;
+        summon.RawDex = pet.RawDex;
+        summon.RawInt = pet.RawInt;
+        summon.HitsMaxSeed = pet.HitsMaxSeed;
+        summon.StamMaxSeed = pet.StamMaxSeed;
+        summon.SetDamage(pet.DamageMin, pet.DamageMax);
+        summon.VirtualArmor = pet.VirtualArmor;
+        foreach (var s in new[] { SkillName.Wrestling, SkillName.Tactics, SkillName.MagicResist, SkillName.Anatomy })
+        {
+            summon.Skills[s].Cap = Math.Max(summon.Skills[s].Cap, pet.Skills[s].Cap);
+            summon.Skills[s].Base = pet.Skills[s].Base;
+        }
+
+        summon.Hits = summon.HitsMax;
+        summon.Stam = summon.StamMax;
+        summon.Name = $"{summon.Name} (level {LevelOf(pet)})";
+        return true;
+    }
 
     public static int ExperienceOf(BaseCreature c) => _data.TryGetValue(c, out var d) ? d.Experience : 0;
 

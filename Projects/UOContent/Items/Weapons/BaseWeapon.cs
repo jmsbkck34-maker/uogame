@@ -837,6 +837,12 @@ public abstract partial class BaseWeapon
 
     public virtual TimeSpan OnSwing(Mobile attacker, Mobile defender, double damageBonus = 1.0)
     {
+        // Shard: hunting with the assistant's attack-nearest, every swing goes to the nearest enemy
+        if (attacker is PlayerMobile hunter)
+        {
+            defender = Server.Custom.Assist.AssistSystem.SwingRetarget(hunter, defender, this);
+        }
+
         var canSwing = true;
 
         if (Core.AOS)
@@ -1500,7 +1506,8 @@ public abstract partial class BaseWeapon
             delayInSeconds = 15000.0 / v / Server.Custom.Combat.CombatTuning.SpeedFactor; // shard: combat dials
         }
 
-        return TimeSpan.FromSeconds(delayInSeconds);
+        // Shard: a Shapeshifter in Wolf Form swings 30% faster
+        return TimeSpan.FromSeconds(delayInSeconds / Server.Custom.Talismans.TalismanSystem.FormSwingSpeed(m));
     }
 
     public static bool CheckParry(Mobile defender)
@@ -1689,7 +1696,15 @@ public abstract partial class BaseWeapon
 
         if (armorItem is IWearableDurability armor)
         {
+            var before = damage;
             damage = armor.OnHit(this, damage);
+
+            // Shard: a Shapeshifter in Bear Form gets 5x the armour (the piece absorbs 400% more)
+            var bear = Server.Custom.Talismans.TalismanSystem.FormArmourMultiplier(defender);
+            if (bear > 1)
+            {
+                damage = Math.Max(0, damage - (int)((before - damage) * (bear - 1)));
+            }
         }
 
         var virtualArmor = defender.VirtualArmor + defender.VirtualArmorMod;

@@ -1119,7 +1119,9 @@ namespace Server.Mobiles
         /// override: a creature configured faster keeps its own pace. 0 disables it.
         /// </summary>
         [CommandProperty(AccessLevel.GameMaster)]
-        public virtual double FollowMoveSpeed => Core.AOS ? 0.1 : 0;
+        // Shard: a player's summons keep up like pets do (running pace, a horse's pace when the master rides)
+        public virtual double FollowMoveSpeed =>
+            Summoned && SummonMaster is PlayerMobile ? Server.Custom.Pets.Companions.FollowSpeed(this) : Core.AOS ? 0.1 : 0;
 
         [CommandProperty(AccessLevel.GameMaster)]
         public IPoint2D TargetLocation

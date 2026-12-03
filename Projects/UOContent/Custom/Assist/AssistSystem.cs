@@ -292,6 +292,35 @@ public class AssistSystem : GenericPersistence
 
     private static bool Hunting(PlayerMobile pm) => _attack.TryGetValue(pm, out var st) && st.Hunting;
 
+    /// <summary>
+    /// While hunting (attack nearest), each swing goes to the nearest enemy in reach instead of staying locked on the
+    /// first one. Called from BaseWeapon.OnSwing; returns who this swing hits.
+    /// </summary>
+    public static Mobile SwingRetarget(PlayerMobile pm, Mobile defender, BaseWeapon weapon)
+    {
+        if (!Hunting(pm) || defender == null)
+        {
+            return defender;
+        }
+
+        var nearest = AssistActions.NearestEnemy(pm, Math.Max(2, weapon.MaxRange));
+        if (nearest == null || nearest == defender || !pm.InRange(nearest, weapon.MaxRange) ||
+            pm.GetDistanceToSqrt(nearest) >= pm.GetDistanceToSqrt(defender) && pm.InRange(defender, weapon.MaxRange))
+        {
+            return defender;
+        }
+
+        pm.Combatant = nearest;
+        if (_attack.TryGetValue(pm, out var st))
+        {
+            st.Target = nearest;
+            st.TargetHits = nearest.Hits;
+            st.Progress = Core.TickCount;
+        }
+
+        return nearest;
+    }
+
     private static readonly Dictionary<PlayerMobile, AttackState> _attack = new();
     private const int StuckMs = 10000;
     private const int SkipMs = 20000;

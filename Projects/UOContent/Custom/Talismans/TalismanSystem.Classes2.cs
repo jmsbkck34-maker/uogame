@@ -101,6 +101,67 @@ public static partial class TalismanSystem
 
     public static bool InForm(Mobile m) => _forms.ContainsKey(m);
 
+    public static bool InBearForm(Mobile m) => _forms.TryGetValue(m, out var f) && f == SigilKind.BearForm;
+
+    private static readonly Dictionary<Mobile, DateTime> _breath = new();
+
+    public static bool InDrakeForm(Mobile m) => _forms.TryGetValue(m, out var f) && f == SigilKind.DrakeForm;
+
+    /// <summary>Drake Form, burning strikes: +10% melee damage plus 1% per 10 Intelligence.</summary>
+    private static int DrakeBurn(PlayerMobile pm) => InDrakeForm(pm) ? 10 + pm.Int / 10 : 0;
+
+    /// <summary>
+    /// Drake Form, fire breath: the first melee hit after the cooldown breathes a cone of fire at every hostile creature
+    /// up to 4 tiles in front: 10 + 2 per sigil level + Intelligence / 10 damage. Cooldown 15 s minus half the sigil
+    /// level (at least 8 s).
+    /// </summary>
+    private static void DrakeBreath(PlayerMobile pm, AscendantTalisman t, Mobile defender)
+    {
+        if (t.Kind != TalismanKind.Shapeshifter || !InDrakeForm(pm) || t.FindSigil(SigilKind.DrakeForm) is not { } drake ||
+            _breath.TryGetValue(pm, out var next) && Core.Now < next)
+        {
+            return;
+        }
+
+        // its own timer: the sigil's cooldown is for changing shape
+        _breath[pm] = Core.Now + TimeSpan.FromSeconds(Math.Max(8, 15 - drake.Level / 2.0));
+        var facing = pm.GetDirectionTo(defender) & Direction.Mask;
+        var dmg = 10 + 2 * drake.Level + pm.Int / 10;
+        pm.PublicOverheadMessage(MessageType.Regular, 0x21, false, "*breathes fire*");
+        pm.PlaySound(0x227);
+        foreach (var m in pm.GetMobilesInRange(4))
+        {
+            if (m == pm || !IsHostileCreature(m) || !pm.CanBeHarmful(m, false) || !pm.InLOS(m))
+            {
+                continue;
+            }
+
+            var d = pm.GetDirectionTo(m) & Direction.Mask;
+            var turn = Math.Abs((int)d - (int)facing);
+            if (turn > 1 && turn < 7)
+            {
+                continue; // only the cone in front (facing and the two directions beside it)
+            }
+
+            pm.DoHarmful(m);
+            Effects.SendMovingParticles(pm, m, 0x36D4, 7, 0, false, true, 0x21, 0, 9502, 4019, 0x160, EffectLayer.Waist, 0);
+            m.Damage(dmg, pm);
+        }
+
+        t.AddSigilUse(pm, drake);
+    }
+
+    /// <summary>Bear Form: 5x armour (worn armour absorbs 400% more). From BaseWeapon.AbsorbDamage.</summary>
+    public static double FormArmourMultiplier(Mobile m) => InBearForm(m) ? 5.0 : 1.0;
+
+    /// <summary>Wolf Form: 30% faster weapon swings. From BaseWeapon.GetDelay.</summary>
+    public static double FormSwingSpeed(Mobile m) =>
+        _forms.TryGetValue(m, out var f) && f == SigilKind.WolfForm ? 1.3 : 1.0;
+
+    /// <summary>Bear Form shrugs off creature damage: 10% + 1% per sigil level (25% at 15).</summary>
+    private static double BearHide(PlayerMobile pm, AscendantTalisman t) =>
+        InBearForm(pm) && t.FindSigil(SigilKind.BearForm) is { } bear ? (10 + bear.Level) / 100.0 : 0;
+
     /// <summary>The body for a form: the shard's own model once its art exists (1010-1012), else the classic creature.</summary>
     private static int FormBody(SigilKind form)
     {
@@ -154,7 +215,7 @@ public static partial class TalismanSystem
                 pm.AddStatMod(new StatMod(StatType.Dex, "[ShardFormDex]", bonus, TimeSpan.Zero));
                 break;
             case SigilKind.BearForm:
-                pm.AddStatMod(new StatMod(StatType.Str, "[ShardFormStr]", bonus, TimeSpan.Zero));
+                pm.AddStatMod(new StatMod(StatType.Str, "[ShardFormStr]", bonus + 5, TimeSpan.Zero)); // the tank form
                 break;
             default:
                 pm.AddStatMod(new StatMod(StatType.Str, "[ShardFormStr]", bonus / 2, TimeSpan.Zero));
@@ -413,6 +474,7 @@ public static partial class TalismanSystem
                     var wolf = new GreyWolf { Name = "a howling wolf" };
                     wolf.SetHits(50 + 6 * lvl);
                     wolf.SetDamage(6 + lvl, 10 + lvl);
+                    Pets.Companions.MatchCompanion(pm, wolf); // as strong as your companion, when one is out
                     if (BaseCreature.Summon(wolf, true, pm, pm.Location, 0xE6, TimeSpan.FromSeconds(60 + 5 * lvl)))
                     {
                         called++;

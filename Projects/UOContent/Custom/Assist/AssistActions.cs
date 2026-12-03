@@ -236,9 +236,9 @@ public static class AssistActions
     /// </summary>
     private static void AttackNearest(PlayerMobile pm)
     {
+        // always the nearest enemy (it used to stay on the current one); hunting then retargets on every swing
         var current = pm.Combatant;
-        var fighting = current is { Deleted: false, Alive: true } && current.Map == pm.Map && pm.InRange(current, 12);
-        var enemy = fighting ? NearestEnemy(pm, 12, m => m == current) ?? current : NearestEnemy(pm);
+        var enemy = NearestEnemy(pm);
         if (enemy == null)
         {
             pm.SendMessage("No enemy in sight.");

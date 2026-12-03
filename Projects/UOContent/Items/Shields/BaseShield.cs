@@ -60,8 +60,12 @@ public partial class BaseShield : BaseArmor
             chance = 0.01;
         }
 
+        // Shard custom: Bulwark steadies after each missed parry (+10% a miss, up to +50%, cleared by a parry)
+        chance += Server.Custom.Talismans.TalismanSystem.ParryStackBonus(owner);
+
         if (owner.CheckSkill(SkillName.Parry, chance))
         {
+            Server.Custom.Talismans.TalismanSystem.OnParryResult(owner, true);
             damage -= Math.Min(damage, weapon.Skill == SkillName.Archery ? (int)ar : (int)(ar / 2.0));
 
             owner.FixedEffect(0x37B9, 10, 16);
@@ -73,6 +77,10 @@ public partial class BaseShield : BaseArmor
             {
                 TryLowerDurability(Utility.Random(2));
             }
+        }
+        else
+        {
+            Server.Custom.Talismans.TalismanSystem.OnParryResult(owner, false);
         }
 
         return damage;

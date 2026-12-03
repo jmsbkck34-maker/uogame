@@ -87,7 +87,7 @@ public static class ClassGear
         TalismanKind.Assassin => "daggers, knives and kryss",
         TalismanKind.Bard => "swords",
         TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => "staves (you can cast with a staff in hand)",
-        TalismanKind.Shapeshifter => "staves (your beast forms fight unarmed)",
+        TalismanKind.Shapeshifter => "staves (you keep fighting with your staff in beast form)",
         TalismanKind.Beastmaster => "staves and crooks (your pets do the fighting)",
         _ => "any weapon"
     };

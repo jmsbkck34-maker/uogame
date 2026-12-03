@@ -37,6 +37,54 @@ public static partial class TalismanSystem
     private static readonly Dictionary<Mobile, DateTime> _riposte = new();
 
     private const int RipostePercentPerLevel = 1;
+
+    // Bulwark hero ability, Rally: at 5% health or less, each hit taken has a 5% chance to restore 50 hit points
+    // (once every 5 minutes)
+    private static readonly Dictionary<Mobile, DateTime> _rally = new();
+
+    private static void Rally(PlayerMobile pm, AscendantTalisman t)
+    {
+        if (t is not { Kind: TalismanKind.Bulwark } || !pm.Alive || pm.Hits > pm.HitsMax * 5 / 100 ||
+            _rally.TryGetValue(pm, out var next) && Core.Now < next || Utility.Random(100) >= 5)
+        {
+            return;
+        }
+
+        _rally[pm] = Core.Now + TimeSpan.FromMinutes(5);
+        pm.Hits += 50;
+        pm.FixedParticles(0x376A, 9, 32, 5030, 0x8A5, 0, EffectLayer.Waist);
+        pm.PlaySound(0x1F2);
+        pm.PublicOverheadMessage(MessageType.Regular, 0x8A5, false, "*rallies*");
+    }
+
+    // Bulwark: each missed shield parry adds 10% parry chance, up to 5 stacks; a parry clears them
+    private const int MaxParryStacks = 5;
+    private static readonly Dictionary<Mobile, int> _parryStacks = new();
+
+    public static double ParryStackBonus(Mobile m) =>
+        _parryStacks.TryGetValue(m, out var n) && GetActive(m) is { Kind: TalismanKind.Bulwark } ? 0.10 * n : 0;
+
+    public static void OnParryResult(Mobile m, bool parried)
+    {
+        if (GetActive(m) is not { Kind: TalismanKind.Bulwark })
+        {
+            _parryStacks.Remove(m);
+            return;
+        }
+
+        if (parried)
+        {
+            _parryStacks.Remove(m);
+            return;
+        }
+
+        _parryStacks.TryGetValue(m, out var n);
+        if (n < MaxParryStacks)
+        {
+            _parryStacks[m] = n + 1;
+            m.SendMessage(0x3B2, $"You steady your shield (+{10 * (n + 1)}% parry).");
+        }
+    }
     private static readonly TimeSpan RiposteWindow = TimeSpan.FromSeconds(6);
 
     /// <summary>
@@ -325,7 +373,7 @@ public static partial class TalismanSystem
             TalismanKind.Warlord => 4 * t.TalismanLevel,
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Assassin => 2 * t.TalismanLevel,
-            TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel + FormLoreBonus(pm, weapon) : 0,
+            TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel + FormLoreBonus(pm, weapon) + DrakeBurn(pm) : 0,
             TalismanKind.Adventurer => 3 * t.TalismanLevel / 2,
             _                    => 0
         };
@@ -372,6 +420,7 @@ public static partial class TalismanSystem
 
         var pm = (PlayerMobile)attacker;
         GiveExperience(pm, t, damage);
+        DrakeBreath(pm, t, defender); // Drake Form: a cone of fire on the first hit after the cooldown
 
         int lvl;
         foreach (var kind in t.Kind == TalismanKind.Adventurer ? _adventurerHits : new[] { t.Kind })
@@ -498,6 +547,11 @@ public static partial class TalismanSystem
         }
 
         var t = GetActive(caster);
+        if (t is { Kind: TalismanKind.Shapeshifter } && InDrakeForm(caster) && IsHostileCreature(target) && damage > 0)
+        {
+            damage *= 1.25; // Drake Form: spells hit 25% harder
+        }
+
         if (Acts(t, TalismanKind.Cleric) && IsHostileCreature(target) && damage > 0)
         {
             damage *= 1 + SmiteBonus((PlayerMobile)caster, t, target) / 100.0;
@@ -625,7 +679,7 @@ public static partial class TalismanSystem
             return Math.Min(sanctuary, 0.6);
         }
 
-        var reduction = sanctuary + SpiritLink(pm, t, from, amount);
+        var reduction = sanctuary + SpiritLink(pm, t, from, amount) + BearHide(pm, t);
         int lvl;
 
         if (t.Kind == TalismanKind.Bulwark)
@@ -660,6 +714,7 @@ public static partial class TalismanSystem
     public static void OnPlayerDamaged(PlayerMobile pm, Mobile from, int amount)
     {
         var t = GetActive(pm);
+        Rally(pm, t);
         if (!Acts(t, TalismanKind.Bulwark) || !IsHostileCreature(from) || amount <= 0 || !pm.Alive)
         {
             return;

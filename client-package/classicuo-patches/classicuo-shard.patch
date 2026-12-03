@@ -766,10 +766,10 @@ index 3fe3530f7..f5759c250 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..f1f6eef09
+index 000000000..9e41f8298
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,749 @@
+@@ -0,0 +1,771 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -884,6 +884,28 @@ index 000000000..f1f6eef09
 +
 +            return robe != null && _layerBodies.ContainsKey((body, "robe", "whole")) &&
 +                   TryArmorLayer(body, robe, Layer.Robe, out robeBody);
++        }
++
++        /// <summary>
++        /// Clothing a 3D body's armour or robe covers (classic UO layering): chest armour hides the shirt, tunic, sash
++        /// and apron; leg armour hides pants and skirts; a robe hides all of those. Hidden from the paperdoll slots
++        /// until the covering piece comes off (the 3D model never draws plain clothing).
++        /// </summary>
++        public static bool ClothingCovered(Mobile m, Layer layer)
++        {
++            if (m == null || m.Graphic is not (1072 or 1007))
++            {
++                return false;
++            }
++
++            bool Armour(Layer l) => m.FindItemByLayer(l) is { } it && TryArmorLayer(m.Graphic, it, l, out _);
++
++            return layer switch
++            {
++                Layer.Shirt or Layer.Tunic or Layer.Waist => Armour(Layer.Torso) || TryWholeRobe(m, m.Graphic, out _, out _),
++                Layer.Pants or Layer.Skirt => Armour(Layer.Legs) || TryWholeRobe(m, m.Graphic, out _, out _),
++                _ => false
++            };
 +        }
 +
 +        /// <summary>What still shows over a whole-body robe.</summary>
@@ -4971,7 +4993,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..46311d380 100644
+index dff3b7402..f19041852 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -35,6 +35,7 @@ namespace ClassicUO.Game.UI.Gumps
@@ -5186,6 +5208,16 @@ index dff3b7402..46311d380 100644
                      {
                          UIManager.GetGump<BaseHealthBarGump>(LocalSerial)?.Dispose();
  
+@@ -745,6 +894,9 @@ namespace ClassicUO.Game.UI.Gumps
+ 
+                 Mobile mobile = _paperDollGump.World.Mobiles.Get(_paperDollGump.LocalSerial);
+ 
++                // Shard: clothing under armour or a robe on a 3D body is hidden (classic layering), back when it comes off
++                IsVisible = !ClassicUO.Game.GameObjects.ShardHeldEquipment.ClothingCovered(mobile, Layer);
++
+                 if (mobile != null)
+                 {
+                     Item it_at_layer = mobile.FindItemByLayer(Layer);
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardBuffPanelGump.cs
 new file mode 100644
 index 000000000..4a25a42c2
@@ -6076,10 +6108,10 @@ index 000000000..9203299c6
 +}
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
 new file mode 100644
-index 000000000..9e6bd88c6
+index 000000000..2cbef8310
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/ShardHotkeysGump.cs
-@@ -0,0 +1,737 @@
+@@ -0,0 +1,743 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: our own hotkey editor (Options > Controls > Hotkeys), replacing the original macro page. Every macro is a row:
 +// its key (click, then press the key; Backspace clears, Escape cancels), what it does (its steps in short), Edit and
@@ -6334,11 +6366,17 @@ index 000000000..9e6bd88c6
 +            {
 +                new("Bandage yourself", false, new Step(MacroType.BandageSelf)),
 +                new("Bandage a target", false, new Step(MacroType.BandageTarget)),
-+                new("Attack nearest enemy", false, new Step(MacroType.SelectNearest, MacroSubType.Hostile), new Step(MacroType.AttackSelectedTarget)),
++                // the server's attack-nearest: it hunts, and every swing goes to the nearest enemy (no locking on one)
++                new("Attack nearest enemy", false, new Step(MacroType.Say, Text: "[a attack")),
 +                new("Target next enemy", false, new Step(MacroType.SelectNext, MacroSubType.Hostile)),
 +                new("Attack last target", false, new Step(MacroType.AttackLast)),
 +                new("Hunt enemies (assistant)", false, new Step(MacroType.Say, Text: "[a attack")),
 +                new("War / peace", false, new Step(MacroType.WarPeace)),
++                // Shard: talisman sigils, numbered in the order the talisman lists its usable sigils that are switched on
++                new("Use sigil 1", false, new Step(MacroType.Say, Text: "[sigil 1")),
++                new("Use sigil 2", false, new Step(MacroType.Say, Text: "[sigil 2")),
++                new("Use sigil 3", false, new Step(MacroType.Say, Text: "[sigil 3")),
++                new("Use sigil 4", false, new Step(MacroType.Say, Text: "[sigil 4")),
 +                new("Cast a spell, then target last", true, new Step(MacroType.CastSpell), new Step(MacroType.WaitForTarget), new Step(MacroType.LastTarget)),
 +                new("Cast a spell, then target yourself", true, new Step(MacroType.CastSpell), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),
 +                new("Heal yourself (spell)", false, new Step(MacroType.CastSpell, MacroSubType.Heal), new Step(MacroType.WaitForTarget), new Step(MacroType.TargetSelf)),

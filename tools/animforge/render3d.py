@@ -352,8 +352,26 @@ def armour_layer(fr, under, slots=None):
             if keep[x][y]:
                 op[x, y] = fp[x, y]
     if slots is not None:
+        own_face(op, up, keep, slots.load())
         cover_hair(op, up, keep, slots.load())
     return out
+
+
+def skin(c):
+    r, g, b = c[0], c[1], c[2]
+    return c[3] and r > 150 and r > g > b and r - b > 45 and g - b > 12
+
+
+def own_face(op, up, keep, sp):
+    """The armoured model's own face, pushed out with the helmet, no longer matched the body's and showed bloated under
+    every cap and coif: in the head slot, wherever both show skin, the body's face stays (the armour pixel goes)."""
+    head = SLOT_COLOURS["head"]
+    for y in range(H):
+        for x in range(W):
+            c = sp[x, y]
+            if keep[x][y] and c[3] and sum(abs(c[i] - head[i]) for i in range(3)) < 60 and skin(op[x, y]) and skin(up[x, y]):
+                keep[x][y] = False
+                op[x, y] = (0, 0, 0, 0)
 
 
 def cover_hair(op, up, keep, sp):
@@ -386,7 +404,53 @@ def cover_hair(op, up, keep, sp):
         op[x, ub] = (24, 20, 18, 255)
 
 
-def split_slots(layer, slots, folder, n):
+def _lum(c):
+    return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+
+
+def tuck_shirt(cp, up):
+    """The body's shirt hung out below a chest piece: in the chest layer, the shirt below its hem (body pixels lighter
+    than the trousers and not skin) is painted in the trousers' colour from further down, so it reads as tucked in."""
+    reach = max(4, 16 * FIG // 71)
+    for x in range(W):
+        ys = [y for y in range(H) if cp[x, y][3]]
+        if not ys:
+            continue
+        hem = ys[-1]
+        run = []
+        for y in range(hem + 1, min(H, hem + 1 + reach)):
+            c = up[x, y]
+            if not c[3]:
+                break
+            if _lum(c) > 85 and not skin(c):
+                run.append(y)
+            else:
+                break
+        if not run:
+            continue
+        below = next((up[x, y] for y in range(run[-1] + 1, min(H, run[-1] + 1 + reach)) if up[x, y][3] and _lum(up[x, y]) <= 85), None)
+        fill = below if below is not None else (58, 44, 34, 255)
+        for y in run:
+            cp[x, y] = fill
+
+
+def fill_gaps(lp, up):
+    """Body showing through a small opening in an armour piece (armour on both sides in the row): armour colour."""
+    reach = max(3, 6 * FIG // 71)
+    for y in range(H):
+        xs = [x for x in range(W) if lp[x, y][3]]
+        if len(xs) < 2:
+            continue
+        for x in range(xs[0] + 1, xs[-1]):
+            if lp[x, y][3] or not up[x, y][3] or _lum(up[x, y]) <= 85 or skin(up[x, y]):
+                continue
+            left = next((lp[xx, y] for xx in range(x - 1, max(-1, x - reach), -1) if lp[xx, y][3]), None)
+            right = any(lp[xx, y][3] for xx in range(x + 1, min(W, x + reach)))
+            if left is not None and right:
+                lp[x, y] = left
+
+
+def split_slots(layer, slots, folder, n, under=None):
     """One PNG per body slot (NN-head.png ...): each armour pixel goes to the slot its body part has on the slot pass
     (outline and edge pixels the pass misses: the nearest slot within 3 px)."""
     lp, sp = layer.load(), slots.load()
@@ -412,6 +476,10 @@ def split_slots(layer, slots, folder, n):
                 r += 1
             pp[k or "chest"][x, y] = lp[x, y]
     folder.mkdir(parents=True, exist_ok=True)
+    if under is not None:
+        tuck_shirt(pp["chest"], under.load())
+        fill_gaps(pp["chest"], under.load())
+        fill_gaps(pp["legs"], under.load())
     for k, im in parts.items():
         im.save(folder / f"{n:02d}-{k}.png")
 
@@ -496,7 +564,7 @@ def main():
                         under = Image.open(layer_of / action / dirname / f"{i + 1:02d}.png").convert("RGBA")
                         slots = png(res["slots"]).resize((W, H), Image.NEAREST)
                         fr = armour_layer(fr, under, slots)
-                        split_slots(fr, slots, out / action / dirname, i + 1)
+                        split_slots(fr, slots, out / action / dirname, i + 1, under)
                     o = out / action / dirname
                     o.mkdir(parents=True, exist_ok=True)
                     fr.save(o / f"{i + 1:02d}.png")

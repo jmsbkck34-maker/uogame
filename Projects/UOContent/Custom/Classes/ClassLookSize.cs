@@ -23,7 +23,9 @@ public static class ClassLookSize
         {
             if (beheld is PlayerMobile pm)
             {
-                CompanionSize.Send(ns, pm, Sizes.TryGetValue(pm.Body.BodyID, out var pct) ? pct : 100);
+                // a Shapeshifter's bear is drawn 10% bigger (a body change re-sends this packet, so it resets)
+                var pct = Talismans.TalismanSystem.InBearForm(pm) ? 110 : Sizes.TryGetValue(pm.Body.BodyID, out var p) ? p : 100;
+                CompanionSize.Send(ns, pm, pct);
             }
         };
     }

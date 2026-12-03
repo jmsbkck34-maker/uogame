@@ -157,7 +157,7 @@ def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=No
         spec["layer"] = str(layer).replace("\\", "/")
         spec["fit_ref"] = str(Path(character).parent / "base.fbx").replace("\\", "/")  # sized by the plain body's bones
         spec["inflate"] = 0.012  # metres: armour sits on top of the body, a little bigger than it
-        spec["inflate_head"] = 0.05  # the helm well over the hair
+        spec["inflate_head"] = 0.03  # the helm over the hair (more bloated the face under caps)
     if morph:
         spec["morph"] = dict(morph)
         if layer:

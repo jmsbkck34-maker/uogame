@@ -108,11 +108,10 @@ public static partial class TalismanSystem
             CountPassiveUse(pm, t, grace);
         }
 
-        // Overhealing a player: half of what goes past full becomes a damage shield, up to their max hit points
-        var over = healed - (patient.HitsMax - patient.Hits);
-        if (t.Kind == TalismanKind.Cleric && over > 1 && patient is PlayerMobile target && target.Alive)
+        // Any healing on a player: half of it also becomes a damage shield, up to their max hit points (owner, 2 Dec)
+        if (t.Kind == TalismanKind.Cleric && healed > 1 && patient is PlayerMobile target && target.Alive)
         {
-            var now = Shield(target) + over / 2;
+            var now = Shield(target) + healed / 2;
             _shields[target] = (Math.Min(now, target.HitsMax), Core.Now + ShieldTime);
             target.FixedParticles(0x375A, 1, 10, 5018, 0x47E, 0, EffectLayer.Waist);
             target.SendMessage(0x47E, $"A holy shield holds {Shield(target)} damage.");
@@ -432,6 +431,7 @@ public static partial class TalismanSystem
                 var wolf = new DireWolf { Name = "a wild companion" };
                 wolf.SetDamage(8 + lvl, 14 + lvl);
                 wolf.SetHits(60 + 8 * lvl);
+                Pets.Companions.MatchCompanion(pm, wolf); // as strong as your companion, when one is out
                 if (!BaseCreature.Summon(wolf, true, pm, pm.Location, 0x0E6, TimeSpan.FromSeconds(60 + 6 * lvl)))
                 {
                     return false;
