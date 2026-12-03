@@ -231,7 +231,13 @@ namespace Server.Mobiles
 
         public override int MaxWeight => (Core.ML && Race == Race.Human ? 100 : 40) + (int)(3.5 * Str);
 
-        public override double ArmorRating
+        // Shard: the status window shows Bear Form's 5x armour (worn armour only, as in BaseWeapon.AbsorbDamage).
+        public override double ArmorRating =>
+            VirtualArmor + VirtualArmorMod +
+            WornArmorRating * Server.Custom.Talismans.TalismanSystem.FormArmourMultiplier(this);
+
+        /// <summary>Shard: the armour actually worn, without Bear Form's multiplier.</summary>
+        public double WornArmorRating
         {
             get
             {
@@ -246,7 +252,7 @@ namespace Server.Mobiles
                 AddArmorRating(ref rating, ChestArmor);
                 AddArmorRating(ref rating, ShieldArmor);
 
-                return VirtualArmor + VirtualArmorMod + rating;
+                return rating;
             }
         }
 

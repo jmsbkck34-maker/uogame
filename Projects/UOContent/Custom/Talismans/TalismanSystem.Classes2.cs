@@ -205,6 +205,7 @@ public static partial class TalismanSystem
     {
         LeaveForm(pm, false);
         _forms[pm] = form;
+        pm.Delta(MobileDelta.Armor); // Bear Form's armour shows in the status window
         pm.BodyMod = FormBody(form);
         pm.HueMod = 0;
 
@@ -235,6 +236,7 @@ public static partial class TalismanSystem
             return;
         }
 
+        pm.Delta(MobileDelta.Armor);
         pm.BodyMod = 0;
         pm.HueMod = -1;
         SendStepSpeed(pm, 100);

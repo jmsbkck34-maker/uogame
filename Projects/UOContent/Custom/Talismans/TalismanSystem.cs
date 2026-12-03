@@ -632,7 +632,7 @@ public static partial class TalismanSystem
             target.FixedParticles(0x3779, 10, 20, 5002, EffectLayer.Head);
         }
 
-        var penalty = Math.Max(0.0, 1.0 - 0.02 * pm.ArmorRating);
+        var penalty = Math.Max(0.0, 1.0 - 0.02 * (pm.VirtualArmor + pm.VirtualArmorMod + pm.WornArmorRating)); // not Bear Form's 5x
         GiveExperience(pm, t, damage, penalty);
 
         if (Proc(pm, t, SigilKind.ArcLightning, 15, 40, out lvl))
