@@ -52,8 +52,8 @@ Today: one small winged daemon in different colours. Each should be recognisable
 | 1657 | shadow-fiend | done | Barely there: a smoky black silhouette with glowing eyes and wispy claws, edges that fade into nothing. |
 | 1373 | succubus | done | A slender winged temptress daemon, dark purple skin, small horns, long hair, a barbed tail; human-sized. |
 | 1383 | szavetra | done | The succubus queen: taller than the succubus, crowned, bigger wings, a jewelled whip. |
-| 1799 | putrefier | to do | A bloated rotting daemon, green-grey flesh, flies around it, stubby wings that can't lift it. |
-| 1357 | changeling | to do | A small, sly, ever-shifting fey creature: big eyes, grey-green skin, half its body mid-change into something else. |
+| 1799 | putrefier | done | A bloated rotting daemon, green-grey flesh, flies around it, stubby wings that can't lift it. |
+| 1357 | changeling | done | A small, sly, ever-shifting fey creature: big eyes, grey-green skin, half its body mid-change into something else. |
 
 ## 3. Insects and spider-folk (flat two-tone)
 
@@ -61,17 +61,17 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 
 | Body | Folder | Status | What it should be |
 |---|---|---|---|
-| 1811 | black-solen-queen | to do | A huge black ant queen: swollen glossy abdomen, small wings, mandibles, a crest. |
-| 1653 | black-solen-warrior | to do | A big black soldier ant, heavy mandibles and a plated head, standing tall on its legs. |
-| 1372 | black-solen-worker | to do | A smaller black worker ant carrying a chunk of dirt or a crystal. |
-| 1801 | red-solen-infiltrator-queen | to do | The red queen: as the black queen, rust-red, with a crown-like crest. |
-| 1774 | red-solen-infiltrator-warrior | to do | The red soldier ant, rust-red, scarred shell. |
-| 1766 | ant-lion | to do | A huge sand-coloured pit predator: round armoured body, a big pincer jaw, digging legs. |
-| 1789 | beetle | to do | A giant beetle with an iridescent blue-green shell, horn, segmented legs. |
-| 1666 | terathan-matriarch | to do | Terathans are spider-centaurs: a spider body with a humanoid torso. The matriarch: big, robed torso, a spider body with a crown of eyes, magic in her hands. |
-| 1662 | terathan-avenger | to do | A terathan warrior-priest: armoured humanoid torso with a halberd, a big dark spider body. |
-| 1386 | terathan-warrior | to do | Armoured humanoid torso with a spear and shield on a spider body; brown and black. |
-| 1385 | terathan-drone | to do | The smallest terathan: a thin unarmed torso on a small spider body. |
+| 1811 | black-solen-queen | done | A huge black ant queen: swollen glossy abdomen, small wings, mandibles, a crest. |
+| 1653 | black-solen-warrior | done | A big black soldier ant, heavy mandibles and a plated head, standing tall on its legs. |
+| 1372 | black-solen-worker | done | A smaller black worker ant carrying a chunk of dirt or a crystal. |
+| 1801 | red-solen-infiltrator-queen | done | The red queen: as the black queen, rust-red, with a crown-like crest. |
+| 1774 | red-solen-infiltrator-warrior | done | The red soldier ant, rust-red, scarred shell. |
+| 1766 | ant-lion | done | A huge sand-coloured pit predator: round armoured body, a big pincer jaw, digging legs. |
+| 1789 | beetle | done | A giant beetle with an iridescent blue-green shell, horn, segmented legs. |
+| 1666 | terathan-matriarch | done | Terathans are spider-centaurs: a spider body with a humanoid torso. The matriarch: big, robed torso, a spider body with a crown of eyes, magic in her hands. |
+| 1662 | terathan-avenger | done | A terathan warrior-priest: armoured humanoid torso with a halberd, a big dark spider body. |
+| 1386 | terathan-warrior | done | Armoured humanoid torso with a spear and shield on a spider body; brown and black. |
+| 1385 | terathan-drone | done | The smallest terathan: a thin unarmed torso on a small spider body. |
 
 ## 4. Big monsters drawn too small or too plain
 
