@@ -1,0 +1,21 @@
+{
+  "name": "coast-cove-8",
+  "from": [1088, 160, 1279, 351],
+  "kind": "coast",
+  "notes": "harbour peninsula: sea on one side, a cove on the other, a wide beach and a dock spot on the inner shore",
+  "changes": [
+    {"flip": "y"},
+    {"heights": {"scale": 1.2, "smooth": 1}},
+    {"beach": {"min": 3, "max": 5}},
+    {"land_remap": "remaps/ground.json"},
+    {"statics": "strip"},
+    {"place": [
+      {"scatter": "tree", "on": ["forest"], "density": 0.12},
+      {"scatter": "willow", "on": ["grass"], "density": 0.004},
+      {"scatter": "fern", "on": ["forest"], "density": 0.04},
+      {"scatter": "grass", "on": ["grass"], "density": 0.05},
+      {"scatter": "rock", "on": ["beach"], "density": 0.006},
+      {"scatter": "palm", "on": ["beach"], "density": 0.006}
+    ]}
+  ]
+}

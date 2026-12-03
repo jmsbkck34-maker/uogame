@@ -1,0 +1,22 @@
+{
+  "name": "forest-clearing-5",
+  "from": [1536, 640, 1727, 831],
+  "kind": "forest",
+  "notes": "woodland glade: an open meadow ringed by forest, with a road along one edge",
+  "changes": [
+    {"rotate": 90},
+    {"heights": {"scale": 1.4, "smooth": 2}},
+    {"land_remap": "remaps/ground.json"},
+    {"statics": "strip"},
+    {"place": [
+      {"scatter": "tree", "on": ["forest"], "density": 0.14},
+      {"scatter": "tree", "on": ["grass"], "density": 0.004},
+      {"scatter": "fern", "on": ["forest"], "density": 0.05},
+      {"scatter": "mushroom", "on": ["forest"], "density": 0.01},
+      {"scatter": "log", "on": ["forest"], "density": 0.004},
+      {"scatter": "grass", "on": ["grass"], "density": 0.06},
+      {"scatter": "flower", "on": ["grass"], "density": 0.02},
+      {"scatter": "rock", "on": ["grass"], "density": 0.002}
+    ]}
+  ]
+}
