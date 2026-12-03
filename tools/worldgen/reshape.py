@@ -35,10 +35,13 @@ SCATTER = {
 HEAVY = ("tree", "willow", "rock", "log", "palm")  # keep off roads, the green and building plots
 # A wall kit is a run of ids: base = corner chevron, base+1 runs along x, base+2 along y, base+3 = post.
 # "win" are the matching window pieces (along x, along y). Checked by rendering, see render.py.
+ROOF_FILL = tuple(range(0x057F, 0x0586))
 KITS = [
-    {"name": "timber", "base": 0x0006, "win": (0x000E, 0x000F), "roof": (0x05A4,), "floor": 0x0406},
-    {"name": "plaster", "base": 0x0127, "win": None, "roof": (0x05C3,), "floor": 0x0406},
-    {"name": "stone", "base": 0x001A, "win": None, "roof": tuple(range(0x057F, 0x0586)), "floor": 0x0201},  # slate fill pieces
+    # Only the slate roof tiles are full diamonds; thatch and red tile are irregular pieces that leave gaps,
+    # so every kit uses slate and gets its colour from a hue (1169 tan thatch, 40 red tile).
+    {"name": "timber", "base": 0x0006, "win": (0x000E, 0x000F), "roof": ROOF_FILL, "hue": 1169, "floor": 0x0406},
+    {"name": "plaster", "base": 0x0127, "win": None, "roof": ROOF_FILL, "hue": 40, "floor": 0x0406},
+    {"name": "stone", "base": 0x001A, "win": None, "roof": ROOF_FILL, "hue": 0, "floor": 0x0201},
 ]
 DOORS = (0x06A5, 0x06A6)  # door in a wall running along x, along y
 ROOF_Z = 20
@@ -228,7 +231,7 @@ def _build(p, bx, by, w, h, kit, shape, side):
     for x in range(bx, bx + w):
         for y in range(by, by + h):
             p.override[(x, y)] = kit["floor"]
-            p.statics.append((p.rng.choice(kit["roof"]), x, y, z + ROOF_Z, 0, "town"))
+            p.statics.append((p.rng.choice(kit["roof"]), x, y, z + ROOF_Z, kit["hue"], "town"))
             edge_x, edge_y = x in (bx, bx + w - 1), y in (by, by + h - 1)
             if (x, y) == door:
                 piece = DOORS[0 if side in "sn" else 1]
@@ -469,40 +472,41 @@ def op_place(p, rules):
 
 
 def load_transitions():
+    """{"sand": {tile: grass mask}, "dirt": {...}}"""
     data = json.load(open(os.path.join(HERE, "remaps", "transitions.json")))
-    return {int(tile, 16): tuple(bits) for tile, bits in data.items() if tile[0] != "_"}
+    return {host: {int(tile, 16): tuple(bits) for tile, bits in data[host].items()} for host in ("sand", "dirt")}
 
 
 NEIGHBOURS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))  # N NE E SE S SW W NW
 
 
-def plain_sand(tiles, pools, rng):
-    """Turn transition tiles back into plain sand so boundaries can be recomputed."""
-    trans = load_transitions()
-    for row in tiles:
-        for x, tile in enumerate(row):
-            if tile in trans:
-                row[x] = rng.choice(pools["sand"])
+def plain_ground(tiles, pools, rng):
+    """Turn blend tiles back into plain sand or dirt so boundaries can be recomputed."""
+    for host, trans in load_transitions().items():
+        for row in tiles:
+            for x, tile in enumerate(row):
+                if tile in trans:
+                    row[x] = rng.choice(pools[host])
 
 
 def autotile(tiles, pools, rng):
-    """Where sand meets grass or forest, use the sand/grass edge tile whose grass sides match the neighbours."""
-    trans = load_transitions()
-    sand, green = set(pools["sand"]), set(pools["grass"]) | set(pools["forest"])
+    """Sand and dirt that touch grass or forest become the blend tile whose grass sides match the neighbours."""
+    green = set(pools["grass"]) | set(pools["forest"])
     h, w = len(tiles), len(tiles[0])
     chosen = {}
-    for y in range(h):
-        for x in range(w):
-            if tiles[y][x] not in sand:
-                continue
-            want = tuple(1 if 0 <= x + dx < w and 0 <= y + dy < h and tiles[y + dy][x + dx] in green else 0
-                         for dx, dy in NEIGHBOURS)
-            if not any(want):
-                continue
-            scored = sorted((sum(a != b for a, b in zip(bits, want)), tile) for tile, bits in trans.items())
-            best = scored[0][0]
-            if best <= 2:
-                chosen[(x, y)] = rng.choice([t for score, t in scored if score == best])
+    for host, trans in load_transitions().items():
+        pure = set(pools[host])
+        for y in range(h):
+            for x in range(w):
+                if tiles[y][x] not in pure:
+                    continue
+                want = tuple(1 if 0 <= x + dx < w and 0 <= y + dy < h and tiles[y + dy][x + dx] in green else 0
+                             for dx, dy in NEIGHBOURS)
+                if not any(want):
+                    continue
+                scored = sorted((sum(a != b for a, b in zip(bits, want)), tile) for tile, bits in trans.items())
+                if scored[0][0] <= 2:
+                    chosen[(x, y)] = rng.choice([t for score, t in scored if score == scored[0][0]])
     for (x, y), tile in chosen.items():
         tiles[y][x] = tile
 

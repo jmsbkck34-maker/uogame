@@ -48,6 +48,24 @@ def load_piece(name, turns):
     return land, statics, markers
 
 
+def value_noise(seed, cell):
+    """Smooth 0..1 noise, so blended ground forms soft patches instead of per-tile confetti."""
+    rng, lattice = random.Random(seed), {}
+
+    def corner(i, j):
+        if (i, j) not in lattice:
+            lattice[(i, j)] = rng.random()
+        return lattice[(i, j)]
+
+    def sample(x, y):
+        i, j, fx, fy = int(x // cell), int(y // cell), (x % cell) / cell, (y % cell) / cell
+        fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+        top = corner(i, j) * (1 - fx) + corner(i + 1, j) * fx
+        bottom = corner(i, j + 1) * (1 - fx) + corner(i + 1, j + 1) * fx
+        return top * (1 - fy) + bottom * fy
+    return sample
+
+
 class Region:
     def __init__(self, recipe):
         self.name = recipe["name"]
@@ -99,6 +117,7 @@ class Region:
             mid[i] = fill
         smooth = [sum(mid[max(0, i - 6):i + 7]) / len(mid[max(0, i - 6):i + 7]) for i in range(len(mid))]
 
+        noise = value_noise(f"{self.name}-{s}", 7)
         changes = []
         for y in range(y0, y1):
             for d in range(band):
@@ -110,7 +129,7 @@ class Region:
                     new_tile = tile
                     if tile in WATER and other not in WATER:
                         new_tile = self.rng.choice(POOLS["sand"])
-                    elif tile not in WATER and other not in WATER and self.rng.random() < 0.5 * weight:
+                    elif tile not in WATER and other not in WATER and noise(here[0], here[1]) < 0.5 * weight:
                         new_tile = other
                     new_z = z if tile in WATER and new_tile in WATER else round(z + (smooth[y - y0] - z) * weight)
                     changes.append((here, new_tile, new_z))
@@ -296,12 +315,14 @@ def main():
         raise SystemExit(__doc__)
     recipe = json.load(open(sys.argv[1], encoding="utf-8"))
     region = Region(recipe)
+    reshape.plain_ground(region.tile, POOLS, region.rng)  # edge tiles are recomputed after blending
     for left, right in zip(region.parts, region.parts[1:]):
         region.seam(left, right)
     points = region.anchors()
     laid = 0
     for a, b in zip(points, points[1:]):
         laid += region.lay_road(region.road_path(a, b))
+    reshape.autotile(region.tile, POOLS, region.rng)
     problems = reshape.validate(type("R", (), {"statics": [(t, 0, 0, 0, 0, "x") for items in region.statics.values()
                                                            for t, _z, _h in items], "tiles": region.tile})())
     if problems:
