@@ -32,8 +32,8 @@ Today they are all the same tiny hooded figure with a staff in a different colou
 | 1398 | evil-mage-lord | skip (now a 3D model, kept by the owner) | The evil mage's master: taller, ornate black robe with gold trim and a high collar, a jewelled staff, crackling red magic. |
 | 1660 | bone-magi | done | A skeleton caster: bare bones with a ragged shawl and a crude bone wand, hunched. Smaller and cheaper-looking than the lich. |
 | 1757 | skeletal-mage | done | A skeleton in a torn blue mage robe and pointed hat, glowing blue eyes, an icy staff. |
-| 1356 | doppleganger | to do | A grey, faceless shapeshifter half-way through copying someone: a featureless smooth head, a body that drips and shifts. |
-| 1767 | juka-lord | to do | The Juka are tall, grey-green, muscular tusked humanoids. The lord: big (Ettin-ish), ornate bronze armour, a crested helm, a great axe. |
+| 1356 | doppleganger | done | A grey, faceless shapeshifter half-way through copying someone: a featureless smooth head, a body that drips and shifts. |
+| 1767 | juka-lord | done | The Juka are tall, grey-green, muscular tusked humanoids. The lord: big (Ettin-ish), ornate bronze armour, a crested helm, a great axe. |
 | 1768 | juka-mage | to do | A Juka in shamanic robes with bone fetishes and a carved staff; lean but tall, tusks showing. |
 | 1380 | juka-warrior | to do | A Juka in heavy leather and bronze plates with a big curved blade; broad and tall. |
 
