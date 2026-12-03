@@ -1,0 +1,11 @@
+{
+  "name": "region-1",
+  "origin": [6496, 2824],
+  "blend": 12,
+  "notes": "town -> forest clearing -> coast, west to east; the coast is turned a quarter so its open sea faces north and its land edge meets the forest",
+  "pieces": [
+    {"piece": "town-site-1", "at": [0, 0]},
+    {"piece": "forest-clearing-5", "at": [192, 0]},
+    {"piece": "coast-cove-8", "at": [384, 0], "rotate": 90}
+  ]
+}

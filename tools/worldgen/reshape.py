@@ -46,7 +46,7 @@ ROOF_Z = 20
 SHAPES = [("inn", 9, 7), ("cottage", 6, 5), ("longhouse", 11, 5), ("tworoom", 8, 6), ("cottage", 7, 5),
           ("longhouse", 10, 5), ("tworoom", 9, 6), ("cottage", 6, 6)]
 FENCE = {"x": 0x0836, "y": 0x0837, "corner": 0x0835}
-PROPS = {"fountain": 0x090D, "lamp": 0x0B20, "sign": 0x0B97, "bench": 0x0B2C, "counter": (0x0B3D, 0x0B3E),
+PROPS = {"fountain": 0x1224, "lamp": 0x0B20, "sign": 0x0B97, "bench": 0x0B2C, "counter": (0x0B3D, 0x0B3E),
          "crate": 0x0E3C, "barrel": 0x0E77, "hedge": (0x0C8F, 0x0C90), "pot": (0x11CA, 0x11C6), "trough": 0x0B41}
 BUILDING_IDS = ({k["base"] + n for k in KITS for n in range(4)} | {n for k in KITS if k["win"] for n in k["win"]}
                 | set(DOORS) | {k["roof"] for k in KITS})
@@ -415,7 +415,7 @@ def op_town(p, cfg):
                         and math.hypot(x - cx, y - cy) <= reach - 2 for x, y in cells):
                     kit = KITS[(len(built) + (1 if shape == "inn" else 0)) % len(KITS)]
                     _build(p, bx, by, w, h, kit, shape, side)
-                    p.plots.update((x, y) for x in range(bx - 1, bx + w + 1) for y in range(by - 1, by + h + 1)
+                    p.plots.update((x, y)                     for x in range(bx - 2, bx + w + 2) for y in range(by - 2, by + h + 2)
                                    if (x, y) not in paths)
                     paths.update(trail)
                     built.append([bx, by, w, h])

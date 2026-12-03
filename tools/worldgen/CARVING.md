@@ -77,10 +77,20 @@ A piece is done when **none of its original items are left** and its ground uses
 
 ## Step 4: stitch three pieces into one small region
 
-`tools/worldgen/stitch.py region.json`: place finished pieces side by side in the empty test area
-(x 6160-7167, y 32-1000 is free; check before writing), blend the seams (heights eased over 8-16 tiles, ground
-tiles blended by kind), and lay a road between them. Write it into a **copy** of the map in
-`tools/worldgen/out/MapData/` and give the owner the steps to load it in the play-test copy (as for the dungeons).
+`tools/worldgen/stitch.py recipes/region-1.json <source MapData folder>`: places finished pieces side by side in an
+empty part of the facet, blends the seams (heights eased over 12 tiles, ground tiles dithered by kind, water at a
+seam turned to beach), and lays a 2-wide road between the town centre, the forest road and the dock. It reads the
+source map and writes a **copy** to `tools/worldgen/out/MapData/` (`map0LegacyMUL.uop`, `staidx0.mul`,
+`statics0.mul`), plus `out/region/<name>.png` (top-down) and `out/region/<name>.json` (coordinates to teleport to).
+
+**The area x 6160-7167, y 32-1000 is NOT free** (real statics from y 72 down). `region-1` uses origin 6496, 2824,
+which has no statics and only filler land, and sits above the custom dungeons (y 3040+). The script refuses to
+write if the area has statics. Pieces stay west to east, equal height; only pieces without walls or fences may be
+turned with `"rotate"` (the coast is).
+
+Loading in a play-test COPY (never the running one): stop that server, copy the three files from `out/MapData/` over
+the server's `Distribution/MapData` and over the same three files in the client folder the player uses, restart
+both, then go to the coordinates in `out/region/region-1.json`.
 
 That's the first playable result: one small region of our own, built from reshaped pieces, that the owner can
 walk around in game.
