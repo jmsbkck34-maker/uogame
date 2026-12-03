@@ -26,7 +26,7 @@ MEDIUM_MODELS = ["boss-winter-tyrant-3d", "boss-crypt-queen-3d", "boss-bone-king
 MILD_MODELS = ["preclass-human", "preclass-human-female", "robe3d-preclass-male", "robe3d-preclass-female", "guard-3d",
                "vampire-3d", "paladin-3d", "erika-3d", "brigand-3d", "cursed-3d", "savage-3d", "savage-shaman-3d",
                "hired-fighter-3d", "protector-3d"]
-LAYER_PREFIXES = ("armor3d-", "weapon3d-")
+LAYER_PREFIXES = ("armor3d-", "weapon3d-", "cloth3d-")
 ROBED = {"robe3d-preclass-male", "robe3d-preclass-female"}
 
 
@@ -87,7 +87,7 @@ def run(folder, params, recolour=None):
         if recolour:
             im = recolour(im)
         im = finish(im, **params)
-        if folder.name in ROBED:
+        if folder.name in ROBED or folder.name.startswith("cloth3d-"):  # dyeable: back to exact grey
             import steel
             im = steel.cloth_grey(im.copy())
         im.save(p)

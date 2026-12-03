@@ -352,8 +352,104 @@ def armour_layer(fr, under, slots=None):
             if keep[x][y]:
                 op[x, y] = fp[x, y]
     if slots is not None:
-        own_face(op, up, keep, slots.load())
+        cover_face(op, up, keep, slots.load())
         cover_hair(op, up, keep, slots.load())
+    return out
+
+
+def cover_face(op, up, keep, sp):
+    """Every helmet covers the face (owner, 3 Dec 2026): the armour models' own faces never matched the bare body's.
+    In each row of the helmet (the head slot), any face between its sides - the armour model's skin, or the body's
+    showing through - becomes the helmet's own material, shaded top to bottom, with a dark eye slit across it."""
+    head = SLOT_COLOURS["head"]
+    is_head = lambda x, y: sp[x, y][3] and sum(abs(sp[x, y][i] - head[i]) for i in range(3)) < 60
+    helm = [op[x, y] for y in range(H) for x in range(W) if keep[x][y] and is_head(x, y) and not skin(op[x, y])
+            and op[x, y][:3] != OUTLINE[:3] and _lum(op[x, y]) > 40]
+    if len(helm) < 20:
+        return  # no helmet in this frame
+    helm.sort(key=_lum)
+    lit = helm[len(helm) // 2:]  # the helmet's lit half: horns, hair and shadow made a bone helm's guard dark brown
+    med = [sorted(c[i] for c in lit)[len(lit) // 2] for i in range(3)]
+    face = []
+    for y in range(H):
+        xs = [x for x in range(W) if keep[x][y] and is_head(x, y)]
+        if len(xs) < 2:
+            continue
+        for x in range(xs[0], xs[-1] + 1):
+            a, u = op[x, y], up[x, y]
+            if (keep[x][y] and skin(a)) or (not keep[x][y] and u[3] and (skin(u) or _lum(u) > 60) and u[:3] != OUTLINE[:3]):
+                face.append((x, y))
+    if not face:
+        return
+    ys = [y for _, y in face]
+    top, bot = min(ys), max(ys)
+    slit = top + int((bot - top) * 0.38)
+    thick = max(1, FIG // 71)
+    rows = {}
+    for x, y in face:
+        rows.setdefault(y, []).append(x)
+    for x, y in face:
+        t = 0.95 - 0.25 * (y - top) / max(1, bot - top)  # lit from above, darker toward the chin
+        xs = rows[y]
+        inset = max(1, (max(xs) - min(xs)) // 6)
+        if slit <= y < slit + thick and min(xs) + inset <= x <= max(xs) - inset:
+            t = 0.3
+        op[x, y] = (int(med[0] * t), int(med[1] * t), int(med[2] * t), 255)
+        keep[x][y] = True
+
+
+def cloth_layer(fr, under=None):
+    """A clothing layer (shirt, trousers, boots): only the model's grey cloth, whatever the body under it looks like
+    (each clothing model is its own slightly different person, so "what differs from the base" would bring their skin
+    along). Grey = little saturation and not the cream of the base's shorts; the silhouette outline next to the cloth
+    kept, a dark line drawn where the cloth meets the skin, and small holes closed."""
+    fp = fr.load()
+    # warm-lit grey: low saturation (skin ~0.57, hair more, the shorts' cream bright); the outline is its own colour
+    grey = lambda c: c[3] and c[:3] != OUTLINE[:3] and max(c[:3]) < 215 and max(c[:3]) - min(c[:3]) <= 0.30 * max(1, max(c[:3]))
+    keep = [[bool(grey(fp[x, y])) for y in range(H)] for x in range(W)]
+    for _ in range(2):
+        add = [(x, y) for y in range(1, H - 1) for x in range(1, W - 1) if not keep[x][y] and fp[x, y][3] and
+               fp[x, y][:3] != OUTLINE[:3] and sum(keep[x + dx][y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 5]
+        for x, y in add:
+            keep[x][y] = True
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    op = out.load()
+    near = lambda x, y: any(0 <= x + dx < W and 0 <= y + dy < H and keep[x + dx][y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+    for y in range(H):
+        for x in range(W):
+            if keep[x][y]:
+                op[x, y] = fp[x, y]
+            elif fp[x, y][3] and fp[x, y][:3] == OUTLINE[:3] and near(x, y):
+                op[x, y] = OUTLINE
+    # the base's cream shorts showed as a line above the trousers: cream right above the cloth becomes cloth
+    if under is not None:
+        up = under.load()
+        cream = lambda c: c[3] and c[:3] != OUTLINE[:3] and _lum(c) > 120 and c[1] >= 0.85 * c[0]  # skin is ~0.7
+        reach = max(3, 4 * FIG // 71)
+        for x in range(W):
+            y0 = next((y for y in range(H) if keep[x][y]), None)
+            if y0 is None:
+                continue
+            fill = op[x, y0] if op[x, y0][:3] != OUTLINE[:3] else fp[x, min(H - 1, y0 + 1)]
+            for y in range(y0 - 1, max(-1, y0 - 1 - reach), -1):
+                if not cream(up[x, y]):
+                    break
+                op[x, y] = fill
+        # cream inside the cloth's own rows (between trouser legs, at the hips): cloth colour from the left
+        for y in range(H):
+            xs = [x for x in range(W) if keep[x][y]]
+            if len(xs) < 2:
+                continue
+            for x in range(xs[0] + 1, xs[-1]):
+                if not op[x, y][3] and cream(up[x, y]):
+                    op[x, y] = op[x - 1, y] if op[x - 1, y][3] else op[xs[0], y]
+    # where the cloth ends on skin (a sleeve's cuff, a trouser hem, a collar): a dark line on the cloth's edge pixel
+    edge = [(x, y) for y in range(1, H - 1) for x in range(1, W - 1) if keep[x][y] and any(
+        not keep[x + dx][y + dy] and fp[x + dx, y + dy][3] and fp[x + dx, y + dy][:3] != OUTLINE[:3]
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for p in edge:
+        c = op[p]
+        op[p] = (c[0] // 2, c[1] // 2, c[2] // 2, 255)
     return out
 
 
@@ -369,9 +465,13 @@ def own_face(op, up, keep, sp):
     for y in range(H):
         for x in range(W):
             c = sp[x, y]
-            if keep[x][y] and c[3] and sum(abs(c[i] - head[i]) for i in range(3)) < 60 and skin(op[x, y]) and skin(up[x, y]):
-                keep[x][y] = False
-                op[x, y] = (0, 0, 0, 0)
+            if keep[x][y] and c[3] and sum(abs(c[i] - head[i]) for i in range(3)) < 60 and skin(op[x, y]):
+                if skin(up[x, y]):
+                    keep[x][y] = False
+                    op[x, y] = (0, 0, 0, 0)
+                else:  # the armour model's face is wider than the bare body's: there, the inside of the hood
+                    v = op[x, y]
+                    op[x, y] = (v[0] // 4 + 14, v[1] // 4 + 10, v[2] // 4 + 8, 255)
 
 
 def cover_hair(op, up, keep, sp):
@@ -434,20 +534,79 @@ def tuck_shirt(cp, up):
             cp[x, y] = fill
 
 
-def fill_gaps(lp, up):
-    """Body showing through a small opening in an armour piece (armour on both sides in the row): armour colour."""
+def fill_gaps(lp, up, skin_ok=False):
+    """Body showing through a small opening in an armour piece (armour on both sides in the row): armour colour.
+    skin_ok: bare skin too (the base body wears nothing, so its skin shows through gaps at belts and wrists)."""
     reach = max(3, 6 * FIG // 71)
     for y in range(H):
         xs = [x for x in range(W) if lp[x, y][3]]
         if len(xs) < 2:
             continue
         for x in range(xs[0] + 1, xs[-1]):
-            if lp[x, y][3] or not up[x, y][3] or _lum(up[x, y]) <= 85 or skin(up[x, y]):
+            if lp[x, y][3] or not up[x, y][3] or up[x, y][:3] == OUTLINE[:3] or not skin_ok and (_lum(up[x, y]) <= 85 or skin(up[x, y])):
                 continue
-            left = next((lp[xx, y] for xx in range(x - 1, max(-1, x - reach), -1) if lp[xx, y][3]), None)
+            left = next((lp[xx, y] for xx in range(x - 1, max(-1, x - reach * 2), -1) if lp[xx, y][3] and _lum(lp[xx, y]) > 40), None)
             right = any(lp[xx, y][3] for xx in range(x + 1, min(W, x + reach)))
             if left is not None and right:
                 lp[x, y] = left
+
+
+TUCK = False  # spec "tuck": leather and studded sets (their own light undershirt showed at the waist)
+
+
+def tuck_own_shirt(lp):
+    """The armour model's own light undershirt (leather and studded sets) showed as a band at the waist: light tan
+    pixels take the colour of the leather below them (or above, at the bottom of a piece)."""
+    reach = max(6, 14 * FIG // 71)
+    light = lambda c: c[3] and _lum(c) > 150 and c[0] - c[2] > 60
+    for x in range(W):
+        for y in range(H):
+            if not light(lp[x, y]):
+                continue
+            fill = next((lp[x, k] for k in range(y + 1, min(H, y + reach)) if lp[x, k][3] and not light(lp[x, k]) and _lum(lp[x, k]) > 40), None)
+            fill = fill or next((lp[x, k] for k in range(y - 1, max(-1, y - reach), -1) if lp[x, k][3] and not light(lp[x, k]) and _lum(lp[x, k]) > 40), None)
+            if fill is not None:
+                lp[x, y] = fill
+
+
+def fill_waist(cp, lp, up):
+    """The bare body between a chest piece's hem and the leg armour (the shorts showed as a band at the waist): in each
+    column, a short run of body between the two becomes the chest piece's colour."""
+    reach = max(4, 8 * FIG // 71)
+    for x in range(W):
+        y = 0
+        while y < H:
+            if cp[x, y][3] and (y + 1 < H and not cp[x, y + 1][3] and not lp[x, y + 1][3]):
+                run = []
+                yy = y + 1
+                while yy < H and not cp[x, yy][3] and not lp[x, yy][3] and up[x, yy][3] and len(run) <= reach:
+                    run.append(yy)
+                    yy += 1
+                if run and len(run) <= reach and yy < H and lp[x, yy][3]:
+                    fill = next((cp[x, k] for k in range(y, max(-1, y - reach), -1) if cp[x, k][3] and _lum(cp[x, k]) > 40), None)
+                    if fill is not None:
+                        for r in run:
+                            cp[x, r] = fill
+                y = yy
+            else:
+                y += 1
+
+
+def cover_feet(lp, up):
+    """The bare body's toes poked out beside armoured boots: near the ground, skin within a few pixels of the leg
+    armour in the same row takes the armour's colour."""
+    rows = [y for y in range(H) if any(up[x, y][3] for x in range(W))]
+    if not rows or not any(lp[x, y][3] for y in range(H) for x in range(W)):
+        return
+    bottom, reach = rows[-1], max(3, 4 * FIG // 71)
+    for y in range(max(0, bottom - 10 * FIG // 71), bottom + 1):
+        for x in range(W):
+            if lp[x, y][3] or not up[x, y][3]:
+                continue
+            near = next((lp[xx, y] for d in range(1, reach * 2 + 1) for xx in (x - d, x + d) if 0 <= xx < W and lp[xx, y][3]
+                         and _lum(lp[xx, y]) > 40), None)
+            if near is not None:
+                lp[x, y] = near  # the toes' outline too: the armour's edge carries on
 
 
 def split_slots(layer, slots, folder, n, under=None):
@@ -478,8 +637,13 @@ def split_slots(layer, slots, folder, n, under=None):
     folder.mkdir(parents=True, exist_ok=True)
     if under is not None:
         tuck_shirt(pp["chest"], under.load())
-        fill_gaps(pp["chest"], under.load())
-        fill_gaps(pp["legs"], under.load())
+        fill_gaps(pp["chest"], under.load(), skin_ok=True)
+        fill_gaps(pp["legs"], under.load(), skin_ok=True)
+        cover_feet(pp["legs"], under.load())
+        fill_waist(pp["chest"], pp["legs"], under.load())
+        if TUCK:
+            tuck_own_shirt(pp["legs"])
+            tuck_own_shirt(pp["chest"])
     for k, im in parts.items():
         im.save(folder / f"{n:02d}-{k}.png")
 
@@ -492,8 +656,9 @@ def main():
     a = ap.parse_args()
     spec_path = Path(a.spec).resolve()
     spec = json.loads(spec_path.read_text())
-    global W, H, AX, AY, FIG
+    global W, H, AX, AY, FIG, TUCK
     FIG = spec.get("height_px", 62)
+    TUCK = bool(spec.get("tuck"))
     if spec.get("canvas"):  # another frame size (the paperdoll renders): [w, h, anchor x, anchor y]
         W, H, AX, AY = spec["canvas"]
     base = spec_path.parent
@@ -560,7 +725,10 @@ def main():
                     hands.setdefault(action, {}).setdefault(dirname, []).append(
                         {k: (None if v is None else [round(v[0] / scale, 1), round(v[1] / scale, 1), round(v[2], 4)])
                          for k, v in res["hand"].items()})
-                    if layer_of:
+                    if spec.get("cloth"):
+                        fr = cloth_layer(fr, Image.open(layer_of / action / dirname / f"{i + 1:02d}.png").convert("RGBA")
+                                         if layer_of else None)
+                    elif layer_of:
                         under = Image.open(layer_of / action / dirname / f"{i + 1:02d}.png").convert("RGBA")
                         slots = png(res["slots"]).resize((W, H), Image.NEAREST)
                         fr = armour_layer(fr, under, slots)

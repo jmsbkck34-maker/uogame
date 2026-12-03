@@ -305,26 +305,10 @@ public static class CreatureModels
 
     private static readonly Dictionary<Type, (int Body, int[] Hues)> _standIns = new()
     {
-        // Casters
-        [typeof(AncientLich)] = (ArchmageBody, new[] { 14 }),    // purple
-        [typeof(LichLord)] = (ArchmageBody, new[] { 33 }),       // red
-        [typeof(Lich)] = (ArchmageBody, new[] { 2662 }),         // light purple
-        [typeof(EvilMage)] = (ArchmageBody, new[] { 25 }),       // red-violet
-        [typeof(BoneMagi)] = (ArchmageBody, new[] { 1153 }),     // white
-        [typeof(SkeletalMage)] = (ArchmageBody, new[] { 1150 }), // darker white
-        [typeof(JukaLord)] = (ArchmageBody, new[] { 1753 }),     // dark brown
-        [typeof(JukaMage)] = (ArchmageBody, new[] { 1173 }),     // teal
-        [typeof(JukaWarrior)] = (BulwarkBody, new[] { 1265 }),   // blue
-        [typeof(Doppleganger)] = (ArchmageBody, new[] { 0 }),
+        // Casters: all redrawn (tools/animforge/REDO-LIST.md), so they use their own models now
 
-        // Daemons and their kin: the Greater Imp, or Kasey's model for the two temptresses
-        [typeof(Balron)] = (GreaterImpBody, new[] { 413 }),        // dark purple
-        [typeof(Daemon)] = (GreaterImpBody, new[] { 1260 }),       // light orange
-        [typeof(ChaosDaemon)] = (GreaterImpBody, new[] { 20 }),    // mid purple
-        [typeof(CrystalDaemon)] = (GreaterImpBody, new[] { 1265 }),// blue
-        [typeof(IceFiend)] = (GreaterImpBody, new[] { 2659 }),     // light blue
-        [typeof(Moloch)] = (GreaterImpBody, new[] { 1259 }),       // orange
-        [typeof(ShadowFiend)] = (GreaterImpBody, _purples),        // a random purple
+        // Daemons and their kin not yet redrawn: the Greater Imp, or Kasey's model for the two temptresses.
+        // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
         [typeof(Putrefier)] = (GreaterImpBody, new[] { 69 }),      // green
         [typeof(Changeling)] = (GreaterImpBody, new[] { 467 }),    // darker green
         [typeof(Succubus)] = (KaseyBody, new[] { 2662 }),          // light purple
@@ -438,6 +422,13 @@ public static class CreatureModels
         if (Human3D.Is3D(bc.Body))
         {
             Human3D.Undress(bc); // off the pre-class body: the armour it was dressed in only showed there
+        }
+
+        if (bc is Doppleganger)
+        {
+            // Who it copied isn't kept across restarts: back to itself (its own drawn model) until it sees someone.
+            DoppelgangerMimic.Strip(bc);
+            bc.Name = null;
         }
 
         bc.Body = built[Utility.Random(built.Length)];

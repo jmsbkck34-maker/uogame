@@ -20,7 +20,7 @@ def steel(im):
             if a == 0 or (r < 40 and g < 30 and b < 30):  # empty, or the dark outline
                 continue
             lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255
-            lum = max(0.0, min(1.0, (lum - 0.5) * 2.0 + 0.5))
+            lum = max(0.22, min(1.0, (lum - 0.5) * 2.0 + 0.5))  # a floor: the model's dark under-layers went black
             if lum < 0.6:
                 t, c0, c1 = lum / 0.6, LO, MID
             else:

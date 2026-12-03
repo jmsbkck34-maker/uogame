@@ -24,7 +24,9 @@ import animmul as am  # noqa: E402
 
 CHARS = {
     # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
-    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx",
+    # base.fbx is the bare body (underclothes, barefoot; 3 Dec 2026); the old shirted one is base-shirted.fbx.bak.
+    # "cloth": the first of three clothing layer bodies (shirt, pants, shoes), cut from shirt/pants/boots.fbx
+    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx", "cloth": 1962,
                       "moves": "preclass-male", "height": 1.75, "px": 71},
     # robed bodies: wearing a robe swaps the whole body for this model (the client draws it in place of the body,
     # dyed by the robe; only its grey cloth takes the dye). Replaces the old robe layer over the body for the male.
@@ -34,12 +36,12 @@ CHARS = {
     "robed-female": {"model": "robe3d-preclass-female", "body": 1887, "layers": None, "rig": "robe-hooded-female.fbx",
                      "rig_dir": "preclass-female", "moves": "preclass-male", "height": 1.65, "px": 71,
                      "name": "Robed pre-class woman, hood up (whole body)", "grips": False, "whole_robe": 1007},
-    # the female pre-class body: the male rigs reshaped (shoulders in, hips out, a chest shape) with a woman's skin;
-    # the armour sets are the male ones on the same reshaped skeleton, so they fit her
-    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "rig": "base.fbx",
+    # the female pre-class body: her own bare model (base_rig); the armour and clothing are the male rigs reshaped
+    # (shoulders in, hips out: layer_morph) and sized by her bones (fit_ref)
+    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "rig": "base.fbx", "cloth": 1965,
+                        "base_rig": "preclass-female/base-woman.fbx", "fit_ref": "preclass-female/base-woman.fbx",
                         "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65, "px": 71,
-                        "skin": "preclass-male/skins/female.png",
-                        "morph": {"shoulder": 0.86, "hip": 1.14, "chest": 0.022}},
+                        "layer_morph": {"shoulder": 0.86, "hip": 1.14}},
     # Mixamo's own prebuilt characters (already rigged; kept out of git in "3d/prebuilt models")
     "castle-guard": {"model": "guard-3d", "body": 1888, "layers": None, "rig": "castle_guard_01.fbx",
                      "rig_dir": "prebuilt models", "moves": "preclass-male", "height": 1.8, "px": 71,
@@ -86,6 +88,7 @@ CHARS = {
 MATERIALS = ["leather", "studded", "chain", "plate", "bone"]
 MAT_NAME = {"chain": "chainmail"}  # the client's material names
 SLOTS = ["legs", "chest", "arms", "hands", "head"]
+CLOTH = [("shirt", "shirt.fbx"), ("pants", "pants.fbx"), ("shoes", "boots.fbx")]  # client name, rig file
 
 # action -> (frames, candidate move files (first found wins), options)
 ACTIONS = {
@@ -130,7 +133,8 @@ PY = str(Path.home() / ".cache/spritecast/venv/Scripts/python.exe")
 def find_moves(mixamo):
     files = {}
     for f in sorted(mixamo.rglob("*.fbx"), key=lambda f: len(f.parts)):  # top-level files win over packs
-        if f.stem.lower() not in files and f.stem.lower() not in ("base", "leather", "studded", "chain", "plate", "bone"):
+        if f.stem.lower() not in files and f.stem.lower() not in ("base", "leather", "studded", "chain", "plate", "bone",
+                                                                          "shirt", "pants", "boots", "robe", "robe-closed"):
             files[f.stem.lower()] = f
     found = {}
     for action, (frames, names, opts) in ACTIONS.items():
@@ -141,7 +145,7 @@ def find_moves(mixamo):
     return found
 
 
-def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=None, px=62):
+def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=None, px=62, fit_ref=None, cloth=False):
     actions = {}
     for action, path in moves.items():
         frames, _, opts = ACTIONS[action]
@@ -155,9 +159,13 @@ def spec_for(character, moves, out, layer=None, height=1.75, morph=None, skin=No
             "height_m": height, "height_px": px}
     if layer:
         spec["layer"] = str(layer).replace("\\", "/")
-        spec["fit_ref"] = str(Path(character).parent / "base.fbx").replace("\\", "/")  # sized by the plain body's bones
-        spec["inflate"] = 0.012  # metres: armour sits on top of the body, a little bigger than it
-        spec["inflate_head"] = 0.03  # the helm over the hair (more bloated the face under caps)
+        spec["fit_ref"] = str(fit_ref or Path(character).parent / "base.fbx").replace("\\", "/")  # sized by the plain body's bones
+        spec["inflate"] = 0.006 if cloth else 0.012  # metres: armour sits on top of the body, a little bigger than it
+        spec["inflate_head"] = 0 if cloth else 0.03  # the helm over the hair (more bloated the face under caps)
+        if cloth:
+            spec["cloth"] = True  # only the grey cloth is kept (render3d.cloth_layer)
+        if Path(character).stem in ("leather", "studded"):
+            spec["tuck"] = True  # their own light undershirt: tucked (render3d.tuck_own_shirt)
     if morph:
         spec["morph"] = dict(morph)
         if layer:
@@ -200,7 +208,8 @@ def main():
         if not (model_dir / "model.json").exists():
             (model_dir / "model.json").write_text(json.dumps({"name": ch.get("name", a.char), "body": body, "kind": "people",
                                                               "anchor": [72, 82]}, indent=2))
-        render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph"),
+        body_rig = HERE / "3d" / ch["base_rig"] if ch.get("base_rig") else src / ch["rig"]
+        render(spec_for(body_rig, moves, model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph"),
                         skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") else None))
         (HERE / "3d" / a.char).mkdir(parents=True, exist_ok=True)
         if ch.get("whole_robe"):
@@ -221,6 +230,8 @@ def main():
         hp.write_text(json.dumps(new)); (model_dir / "hands.json").unlink()
 
     layers = {}
+    lmorph = ch.get("morph") or ch.get("layer_morph")
+    fit = HERE / "3d" / ch["fit_ref"] if ch.get("fit_ref") else None
     for mi, mat in enumerate(MATERIALS if first_layer else []):
         rig = src / f"{mat}.fbx"
         if not rig.exists() or (only and mat not in only):
@@ -228,7 +239,7 @@ def main():
                 layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
             continue
         tmp = Path(tempfile.mkdtemp())
-        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph")))
+        render(spec_for(rig, moves, tmp, layer=model_dir, height=ch["height"], px=ch.get("px", 62), morph=lmorph, fit_ref=fit))
         for si, slot in enumerate(SLOTS):
             n = first_layer + mi * 5 + si
             md = HERE / "models" / f"armor3d-{a.char}-{mat}-{slot}"
@@ -246,6 +257,26 @@ def main():
                 "name": f"{a.char} {mat} {slot} (3D armour layer)", "body": n, "kind": "people", "anchor": [72, 82]}, indent=2))
         layers[MAT_NAME.get(mat, mat)] = {s: first_layer + mi * 5 + si for si, s in enumerate(SLOTS)}
         shutil.rmtree(tmp)
+
+    # clothing: shirt, pants and shoes, each one whole layer (only its grey cloth), dyed in game as a partial hue
+    for ci, (name, file) in enumerate(CLOTH if ch.get("cloth") else []):
+        rig = src / file
+        n = ch["cloth"] + ci
+        if rig.exists() and (not only or name in only or "cloth" in only):
+            import steel
+            from PIL import Image
+            md = HERE / "models" / f"cloth3d-{a.char}-{name}"
+            if md.exists() and not a.actions:
+                shutil.rmtree(md)
+            render(spec_for(rig, moves, md, layer=model_dir, height=ch["height"], px=ch.get("px", 62), morph=lmorph,
+                            fit_ref=fit, cloth=True))
+            (md / "hands.json").unlink(missing_ok=True)
+            for f in md.rglob("*.png"):
+                steel.cloth_grey(Image.open(f).convert("RGBA")).save(f)
+            (md / "model.json").write_text(json.dumps({
+                "name": f"{a.char} {name} (3D clothing layer)", "body": n, "kind": "people", "anchor": [72, 82]}, indent=2))
+        if rig.exists():
+            layers.setdefault("cloth", {})[name] = n
 
     # the robe: one whole piece over everything (UO's outer torso layer), so one layer body, not five
     robe = src / "robe.fbx"

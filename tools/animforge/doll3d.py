@@ -22,8 +22,10 @@ CHIN = 0.15  # the chin, as a share of the figure height from the top of the hea
 BASE = {"preclass-male": "preclass-human", "preclass-female": "preclass-human-female"}
 
 
-def spec(ch, src, moves, out, layer=None):
-    s = B.spec_for(src, moves, out, layer=layer, height=ch["height"], morph=ch.get("morph"), px=PX,
+def spec(ch, src, moves, out, layer=None, cloth=False):
+    morph = ch.get("morph") or (ch.get("layer_morph") if layer else None)
+    fit = HERE / "3d" / ch["fit_ref"] if ch.get("fit_ref") and layer else None
+    s = B.spec_for(src, moves, out, layer=layer, height=ch["height"], morph=morph, px=PX, fit_ref=fit, cloth=cloth,
                    skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") and not layer else None)
     s.update(canvas=CANVAS, pitch=PITCH)
     return s
@@ -97,9 +99,10 @@ def main():
         src = HERE / "3d" / ch.get("rigs_from", char) / "mixamo"
         moves = {k: v for k, v in B.find_moves(HERE / "3d" / ch["moves"] / "mixamo").items() if k == "stand"}
         base = DOLL / BASE[char]
+        body_rig = HERE / "3d" / ch["base_rig"] if ch.get("base_rig") else src / ch["rig"]
         if want("base"):
             tmp = Path(tempfile.mkdtemp())
-            B.render(spec(ch, src / ch["rig"], moves, tmp))
+            B.render(spec(ch, body_rig, moves, tmp))
             if (base / "stand").exists():
                 shutil.rmtree(base / "stand")
             shutil.copytree(tmp / "stand", base / "stand")  # every facing: the layers are cut against it
@@ -117,6 +120,15 @@ def main():
                     steel.steel(Image.open(frame_of(md)).convert("RGBA")).save(frame_of(md))
             shutil.rmtree(tmp)
             print(char, mat)
+        # clothing: shirt, trousers, boots (only the grey cloth, made dye-neutral)
+        for name, file in (B.CLOTH if ch.get("cloth") and (want("cloth") or want("base")) else []):
+            if not (src / file).exists():
+                continue
+            tmp = Path(tempfile.mkdtemp())
+            B.render(spec(ch, src / file, moves, tmp, layer=base, cloth=True))
+            keep(tmp, DOLL / f"cloth3d-{char}-{name}", lambda d: steel.cloth_grey(Image.open(d / "01.png").convert("RGBA")))
+            shutil.rmtree(tmp)
+            print(char, name)
         # a whole robed body (build3d "robed-*"): the robe swaps the body
         whole = src / "robe-closed.fbx" if char == "preclass-male" else HERE / "3d" / "preclass-female" / "robe-hooded-female.fbx"
         if want("robe") and whole.exists():
@@ -148,7 +160,7 @@ def main():
             print(char, "robe")
         if want("weapons"):
             for kind in W3.KINDS:
-                s = spec(ch, src / ch["rig"], moves, "")
+                s = spec(ch, body_rig, moves, "")
                 s.pop("texture", None)
                 if s.get("morph"):
                     s["morph"].pop("chest", None)

@@ -40,6 +40,11 @@
    "robe": {
     "robe": 1886,
     "whole": 1
+   },
+   "cloth": {
+    "shirt": 1962,
+    "pants": 1963,
+    "shoes": 1964
    }
   },
   "1007": {
@@ -81,6 +86,11 @@
    "robe": {
     "robe": 1887,
     "whole": 1
+   },
+   "cloth": {
+    "shirt": 1965,
+    "pants": 1966,
+    "shoes": 1967
    }
   }
  }
