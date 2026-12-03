@@ -51,7 +51,7 @@ Today: one small winged daemon in different colours. Each should be recognisable
 | 1764 | moloch | done | A huge, fat, bull-headed fire daemon, no wings, a brazier glowing in its belly, smoke from the nostrils. |
 | 1657 | shadow-fiend | done | Barely there: a smoky black silhouette with glowing eyes and wispy claws, edges that fade into nothing. |
 | 1373 | succubus | done | A slender winged temptress daemon, dark purple skin, small horns, long hair, a barbed tail; human-sized. |
-| 1383 | szavetra | to do | The succubus queen: taller than the succubus, crowned, bigger wings, a jewelled whip. |
+| 1383 | szavetra | done | The succubus queen: taller than the succubus, crowned, bigger wings, a jewelled whip. |
 | 1799 | putrefier | to do | A bloated rotting daemon, green-grey flesh, flies around it, stubby wings that can't lift it. |
 | 1357 | changeling | to do | A small, sly, ever-shifting fey creature: big eyes, grey-green skin, half its body mid-change into something else. |
 
