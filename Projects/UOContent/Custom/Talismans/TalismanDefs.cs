@@ -119,27 +119,27 @@ public static class TalismanDefs
     public static readonly TalismanInfo[] Talismans =
     {
         new(TalismanKind.Archmage, "Talisman of the Archmage", 0x2F58, 0x4F2, "Spell casters",
-            "+2% spell damage and -2% mana cost per level. Experience from spell damage; armor slows it."),
+            "+2% spell damage and -5% mana cost per level. Your staff channels spells (it stays in hand). Experience from spell damage; armor slows it."),
         new(TalismanKind.Bulwark, "Bulwark Talisman", 0x2F59, 0x3B2, "Tanks",
             "-3% damage taken from creatures per level; caps one creature hit; parry empowers your next hit. Experience from melee damage."),
         new(TalismanKind.Warlord, "Warlord's Talisman", 0x2F5A, 0x21, "Melee fighters",
             "+4% melee damage and +1% damage taken per level. Experience from melee damage."),
         new(TalismanKind.Hunter, "Hunter's Talisman", 0x2F5B, 0x59B, "Archers",
-            "+2% bow and crossbow damage and +2% hit chance per level. Experience from archery damage."),
+            "+2% bow and crossbow damage and +2% hit chance per level. Track a creature to mark its kind: +0.2% damage to them per Tracking point. Experience from archery damage."),
         new(TalismanKind.Assassin, "Assassin's Talisman", 0x2F58, 0x455, "One-handed weapons and poisoners",
             "+2% one-handed weapon damage, +2% poison damage and 2% chance per hit to refill all poison charges, per level. Experience from one-handed weapon damage."),
         new(TalismanKind.Cleric, "Cleric's Talisman", 0x2F59, 0x47E, "Healers",
-            "+3% healing from bandages and healing spells per level. Experience from the hit points you heal."),
+            "+3% healing from bandages and healing spells per level. Healing a player past full gives them a shield of half the overheal (up to their max hit points). Your staff channels spells. Experience from the hit points you heal."),
         new(TalismanKind.Bard, "Bard's Talisman", 0x2F5B, 0x2B, "Bards",
             "Provocation, peacemaking and discordance are easier (-2.5 difficulty per level). Experience from successful songs and from creatures you provoke."),
         new(TalismanKind.Beastmaster, "Beastmaster's Talisman", 0x2F5A, 0x1BB, "Tamers",
-            "Your pets deal +2% damage and have +2% hit points per level. Experience from your pets' damage."),
+            "Your pets deal +2% damage and have +5% hit points per level. Experience from your pets' damage."),
         new(TalismanKind.Summoner, "Summoner's Talisman", 0x2F58, 0x497, "Summoners",
-            "Your summoned creatures deal +3% damage and have +3% hit points per level. Experience from your summons' damage."),
+            "Your summoned creatures deal +3% damage and have +5% hit points per level; Spirit Speak makes them up to 50% stronger and last up to 50% longer. Your staff channels spells. Experience from your summons' damage."),
         new(TalismanKind.Crafter, "Crafter's Talisman", 0x2F5B, 0x973, "Crafters and gatherers",
             "+2% chance to craft exceptional items per level. Experience from crafting and gathering."),
         new(TalismanKind.Shapeshifter, "Shapeshifter's Talisman", 0x2F5A, 0x48F, "Shapeshifters",
-            "In a beast form, +3% melee damage per level. Experience from melee damage.")
+            "In a beast form, +3% melee damage per level and +0.5% per Animal Lore point (which trains as you fight). Track a creature to mark its kind for bonus damage. Experience from melee damage.")
     };
 
     public static readonly SigilInfo[] Sigils =

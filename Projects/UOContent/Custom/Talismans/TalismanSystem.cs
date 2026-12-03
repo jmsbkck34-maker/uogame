@@ -291,7 +291,7 @@ public static partial class TalismanSystem
             return 0;
         }
 
-        var shared = SharedDamageBonus(attacker, defender);
+        var shared = SharedDamageBonus(attacker, defender) + TrackedBonus(attacker, defender);
         var t = GetActive(attacker);
         if (t == null)
         {
@@ -309,7 +309,7 @@ public static partial class TalismanSystem
             TalismanKind.Warlord => 4 * t.TalismanLevel,
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Assassin => 2 * t.TalismanLevel,
-            TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel : 0,
+            TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel + FormLoreBonus(pm, weapon) : 0,
             _                    => 0
         };
 
@@ -553,7 +553,7 @@ public static partial class TalismanSystem
             return 0;
         }
 
-        var reduction = 0.02 * t.TalismanLevel;
+        var reduction = 0.05 * t.TalismanLevel; // -5% mana cost per level
         if (t.ActiveSigil(SigilKind.Clarity) is { } clarity && BuffActive(caster, SigilKind.Clarity))
         {
             reduction += (20 + 3 * clarity.Level) / 100.0;

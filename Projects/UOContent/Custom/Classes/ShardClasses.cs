@@ -22,7 +22,7 @@ public static class ShardClasses
 
     public static bool Enabled => ServerConfiguration.GetSetting("shard.classes.enabled", true);
 
-    public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 25.0);
+    public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 40.0);
 
     /// <summary>Players without a class wear the pre-class body (tools/animforge/models/preclass-human).</summary>
     public const int PreclassBody = 1072;
@@ -314,7 +314,7 @@ public static class ShardClasses
         TalismanKind.Warlord => new[]
         {
             SkillName.Swords, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
-            SkillName.MagicResist, SkillName.Wrestling, SkillName.ArmsLore
+            SkillName.MagicResist, SkillName.Lumberjacking, SkillName.ArmsLore
         },
         TalismanKind.Hunter => new[]
         {
@@ -349,7 +349,7 @@ public static class ShardClasses
         TalismanKind.Shapeshifter => new[]
         {
             SkillName.Wrestling, SkillName.Tactics, SkillName.Anatomy, SkillName.AnimalLore,
-            SkillName.MagicResist, SkillName.Meditation, SkillName.Hiding
+            SkillName.MagicResist, SkillName.Healing, SkillName.Tracking
         },
         _ => new[]
         {

@@ -611,6 +611,15 @@ public class DefBlacksmithy : CraftSystem
         AddCraft(typeof(WarMace), 1011084, 1025127, 28.0, 78.0, typeof(IronIngot), 1044036, 14, 1044037);
         AddCraft(typeof(WarHammer), 1011084, 1025177, 34.2, 84.2, typeof(IronIngot), 1044036, 16, 1044037);
 
+        // Shard: the weapon crafter makes the wooden weapons too (staves and bows), from logs, at the same skill
+        // as Carpentry / Bowcraft, so a mage's staff or an archer's bow doesn't need a second crafter.
+        AddCraft(typeof(QuarterStaff), "Staves and Bows", 1023721, 73.6, 98.6, typeof(Log), 1044041, 6, 1044351);
+        AddCraft(typeof(GnarledStaff), "Staves and Bows", 1025112, 78.9, 103.9, typeof(Log), 1044041, 7, 1044351);
+        AddCraft(typeof(ShepherdsCrook), "Staves and Bows", 1023713, 78.9, 103.9, typeof(Log), 1044041, 7, 1044351);
+        AddCraft(typeof(Bow), "Staves and Bows", 1025042, 30.0, 70.0, typeof(Log), 1044041, 7, 1044351);
+        AddCraft(typeof(Crossbow), "Staves and Bows", 1023919, 60.0, 100.0, typeof(Log), 1044041, 7, 1044351);
+        AddCraft(typeof(HeavyCrossbow), "Staves and Bows", 1025117, 80.0, 120.0, typeof(Log), 1044041, 10, 1044351);
+
         if (Core.SE)
         {
             index = AddCraft(typeof(Tessen), 1011084, 1030222, 85.0, 135.0, typeof(IronIngot), 1044036, 16, 1044037);

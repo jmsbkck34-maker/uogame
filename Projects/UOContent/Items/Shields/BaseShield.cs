@@ -80,7 +80,7 @@ public partial class BaseShield : BaseArmor
 
     private void TryLowerDurability(int wear)
     {
-        if (wear <= 0 || MaxHitPoints <= 0)
+        if (wear <= 0 || MaxHitPoints <= 0 || Server.Custom.Classes.ArmsLoreCare.Saves(Parent as Mobile))
         {
             return;
         }

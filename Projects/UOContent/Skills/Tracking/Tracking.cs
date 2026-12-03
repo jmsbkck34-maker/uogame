@@ -372,6 +372,7 @@ public class TrackWhoGump : DynamicGump
             var m = _targets[index];
 
             pm.QuestArrow = new TrackArrow(pm, m, _range * 2);
+            Server.Custom.Talismans.TalismanSystem.OnTracked(pm, m); // shard: Hunter / Shapeshifter
 
             if (Core.SE)
             {

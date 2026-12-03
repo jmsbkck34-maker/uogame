@@ -2099,7 +2099,7 @@ public abstract partial class BaseWeapon
                 defender is Slime or AcidElemental;
 
             // Stratics says 50% chance, seems more like 4%..
-            if (isAcidMonster || Utility.Random(25) == 0)
+            if ((isAcidMonster || Utility.Random(25) == 0) && !Server.Custom.Classes.ArmsLoreCare.Saves(attacker))
             {
                 if (isAcidMonster)
                 {
@@ -2559,7 +2559,7 @@ public abstract partial class BaseWeapon
             // Passively check Anatomy for gain
             attacker.CheckSkill(SkillName.Anatomy, 0.0, attacker.Skills.Anatomy.Cap);
 
-            if (Type == WeaponType.Axe)
+            if (Type == WeaponType.Axe || this is BaseAxe) // shard: one-handed axes (war axe) count too
             {
                 // Passively check Lumberjacking for gain
                 attacker.CheckSkill(SkillName.Lumberjacking, 0.0, 100.0);
@@ -2573,7 +2573,7 @@ public abstract partial class BaseWeapon
         var strengthBonus = GetBonus(attacker.Str, 0.300, 100.0, 5.00);
         var anatomyBonus = GetBonus(attacker.Skills.Anatomy.Value, 0.500, 100.0, 5.00);
         var tacticsBonus = GetBonus(attacker.Skills.Tactics.Value, 0.625, 100.0, 6.25);
-        var lumberBonus = Type == WeaponType.Axe
+        var lumberBonus = Type == WeaponType.Axe || this is BaseAxe
             ? GetBonus(attacker.Skills.Lumberjacking.Value, 0.200, 100.0, 10.00)
             : 0.0;
 
@@ -2632,7 +2632,7 @@ public abstract partial class BaseWeapon
             // Passively check Anatomy for gain
             attacker.CheckSkill(SkillName.Anatomy, 0.0, attacker.Skills.Anatomy.Cap);
 
-            if (Core.UOR && Type == WeaponType.Axe)
+            if (Core.UOR && (Type == WeaponType.Axe || this is BaseAxe)) // shard: one-handed axes too
             {
                 // Passively check Lumberjacking for gain
                 attacker.CheckSkill(SkillName.Lumberjacking, 0.0, 100.0);
@@ -2667,7 +2667,7 @@ public abstract partial class BaseWeapon
          * : 1% bonus for every 5 points of lumberjacking
          * : +10% bonus at Grandmaster or higher (UOTD+)
          */
-        if (Core.UOR && Type == WeaponType.Axe)
+        if (Core.UOR && (Type == WeaponType.Axe || this is BaseAxe))
         {
             var lumberValue = attacker.Skills.Lumberjacking.Value;
 

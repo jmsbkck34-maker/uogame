@@ -735,8 +735,8 @@ namespace Server.Items
 
             damageTaken = Math.Max(0, damageTaken - absorbed);
 
-            // 25% chance to lower durability
-            if (Utility.Random(4) == 0)
+            // 25% chance to lower durability (shard: Arms Lore can save it)
+            if (Utility.Random(4) == 0 && !Server.Custom.Classes.ArmsLoreCare.Saves(Parent as Mobile))
             {
                 if (Core.AOS && ArmorAttributes.SelfRepair > Utility.Random(10))
                 {

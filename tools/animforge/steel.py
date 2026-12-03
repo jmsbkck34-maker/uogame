@@ -44,7 +44,62 @@ def grey(im):
     return im
 
 
+BODY_OF = {"robe3d-preclass-male": "preclass-human", "robe3d-preclass-female": "preclass-human-female"}
+
+
+def collar(robe, body):
+    """The robe's neckline was cut low: the body's chest, shoulders and shirt collar showed above it. Close it with
+    robe cloth up to the chin (the head, the top 10 px of the body, stays clear), outlined on top."""
+    rp, bp = robe.load(), body.load()
+    W, H = robe.size
+    top = next((y for y in range(H) if any(bp[x, y][3] for x in range(W))), None)
+    if top is None:
+        return robe
+    bottom = max(y for y in range(H) if any(bp[x, y][3] for x in range(W)))
+    k = (bottom - top) / 68  # the thresholds are for the in-game figure (~68 px tall)
+    chin = top + int(13 * k)
+    for x in range(W):
+        y0 = next((y for y in range(H) if rp[x, y][3]), None)
+        ub = next((y for y in range(H) if bp[x, y][3]), None)
+        if y0 is None or ub is None or ub >= y0:
+            continue
+        start = max(ub, chin)
+        if start >= y0 or y0 - start > 10 * k:
+            continue
+        fill = rp[x, min(H - 1, y0 + 1)] if rp[x, min(H - 1, y0 + 1)][3] else rp[x, y0]
+        for y in range(start, y0 + 1):
+            rp[x, y] = fill
+        rp[x, start] = (24, 20, 18, 255) if start == ub else rp[x, start]
+    # small holes in the robe below the chin where the body showed through (shoulder specks): robe on both sides
+    for _ in range(2):
+        for y in range(chin, H):
+            for x in range(1, W - 1):
+                if rp[x, y][3] or not bp[x, y][3]:
+                    continue
+                reach = max(5, int(5 * k))
+                left = next((rp[xx, y] for xx in range(x - 1, max(-1, x - reach), -1) if rp[xx, y][3]), None)
+                right = any(rp[xx, y][3] for xx in range(x + 1, min(W, x + reach)))
+                if left and right:
+                    rp[x, y] = left
+    # the shoes under the hem: kept as outline-dark blobs; a dark grey reads as a shoe
+    dark = {(x, y) for y in range(H) for x in range(W) if rp[x, y][3] and rp[x, y][0] < 40 and rp[x, y][1] < 30}
+    for x, y in dark:
+        if sum((x + dx, y + dy) in dark for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 8:
+            rp[x, y] = (52, 52, 52, rp[x, y][3])
+    return robe
+
+
 def main():
+    for md in sorted((HERE / "models").glob("robe3d-*")):
+        mark, body = md / ".collar", HERE / "models" / BODY_OF.get(md.name, "")
+        if mark.exists() or not body.is_dir():
+            continue
+        for p in md.rglob("*.png"):
+            bf = body / p.relative_to(md)
+            if bf.exists():
+                collar(Image.open(p).convert("RGBA"), Image.open(bf).convert("RGBA")).save(p)
+        mark.write_text("collar closed" + chr(10))
+        print("collar:", md.name)
     for md in sorted((HERE / "models").glob("robe3d-*")):
         mark = md / ".grey"
         if mark.exists():

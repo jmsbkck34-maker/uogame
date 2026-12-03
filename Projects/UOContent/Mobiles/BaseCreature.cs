@@ -3915,6 +3915,8 @@ namespace Server.Mobiles
                 return false;
             }
 
+            duration = Server.Custom.Talismans.TalismanSystem.SummonDuration(caster, duration); // shard: Spirit Speak
+
             Summoning = true;
 
             if (controlled)

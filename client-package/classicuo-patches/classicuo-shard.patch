@@ -716,10 +716,10 @@ index 3fe3530f7..405029798 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..ff3be056a
+index 000000000..e4ca31ef6
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,723 @@
+@@ -0,0 +1,729 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -832,21 +832,27 @@ index 000000000..ff3be056a
 +                return false;
 +            }
 +
++            bool ok;
 +            if (layer is Layer.OneHanded or Layer.TwoHanded)
 +            {
-+                return Name3D(item.Graphic) is { } held && _weapon3d.TryGetValue((body, held), out eq);
++                string held = Name3D(item.Graphic);
++                ok = held != null && _weapon3d.TryGetValue((body, held), out eq);
 +            }
-+
-+            if (layer == Layer.Robe)
++            else if (layer == Layer.Robe)
 +            {
 +                // robes, shrouds, dresses: the one 3D robe, in the item's own dye
-+                return _layerBodies.TryGetValue((body, "robe", "robe"), out eq);
++                ok = _layerBodies.TryGetValue((body, "robe", "robe"), out eq);
++            }
++            else
++            {
++                string slot = SlotOf(layer);
++                string material = slot == null ? null : MaterialOf(item);
++                ok = material != null && _layerBodies.TryGetValue((body, material, slot), out eq);
 +            }
 +
-+            string slot = SlotOf(layer);
-+            string material = slot == null ? null : MaterialOf(item);
-+            return material != null && _layerBodies.TryGetValue((body, material, slot), out eq);
++            return ok;
 +        }
++
 +
 +        /// <summary>A 3D body: the worn armour is drawn as layers, not by the standing pilot.</summary>
 +        public static bool IsLayered(ushort body) => _layered.Contains(body);
@@ -1899,7 +1905,7 @@ index 2a7695f8c..e0f0d58ee 100644
              {
                  Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
-index 813d1ec8c..4fb2f73d5 100644
+index 813d1ec8c..10cabd6e8 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 +++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 @@ -102,7 +102,7 @@ namespace ClassicUO.Game.UI.Controls
@@ -1911,7 +1917,7 @@ index 813d1ec8c..4fb2f73d5 100644
              {
                  body = 0x000D;
              }
-@@ -111,6 +111,17 @@ namespace ClassicUO.Game.UI.Controls
+@@ -111,8 +111,30 @@ namespace ClassicUO.Game.UI.Controls
                  body = 0x000C;
              }
  
@@ -1919,7 +1925,11 @@ index 813d1ec8c..4fb2f73d5 100644
 +            // like the in-world model; their gear is listed in the side slots instead of drawn on the doll.
 +            ushort portrait = ShardPortrait(mobile.Graphic);
 +
-+            if (portrait != 0)
++            // Shard: the 3D pre-class bodies show their portrait with the 3D armour, robe and weapons drawn on it
++            // (each piece's portrait is cut and scaled like the body's, so they line up); other gear is in the slots.
++            bool doll3D = portrait != 0 && mobile.Graphic is 1072 or 1007;
++
++            if (portrait != 0 && !doll3D)
 +            {
 +                Add(new GumpPic(0, 0, portrait, 0));
 +
@@ -1927,9 +1937,19 @@ index 813d1ec8c..4fb2f73d5 100644
 +            }
 +
              // body
-             Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
+-            Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
++            if (doll3D)
++            {
++                Add(new GumpPic(0, 0, portrait, 0));
++            }
++            else
++            {
++                Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
++            }
  
-@@ -149,7 +160,7 @@ namespace ClassicUO.Game.UI.Controls
+             if (mobile.Graphic == 0x03DB)
+             {
+@@ -149,7 +171,7 @@ namespace ClassicUO.Game.UI.Controls
                  }
              }
  
@@ -1938,7 +1958,7 @@ index 813d1ec8c..4fb2f73d5 100644
  
              Span<Layer> order = stackalloc Layer[PaperdollOrder.N];
              PaperdollOrder.Build(layerGraphics, altTorso, order);
-@@ -176,7 +187,7 @@ namespace ClassicUO.Game.UI.Controls
+@@ -176,9 +198,20 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          equipItem.Graphic,
                          equipItem.ItemData.AnimID,
@@ -1946,8 +1966,21 @@ index 813d1ec8c..4fb2f73d5 100644
 +                        IsFemaleBody(mobile)
                      );
  
++                    if (doll3D)
++                    {
++                        if (!ClassicUO.Game.GameObjects.ShardHeldEquipment.TryArmorLayer(mobile.Graphic, equipItem, layer, out ushort piece)
++                            || ShardPortrait(piece) == 0)
++                        {
++                            continue; // no 3D piece: it's shown in its slot
++                        }
++
++                        id = ShardPortrait(piece);
++                    }
++
                      Add(
-@@ -213,7 +224,7 @@ namespace ClassicUO.Game.UI.Controls
+                         new GumpPicEquipment(
+                             _paperDollGump,
+@@ -213,7 +246,7 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.ItemData.AnimID,
@@ -1956,7 +1989,7 @@ index 813d1ec8c..4fb2f73d5 100644
                      );
  
                      Add(
-@@ -310,6 +321,34 @@ namespace ClassicUO.Game.UI.Controls
+@@ -310,6 +343,33 @@ namespace ClassicUO.Game.UI.Controls
              _updateUI = true;
          }
  
@@ -1965,8 +1998,7 @@ index 813d1ec8c..4fb2f73d5 100644
 +        /// <summary>Shard: the portrait gump for a shard model body, or 0 when there isn't one.</summary>
 +        public static ushort ShardPortrait(ushort graphic)
 +        {
-+            // Pre-class bodies (1072 male, 1007 female) use the classic doll, so their worn armour is drawn on it.
-+            if (graphic < 1000 || graphic > 2047 || graphic == 1072 || graphic == 1007)
++            if (graphic < 1000 || graphic > 2047)
 +            {
 +                return 0;
 +            }

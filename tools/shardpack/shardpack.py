@@ -132,17 +132,37 @@ PORTRAIT_CENTER_X = 84
 PORTRAIT_MAX = (130, 196)     # largest figure (width, height); whole-number scale up to this
 
 
+
+
+def doll_portraits(models):
+    """The 3D pre-class doll (tools/animforge/doll, rendered by doll3d.py at the doll's own size): yields
+    (body, image) for each body and each of its armour, robe and weapon pieces; the body numbers are the models'."""
+    doll = os.path.join(TOOLS, "animforge", "doll")
+    if not os.path.isdir(doll):
+        return
+    for name in sorted(os.listdir(doll)):
+        frame = os.path.join(doll, name, "stand", "down", "01.png")
+        cfg_path = os.path.join(models, name, "model.json")
+        if os.path.isfile(frame) and os.path.isfile(cfg_path):
+            img = Image.open(frame).convert("RGBA")
+            if img.size != PORTRAIT_SIZE:
+                continue
+            yield json.load(open(cfg_path, encoding="utf-8"))["body"], img
+
+
 def portraits():
     import json
     models = os.path.join(TOOLS, "animforge", "models")
     if not os.path.isdir(models):
         return
+    doll = dict(doll_portraits(models))
+    yield from doll.items()
     for name in sorted(os.listdir(models)):
         cfg_path = os.path.join(models, name, "model.json")
         if not os.path.isfile(cfg_path):
             continue
         cfg = json.load(open(cfg_path, encoding="utf-8"))
-        if cfg.get("kind") != "people" or not 1000 <= cfg.get("body", 0) <= 2047:
+        if cfg.get("kind") != "people" or not 1000 <= cfg.get("body", 0) <= 2047 or cfg["body"] in doll:
             continue
         frame = None
         for action in ("stand", "stand_onehanded", "walk_unarmed"):

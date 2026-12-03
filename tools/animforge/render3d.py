@@ -27,6 +27,7 @@ import browser as BROWSER  # noqa: E402
 HERE = Path(__file__).resolve().parent
 DIRS = ["down", "downleft", "left", "upleft", "up"]
 W, H, AX, AY = 144, 112, 72, 82
+FIG = 71  # figure height in px (pixel thresholds below are for this size)
 OUTLINE = (26, 16, 18, 255)
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
@@ -41,7 +42,7 @@ const load = async (url) => url.endsWith('.fbx') ? await new FBXLoader().loadAsy
 // shrunk and the body showed through); then its surface pushed out a little, so armour sits on top of the body
 const boneAt = (root, re) => { let p = null; root.updateMatrixWorld(true);
   root.traverse((b) => { if (!p && b.isBone && re.test(b.name)) p = b.getWorldPosition(new THREE.Vector3()); }); return p; };
-async function fitTo(url, h, inflate) {
+async function fitTo(url, h, inflate, headInflate) {
   const ref = await load(url); ref.updateMatrixWorld(true);
   const rb = new THREE.Box3().setFromObject(ref); ref.scale.multiplyScalar(h / (rb.max.y - rb.min.y)); ref.updateMatrixWorld(true);
   const rb2 = new THREE.Box3().setFromObject(ref), rc = rb2.getCenter(new THREE.Vector3());
@@ -54,13 +55,19 @@ async function fitTo(url, h, inflate) {
   if (inflate) {
     const ws = model.getWorldScale(new THREE.Vector3()).x;
     model.traverse((m) => { if (!m.isMesh) return; const g = m.geometry; if (!g.attributes.normal) g.computeVertexNormals();
-      const pos = g.attributes.position, nor = g.attributes.normal, d = inflate / m.getWorldScale(new THREE.Vector3()).x;
+      const pos = g.attributes.position, nor = g.attributes.normal, ws1 = m.getWorldScale(new THREE.Vector3()).x;
+      // the helmet further: the plain body's hair stands well above the head, and showed over every helm
+      const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = m.skeleton ? m.skeleton.bones : null;
+      const onHead = (i) => { if (!si || !bones) return false; let best = 0, bw = -1;
+        for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+        return /Head/.test(bones[best].name); };
       // one direction per point: vertices split along seams share their normals, or the seams crack open
       const key = (i) => `${pos.getX(i).toFixed(4)},${pos.getY(i).toFixed(4)},${pos.getZ(i).toFixed(4)}`, sum = new Map();
       for (let i = 0; i < pos.count; i++) { const k = key(i), v = sum.get(k) || [0, 0, 0];
         v[0] += nor.getX(i); v[1] += nor.getY(i); v[2] += nor.getZ(i); sum.set(k, v); }
       const ks = []; for (let i = 0; i < pos.count; i++) ks.push(key(i));
       for (let i = 0; i < pos.count; i++) { const v = sum.get(ks[i]), l = Math.hypot(v[0], v[1], v[2]) || 1;
+        const d = ((headInflate && onHead(i)) ? headInflate : inflate) / ws1;
         pos.setXYZ(i, pos.getX(i) + v[0] / l * d, pos.getY(i) + v[1] / l * d, pos.getZ(i) + v[2] / l * d); }
       pos.needsUpdate = true; });
   }
@@ -102,7 +109,7 @@ window.setup = async (o) => {
   model.scale.multiplyScalar(s); model.updateMatrixWorld(true);
   const b2 = new THREE.Box3().setFromObject(model), c = b2.getCenter(new THREE.Vector3());
   model.position.x -= c.x; model.position.z -= c.z; model.position.y -= b2.min.y;
-  if (o.fit_ref) await fitTo(o.fit_ref, o.height_m || 1.75, o.inflate || 0);
+  if (o.fit_ref) await fitTo(o.fit_ref, o.height_m || 1.75, o.inflate || 0, o.inflate_head || 0);
   mixer = new THREE.AnimationMixer(model);
   for (const [name, url] of Object.entries(o.clips)) {
     const f = await new FBXLoader().loadAsync(url);
@@ -320,7 +327,7 @@ def finish(img, scale):
 SLOT_COLOURS = {"head": (255, 0, 255), "chest": (0, 255, 0), "arms": (0, 0, 255), "hands": (255, 255, 0), "legs": (255, 0, 0)}
 
 
-def armour_layer(fr, under):
+def armour_layer(fr, under, slots=None):
     """The armoured frame minus what matches the plain body under it; small holes inside the armour filled back in."""
     fp, up = fr.load(), under.load()
     keep = [[False] * H for _ in range(W)]
@@ -328,7 +335,7 @@ def armour_layer(fr, under):
         for x in range(W):
             c, u = fp[x, y], up[x, y]
             keep[x][y] = c[3] > 0 and not (u[3] and abs(c[0] - u[0]) + abs(c[1] - u[1]) + abs(c[2] - u[2]) < 24)
-    for _ in range(3):  # close holes: a dropped pixel mostly surrounded by armour is armour (same-coloured leggings)
+    for _ in range(max(3, 3 * FIG // 71)):  # close holes: a dropped pixel mostly surrounded by armour is armour (same-coloured leggings)
         add = []
         for y in range(1, H - 1):
             for x in range(1, W - 1):
@@ -344,7 +351,39 @@ def armour_layer(fr, under):
         for x in range(W):
             if keep[x][y]:
                 op[x, y] = fp[x, y]
+    if slots is not None:
+        cover_hair(op, up, keep, slots.load())
     return out
+
+
+def cover_hair(op, up, keep, sp):
+    """Under a helmet, the hair (the body's, and the armoured model's own, which pokes through its helm and matches
+    the body so it was dropped) showed above it: paint it over as the top of the helm, with the dark outline on top."""
+    head = SLOT_COLOURS["head"]
+    is_head = lambda x, y: sp[x, y][3] and sum(abs(sp[x, y][i] - head[i]) for i in range(3)) < 60
+    # the shoulders: a few pixels of tunic over the pauldrons (any set): close short gaps above the armour
+    for x in range(W):
+        y0 = next((y for y in range(H) if keep[x][y]), None)
+        ub = next((y for y in range(H) if up[x, y][3]), None)
+        if y0 is None or ub is None or ub >= y0 or y0 - ub > 4 * FIG // 71 or is_head(x, y0):
+            continue
+        fill = op[x, y0 + 1] if y0 + 1 < H and keep[x][y0 + 1] else op[x, y0]
+        for y in range(ub, y0 + 1):
+            op[x, y] = fill
+        op[x, ub] = (24, 20, 18, 255)
+    if sum(1 for y in range(H) for x in range(W) if keep[x][y] and is_head(x, y)) < 25:
+        return  # no headgear in this set
+    for x in range(W):
+        y0 = next((y for y in range(H) if keep[x][y] and is_head(x, y)), None)
+        if y0 is None:
+            continue
+        ub = next((y for y in range(H) if up[x, y][3]), None)
+        if ub is None or ub >= y0 or y0 - ub > 12 * FIG // 71:
+            continue
+        fill = op[x, y0 + 1] if y0 + 1 < H and keep[x][y0 + 1] else op[x, y0]
+        for y in range(ub, y0 + 1):
+            op[x, y] = fill
+        op[x, ub] = (24, 20, 18, 255)
 
 
 def split_slots(layer, slots, folder, n):
@@ -385,6 +424,10 @@ def main():
     a = ap.parse_args()
     spec_path = Path(a.spec).resolve()
     spec = json.loads(spec_path.read_text())
+    global W, H, AX, AY, FIG
+    FIG = spec.get("height_px", 62)
+    if spec.get("canvas"):  # another frame size (the paperdoll renders): [w, h, anchor x, anchor y]
+        W, H, AX, AY = spec["canvas"]
     base = spec_path.parent
     rel = lambda p: str((base / p).resolve())
     scale, height_px, pitch = spec.get("scale", 4), spec.get("height_px", 62), spec.get("pitch", 30)
@@ -424,7 +467,7 @@ def main():
             "w": W * scale, "h": H * scale, "height_m": spec.get("height_m", 1.75), "morph": spec.get("morph"),
             "weapon": spec.get("weapon"),
             "texture": url(files.index(rel(spec["texture"])), spec["texture"]) if spec.get("texture") else None,
-            "fit_ref": url(len(files) - 1, spec["fit_ref"]) if spec.get("fit_ref") else None, "inflate": spec.get("inflate", 0),
+            "fit_ref": url(len(files) - 1, spec["fit_ref"]) if spec.get("fit_ref") else None, "inflate": spec.get("inflate", 0), "inflate_head": spec.get("inflate_head", 0),
             "character": url(0, spec["character"]),
             "texture_from": url(1, spec["texture_from"]) if spec.get("texture_from") else None,
             "clips": {c: url(ci + i, c) for i, c in enumerate(clip_names)}})
@@ -451,8 +494,8 @@ def main():
                          for k, v in res["hand"].items()})
                     if layer_of:
                         under = Image.open(layer_of / action / dirname / f"{i + 1:02d}.png").convert("RGBA")
-                        fr = armour_layer(fr, under)
                         slots = png(res["slots"]).resize((W, H), Image.NEAREST)
+                        fr = armour_layer(fr, under, slots)
                         split_slots(fr, slots, out / action / dirname, i + 1)
                     o = out / action / dirname
                     o.mkdir(parents=True, exist_ok=True)

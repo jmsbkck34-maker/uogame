@@ -19,7 +19,7 @@ public static class Trades
     {
         SkillName.Alchemy, SkillName.Blacksmith, SkillName.Fletching, SkillName.Carpentry, SkillName.Cooking,
         SkillName.Inscribe, SkillName.Tailoring, SkillName.Tinkering, SkillName.Cartography,
-        SkillName.Mining, SkillName.Lumberjacking, SkillName.Fishing
+        SkillName.Mining, SkillName.Fishing // Lumberjacking is a fighting skill now (Warlord axes)
     };
 
     public static bool IsTrade(SkillName skill) => Enabled && Array.IndexOf(All, skill) >= 0;

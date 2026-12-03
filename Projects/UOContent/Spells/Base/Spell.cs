@@ -53,6 +53,15 @@ namespace Server.Spells
 
         public virtual bool RevealOnCast => true;
         public virtual bool ClearHandsOnCast => true;
+
+        // Shard: Archmage and Cleric staves channel spells, so casting doesn't take the staff out of their hands.
+        private static void ShardClearHands(Mobile m)
+        {
+            if (!Server.Custom.Classes.ClassGear.ChannelsSpells(m))
+            {
+                m.ClearHands();
+            }
+        }
         public virtual bool ShowHandMovement => true;
 
         public virtual bool DelayedDamage => false;
@@ -560,7 +569,7 @@ namespace Server.Spells
 
                         if (ClearHandsOnCast)
                         {
-                            Caster.ClearHands();
+                            ShardClearHands(Caster);
                         }
 
                         if (Core.ML)
@@ -791,14 +800,14 @@ namespace Server.Spells
 
                     if (ClearHandsOnCast)
                     {
-                        Caster.ClearHands();
+                        ShardClearHands(Caster);
                     }
 
                     Scroll.Movable = m;
                 }
                 else if (ClearHandsOnCast)
                 {
-                    Caster.ClearHands();
+                    ShardClearHands(Caster);
                 }
 
                 var karma = ComputeKarmaAward();

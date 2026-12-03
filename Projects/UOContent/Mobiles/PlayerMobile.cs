@@ -2804,6 +2804,9 @@ namespace Server.Mobiles
             // Shard custom: Bulwark talisman caps one creature hit (weapons, breath, spells, specials) at a share of max hits.
             finalDamage = Server.Custom.Talismans.TalismanSystem.CapIncomingHit(this, from, finalDamage);
 
+            // Shard custom: a Cleric's overheal shield soaks what's left first
+            finalDamage = Server.Custom.Talismans.TalismanSystem.AbsorbShield(this, finalDamage);
+
             base.Damage(finalDamage, from, informMount);
 
             // Shard custom: Ascendant talisman defensive sigils

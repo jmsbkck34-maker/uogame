@@ -41,10 +41,9 @@ public static class ClassGear
             TalismanKind.Warlord => w is BaseAxe,
             TalismanKind.Hunter => w is BaseRanged,
             TalismanKind.Assassin => w is BaseKnife or Kryss,
-            TalismanKind.Bard => w is BaseSword,
+            TalismanKind.Bard => w is BaseRanged,
             TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => w is BaseStaff,
-            TalismanKind.Shapeshifter => w is BaseStaff or Club,
-            TalismanKind.Beastmaster => false,
+            TalismanKind.Shapeshifter or TalismanKind.Beastmaster => false,
             _ => true
         };
     }
@@ -71,11 +70,11 @@ public static class ClassGear
         var f = Family(a);
         return f == Armour.Cloth || k switch
         {
-            TalismanKind.Bulwark => f is Armour.Ring or Armour.Chain or Armour.Plate,
-            TalismanKind.Warlord => f is Armour.Leather or Armour.Studded or Armour.Ring or Armour.Chain,
-            TalismanKind.Hunter or TalismanKind.Assassin => f is Armour.Leather or Armour.Studded,
+            TalismanKind.Bulwark => f is Armour.Plate,
+            TalismanKind.Warlord => f is Armour.Ring or Armour.Chain,
+            TalismanKind.Hunter or TalismanKind.Assassin or TalismanKind.Cleric => f is Armour.Leather,
             TalismanKind.Bard or TalismanKind.Beastmaster or TalismanKind.Shapeshifter => f is Armour.Leather,
-            TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => false,
+            TalismanKind.Archmage or TalismanKind.Summoner => false,
             _ => true
         };
     }
@@ -86,22 +85,27 @@ public static class ClassGear
         TalismanKind.Warlord => "axes",
         TalismanKind.Hunter => "bows and crossbows",
         TalismanKind.Assassin => "daggers, knives and kryss",
-        TalismanKind.Bard => "swords",
-        TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => "staves",
-        TalismanKind.Shapeshifter => "staves and clubs",
+        TalismanKind.Bard => "bows and crossbows",
+        TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => "staves (you can cast with a staff in hand)",
+        TalismanKind.Shapeshifter => "no weapons (you fight in beast form)",
         TalismanKind.Beastmaster => "no weapons (your pets fight for you)",
         _ => "any weapon"
     };
 
     public static string ArmourText(TalismanKind k) => k switch
     {
-        TalismanKind.Bulwark => "ringmail, chainmail and plate",
-        TalismanKind.Warlord => "leather, studded, ringmail and chainmail",
-        TalismanKind.Hunter or TalismanKind.Assassin => "leather and studded leather",
+        TalismanKind.Bulwark => "plate",
+        TalismanKind.Warlord => "ringmail and chainmail",
+        TalismanKind.Hunter or TalismanKind.Assassin or TalismanKind.Cleric => "leather",
         TalismanKind.Bard or TalismanKind.Beastmaster or TalismanKind.Shapeshifter => "leather",
-        TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => "no armour (robes and cloth only)",
+        TalismanKind.Archmage or TalismanKind.Summoner => "no armour (robes and cloth only)",
         _ => "any armour"
     };
+
+    /// <summary>Archmage, Cleric and Summoner staves channel spells: casting leaves the staff in hand.</summary>
+    public static bool ChannelsSpells(Mobile m) =>
+        m is PlayerMobile pm && pm.Weapon is BaseStaff &&
+        ShardClasses.GetClass(pm) is TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner;
 
     public static bool Allows(TalismanKind k, Item item) => item switch
     {

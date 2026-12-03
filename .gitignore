@@ -119,3 +119,6 @@ tools/animforge/3d/**/mixamo/
 tools/animforge/3d/**/rig*.glb
 tools/animforge/3d/**/preview/
 tools/animforge/3d/prebuilt models/
+
+# models made for uploading to Mixamo (large, regenerable from Scenario)
+tools/animforge/3d/*/for-mixamo/

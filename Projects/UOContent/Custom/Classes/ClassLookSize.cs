@@ -13,8 +13,8 @@ public static class ClassLookSize
 {
     private static readonly Dictionary<int, int> Sizes = new()
     {
-        [1075] = 125, // Bulwark (male)
-        [1098] = 125  // Bulwark (female)
+        [1075] = 110, // Bulwark (male)
+        [1098] = 110  // Bulwark (female)
     };
 
     public static void Configure()

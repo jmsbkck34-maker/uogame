@@ -41,11 +41,22 @@ public static partial class TalismanSystem
             t.AddSigilUse(master, siphon);
         }
 
-        return 0.03 * t.TalismanLevel;
+        return 0.03 * t.TalismanLevel + SpiritSpeakPower(master);
     }
 
     private static int SummonHitsBonus(BaseCreature bc, int baseHits) =>
-        IsSummonerSummon(bc, out _, out var t) ? baseHits * 3 * t.TalismanLevel / 100 : 0;
+        IsSummonerSummon(bc, out var master, out var t)
+            ? baseHits * 5 * t.TalismanLevel / 100 + (int)(baseHits * SpiritSpeakPower(master))
+            : 0;
+
+    /// <summary>Summoner: Spirit Speak strengthens summons, 0.5% per point (+50% damage and hit points at GM).</summary>
+    private static double SpiritSpeakPower(Mobile master) => master.Skills[SkillName.SpiritSpeak].Value / 200.0;
+
+    /// <summary>Summoner: Spirit Speak keeps summons longer, 0.5% per point (+50% at GM). From BaseCreature.Summon.</summary>
+    public static TimeSpan SummonDuration(Mobile caster, TimeSpan duration) =>
+        caster is PlayerMobile pm && GetActive(pm) is { Kind: TalismanKind.Summoner }
+            ? TimeSpan.FromSeconds(duration.TotalSeconds * (1 + SpiritSpeakPower(pm)))
+            : duration;
 
     /// <summary>Spirit Link: a nearby summon takes part of the creature damage meant for the Summoner.</summary>
     private static double SpiritLink(PlayerMobile pm, AscendantTalisman t, Mobile from, int amount)

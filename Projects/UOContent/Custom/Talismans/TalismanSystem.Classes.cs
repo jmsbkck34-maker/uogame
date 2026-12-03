@@ -108,7 +108,47 @@ public static partial class TalismanSystem
             CountPassiveUse(pm, t, grace);
         }
 
+        // Overhealing a player: half of what goes past full becomes a damage shield, up to their max hit points
+        var over = healed - (patient.HitsMax - patient.Hits);
+        if (over > 1 && patient is PlayerMobile target && target.Alive)
+        {
+            var now = Shield(target) + over / 2;
+            _shields[target] = (Math.Min(now, target.HitsMax), Core.Now + ShieldTime);
+            target.FixedParticles(0x375A, 1, 10, 5018, 0x47E, 0, EffectLayer.Waist);
+            target.SendMessage(0x47E, $"A holy shield holds {Shield(target)} damage.");
+        }
+
         return healed;
+    }
+
+    private static readonly TimeSpan ShieldTime = TimeSpan.FromSeconds(60);
+    private static readonly Dictionary<Mobile, (int Amount, DateTime Until)> _shields = new();
+
+    private static int Shield(Mobile m) =>
+        _shields.TryGetValue(m, out var s) && Core.Now < s.Until ? s.Amount : 0;
+
+    /// <summary>Cleric overheal shield soaks damage first (PlayerMobile.Damage). Returns what gets through.</summary>
+    public static int AbsorbShield(Mobile m, int damage)
+    {
+        var shield = Shield(m);
+        if (shield <= 0 || damage <= 0)
+        {
+            _shields.Remove(m);
+            return damage;
+        }
+
+        var soaked = Math.Min(shield, damage);
+        if (shield - soaked > 0)
+        {
+            _shields[m] = (shield - soaked, _shields[m].Until);
+        }
+        else
+        {
+            _shields.Remove(m);
+            m.SendMessage(0x47E, "Your holy shield fades.");
+        }
+
+        return damage - soaked;
     }
 
     // ------------------------------------------------------------------ Bard
@@ -176,7 +216,7 @@ public static partial class TalismanSystem
     /// <summary>Beastmaster: extra hit points for the wearer's pets (BaseCreature.HitsMax).</summary>
     public static int PetHitsBonus(BaseCreature bc, int baseHits) =>
         (bc.Controlled && bc.ControlMaster is PlayerMobile m && GetActive(m) is { Kind: TalismanKind.Beastmaster } t
-            ? baseHits * 2 * t.TalismanLevel / 100
+            ? baseHits * 5 * t.TalismanLevel / 100
             : 0) + SummonHitsBonus(bc, baseHits);
 
     /// <summary>Beastmaster Pack Leader: +1 follower slot (+2 at sigil level 10). The bonus is remembered across restarts.</summary>
