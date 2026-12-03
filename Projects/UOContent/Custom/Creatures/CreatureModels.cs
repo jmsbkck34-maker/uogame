@@ -261,6 +261,8 @@ public static class CreatureModels
         [typeof(FrostSpider)] = new[] { 1772 },
         [typeof(ShadowWisp)] = new[] { 1773 },
         [typeof(RedSolenInfiltratorWarrior)] = new[] { 1774 },
+        [typeof(RedSolenWarrior)] = new[] { 1774 },            // the red infiltrator's art
+        [typeof(BlackSolenInfiltratorWarrior)] = new[] { 1653 }, // the black warrior's art
         [typeof(Golem)] = new[] { 1785 },
         [typeof(Abscess)] = new[] { 1320 }, // shares plague-beast (bestiary)
         [typeof(Hydra)] = new[] { 1787 },
@@ -271,9 +273,11 @@ public static class CreatureModels
         [typeof(Troglodyte)] = new[] { 1201 }, // shares ogre (bestiary)
         [typeof(Grobu)] = new[] { 1219 }, // shares bear-black (bestiary)
         [typeof(Lurg)] = new[] { 1200 }, // shares troll (bestiary)
-        [typeof(Putrefier)] = new[] { 1320 }, // shares plague-beast (bestiary)
+        [typeof(Putrefier)] = new[] { 1799 }, // its own redraw
         [typeof(CrystalDaemon)] = new[] { 1800 },
         [typeof(RedSolenInfiltratorQueen)] = new[] { 1801 },
+        [typeof(RedSolenQueen)] = new[] { 1801 },              // the red infiltrator queen's art
+        [typeof(BlackSolenInfiltratorQueen)] = new[] { 1811 },   // the black queen's art
         [typeof(RottingCorpse)] = new[] { 1802 }, // drawn (3D 1893 retired)
         [typeof(ShadowWyrm)] = new[] { 1803 },
         [typeof(IceFiend)] = new[] { 1804 },
@@ -307,19 +311,7 @@ public static class CreatureModels
     {
         // Casters: all redrawn (tools/animforge/REDO-LIST.md), so they use their own models now
 
-        // Daemons and their kin not yet redrawn: the Greater Imp, or Kasey's model for the two temptresses.
         // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
-        [typeof(Putrefier)] = (GreaterImpBody, new[] { 69 }),      // green
-        [typeof(Changeling)] = (GreaterImpBody, new[] { 467 }),    // darker green
-        [typeof(Succubus)] = (KaseyBody, new[] { 2662 }),          // light purple
-        [typeof(Szavetra)] = (KaseyBody, _purples),                // a random purple
-
-        // Insects and spider-folk (the solens and the beetle keep their own models: no other ant to borrow)
-        [typeof(AntLion)] = (ScorpionBody, new[] { 1169 }),             // sand
-        [typeof(TerathanDrone)] = (TerathanSpiderBody, new[] { 145 }),  // tan-brown
-        [typeof(TerathanWarrior)] = (TerathanSpiderBody, new[] { 44 }), // rust
-        [typeof(TerathanAvenger)] = (TerathanElderBody, new[] { 34 }),  // crimson
-        [typeof(TerathanMatriarch)] = (TerathanElderBody, new[] { 15 }), // violet
 
         // Ostards: llamas until they are redrawn with Scenario (tools/animforge/REDO-LIST.md)
         [typeof(DesertOstard)] = (LlamaBody, new[] { 1169 }),  // sand
@@ -336,17 +328,8 @@ public static class CreatureModels
         [typeof(BullFrog)] = (SmallFrogBody, new[] { 70 }), // smaller, bright green
         [typeof(Hydra)] = (HydraBody, new[] { 387 }),                         // deep teal
 
-        // Solens: one ant model in three sizes, every kind its own colour
+        // The red solen worker: no red worker drawn yet, so the Scenario ant in red
         [typeof(RedSolenWorker)] = (SolenWorkerBody, new[] { 39 }),                // red-orange
-        [typeof(RedSolenWarrior)] = (SolenWarriorBody, new[] { 33 }),              // red
-        [typeof(RedSolenQueen)] = (SolenQueenBody, new[] { 34 }),                  // crimson
-        [typeof(RedSolenInfiltratorWarrior)] = (SolenWarriorBody, new[] { 44 }),   // rust
-        [typeof(RedSolenInfiltratorQueen)] = (SolenQueenBody, new[] { 1259 }),     // orange
-        [typeof(BlackSolenWorker)] = (SolenWorkerBody, new[] { 1154 }),            // steel grey
-        [typeof(BlackSolenWarrior)] = (SolenWarriorBody, new[] { 387 }),           // dark teal
-        [typeof(BlackSolenQueen)] = (SolenQueenBody, new[] { 1175 }),              // black
-        [typeof(BlackSolenInfiltratorWarrior)] = (SolenWarriorBody, new[] { 413 }),// dark purple
-        [typeof(BlackSolenInfiltratorQueen)] = (SolenQueenBody, new[] { 100 })     // dark blue
     };
 
     public static void Initialize()
