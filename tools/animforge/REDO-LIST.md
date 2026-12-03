@@ -49,7 +49,7 @@ Today: one small winged daemon in different colours. Each should be recognisable
 | 1800 | crystal-daemon | done | A daemon made of pale blue crystal: faceted body and wings, light shining through it. |
 | 1804 | ice-fiend | done | Frost-blue daemon with icicle horns, frost breath, ice crusted on the wings; big and hunched. |
 | 1764 | moloch | done | A huge, fat, bull-headed fire daemon, no wings, a brazier glowing in its belly, smoke from the nostrils. |
-| 1657 | shadow-fiend | to do | Barely there: a smoky black silhouette with glowing eyes and wispy claws, edges that fade into nothing. |
+| 1657 | shadow-fiend | done | Barely there: a smoky black silhouette with glowing eyes and wispy claws, edges that fade into nothing. |
 | 1373 | succubus | to do | A slender winged temptress daemon, dark purple skin, small horns, long hair, a barbed tail; human-sized. |
 | 1383 | szavetra | to do | The succubus queen: taller than the succubus, crowned, bigger wings, a jewelled whip. |
 | 1799 | putrefier | to do | A bloated rotting daemon, green-grey flesh, flies around it, stubby wings that can't lift it. |
