@@ -60,6 +60,18 @@ namespace Server.Spells
 
         public virtual bool CheckResisted(Mobile target)
         {
+            var resisted = CheckResistedCore(target);
+            if (resisted && !target.Player)
+            {
+                // Shard custom: an Archmage gets half the mana back
+                Server.Custom.Talismans.TalismanSystem.OnSpellResisted(Caster, ScaleMana(GetMana()));
+            }
+
+            return resisted;
+        }
+
+        private bool CheckResistedCore(Mobile target)
+        {
             var n = GetResistPercent(target) / 100.0;
 
             if (n <= 0.0)

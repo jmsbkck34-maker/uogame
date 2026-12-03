@@ -565,6 +565,7 @@ public partial class HeroCompanion : BaseCreature
     {
         Animate(16, 7, 1, true, false, 0);
         target.Heal(amount, this, false);
+        Talismans.TalismanSystem.AddHealShield(target, amount); // Lifekeepers shield like Clerics
         target.FixedParticles(0x376A, 9, 32, big ? 5030 : 5005, EffectLayer.Waist);
         target.PlaySound(0x1F2);
         if (big)

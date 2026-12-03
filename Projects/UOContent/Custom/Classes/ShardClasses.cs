@@ -22,7 +22,7 @@ public static class ShardClasses
 
     public static bool Enabled => ServerConfiguration.GetSetting("shard.classes.enabled", true);
 
-    public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 40.0);
+    public static double StartSkill => ServerConfiguration.GetSetting("shard.classes.startSkill", 50.0);
 
     /// <summary>Players without a class wear the pre-class body (tools/animforge/models/preclass-human).</summary>
     public const int PreclassBody = 1072;
@@ -542,6 +542,8 @@ public static class ShardClasses
             pm.AddToBackpack(t);
         }
 
+        BeastmasterPetToken.GiveOnce(pm); // Beastmasters start with a beast-bond token
+
         pm.SendMessage(0x8A5, $"You are now a {ClassName(kind)}. This choice is permanent.");
         if (raised.Count > 0)
         {
@@ -610,6 +612,8 @@ public static class ShardClasses
                 "Crafting is now a profession every character has (type [profession). Your Crafter class has been " +
                 "cleared: choose a new class at the Talisman Shrine in Kaelin's Sanctum.");
         }
+
+        BeastmasterPetToken.GiveOnce(pm);
 
         if (GetClass(pm) == TalismanKind.Shapeshifter)
         {

@@ -36,6 +36,21 @@ public static class StarterKit
             pm.InitStats(40, 40, 10);
         }
 
+        // Five starting skills at 50 for the path (the creation screen can only send a few): fighters get their weapon
+        // skill, Tactics, Anatomy, Healing and Magic Resist; mages Magery, Evaluating Intelligence, Meditation, Magic
+        // Resist and Wrestling.
+        var weaponSkill = WeaponSkillFor(skills) ?? SkillName.Wrestling;
+        var start = mage
+            ? new[] { SkillName.Magery, SkillName.EvalInt, SkillName.Meditation, SkillName.MagicResist, SkillName.Wrestling }
+            : new[] { weaponSkill, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing, SkillName.MagicResist };
+        foreach (var s in start)
+        {
+            if (pm.Skills[s].Base < 50)
+            {
+                pm.Skills[s].Base = 50;
+            }
+        }
+
         // Out with the stock starting things and the profession's gear (clothes stay).
         if (pm.Backpack is { } pack)
         {
@@ -99,6 +114,22 @@ public static class StarterKit
     }
 
     /// <summary>The weapon for the highest weapon skill they started with.</summary>
+    private static SkillName? WeaponSkillFor((SkillName, byte)[] skills)
+    {
+        SkillName? best = null;
+        var bestValue = 0;
+        foreach (var (name, value) in skills ?? Array.Empty<(SkillName, byte)>())
+        {
+            if (name is SkillName.Swords or SkillName.Macing or SkillName.Fencing or SkillName.Archery && value > bestValue)
+            {
+                best = name;
+                bestValue = value;
+            }
+        }
+
+        return best;
+    }
+
     private static BaseWeapon WeaponFor((SkillName, byte)[] skills)
     {
         if (skills == null)

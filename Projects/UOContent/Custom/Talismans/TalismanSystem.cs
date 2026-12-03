@@ -38,6 +38,52 @@ public static partial class TalismanSystem
 
     private const int RipostePercentPerLevel = 1;
 
+    // ------------------------------------------------------------------ hero abilities (one per class)
+
+    /// <summary>Warlord: +1% weapon damage for every 1% of health missing (+99% at 1% health).</summary>
+    private static int WarlordFury(PlayerMobile pm) =>
+        pm.HitsMax > 0 ? Math.Clamp(100 - pm.Hits * 100 / pm.HitsMax, 0, 99) : 0;
+
+    // Assassin: the first strike within 2 seconds of leaving hiding does 500% damage; killing can vanish you
+    private static readonly Dictionary<Mobile, DateTime> _revealed = new();
+
+    /// <summary>From PlayerMobile.OnHiddenChanged: an Assassin stepping out of hiding readies an ambush.</summary>
+    public static void OnRevealed(PlayerMobile pm)
+    {
+        if (GetActive(pm) is { Kind: TalismanKind.Assassin })
+        {
+            _revealed[pm] = Core.Now + TimeSpan.FromSeconds(2);
+        }
+    }
+
+    private static bool Ambush(PlayerMobile pm) => _revealed.Remove(pm, out var until) && Core.Now < until;
+
+    /// <summary>Assassin: 5% a talisman level to slip into hiding on a kill.</summary>
+    private static void KillVanish(PlayerMobile pm)
+    {
+        if (GetActive(pm) is not { Kind: TalismanKind.Assassin } t || !pm.Alive || Utility.Random(100) >= 5 * t.TalismanLevel)
+        {
+            return;
+        }
+
+        pm.FixedParticles(0x3728, 10, 15, 5042, EffectLayer.Head);
+        pm.PlaySound(0x22F);
+        pm.Combatant = null;
+        pm.Warmode = false;
+        pm.Hidden = true;
+        pm.SendMessage(0x455, "You vanish into the shadows.");
+    }
+
+    /// <summary>Archmage: a resisted spell refunds half its mana. From MagerySpell.CheckResisted.</summary>
+    public static void OnSpellResisted(Mobile caster, int mana)
+    {
+        if (caster is PlayerMobile pm && GetActive(pm) is { Kind: TalismanKind.Archmage } && mana > 1)
+        {
+            pm.Mana += mana / 2;
+            pm.SendMessage(0x4F2, $"The resisted spell's energy returns to you (+{mana / 2} mana).");
+        }
+    }
+
     // Bulwark hero ability, Rally: at 5% health or less, each hit taken has a 5% chance to restore 50 hit points
     // (once every 5 minutes)
     private static readonly Dictionary<Mobile, DateTime> _rally = new();
@@ -370,7 +416,7 @@ public static partial class TalismanSystem
 
         var bonus = shared + t.Kind switch
         {
-            TalismanKind.Warlord => 4 * t.TalismanLevel,
+            TalismanKind.Warlord => 4 * t.TalismanLevel + WarlordFury(pm),
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Assassin => 2 * t.TalismanLevel,
             TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel + FormLoreBonus(pm, weapon) + DrakeBurn(pm) : 0,
@@ -389,6 +435,13 @@ public static partial class TalismanSystem
             _marked.TryGetValue(defender, out var m) && m.Hunter == pm && Core.Now < m.Until)
         {
             bonus += 5 + 2 * mark.Level;
+        }
+
+        if (t.Kind == TalismanKind.Assassin && Ambush(pm))
+        {
+            bonus += 400; // the first strike from stealth: 500% damage
+            defender.FixedParticles(0x37B9, 10, 20, 5012, 0x455, 0, EffectLayer.Waist);
+            pm.SendMessage(0x455, "You strike from the shadows!");
         }
 
         if (Acts(t, TalismanKind.Assassin))
@@ -485,6 +538,13 @@ public static partial class TalismanSystem
 
             case TalismanKind.Hunter:
                 _shotBy[defender] = pm;
+                // hero ability: 3% a talisman level to stun what you shoot for 3 seconds (not champions or bosses)
+                if (t.Kind == TalismanKind.Hunter && !IsBossLike(defender) && Utility.Random(100) < 3 * t.TalismanLevel)
+                {
+                    defender.Paralyze(TimeSpan.FromSeconds(3));
+                    defender.FixedEffect(0x376A, 9, 16, 0x59B, 0);
+                }
+
                 if (!IsBossLike(defender) && Proc(pm, t, SigilKind.Hamstring, 20, 35, out lvl))
                 {
                     SetCooldown(pm, SigilKind.Hamstring, Math.Max(10, 35 - lvl));
@@ -989,6 +1049,7 @@ public static partial class TalismanSystem
         if (top != null)
         {
             Salvage(top, bc); // Crafter
+            KillVanish(top);  // Assassin
         }
 
         if (top != null && bc.Corpse is { Deleted: false } corpse)

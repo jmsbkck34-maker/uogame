@@ -3282,7 +3282,7 @@ index ca93b8207..3196b105f 100644
          private void AddCustomColorPicker
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
 new file mode 100644
-index 000000000..e08339db0
+index 000000000..f041d9d50
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/CharCreation/ShardCharCreateGump.cs
 @@ -0,0 +1,362 @@
@@ -3315,15 +3315,15 @@ index 000000000..e08339db0
 +        // Skill numbers as the server counts them (Swordsmanship 40, Tactics 27, Healing 17, ...).
 +        private static readonly StartPath[] Paths =
 +        {
-+            new StartPath { Name = "Swordsman", About = "Blade and shield. Starts with a broadsword, Swordsmanship, Tactics and Healing.",
++            new StartPath { Name = "Swordsman", About = "Blade and shield. Starts with a broadsword and Swordsmanship, Tactics, Anatomy, Healing and Magic Resist at 50.",
 +                Skills = new[] { (40, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
-+            new StartPath { Name = "Mace Fighter", About = "Crushing blows that wear down armour. Starts with a mace, Mace Fighting, Tactics and Healing.",
++            new StartPath { Name = "Mace Fighter", About = "Crushing blows that wear down armour. Starts with a mace and Mace Fighting, Tactics, Anatomy, Healing and Magic Resist at 50.",
 +                Skills = new[] { (41, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
-+            new StartPath { Name = "Fencer", About = "Quick, precise strikes. Starts with a kryss, Fencing, Tactics and Healing.",
++            new StartPath { Name = "Fencer", About = "Quick, precise strikes. Starts with a kryss and Fencing, Tactics, Anatomy, Healing and Magic Resist at 50.",
 +                Skills = new[] { (42, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
-+            new StartPath { Name = "Archer", About = "Fights from a distance. Starts with a bow and arrows, Archery, Tactics and Healing.",
++            new StartPath { Name = "Archer", About = "Fights from a distance. Starts with a bow and arrows and Archery, Tactics, Anatomy, Healing and Magic Resist at 50.",
 +                Skills = new[] { (31, 50), (27, 50), (17, 20) }, Stats = (40, 40, 10) },
-+            new StartPath { Name = "Mage", About = "Spells from the first three circles. Starts with Magery, Evaluating Intelligence and Meditation.",
++            new StartPath { Name = "Mage", About = "Spells from the first three circles. Starts with Magery, Evaluating Intelligence, Meditation, Magic Resist and Wrestling at 50.",
 +                Skills = new[] { (25, 50), (16, 50), (46, 20) }, Stats = (40, 10, 40) },
 +        };
 +

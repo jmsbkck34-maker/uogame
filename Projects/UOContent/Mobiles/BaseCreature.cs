@@ -3295,6 +3295,12 @@ namespace Server.Mobiles
 
         public override bool OnBeforeDeath()
         {
+            // Shard custom: a Beastmaster's pet can cling to life (Unbreakable Bond)
+            if (Server.Custom.Talismans.TalismanSystem.UnbreakableBond(this))
+            {
+                return false;
+            }
+
             TriggerAbility(MonsterAbilityTrigger.Death, null);
 
             var treasureLevel = TreasureMapLevel;

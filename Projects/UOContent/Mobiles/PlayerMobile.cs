@@ -1644,6 +1644,11 @@ namespace Server.Mobiles
         {
             base.OnHiddenChanged();
 
+            if (!Hidden)
+            {
+                Server.Custom.Talismans.TalismanSystem.OnRevealed(this); // shard: Assassin ambush
+            }
+
             // Always remove, default to the hiding icon EXCEPT in the invis spell where it's explicitly set
             RemoveBuff(BuffIcon.Invisibility);
 

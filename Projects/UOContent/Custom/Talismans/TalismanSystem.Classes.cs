@@ -109,15 +109,29 @@ public static partial class TalismanSystem
         }
 
         // Any healing on a player: half of it also becomes a damage shield, up to their max hit points (owner, 2 Dec)
-        if (t.Kind == TalismanKind.Cleric && healed > 1 && patient is PlayerMobile target && target.Alive)
+        if (t.Kind == TalismanKind.Cleric)
         {
-            var now = Shield(target) + healed / 2;
-            _shields[target] = (Math.Min(now, target.HitsMax), Core.Now + ShieldTime);
-            target.FixedParticles(0x375A, 1, 10, 5018, 0x47E, 0, EffectLayer.Waist);
-            target.SendMessage(0x47E, $"A holy shield holds {Shield(target)} damage.");
+            AddHealShield(patient, healed);
         }
 
         return healed;
+    }
+
+    /// <summary>
+    /// The heal shield (Cleric players and Lifekeeper companions): half of a heal on a player becomes a damage shield,
+    /// up to their max hit points, for 60 seconds.
+    /// </summary>
+    public static void AddHealShield(Mobile patient, int healed)
+    {
+        if (healed <= 1 || patient is not PlayerMobile target || !target.Alive)
+        {
+            return;
+        }
+
+        var now = Shield(target) + healed / 2;
+        _shields[target] = (Math.Min(now, target.HitsMax), Core.Now + ShieldTime);
+        target.FixedParticles(0x375A, 1, 10, 5018, 0x47E, 0, EffectLayer.Waist);
+        target.SendMessage(0x47E, $"A holy shield holds {Shield(target)} damage.");
     }
 
     private static readonly TimeSpan ShieldTime = TimeSpan.FromSeconds(60);
@@ -212,6 +226,28 @@ public static partial class TalismanSystem
         return Math.Max(1, (int)(damage * Math.Max(0.4, mult)));
     }
 
+    // Beastmaster hero ability, Unbreakable Bond: a pet that would die has 5% a talisman level to survive at 25% health
+    // (each pet once every 5 minutes). From BaseCreature.OnBeforeDeath; true cancels the death.
+    private static readonly Dictionary<Mobile, DateTime> _bond = new();
+
+    public static bool UnbreakableBond(BaseCreature pet)
+    {
+        if (!pet.Controlled || pet.Summoned || pet.ControlMaster is not PlayerMobile owner ||
+            GetActive(owner) is not { Kind: TalismanKind.Beastmaster } t ||
+            _bond.TryGetValue(pet, out var next) && Core.Now < next || Utility.Random(100) >= 5 * t.TalismanLevel)
+        {
+            return false;
+        }
+
+        _bond[pet] = Core.Now + TimeSpan.FromMinutes(5);
+        pet.Hits = Math.Max(1, pet.HitsMax / 4);
+        pet.FixedParticles(0x376A, 9, 32, 5030, 0x1BB, 0, EffectLayer.Waist);
+        pet.PlaySound(0x1F2);
+        pet.PublicOverheadMessage(MessageType.Regular, 0x1BB, false, "*refuses to fall*");
+        owner.SendMessage(0x1BB, $"Your bond keeps {pet.Name} alive!");
+        return true;
+    }
+
     /// <summary>Beastmaster: extra hit points for the wearer's pets (BaseCreature.HitsMax).</summary>
     public static int PetHitsBonus(BaseCreature bc, int baseHits) =>
         (bc.Controlled && bc.ControlMaster is PlayerMobile m && GetActive(m) is { Kind: TalismanKind.Beastmaster } t
@@ -243,6 +279,11 @@ public static partial class TalismanSystem
             {
                 want = s.Level >= 10 ? 2 : 1;
                 CountPassiveUse(pm, t, s);
+            }
+
+            if (t?.Kind == TalismanKind.Summoner)
+            {
+                want += 1; // hero ability: one more follower slot (6 in all, before Bound Spirits)
             }
 
             var have = 0;
@@ -337,7 +378,7 @@ public static partial class TalismanSystem
 
                 pm.PublicOverheadMessage(MessageType.Regular, 0x2B, false, "*plays a stirring battle hymn*");
                 pm.PlaySound(0x52);
-                cooldown = 90;
+                cooldown = 1; // Bards: no cooldown on their songs (1 s against double clicks)
                 return true;
             }
             case SigilKind.RallyingSong:
@@ -360,7 +401,7 @@ public static partial class TalismanSystem
                     });
                 }
 
-                cooldown = 60;
+                cooldown = 1; // Bards: no cooldown on their songs (1 s against double clicks)
                 return true;
             }
             case SigilKind.Lullaby:
@@ -379,7 +420,7 @@ public static partial class TalismanSystem
 
                 pm.PlaySound(0x418);
                 pm.SendMessage(0x2B, calmed > 0 ? $"Your lullaby calms {calmed} creature(s)." : "There is nothing here to calm.");
-                cooldown = 60;
+                cooldown = 1; // Bards: no cooldown on their songs (1 s against double clicks)
                 return calmed > 0;
             }
             case SigilKind.EchoingDiscord:
@@ -399,7 +440,7 @@ public static partial class TalismanSystem
 
                 pm.PlaySound(0x58);
                 pm.SendMessage(0x2B, hit > 0 ? $"Your discord echoes through {hit} creature(s)." : "There is nothing here to discord.");
-                cooldown = 45;
+                cooldown = 1; // Bards: no cooldown on their songs (1 s against double clicks)
                 return hit > 0;
             }
             case SigilKind.MendBeast:
