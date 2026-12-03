@@ -35,7 +35,7 @@ Today they are all the same tiny hooded figure with a staff in a different colou
 | 1356 | doppleganger | done | A grey, faceless shapeshifter half-way through copying someone: a featureless smooth head, a body that drips and shifts. |
 | 1767 | juka-lord | done | The Juka are tall, grey-green, muscular tusked humanoids. The lord: big (Ettin-ish), ornate bronze armour, a crested helm, a great axe. |
 | 1768 | juka-mage | done | A Juka in shamanic robes with bone fetishes and a carved staff; lean but tall, tusks showing. |
-| 1380 | juka-warrior | to do | A Juka in heavy leather and bronze plates with a big curved blade; broad and tall. |
+| 1380 | juka-warrior | done | A Juka in heavy leather and bronze plates with a big curved blade; broad and tall. |
 
 ## 2. Daemons (one shape recoloured eleven times)
 
