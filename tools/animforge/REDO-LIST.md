@@ -77,7 +77,7 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 
 | Body | Folder | Status | What it should be |
 |---|---|---|---|
-| 1813 | ancient-wyrm | to do | The biggest dragon in the game: **larger than the Dragon (1381)**, ancient gold-bronze scales, a horn crown, tattered wings, battle scars. A boss. |
+| 1813 | ancient-wyrm | done | The biggest dragon in the game: **larger than the Dragon (1381)**, ancient gold-bronze scales, a horn crown, tattered wings, battle scars. A boss. |
 | 1814 | white-wyrm | to do | A dragon-sized white/ice-blue wyrm, frost on the scales, icy breath; as big as the Dragon. |
 | 1803 | shadow-wyrm | to do | A dragon-sized black wyrm wreathed in shadow smoke, purple glow in the throat and eyes. |
 | 1661 | desert-ostard | to do (Scenario; llama stand-in meanwhile) | Ostards are riding lizards (bipedal, like a big raptor), not birds. Sand-coloured, a saddle-ready back, long tail, horse-sized. |
