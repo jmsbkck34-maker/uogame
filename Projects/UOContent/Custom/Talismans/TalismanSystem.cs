@@ -175,6 +175,21 @@ public static partial class TalismanSystem
         }
     }
 
+    // ------------------------------------------------------------------ Adventurer (the generic class)
+
+    private static readonly TalismanKind[] _borrowable =
+        { TalismanKind.Bulwark, TalismanKind.Warlord, TalismanKind.Hunter, TalismanKind.Assassin, TalismanKind.Archmage, TalismanKind.Cleric };
+
+    /// <summary>Classes whose sigils an Adventurer's talisman can hold.</summary>
+    public static bool AdventurerBorrows(TalismanKind kind) => Array.IndexOf(_borrowable, kind) >= 0;
+
+    /// <summary>Whether this talisman's sigils of a class work: its own class, or an Adventurer borrowing them.</summary>
+    private static bool Acts(AscendantTalisman t, TalismanKind kind) =>
+        t != null && (t.Kind == kind || t.Kind == TalismanKind.Adventurer && AdventurerBorrows(kind));
+
+    private static readonly TalismanKind[] _adventurerHits =
+        { TalismanKind.Bulwark, TalismanKind.Warlord, TalismanKind.Hunter, TalismanKind.Assassin };
+
     private static bool IsOneHandedMelee(BaseWeapon w) => w is not BaseRanged and not Fists && w.Layer == Layer.OneHanded;
 
     private static bool MatchesStyle(TalismanKind kind, BaseWeapon w) => kind switch
@@ -183,6 +198,7 @@ public static partial class TalismanSystem
         TalismanKind.Hunter                          => w is BaseRanged,
         TalismanKind.Assassin                        => IsOneHandedMelee(w),
         TalismanKind.Shapeshifter                    => w is not BaseRanged,
+        TalismanKind.Adventurer                      => true,
         _                                            => false
     };
 
@@ -310,6 +326,7 @@ public static partial class TalismanSystem
             TalismanKind.Hunter  => 2 * t.TalismanLevel,
             TalismanKind.Assassin => 2 * t.TalismanLevel,
             TalismanKind.Shapeshifter => InForm(pm) ? 3 * t.TalismanLevel + FormLoreBonus(pm, weapon) : 0,
+            TalismanKind.Adventurer => 3 * t.TalismanLevel / 2,
             _                    => 0
         };
 
@@ -320,13 +337,13 @@ public static partial class TalismanSystem
             defender.FixedEffect(0x37B9, 10, 8, 0x8A5, 0);
         }
 
-        if (t.Kind == TalismanKind.Hunter && t.ActiveSigil(SigilKind.MarkedPrey) is { } mark &&
+        if (Acts(t, TalismanKind.Hunter) && t.ActiveSigil(SigilKind.MarkedPrey) is { } mark &&
             _marked.TryGetValue(defender, out var m) && m.Hunter == pm && Core.Now < m.Until)
         {
             bonus += 5 + 2 * mark.Level;
         }
 
-        if (t.Kind == TalismanKind.Assassin)
+        if (Acts(t, TalismanKind.Assassin))
         {
             if (t.ActiveSigil(SigilKind.ExploitWeakness) is { } ew && defender.Hits < defender.HitsMax / 2)
             {
@@ -357,7 +374,8 @@ public static partial class TalismanSystem
         GiveExperience(pm, t, damage);
 
         int lvl;
-        switch (t.Kind)
+        foreach (var kind in t.Kind == TalismanKind.Adventurer ? _adventurerHits : new[] { t.Kind })
+        switch (kind)
         {
             case TalismanKind.Bulwark:
                 if (pm.FindItemOnLayer(Layer.TwoHanded) is BaseShield && !IsBossLike(defender) &&
@@ -480,18 +498,18 @@ public static partial class TalismanSystem
         }
 
         var t = GetActive(caster);
-        if (t is { Kind: TalismanKind.Cleric } && IsHostileCreature(target) && damage > 0)
+        if (Acts(t, TalismanKind.Cleric) && IsHostileCreature(target) && damage > 0)
         {
             damage *= 1 + SmiteBonus((PlayerMobile)caster, t, target) / 100.0;
         }
 
-        if (t == null || t.Kind != TalismanKind.Archmage || !IsHostileCreature(target) || damage <= 0)
+        if (!Acts(t, TalismanKind.Archmage) || !IsHostileCreature(target) || damage <= 0)
         {
             return damage;
         }
 
         var pm = (PlayerMobile)caster;
-        damage *= 1 + 0.02 * t.TalismanLevel;
+        damage *= 1 + (t.Kind == TalismanKind.Adventurer ? 0.015 : 0.02) * t.TalismanLevel;
 
         var over = t.ActiveSigil(SigilKind.Overcharge);
         if (over != null && Proc(pm, t, SigilKind.Overcharge, 100, Math.Max(8, 35 - 1.5 * over.Level), out var lvl))
@@ -548,12 +566,12 @@ public static partial class TalismanSystem
     public static double ManaCostReduction(Mobile caster)
     {
         var t = GetActive(caster);
-        if (t == null || t.Kind != TalismanKind.Archmage)
+        if (!Acts(t, TalismanKind.Archmage))
         {
             return 0;
         }
 
-        var reduction = 0.05 * t.TalismanLevel; // -5% mana cost per level
+        var reduction = t.Kind == TalismanKind.Archmage ? 0.05 * t.TalismanLevel : 0; // -5% mana cost per level
         if (t.ActiveSigil(SigilKind.Clarity) is { } clarity && BuffActive(caster, SigilKind.Clarity))
         {
             reduction += (20 + 3 * clarity.Level) / 100.0;
@@ -619,12 +637,12 @@ public static partial class TalismanSystem
             // Trade-off for its damage: +1% damage taken from creatures per level (+10% at level 10).
             reduction -= 0.01 * t.TalismanLevel;
         }
-        else if (t.Kind == TalismanKind.Assassin && Proc(pm, t, SigilKind.Evasion, 20, 8, out lvl))
+        else if (Acts(t, TalismanKind.Assassin) && Proc(pm, t, SigilKind.Evasion, 20, 8, out lvl))
         {
             reduction += (10 + 3 * lvl) / 100.0;
             pm.FixedEffect(0x37B9, 10, 5, 0x455, 0);
         }
-        else if (t.Kind == TalismanKind.Archmage && BuffActive(pm, SigilKind.ManaShield) && pm.Mana > 0)
+        else if (Acts(t, TalismanKind.Archmage) && BuffActive(pm, SigilKind.ManaShield) && pm.Mana > 0)
         {
             var absorb = Math.Min(amount / 2, pm.Mana);
             if (absorb > 0)
@@ -642,7 +660,7 @@ public static partial class TalismanSystem
     public static void OnPlayerDamaged(PlayerMobile pm, Mobile from, int amount)
     {
         var t = GetActive(pm);
-        if (t == null || t.Kind != TalismanKind.Bulwark || !IsHostileCreature(from) || amount <= 0 || !pm.Alive)
+        if (!Acts(t, TalismanKind.Bulwark) || !IsHostileCreature(from) || amount <= 0 || !pm.Alive)
         {
             return;
         }

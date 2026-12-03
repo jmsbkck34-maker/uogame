@@ -24,11 +24,19 @@ import animmul as am  # noqa: E402
 
 CHARS = {
     # 3D character -> body model folder, body number, first armour layer body, rig file, moves folder, height (m)
-    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "robe": 1886, "rig": "base.fbx",
+    "preclass-male": {"model": "preclass-human", "body": 1072, "layers": 1860, "rig": "base.fbx",
                       "moves": "preclass-male", "height": 1.75, "px": 71},
+    # robed bodies: wearing a robe swaps the whole body for this model (the client draws it in place of the body,
+    # dyed by the robe; only its grey cloth takes the dye). Replaces the old robe layer over the body for the male.
+    "robed-male": {"model": "robe3d-preclass-male", "body": 1886, "layers": None, "rig": "robe-closed.fbx",
+                   "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.75, "px": 71,
+                   "name": "Robed pre-class man (whole body)", "grips": False, "whole_robe": 1072},
+    "robed-female": {"model": "robe3d-preclass-female", "body": 1887, "layers": None, "rig": "robe-hooded-female.fbx",
+                     "rig_dir": "preclass-female", "moves": "preclass-male", "height": 1.65, "px": 71,
+                     "name": "Robed pre-class woman, hood up (whole body)", "grips": False, "whole_robe": 1007},
     # the female pre-class body: the male rigs reshaped (shoulders in, hips out, a chest shape) with a woman's skin;
     # the armour sets are the male ones on the same reshaped skeleton, so they fit her
-    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "robe": 1887, "rig": "base.fbx",
+    "preclass-female": {"model": "preclass-human-female", "body": 1007, "layers": 1930, "rig": "base.fbx",
                         "rigs_from": "preclass-male", "moves": "preclass-male", "height": 1.65, "px": 71,
                         "skin": "preclass-male/skins/female.png",
                         "morph": {"shoulder": 0.86, "hip": 1.14, "chest": 0.022}},
@@ -36,6 +44,18 @@ CHARS = {
     "castle-guard": {"model": "guard-3d", "body": 1888, "layers": None, "rig": "castle_guard_01.fbx",
                      "rig_dir": "prebuilt models", "moves": "preclass-male", "height": 1.8, "px": 71,
                      "name": "Castle guard (Mixamo, town guards)", "grips": False},
+    "brigand": {"model": "brigand-3d", "body": 1956, "layers": None, "rig": "brigand.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.8, "px": 71, "name": "Brigands (Mixamo prebuilt)", "grips": False},
+    "cursed": {"model": "cursed-3d", "body": 1957, "layers": None, "rig": "cursed.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.75, "px": 71, "name": "the Cursed (Mixamo prebuilt)", "grips": False},
+    "savage": {"model": "savage-3d", "body": 1958, "layers": None, "rig": "savage.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.8, "px": 71, "name": "Savages and savage riders (Mixamo prebuilt)", "grips": False},
+    "savageshaman": {"model": "savage-shaman-3d", "body": 1959, "layers": None, "rig": "savageshaman.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.75, "px": 71, "name": "Savage shamans (Mixamo prebuilt)", "grips": False},
+    "hiredfighter": {"model": "hired-fighter-3d", "body": 1960, "layers": None, "rig": "hiredfighter.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.8, "px": 71, "name": "Hired fighters (Mixamo prebuilt)", "grips": False},
+    "protector": {"model": "protector-3d", "body": 1961, "layers": None, "rig": "protector.fbx", "rig_dir": "prebuilt models",
+                "moves": "preclass-male", "height": 1.85, "px": 71, "name": "Protectors (Mixamo prebuilt)", "grips": False},
     "warrok": {"model": "orc-3d", "body": 1889, "layers": None, "rig": "Warrok W Kurniawan.fbx", "rig_dir": "prebuilt models",
                  "moves": "preclass-male", "height": 2.0, "px": 62, "name": "Orcs (Mixamo Warrok)", "grips": False},
     "mutant": {"model": "ogre-3d", "body": 1890, "layers": None, "rig": "Mutant.fbx", "rig_dir": "prebuilt models",
@@ -183,6 +203,17 @@ def main():
         render(spec_for(src / ch["rig"], moves, model_dir, height=ch["height"], px=ch.get("px", 62), morph=ch.get("morph"),
                         skin=(HERE / "3d" / ch["skin"]) if ch.get("skin") else None))
         (HERE / "3d" / a.char).mkdir(parents=True, exist_ok=True)
+        if ch.get("whole_robe"):
+            import steel
+            from PIL import Image
+            for p in model_dir.rglob("*.png"):
+                steel.cloth_grey(Image.open(p).convert("RGBA")).save(p)
+            cfg = json.loads((model_dir / "model.json").read_text()); cfg["whole"] = True
+            (model_dir / "model.json").write_text(json.dumps(cfg, indent=2))
+            lj = REPO / "client-package" / "classicuo-patches" / "requests" / "player-armor" / "layers.json"
+            allx = json.loads(lj.read_text())
+            allx["bodies"].setdefault(str(ch["whole_robe"]), {})["robe"] = {"robe": body, "whole": 1}
+            lj.write_text(json.dumps(allx, indent=1))
         hp = HERE / "3d" / a.char / "hands.json"
         new = json.loads((model_dir / "hands.json").read_text())
         if a.actions and hp.exists():

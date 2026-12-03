@@ -67,7 +67,7 @@ public static class ShardClasses
         {
             wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
         }
-        else if (player && cls != null && ShardData.HasFlag(pm, PreclassLookFlag))
+        else if (player && cls != null && (cls == TalismanKind.Adventurer || ShardData.HasFlag(pm, PreclassLookFlag)))
         {
             wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
         }
@@ -350,6 +350,11 @@ public static class ShardClasses
         {
             SkillName.Wrestling, SkillName.Tactics, SkillName.Anatomy, SkillName.AnimalLore,
             SkillName.MagicResist, SkillName.Healing, SkillName.Tracking
+        },
+        TalismanKind.Adventurer => new[]
+        {
+            SkillName.Swords, SkillName.Tactics, SkillName.Anatomy, SkillName.Healing,
+            SkillName.Magery, SkillName.MagicResist, SkillName.Parry
         },
         _ => new[]
         {

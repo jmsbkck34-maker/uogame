@@ -172,7 +172,12 @@ public partial class AscendantTalisman : Item
             return "That sliver is only borrowed. Use sigil stones on your own class talisman.";
         }
 
-        if (TalismanDefs.Get(kind).Talisman != _kind)
+        if (_kind == TalismanKind.Adventurer && !TalismanSystem.AdventurerBorrows(TalismanDefs.Get(kind).Talisman))
+        {
+            return "An Adventurer's talisman holds sigils of the Bulwark, Warlord, Hunter, Assassin, Archmage and Cleric only.";
+        }
+
+        if (_kind != TalismanKind.Adventurer && TalismanDefs.Get(kind).Talisman != _kind)
         {
             return $"That sigil belongs to the {TalismanDefs.Get(TalismanDefs.Get(kind).Talisman).Name}.";
         }
@@ -180,14 +185,14 @@ public partial class AscendantTalisman : Item
         var s = FindSigil(kind);
         if (s == null)
         {
-            s = new SigilState { Kind = kind, Level = 1, Cap = TalismanDefs.MaxSigilLevel };
-            s.Active = ActiveCount < TalismanDefs.OpenSlots(_talismanLevel);
+            s = new SigilState { Kind = kind, Level = 1, Cap = MaxSigilLevel };
+            s.Active = ActiveCount < Slots;
             GetSigils().Add(s);
             SaveSigils();
             return null;
         }
 
-        if (s.Level >= TalismanDefs.MaxSigilLevel)
+        if (s.Level >= MaxSigilLevel)
         {
             return "That sigil is already at its highest level.";
         }
@@ -199,12 +204,20 @@ public partial class AscendantTalisman : Item
             _                   => 3
         };
 
-        s.Cap = TalismanDefs.MaxSigilLevel;
-        s.Level = Math.Min(TalismanDefs.MaxSigilLevel, s.Level + levels);
+        s.Cap = MaxSigilLevel;
+        s.Level = Math.Min(MaxSigilLevel, s.Level + levels);
         s.Uses = 0;
         SaveSigils();
         return null;
     }
+
+    /// <summary>Active sigil slots open now: an Adventurer holds 2 at most (borrowed sigils).</summary>
+    public int Slots => _kind == TalismanKind.Adventurer
+        ? Math.Min(2, TalismanDefs.OpenSlots(_talismanLevel))
+        : TalismanDefs.OpenSlots(_talismanLevel);
+
+    /// <summary>Borrowed sigils on an Adventurer's talisman stop at level 8 (reduced strength).</summary>
+    public int MaxSigilLevel => _kind == TalismanKind.Adventurer ? 8 : TalismanDefs.MaxSigilLevel;
 
     /// <summary>Turns a sigil on or off. Returns an error message, or null on success.</summary>
     public string ToggleSigil(SigilKind kind)
@@ -215,7 +228,7 @@ public partial class AscendantTalisman : Item
             return "That sigil isn't on this talisman.";
         }
 
-        if (!s.Active && ActiveCount >= TalismanDefs.OpenSlots(_talismanLevel))
+        if (!s.Active && ActiveCount >= Slots)
         {
             return "All your open sigil slots are in use. Turn another sigil off first.";
         }

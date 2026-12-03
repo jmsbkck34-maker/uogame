@@ -89,10 +89,33 @@ def collar(robe, body):
     return robe
 
 
+def cloth_grey(im):
+    """A whole robed body: only the robe's own grey cloth made neutral grey (dyed in game as a partial hue: just the
+    grey pixels take the colour), mid-range so dyes sit in the middle of their ramp; skin, rope and boots untouched."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a == 0 or max(r, g, b) - min(r, g, b) > 40 or max(r, g, b) < 40:
+                continue
+            lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255
+            v = int(255 * max(0.1, min(0.85, 0.47 + (lum - 0.45) * 1.15)))
+            px[x, y] = (v, v, v, a)
+    return im
+
+
+def is_whole(md):
+    try:
+        import json
+        return json.loads((md / "model.json").read_text()).get("whole", False)
+    except Exception:
+        return False
+
+
 def main():
     for md in sorted((HERE / "models").glob("robe3d-*")):
         mark, body = md / ".collar", HERE / "models" / BODY_OF.get(md.name, "")
-        if mark.exists() or not body.is_dir():
+        if mark.exists() or not body.is_dir() or is_whole(md):
             continue
         for p in md.rglob("*.png"):
             bf = body / p.relative_to(md)
@@ -102,7 +125,7 @@ def main():
         print("collar:", md.name)
     for md in sorted((HERE / "models").glob("robe3d-*")):
         mark = md / ".grey"
-        if mark.exists():
+        if mark.exists() or is_whole(md):
             continue
         for p in md.rglob("*.png"):
             grey(Image.open(p).convert("RGBA")).save(p)

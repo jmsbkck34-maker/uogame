@@ -122,3 +122,5 @@ tools/animforge/3d/prebuilt models/
 
 # models made for uploading to Mixamo (large, regenerable from Scenario)
 tools/animforge/3d/*/for-mixamo/
+# Mixamo-rigged robed woman (Mixamo files stay out of this public repo)
+tools/animforge/3d/preclass-female/*.fbx

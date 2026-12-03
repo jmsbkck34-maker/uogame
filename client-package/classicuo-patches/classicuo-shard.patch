@@ -462,7 +462,7 @@ index 0ccfa8c69..c6dc70e1e 100644
          }
  
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..405029798 100644
+index 3fe3530f7..f5759c250 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -560,21 +560,31 @@ index 3fe3530f7..405029798 100644
                      {
                          mountOffsetY = mountInfo.OffsetY;
                      }
-@@ -323,6 +375,13 @@ namespace ClassicUO.Game.GameObjects
+@@ -323,6 +375,23 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
 +            // Shard: held equipment pilot (Bulwark standing): clean body plus held weapon and shield sprites.
 +            bool shardHeld = !charSitting && ShardHeldEquipment.TryDraw(batcher, this, graphic, animGroup, dir, IsFlipped, drawX, drawY, hueVec, overridedHue, depth);
++            // Shard: a whole-body robe is drawn in place of the body (the robed model, in the robe's dye)
++            Item shardRobe = null;
++            ushort shardRobeBody = 0;
++            bool shardWholeRobe = !shardHeld && !isHuman && ShardHeldEquipment.TryWholeRobe(this, graphic, out shardRobe, out shardRobeBody);
++
 +            if (shardHeld)
 +            {
 +                // drawn
++            }
++            else if (shardWholeRobe)
++            {
++                DrawInternal(batcher, this, shardRobe, drawX, drawY, hueVec, IsFlipped, animIndex, false, shardRobeBody, animGroup,
++                             dir, isHuman, true, false, isGargoyle, depth, mountOffsetY, overridedHue, charSitting);
 +            }
 +            else
              DrawInternal(
                  batcher,
                  this,
-@@ -346,6 +405,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -346,6 +415,12 @@ namespace ClassicUO.Game.GameObjects
                  charSitting
              );
  
@@ -587,11 +597,16 @@ index 3fe3530f7..405029798 100644
              if (!IsEmpty)
              {
                  // draw order built from the layer algorithm (PaperdollOrder), keyed on
-@@ -370,7 +435,21 @@ namespace ClassicUO.Game.GameObjects
+@@ -370,7 +445,26 @@ namespace ClassicUO.Game.GameObjects
                          continue;
                      }
  
 -                    if (isHuman)
++                    if (shardWholeRobe && !ShardHeldEquipment.ShowsOverRobe(layer))
++                    {
++                        continue; // under the robe (and the robe itself, already drawn as the body)
++                    }
++
 +                    // Shard: a 3D body's worn armour piece is its own layer body, drawn on this frame.
 +                    if (!isHuman && ShardHeldEquipment.TryArmorLayer(Graphic, item, layer, out ushort armourBody))
 +                    {
@@ -610,7 +625,7 @@ index 3fe3530f7..405029798 100644
                      {
                          if (IsCovered(this, layer))
                          {
-@@ -468,6 +547,15 @@ namespace ClassicUO.Game.GameObjects
+@@ -468,6 +562,15 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -626,7 +641,7 @@ index 3fe3530f7..405029798 100644
              //if (FileManager.Animations.SittingValue != 0)
              //{
              //    ref var sittingData = ref FileManager.Animations.SittingInfos[FileManager.Animations.SittingValue - 1];
-@@ -699,6 +787,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -699,6 +802,12 @@ namespace ClassicUO.Game.GameObjects
  
              ref var spriteInfo = ref frames[frameIndex % frames.Length];
  
@@ -639,7 +654,7 @@ index 3fe3530f7..405029798 100644
              if (spriteInfo.Texture == null)
              {
                  if (!(charIsSitting && entity == null && !hasShadow))
-@@ -711,14 +805,14 @@ namespace ClassicUO.Game.GameObjects
+@@ -711,14 +820,14 @@ namespace ClassicUO.Game.GameObjects
  
              if (mirror)
              {
@@ -657,7 +672,7 @@ index 3fe3530f7..405029798 100644
  
              SKIP:
  
-@@ -803,12 +897,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -803,12 +912,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
@@ -672,7 +687,7 @@ index 3fe3530f7..405029798 100644
                              rect.Y += rect.Height;
                              rect.Height = remains;
                              remains -= rect.Height;
-@@ -1009,12 +1103,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1118,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -687,7 +702,7 @@ index 3fe3530f7..405029798 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1153,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1168,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -696,7 +711,7 @@ index 3fe3530f7..405029798 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1189,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1204,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -706,7 +721,7 @@ index 3fe3530f7..405029798 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1198,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1213,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
@@ -716,10 +731,10 @@ index 3fe3530f7..405029798 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..e4ca31ef6
+index 000000000..f1f6eef09
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,729 @@
+@@ -0,0 +1,749 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -819,6 +834,26 @@ index 000000000..e4ca31ef6
 +        private static bool Has3D(ushort body, Gear g) => g != null && _weapon3d.ContainsKey((body, g.Name));
 +
 +        /// <summary>The armour layer body for this worn item on this body, if the body has 3D layers.</summary>
++        /// <summary>
++        /// A robe that swaps the whole body: the robed model is drawn in place of the body, in the robe's dye
++        /// (layers.json marks it with "whole"). Under it only the helmet, gloves and held weapons still draw.
++        /// </summary>
++        public static bool TryWholeRobe(Mobile m, ushort body, out Item robe, out ushort robeBody)
++        {
++            robeBody = 0;
++            robe = m.FindItemByLayer(Layer.Robe);
++            if (!_tried)
++            {
++                Load();
++            }
++
++            return robe != null && _layerBodies.ContainsKey((body, "robe", "whole")) &&
++                   TryArmorLayer(body, robe, Layer.Robe, out robeBody);
++        }
++
++        /// <summary>What still shows over a whole-body robe.</summary>
++        public static bool ShowsOverRobe(Layer layer) => layer is Layer.Helmet or Layer.Gloves or Layer.OneHanded or Layer.TwoHanded;
++
 +        public static bool TryArmorLayer(ushort body, Item item, Layer layer, out ushort eq)
 +        {
 +            eq = 0;
@@ -1905,7 +1940,7 @@ index 2a7695f8c..e0f0d58ee 100644
              {
                  Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
-index 813d1ec8c..10cabd6e8 100644
+index 813d1ec8c..11ea7bbfb 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 +++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 @@ -102,7 +102,7 @@ namespace ClassicUO.Game.UI.Controls
@@ -1917,10 +1952,12 @@ index 813d1ec8c..10cabd6e8 100644
              {
                  body = 0x000D;
              }
-@@ -111,8 +111,30 @@ namespace ClassicUO.Game.UI.Controls
+@@ -111,8 +111,47 @@ namespace ClassicUO.Game.UI.Controls
                  body = 0x000C;
              }
  
+-            // body
+-            Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
 +            // Shard: class and NPC models (bodies 1000-2047) show their own portrait from the shard pack,
 +            // like the in-world model; their gear is listed in the side slots instead of drawn on the doll.
 +            ushort portrait = ShardPortrait(mobile.Graphic);
@@ -1936,9 +1973,25 @@ index 813d1ec8c..10cabd6e8 100644
 +                return;
 +            }
 +
-             // body
--            Add(new GumpPic(0, 0, body, hue) { IsPartialHue = true });
-+            if (doll3D)
++            // body (a whole-body robe is the body: the robed portrait, in the robe's dye, and it lifts the robe)
++            Item dollRobe = null;
++            ushort dollRobeBody = 0;
++            bool dollWholeRobe = doll3D && ClassicUO.Game.GameObjects.ShardHeldEquipment.TryWholeRobe(mobile, mobile.Graphic, out dollRobe, out dollRobeBody)
++                                 && ShardPortrait(dollRobeBody) != 0;
++
++            if (dollWholeRobe)
++            {
++                Add(
++                    new GumpPicEquipment(_paperDollGump, dollRobe.Serial, 0, 0, ShardPortrait(dollRobeBody), (ushort)(dollRobe.Hue & 0x3FFF), Layer.Robe)
++                    {
++                        AcceptMouseInput = true,
++                        IsPartialHue = true,
++                        CanLift = _paperDollGump.World.InGame && !_paperDollGump.World.Player.IsDead
++                                  && (_paperDollGump.CanLift || LocalSerial == _paperDollGump.World.Player)
++                    }
++                );
++            }
++            else if (doll3D)
 +            {
 +                Add(new GumpPic(0, 0, portrait, 0));
 +            }
@@ -1949,7 +2002,7 @@ index 813d1ec8c..10cabd6e8 100644
  
              if (mobile.Graphic == 0x03DB)
              {
-@@ -149,7 +171,7 @@ namespace ClassicUO.Game.UI.Controls
+@@ -149,7 +188,7 @@ namespace ClassicUO.Game.UI.Controls
                  }
              }
  
@@ -1958,7 +2011,7 @@ index 813d1ec8c..10cabd6e8 100644
  
              Span<Layer> order = stackalloc Layer[PaperdollOrder.N];
              PaperdollOrder.Build(layerGraphics, altTorso, order);
-@@ -176,9 +198,20 @@ namespace ClassicUO.Game.UI.Controls
+@@ -176,9 +215,25 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          equipItem.Graphic,
                          equipItem.ItemData.AnimID,
@@ -1966,6 +2019,11 @@ index 813d1ec8c..10cabd6e8 100644
 +                        IsFemaleBody(mobile)
                      );
  
++                    if (dollWholeRobe && (layer == Layer.Robe || !ClassicUO.Game.GameObjects.ShardHeldEquipment.ShowsOverRobe(layer)))
++                    {
++                        continue; // the robe is the body; what's under it doesn't show
++                    }
++
 +                    if (doll3D)
 +                    {
 +                        if (!ClassicUO.Game.GameObjects.ShardHeldEquipment.TryArmorLayer(mobile.Graphic, equipItem, layer, out ushort piece)
@@ -1980,7 +2038,7 @@ index 813d1ec8c..10cabd6e8 100644
                      Add(
                          new GumpPicEquipment(
                              _paperDollGump,
-@@ -213,7 +246,7 @@ namespace ClassicUO.Game.UI.Controls
+@@ -213,7 +268,7 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.ItemData.AnimID,
@@ -1989,7 +2047,7 @@ index 813d1ec8c..10cabd6e8 100644
                      );
  
                      Add(
-@@ -310,6 +343,33 @@ namespace ClassicUO.Game.UI.Controls
+@@ -310,6 +365,33 @@ namespace ClassicUO.Game.UI.Controls
              _updateUI = true;
          }
  

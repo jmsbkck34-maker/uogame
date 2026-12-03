@@ -15,7 +15,8 @@ public enum TalismanKind
     Beastmaster, // tamers and their pets
     Summoner,    // summoned creatures
     Crafter,     // crafting and gathering
-    Shapeshifter // beast forms
+    Shapeshifter, // beast forms
+    Adventurer    // the generic class: the pre-class look with real gear, a bit of everything
 }
 
 /// <summary>Shard custom: every sigil (ability) a talisman can hold. Values are saved: append only.</summary>
@@ -139,7 +140,9 @@ public static class TalismanDefs
         new(TalismanKind.Crafter, "Crafter's Talisman", 0x2F5B, 0x973, "Crafters and gatherers",
             "+2% chance to craft exceptional items per level. Experience from crafting and gathering."),
         new(TalismanKind.Shapeshifter, "Shapeshifter's Talisman", 0x2F5A, 0x48F, "Shapeshifters",
-            "In a beast form, +3% melee damage per level and +0.5% per Animal Lore point (which trains as you fight). Track a creature to mark its kind for bonus damage. Experience from melee damage.")
+            "In a beast form, +3% melee damage per level and +0.5% per Animal Lore point (which trains as you fight). Track a creature to mark its kind for bonus damage. Experience from melee damage."),
+        new(TalismanKind.Adventurer, "Adventurer's Talisman", 0x2F59, 0x0, "Adventurers (any gear, your own look)",
+            "+1.5% weapon damage, spell damage and healing per level. Holds up to 2 sigils borrowed from the Bulwark, Warlord, Hunter, Assassin, Archmage and Cleric (up to level 8). No gear limits; you keep your own look with the gear you wear. Experience from weapon and spell damage and healing.")
     };
 
     public static readonly SigilInfo[] Sigils =

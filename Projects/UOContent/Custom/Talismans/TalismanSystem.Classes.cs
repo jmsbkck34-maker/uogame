@@ -52,7 +52,7 @@ public static partial class TalismanSystem
     /// <summary>Cleric Smite Undead: extra damage percent against undead.</summary>
     private static int SmiteBonus(PlayerMobile pm, AscendantTalisman t, Mobile target)
     {
-        if (t.Kind != TalismanKind.Cleric || !IsUndead(target) || t.ActiveSigil(SigilKind.SmiteUndead) is not { } s)
+        if (!Acts(t, TalismanKind.Cleric) || !IsUndead(target) || t.ActiveSigil(SigilKind.SmiteUndead) is not { } s)
         {
             return 0;
         }
@@ -94,12 +94,12 @@ public static partial class TalismanSystem
     /// <summary>Bandages and healing spells (Bandage, SpellHelper.Heal). Returns the amount to heal.</summary>
     public static int ModifyHealing(Mobile healer, Mobile patient, int amount)
     {
-        if (amount <= 0 || healer is not PlayerMobile pm || GetActive(pm) is not { Kind: TalismanKind.Cleric } t)
+        if (amount <= 0 || healer is not PlayerMobile pm || GetActive(pm) is not { } t || !Acts(t, TalismanKind.Cleric))
         {
             return amount;
         }
 
-        var healed = (int)(amount * (1 + 0.03 * t.TalismanLevel));
+        var healed = (int)(amount * (1 + (t.Kind == TalismanKind.Adventurer ? 0.015 : 0.03) * t.TalismanLevel));
         GiveExperience(pm, t, healed * 2);
 
         if (patient != pm && t.ActiveSigil(SigilKind.Grace) is { } grace && pm.Hits < pm.HitsMax)
@@ -110,7 +110,7 @@ public static partial class TalismanSystem
 
         // Overhealing a player: half of what goes past full becomes a damage shield, up to their max hit points
         var over = healed - (patient.HitsMax - patient.Hits);
-        if (over > 1 && patient is PlayerMobile target && target.Alive)
+        if (t.Kind == TalismanKind.Cleric && over > 1 && patient is PlayerMobile target && target.Alive)
         {
             var now = Shield(target) + over / 2;
             _shields[target] = (Math.Min(now, target.HitsMax), Core.Now + ShieldTime);

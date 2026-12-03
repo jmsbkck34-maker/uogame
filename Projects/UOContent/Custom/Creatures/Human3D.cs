@@ -34,15 +34,9 @@ public static class Human3D
     // Who gets dressed how. Each piece is a real item the client draws (material from its name, slot from its layer).
     private static readonly Dictionary<Type, Action<BaseCreature>> _outfits = new()
     {
-        [typeof(Brigand)] = m => Mixed(m, 3, Leather, Studded),
-        [typeof(Cursed)] = m => Mixed(m, 2, Leather, Studded),
-        [typeof(Savage)] = m => Mixed(m, 3, Bone),
-        [typeof(SavageRider)] = m => Mixed(m, 3, Bone),
-        [typeof(SavageShaman)] = m => Mixed(m, 2, Bone),
-        [typeof(HireFighter)] = m => Mixed(m, 4, Studded, Chain),
+        // whole matched sets: a few odd pieces left them looking like the plain pre-class player (owner, 2 Dec)
         [typeof(OrderGuard)] = m => Full(m, Plate, 0),
         [typeof(ChaosGuard)] = m => Full(m, Plate, 1109), // black plate
-        [typeof(Protector)] = m => Full(m, Chain, 0)
     };
 
     private static readonly Func<Item>[] Leather =
@@ -70,6 +64,18 @@ public static class Human3D
         bc.Hue = 0; // a skin hue would tint the whole drawn body
         dress(bc);
         return true;
+    }
+
+    /// <summary>Takes off the armour Apply put on (it can't be moved, so it's never a player's or loot).</summary>
+    public static void Undress(BaseCreature m)
+    {
+        foreach (var item in new List<Item>(m.Items))
+        {
+            if (item is BaseArmor { Movable: false })
+            {
+                item.Delete();
+            }
+        }
     }
 
     /// <summary>A whole matched set (guards, paladins), optionally dyed.</summary>

@@ -41,7 +41,7 @@ public static class CreatureModels
     // Reskin batch 1 (see "Monster Reskins.md"): monsters 1198-1214, wildlife 1215-1224.
     private static readonly Dictionary<Type, int[]> _bodies = new()
     {
-        [typeof(HireFighter)] = _fighters,
+        [typeof(HireFighter)] = new[] { 1960 }, // Mixamo prebuilt (3D)
         [typeof(HirePaladin)] = new[] { 1894 },   // Mixamo paladin (3D)
         [typeof(HireMage)] = _mages,
         [typeof(HireRanger)] = new[] { 1895 },    // Mixamo Erika (3D)
@@ -55,7 +55,7 @@ public static class CreatureModels
         // Townsfolk
         [typeof(OrderGuard)] = _fighters,
         [typeof(ChaosGuard)] = _fighters,
-        [typeof(Protector)] = _fighters,
+        [typeof(Protector)] = new[] { 1961 }, // Mixamo prebuilt (3D)
         [typeof(KhaldunZealot)] = _fighters,
         [typeof(GrimmochDrummel)] = _fighters,
         [typeof(MorgBergen)] = _fighters,
@@ -65,8 +65,8 @@ public static class CreatureModels
         [typeof(LysanderGathenwale)] = _mages,
         [typeof(SeekerOfAdventure)] = _adventurers,
         [typeof(TavaraSewel)] = _adventurers,
-        [typeof(Brigand)] = _thieves,
-        [typeof(Cursed)] = _thieves,
+        [typeof(Brigand)] = new[] { 1956 },      // Mixamo prebuilt brigand (3D)
+        [typeof(Cursed)] = new[] { 1957 }, // Mixamo prebuilt (3D)
         [typeof(Noble)] = _wealthy,
         [typeof(BrideGroom)] = _wealthy,
         [typeof(Merchant)] = _traders,
@@ -80,20 +80,20 @@ public static class CreatureModels
         [typeof(Server.Engines.MLQuests.Definitions.Aluniol)] = _elves,
         [typeof(Server.Engines.MLQuests.Definitions.Rebinil)] = _elves,
         [typeof(Server.Engines.MLQuests.Definitions.Tyeelor)] = _elves,
-        [typeof(Savage)] = _outdoorsfolk,
-        [typeof(SavageRider)] = _outdoorsfolk,
-        [typeof(SavageShaman)] = _outdoorsfolk,
+        [typeof(Savage)] = new[] { 1958 }, // Mixamo prebuilt (3D)
+        [typeof(SavageRider)] = new[] { 1958 }, // Mixamo prebuilt (3D)
+        [typeof(SavageShaman)] = new[] { 1959 }, // Mixamo prebuilt (3D)
 
-        [typeof(Orc)] = new[] { 1889 },          // Mixamo Warrok (3D); 1198 the drawn orc
+        [typeof(Orc)] = new[] { 1198 },          // drawn (the 3D Mixamo orc 1889 looked worse; owner, 2 Dec)
         [typeof(Ettin)] = new[] { 1199 },
         [typeof(Troll)] = new[] { 1200 },
-        [typeof(Ogre)] = new[] { 1890 },         // Mixamo Mutant (3D)
+        [typeof(Ogre)] = new[] { 1201 },         // drawn (3D 1890 retired)
         [typeof(Lizardman)] = new[] { 1202 },
         [typeof(Ratman)] = new[] { 1203 },
         [typeof(HeadlessOne)] = new[] { 1204 },
         [typeof(Skeleton)] = new[] { 1205 },
-        [typeof(Zombie)] = new[] { 1891 },       // Mixamo Skeletonzombie (3D)
-        [typeof(Ghoul)] = new[] { 1891 },
+        [typeof(Zombie)] = new[] { 1206 },       // drawn (3D 1891 retired)
+        [typeof(Ghoul)] = new[] { 1207 },
         [typeof(Harpy)] = new[] { 1208 },
         [typeof(GiantSpider)] = new[] { 1209 },
         [typeof(Gazer)] = new[] { 1210 },
@@ -159,7 +159,7 @@ public static class CreatureModels
         [typeof(Titan)] = new[] { 1336 },
         [typeof(WhippingVine)] = new[] { 1337 },
         [typeof(BogThing)] = new[] { 1338 },
-        [typeof(OrcishLord)] = new[] { 1889 },
+        [typeof(OrcishLord)] = new[] { 1339 },
         [typeof(RatmanArcher)] = new[] { 1340 },
         [typeof(SnowLeopard)] = new[] { 1341 },
         [typeof(StrongMongbat)] = new[] { 1342 },
@@ -212,10 +212,10 @@ public static class CreatureModels
         [typeof(CrystalWisp)] = new[] { 1393 },
         [typeof(DreadSpider)] = new[] { 1394 },
         [typeof(BoneKnight)] = new[] { 1395 },
-        [typeof(OgreLord)] = new[] { 1890 },
+        [typeof(OgreLord)] = new[] { 1396 },
         [typeof(HellCat)] = new[] { 1397 },
         [typeof(EvilMageLord)] = new[] { 1892 }, // Mixamo Vampire (3D)
-        [typeof(OrcCaptain)] = new[] { 1889 },
+        [typeof(OrcCaptain)] = new[] { 1399 },
         [typeof(HordeMinion)] = new[] { 1327 }, // shares imp (bestiary)
         [typeof(BlackSolenWarrior)] = new[] { 1653 },
         [typeof(SkeletalKnight)] = new[] { 1654 },
@@ -274,7 +274,7 @@ public static class CreatureModels
         [typeof(Putrefier)] = new[] { 1320 }, // shares plague-beast (bestiary)
         [typeof(CrystalDaemon)] = new[] { 1800 },
         [typeof(RedSolenInfiltratorQueen)] = new[] { 1801 },
-        [typeof(RottingCorpse)] = new[] { 1893 }, // Mixamo Parasite (3D)
+        [typeof(RottingCorpse)] = new[] { 1802 }, // drawn (3D 1893 retired)
         [typeof(ShadowWyrm)] = new[] { 1803 },
         [typeof(IceFiend)] = new[] { 1804 },
         [typeof(ArcticOgreLord)] = new[] { 1805 },
@@ -433,6 +433,11 @@ public static class CreatureModels
         if (built.Length == 0)
         {
             return false;
+        }
+
+        if (Human3D.Is3D(bc.Body))
+        {
+            Human3D.Undress(bc); // off the pre-class body: the armour it was dressed in only showed there
         }
 
         bc.Body = built[Utility.Random(built.Length)];

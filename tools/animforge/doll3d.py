@@ -117,7 +117,17 @@ def main():
                     steel.steel(Image.open(frame_of(md)).convert("RGBA")).save(frame_of(md))
             shutil.rmtree(tmp)
             print(char, mat)
-        if want("robe") and (src / "robe.fbx").exists():
+        # a whole robed body (build3d "robed-*"): the robe swaps the body
+        whole = src / "robe-closed.fbx" if char == "preclass-male" else HERE / "3d" / "preclass-female" / "robe-hooded-female.fbx"
+        if want("robe") and whole.exists():
+            ch = dict(ch, skin=None, morph=None)  # the robed model is its own person: no reshape, no skin swap
+            tmp = Path(tempfile.mkdtemp())
+            B.render(spec(ch, whole, moves, tmp))
+            md = DOLL / f"robe3d-{char}"
+            keep(tmp, md, lambda d: steel.cloth_grey(Image.open(d / "01.png").convert("RGBA")))
+            shutil.rmtree(tmp)
+            print(char, "robed body (whole)")
+        elif want("robe") and (src / "robe.fbx").exists():
             tmp = Path(tempfile.mkdtemp())
             B.render(spec(ch, src / "robe.fbx", moves, tmp, layer=base))
 

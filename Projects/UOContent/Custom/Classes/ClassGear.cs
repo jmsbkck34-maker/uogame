@@ -22,7 +22,7 @@ public static class ClassGear
 
     private static TalismanKind? LimitedClass(Mobile m) =>
         Enabled && ShardClasses.Enabled && m is PlayerMobile { AccessLevel: < AccessLevel.GameMaster } pm &&
-        ShardClasses.GetClass(pm) is { } k && k != TalismanKind.Crafter
+        ShardClasses.GetClass(pm) is { } k && k is not (TalismanKind.Crafter or TalismanKind.Adventurer)
             ? k
             : null;
 

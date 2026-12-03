@@ -57,7 +57,7 @@ public class TalismanGump : DynamicGump
 
         builder.AddHtml(30, 112, 430, 22, status);
 
-        var slots = TalismanDefs.OpenSlots(t.TalismanLevel);
+        var slots = t.Slots;
         var next = Array.Find(TalismanDefs.SlotLevels, l => l > t.TalismanLevel);
         builder.AddHtml(30, 140, 700, 22,
             $"<BASEFONT COLOR=#FFFFFF>Sigil slots: {t.ActiveCount} of {slots} in use" +
