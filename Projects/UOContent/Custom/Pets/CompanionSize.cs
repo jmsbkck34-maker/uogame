@@ -18,7 +18,13 @@ public static class CompanionSize
     // Creatures drawn at another size (percent of their model).
     private static readonly System.Collections.Generic.Dictionary<Type, int> Sizes = new()
     {
-        [typeof(Dragon)] = 100 // The dragon sprite is drawn at its intended in-game size.
+        [typeof(Dragon)] = 130,
+        [typeof(AncientWyrm)] = 130,
+        [typeof(WhiteWyrm)] = 130,
+        [typeof(ShadowWyrm)] = 130,
+        [typeof(Balron)] = 125,
+        [typeof(AncientLich)] = 125,
+        [typeof(Titan)] = 125
     };
 
     public static void Configure()
