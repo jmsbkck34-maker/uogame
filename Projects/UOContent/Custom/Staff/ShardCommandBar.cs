@@ -11,7 +11,8 @@ namespace Server.Custom.Staff;
 /// Shard custom: an on-screen box of one-click command buttons, grouped by section in two columns.
 /// Everyone sees the player commands; characters with staff access also see the staff commands. It stays
 /// on screen after each click; the arrow in the corner shrinks it to its title. Toggle it with [cmdbar.
-/// Shown automatically at login unless shard.commandBar.showOnLogin is false.
+/// Opened from the "Commands" button on the shard bar (your nameplate); shown at login only if
+/// shard.commandBar.showOnLogin is true.
 /// </summary>
 public class ShardCommandBar : DynamicGump
 {
@@ -102,7 +103,7 @@ public class ShardCommandBar : DynamicGump
 
     public static void Configure()
     {
-        ShowOnLogin = ServerConfiguration.GetOrUpdateSetting("shard.commandBar.showOnLogin", true);
+        ShowOnLogin = ServerConfiguration.GetOrUpdateSetting("shard.commandBar.showOnLogin", false);
     }
 
     public static void Initialize()
