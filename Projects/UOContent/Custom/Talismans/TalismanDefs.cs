@@ -97,7 +97,10 @@ public enum SigilKind
     BearForm,
     DrakeForm,
     FeralRegeneration,
-    PackHowl
+    PackHowl,
+
+    // Shapeshifter (added 2 Dec: Bear Form became the class's starting form, this took its place in the drops)
+    SavageCharge
 }
 
 public enum SigilQuality
@@ -140,7 +143,7 @@ public static class TalismanDefs
         new(TalismanKind.Crafter, "Crafter's Talisman", 0x2F5B, 0x973, "Crafters and gatherers",
             "+2% chance to craft exceptional items per level. Experience from crafting and gathering."),
         new(TalismanKind.Shapeshifter, "Shapeshifter's Talisman", 0x2F5A, 0x48F, "Shapeshifters",
-            "In a beast form, +3% melee damage per level and +0.5% per Animal Lore point (which trains as you fight). Track a creature to mark its kind for bonus damage. Experience from melee damage."),
+            "In a beast form, +3% melee damage per level and +0.5% per Animal Lore point (with a staff or bare hands; it trains as you fight), and you move at mounted speed. Starts with Bear Form. Track a creature to mark its kind for bonus damage. Experience from melee damage."),
         new(TalismanKind.Adventurer, "Adventurer's Talisman", 0x2F59, 0x0, "Adventurers (any gear, your own look)",
             "+1.5% weapon damage, spell damage and healing per level. Holds up to 2 sigils borrowed from the Bulwark, Warlord, Hunter, Assassin, Archmage and Cleric (up to level 8). No gear limits; you keep your own look with the gear you wear. Experience from weapon and spell damage and healing.")
     };
@@ -260,13 +263,15 @@ public static class TalismanDefs
         new(SigilKind.WolfForm, TalismanKind.Shapeshifter, "Wolf Form", true,
             "Use: become a wolf, quick and agile (more dexterity). Use again to change back."),
         new(SigilKind.BearForm, TalismanKind.Shapeshifter, "Bear Form", true,
-            "Use: become a bear, strong and tough (more strength). Use again to change back."),
+            "Use: become a bear, strong and tough (more strength). Use again to change back. Every Shapeshifter starts with it."),
         new(SigilKind.DrakeForm, TalismanKind.Shapeshifter, "Drake Form", true,
             "Use: become a drake (more strength and intelligence). Use again to change back."),
         new(SigilKind.FeralRegeneration, TalismanKind.Shapeshifter, "Feral Regeneration", false,
             "While in a beast form you slowly heal."),
         new(SigilKind.PackHowl, TalismanKind.Shapeshifter, "Pack Howl", true,
-            "Use: two wolves answer your howl and fight for you.")
+            "Use: two wolves answer your howl and fight for you."),
+        new(SigilKind.SavageCharge, TalismanKind.Shapeshifter, "Savage Charge", true,
+            "Use, in a beast form: leap at your target from up to 8 tiles away, strike it and stun it briefly (not bosses).")
     };
 
     public static TalismanInfo Get(TalismanKind kind) => Talismans[(int)kind];

@@ -32,12 +32,12 @@ public static partial class TalismanSystem
             : 0;
 
     /// <summary>
-    /// Shapeshifter: in a beast form, Animal Lore adds +0.5% unarmed damage per point (+50% at GM) and trains as you
-    /// fight, the way Wrestling does.
+    /// Shapeshifter: in a beast form, Animal Lore adds +0.5% melee damage per point (+50% at GM), with a staff or bare
+    /// hands, and trains as you fight.
     /// </summary>
     private static int FormLoreBonus(PlayerMobile pm, Server.Items.BaseWeapon weapon)
     {
-        if (weapon is not Server.Items.Fists)
+        if (weapon is Server.Items.BaseRanged)
         {
             return 0;
         }

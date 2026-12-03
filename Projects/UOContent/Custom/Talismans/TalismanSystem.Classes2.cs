@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using ModernUO.CodeGeneratedEvents;
 using Server.Custom.Creatures;
@@ -161,6 +162,7 @@ public static partial class TalismanSystem
                 break;
         }
 
+        SendStepSpeed(pm, 75); // can't ride as a beast: forms move half way to mounted speed (steps take 75% as long)
         pm.FixedParticles(0x3728, 10, 15, 5042, 0x48F, 0, EffectLayer.Waist);
         pm.PlaySound(form == SigilKind.BearForm ? 0x5D : form == SigilKind.WolfForm ? 0xE6 : 0x16A);
     }
@@ -174,6 +176,7 @@ public static partial class TalismanSystem
 
         pm.BodyMod = 0;
         pm.HueMod = -1;
+        SendStepSpeed(pm, 100);
         pm.RemoveStatMod("[ShardFormDex]");
         pm.RemoveStatMod("[ShardFormStr]");
         pm.RemoveStatMod("[ShardFormInt]");
@@ -226,8 +229,45 @@ public static partial class TalismanSystem
     private static readonly SigilKind[] _classActiveKinds2 =
     {
         SigilKind.SoulLantern, SigilKind.GraveCall, SigilKind.TinkersInsight,
-        SigilKind.WolfForm, SigilKind.BearForm, SigilKind.DrakeForm, SigilKind.PackHowl
+        SigilKind.WolfForm, SigilKind.BearForm, SigilKind.DrakeForm, SigilKind.PackHowl, SigilKind.SavageCharge
     };
+
+    /// <summary>
+    /// Tells our client how long this mobile's steps take, as a percent of normal on-foot steps (0xBF sub 0x5EB5:
+    /// serial, percent as a ushort), so it walks and animates at the speed the server allows. Sent to everyone nearby.
+    /// </summary>
+    private static void SendStepSpeed(PlayerMobile pm, int percent)
+    {
+        if (pm.Map == null || pm.Map == Map.Internal)
+        {
+            return;
+        }
+
+        var w = new SpanWriter(stackalloc byte[11]);
+        w.Write((byte)0xBF);
+        w.Write((ushort)11);
+        w.Write((ushort)0x5EB5);
+        w.Write(pm.Serial);
+        w.Write((ushort)percent);
+        var packet = w.Span;
+
+        foreach (var ns in pm.Map.GetClientsInRange(pm.Location))
+        {
+            if (!ns.CannotSendPackets())
+            {
+                ns.Send(packet);
+            }
+        }
+    }
+
+    /// <summary>Shapeshifters start with Bear Form: given with the talisman, and to any Shapeshifter talisman without it.</summary>
+    public static void GiveBearForm(AscendantTalisman t)
+    {
+        if (t is { Kind: TalismanKind.Shapeshifter } && t.FindSigil(SigilKind.BearForm) == null)
+        {
+            t.ApplySigil(SigilKind.BearForm, SigilQuality.Faint);
+        }
+    }
 
     private static bool IsClassActive2(SigilKind k) => Array.IndexOf(_classActiveKinds2, k) >= 0;
 
@@ -297,6 +337,74 @@ public static partial class TalismanSystem
 
                 cooldown = 5;
                 return true;
+            case SigilKind.SavageCharge:
+            {
+                if (!InForm(pm))
+                {
+                    pm.SendMessage(0x22, "Take a beast form first.");
+                    return false;
+                }
+
+                if (pm.Combatant is not Mobile target || target.Deleted || !target.Alive || target.Map != pm.Map ||
+                    !pm.InRange(target, 8) || !pm.InLOS(target) || !pm.CanBeHarmful(target))
+                {
+                    pm.SendMessage(0x22, "Pick a target within 8 tiles first.");
+                    return false;
+                }
+
+                // land on the free tile next to the target that's closest to you
+                Point3D landing = pm.Location;
+                var best = int.MaxValue;
+                for (var dx = -1; dx <= 1; dx++)
+                {
+                    for (var dy = -1; dy <= 1; dy++)
+                    {
+                        if (dx == 0 && dy == 0)
+                        {
+                            continue;
+                        }
+
+                        var p = new Point3D(target.X + dx, target.Y + dy, target.Z);
+                        if (!pm.Map.CanSpawnMobile(p))
+                        {
+                            p.Z = pm.Map.GetAverageZ(p.X, p.Y);
+                            if (!pm.Map.CanSpawnMobile(p))
+                            {
+                                continue;
+                            }
+                        }
+
+                        var d = (int)pm.GetDistanceToSqrt(p);
+                        if (d < best)
+                        {
+                            best = d;
+                            landing = p;
+                        }
+                    }
+                }
+
+                if (best == int.MaxValue)
+                {
+                    pm.SendMessage(0x22, "There's no room to land next to it.");
+                    return false;
+                }
+
+                Effects.SendMovingEffect(pm, target, 0x3728, 10, 0, false, false, 0x48F, 0);
+                pm.MoveToWorld(landing, pm.Map);
+                pm.Direction = pm.GetDirectionTo(target);
+                pm.DoHarmful(target);
+                target.Damage(10 + 3 * lvl, pm);
+                if (!IsBossLike(target))
+                {
+                    target.Paralyze(TimeSpan.FromSeconds(1 + 0.2 * lvl));
+                }
+
+                target.FixedEffect(0x37B9, 10, 8, 0x48F, 0);
+                pm.PlaySound(0x5D);
+                pm.PublicOverheadMessage(MessageType.Regular, 0x48F, false, "*charges*");
+                cooldown = Math.Max(12, 30 - lvl);
+                return true;
+            }
             case SigilKind.PackHowl:
             {
                 var called = 0;

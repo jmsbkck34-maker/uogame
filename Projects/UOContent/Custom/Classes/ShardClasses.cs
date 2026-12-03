@@ -329,7 +329,7 @@ public static class ShardClasses
         TalismanKind.Bard => new[]
         {
             SkillName.Musicianship, SkillName.Provocation, SkillName.Peacemaking, SkillName.Discordance,
-            SkillName.Magery, SkillName.MagicResist, SkillName.Archery
+            SkillName.Magery, SkillName.MagicResist, SkillName.Swords
         },
         TalismanKind.Beastmaster => new[]
         {
@@ -348,7 +348,7 @@ public static class ShardClasses
         },
         TalismanKind.Shapeshifter => new[]
         {
-            SkillName.Wrestling, SkillName.Tactics, SkillName.Anatomy, SkillName.AnimalLore,
+            SkillName.Macing, SkillName.Tactics, SkillName.Anatomy, SkillName.AnimalLore,
             SkillName.MagicResist, SkillName.Healing, SkillName.Tracking
         },
         TalismanKind.Adventurer => new[]
@@ -538,6 +538,7 @@ public static class ShardClasses
         if (!OwnsTalisman(pm, kind))
         {
             var t = new AscendantTalisman(kind) { BoundTo = pm };
+            TalismanSystem.GiveBearForm(t);
             pm.AddToBackpack(t);
         }
 
@@ -608,6 +609,22 @@ public static class ShardClasses
             pm.SendMessage(0x8A5,
                 "Crafting is now a profession every character has (type [profession). Your Crafter class has been " +
                 "cleared: choose a new class at the Talisman Shrine in Kaelin's Sanctum.");
+        }
+
+        if (GetClass(pm) == TalismanKind.Shapeshifter)
+        {
+            if (pm.Backpack != null)
+            {
+                foreach (var own in pm.Backpack.FindItemsByType<AscendantTalisman>())
+                {
+                    TalismanSystem.GiveBearForm(own);
+                }
+            }
+
+            if (pm.Talisman is AscendantTalisman wornShifter)
+            {
+                TalismanSystem.GiveBearForm(wornShifter);
+            }
         }
 
         if (!Enabled || pm.AccessLevel >= AccessLevel.GameMaster || GetClass(pm) != null)

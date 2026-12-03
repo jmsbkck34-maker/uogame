@@ -41,9 +41,9 @@ public static class ClassGear
             TalismanKind.Warlord => w is BaseAxe,
             TalismanKind.Hunter => w is BaseRanged,
             TalismanKind.Assassin => w is BaseKnife or Kryss,
-            TalismanKind.Bard => w is BaseRanged,
+            TalismanKind.Bard => w is BaseSword, // the class art carries a sword (and a lute)
             TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => w is BaseStaff,
-            TalismanKind.Shapeshifter or TalismanKind.Beastmaster => false,
+            TalismanKind.Shapeshifter or TalismanKind.Beastmaster => w is BaseStaff, // both carry a staff in their art (a crook, a lantern staff)
             _ => true
         };
     }
@@ -85,10 +85,10 @@ public static class ClassGear
         TalismanKind.Warlord => "axes",
         TalismanKind.Hunter => "bows and crossbows",
         TalismanKind.Assassin => "daggers, knives and kryss",
-        TalismanKind.Bard => "bows and crossbows",
+        TalismanKind.Bard => "swords",
         TalismanKind.Archmage or TalismanKind.Cleric or TalismanKind.Summoner => "staves (you can cast with a staff in hand)",
-        TalismanKind.Shapeshifter => "no weapons (you fight in beast form)",
-        TalismanKind.Beastmaster => "no weapons (your pets fight for you)",
+        TalismanKind.Shapeshifter => "staves (your beast forms fight unarmed)",
+        TalismanKind.Beastmaster => "staves and crooks (your pets do the fighting)",
         _ => "any weapon"
     };
 

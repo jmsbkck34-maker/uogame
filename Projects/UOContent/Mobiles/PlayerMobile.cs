@@ -4001,6 +4001,14 @@ namespace Server.Mobiles
                 return running ? CalcMoves.RunMountDelay : CalcMoves.WalkMountDelay;
             }
 
+            // Shard: Shapeshifter beast forms (no riding as a beast) move half way between foot and mounted speed
+            if (Server.Custom.Talismans.TalismanSystem.InForm(this))
+            {
+                return running
+                    ? (CalcMoves.RunFootDelay + CalcMoves.RunMountDelay) / 2
+                    : (CalcMoves.WalkFootDelay + CalcMoves.WalkMountDelay) / 2;
+            }
+
             return running ? CalcMoves.RunFootDelay : CalcMoves.WalkFootDelay;
         }
 

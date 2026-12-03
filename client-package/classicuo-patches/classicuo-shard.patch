@@ -449,6 +449,19 @@ index 57468912c..c020f22aa 100644
                  // ethereal unicorn
                  if (graphic == 0x3E9B || graphic == 0x3E9D)
                  {
+diff --git a/src/ClassicUO.Client/Game/GameObjects/Mobile.cs b/src/ClassicUO.Client/Game/GameObjects/Mobile.cs
+index f6dda530d..68fb10a9f 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/Mobile.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/Mobile.cs
+@@ -739,7 +739,7 @@ namespace ClassicUO.Game.GameObjects
+                     }
+ 
+                     int maxDelay =
+-                        MovementSpeed.TimeToCompleteMovement(run, mounted)
++                        ShardBuilds.StepTime(Serial, MovementSpeed.TimeToCompleteMovement(run, mounted), mounted)
+                         - (int)Client.Game.FrameDelay[1];
+ 
+                     bool removeStep = delay >= maxDelay;
 diff --git a/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs b/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs
 index 0ccfa8c69..c6dc70e1e 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/MobileAnimation.cs
@@ -461,6 +474,28 @@ index 0ccfa8c69..c6dc70e1e 100644
              return result;
          }
  
+diff --git a/src/ClassicUO.Client/Game/GameObjects/PlayerMobile.cs b/src/ClassicUO.Client/Game/GameObjects/PlayerMobile.cs
+index ad8a8514d..ea55c0548 100644
+--- a/src/ClassicUO.Client/Game/GameObjects/PlayerMobile.cs
++++ b/src/ClassicUO.Client/Game/GameObjects/PlayerMobile.cs
+@@ -585,7 +585,7 @@ namespace ClassicUO.Game.GameObjects
+                     y = newY;
+                     z = newZ;
+ 
+-                    walkTime = (ushort) MovementSpeed.TimeToCompleteMovement(run, IsMounted || SpeedMode == CharacterSpeedType.FastUnmount || SpeedMode == CharacterSpeedType.FastUnmountAndCantRun || IsFlying);
++                    walkTime = (ushort) ShardBuilds.StepTime(Serial, MovementSpeed.TimeToCompleteMovement(run, IsMounted || SpeedMode == CharacterSpeedType.FastUnmount || SpeedMode == CharacterSpeedType.FastUnmountAndCantRun || IsFlying), IsMounted || IsFlying);
+                 }
+             }
+             else
+@@ -609,7 +609,7 @@ namespace ClassicUO.Game.GameObjects
+                     y = newY;
+                     z = newZ;
+ 
+-                    walkTime = (ushort) MovementSpeed.TimeToCompleteMovement(run, IsMounted || SpeedMode == CharacterSpeedType.FastUnmount || SpeedMode == CharacterSpeedType.FastUnmountAndCantRun || IsFlying);
++                    walkTime = (ushort) ShardBuilds.StepTime(Serial, MovementSpeed.TimeToCompleteMovement(run, IsMounted || SpeedMode == CharacterSpeedType.FastUnmount || SpeedMode == CharacterSpeedType.FastUnmountAndCantRun || IsFlying), IsMounted || IsFlying);
+                 }
+ 
+                 direction = newDir;
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 index 3fe3530f7..f5759c250 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
@@ -1538,10 +1573,10 @@ index bd14da55c..a37c7b2fa 100644
                                              }
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
 new file mode 100644
-index 000000000..f6a04ef1f
+index 000000000..1d51f53a1
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/Managers/ShardBuilds.cs
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,71 @@
 +// Shard: body build per mobile (0 thin, 50 average, 100 heavy), sent by the server (0xBF sub 0x5EB0).
 +// MobileView draws the body and what it wears narrower or wider from it.
 +
@@ -1592,6 +1627,25 @@ index 000000000..f6a04ef1f
 +        }
 +
 +        public static float SizeScale(uint serial) => _sizes.TryGetValue(serial, out float s) ? s : 1f;
++
++        // Shard: how long a mobile's steps take, as a percent of normal on-foot steps (0xBF sub 0x5EB5): Shapeshifter
++        // beast forms move faster than on foot (they can't ride). Ignored while mounted.
++        private static readonly Dictionary<uint, int> _steps = new Dictionary<uint, int>();
++
++        public static void SetStepPercent(uint serial, ushort percent)
++        {
++            if (percent == 100 || percent == 0)
++            {
++                _steps.Remove(serial);
++            }
++            else
++            {
++                _steps[serial] = System.Math.Clamp((int)percent, 25, 400);
++            }
++        }
++
++        public static int StepTime(uint serial, int time, bool mounted) =>
++            !mounted && _steps.TryGetValue(serial, out int p) ? time * p / 100 : time;
 +    }
 +}
 diff --git a/src/ClassicUO.Client/Game/Managers/ShardTravel.cs b/src/ClassicUO.Client/Game/Managers/ShardTravel.cs
@@ -7716,7 +7770,7 @@ index a66807fad..f153d8df2 100644
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
-index aa27630c8..2cc8f53de 100644
+index aa27630c8..b670c4878 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
 +++ b/src/ClassicUO.Client/Network/PacketHandlers.cs
 @@ -1323,6 +1323,22 @@ namespace ClassicUO.Network
@@ -7777,7 +7831,7 @@ index aa27630c8..2cc8f53de 100644
                  }
                  else
                  {
-@@ -4721,6 +4758,43 @@ namespace ClassicUO.Network
+@@ -4721,6 +4758,51 @@ namespace ClassicUO.Network
  
                      break;
  
@@ -7818,10 +7872,18 @@ index aa27630c8..2cc8f53de 100644
 +
 +                    break;
 +
++                case 0x5EB5: // Shard: step time (serial, percent of on-foot steps as ushort)
++                    {
++                        uint stepSerial = p.ReadUInt32BE();
++                        ShardBuilds.SetStepPercent(stepSerial, p.ReadUInt16BE());
++                    }
++
++                    break;
++
                  case 0xBEEF: // ClassicUO commands
  
                      type = p.ReadUInt16BE();
-@@ -6539,7 +6613,13 @@ namespace ClassicUO.Network
+@@ -6539,7 +6621,13 @@ namespace ClassicUO.Network
              Gump gump = null;
              bool mustBeAdded = true;
  

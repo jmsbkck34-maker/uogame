@@ -40,7 +40,7 @@ public partial class SigilStone : Item
             var options = new System.Collections.Generic.List<SigilKind>();
             foreach (var s in TalismanDefs.Sigils)
             {
-                if (s.Talisman == prefer.Value)
+                if (s.Talisman == prefer.Value && s.Kind != SigilKind.BearForm) // every Shapeshifter starts with it
                 {
                     options.Add(s.Kind);
                 }
@@ -54,7 +54,7 @@ public partial class SigilStone : Item
             {
                 kind = TalismanDefs.Sigils.RandomElement().Kind;
             }
-            while (!Server.Custom.Classes.ShardClasses.IsSelectable(TalismanDefs.Get(kind).Talisman));
+            while (!Server.Custom.Classes.ShardClasses.IsSelectable(TalismanDefs.Get(kind).Talisman) || kind == SigilKind.BearForm);
         }
 
         return new SigilStone(kind, quality);
