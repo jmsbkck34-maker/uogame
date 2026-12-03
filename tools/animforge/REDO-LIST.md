@@ -29,7 +29,7 @@ Today they are all the same tiny hooded figure with a staff in a different colou
 | 1747 | lich-lord | to do | Between the two liches in size (taller than a man): skeletal, heavy dark robes with bone ornaments, a horned iron circlet, a staff topped with a skull, purple fire. |
 | 1348 | lich | to do | Man-sized skeletal mage: a hooded robe hanging off a ribcage, bony hands, a bone staff, faint blue glow in the eyes. |
 | 1379 | evil-mage | to do | A living human dark mage, not undead: a hooded red-and-black robe, pale face, a glowing tome in one hand. Man-sized. |
-| 1398 | evil-mage-lord | to do | The evil mage's master: taller, ornate black robe with gold trim and a high collar, a jewelled staff, crackling red magic. |
+| 1398 | evil-mage-lord | skip (now a 3D model, kept by the owner) | The evil mage's master: taller, ornate black robe with gold trim and a high collar, a jewelled staff, crackling red magic. |
 | 1660 | bone-magi | to do | A skeleton caster: bare bones with a ragged shawl and a crude bone wand, hunched. Smaller and cheaper-looking than the lich. |
 | 1757 | skeletal-mage | to do | A skeleton in a torn blue mage robe and pointed hat, glowing blue eyes, an icy staff. |
 | 1356 | doppleganger | to do | A grey, faceless shapeshifter half-way through copying someone: a featureless smooth head, a body that drips and shifts. |
