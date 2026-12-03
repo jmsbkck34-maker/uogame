@@ -1,0 +1,3150 @@
+{
+  "accepted": {
+    "10": [
+      "furrows",
+      "grass"
+    ],
+    "11": [
+      "furrows",
+      "grass"
+    ],
+    "12": [
+      "furrows",
+      "grass"
+    ],
+    "13": [
+      "furrows",
+      "grass"
+    ],
+    "15": [
+      "furrows",
+      "grass"
+    ],
+    "16": [
+      "furrows",
+      "grass"
+    ],
+    "17": [
+      "furrows",
+      "grass"
+    ],
+    "18": [
+      "furrows",
+      "grass"
+    ],
+    "19": [
+      "furrows",
+      "grass"
+    ],
+    "20": [
+      "furrows",
+      "grass"
+    ],
+    "21": [
+      "furrows",
+      "grass"
+    ],
+    "28": [
+      "sand",
+      "grass"
+    ],
+    "29": [
+      "sand",
+      "grass"
+    ],
+    "30": [
+      "sand",
+      "grass"
+    ],
+    "31": [
+      "sand",
+      "grass"
+    ],
+    "32": [
+      "sand",
+      "grass"
+    ],
+    "33": [
+      "sand",
+      "grass"
+    ],
+    "34": [
+      "sand",
+      "grass"
+    ],
+    "35": [
+      "sand",
+      "grass"
+    ],
+    "36": [
+      "sand",
+      "grass"
+    ],
+    "37": [
+      "sand",
+      "grass"
+    ],
+    "38": [
+      "sand",
+      "grass"
+    ],
+    "39": [
+      "sand",
+      "grass"
+    ],
+    "40": [
+      "sand",
+      "grass"
+    ],
+    "41": [
+      "sand",
+      "grass"
+    ],
+    "42": [
+      "sand",
+      "grass"
+    ],
+    "43": [
+      "sand",
+      "grass"
+    ],
+    "44": [
+      "sand",
+      "grass"
+    ],
+    "45": [
+      "sand",
+      "grass"
+    ],
+    "46": [
+      "sand",
+      "grass"
+    ],
+    "47": [
+      "sand",
+      "grass"
+    ],
+    "48": [
+      "sand",
+      "grass"
+    ],
+    "49": [
+      "sand",
+      "grass"
+    ],
+    "50": [
+      "sand",
+      "grass"
+    ],
+    "51": [
+      "sand",
+      "grass"
+    ],
+    "52": [
+      "sand",
+      "grass"
+    ],
+    "53": [
+      "sand",
+      "grass"
+    ],
+    "54": [
+      "sand",
+      "grass"
+    ],
+    "55": [
+      "sand",
+      "grass"
+    ],
+    "56": [
+      "sand",
+      "grass"
+    ],
+    "57": [
+      "sand",
+      "grass"
+    ],
+    "58": [
+      "sand",
+      "grass"
+    ],
+    "59": [
+      "grass",
+      "sand"
+    ],
+    "60": [
+      "grass",
+      "sand"
+    ],
+    "61": [
+      "grass",
+      "sand"
+    ],
+    "62": [
+      "grass",
+      "sand"
+    ],
+    "68": [
+      "sand",
+      "grass"
+    ],
+    "69": [
+      "sand",
+      "grass"
+    ],
+    "70": [
+      "sand",
+      "grass"
+    ],
+    "72": [
+      "sand",
+      "grass"
+    ],
+    "73": [
+      "sand",
+      "grass"
+    ],
+    "74": [
+      "sand",
+      "grass"
+    ],
+    "75": [
+      "sand",
+      "grass"
+    ],
+    "121": [
+      "dirt",
+      "grass"
+    ],
+    "122": [
+      "dirt",
+      "grass"
+    ],
+    "123": [
+      "dirt",
+      "grass"
+    ],
+    "124": [
+      "dirt",
+      "grass"
+    ],
+    "130": [
+      "dirt",
+      "grass"
+    ],
+    "131": [
+      "dirt",
+      "grass"
+    ],
+    "133": [
+      "dirt",
+      "grass"
+    ],
+    "134": [
+      "dirt",
+      "grass"
+    ],
+    "135": [
+      "dirt",
+      "grass"
+    ],
+    "136": [
+      "dirt",
+      "grass"
+    ],
+    "137": [
+      "dirt",
+      "grass"
+    ],
+    "138": [
+      "dirt",
+      "grass"
+    ],
+    "139": [
+      "dirt",
+      "grass"
+    ],
+    "140": [
+      "dirt",
+      "grass"
+    ],
+    "142": [
+      "dirt",
+      "grass"
+    ],
+    "143": [
+      "dirt",
+      "grass"
+    ],
+    "144": [
+      "dirt",
+      "grass"
+    ],
+    "146": [
+      "dirt",
+      "grass"
+    ],
+    "147": [
+      "dirt",
+      "grass"
+    ],
+    "148": [
+      "dirt",
+      "grass"
+    ],
+    "150": [
+      "dirt",
+      "grass"
+    ],
+    "151": [
+      "dirt",
+      "grass"
+    ],
+    "152": [
+      "dirt",
+      "grass"
+    ],
+    "153": [
+      "dirt",
+      "grass"
+    ],
+    "154": [
+      "dirt",
+      "grass"
+    ],
+    "155": [
+      "dirt",
+      "grass"
+    ],
+    "156": [
+      "dirt",
+      "grass"
+    ],
+    "157": [
+      "dirt",
+      "grass"
+    ],
+    "158": [
+      "dirt",
+      "grass"
+    ],
+    "159": [
+      "dirt",
+      "grass"
+    ],
+    "160": [
+      "dirt",
+      "grass"
+    ],
+    "161": [
+      "dirt",
+      "grass"
+    ],
+    "162": [
+      "dirt",
+      "grass"
+    ],
+    "163": [
+      "dirt",
+      "grass"
+    ],
+    "164": [
+      "dirt",
+      "grass"
+    ],
+    "165": [
+      "dirt",
+      "grass"
+    ],
+    "166": [
+      "dirt",
+      "grass"
+    ],
+    "167": [
+      "dirt",
+      "grass"
+    ],
+    "220": [
+      "dirt",
+      "rock"
+    ],
+    "221": [
+      "dirt",
+      "rock"
+    ],
+    "222": [
+      "dirt",
+      "rock"
+    ],
+    "223": [
+      "dirt",
+      "rock"
+    ],
+    "224": [
+      "dirt",
+      "rock"
+    ],
+    "225": [
+      "dirt",
+      "rock"
+    ],
+    "226": [
+      "dirt",
+      "rock"
+    ],
+    "227": [
+      "dirt",
+      "rock"
+    ],
+    "236": [
+      "jungle",
+      "rock"
+    ],
+    "237": [
+      "forest",
+      "rock"
+    ],
+    "238": [
+      "forest",
+      "rock"
+    ],
+    "239": [
+      "forest",
+      "rock"
+    ],
+    "240": [
+      "forest",
+      "rock"
+    ],
+    "241": [
+      "forest",
+      "rock"
+    ],
+    "242": [
+      "forest",
+      "rock"
+    ],
+    "243": [
+      "forest",
+      "rock"
+    ],
+    "244": [
+      "rock",
+      "forest"
+    ],
+    "245": [
+      "rock",
+      "forest"
+    ],
+    "246": [
+      "rock",
+      "forest"
+    ],
+    "247": [
+      "rock",
+      "forest"
+    ],
+    "252": [
+      "jungle",
+      "rock"
+    ],
+    "253": [
+      "jungle",
+      "rock"
+    ],
+    "254": [
+      "jungle",
+      "rock"
+    ],
+    "255": [
+      "jungle",
+      "rock"
+    ],
+    "256": [
+      "jungle",
+      "rock"
+    ],
+    "257": [
+      "jungle",
+      "rock"
+    ],
+    "258": [
+      "jungle",
+      "rock"
+    ],
+    "259": [
+      "jungle",
+      "rock"
+    ],
+    "260": [
+      "rock",
+      "forest"
+    ],
+    "261": [
+      "rock",
+      "forest"
+    ],
+    "262": [
+      "rock",
+      "forest"
+    ],
+    "263": [
+      "rock",
+      "forest"
+    ],
+    "268": [
+      "snow",
+      "rock"
+    ],
+    "269": [
+      "snow",
+      "rock"
+    ],
+    "270": [
+      "snow",
+      "rock"
+    ],
+    "271": [
+      "snow",
+      "rock"
+    ],
+    "272": [
+      "rock",
+      "snow"
+    ],
+    "273": [
+      "rock",
+      "snow"
+    ],
+    "274": [
+      "rock",
+      "snow"
+    ],
+    "275": [
+      "rock",
+      "snow"
+    ],
+    "276": [
+      "snow",
+      "rock"
+    ],
+    "277": [
+      "snow",
+      "rock"
+    ],
+    "278": [
+      "snow",
+      "rock"
+    ],
+    "279": [
+      "snow",
+      "rock"
+    ],
+    "286": [
+      "sand",
+      "rock"
+    ],
+    "287": [
+      "sand",
+      "rock"
+    ],
+    "288": [
+      "sand",
+      "rock"
+    ],
+    "289": [
+      "sand",
+      "rock"
+    ],
+    "290": [
+      "rock",
+      "sand"
+    ],
+    "291": [
+      "rock",
+      "sand"
+    ],
+    "292": [
+      "rock",
+      "sand"
+    ],
+    "293": [
+      "rock",
+      "sand"
+    ],
+    "294": [
+      "sand",
+      "rock"
+    ],
+    "295": [
+      "sand",
+      "rock"
+    ],
+    "296": [
+      "sand",
+      "rock"
+    ],
+    "297": [
+      "sand",
+      "rock"
+    ],
+    "302": [
+      "snow",
+      "rock"
+    ],
+    "303": [
+      "snow",
+      "rock"
+    ],
+    "304": [
+      "snow",
+      "rock"
+    ],
+    "305": [
+      "snow",
+      "rock"
+    ],
+    "321": [
+      "dirt",
+      "rock"
+    ],
+    "322": [
+      "dirt",
+      "rock"
+    ],
+    "323": [
+      "dirt",
+      "rock"
+    ],
+    "324": [
+      "dirt",
+      "rock"
+    ],
+    "332": [
+      "dirt",
+      "forest"
+    ],
+    "333": [
+      "dirt",
+      "forest"
+    ],
+    "334": [
+      "dirt",
+      "forest"
+    ],
+    "335": [
+      "dirt",
+      "forest"
+    ],
+    "337": [
+      "furrows",
+      "grass"
+    ],
+    "338": [
+      "furrows",
+      "grass"
+    ],
+    "339": [
+      "furrows",
+      "grass"
+    ],
+    "340": [
+      "furrows",
+      "grass"
+    ],
+    "341": [
+      "furrows",
+      "grass"
+    ],
+    "342": [
+      "furrows",
+      "grass"
+    ],
+    "343": [
+      "furrows",
+      "grass"
+    ],
+    "344": [
+      "furrows",
+      "grass"
+    ],
+    "345": [
+      "furrows",
+      "grass"
+    ],
+    "353": [
+      "forest",
+      "dirt"
+    ],
+    "354": [
+      "forest",
+      "dirt"
+    ],
+    "355": [
+      "forest",
+      "dirt"
+    ],
+    "356": [
+      "forest",
+      "dirt"
+    ],
+    "357": [
+      "forest",
+      "dirt"
+    ],
+    "358": [
+      "forest",
+      "dirt"
+    ],
+    "359": [
+      "forest",
+      "dirt"
+    ],
+    "360": [
+      "forest",
+      "dirt"
+    ],
+    "361": [
+      "dirt",
+      "forest"
+    ],
+    "362": [
+      "dirt",
+      "forest"
+    ],
+    "363": [
+      "dirt",
+      "forest"
+    ],
+    "364": [
+      "dirt",
+      "forest"
+    ],
+    "365": [
+      "dirt",
+      "forest"
+    ],
+    "366": [
+      "dirt",
+      "forest"
+    ],
+    "367": [
+      "dirt",
+      "forest"
+    ],
+    "368": [
+      "dirt",
+      "forest"
+    ],
+    "369": [
+      "dirt",
+      "forest"
+    ],
+    "370": [
+      "dirt",
+      "forest"
+    ],
+    "371": [
+      "dirt",
+      "forest"
+    ],
+    "372": [
+      "dirt",
+      "forest"
+    ],
+    "424": [
+      "sand",
+      "grass"
+    ],
+    "425": [
+      "sand",
+      "grass"
+    ],
+    "426": [
+      "sand",
+      "grass"
+    ],
+    "427": [
+      "sand",
+      "grass"
+    ],
+    "467": [
+      "rock",
+      "void"
+    ],
+    "468": [
+      "rock",
+      "void"
+    ],
+    "469": [
+      "rock",
+      "void"
+    ],
+    "470": [
+      "rock",
+      "void"
+    ],
+    "471": [
+      "rock",
+      "void"
+    ],
+    "472": [
+      "rock",
+      "void"
+    ],
+    "473": [
+      "rock",
+      "void"
+    ],
+    "474": [
+      "rock",
+      "void"
+    ],
+    "476": [
+      "dirt",
+      "cave"
+    ],
+    "477": [
+      "dirt",
+      "cave"
+    ],
+    "478": [
+      "dirt",
+      "cave"
+    ],
+    "479": [
+      "dirt",
+      "cave"
+    ],
+    "480": [
+      "dirt",
+      "cave"
+    ],
+    "481": [
+      "dirt",
+      "cave"
+    ],
+    "482": [
+      "dirt",
+      "cave"
+    ],
+    "483": [
+      "dirt",
+      "cave"
+    ],
+    "484": [
+      "dirt",
+      "cave"
+    ],
+    "485": [
+      "dirt",
+      "cave"
+    ],
+    "486": [
+      "dirt",
+      "cave"
+    ],
+    "487": [
+      "dirt",
+      "cave"
+    ],
+    "492": [
+      "dirt",
+      "cave"
+    ],
+    "493": [
+      "dirt",
+      "cave"
+    ],
+    "494": [
+      "dirt",
+      "cave"
+    ],
+    "495": [
+      "dirt",
+      "cave"
+    ],
+    "496": [
+      "jungle",
+      "dirt"
+    ],
+    "497": [
+      "jungle",
+      "dirt"
+    ],
+    "561": [
+      "grass",
+      "rock"
+    ],
+    "562": [
+      "grass",
+      "rock"
+    ],
+    "563": [
+      "grass",
+      "rock"
+    ],
+    "564": [
+      "grass",
+      "rock"
+    ],
+    "565": [
+      "rock",
+      "grass"
+    ],
+    "566": [
+      "rock",
+      "grass"
+    ],
+    "567": [
+      "rock",
+      "grass"
+    ],
+    "568": [
+      "rock",
+      "grass"
+    ],
+    "569": [
+      "grass",
+      "rock"
+    ],
+    "570": [
+      "grass",
+      "rock"
+    ],
+    "571": [
+      "grass",
+      "rock"
+    ],
+    "572": [
+      "grass",
+      "rock"
+    ],
+    "573": [
+      "grass",
+      "rock"
+    ],
+    "574": [
+      "grass",
+      "rock"
+    ],
+    "575": [
+      "grass",
+      "rock"
+    ],
+    "576": [
+      "grass",
+      "rock"
+    ],
+    "577": [
+      "grass",
+      "rock"
+    ],
+    "578": [
+      "grass",
+      "rock"
+    ],
+    "579": [
+      "grass",
+      "rock"
+    ],
+    "586": [
+      "cave",
+      "void"
+    ],
+    "587": [
+      "cave",
+      "void"
+    ],
+    "588": [
+      "cave",
+      "void"
+    ],
+    "589": [
+      "cave",
+      "void"
+    ],
+    "590": [
+      "cave",
+      "void"
+    ],
+    "591": [
+      "cave",
+      "void"
+    ],
+    "592": [
+      "cave",
+      "void"
+    ],
+    "593": [
+      "cave",
+      "void"
+    ],
+    "594": [
+      "cave",
+      "void"
+    ],
+    "595": [
+      "cave",
+      "void"
+    ],
+    "596": [
+      "cave",
+      "void"
+    ],
+    "597": [
+      "cave",
+      "void"
+    ],
+    "598": [
+      "cave",
+      "void"
+    ],
+    "599": [
+      "cave",
+      "void"
+    ],
+    "600": [
+      "cave",
+      "void"
+    ],
+    "601": [
+      "cave",
+      "void"
+    ],
+    "610": [
+      "cave",
+      "void"
+    ],
+    "611": [
+      "cave",
+      "void"
+    ],
+    "612": [
+      "cave",
+      "void"
+    ],
+    "613": [
+      "cave",
+      "void"
+    ],
+    "622": [
+      "jungle",
+      "dirt"
+    ],
+    "623": [
+      "jungle",
+      "dirt"
+    ],
+    "624": [
+      "jungle",
+      "dirt"
+    ],
+    "625": [
+      "jungle",
+      "dirt"
+    ],
+    "626": [
+      "dirt",
+      "jungle"
+    ],
+    "627": [
+      "dirt",
+      "jungle"
+    ],
+    "628": [
+      "dirt",
+      "jungle"
+    ],
+    "629": [
+      "dirt",
+      "jungle"
+    ],
+    "642": [
+      "sand",
+      "grass"
+    ],
+    "643": [
+      "sand",
+      "grass"
+    ],
+    "644": [
+      "sand",
+      "grass"
+    ],
+    "645": [
+      "sand",
+      "grass"
+    ],
+    "646": [
+      "jungle",
+      "sand"
+    ],
+    "647": [
+      "jungle",
+      "sand"
+    ],
+    "648": [
+      "jungle",
+      "sand"
+    ],
+    "649": [
+      "jungle",
+      "sand"
+    ],
+    "650": [
+      "sand",
+      "grass"
+    ],
+    "651": [
+      "sand",
+      "grass"
+    ],
+    "652": [
+      "sand",
+      "grass"
+    ],
+    "653": [
+      "sand",
+      "grass"
+    ],
+    "700": [
+      "cave",
+      "void"
+    ],
+    "701": [
+      "cave",
+      "void"
+    ],
+    "702": [
+      "cave",
+      "void"
+    ],
+    "704": [
+      "cave",
+      "void"
+    ],
+    "705": [
+      "cave",
+      "void"
+    ],
+    "720": [
+      "dirt",
+      "sand"
+    ],
+    "722": [
+      "dirt",
+      "sand"
+    ],
+    "724": [
+      "dirt",
+      "sand"
+    ],
+    "726": [
+      "dirt",
+      "sand"
+    ],
+    "742": [
+      "dirt",
+      "grass"
+    ],
+    "743": [
+      "dirt",
+      "grass"
+    ],
+    "746": [
+      "dirt",
+      "grass"
+    ],
+    "748": [
+      "dirt",
+      "grass"
+    ],
+    "750": [
+      "dirt",
+      "grass"
+    ],
+    "751": [
+      "dirt",
+      "grass"
+    ],
+    "753": [
+      "dirt",
+      "grass"
+    ],
+    "754": [
+      "dirt",
+      "grass"
+    ],
+    "755": [
+      "dirt",
+      "grass"
+    ],
+    "756": [
+      "dirt",
+      "grass"
+    ],
+    "757": [
+      "dirt",
+      "grass"
+    ],
+    "758": [
+      "dirt",
+      "grass"
+    ],
+    "759": [
+      "dirt",
+      "grass"
+    ],
+    "760": [
+      "dirt",
+      "grass"
+    ],
+    "761": [
+      "dirt",
+      "grass"
+    ],
+    "762": [
+      "dirt",
+      "grass"
+    ],
+    "763": [
+      "dirt",
+      "grass"
+    ],
+    "764": [
+      "dirt",
+      "grass"
+    ],
+    "765": [
+      "dirt",
+      "grass"
+    ],
+    "767": [
+      "dirt",
+      "grass"
+    ],
+    "777": [
+      "dirt",
+      "snow"
+    ],
+    "778": [
+      "dirt",
+      "snow"
+    ],
+    "779": [
+      "dirt",
+      "snow"
+    ],
+    "786": [
+      "dirt",
+      "snow"
+    ],
+    "821": [
+      "sand",
+      "dirt"
+    ],
+    "822": [
+      "sand",
+      "dirt"
+    ],
+    "823": [
+      "sand",
+      "dirt"
+    ],
+    "824": [
+      "sand",
+      "dirt"
+    ],
+    "825": [
+      "sand",
+      "dirt"
+    ],
+    "826": [
+      "sand",
+      "dirt"
+    ],
+    "827": [
+      "sand",
+      "dirt"
+    ],
+    "828": [
+      "sand",
+      "dirt"
+    ],
+    "829": [
+      "dirt",
+      "sand"
+    ],
+    "830": [
+      "dirt",
+      "sand"
+    ],
+    "831": [
+      "dirt",
+      "sand"
+    ],
+    "832": [
+      "dirt",
+      "sand"
+    ],
+    "834": [
+      "sand",
+      "dirt"
+    ],
+    "835": [
+      "sand",
+      "dirt"
+    ],
+    "836": [
+      "sand",
+      "dirt"
+    ],
+    "837": [
+      "dirt",
+      "sand"
+    ],
+    "838": [
+      "dirt",
+      "sand"
+    ],
+    "839": [
+      "dirt",
+      "sand"
+    ],
+    "840": [
+      "dirt",
+      "sand"
+    ],
+    "841": [
+      "dirt",
+      "sand"
+    ],
+    "843": [
+      "dirt",
+      "sand"
+    ],
+    "844": [
+      "dirt",
+      "sand"
+    ],
+    "845": [
+      "sand",
+      "dirt"
+    ],
+    "847": [
+      "sand",
+      "dirt"
+    ],
+    "848": [
+      "sand",
+      "dirt"
+    ],
+    "849": [
+      "sand",
+      "dirt"
+    ],
+    "850": [
+      "sand",
+      "dirt"
+    ],
+    "851": [
+      "sand",
+      "dirt"
+    ],
+    "852": [
+      "sand",
+      "dirt"
+    ],
+    "871": [
+      "dirt",
+      "grass"
+    ],
+    "872": [
+      "dirt",
+      "grass"
+    ],
+    "873": [
+      "dirt",
+      "grass"
+    ],
+    "874": [
+      "dirt",
+      "grass"
+    ],
+    "875": [
+      "dirt",
+      "grass"
+    ],
+    "876": [
+      "dirt",
+      "grass"
+    ],
+    "877": [
+      "dirt",
+      "grass"
+    ],
+    "878": [
+      "dirt",
+      "grass"
+    ],
+    "879": [
+      "grass",
+      "dirt"
+    ],
+    "880": [
+      "grass",
+      "dirt"
+    ],
+    "881": [
+      "grass",
+      "dirt"
+    ],
+    "882": [
+      "grass",
+      "dirt"
+    ],
+    "883": [
+      "grass",
+      "dirt"
+    ],
+    "884": [
+      "grass",
+      "dirt"
+    ],
+    "885": [
+      "grass",
+      "dirt"
+    ],
+    "886": [
+      "grass",
+      "dirt"
+    ],
+    "901": [
+      "snow",
+      "dirt"
+    ],
+    "902": [
+      "snow",
+      "dirt"
+    ],
+    "903": [
+      "snow",
+      "dirt"
+    ],
+    "904": [
+      "snow",
+      "dirt"
+    ],
+    "905": [
+      "snow",
+      "dirt"
+    ],
+    "906": [
+      "snow",
+      "dirt"
+    ],
+    "907": [
+      "snow",
+      "dirt"
+    ],
+    "908": [
+      "snow",
+      "dirt"
+    ],
+    "909": [
+      "dirt",
+      "snow"
+    ],
+    "910": [
+      "dirt",
+      "snow"
+    ],
+    "911": [
+      "dirt",
+      "snow"
+    ],
+    "912": [
+      "dirt",
+      "snow"
+    ],
+    "913": [
+      "snow",
+      "dirt"
+    ],
+    "914": [
+      "snow",
+      "dirt"
+    ],
+    "916": [
+      "snow",
+      "dirt"
+    ],
+    "918": [
+      "dirt",
+      "snow"
+    ],
+    "919": [
+      "dirt",
+      "snow"
+    ],
+    "920": [
+      "dirt",
+      "snow"
+    ],
+    "921": [
+      "dirt",
+      "snow"
+    ],
+    "922": [
+      "dirt",
+      "snow"
+    ],
+    "923": [
+      "dirt",
+      "snow"
+    ],
+    "924": [
+      "dirt",
+      "snow"
+    ],
+    "929": [
+      "snow",
+      "dirt"
+    ],
+    "930": [
+      "snow",
+      "dirt"
+    ],
+    "931": [
+      "snow",
+      "dirt"
+    ],
+    "933": [
+      "dirt",
+      "rock"
+    ],
+    "934": [
+      "dirt",
+      "rock"
+    ],
+    "935": [
+      "dirt",
+      "rock"
+    ],
+    "936": [
+      "dirt",
+      "rock"
+    ],
+    "937": [
+      "snow",
+      "dirt"
+    ],
+    "938": [
+      "snow",
+      "dirt"
+    ],
+    "939": [
+      "snow",
+      "dirt"
+    ],
+    "940": [
+      "snow",
+      "dirt"
+    ],
+    "953": [
+      "sand",
+      "grass"
+    ],
+    "955": [
+      "sand",
+      "grass"
+    ],
+    "956": [
+      "sand",
+      "grass"
+    ],
+    "957": [
+      "sand",
+      "grass"
+    ],
+    "958": [
+      "sand",
+      "grass"
+    ],
+    "960": [
+      "grass",
+      "sand"
+    ],
+    "961": [
+      "grass",
+      "sand"
+    ],
+    "963": [
+      "grass",
+      "sand"
+    ],
+    "964": [
+      "grass",
+      "sand"
+    ],
+    "965": [
+      "grass",
+      "sand"
+    ],
+    "966": [
+      "grass",
+      "sand"
+    ],
+    "971": [
+      "grass",
+      "dirt"
+    ],
+    "972": [
+      "grass",
+      "dirt"
+    ],
+    "973": [
+      "grass",
+      "dirt"
+    ],
+    "974": [
+      "grass",
+      "dirt"
+    ],
+    "1014": [
+      "dirt",
+      "rock"
+    ],
+    "1017": [
+      "dirt",
+      "rock"
+    ],
+    "1019": [
+      "dirt",
+      "rock"
+    ],
+    "1022": [
+      "dirt",
+      "rock"
+    ],
+    "1024": [
+      "dirt",
+      "rock"
+    ],
+    "1025": [
+      "dirt",
+      "rock"
+    ],
+    "1027": [
+      "dirt",
+      "rock"
+    ],
+    "1028": [
+      "dirt",
+      "rock"
+    ],
+    "1029": [
+      "dirt",
+      "rock"
+    ],
+    "1110": [
+      "sand stone",
+      "grass"
+    ],
+    "1111": [
+      "sand stone",
+      "grass"
+    ],
+    "1112": [
+      "sand stone",
+      "grass"
+    ],
+    "1113": [
+      "sand stone",
+      "grass"
+    ],
+    "1114": [
+      "sand stone",
+      "grass"
+    ],
+    "1115": [
+      "sand stone",
+      "grass"
+    ],
+    "1116": [
+      "sand stone",
+      "grass"
+    ],
+    "1117": [
+      "sand stone",
+      "grass"
+    ],
+    "1118": [
+      "sand stone",
+      "grass"
+    ],
+    "1119": [
+      "sand stone",
+      "grass"
+    ],
+    "1120": [
+      "sand stone",
+      "grass"
+    ],
+    "1121": [
+      "sand stone",
+      "grass"
+    ],
+    "1122": [
+      "sand stone",
+      "grass"
+    ],
+    "1123": [
+      "sand stone",
+      "grass"
+    ],
+    "1124": [
+      "sand stone",
+      "grass"
+    ],
+    "1125": [
+      "sand stone",
+      "grass"
+    ],
+    "1126": [
+      "sand stone",
+      "grass"
+    ],
+    "1127": [
+      "sand stone",
+      "grass"
+    ],
+    "1128": [
+      "sand stone",
+      "grass"
+    ],
+    "1129": [
+      "sand stone",
+      "grass"
+    ],
+    "1130": [
+      "sand stone",
+      "grass"
+    ],
+    "1132": [
+      "sand stone",
+      "grass"
+    ],
+    "1133": [
+      "sand stone",
+      "grass"
+    ],
+    "1134": [
+      "sand stone",
+      "grass"
+    ],
+    "1135": [
+      "sand stone",
+      "grass"
+    ],
+    "1136": [
+      "sand stone",
+      "grass"
+    ],
+    "1137": [
+      "sand stone",
+      "grass"
+    ],
+    "1138": [
+      "sand stone",
+      "grass"
+    ],
+    "1139": [
+      "sand stone",
+      "grass"
+    ],
+    "1140": [
+      "sand stone",
+      "grass"
+    ],
+    "1141": [
+      "sand stone",
+      "grass"
+    ],
+    "1142": [
+      "sand stone",
+      "grass"
+    ],
+    "1143": [
+      "sand stone",
+      "grass"
+    ],
+    "1144": [
+      "sand stone",
+      "grass"
+    ],
+    "1145": [
+      "sand stone",
+      "grass"
+    ],
+    "1351": [
+      "dirt",
+      "forest"
+    ],
+    "1352": [
+      "dirt",
+      "forest"
+    ],
+    "1353": [
+      "dirt",
+      "forest"
+    ],
+    "1354": [
+      "dirt",
+      "forest"
+    ],
+    "1355": [
+      "dirt",
+      "forest"
+    ],
+    "1356": [
+      "dirt",
+      "forest"
+    ],
+    "1357": [
+      "dirt",
+      "forest"
+    ],
+    "1358": [
+      "dirt",
+      "forest"
+    ],
+    "1359": [
+      "forest",
+      "dirt"
+    ],
+    "1360": [
+      "forest",
+      "dirt"
+    ],
+    "1361": [
+      "forest",
+      "dirt"
+    ],
+    "1362": [
+      "forest",
+      "dirt"
+    ],
+    "1431": [
+      "dirt",
+      "forest"
+    ],
+    "1433": [
+      "dirt",
+      "forest"
+    ],
+    "1434": [
+      "dirt",
+      "forest"
+    ],
+    "1435": [
+      "dirt",
+      "forest"
+    ],
+    "1436": [
+      "dirt",
+      "forest"
+    ],
+    "1438": [
+      "dirt",
+      "forest"
+    ],
+    "1441": [
+      "jungle",
+      "forest"
+    ],
+    "1442": [
+      "jungle",
+      "forest"
+    ],
+    "1446": [
+      "jungle",
+      "forest"
+    ],
+    "1525": [
+      "jungle",
+      "forest"
+    ],
+    "1527": [
+      "jungle",
+      "forest"
+    ],
+    "1528": [
+      "jungle",
+      "forest"
+    ],
+    "1571": [
+      "dirt",
+      "cave"
+    ],
+    "1572": [
+      "dirt",
+      "cave"
+    ],
+    "1573": [
+      "dirt",
+      "cave"
+    ],
+    "1574": [
+      "dirt",
+      "cave"
+    ],
+    "1575": [
+      "dirt",
+      "cave"
+    ],
+    "1577": [
+      "dirt",
+      "cave"
+    ],
+    "1578": [
+      "dirt",
+      "cave"
+    ],
+    "1579": [
+      "dirt",
+      "cave"
+    ],
+    "1580": [
+      "dirt",
+      "cave"
+    ],
+    "1581": [
+      "dirt",
+      "cave"
+    ],
+    "1583": [
+      "dirt",
+      "cave"
+    ],
+    "1584": [
+      "dirt",
+      "cave"
+    ],
+    "1585": [
+      "dirt",
+      "cave"
+    ],
+    "1587": [
+      "dirt",
+      "cave"
+    ],
+    "1588": [
+      "dirt",
+      "cave"
+    ],
+    "1589": [
+      "dirt",
+      "cave"
+    ],
+    "1611": [
+      "sand",
+      "grass"
+    ],
+    "1612": [
+      "sand",
+      "grass"
+    ],
+    "1613": [
+      "sand",
+      "grass"
+    ],
+    "1616": [
+      "sand",
+      "grass"
+    ],
+    "1618": [
+      "sand",
+      "grass"
+    ],
+    "1619": [
+      "forest",
+      "sand"
+    ],
+    "1621": [
+      "forest",
+      "sand"
+    ],
+    "1625": [
+      "sand",
+      "grass"
+    ],
+    "1661": [
+      "grass",
+      "rock"
+    ],
+    "1662": [
+      "grass",
+      "rock"
+    ],
+    "1663": [
+      "grass",
+      "rock"
+    ],
+    "1664": [
+      "grass",
+      "rock"
+    ],
+    "1665": [
+      "grass",
+      "dirt"
+    ],
+    "1666": [
+      "grass",
+      "dirt"
+    ],
+    "1667": [
+      "grass",
+      "dirt"
+    ],
+    "1668": [
+      "grass",
+      "dirt"
+    ],
+    "1669": [
+      "cobblestones",
+      "grass"
+    ],
+    "1670": [
+      "cobblestones",
+      "grass"
+    ],
+    "1671": [
+      "cobblestones",
+      "grass"
+    ],
+    "1672": [
+      "cobblestones",
+      "grass"
+    ],
+    "1684": [
+      "cobblestones",
+      "grass"
+    ],
+    "1717": [
+      "grass",
+      "forest"
+    ],
+    "1719": [
+      "grass",
+      "forest"
+    ],
+    "1721": [
+      "grass",
+      "forest"
+    ],
+    "1722": [
+      "grass",
+      "forest"
+    ],
+    "1741": [
+      "rock",
+      "grass"
+    ],
+    "1743": [
+      "rock",
+      "grass"
+    ],
+    "1744": [
+      "rock",
+      "grass"
+    ],
+    "1745": [
+      "rock",
+      "grass"
+    ],
+    "1746": [
+      "grass",
+      "rock"
+    ],
+    "1747": [
+      "grass",
+      "rock"
+    ],
+    "1748": [
+      "grass",
+      "rock"
+    ],
+    "1749": [
+      "grass",
+      "rock"
+    ],
+    "1750": [
+      "grass",
+      "rock"
+    ],
+    "1752": [
+      "grass",
+      "rock"
+    ],
+    "1753": [
+      "grass",
+      "rock"
+    ],
+    "1779": [
+      "dirt",
+      "rock"
+    ],
+    "1780": [
+      "dirt",
+      "rock"
+    ],
+    "1781": [
+      "dirt",
+      "rock"
+    ],
+    "1782": [
+      "dirt",
+      "rock"
+    ],
+    "1783": [
+      "dirt",
+      "rock"
+    ],
+    "1784": [
+      "dirt",
+      "rock"
+    ],
+    "1785": [
+      "dirt",
+      "rock"
+    ],
+    "1786": [
+      "dirt",
+      "rock"
+    ],
+    "1801": [
+      "forest",
+      "rock"
+    ],
+    "1802": [
+      "forest",
+      "rock"
+    ],
+    "1803": [
+      "forest",
+      "rock"
+    ],
+    "1804": [
+      "forest",
+      "rock"
+    ],
+    "1807": [
+      "rock",
+      "forest"
+    ],
+    "1812": [
+      "rock",
+      "forest"
+    ],
+    "1813": [
+      "forest",
+      "rock"
+    ],
+    "1814": [
+      "forest",
+      "rock"
+    ],
+    "1815": [
+      "forest",
+      "rock"
+    ],
+    "1816": [
+      "forest",
+      "rock"
+    ],
+    "1817": [
+      "forest",
+      "rock"
+    ],
+    "1818": [
+      "forest",
+      "rock"
+    ],
+    "1819": [
+      "forest",
+      "rock"
+    ],
+    "1820": [
+      "forest",
+      "rock"
+    ],
+    "1861": [
+      "snow",
+      "rock"
+    ],
+    "1863": [
+      "snow",
+      "rock"
+    ],
+    "1866": [
+      "rock",
+      "snow"
+    ],
+    "1873": [
+      "snow",
+      "rock"
+    ],
+    "1877": [
+      "snow",
+      "rock"
+    ],
+    "1879": [
+      "snow",
+      "rock"
+    ],
+    "1880": [
+      "snow",
+      "rock"
+    ],
+    "1912": [
+      "dirt",
+      "grass"
+    ],
+    "1913": [
+      "dirt",
+      "grass"
+    ],
+    "1914": [
+      "dirt",
+      "grass"
+    ],
+    "1916": [
+      "dirt",
+      "grass"
+    ],
+    "1917": [
+      "dirt",
+      "grass"
+    ],
+    "1918": [
+      "dirt",
+      "grass"
+    ],
+    "1920": [
+      "dirt",
+      "grass"
+    ],
+    "1921": [
+      "dirt",
+      "grass"
+    ],
+    "1922": [
+      "dirt",
+      "grass"
+    ],
+    "1923": [
+      "dirt",
+      "grass"
+    ],
+    "1924": [
+      "dirt",
+      "grass"
+    ],
+    "1925": [
+      "dirt",
+      "grass"
+    ],
+    "1926": [
+      "dirt",
+      "grass"
+    ],
+    "1927": [
+      "dirt",
+      "grass"
+    ],
+    "1928": [
+      "dirt",
+      "grass"
+    ],
+    "1929": [
+      "dirt",
+      "grass"
+    ],
+    "1930": [
+      "dirt",
+      "grass"
+    ],
+    "1931": [
+      "dirt",
+      "grass"
+    ],
+    "1932": [
+      "dirt",
+      "grass"
+    ],
+    "1933": [
+      "dirt",
+      "grass"
+    ],
+    "1934": [
+      "dirt",
+      "grass"
+    ],
+    "1935": [
+      "dirt",
+      "grass"
+    ],
+    "1936": [
+      "dirt",
+      "grass"
+    ],
+    "1937": [
+      "dirt",
+      "grass"
+    ],
+    "2028": [
+      "cave",
+      "void"
+    ],
+    "2029": [
+      "cave",
+      "void"
+    ],
+    "2030": [
+      "cave",
+      "void"
+    ],
+    "2031": [
+      "cave",
+      "void"
+    ],
+    "2032": [
+      "cave",
+      "void"
+    ],
+    "2033": [
+      "cave",
+      "void"
+    ],
+    "2101": [
+      "cave",
+      "void"
+    ],
+    "2102": [
+      "cave",
+      "void"
+    ],
+    "2103": [
+      "cave",
+      "void"
+    ],
+    "2104": [
+      "cave",
+      "void"
+    ],
+    "2105": [
+      "cave",
+      "void"
+    ],
+    "2444": [
+      "embank",
+      "grass"
+    ],
+    "2445": [
+      "embank",
+      "grass"
+    ],
+    "2446": [
+      "embank",
+      "grass"
+    ],
+    "2447": [
+      "embank",
+      "grass"
+    ],
+    "2448": [
+      "embank",
+      "grass"
+    ],
+    "2449": [
+      "embank",
+      "grass"
+    ],
+    "2450": [
+      "embank",
+      "grass"
+    ],
+    "2451": [
+      "embank",
+      "grass"
+    ],
+    "2452": [
+      "embank",
+      "grass"
+    ],
+    "2453": [
+      "embank",
+      "grass"
+    ],
+    "2454": [
+      "embank",
+      "grass"
+    ],
+    "2455": [
+      "embank",
+      "grass"
+    ],
+    "2456": [
+      "embank",
+      "grass"
+    ],
+    "2457": [
+      "embank",
+      "grass"
+    ],
+    "2458": [
+      "embank",
+      "grass"
+    ],
+    "2459": [
+      "embank",
+      "grass"
+    ],
+    "2460": [
+      "embank",
+      "grass"
+    ],
+    "2461": [
+      "embank",
+      "grass"
+    ],
+    "2462": [
+      "embank",
+      "grass"
+    ],
+    "2463": [
+      "embank",
+      "grass"
+    ],
+    "2476": [
+      "embank",
+      "forest"
+    ],
+    "2477": [
+      "embank",
+      "forest"
+    ],
+    "2478": [
+      "embank",
+      "forest"
+    ],
+    "2479": [
+      "embank",
+      "forest"
+    ],
+    "2480": [
+      "embank",
+      "forest"
+    ],
+    "2481": [
+      "embank",
+      "forest"
+    ],
+    "2482": [
+      "embank",
+      "forest"
+    ],
+    "2483": [
+      "embank",
+      "forest"
+    ],
+    "2484": [
+      "embank",
+      "forest"
+    ],
+    "2485": [
+      "embank",
+      "forest"
+    ],
+    "2486": [
+      "embank",
+      "forest"
+    ],
+    "2487": [
+      "embank",
+      "forest"
+    ],
+    "2488": [
+      "embank",
+      "forest"
+    ],
+    "2489": [
+      "embank",
+      "forest"
+    ],
+    "2490": [
+      "embank",
+      "forest"
+    ],
+    "2491": [
+      "embank",
+      "forest"
+    ],
+    "2492": [
+      "embank",
+      "forest"
+    ],
+    "2493": [
+      "embank",
+      "forest"
+    ],
+    "2494": [
+      "embank",
+      "forest"
+    ],
+    "2495": [
+      "embank",
+      "forest"
+    ],
+    "2540": [
+      "rock",
+      "void"
+    ],
+    "2541": [
+      "rock",
+      "void"
+    ],
+    "2542": [
+      "rock",
+      "void"
+    ],
+    "2543": [
+      "rock",
+      "void"
+    ],
+    "2544": [
+      "rock",
+      "void"
+    ],
+    "2545": [
+      "rock",
+      "void"
+    ],
+    "2546": [
+      "rock",
+      "void"
+    ],
+    "2547": [
+      "rock",
+      "void"
+    ],
+    "2548": [
+      "rock",
+      "void"
+    ],
+    "2549": [
+      "rock",
+      "void"
+    ],
+    "2550": [
+      "rock",
+      "void"
+    ],
+    "2551": [
+      "rock",
+      "void"
+    ],
+    "10040": [
+      "cave",
+      "void"
+    ],
+    "10053": [
+      "cave",
+      "void"
+    ],
+    "11835": [
+      "acid",
+      "rock"
+    ],
+    "11881": [
+      "sand",
+      "dirt"
+    ],
+    "11882": [
+      "sand",
+      "dirt"
+    ],
+    "11883": [
+      "sand",
+      "dirt"
+    ],
+    "11886": [
+      "dirt",
+      "grass"
+    ],
+    "11887": [
+      "sand",
+      "dirt"
+    ],
+    "11888": [
+      "sand",
+      "dirt"
+    ],
+    "11889": [
+      "sand",
+      "dirt"
+    ],
+    "11890": [
+      "sand",
+      "dirt"
+    ],
+    "11892": [
+      "dirt",
+      "grass"
+    ],
+    "11893": [
+      "sand",
+      "dirt"
+    ],
+    "11894": [
+      "sand",
+      "dirt"
+    ],
+    "11895": [
+      "sand",
+      "dirt"
+    ],
+    "11896": [
+      "sand",
+      "dirt"
+    ],
+    "11899": [
+      "sand",
+      "dirt"
+    ],
+    "11900": [
+      "sand",
+      "dirt"
+    ],
+    "11901": [
+      "sand",
+      "dirt"
+    ],
+    "11902": [
+      "sand",
+      "dirt"
+    ],
+    "11905": [
+      "sand",
+      "dirt"
+    ],
+    "11906": [
+      "sand",
+      "dirt"
+    ],
+    "11907": [
+      "sand",
+      "dirt"
+    ],
+    "11908": [
+      "sand",
+      "dirt"
+    ],
+    "11913": [
+      "sand",
+      "dirt"
+    ],
+    "11914": [
+      "sand",
+      "dirt"
+    ],
+    "11919": [
+      "sand",
+      "dirt"
+    ],
+    "11922": [
+      "sand",
+      "dirt"
+    ],
+    "11924": [
+      "sand",
+      "dirt"
+    ],
+    "11927": [
+      "sand",
+      "dirt"
+    ],
+    "11928": [
+      "sand",
+      "dirt"
+    ],
+    "11930": [
+      "sand",
+      "dirt"
+    ],
+    "11931": [
+      "dirt",
+      "grass"
+    ],
+    "11932": [
+      "dirt",
+      "grass"
+    ],
+    "11933": [
+      "sand",
+      "dirt"
+    ],
+    "11934": [
+      "sand",
+      "dirt"
+    ],
+    "11935": [
+      "sand",
+      "dirt"
+    ],
+    "11936": [
+      "sand",
+      "dirt"
+    ],
+    "11937": [
+      "sand",
+      "dirt"
+    ],
+    "11939": [
+      "sand",
+      "dirt"
+    ],
+    "11940": [
+      "sand",
+      "dirt"
+    ],
+    "11941": [
+      "sand",
+      "dirt"
+    ],
+    "11942": [
+      "sand",
+      "dirt"
+    ],
+    "11944": [
+      "sand",
+      "dirt"
+    ],
+    "11945": [
+      "sand",
+      "dirt"
+    ],
+    "11947": [
+      "sand",
+      "dirt"
+    ],
+    "11948": [
+      "sand",
+      "dirt"
+    ],
+    "11951": [
+      "sand",
+      "dirt"
+    ],
+    "11953": [
+      "sand",
+      "dirt"
+    ],
+    "11957": [
+      "sand",
+      "dirt"
+    ],
+    "11958": [
+      "sand",
+      "dirt"
+    ],
+    "11959": [
+      "sand",
+      "dirt"
+    ],
+    "11960": [
+      "sand",
+      "dirt"
+    ],
+    "11961": [
+      "dirt",
+      "grass"
+    ],
+    "11962": [
+      "sand",
+      "dirt"
+    ],
+    "11963": [
+      "sand",
+      "dirt"
+    ],
+    "11965": [
+      "dirt",
+      "grass"
+    ],
+    "11967": [
+      "sand",
+      "dirt"
+    ],
+    "11968": [
+      "sand",
+      "dirt"
+    ],
+    "11969": [
+      "sand",
+      "dirt"
+    ],
+    "11972": [
+      "sand",
+      "dirt"
+    ],
+    "11973": [
+      "sand",
+      "dirt"
+    ],
+    "11978": [
+      "sand",
+      "dirt"
+    ],
+    "11980": [
+      "sand",
+      "dirt"
+    ],
+    "11982": [
+      "sand",
+      "dirt"
+    ],
+    "11983": [
+      "sand",
+      "dirt"
+    ],
+    "11984": [
+      "sand",
+      "dirt"
+    ],
+    "11985": [
+      "sand",
+      "dirt"
+    ],
+    "11986": [
+      "sand",
+      "dirt"
+    ],
+    "11988": [
+      "sand",
+      "dirt"
+    ],
+    "11989": [
+      "sand",
+      "dirt"
+    ],
+    "11990": [
+      "sand",
+      "dirt"
+    ],
+    "11991": [
+      "dirt",
+      "grass"
+    ],
+    "11992": [
+      "sand",
+      "dirt"
+    ],
+    "11993": [
+      "sand",
+      "dirt"
+    ],
+    "11995": [
+      "dirt",
+      "grass"
+    ],
+    "12004": [
+      "sand",
+      "dirt"
+    ],
+    "12006": [
+      "sand",
+      "dirt"
+    ],
+    "12007": [
+      "sand",
+      "dirt"
+    ],
+    "12008": [
+      "sand",
+      "dirt"
+    ],
+    "12011": [
+      "sand",
+      "dirt"
+    ],
+    "12012": [
+      "sand",
+      "dirt"
+    ],
+    "12013": [
+      "sand",
+      "dirt"
+    ],
+    "12014": [
+      "sand",
+      "dirt"
+    ],
+    "12015": [
+      "sand",
+      "dirt"
+    ],
+    "12016": [
+      "sand",
+      "dirt"
+    ],
+    "12017": [
+      "sand",
+      "dirt"
+    ],
+    "12023": [
+      "sand",
+      "dirt"
+    ],
+    "12026": [
+      "sand",
+      "dirt"
+    ],
+    "12027": [
+      "sand",
+      "dirt"
+    ],
+    "12029": [
+      "sand",
+      "dirt"
+    ],
+    "12030": [
+      "sand",
+      "dirt"
+    ],
+    "12032": [
+      "sand",
+      "dirt"
+    ],
+    "12034": [
+      "sand",
+      "dirt"
+    ],
+    "12035": [
+      "sand",
+      "dirt"
+    ],
+    "12038": [
+      "sand",
+      "dirt"
+    ],
+    "12040": [
+      "sand",
+      "dirt"
+    ],
+    "12041": [
+      "sand",
+      "dirt"
+    ],
+    "12042": [
+      "sand",
+      "dirt"
+    ],
+    "12043": [
+      "sand",
+      "dirt"
+    ],
+    "12044": [
+      "sand",
+      "dirt"
+    ],
+    "16321": [
+      "obsidian",
+      "rock"
+    ],
+    "16322": [
+      "obsidian",
+      "rock"
+    ],
+    "16323": [
+      "obsidian",
+      "rock"
+    ],
+    "16325": [
+      "obsidian",
+      "rock"
+    ],
+    "16326": [
+      "obsidian",
+      "rock"
+    ],
+    "16327": [
+      "obsidian",
+      "rock"
+    ],
+    "16328": [
+      "obsidian",
+      "rock"
+    ]
+  },
+  "rejected": {
+    "141": [
+      "dirt",
+      "grass"
+    ],
+    "145": [
+      "dirt",
+      "grass"
+    ],
+    "149": [
+      "dirt",
+      "grass"
+    ],
+    "349": [
+      "forest",
+      "dirt"
+    ],
+    "350": [
+      "forest",
+      "dirt"
+    ],
+    "351": [
+      "forest",
+      "dirt"
+    ],
+    "352": [
+      "forest",
+      "dirt"
+    ],
+    "741": [
+      "dirt",
+      "grass"
+    ],
+    "744": [
+      "dirt",
+      "grass"
+    ],
+    "745": [
+      "dirt",
+      "grass"
+    ],
+    "747": [
+      "dirt",
+      "grass"
+    ],
+    "749": [
+      "dirt",
+      "grass"
+    ],
+    "752": [
+      "dirt",
+      "grass"
+    ],
+    "766": [
+      "dirt",
+      "grass"
+    ],
+    "1015": [
+      "dirt",
+      "rock"
+    ],
+    "1018": [
+      "dirt",
+      "rock"
+    ],
+    "1020": [
+      "dirt",
+      "rock"
+    ],
+    "1021": [
+      "dirt",
+      "rock"
+    ],
+    "1023": [
+      "dirt",
+      "rock"
+    ],
+    "1026": [
+      "dirt",
+      "rock"
+    ],
+    "1526": [
+      "jungle",
+      "forest"
+    ],
+    "1718": [
+      "grass",
+      "forest"
+    ],
+    "1720": [
+      "grass",
+      "forest"
+    ],
+    "1911": [
+      "dirt",
+      "grass"
+    ],
+    "1915": [
+      "dirt",
+      "grass"
+    ],
+    "1919": [
+      "dirt",
+      "grass"
+    ],
+    "2100": [
+      "cave",
+      "void"
+    ],
+    "11903": [
+      "sand",
+      "dirt"
+    ],
+    "11909": [
+      "sand",
+      "dirt"
+    ],
+    "11925": [
+      "sand",
+      "dirt"
+    ],
+    "11938": [
+      "sand",
+      "dirt"
+    ],
+    "11943": [
+      "sand",
+      "dirt"
+    ],
+    "11987": [
+      "sand",
+      "dirt"
+    ],
+    "12003": [
+      "sand",
+      "dirt"
+    ],
+    "12005": [
+      "sand",
+      "dirt"
+    ],
+    "12024": [
+      "sand",
+      "dirt"
+    ],
+    "12025": [
+      "sand",
+      "dirt"
+    ],
+    "12045": [
+      "sand",
+      "dirt"
+    ],
+    "12046": [
+      "sand",
+      "dirt"
+    ]
+  }
+}
