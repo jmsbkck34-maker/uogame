@@ -36,9 +36,9 @@ HEAVY = ("tree", "willow", "rock", "log", "palm")  # keep off roads, the green a
 # A wall kit is a run of ids: base = corner chevron, base+1 runs along x, base+2 along y, base+3 = post.
 # "win" are the matching window pieces (along x, along y). Checked by rendering, see render.py.
 KITS = [
-    {"name": "timber", "base": 0x0006, "win": (0x000E, 0x000F), "roof": 0x05A4, "floor": 0x0406},
-    {"name": "plaster", "base": 0x0127, "win": None, "roof": 0x05C3, "floor": 0x0406},
-    {"name": "stone", "base": 0x001A, "win": None, "roof": 0x059A, "floor": 0x0201},
+    {"name": "timber", "base": 0x0006, "win": (0x000E, 0x000F), "roof": (0x05A4,), "floor": 0x0406},
+    {"name": "plaster", "base": 0x0127, "win": None, "roof": (0x05C3,), "floor": 0x0406},
+    {"name": "stone", "base": 0x001A, "win": None, "roof": tuple(range(0x057F, 0x0586)), "floor": 0x0201},  # slate fill pieces
 ]
 DOORS = (0x06A5, 0x06A6)  # door in a wall running along x, along y
 ROOF_Z = 20
@@ -49,7 +49,7 @@ FENCE = {"x": 0x0836, "y": 0x0837, "corner": 0x0835}
 PROPS = {"fountain": 0x1224, "lamp": 0x0B20, "sign": 0x0B97, "bench": 0x0B2C, "counter": (0x0B3D, 0x0B3E),
          "crate": 0x0E3C, "barrel": 0x0E77, "hedge": (0x0C8F, 0x0C90), "pot": (0x11CA, 0x11C6), "trough": 0x0B41}
 BUILDING_IDS = ({k["base"] + n for k in KITS for n in range(4)} | {n for k in KITS if k["win"] for n in k["win"]}
-                | set(DOORS) | {k["roof"] for k in KITS})
+                | set(DOORS) | {t for k in KITS for t in k["roof"]})
 
 
 class Piece:
@@ -176,6 +176,23 @@ def op_beach(p, cfg):
         wx, wy = sum(a for a, _ in water) / len(water), sum(b for _, b in water) / len(water)
         p.markers["dock"] = [x, y, "east" if abs(wx - x) > abs(wy - y) and wx > x else
                              "west" if abs(wx - x) > abs(wy - y) else "south" if wy > y else "north"]
+    _shore_heights(p)
+
+
+def _shore_heights(p, reach=10):
+    """Flat sea at z 0; land never below it and rising gently from the waterline, so beaches slope into the water."""
+    dist = distance_to_water(p, reach)
+    for y in range(p.h):
+        for x in range(p.w):
+            if p.kind[y][x] == "water":
+                p.z[y][x] = 0
+                continue
+            z = max(p.z[y][x], 1)
+            d = dist.get((x, y))
+            if d is not None and d < reach:
+                ramp = 1 + 0.6 * d
+                z = ramp + (z - ramp) * d / reach
+            p.z[y][x] = round(z)
 
 
 def _road(p):
@@ -211,7 +228,7 @@ def _build(p, bx, by, w, h, kit, shape, side):
     for x in range(bx, bx + w):
         for y in range(by, by + h):
             p.override[(x, y)] = kit["floor"]
-            p.statics.append((kit["roof"], x, y, z + ROOF_Z, 0, "town"))
+            p.statics.append((p.rng.choice(kit["roof"]), x, y, z + ROOF_Z, 0, "town"))
             edge_x, edge_y = x in (bx, bx + w - 1), y in (by, by + h - 1)
             if (x, y) == door:
                 piece = DOORS[0 if side in "sn" else 1]
@@ -451,6 +468,45 @@ def op_place(p, rules):
                 taken.add((x, y))
 
 
+def load_transitions():
+    data = json.load(open(os.path.join(HERE, "remaps", "transitions.json")))
+    return {int(tile, 16): tuple(bits) for tile, bits in data.items() if tile[0] != "_"}
+
+
+NEIGHBOURS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))  # N NE E SE S SW W NW
+
+
+def plain_sand(tiles, pools, rng):
+    """Turn transition tiles back into plain sand so boundaries can be recomputed."""
+    trans = load_transitions()
+    for row in tiles:
+        for x, tile in enumerate(row):
+            if tile in trans:
+                row[x] = rng.choice(pools["sand"])
+
+
+def autotile(tiles, pools, rng):
+    """Where sand meets grass or forest, use the sand/grass edge tile whose grass sides match the neighbours."""
+    trans = load_transitions()
+    sand, green = set(pools["sand"]), set(pools["grass"]) | set(pools["forest"])
+    h, w = len(tiles), len(tiles[0])
+    chosen = {}
+    for y in range(h):
+        for x in range(w):
+            if tiles[y][x] not in sand:
+                continue
+            want = tuple(1 if 0 <= x + dx < w and 0 <= y + dy < h and tiles[y + dy][x + dx] in green else 0
+                         for dx, dy in NEIGHBOURS)
+            if not any(want):
+                continue
+            scored = sorted((sum(a != b for a, b in zip(bits, want)), tile) for tile, bits in trans.items())
+            best = scored[0][0]
+            if best <= 2:
+                chosen[(x, y)] = rng.choice([t for score, t in scored if score == best])
+    for (x, y), tile in chosen.items():
+        tiles[y][x] = tile
+
+
 def finish_ground(p, pools):
     p.remapped = True
     p.tiles = [[None] * p.w for _ in range(p.h)]
@@ -462,6 +518,7 @@ def finish_ground(p, pools):
                 p.tiles[y][x] = p.rng.choice(pools["floor"])
             else:
                 p.tiles[y][x] = p.rng.choice(pools[p.kind[y][x]])
+    autotile(p.tiles, pools, p.rng)
 
 
 def load_pools(path):
