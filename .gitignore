@@ -124,3 +124,7 @@ tools/animforge/3d/prebuilt models/
 tools/animforge/3d/*/for-mixamo/
 # Mixamo-rigged robed woman (Mixamo files stay out of this public repo)
 tools/animforge/3d/preclass-female/*.fbx
+
+# world building: carved map data and real-map previews never go in git (tools/worldgen/CARVING.md)
+tools/worldgen/pieces/
+tools/worldgen/out/

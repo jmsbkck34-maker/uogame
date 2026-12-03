@@ -1,5 +1,8 @@
 # World building: start here
 
+> **3 Dec 2026: start with `tools/worldgen/CARVING.md` instead** (carve sections of the current map, then rebuild
+> them as ours). The rules and goals below still apply; the milestones there replace 1-3 here.
+
 You are starting the **world building project** for Shardwalker: our own world map, place names and lore, to
 replace Britannia and the Ultima names. It is the last big step to a game that is entirely ours (see "Own Game
 Plan.md", phase 10). This file is your brief; read `AGENTS.md` first, then this.
