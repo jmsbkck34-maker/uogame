@@ -1,0 +1,19 @@
+{
+  "name": "mountain-pass-10",
+  "from": [1312, 1024, 1503, 1215],
+  "kind": "hills",
+  "notes": "rocky pass: a road threading between ridges, a wooded hill at one side",
+  "changes": [
+    {"flip": "x"},
+    {"heights": {"scale": 1.5, "smooth": 1}},
+    {"land_remap": "remaps/ground.json"},
+    {"statics": "strip"},
+    {"place": [
+      {"scatter": "rock", "on": ["rock"], "density": 0.05},
+      {"scatter": "rock", "on": ["grass"], "density": 0.01},
+      {"scatter": "tree", "on": ["forest"], "density": 0.12},
+      {"scatter": "tree", "on": ["grass"], "density": 0.01},
+      {"scatter": "grass", "on": ["grass"], "density": 0.05}
+    ]}
+  ]
+}
