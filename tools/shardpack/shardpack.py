@@ -125,6 +125,8 @@ class Pack:
 # The client shows it in place of the human doll for that body. Made from the model's own standing,
 # front-facing frame, scaled up by a whole number so the pixel art stays crisp.
 PORTRAIT_BASE = 0xE000
+# Shapeshifter beast forms (wolf, bear, drake: the player's own body while in form) get a paperdoll picture too.
+FORM_PORTRAITS = {1010, 1011, 1012, 1852, 1853, 1854}
 # The doll area between the paperdoll's slot columns (left ends ~x14, right starts ~x154) and above the
 # bottom slot row (~y219), in the doll's own coordinates.
 PORTRAIT_SIZE = (170, 216)
@@ -162,11 +164,13 @@ def portraits():
         if not os.path.isfile(cfg_path):
             continue
         cfg = json.load(open(cfg_path, encoding="utf-8"))
-        if cfg.get("kind") != "people" or not 1000 <= cfg.get("body", 0) <= 2047 or cfg["body"] in doll:
+        form = cfg.get("body") in FORM_PORTRAITS
+        if (cfg.get("kind") != "people" and not form) or not 1000 <= cfg.get("body", 0) <= 2047 or cfg["body"] in doll:
             continue
         frame = None
-        for action in ("stand", "stand_onehanded", "walk_unarmed"):
-            folder = os.path.join(models, name, action, "down")
+        for action, face in [(a, f) for a in ("stand", "stand_onehanded", "walk_unarmed")
+                             for f in (("downleft", "down") if form else ("down",))]:
+            folder = os.path.join(models, name, action, face)
             files = sorted(f for f in os.listdir(folder) if f.endswith(".png")) if os.path.isdir(folder) else []
             if files:
                 frame = Image.open(os.path.join(folder, files[0])).convert("RGBA")
@@ -180,7 +184,11 @@ def portraits():
         scale = max(1, PORTRAIT_MAX[1] // fig.height)
         while scale > 1 and fig.width * scale > PORTRAIT_MAX[0]:
             scale -= 1
-        fig = fig.resize((fig.width * scale, fig.height * scale), Image.NEAREST)
+        if form:  # a beast is wider than tall: fill the picture's width instead
+            k = min((PORTRAIT_SIZE[0] - 8) / fig.width, PORTRAIT_MAX[1] / fig.height)
+            fig = fig.resize((round(fig.width * k), round(fig.height * k)), Image.NEAREST)
+        else:
+            fig = fig.resize((fig.width * scale, fig.height * scale), Image.NEAREST)
         canvas = Image.new("RGBA", PORTRAIT_SIZE, (0, 0, 0, 0))
         x = PORTRAIT_CENTER_X - fig.width // 2
         y = PORTRAIT_SIZE[1] - fig.height - 4
