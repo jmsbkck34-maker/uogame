@@ -314,11 +314,6 @@ public static class CreatureModels
 
         // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
 
-        // Ostards: llamas until they are redrawn with Scenario (tools/animforge/REDO-LIST.md)
-        [typeof(DesertOstard)] = (LlamaBody, new[] { 1169 }),  // sand
-        [typeof(ForestOstard)] = (LlamaBody, new[] { 467 }),   // green
-        [typeof(FrenziedOstard)] = (LlamaBody, new[] { 33 }),  // red
-
         // Ophidians on the Lizardman (bigger), the Giant Toad smaller, the Hydra on a big Swamp Dragon
         [typeof(OphidianWarrior)] = (OphidianBody, new[] { 70 }),             // green
         [typeof(OphidianKnight)] = (OphidianBody, new[] { 1154 }),            // steel grey
