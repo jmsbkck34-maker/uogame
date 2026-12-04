@@ -1,0 +1,3 @@
+- Mace and crossbow: shortened the held shapes around the grip and replaced the light blue with shaded grey steel.
+- Spear: aligned the shaft closer to the guide hand and used shaded steel for the point.
+- Buckler: positioned it on the off arm in armed poses and attacks, with near/far side clipping.
