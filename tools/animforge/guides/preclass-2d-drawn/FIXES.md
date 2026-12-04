@@ -28,3 +28,10 @@ Figures: plain, leather, studded, chainmail, plate, robe. Actions: `stand_twohan
 ## When done
 Push to the same branches (`art/drawn-round3` ... `art/drawn-round7`), tick the boxes in this file, and write one line
 per fix saying what changed. Then go on to round 8.
+
+## Fix progress
+
+- Wooden sticks: trimmed detected shafts on the plain bodies, male armor and both robes. A side-by-side review still shows traces in some poses.
+- Size: capped oversized affected poses against each facing's stand height while retaining the foot placement.
+- Pale fringes: darkened bright silhouette-edge pixels in the male Plate set.
+- Male Chainmail dye: separated neutral surcoat pixels from blue-tinted mail and helmet across all 1,020 frames. Client dye verification is pending.
