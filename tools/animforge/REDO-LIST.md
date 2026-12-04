@@ -83,9 +83,9 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 | 1661 | desert-ostard | to do (Scenario; llama stand-in meanwhile) | Ostards are riding lizards (bipedal, like a big raptor), not birds. Sand-coloured, a saddle-ready back, long tail, horse-sized. |
 | 1350 | forest-ostard | to do (Scenario; llama stand-in meanwhile) | The same build, green and mottled, a small crest. |
 | 1753 | frenzied-ostard | to do (Scenario; llama stand-in meanwhile) | The same build, red, wild-eyed, spines along the back, foam at the mouth. |
-| 1392 | ophidian-archmage | to do | Ophidians are snake-people: a cobra hood, a scaled humanoid torso on a snake tail. The archmage: violet robes, a glowing orb. |
-| 1378 | ophidian-knight | to do | A snake-man in scale armour with a curved blade and shield, a big tail coiled behind. |
-| 1384 | ophidian-mage | to do | A snake-man in blue robes with a short staff, a smaller hood than the archmage. |
+| 1392 | ophidian-archmage | done | Ophidians are snake-people: a cobra hood, a scaled humanoid torso on a snake tail. The archmage: violet robes, a glowing orb. |
+| 1378 | ophidian-knight | done | A snake-man in scale armour with a curved blade and shield, a big tail coiled behind. |
+| 1384 | ophidian-mage | done | A snake-man in blue robes with a short staff, a smaller hood than the archmage. |
 | 1391 | ophidian-matriarch | to do | The largest ophidian: a wide royal hood, gold ornaments, a long thick tail, regal. |
 | 1370 | ophidian-warrior | to do | A snake-man with a spear and leather harness, green scales. |
 | 1204 | headless-one | to do | A hulking man-shaped thing with no head: a mouth in its chest, long arms, grey flesh; taller than a man. |
