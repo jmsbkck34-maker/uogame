@@ -1,0 +1,3 @@
+- Axe: reduced head and shaft scale and changed the head to shaded grey steel with a dark edge.
+- Staff: added fitted item sprites to all five facings in cast_area and cast_directed.
+- Grips: adjusted staff, bow, axe and blade placement against visible hands in the original drawn guide. Check alignment on the armored bodies in the client.
