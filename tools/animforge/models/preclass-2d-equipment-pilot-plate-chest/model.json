@@ -1,0 +1,9 @@
+{
+  "name": "preclass-2d-equipment-pilot-plate-chest",
+  "body": 2000,
+  "kind": "people",
+  "anchor": [
+    72,
+    82
+  ]
+}

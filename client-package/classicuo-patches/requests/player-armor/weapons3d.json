@@ -34,6 +34,12 @@
    "Buckler": 1996,
    "HeaterShield": 1997,
    "MetalKiteShield": 1997
+  },
+  "1998": {
+   "Broadsword": 2004,
+   "DoubleAxe": 2005,
+   "HeaterShield": 2006,
+   "MetalKiteShield": 2006
   }
  },
  "graphics": {
