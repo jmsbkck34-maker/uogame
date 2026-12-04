@@ -14,16 +14,16 @@ Figures: plain, leather, studded, chainmail, plate, robe. Actions: `stand_twohan
 - [ ] Clean the **pale fringe** around the figure (man's plate, woman's studded).
 
 ## 2. Weapons (man and woman)
-- [ ] **Axe, mace/hammer, crossbow: to the sword's scale.** Never bigger than the torso: a mace about forearm length,
+- [x] **Axe, mace/hammer, crossbow: to the sword's scale.** Never bigger than the torso: a mace about forearm length,
       the axe about the staff's length, the crossbow about the arm's length.
-- [ ] **Metal like the sword:** shaded grey steel with the dark outline, never flat light blue.
+- [x] **Metal like the sword:** shaded grey steel with the dark outline, never flat light blue.
 - [ ] **Held in the hand at the grip in every frame**; nothing floating or sticking out past the hand.
 - [ ] **Kite shield and buckler visible on the off arm in every armed action** (attacks included), hidden only when
       that arm is turned away from the viewer.
-- [ ] **Staff drawn in the cast actions** (`cast_area`, `cast_directed`): casters keep it in hand.
+- [x] **Staff drawn in the cast actions** (`cast_area`, `cast_directed`): casters keep it in hand.
 
 ## 3. Dye
-- [ ] **Man's chainmail:** tint the mail and helmet like the woman's, so only the surcoat is pure grey.
+- [x] **Man's chainmail:** tint the mail and helmet like the woman's, so only the surcoat is pure grey.
 
 ## When done
 Push to the same branches (`art/drawn-round3` ... `art/drawn-round7`), tick the boxes in this file, and write one line
@@ -35,3 +35,9 @@ per fix saying what changed. Then go on to round 8.
 - Size: capped oversized affected poses against each facing's stand height while retaining the foot placement.
 - Pale fringes: darkened bright silhouette-edge pixels in the male Plate set.
 - Male Chainmail dye: separated neutral surcoat pixels from blue-tinted mail and helmet across all 1,020 frames. Client dye verification is pending.
+- Weapon scale: shortened axe, mace and crossbow around the grip on the male and female layers.
+- Metal: replaced the flat pale-blue weapon panels with shaded grey and a dark outline.
+- Grips: moved item origins toward the guide's hands. Some casts, swings and mounted grips still need visual alignment checks.
+- Shields: added armed attacks to both shields and clipped them behind the far arm. Verify against each live body.
+- Casting staff: added item pixels across both casting actions and all five directions on both figures.
+- Branch handoff: male round 3 figure fixes b5ddafcac0, male round 4 equipment 8ee1dd528e, male round 5 equipment f0ae0ff404, female round 6 figures ea4274c240, female round 7 equipment c2c729c031.
