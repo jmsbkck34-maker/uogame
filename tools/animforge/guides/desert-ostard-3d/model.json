@@ -1,0 +1,10 @@
+{
+  "name": "Desert Ostard",
+  "body": 1661,
+  "kind": "animal",
+  "anchor": [
+    62,
+    89
+  ],
+  "note": "Rendered in Blender from a Scenario 3D model, finished by pixel_finish.py"
+}
