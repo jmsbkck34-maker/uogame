@@ -1,77 +1,89 @@
-# The drawn starting figure: draw the armour sets ON THIS (owner, 4 Dec 2026)
+# Drawn starting figure: armour sets, robe and weapons (direction from the owner, 4 Dec 2026)
 
-`male/` and `female/` are the hand-drawn 2D starting figure from before the 3D switch (shirt, trousers, boots), with
+`male/` and `female/` hold the hand-drawn 2D starting figure from before the 3D switch: shirt, trousers and boots,
 every action, facing and frame (1,020 frames each). `drawn-vs-3d.png` shows them next to the 3D figure.
+`ROUND1-REVIEW.md` is your round 1 hand-off.
 
 ## What the owner wants
 
-**Whole new 2D images, drawn like your monsters. Not armour laid over the 3D body, not frames composited or
-recoloured from the 3D renders.** For each armour set, redraw the whole figure wearing that armour, using these
-drawn frames for the pose of every frame:
+The game is moving off the 3D starting figure. In its place:
 
-| Set | Man | Woman |
-|---|---|---|
-| Leather | yes | yes |
-| Studded leather | yes | yes |
-| Chainmail | yes | yes |
-| Plate | yes | yes |
+- **Armour is a whole set, one look.** Four sets: Leather, Studded leather, Chainmail and Plate. **No bone.** For each
+  set you redraw the **entire figure** wearing that armour, by hand, in your monster style, on the drawn poses in this
+  folder. The armour is part of the body: no separate armour pieces.
+- **A robed figure** the same way: a full-length robe drawn over the figure.
+- **Weapons and shields are separate layers** (only the item's pixels), drawn once per figure on the same poses and
+  shared by the plain figure, all four sets and the robe.
+- **Never** lay armour over the 3D body, composite or recolour 3D renders, or use `models/armor3d-*`,
+  `preclass-human` (now 3D) or the reworked 3D palettes.
 
-Four sets only: **no bone**. Each set is one complete body (armour drawn into the figure, no separate pieces).
+Your round 1 (drawn plate man, sword and kite shield) is exactly the look the owner wants: keep that standard.
 
-## Rules
+## Status
 
-- Start from `male/` or `female/`: same actions, facings, frame counts, canvas (144 x 112) and anchor (72, 82), so
-  every move lines up and the sword/shield grips still fit.
-- Draw the armour as part of the figure, in your monster style: strong colour, dark outline, readable shapes at game
-  size (helm, shoulders, gauntlets, mail texture you can see at 60 px).
-- Don't use anything from `models/armor3d-*`, `preclass-human` (now 3D) or the reworked 3D palettes.
-- Put each set in its own model folder, e.g. `models/preclass-drawn-plate-male/` (kind "people"); ask Claude for the
-  body numbers.
+| Done | Body |
+|---|---|
+| Plain drawn man (copied from `male/` by Claude) | 2012 |
+| Plate set, man | 2020 |
+| Sword layer, man | 2024 |
+| Kite shield layer, man | 2026 |
 
-## First step
+## Still to make, in this order
 
-**Plate on the man only.** Show the owner stand, walk, run and one attack in all five facings before doing the rest.
+Show the owner a preview (all five facings: stand, walk, run, one attack) **after every round**, then wait.
 
-## Work order and body numbers (owner, 4 Dec 2026)
+| Round | What | Body (man / woman) | Folder (`models/...-male` / `-female`) |
+|---|---|---|---|
+| 2 | **Robed figure**, man and woman | 2022 / 2023 | `preclass-drawn-robe` |
+| 3 | Leather set, man | 2014 | `preclass-drawn-leather` |
+| 3 | Studded leather set, man | 2016 | `preclass-drawn-studded` |
+| 3 | Chainmail set, man | 2018 | `preclass-drawn-chain` |
+| 4 | Staff layer, man | 2028 | `preclass-drawn-staff` |
+| 4 | Bow layer, man | 2030 | `preclass-drawn-bow` |
+| 4 | Axe layer, man | 2032 | `preclass-drawn-axe` |
+| 4 | Small blade layer, man | 2034 | `preclass-drawn-blade` |
+| 5 | Mace/hammer layer, man | 2036 | `preclass-drawn-mace` |
+| 5 | Crossbow layer, man | 2038 | `preclass-drawn-crossbow` |
+| 5 | Spear layer, man | 2040 | `preclass-drawn-spear` |
+| 5 | Buckler (round shield) layer, man | 2042 | `preclass-drawn-buckler` |
+| 6 | Leather, Studded, Chainmail, Plate sets, woman | 2015, 2017, 2019, 2021 | as above, `-female` |
+| 7 | All ten weapon and shield layers, woman | 2025, 2027, 2029 ... 2043 (the man's number + 1) | as above, `-female` |
 
-Do the rounds in order and show the owner after each. Folder names are fixed so Claude can wire them up.
+The plain drawn woman (2013) is copied from `female/` by Claude: no drawing needed.
 
-### Figures (whole bodies, every action of `male/` / `female/`)
+### Which game items each weapon layer covers
 
-| Body (man / woman) | Folder (`models/...-male` / `-female`) | What |
-|---|---|---|
-| 2012 / 2013 | `preclass-drawn-plain` | the plain drawn figure as it is in this guide (copy it; Claude can do this) |
-| 2014 / 2015 | `preclass-drawn-leather` | leather set |
-| 2016 / 2017 | `preclass-drawn-studded` | studded leather set |
-| 2018 / 2019 | `preclass-drawn-chain` | chainmail set |
-| 2020 / 2021 | `preclass-drawn-plate` | plate set |
-| 2022 / 2023 | `preclass-drawn-robe` | **robed figure**: a full-length robe over the figure, man hood down, woman hood up (as the current robes). Draw the robe in mid greys (light to dark grey, no colour) so the player's dye colours it; skin, hair, boots and belt keep their own colours |
+| Layer | Items |
+|---|---|
+| sword | Broadsword, Katana |
+| kite shield | Metal Kite Shield, Heater Shield |
+| staff | Quarter Staff (and every caster's staff) |
+| bow | Bow |
+| axe | Double Axe |
+| small blade | Dagger, Kryss |
+| mace / hammer | Mace, War Hammer |
+| crossbow | Crossbow, Heavy Crossbow |
+| spear | Spear |
+| buckler | Buckler |
 
-### Weapons and shields (layers: only the item's pixels, on the drawn poses)
+## Rules for every model
 
-One layer per shape per figure; the plain figure, the four sets and the robe all share it. Actions: armed stand
-(`stand_onehanded` or `stand_twohanded`), `walk_armed`, `run_armed`, `walk_warmode`, the item's own attack(s),
-`gethit`, `die1`, `die2` and the matching `onmount_*`. Where the hand is behind the body, leave the weapon hidden
-behind it (draw only what shows).
+- **Figures** (sets, robe): every action, facing and frame count of the matching drawn figure (`male/` or `female/`),
+  canvas 144 x 112, anchor (72, 82), kind "people".
+- **Weapon and shield layers**: only the item's pixels; the actions that hold it (armed stand, `walk_armed`,
+  `run_armed`, `walk_warmode`, its own attack(s), `gethit`, `die1`, `die2`, the matching `onmount_*`) plus transparent
+  frames for the rest, same canvas and anchor, kind "people". Where the hand or item is behind the body, draw only
+  what shows. Grip from the drawn poses, as you did for the sword.
+- **Robe**: drawn in greys (light to dark, no colour) so the player's dye colours it; skin, hair, boots and belt keep
+  their own colours. Man hood down, woman hood up.
+- Style: strong colour, the dark outline, shapes readable at game size (helm, shoulders, gauntlets, mail you can see
+  at 60 px), as in your monsters and the round 1 plate.
+- Run `animforge.py check` before pushing. Push each round to its own branch (`art/drawn-<round>`), with a preview
+  image, and tell Claude the commit.
 
-| Order | Body (man / woman) | Folder (`models/...-male` / `-female`) | Shape | Game items |
-|---|---|---|---|---|
-| 1 | 2024 / 2025 | `preclass-drawn-sword` | sword | Broadsword, Katana |
-| 2 | 2026 / 2027 | `preclass-drawn-kite` | kite shield | Metal Kite Shield, Heater Shield |
-| 3 | 2028 / 2029 | `preclass-drawn-staff` | staff | Quarter Staff (and the casters' staves) |
-| 4 | 2030 / 2031 | `preclass-drawn-bow` | bow | Bow |
-| 5 | 2032 / 2033 | `preclass-drawn-axe` | axe | Double Axe |
-| 6 | 2034 / 2035 | `preclass-drawn-blade` | small blade | Dagger, Kryss |
-| 7 | 2036 / 2037 | `preclass-drawn-mace` | mace / hammer | Mace, War Hammer |
-| 8 | 2038 / 2039 | `preclass-drawn-crossbow` | crossbow | Crossbow, Heavy Crossbow |
-| 9 | 2040 / 2041 | `preclass-drawn-spear` | spear | Spear |
-| 10 | 2042 / 2043 | `preclass-drawn-buckler` | round shield | Buckler |
+## Not yours to do
 
-### Rounds
-
-1. **Plate (man) + sword + kite shield (man).** Stop and show the owner.
-2. Robed figure (man and woman).
-3. Leather, studded, chainmail (man).
-4. Staff, bow, axe, small blade (man).
-5. Mace, crossbow, spear, buckler (man).
-6. Everything again for the woman.
+- Paperdoll pictures: made automatically from each figure. (A hand-drawn large paperdoll picture per set may come
+  later; don't start it.)
+- Wiring the bodies into the game, items, shops and crafting: Claude does that.
+- Not decided yet, so don't do it: redrawing the plain figures' clothes in greys (so dyed shirts and trousers show).
