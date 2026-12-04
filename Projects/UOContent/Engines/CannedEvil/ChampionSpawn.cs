@@ -836,7 +836,18 @@ public partial class ChampionSpawn : Item
         }
     }
 
-    public virtual int MaxSpawn => 250 - GetSubLevel() * 40;
+    // Shard: how many are alive at once scales with the players at the altar too: stock UO keeps up to 250 out for a
+    // big group. Here it's about 15 for one player and 15 more for each player after (75 at five), fewer in the later
+    // sub-levels as in stock, never under 10.
+    public virtual int MaxSpawn
+    {
+        get
+        {
+            var full = 250 - GetSubLevel() * 40;
+            var players = Math.Clamp(PlayersNearby(), 1, 5);
+            return Math.Min(full, Math.Max(10, (int)Math.Round(full * 0.06 * players)));
+        }
+    }
 
     public void Respawn()
     {
