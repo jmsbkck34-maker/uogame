@@ -148,7 +148,7 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1388 | warfowl-saddled | animal | Warfowl from level 50: saddled, rideable |
 | 1962–1964 | cloth3d-preclass-male-shirt, -pants, -shoes | people | 3D clothing layers on the bare pre-class man (build3d.py); do not reuse |
 | 1965–1967 | cloth3d-preclass-female-shirt, -pants, -shoes | people | 3D clothing layers on the bare pre-class woman (build3d.py); do not reuse |
-| Free | 1009, 1013–1025, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399 (but not 1363 or 1388), 1652–1671, 1744–1758, 1763–1859 (1860–1961 are the 3D pre-class bodies, layers and Mixamo NPCs), 1968–1970, 2044–2047 (1998–2011: 2D equipment pilot; 2012–2043: reserved for the drawn starting figure, its sets, robe and weapons, see guides/preclass-2d-drawn) | | Use these for new models |
+| Free | 1009, 1031, 1052, 1059–1061, and the blocks 1336–1348, 1350–1399 (but not 1363 or 1388), 1652–1671, 1744–1758, 1763–1859 (1860–1961 are the 3D pre-class bodies, layers and Mixamo NPCs), 1968–1970, 2044–2047 (1014–1025: reserved for the drawn caster robes and off-hand items; 1998–2011: 2D equipment pilot; 2012–2043: reserved for the drawn starting figure, its sets, robe and weapons, see guides/preclass-2d-drawn) | | Use these for new models |
 | 1100–1102 | innkeeper-a, innkeeper-b, innkeeper-c | people | Innkeeper, 3 colour variants |
 | 1103–1105 | armorer-a, armorer-b, armorer-c | people | Armorer, 3 colour variants |
 | 1106–1108 | weaponsmith-a, weaponsmith-b, weaponsmith-c | people | Weaponsmith, 3 colour variants |

@@ -49,7 +49,16 @@ Show the owner a preview (all five facings: stand, walk, run, one attack) **afte
 | 6 | Leather, Studded, Chainmail, Plate sets, woman | 2015, 2017, 2019, 2021 | as above, `-female` |
 | 7 | All ten weapon and shield layers, woman | 2025, 2027, 2029 ... 2043 (the man's number + 1) | as above, `-female` |
 
-The plain drawn woman (2013) is copied from `female/` by Claude: no drawing needed.
+| 8 | **Mage Robe** (caster tier 2: trimmed, layered, sash, runes on the hem), man and woman | 1014 / 1015 | `preclass-drawn-magerobe` |
+| 8 | **Archmage Regalia** (caster tier 3: high collar, mantle over the shoulders, glowing trim), man and woman | 1016 / 1017 | `preclass-drawn-regalia` |
+| 9 | **Spellbook** off-hand layer (open, held like a shield; Archmage), man and woman | 1018 / 1019 | `preclass-drawn-spellbook` |
+| 9 | **Holy symbol / censer** off-hand layer (Cleric), man and woman | 1020 / 1021 | `preclass-drawn-holysymbol` |
+| 9 | **Lantern** off-hand layer (Summoner), man and woman | 1022 / 1023 | `preclass-drawn-lantern` |
+| 9 | **Bone totem** off-hand layer (Shapeshifter, Beastmaster), man and woman | 1024 / 1025 | `preclass-drawn-totem` |
+
+The plain drawn woman (2013) is copied from `female/` by Claude: no drawing needed. The plain robed figure (round 2)
+is caster tier 1, the **Cloth Robe**; rounds 8 add tiers 2 and 3. Off-hand items are layers like the kite shield:
+only the item's pixels, only on the moves that hold an off-hand item.
 
 ### Which game items each weapon layer covers
 
@@ -75,7 +84,13 @@ The plain drawn woman (2013) is copied from `female/` by Claude: no drawing need
   frames for the rest, same canvas and anchor, kind "people". Where the hand or item is behind the body, draw only
   what shows. Grip from the drawn poses, as you did for the sword.
 - **Robe**: drawn in greys (light to dark, no colour) so the player's dye colours it; skin, hair, boots and belt keep
-  their own colours. Man hood down, woman hood up.
+  their own colours. Man hood down, woman hood up. Same for the Mage Robe and Archmage Regalia (their trim may keep
+  a fixed gold or glow).
+- **Dye on armour sets (owner, 4 Dec): players can dye their set.** The game's dye only colours **pure grey** pixels
+  (red = green = blue). So in every armour set draw the **cloth parts in pure greys**: the plate's tabard and skirt,
+  leather straps and trim, the chainmail's surcoat, sashes and hoods. Everything that must keep its colour (steel,
+  leather, mail, skin, hair, boots) must **not** be pure grey: give steel a slight blue or warm tint. Round 1's plate
+  has a dark red skirt: redraw that skirt in greys.
 - Style: strong colour, the dark outline, shapes readable at game size (helm, shoulders, gauntlets, mail you can see
   at 60 px), as in your monsters and the round 1 plate.
 - Run `animforge.py check` before pushing. Push each round to its own branch (`art/drawn-<round>`), with a preview
