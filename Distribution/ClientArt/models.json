@@ -12159,6 +12159,38 @@
       }
     },
     {
+      "name": "Greater Mongbat",
+      "body": 1855,
+      "kind": "monster",
+      "slot": 159,
+      "drawn": [
+        "attack1",
+        "die1",
+        "gethit1",
+        "stand",
+        "walk"
+      ],
+      "borrowed": {
+        "die2": "die1",
+        "attack2": "attack1",
+        "attack3": "attack1",
+        "misc1": "stand",
+        "misc2": "stand",
+        "misc3": "stand",
+        "stumble": "gethit1",
+        "slapground": "attack1",
+        "cast": "attack1",
+        "misc4": "stand",
+        "gethit2": "gethit1",
+        "gethit3": "gethit1",
+        "fidget1": "stand",
+        "fidget2": "stand",
+        "fly": "walk",
+        "land": "stand",
+        "dieinflight": "die1"
+      }
+    },
+    {
       "name": "preclass-male leather legs (3D armour layer)",
       "body": 1860,
       "kind": "people",
