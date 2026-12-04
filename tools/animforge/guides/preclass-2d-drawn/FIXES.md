@@ -41,3 +41,5 @@ per fix saying what changed. Then go on to round 8.
 - Shields: added armed attacks to both shields and clipped them behind the far arm. Verify against each live body.
 - Casting staff: added item pixels across both casting actions and all five directions on both figures.
 - Branch handoff: male round 3 figure fixes b5ddafcac0, male round 4 equipment 8ee1dd528e, male round 5 equipment f0ae0ff404, female round 6 figures ea4274c240, female round 7 equipment c2c729c031.
+
+- Two-handed redraw: replaced the four listed stances and attacks across all five facings. The new poses use each body's standing scale and guide feet positions. The alternate bow, crossbow and mounted poses are being reviewed separately.
