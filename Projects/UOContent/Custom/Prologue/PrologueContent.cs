@@ -230,9 +230,13 @@ public abstract partial class PrologueNpc : BaseCreature
 [SerializationGenerator(0, false)]
 public partial class KaelinScholar : PrologueNpc
 {
+    public const int ModelBody = 1080; // mage-b, the teal scholar with a book (tools/animforge/models)
+
     [Constructible(AccessLevel.Developer)]
     public KaelinScholar() : base("Kaelin", "the Lycaeum scholar", 0x190)
     {
+        Body = ModelBody;
+        Hue = 0; // a drawn model: a skin hue would tint all of it
         AddItem(new Robe(0x4F2));
         AddItem(new Sandals());
         AddItem(new Spellbook());
@@ -241,8 +245,9 @@ public partial class KaelinScholar : PrologueNpc
     [AfterDeserialization]
     private void AfterDeserialization()
     {
-        Body = 0x190;
+        Body = ModelBody;
         Female = false;
+        Hue = 0;
     }
 
     protected override void Talk(PlayerMobile pm) => pm.SendGump(new KaelinGump(pm, this));
@@ -380,6 +385,7 @@ public partial class ClassMentor : PrologueNpc
     {
         _kind = kind;
         Dress(kind);
+        Look();
     }
 
     private static string MentorName(TalismanKind kind) => kind switch
@@ -397,27 +403,38 @@ public partial class ClassMentor : PrologueNpc
         _                     => "Raven"
     };
 
-    // Mentors of the newer classes wear the shard's own models (tools/animforge/models).
+    // Each mentor wears their class's own player model (tools/animforge/models/*-player*), in their own gender.
+    // The Crafter has no class model, so Hilde keeps the crafter model; an Adventurer mentor is on the 3D pre-class
+    // body, which draws the gear she wears.
     private static int MentorBody(TalismanKind kind) => kind switch
     {
-        TalismanKind.Cleric      => 1006, // cleric
-        TalismanKind.Bard        => 1003, // bard
-        TalismanKind.Beastmaster => 1005, // beastmaster
-        TalismanKind.Summoner    => 1001, // lantern-summoner
-        TalismanKind.Crafter     => 1004, // crafter
-        TalismanKind.Shapeshifter => 1002, // shapeshifter
-        TalismanKind.Archmage or TalismanKind.Assassin => 0x191,
-        _ => 0x190
+        TalismanKind.Archmage     => 1095, // archmage-player-female (Mariah)
+        TalismanKind.Bulwark      => 1075, // bulwark-player (Dupre)
+        TalismanKind.Warlord      => 1088, // warlord-player (Geoffrey)
+        TalismanKind.Hunter       => 1193, // hunter-player-male (Shamino)
+        TalismanKind.Assassin     => 1194, // assassin-player-female (Raven)
+        TalismanKind.Cleric       => 1091, // cleric-player (Sister Ellara)
+        TalismanKind.Bard         => 1092, // bard-player (Iolo)
+        TalismanKind.Beastmaster  => 1093, // beastmaster-player (Wyll)
+        TalismanKind.Summoner     => 1073, // lantern-summoner-people (Morwen)
+        TalismanKind.Shapeshifter => 1094, // shapeshifter-player (Thessaly)
+        TalismanKind.Crafter      => 1004, // crafter (Hilde)
+        _                         => Server.Custom.Creatures.Human3D.BodyFor(true)
     };
 
+    private static bool MentorFemale(TalismanKind kind) => kind is TalismanKind.Archmage or TalismanKind.Assassin
+        or TalismanKind.Cleric or TalismanKind.Summoner or TalismanKind.Shapeshifter or TalismanKind.Crafter
+        or TalismanKind.Adventurer;
+
     [AfterDeserialization]
-    private void AfterDeserialization()
+    private void AfterDeserialization() => Look();
+
+    // A drawn model: a skin hue would tint all of it.
+    private void Look()
     {
-        if (MentorBody(_kind) >= 1000)
-        {
-            Body = MentorBody(_kind);
-            Hue = 0;
-        }
+        Body = MentorBody(_kind);
+        Female = MentorFemale(_kind);
+        Hue = 0;
     }
 
     private void Dress(TalismanKind kind)
@@ -452,8 +469,7 @@ public partial class ClassMentor : PrologueNpc
                 break;
             case TalismanKind.Cleric or TalismanKind.Bard or TalismanKind.Beastmaster or TalismanKind.Summoner
                 or TalismanKind.Crafter or TalismanKind.Shapeshifter:
-                Hue = 0; // drawn model: a skin hue would tint all of it
-                break;
+                break; // their model is drawn in full
             default:
                 AddItem(new StuddedChest());
                 AddItem(new LeatherLegs());
