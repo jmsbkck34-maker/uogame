@@ -90,3 +90,30 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 | 1370 | ophidian-warrior | done | A snake-man with a spear and leather harness, green scales. |
 | 1204 | headless-one | done | A hulking man-shaped thing with no head: a mouth in its chest, long arms, grey flesh; taller than a man. |
 | 1207 | ghoul | done | A gaunt grey-green flesh-eater, long claws, hunched and fast-looking, torn clothes. |
+
+## 5. The Mixamo 3D characters: redraw in 2D (owner, 4 Dec 2026; after the drawn starting figure, rounds 2-9)
+
+These are rendered from Mixamo 3D models and don't match the drawn style. Redraw each **by hand in your monster
+style**, **in its own folder and body number** (overwrite the frames; keep every action, facing and frame count, the
+canvas and the anchor of the current folder). Use the current frames only for pose and timing, as you did for the
+monsters: don't trace or recolour the 3D renders. One at a time, a preview to the owner after the first two.
+
+| Body | Folder | Status | What it should be |
+|---|---|---|---|
+| 1888 | guard-3d | to do | Town guard: open-faced steel helm, mail, a red tabard with a crest, halberd. Every town has them: do this first. |
+| 1956 | brigand-3d | to do | A rough road bandit: patched leather, hood or bandana, a short sword. |
+| 1960 | hired-fighter-3d | to do | A hireable sell-sword: mismatched mail and leather, a sword and round shield. |
+| 1894 | paladin-3d | to do | Hireling paladin: polished plate with a white surcoat and a holy symbol, sword and shield. |
+| 1895 | erika-3d | to do | Hireling ranger/archer: green-brown leathers, a hooded cloak, a longbow. |
+| 1961 | protector-3d | to do | The Protector: a tall heavy armoured defender, tower shield, calm and imposing. |
+| 1957 | cursed-3d | to do | A cursed wanderer: pale, ragged clothes, dark veins, hunched; unsettling, not a zombie. |
+| 1958 | savage-3d | to do | A tribal savage: bone and hide, war paint, a spear or club (savage riders use him too). |
+| 1959 | savage-shaman-3d | to do | The savage shaman: feathered headdress, bones and fetishes, **blue** war paint, a staff. |
+| 1892 | vampire-3d | to do | The Evil Mage Lord: a pale vampiric sorcerer in a high-collared dark robe with red lining. |
+| 1885 | brute-3d | to do | The brute (orc warlord and other brute bosses): a huge armoured brawler, heavy plates, a big weapon. |
+| 1897 | boss-winter-tyrant-3d | to do | Boss: the Winter Tyrant, a horned blue-furred beast, frost on its fur. Boss scale. |
+| 1898 | boss-crypt-queen-3d | to do | Boss: the Crypt Queen, a crowned undead sorceress queen. Boss scale. |
+| 1899 | boss-bone-king-3d | to do | Boss: the Bone King, a gaunt grey warlord in bone armour and a crown. Boss scale. |
+| 1955 | boss-daemon-prince-3d | to do | Boss: the Daemon Prince, a towering horned daemon, bigger and grander than the Balron. Boss scale. |
+
+Order and chaos guards need no art: Claude moves them onto your drawn plate man (2020) at the next deploy.
