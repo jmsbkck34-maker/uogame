@@ -1,0 +1,4 @@
+- Axe, mace and crossbow: scaled around the palm and reworked to shaded grey steel.
+- Grips: checked against visible skin and the historical 2D female hand points; client testing is still needed.
+- Kite and buckler: added all armed attacks and placed the shield on the off arm, clipping behind the far-side silhouette.
+- Staff: all 60 cast_area and cast_directed frames across the five facings have visible staff pixels.
