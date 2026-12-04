@@ -128,3 +128,4 @@ tools/animforge/3d/preclass-female/*.fbx
 # world building: carved map data and real-map previews never go in git (tools/worldgen/CARVING.md)
 tools/worldgen/pieces/
 tools/worldgen/out/
+tools/animforge/3d/ostard/
