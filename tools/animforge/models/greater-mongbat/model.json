@@ -1,0 +1,9 @@
+{
+  "name": "Greater Mongbat",
+  "body": 1855,
+  "kind": "monster",
+  "anchor": [
+    72,
+    82
+  ]
+}

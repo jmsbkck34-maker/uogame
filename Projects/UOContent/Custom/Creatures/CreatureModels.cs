@@ -163,6 +163,7 @@ public static class CreatureModels
         [typeof(RatmanArcher)] = new[] { 1340 },
         [typeof(SnowLeopard)] = new[] { 1341 },
         [typeof(StrongMongbat)] = new[] { 1342 },
+        [typeof(GreaterMongbat)] = new[] { 1855 },
         [typeof(Daemon)] = new[] { 1343 },
         [typeof(IceSnake)] = new[] { 1344 },
         [typeof(TropicalBird)] = new[] { 1345 },

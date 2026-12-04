@@ -301,3 +301,4 @@ Only use numbers this table lists as free or reserved for your model. `animforge
 | 1787 | hydra | animal | Original articulated rig |
 | 1789 | beetle | monster | Original articulated rig |
 | 1792 | insane-dryad | animal | Original articulated rig |
+| 1855 | greater-mongbat | monster | Greater Mongbat with a dedicated flight loop and claw lunge |
