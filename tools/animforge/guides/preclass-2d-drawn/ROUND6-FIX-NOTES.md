@@ -1,0 +1,3 @@
+- Two-handed poses: trimmed detected wooden shafts, cleared detached fragments and capped oversized frames against the standing pose.
+- Studded fringe: darkened bright outer-edge pixels while retaining inner rivets and shading.
+- AnimForge passed for all four models. Check weapon overlap in the client. Some shaft-colored pixels remain where the original item crosses a hand or body.
