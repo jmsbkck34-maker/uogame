@@ -772,10 +772,10 @@ index 3fe3530f7..48cb909fe 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..91e07ec84
+index 000000000..fdf4fe38d
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,782 @@
+@@ -0,0 +1,786 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -1135,6 +1135,10 @@ index 000000000..91e07ec84
 +                {
 +                    _weapon3d[(ushort.Parse(b.Name), w.Name)] = (ushort)w.Value.GetInt32();
 +                }
++
++                // Shard: a body with only held-item layers (the drawn 2D figure and its armour sets) is layered too,
++                // so its weapon and shield draw; worn armour on it isn't drawn (the armour is part of the body).
++                _layered.Add(ushort.Parse(b.Name));
 +            }
 +
 +            if (doc.RootElement.TryGetProperty("graphics", out var gr))

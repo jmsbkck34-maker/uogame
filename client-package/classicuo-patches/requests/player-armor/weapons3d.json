@@ -40,6 +40,18 @@
    "DoubleAxe": 2005,
    "HeaterShield": 2006,
    "MetalKiteShield": 2006
+  },
+  "2012": {
+   "Katana": 2024,
+   "Broadsword": 2024,
+   "HeaterShield": 2026,
+   "MetalKiteShield": 2026
+  },
+  "2020": {
+   "Katana": 2024,
+   "Broadsword": 2024,
+   "HeaterShield": 2026,
+   "MetalKiteShield": 2026
   }
  },
  "graphics": {
