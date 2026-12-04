@@ -1,6 +1,11 @@
-# Drawn male Plate, sword and kite shield review
+# Drawn male Plate, sword and kite shield handoff
 
-- Plate 2020 is a four-action draft: 120 frames across stand, walk, run and one one-handed attack. Its review.json is intentionally excluded from AnimForge. Complete the remaining original guide poses and verify weapon grips before registration.
-- Sword 2024 and kite shield 2026 contain item pixels only. Each has 385 frames on 13 armed, reaction, death and riding actions, plus transparent neutral stand and unarmed walk frames for packing. Armed action counts and the 144 x 112 canvas follow the original drawn male guide.
-- The sword uses the original 2D grip data where available. Other poses use estimated placement. Check both hands and occlusion in the client before mapping these bodies to equipped items.
-- No client or live body mapping is included in this review.
+| Body | Model folder | Contents |
+| --- | --- | --- |
+| 2020 | preclass-drawn-plate-male | Whole armored body |
+| 2024 | preclass-drawn-sword-male | Sword pixels only |
+| 2026 | preclass-drawn-kite-male | Kite shield pixels only |
+
+All three match the 1,020 paths in the original drawn male guide, covering 35 actions and five facings on a 144 x 112 canvas with anchor [72, 82]. Item layers use transparent frames on actions where the item is hidden. Existing visible weapon and shield pixels are unchanged from the review.
+
+The full-repository AnimForge check and isolated three-model pack build passed. Enable the body and item mappings in the test client and check grips, occlusion, and mounted poses before deployment. Sword placement uses the original 2D grip data where available. Other grips are estimated.
