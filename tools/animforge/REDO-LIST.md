@@ -89,4 +89,4 @@ Today: flat blocky shapes with almost no shading. Redraw with proper shading, jo
 | 1391 | ophidian-matriarch | done | The largest ophidian: a wide royal hood, gold ornaments, a long thick tail, regal. |
 | 1370 | ophidian-warrior | done | A snake-man with a spear and leather harness, green scales. |
 | 1204 | headless-one | done | A hulking man-shaped thing with no head: a mouth in its chest, long arms, grey flesh; taller than a man. |
-| 1207 | ghoul | to do | A gaunt grey-green flesh-eater, long claws, hunched and fast-looking, torn clothes. |
+| 1207 | ghoul | done | A gaunt grey-green flesh-eater, long claws, hunched and fast-looking, torn clothes. |
