@@ -26,7 +26,9 @@ OutputBaseFilename={#OutputName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
-UninstallDisplayIcon={app}\ClassicUO\ClassicUO.exe
+UninstallDisplayIcon={app}\shardwalker.ico
+; The Shardwalker crest (template\icon, cut from the logo) for Setup itself, the shortcuts and the uninstall entry.
+SetupIconFile=icon\shardwalker.ico
 UninstallDisplayName={#ShardName}
 CloseApplications=yes
 ; Install or update, decided by Setup (see [Code]): an install it finds is updated in place (no folder question;
@@ -61,11 +63,11 @@ Source: "{#SourceDir}\Server\Saves\*"; DestDir: "{app}\Server\Saves"; Flags: rec
 Source: "{#SourceDir}\ClassicUO\settings.json"; DestDir: "{app}\ClassicUO"; Flags: onlyifdoesntexist
 
 [Icons]
-Name: "{group}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"
-Name: "{group}\Host a game for friends"; Filename: "{app}\Play.cmd"; Parameters: "host"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"
-Name: "{group}\Join a friend's game"; Filename: "{app}\Play.cmd"; Parameters: "join"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"
+Name: "{group}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\shardwalker.ico"
+Name: "{group}\Host a game for friends"; Filename: "{app}\Play.cmd"; Parameters: "host"; WorkingDir: "{app}"; IconFilename: "{app}\shardwalker.ico"
+Name: "{group}\Join a friend's game"; Filename: "{app}\Play.cmd"; Parameters: "join"; WorkingDir: "{app}"; IconFilename: "{app}\shardwalker.ico"
 Name: "{group}\Read me"; Filename: "{app}\README.txt"
-Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\ClassicUO\ClassicUO.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Play {#ShardName}"; Filename: "{app}\Play.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\shardwalker.ico"; Tasks: desktopicon
 
 [UninstallDelete]
 Type: files; Name: "{app}\uo-path.txt"

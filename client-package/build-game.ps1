@@ -1,4 +1,4 @@
-<#
+﻿<#
   Builds the single-player game: one folder (and Setup.exe) with
     ClassicUO\   our client build, settings for the local world
     ClientArt\   creature models and the shard content pack
@@ -131,6 +131,9 @@ if ((Test-Path $built) -and (-not (Test-Path $packaged) -or (Get-Item $built).La
 }
 Copy-Item $packaged (Join-Path $cuoDir "cuo.dll") -Force
 Copy-Item (Join-Path $root "classicuo\ClassicUO-LICENSE.md") $cuoDir -Force
+# The Shardwalker crest: shortcut/uninstall icon in the game folder, and the window icon the client loads.
+Copy-Item (Join-Path $template "icon\shardwalker.ico") $staging -Force
+Copy-Item (Join-Path $template "icon\shardwalker-icon.bmp") $cuoDir -Force
 
 $settings = [ordered]@{
     username = ""; password = ""; ip = "127.0.0.1"; port = $Port; ultimaonlinedirectory = ""

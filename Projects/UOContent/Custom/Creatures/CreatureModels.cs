@@ -314,12 +314,7 @@ public static class CreatureModels
 
         // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
 
-        // Ophidians on the Lizardman (bigger), the Giant Toad smaller, the Hydra on a big Swamp Dragon
-        [typeof(OphidianWarrior)] = (OphidianBody, new[] { 70 }),             // green
-        [typeof(OphidianKnight)] = (OphidianBody, new[] { 1154 }),            // steel grey
-        [typeof(OphidianMage)] = (OphidianBody, new[] { 100 }),               // blue
-        [typeof(OphidianArchmage)] = (OphidianBody, new[] { 15 }),            // violet
-        [typeof(OphidianMatriarch)] = (OphidianMatriarchBody, new[] { 1360 }),// gold
+        // The Giant Toad and Bull Frog on the Scenario frog, the Hydra on a big Swamp Dragon (not yet redrawn)
         [typeof(GiantToad)] = (FrogBody, new[] { 0 }),      // the frog model as drawn (olive)
         [typeof(BullFrog)] = (SmallFrogBody, new[] { 70 }), // smaller, bright green
         [typeof(Hydra)] = (HydraBody, new[] { 387 }),                         // deep teal

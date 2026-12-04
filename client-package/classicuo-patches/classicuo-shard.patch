@@ -7873,6 +7873,47 @@ index a66807fad..f153d8df2 100644
                      var md5Ctx = new MD5Behaviour.MD5Context();
                      MD5Behaviour.Initialize(ref md5Ctx);
                      MD5Behaviour.Update(ref md5Ctx, MemoryMarshal.AsBytes<char>(sum));
+diff --git a/src/ClassicUO.Client/GameController.cs b/src/ClassicUO.Client/GameController.cs
+index 56ae72457..d72724653 100644
+--- a/src/ClassicUO.Client/GameController.cs
++++ b/src/ClassicUO.Client/GameController.cs
+@@ -111,9 +111,36 @@ namespace ClassicUO
+ 
+             _displayScale = DpiScale;
+ 
++            SetShardWindowIcon();
++
+             base.Initialize();
+         }
+ 
++        // Shard: the game window and taskbar show the Shardwalker crest (shardwalker-icon.bmp beside the exe, 32-bit
++        // with transparency) instead of ClassicUO's icon. Without the file the window keeps its usual icon.
++        private unsafe void SetShardWindowIcon()
++        {
++            try
++            {
++                string path = Path.Combine(CUOEnviroment.ExecutablePath, "shardwalker-icon.bmp");
++                if (!File.Exists(path))
++                {
++                    return;
++                }
++
++                IntPtr icon = (IntPtr)SDL_LoadBMP(path);
++                if (icon != IntPtr.Zero)
++                {
++                    SDL_SetWindowIcon(Window.Handle, icon);
++                    SDL_DestroySurface(icon);
++                }
++            }
++            catch (Exception ex)
++            {
++                Log.Warn($"Shard window icon: {ex.Message}");
++            }
++        }
++
+         protected override void LoadContent()
+         {
+             base.LoadContent();
 diff --git a/src/ClassicUO.Client/Network/PacketHandlers.cs b/src/ClassicUO.Client/Network/PacketHandlers.cs
 index aa27630c8..b670c4878 100644
 --- a/src/ClassicUO.Client/Network/PacketHandlers.cs
