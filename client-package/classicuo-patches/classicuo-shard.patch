@@ -2033,7 +2033,7 @@ index 2a7695f8c..e0f0d58ee 100644
              {
                  Gump g = null;
 diff --git a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
-index 813d1ec8c..151cb20c1 100644
+index 813d1ec8c..5ba51e5e5 100644
 --- a/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 +++ b/src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs
 @@ -1,4 +1,4 @@
@@ -2051,7 +2051,7 @@ index 813d1ec8c..151cb20c1 100644
              {
                  body = 0x000D;
              }
-@@ -111,8 +111,52 @@ namespace ClassicUO.Game.UI.Controls
+@@ -111,8 +111,61 @@ namespace ClassicUO.Game.UI.Controls
                  body = 0x000C;
              }
  
@@ -2069,6 +2069,15 @@ index 813d1ec8c..151cb20c1 100644
 +            // Shard: the 3D pre-class bodies show their portrait with the 3D armour, robe and weapons drawn on it
 +            // (each piece's portrait is cut and scaled like the body's, so they line up); other gear is in the slots.
 +            bool doll3D = portrait != 0 && dollBody is 1072 or 1007;
++
++            // Shard diagnostic (temporary): which body and picture the paperdoll drew.
++            try
++            {
++                System.IO.File.AppendAllText(
++                    System.IO.Path.Combine(System.AppContext.BaseDirectory, "Data", "Client", "paperdoll-diag.txt"),
++                    $"{System.DateTime.Now:HH:mm:ss} serial {mobile.Serial:X} graphic {mobile.Graphic} dollBody {dollBody} portrait 0x{portrait:X} doll3D {doll3D}{System.Environment.NewLine}");
++            }
++            catch { }
 +
 +            if (portrait != 0 && !doll3D)
 +            {
@@ -2106,7 +2115,7 @@ index 813d1ec8c..151cb20c1 100644
  
              if (mobile.Graphic == 0x03DB)
              {
-@@ -149,7 +193,7 @@ namespace ClassicUO.Game.UI.Controls
+@@ -149,7 +202,7 @@ namespace ClassicUO.Game.UI.Controls
                  }
              }
  
@@ -2115,7 +2124,7 @@ index 813d1ec8c..151cb20c1 100644
  
              Span<Layer> order = stackalloc Layer[PaperdollOrder.N];
              PaperdollOrder.Build(layerGraphics, altTorso, order);
-@@ -176,9 +220,30 @@ namespace ClassicUO.Game.UI.Controls
+@@ -176,9 +229,30 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          equipItem.Graphic,
                          equipItem.ItemData.AnimID,
@@ -2147,7 +2156,7 @@ index 813d1ec8c..151cb20c1 100644
                      Add(
                          new GumpPicEquipment(
                              _paperDollGump,
-@@ -213,7 +278,7 @@ namespace ClassicUO.Game.UI.Controls
+@@ -213,7 +287,7 @@ namespace ClassicUO.Game.UI.Controls
                          mobile.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.Graphic,
                          Client.Game.UO.GameCursor.ItemHold.ItemData.AnimID,
@@ -2156,7 +2165,7 @@ index 813d1ec8c..151cb20c1 100644
                      );
  
                      Add(
-@@ -310,6 +375,33 @@ namespace ClassicUO.Game.UI.Controls
+@@ -310,6 +384,33 @@ namespace ClassicUO.Game.UI.Controls
              _updateUI = true;
          }
  
@@ -5026,7 +5035,7 @@ index bb40bc8cb..bbe3e7fcb 100644
              if (_useStandardSkillsGump.IsChecked)
              {
 diff --git a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
-index dff3b7402..cba7f5fec 100644
+index dff3b7402..e82c91318 100644
 --- a/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 +++ b/src/ClassicUO.Client/Game/UI/Gumps/PaperdollGump.cs
 @@ -32,9 +32,11 @@ namespace ClassicUO.Game.UI.Gumps
@@ -5155,8 +5164,8 @@ index dff3b7402..cba7f5fec 100644
 +                _slots.Add(new EquipmentSlot(0, rightX, slotY + step * i, right[i], this));
 +            }
 +
-+            Mobile portraitMobile = World.Mobiles.Get(LocalSerial);
-+            if (portraitMobile != null && PaperDollInteractable.ShardPortrait(portraitMobile.Graphic) != 0)
++            // Shard: chest, legs and the rest get slots in every look (the gear look draws them on the doll too,
++            // but a slot shows what's worn and lets it be taken off).
 +            {
 +                Layer[] extra = { Layer.Shirt, Layer.Torso, Layer.Waist, Layer.Legs, Layer.Skirt };
 +                for (int i = 0; i < extra.Length; i++)
