@@ -91,3 +91,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 
 - 4 Dec: town guard (1888) done, merged.
 - 4 Dec: brigand (1956) done, art/redraw-brigand-3d, 588f188727.
+- 4 Dec: paladin (1894) done, art/redraw-paladin-3d, 602c965f5e.
