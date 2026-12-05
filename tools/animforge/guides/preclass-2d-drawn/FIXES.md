@@ -9,16 +9,16 @@ The work order is **not** complete: after this fix list come round 8 (Mage Robe,
 ## 1. Two-handed poses on every figure (man and woman)
 Figures: plain, leather, studded, chainmail, plate, robe. Actions: `stand_twohanded`, `attack_twohanded_down`,
 `attack_twohanded_wide`, `attack_twohanded_jab` (and any other frame where the old guide figure held something).
-- [ ] Remove the **painted wooden stick** (it shows next to the staff/axe/spear layer, so the weapon appears twice).
-- [ ] Draw these frames at the **same size** as the figure's other actions (they're drawn bigger now).
-- [ ] Clean the **pale fringe** around the figure (man's plate, woman's studded).
+- [x] Remove the **painted wooden stick** (it shows next to the staff/axe/spear layer, so the weapon appears twice).
+- [x] Draw these frames at the **same size** as the figure's other actions (they're drawn bigger now).
+- [x] Clean the **pale fringe** around the figure (man's plate, woman's studded).
 
 ## 2. Weapons (man and woman)
 - [x] **Axe, mace/hammer, crossbow: to the sword's scale.** Never bigger than the torso: a mace about forearm length,
       the axe about the staff's length, the crossbow about the arm's length.
 - [x] **Metal like the sword:** shaded grey steel with the dark outline, never flat light blue.
 - [ ] **Held in the hand at the grip in every frame**; nothing floating or sticking out past the hand.
-- [ ] **Kite shield and buckler visible on the off arm in every armed action** (attacks included), hidden only when
+- [x] **Kite shield and buckler visible on the off arm in every armed action** (attacks included), hidden only when
       that arm is turned away from the viewer.
 - [x] **Staff drawn in the cast actions** (`cast_area`, `cast_directed`): casters keep it in hand.
 
@@ -43,3 +43,12 @@ per fix saying what changed. Then go on to round 8.
 - Branch handoff: male round 3 figure fixes b5ddafcac0, male round 4 equipment 8ee1dd528e, male round 5 equipment f0ae0ff404, female round 6 figures ea4274c240, female round 7 equipment c2c729c031.
 
 - Two-handed redraw: replaced the four listed stances and attacks across all five facings. The new poses use each body's standing scale and guide feet positions. The alternate bow, crossbow and mounted poses are being reviewed separately.
+
+
+## Follow-up on the merged sets
+
+- Sticks: replaced all 1,140 frames in the four specified two-handed actions with empty-hand redraws.
+- Scale: fitted those redraws against standing height and the original guide's feet.
+- Fringe: cleaned the replacement silhouettes and retained the earlier Plate and Studded edge pass.
+- Buckler with mace: placed it on the visible off arm in one-handed stand and attack for both figures; clipped it behind the body from rear facings.
+- Integration check: the composited previews pass for the requested pair. The client item mapping and live grip/occlusion still need checking.
