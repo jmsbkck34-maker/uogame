@@ -98,3 +98,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Cursed wanderer (1957) done, art/redraw-cursed-3d, dae05940c7.
 - 5 Dec: Savage (1958) done, art/redraw-savage-3d, 4ebc6dacb2.
 - 5 Dec: Savage shaman (1959) done, art/redraw-savage-shaman-3d, d601c30571.
+- 5 Dec: Evil Mage Lord (1892) done, art/redraw-vampire-3d, a91a593a11.
