@@ -1,6 +1,7 @@
 # Standing orders for the art helper (owner, 4 Dec 2026)
 
 
+
 **Work straight through this whole list without stopping.** Don't wait for approval, don't ask "may I start the
 next one", don't stop to report between items. Finish an item, check it yourself (below), push it, write one line in
 the log at the bottom of this file, and **go straight on to the next**. Only stop if you are truly blocked, and then
@@ -105,3 +106,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Bone King (1899) done, art/redraw-boss-bone-king-3d, cc5270cc23.
 - 5 Dec: Daemon Prince (1955) done, art/redraw-boss-daemon-prince-3d, eab2963145.
 - 5 Dec: Hydra (1787) done, art/redraw-hydra, 62865fa72e.
+- 5 Dec: Savage (1958) attack fringe fix, art/redraw-savage-3d, 1512628604.
