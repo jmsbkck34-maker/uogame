@@ -1,8 +1,6 @@
 # Standing orders for the art helper (owner, 4 Dec 2026)
 
 
-FIX: savage-3d `attack_onehanded` (at least downleft frame 4): faint stray pale pixels around the figure. Clean them in every attack frame and facing, push to `art/redraw-savage-3d`, then carry on.
-
 **Work straight through this whole list without stopping.** Don't wait for approval, don't ask "may I start the
 next one", don't stop to report between items. Finish an item, check it yourself (below), push it, write one line in
 the log at the bottom of this file, and **go straight on to the next**. Only stop if you are truly blocked, and then
@@ -105,3 +103,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Winter Tyrant (1897) done, art/redraw-boss-winter-tyrant-3d, 4a176bec18.
 - 5 Dec: Crypt Queen (1898) done, art/redraw-boss-crypt-queen-3d, ba91d56a45.
 - 5 Dec: Bone King (1899) done, art/redraw-boss-bone-king-3d, cc5270cc23.
+- 5 Dec: Daemon Prince (1955) done, art/redraw-boss-daemon-prince-3d, eab2963145.

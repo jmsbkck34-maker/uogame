@@ -114,6 +114,6 @@ monsters: don't trace or recolour the 3D renders. One at a time, a preview to th
 | 1897 | boss-winter-tyrant-3d | done | Boss: the Winter Tyrant, a horned blue-furred beast, frost on its fur. Boss scale. |
 | 1898 | boss-crypt-queen-3d | done | Boss: the Crypt Queen, a crowned undead sorceress queen. Boss scale. |
 | 1899 | boss-bone-king-3d | done | Boss: the Bone King, a gaunt grey warlord in bone armour and a crown. Boss scale. |
-| 1955 | boss-daemon-prince-3d | to do | Boss: the Daemon Prince, a towering horned daemon, bigger and grander than the Balron. Boss scale. |
+| 1955 | boss-daemon-prince-3d | done | Boss: the Daemon Prince, a towering horned daemon, bigger and grander than the Balron. Boss scale. |
 
 Order and chaos guards need no art: Claude moves them onto your drawn plate man (2020) at the next deploy.
