@@ -104,3 +104,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Crypt Queen (1898) done, art/redraw-boss-crypt-queen-3d, ba91d56a45.
 - 5 Dec: Bone King (1899) done, art/redraw-boss-bone-king-3d, cc5270cc23.
 - 5 Dec: Daemon Prince (1955) done, art/redraw-boss-daemon-prince-3d, eab2963145.
+- 5 Dec: Hydra (1787) done, art/redraw-hydra, 62865fa72e.
