@@ -314,10 +314,9 @@ public static class CreatureModels
 
         // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
 
-        // The Giant Toad and Bull Frog on the Scenario frog, the Hydra on a big Swamp Dragon (not yet redrawn)
+        // The Giant Toad and Bull Frog on the Scenario frog (not yet redrawn)
         [typeof(GiantToad)] = (FrogBody, new[] { 0 }),      // the frog model as drawn (olive)
         [typeof(BullFrog)] = (SmallFrogBody, new[] { 70 }), // smaller, bright green
-        [typeof(Hydra)] = (HydraBody, new[] { 387 }),                         // deep teal
 
         // The red solen worker: no red worker drawn yet, so the Scenario ant in red
         [typeof(RedSolenWorker)] = (SolenWorkerBody, new[] { 39 }),                // red-orange
