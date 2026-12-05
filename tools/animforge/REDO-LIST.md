@@ -101,7 +101,7 @@ monsters: don't trace or recolour the 3D renders. One at a time, a preview to th
 | Body | Folder | Status | What it should be |
 |---|---|---|---|
 | 1888 | guard-3d | done | Town guard: open-faced steel helm, mail, a red tabard with a crest, halberd. Every town has them: do this first. |
-| 1956 | brigand-3d | to do | A rough road bandit: patched leather, hood or bandana, a short sword. |
+| 1956 | brigand-3d | done | A rough road bandit: patched leather, hood or bandana, a short sword. |
 | 1960 | hired-fighter-3d | to do | A hireable sell-sword: mismatched mail and leather, a sword and round shield. |
 | 1894 | paladin-3d | to do | Hireling paladin: polished plate with a white surcoat and a holy symbol, sword and shield. |
 | 1895 | erika-3d | to do | Hireling ranger/archer: green-brown leathers, a hooded cloak, a longbow. |
