@@ -105,7 +105,7 @@ monsters: don't trace or recolour the 3D renders. One at a time, a preview to th
 | 1960 | hired-fighter-3d | done | A hireable sell-sword: mismatched mail and leather, a sword and round shield. |
 | 1894 | paladin-3d | done | Hireling paladin: polished plate with a white surcoat and a holy symbol, sword and shield. |
 | 1895 | erika-3d | done | Hireling ranger/archer: green-brown leathers, a hooded cloak, a longbow. |
-| 1961 | protector-3d | to do | The Protector: a tall heavy armoured defender, tower shield, calm and imposing. |
+| 1961 | protector-3d | done | The Protector: a tall heavy armoured defender, tower shield, calm and imposing. |
 | 1957 | cursed-3d | to do | A cursed wanderer: pale, ragged clothes, dark veins, hunched; unsettling, not a zombie. |
 | 1958 | savage-3d | to do | A tribal savage: bone and hide, war paint, a spear or club (savage riders use him too). |
 | 1959 | savage-shaman-3d | to do | The savage shaman: feathered headdress, bones and fetishes, **blue** war paint, a staff. |
