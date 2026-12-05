@@ -14,132 +14,144 @@
 1011	-1	-1	-1	-1	-1	201	# Bark Bear
 1012	-1	-1	-1	-1	-1	202	# Thorn Drake
 1013	-1	-1	-1	-1	-1	3	# Energy Vortex
-1072	-1	-1	-1	-1	-1	407	# Preclass Human
-1073	-1	-1	-1	-1	-1	408	# Lantern Summoner
-1074	-1	-1	-1	-1	-1	409	# Archmage Player
-1075	-1	-1	-1	-1	-1	410	# Bulwark Player
-1076	-1	-1	-1	-1	-1	411	# Blacksmith A
-1077	-1	-1	-1	-1	-1	412	# Blacksmith B
-1078	-1	-1	-1	-1	-1	413	# Blacksmith C
-1079	-1	-1	-1	-1	-1	414	# Mage A
-1080	-1	-1	-1	-1	-1	415	# Mage B
-1081	-1	-1	-1	-1	-1	416	# Mage C
-1082	-1	-1	-1	-1	-1	417	# Tailor A
-1083	-1	-1	-1	-1	-1	418	# Tailor B
-1084	-1	-1	-1	-1	-1	419	# Tailor C
-1085	-1	-1	-1	-1	-1	420	# Alchemist A
-1086	-1	-1	-1	-1	-1	421	# Alchemist B
-1087	-1	-1	-1	-1	-1	422	# Alchemist C
-1088	-1	-1	-1	-1	-1	423	# Warlord Player
-1089	-1	-1	-1	-1	-1	424	# Hunter Player
-1090	-1	-1	-1	-1	-1	425	# Assassin Player
-1091	-1	-1	-1	-1	-1	426	# Cleric Player
-1092	-1	-1	-1	-1	-1	427	# Bard Player
-1093	-1	-1	-1	-1	-1	428	# Beastmaster Player
-1094	-1	-1	-1	-1	-1	429	# Shapeshifter Player
-1095	-1	-1	-1	-1	-1	430	# Archmage Female Player
-1096	-1	-1	-1	-1	-1	431	# Cleric Male Player
-1097	-1	-1	-1	-1	-1	432	# Summoner Male Player
-1098	-1	-1	-1	-1	-1	433	# Bulwark Female Player
-1099	-1	-1	-1	-1	-1	434	# Warlord Female Player
-1100	-1	-1	-1	-1	-1	435	# Innkeeper A
-1101	-1	-1	-1	-1	-1	436	# Innkeeper B
-1102	-1	-1	-1	-1	-1	437	# Innkeeper C
-1103	-1	-1	-1	-1	-1	438	# Armorer A
-1104	-1	-1	-1	-1	-1	439	# Armorer B
-1105	-1	-1	-1	-1	-1	440	# Armorer C
-1106	-1	-1	-1	-1	-1	441	# Weaponsmith A
-1107	-1	-1	-1	-1	-1	442	# Weaponsmith B
-1108	-1	-1	-1	-1	-1	443	# Weaponsmith C
-1109	-1	-1	-1	-1	-1	444	# Banker A
-1110	-1	-1	-1	-1	-1	445	# Banker B
-1111	-1	-1	-1	-1	-1	446	# Banker C
-1112	-1	-1	-1	-1	-1	447	# Minter A
-1113	-1	-1	-1	-1	-1	448	# Minter B
-1114	-1	-1	-1	-1	-1	449	# Minter C
-1115	-1	-1	-1	-1	-1	450	# Provisioner A
-1116	-1	-1	-1	-1	-1	451	# Provisioner B
-1117	-1	-1	-1	-1	-1	452	# Provisioner C
-1118	-1	-1	-1	-1	-1	453	# Cobbler A
-1119	-1	-1	-1	-1	-1	454	# Cobbler B
-1120	-1	-1	-1	-1	-1	455	# Cobbler C
-1121	-1	-1	-1	-1	-1	456	# Fisherman A
-1122	-1	-1	-1	-1	-1	457	# Fisherman B
-1123	-1	-1	-1	-1	-1	458	# Fisherman C
-1124	-1	-1	-1	-1	-1	459	# Butcher A
-1125	-1	-1	-1	-1	-1	460	# Butcher B
-1126	-1	-1	-1	-1	-1	461	# Butcher C
-1127	-1	-1	-1	-1	-1	462	# Healer A
-1128	-1	-1	-1	-1	-1	463	# Healer B
-1129	-1	-1	-1	-1	-1	464	# Healer C
-1130	-1	-1	-1	-1	-1	465	# Tavernkeeper A
-1131	-1	-1	-1	-1	-1	466	# Tavernkeeper B
-1132	-1	-1	-1	-1	-1	467	# Tavernkeeper C
-1133	-1	-1	-1	-1	-1	468	# Waiter A
-1134	-1	-1	-1	-1	-1	469	# Waiter B
-1135	-1	-1	-1	-1	-1	470	# Waiter C
-1136	-1	-1	-1	-1	-1	471	# Cook A
-1137	-1	-1	-1	-1	-1	472	# Cook B
-1138	-1	-1	-1	-1	-1	473	# Cook C
-1139	-1	-1	-1	-1	-1	474	# Baker A
-1140	-1	-1	-1	-1	-1	475	# Baker B
-1141	-1	-1	-1	-1	-1	476	# Baker C
-1142	-1	-1	-1	-1	-1	477	# Animaltrainer A
-1143	-1	-1	-1	-1	-1	478	# Animaltrainer B
-1144	-1	-1	-1	-1	-1	479	# Animaltrainer C
-1145	-1	-1	-1	-1	-1	480	# Shipwright A
-1146	-1	-1	-1	-1	-1	481	# Shipwright B
-1147	-1	-1	-1	-1	-1	482	# Shipwright C
-1148	-1	-1	-1	-1	-1	483	# Herbalist A
-1149	-1	-1	-1	-1	-1	484	# Herbalist B
-1150	-1	-1	-1	-1	-1	485	# Herbalist C
-1151	-1	-1	-1	-1	-1	486	# Carpenter A
-1152	-1	-1	-1	-1	-1	487	# Carpenter B
-1153	-1	-1	-1	-1	-1	488	# Carpenter C
-1154	-1	-1	-1	-1	-1	489	# Architect A
-1155	-1	-1	-1	-1	-1	490	# Architect B
-1156	-1	-1	-1	-1	-1	491	# Architect C
-1157	-1	-1	-1	-1	-1	492	# Mapmaker A
-1158	-1	-1	-1	-1	-1	493	# Mapmaker B
-1159	-1	-1	-1	-1	-1	494	# Mapmaker C
-1160	-1	-1	-1	-1	-1	495	# Tinker A
-1161	-1	-1	-1	-1	-1	496	# Tinker B
-1162	-1	-1	-1	-1	-1	497	# Tinker C
-1163	-1	-1	-1	-1	-1	498	# Jeweler A
-1164	-1	-1	-1	-1	-1	499	# Jeweler B
-1165	-1	-1	-1	-1	-1	500	# Jeweler C
-1166	-1	-1	-1	-1	-1	501	# Tanner A
-1167	-1	-1	-1	-1	-1	502	# Tanner B
-1168	-1	-1	-1	-1	-1	503	# Tanner C
-1169	-1	-1	-1	-1	-1	504	# Hairstylist A
-1170	-1	-1	-1	-1	-1	505	# Hairstylist B
-1171	-1	-1	-1	-1	-1	506	# Hairstylist C
-1172	-1	-1	-1	-1	-1	507	# Scribe A
-1173	-1	-1	-1	-1	-1	508	# Scribe B
-1174	-1	-1	-1	-1	-1	509	# Scribe C
-1175	-1	-1	-1	-1	-1	510	# Bowyer A
-1176	-1	-1	-1	-1	-1	511	# Bowyer B
-1177	-1	-1	-1	-1	-1	512	# Bowyer C
-1178	-1	-1	-1	-1	-1	513	# Farmer A
-1179	-1	-1	-1	-1	-1	514	# Farmer B
-1180	-1	-1	-1	-1	-1	515	# Farmer C
-1181	-1	-1	-1	-1	-1	516	# Bard Vendor A
-1182	-1	-1	-1	-1	-1	517	# Bard Vendor B
-1183	-1	-1	-1	-1	-1	518	# Bard Vendor C
-1184	-1	-1	-1	-1	-1	519	# Warriorguildmaster A
-1185	-1	-1	-1	-1	-1	520	# Warriorguildmaster B
-1186	-1	-1	-1	-1	-1	521	# Warriorguildmaster C
-1187	-1	-1	-1	-1	-1	522	# Minerguildmaster A
-1188	-1	-1	-1	-1	-1	523	# Minerguildmaster B
-1189	-1	-1	-1	-1	-1	524	# Minerguildmaster C
-1190	-1	-1	-1	-1	-1	525	# Thiefguildmaster A
-1191	-1	-1	-1	-1	-1	526	# Thiefguildmaster B
-1192	-1	-1	-1	-1	-1	527	# Thiefguildmaster C
-1193	-1	-1	-1	-1	-1	528	# Hunter Male Player
-1194	-1	-1	-1	-1	-1	529	# Assassin Female Player
-1195	-1	-1	-1	-1	-1	530	# Bard Female Player
-1196	-1	-1	-1	-1	-1	531	# Beastmaster Female Player
-1197	-1	-1	-1	-1	-1	532	# Shapeshifter Male Player
+1014	-1	-1	-1	-1	-1	407	# Drawn Mage Robe Male
+1015	-1	-1	-1	-1	-1	408	# Drawn Mage Robe Female
+1016	-1	-1	-1	-1	-1	409	# Drawn Archmage Regalia Male
+1017	-1	-1	-1	-1	-1	410	# Drawn Archmage Regalia Female
+1018	-1	-1	-1	-1	-1	411	# Drawn Spellbook Male
+1019	-1	-1	-1	-1	-1	412	# Drawn Spellbook Female
+1020	-1	-1	-1	-1	-1	413	# Drawn Holy Censer Male
+1021	-1	-1	-1	-1	-1	414	# Drawn Holy Censer Female
+1022	-1	-1	-1	-1	-1	415	# Drawn Spirit Lantern Male
+1023	-1	-1	-1	-1	-1	416	# Drawn Spirit Lantern Female
+1024	-1	-1	-1	-1	-1	417	# Drawn Bone Totem Male
+1025	-1	-1	-1	-1	-1	418	# Drawn Bone Totem Female
+1072	-1	-1	-1	-1	-1	419	# Preclass Human
+1073	-1	-1	-1	-1	-1	420	# Lantern Summoner
+1074	-1	-1	-1	-1	-1	421	# Archmage Player
+1075	-1	-1	-1	-1	-1	422	# Bulwark Player
+1076	-1	-1	-1	-1	-1	423	# Blacksmith A
+1077	-1	-1	-1	-1	-1	424	# Blacksmith B
+1078	-1	-1	-1	-1	-1	425	# Blacksmith C
+1079	-1	-1	-1	-1	-1	426	# Mage A
+1080	-1	-1	-1	-1	-1	427	# Mage B
+1081	-1	-1	-1	-1	-1	428	# Mage C
+1082	-1	-1	-1	-1	-1	429	# Tailor A
+1083	-1	-1	-1	-1	-1	430	# Tailor B
+1084	-1	-1	-1	-1	-1	431	# Tailor C
+1085	-1	-1	-1	-1	-1	432	# Alchemist A
+1086	-1	-1	-1	-1	-1	433	# Alchemist B
+1087	-1	-1	-1	-1	-1	434	# Alchemist C
+1088	-1	-1	-1	-1	-1	435	# Warlord Player
+1089	-1	-1	-1	-1	-1	436	# Hunter Player
+1090	-1	-1	-1	-1	-1	437	# Assassin Player
+1091	-1	-1	-1	-1	-1	438	# Cleric Player
+1092	-1	-1	-1	-1	-1	439	# Bard Player
+1093	-1	-1	-1	-1	-1	440	# Beastmaster Player
+1094	-1	-1	-1	-1	-1	441	# Shapeshifter Player
+1095	-1	-1	-1	-1	-1	442	# Archmage Female Player
+1096	-1	-1	-1	-1	-1	443	# Cleric Male Player
+1097	-1	-1	-1	-1	-1	444	# Summoner Male Player
+1098	-1	-1	-1	-1	-1	445	# Bulwark Female Player
+1099	-1	-1	-1	-1	-1	446	# Warlord Female Player
+1100	-1	-1	-1	-1	-1	447	# Innkeeper A
+1101	-1	-1	-1	-1	-1	448	# Innkeeper B
+1102	-1	-1	-1	-1	-1	449	# Innkeeper C
+1103	-1	-1	-1	-1	-1	450	# Armorer A
+1104	-1	-1	-1	-1	-1	451	# Armorer B
+1105	-1	-1	-1	-1	-1	452	# Armorer C
+1106	-1	-1	-1	-1	-1	453	# Weaponsmith A
+1107	-1	-1	-1	-1	-1	454	# Weaponsmith B
+1108	-1	-1	-1	-1	-1	455	# Weaponsmith C
+1109	-1	-1	-1	-1	-1	456	# Banker A
+1110	-1	-1	-1	-1	-1	457	# Banker B
+1111	-1	-1	-1	-1	-1	458	# Banker C
+1112	-1	-1	-1	-1	-1	459	# Minter A
+1113	-1	-1	-1	-1	-1	460	# Minter B
+1114	-1	-1	-1	-1	-1	461	# Minter C
+1115	-1	-1	-1	-1	-1	462	# Provisioner A
+1116	-1	-1	-1	-1	-1	463	# Provisioner B
+1117	-1	-1	-1	-1	-1	464	# Provisioner C
+1118	-1	-1	-1	-1	-1	465	# Cobbler A
+1119	-1	-1	-1	-1	-1	466	# Cobbler B
+1120	-1	-1	-1	-1	-1	467	# Cobbler C
+1121	-1	-1	-1	-1	-1	468	# Fisherman A
+1122	-1	-1	-1	-1	-1	469	# Fisherman B
+1123	-1	-1	-1	-1	-1	470	# Fisherman C
+1124	-1	-1	-1	-1	-1	471	# Butcher A
+1125	-1	-1	-1	-1	-1	472	# Butcher B
+1126	-1	-1	-1	-1	-1	473	# Butcher C
+1127	-1	-1	-1	-1	-1	474	# Healer A
+1128	-1	-1	-1	-1	-1	475	# Healer B
+1129	-1	-1	-1	-1	-1	476	# Healer C
+1130	-1	-1	-1	-1	-1	477	# Tavernkeeper A
+1131	-1	-1	-1	-1	-1	478	# Tavernkeeper B
+1132	-1	-1	-1	-1	-1	479	# Tavernkeeper C
+1133	-1	-1	-1	-1	-1	480	# Waiter A
+1134	-1	-1	-1	-1	-1	481	# Waiter B
+1135	-1	-1	-1	-1	-1	482	# Waiter C
+1136	-1	-1	-1	-1	-1	483	# Cook A
+1137	-1	-1	-1	-1	-1	484	# Cook B
+1138	-1	-1	-1	-1	-1	485	# Cook C
+1139	-1	-1	-1	-1	-1	486	# Baker A
+1140	-1	-1	-1	-1	-1	487	# Baker B
+1141	-1	-1	-1	-1	-1	488	# Baker C
+1142	-1	-1	-1	-1	-1	489	# Animaltrainer A
+1143	-1	-1	-1	-1	-1	490	# Animaltrainer B
+1144	-1	-1	-1	-1	-1	491	# Animaltrainer C
+1145	-1	-1	-1	-1	-1	492	# Shipwright A
+1146	-1	-1	-1	-1	-1	493	# Shipwright B
+1147	-1	-1	-1	-1	-1	494	# Shipwright C
+1148	-1	-1	-1	-1	-1	495	# Herbalist A
+1149	-1	-1	-1	-1	-1	496	# Herbalist B
+1150	-1	-1	-1	-1	-1	497	# Herbalist C
+1151	-1	-1	-1	-1	-1	498	# Carpenter A
+1152	-1	-1	-1	-1	-1	499	# Carpenter B
+1153	-1	-1	-1	-1	-1	500	# Carpenter C
+1154	-1	-1	-1	-1	-1	501	# Architect A
+1155	-1	-1	-1	-1	-1	502	# Architect B
+1156	-1	-1	-1	-1	-1	503	# Architect C
+1157	-1	-1	-1	-1	-1	504	# Mapmaker A
+1158	-1	-1	-1	-1	-1	505	# Mapmaker B
+1159	-1	-1	-1	-1	-1	506	# Mapmaker C
+1160	-1	-1	-1	-1	-1	507	# Tinker A
+1161	-1	-1	-1	-1	-1	508	# Tinker B
+1162	-1	-1	-1	-1	-1	509	# Tinker C
+1163	-1	-1	-1	-1	-1	510	# Jeweler A
+1164	-1	-1	-1	-1	-1	511	# Jeweler B
+1165	-1	-1	-1	-1	-1	512	# Jeweler C
+1166	-1	-1	-1	-1	-1	513	# Tanner A
+1167	-1	-1	-1	-1	-1	514	# Tanner B
+1168	-1	-1	-1	-1	-1	515	# Tanner C
+1169	-1	-1	-1	-1	-1	516	# Hairstylist A
+1170	-1	-1	-1	-1	-1	517	# Hairstylist B
+1171	-1	-1	-1	-1	-1	518	# Hairstylist C
+1172	-1	-1	-1	-1	-1	519	# Scribe A
+1173	-1	-1	-1	-1	-1	520	# Scribe B
+1174	-1	-1	-1	-1	-1	521	# Scribe C
+1175	-1	-1	-1	-1	-1	522	# Bowyer A
+1176	-1	-1	-1	-1	-1	523	# Bowyer B
+1177	-1	-1	-1	-1	-1	524	# Bowyer C
+1178	-1	-1	-1	-1	-1	525	# Farmer A
+1179	-1	-1	-1	-1	-1	526	# Farmer B
+1180	-1	-1	-1	-1	-1	527	# Farmer C
+1181	-1	-1	-1	-1	-1	528	# Bard Vendor A
+1182	-1	-1	-1	-1	-1	529	# Bard Vendor B
+1183	-1	-1	-1	-1	-1	530	# Bard Vendor C
+1184	-1	-1	-1	-1	-1	531	# Warriorguildmaster A
+1185	-1	-1	-1	-1	-1	532	# Warriorguildmaster B
+1186	-1	-1	-1	-1	-1	533	# Warriorguildmaster C
+1187	-1	-1	-1	-1	-1	534	# Minerguildmaster A
+1188	-1	-1	-1	-1	-1	535	# Minerguildmaster B
+1189	-1	-1	-1	-1	-1	536	# Minerguildmaster C
+1190	-1	-1	-1	-1	-1	537	# Thiefguildmaster A
+1191	-1	-1	-1	-1	-1	538	# Thiefguildmaster B
+1192	-1	-1	-1	-1	-1	539	# Thiefguildmaster C
+1193	-1	-1	-1	-1	-1	540	# Hunter Male Player
+1194	-1	-1	-1	-1	-1	541	# Assassin Female Player
+1195	-1	-1	-1	-1	-1	542	# Bard Female Player
+1196	-1	-1	-1	-1	-1	543	# Beastmaster Female Player
+1197	-1	-1	-1	-1	-1	544	# Shapeshifter Male Player
 1198	-1	-1	-1	-1	-1	4	# Orc
 1199	-1	-1	-1	-1	-1	5	# Ettin
 1200	-1	-1	-1	-1	-1	6	# Troll
@@ -325,121 +337,163 @@
 1811	-1	-1	-1	-1	-1	144	# Black Solen Queen
 1813	-1	-1	-1	-1	-1	145	# Ancient Wyrm
 1814	-1	-1	-1	-1	-1	146	# White Wyrm
-1840	-1	-1	-1	-1	-1	147	# Greater Imp
-1841	-1	-1	-1	-1	-1	148	# Terathan (spider stand-in)
-1842	-1	-1	-1	-1	-1	149	# Terathan Elder (spider stand-in)
-1843	-1	-1	-1	-1	-1	150	# Ophidian (lizardman stand-in)
-1844	-1	-1	-1	-1	-1	151	# Ophidian Matriarch (lizardman stand-in)
-1845	-1	-1	-1	-1	-1	152	# Giant Toad (75%)
-1846	-1	-1	-1	-1	-1	153	# Hydra (swamp dragon stand-in)
-1847	-1	-1	-1	-1	-1	154	# Solen Worker
-1848	-1	-1	-1	-1	-1	155	# Solen Warrior
-1849	-1	-1	-1	-1	-1	156	# Solen Queen
-1850	-1	-1	-1	-1	-1	157	# Frog
-1851	-1	-1	-1	-1	-1	158	# Frog (small)
+1815	-1	-1	-1	-1	-1	147	# Red Solen Worker
+1840	-1	-1	-1	-1	-1	148	# Greater Imp
+1841	-1	-1	-1	-1	-1	149	# Terathan (spider stand-in)
+1842	-1	-1	-1	-1	-1	150	# Terathan Elder (spider stand-in)
+1843	-1	-1	-1	-1	-1	151	# Ophidian (lizardman stand-in)
+1844	-1	-1	-1	-1	-1	152	# Ophidian Matriarch (lizardman stand-in)
+1845	-1	-1	-1	-1	-1	153	# Giant Toad (75%)
+1846	-1	-1	-1	-1	-1	154	# Hydra (swamp dragon stand-in)
+1847	-1	-1	-1	-1	-1	155	# Solen Worker
+1848	-1	-1	-1	-1	-1	156	# Solen Warrior
+1849	-1	-1	-1	-1	-1	157	# Solen Queen
+1850	-1	-1	-1	-1	-1	158	# Frog
+1851	-1	-1	-1	-1	-1	159	# Frog (small)
 1852	-1	-1	-1	-1	-1	245	# Moss Wolf form
 1853	-1	-1	-1	-1	-1	246	# Bark Bear form
 1854	-1	-1	-1	-1	-1	247	# Thorn Drake form
-1855	-1	-1	-1	-1	-1	159	# Greater Mongbat
-1860	-1	-1	-1	-1	-1	533	# preclass-male leather legs (3D armour layer)
-1861	-1	-1	-1	-1	-1	534	# preclass-male leather chest (3D armour layer)
-1862	-1	-1	-1	-1	-1	535	# preclass-male leather arms (3D armour layer)
-1863	-1	-1	-1	-1	-1	536	# preclass-male leather hands (3D armour layer)
-1864	-1	-1	-1	-1	-1	537	# preclass-male leather head (3D armour layer)
-1865	-1	-1	-1	-1	-1	538	# preclass-male studded legs (3D armour layer)
-1866	-1	-1	-1	-1	-1	539	# preclass-male studded chest (3D armour layer)
-1867	-1	-1	-1	-1	-1	540	# preclass-male studded arms (3D armour layer)
-1868	-1	-1	-1	-1	-1	541	# preclass-male studded hands (3D armour layer)
-1869	-1	-1	-1	-1	-1	542	# preclass-male studded head (3D armour layer)
-1870	-1	-1	-1	-1	-1	543	# preclass-male chain legs (3D armour layer)
-1871	-1	-1	-1	-1	-1	544	# preclass-male chain chest (3D armour layer)
-1872	-1	-1	-1	-1	-1	545	# preclass-male chain arms (3D armour layer)
-1873	-1	-1	-1	-1	-1	546	# preclass-male chain hands (3D armour layer)
-1874	-1	-1	-1	-1	-1	547	# preclass-male chain head (3D armour layer)
-1875	-1	-1	-1	-1	-1	548	# preclass-male plate legs (3D armour layer)
-1876	-1	-1	-1	-1	-1	549	# preclass-male plate chest (3D armour layer)
-1877	-1	-1	-1	-1	-1	550	# preclass-male plate arms (3D armour layer)
-1878	-1	-1	-1	-1	-1	551	# preclass-male plate hands (3D armour layer)
-1879	-1	-1	-1	-1	-1	552	# preclass-male plate head (3D armour layer)
-1880	-1	-1	-1	-1	-1	553	# preclass-male bone legs (3D armour layer)
-1881	-1	-1	-1	-1	-1	554	# preclass-male bone chest (3D armour layer)
-1882	-1	-1	-1	-1	-1	555	# preclass-male bone arms (3D armour layer)
-1883	-1	-1	-1	-1	-1	556	# preclass-male bone hands (3D armour layer)
-1884	-1	-1	-1	-1	-1	557	# preclass-male bone head (3D armour layer)
-1885	-1	-1	-1	-1	-1	558	# Brute (3D monster base)
-1886	-1	-1	-1	-1	-1	559	# preclass-male robe (3D clothing layer)
-1887	-1	-1	-1	-1	-1	560	# preclass-female robe (3D clothing layer)
-1888	-1	-1	-1	-1	-1	561	# Castle guard (Mixamo, town guards)
-1889	-1	-1	-1	-1	-1	562	# Orcs (Mixamo Warrok)
-1890	-1	-1	-1	-1	-1	563	# Ogres (Mixamo Mutant)
-1891	-1	-1	-1	-1	-1	564	# Zombies and ghouls (Mixamo)
-1892	-1	-1	-1	-1	-1	565	# Evil mage lords (Mixamo Vampire)
-1893	-1	-1	-1	-1	-1	566	# Rotting corpses (Mixamo Parasite)
-1894	-1	-1	-1	-1	-1	567	# Paladin hirelings (Mixamo, own sword and shield)
-1895	-1	-1	-1	-1	-1	568	# Ranger hirelings (Mixamo Erika, own bow)
-1896	-1	-1	-1	-1	-1	569	# Pumpkin hulk (Mixamo, a Halloween boss)
-1897	-1	-1	-1	-1	-1	570	# the Winter Tyrant (Mixamo)
-1898	-1	-1	-1	-1	-1	571	# the Crypt Queen (Mixamo)
-1899	-1	-1	-1	-1	-1	572	# the Bone King (Mixamo)
-1930	-1	-1	-1	-1	-1	573	# preclass-female leather legs (3D armour layer)
-1931	-1	-1	-1	-1	-1	574	# preclass-female leather chest (3D armour layer)
-1932	-1	-1	-1	-1	-1	575	# preclass-female leather arms (3D armour layer)
-1933	-1	-1	-1	-1	-1	576	# preclass-female leather hands (3D armour layer)
-1934	-1	-1	-1	-1	-1	577	# preclass-female leather head (3D armour layer)
-1935	-1	-1	-1	-1	-1	578	# preclass-female studded legs (3D armour layer)
-1936	-1	-1	-1	-1	-1	579	# preclass-female studded chest (3D armour layer)
-1937	-1	-1	-1	-1	-1	580	# preclass-female studded arms (3D armour layer)
-1938	-1	-1	-1	-1	-1	581	# preclass-female studded hands (3D armour layer)
-1939	-1	-1	-1	-1	-1	582	# preclass-female studded head (3D armour layer)
-1940	-1	-1	-1	-1	-1	583	# preclass-female chain legs (3D armour layer)
-1941	-1	-1	-1	-1	-1	584	# preclass-female chain chest (3D armour layer)
-1942	-1	-1	-1	-1	-1	585	# preclass-female chain arms (3D armour layer)
-1943	-1	-1	-1	-1	-1	586	# preclass-female chain hands (3D armour layer)
-1944	-1	-1	-1	-1	-1	587	# preclass-female chain head (3D armour layer)
-1945	-1	-1	-1	-1	-1	588	# preclass-female plate legs (3D armour layer)
-1946	-1	-1	-1	-1	-1	589	# preclass-female plate chest (3D armour layer)
-1947	-1	-1	-1	-1	-1	590	# preclass-female plate arms (3D armour layer)
-1948	-1	-1	-1	-1	-1	591	# preclass-female plate hands (3D armour layer)
-1949	-1	-1	-1	-1	-1	592	# preclass-female plate head (3D armour layer)
-1950	-1	-1	-1	-1	-1	593	# preclass-female bone legs (3D armour layer)
-1951	-1	-1	-1	-1	-1	594	# preclass-female bone chest (3D armour layer)
-1952	-1	-1	-1	-1	-1	595	# preclass-female bone arms (3D armour layer)
-1953	-1	-1	-1	-1	-1	596	# preclass-female bone hands (3D armour layer)
-1954	-1	-1	-1	-1	-1	597	# preclass-female bone head (3D armour layer)
-1955	-1	-1	-1	-1	-1	598	# the Daemon Prince (Mixamo)
-1956	-1	-1	-1	-1	-1	599	# Brigands (Mixamo prebuilt)
-1957	-1	-1	-1	-1	-1	600	# the Cursed (Mixamo prebuilt)
-1958	-1	-1	-1	-1	-1	601	# Savages and savage riders (Mixamo prebuilt)
-1959	-1	-1	-1	-1	-1	602	# Savage shamans (Mixamo prebuilt)
-1960	-1	-1	-1	-1	-1	603	# Hired fighters (Mixamo prebuilt)
-1961	-1	-1	-1	-1	-1	604	# Protectors (Mixamo prebuilt)
-1962	-1	-1	-1	-1	-1	605	# preclass-male shirt (3D clothing layer)
-1963	-1	-1	-1	-1	-1	606	# preclass-male pants (3D clothing layer)
-1964	-1	-1	-1	-1	-1	607	# preclass-male shoes (3D clothing layer)
-1965	-1	-1	-1	-1	-1	608	# preclass-female shirt (3D clothing layer)
-1966	-1	-1	-1	-1	-1	609	# preclass-female pants (3D clothing layer)
-1967	-1	-1	-1	-1	-1	610	# preclass-female shoes (3D clothing layer)
-1974	-1	-1	-1	-1	-1	611	# preclass-male katana (3D weapon layer)
-1975	-1	-1	-1	-1	-1	612	# preclass-male sword (3D weapon layer)
-1976	-1	-1	-1	-1	-1	613	# preclass-male dagger (3D weapon layer)
-1977	-1	-1	-1	-1	-1	614	# preclass-male mace (3D weapon layer)
-1978	-1	-1	-1	-1	-1	615	# preclass-male hammer (3D weapon layer)
-1979	-1	-1	-1	-1	-1	616	# preclass-male axe2 (3D weapon layer)
-1980	-1	-1	-1	-1	-1	617	# preclass-male staff (3D weapon layer)
-1981	-1	-1	-1	-1	-1	618	# preclass-male spear (3D weapon layer)
-1982	-1	-1	-1	-1	-1	619	# preclass-male bow (3D weapon layer)
-1983	-1	-1	-1	-1	-1	620	# preclass-male crossbow (3D weapon layer)
-1984	-1	-1	-1	-1	-1	621	# preclass-male shield_round (3D weapon layer)
-1985	-1	-1	-1	-1	-1	622	# preclass-male shield_kite (3D weapon layer)
-1986	-1	-1	-1	-1	-1	623	# preclass-female katana (3D weapon layer)
-1987	-1	-1	-1	-1	-1	624	# preclass-female sword (3D weapon layer)
-1988	-1	-1	-1	-1	-1	625	# preclass-female dagger (3D weapon layer)
-1989	-1	-1	-1	-1	-1	626	# preclass-female mace (3D weapon layer)
-1990	-1	-1	-1	-1	-1	627	# preclass-female hammer (3D weapon layer)
-1991	-1	-1	-1	-1	-1	628	# preclass-female axe2 (3D weapon layer)
-1992	-1	-1	-1	-1	-1	629	# preclass-female staff (3D weapon layer)
-1993	-1	-1	-1	-1	-1	630	# preclass-female spear (3D weapon layer)
-1994	-1	-1	-1	-1	-1	631	# preclass-female bow (3D weapon layer)
-1995	-1	-1	-1	-1	-1	632	# preclass-female crossbow (3D weapon layer)
-1996	-1	-1	-1	-1	-1	633	# preclass-female shield_round (3D weapon layer)
-1997	-1	-1	-1	-1	-1	634	# preclass-female shield_kite (3D weapon layer)
+1855	-1	-1	-1	-1	-1	160	# Greater Mongbat
+1860	-1	-1	-1	-1	-1	545	# preclass-male leather legs (3D armour layer)
+1861	-1	-1	-1	-1	-1	546	# preclass-male leather chest (3D armour layer)
+1862	-1	-1	-1	-1	-1	547	# preclass-male leather arms (3D armour layer)
+1863	-1	-1	-1	-1	-1	548	# preclass-male leather hands (3D armour layer)
+1864	-1	-1	-1	-1	-1	549	# preclass-male leather head (3D armour layer)
+1865	-1	-1	-1	-1	-1	550	# preclass-male studded legs (3D armour layer)
+1866	-1	-1	-1	-1	-1	551	# preclass-male studded chest (3D armour layer)
+1867	-1	-1	-1	-1	-1	552	# preclass-male studded arms (3D armour layer)
+1868	-1	-1	-1	-1	-1	553	# preclass-male studded hands (3D armour layer)
+1869	-1	-1	-1	-1	-1	554	# preclass-male studded head (3D armour layer)
+1870	-1	-1	-1	-1	-1	555	# preclass-male chain legs (3D armour layer)
+1871	-1	-1	-1	-1	-1	556	# preclass-male chain chest (3D armour layer)
+1872	-1	-1	-1	-1	-1	557	# preclass-male chain arms (3D armour layer)
+1873	-1	-1	-1	-1	-1	558	# preclass-male chain hands (3D armour layer)
+1874	-1	-1	-1	-1	-1	559	# preclass-male chain head (3D armour layer)
+1875	-1	-1	-1	-1	-1	560	# preclass-male plate legs (3D armour layer)
+1876	-1	-1	-1	-1	-1	561	# preclass-male plate chest (3D armour layer)
+1877	-1	-1	-1	-1	-1	562	# preclass-male plate arms (3D armour layer)
+1878	-1	-1	-1	-1	-1	563	# preclass-male plate hands (3D armour layer)
+1879	-1	-1	-1	-1	-1	564	# preclass-male plate head (3D armour layer)
+1880	-1	-1	-1	-1	-1	565	# preclass-male bone legs (3D armour layer)
+1881	-1	-1	-1	-1	-1	566	# preclass-male bone chest (3D armour layer)
+1882	-1	-1	-1	-1	-1	567	# preclass-male bone arms (3D armour layer)
+1883	-1	-1	-1	-1	-1	568	# preclass-male bone hands (3D armour layer)
+1884	-1	-1	-1	-1	-1	569	# preclass-male bone head (3D armour layer)
+1885	-1	-1	-1	-1	-1	570	# Drawn Brute
+1886	-1	-1	-1	-1	-1	571	# preclass-male robe (3D clothing layer)
+1887	-1	-1	-1	-1	-1	572	# preclass-female robe (3D clothing layer)
+1888	-1	-1	-1	-1	-1	573	# Drawn town guard
+1889	-1	-1	-1	-1	-1	574	# Orcs (Mixamo Warrok)
+1890	-1	-1	-1	-1	-1	575	# Ogres (Mixamo Mutant)
+1891	-1	-1	-1	-1	-1	576	# Zombies and ghouls (Mixamo)
+1892	-1	-1	-1	-1	-1	577	# Drawn Evil Mage Lord
+1893	-1	-1	-1	-1	-1	578	# Rotting corpses (Mixamo Parasite)
+1894	-1	-1	-1	-1	-1	579	# Drawn paladin hireling
+1895	-1	-1	-1	-1	-1	580	# Drawn ranger hireling
+1896	-1	-1	-1	-1	-1	581	# Pumpkin hulk (Mixamo, a Halloween boss)
+1897	-1	-1	-1	-1	-1	582	# Drawn Winter Tyrant
+1898	-1	-1	-1	-1	-1	583	# Drawn Crypt Queen
+1899	-1	-1	-1	-1	-1	584	# Drawn Bone King
+1930	-1	-1	-1	-1	-1	585	# preclass-female leather legs (3D armour layer)
+1931	-1	-1	-1	-1	-1	586	# preclass-female leather chest (3D armour layer)
+1932	-1	-1	-1	-1	-1	587	# preclass-female leather arms (3D armour layer)
+1933	-1	-1	-1	-1	-1	588	# preclass-female leather hands (3D armour layer)
+1934	-1	-1	-1	-1	-1	589	# preclass-female leather head (3D armour layer)
+1935	-1	-1	-1	-1	-1	590	# preclass-female studded legs (3D armour layer)
+1936	-1	-1	-1	-1	-1	591	# preclass-female studded chest (3D armour layer)
+1937	-1	-1	-1	-1	-1	592	# preclass-female studded arms (3D armour layer)
+1938	-1	-1	-1	-1	-1	593	# preclass-female studded hands (3D armour layer)
+1939	-1	-1	-1	-1	-1	594	# preclass-female studded head (3D armour layer)
+1940	-1	-1	-1	-1	-1	595	# preclass-female chain legs (3D armour layer)
+1941	-1	-1	-1	-1	-1	596	# preclass-female chain chest (3D armour layer)
+1942	-1	-1	-1	-1	-1	597	# preclass-female chain arms (3D armour layer)
+1943	-1	-1	-1	-1	-1	598	# preclass-female chain hands (3D armour layer)
+1944	-1	-1	-1	-1	-1	599	# preclass-female chain head (3D armour layer)
+1945	-1	-1	-1	-1	-1	600	# preclass-female plate legs (3D armour layer)
+1946	-1	-1	-1	-1	-1	601	# preclass-female plate chest (3D armour layer)
+1947	-1	-1	-1	-1	-1	602	# preclass-female plate arms (3D armour layer)
+1948	-1	-1	-1	-1	-1	603	# preclass-female plate hands (3D armour layer)
+1949	-1	-1	-1	-1	-1	604	# preclass-female plate head (3D armour layer)
+1950	-1	-1	-1	-1	-1	605	# preclass-female bone legs (3D armour layer)
+1951	-1	-1	-1	-1	-1	606	# preclass-female bone chest (3D armour layer)
+1952	-1	-1	-1	-1	-1	607	# preclass-female bone arms (3D armour layer)
+1953	-1	-1	-1	-1	-1	608	# preclass-female bone hands (3D armour layer)
+1954	-1	-1	-1	-1	-1	609	# preclass-female bone head (3D armour layer)
+1955	-1	-1	-1	-1	-1	610	# Drawn Daemon Prince
+1956	-1	-1	-1	-1	-1	611	# Drawn brigand
+1957	-1	-1	-1	-1	-1	612	# Drawn Cursed wanderer
+1958	-1	-1	-1	-1	-1	613	# Drawn Savage
+1959	-1	-1	-1	-1	-1	614	# Drawn Savage shaman
+1960	-1	-1	-1	-1	-1	615	# Drawn hired fighter
+1961	-1	-1	-1	-1	-1	616	# Drawn Protector
+1962	-1	-1	-1	-1	-1	617	# preclass-male shirt (3D clothing layer)
+1963	-1	-1	-1	-1	-1	618	# preclass-male pants (3D clothing layer)
+1964	-1	-1	-1	-1	-1	619	# preclass-male shoes (3D clothing layer)
+1965	-1	-1	-1	-1	-1	620	# preclass-female shirt (3D clothing layer)
+1966	-1	-1	-1	-1	-1	621	# preclass-female pants (3D clothing layer)
+1967	-1	-1	-1	-1	-1	622	# preclass-female shoes (3D clothing layer)
+1974	-1	-1	-1	-1	-1	623	# preclass-male katana (3D weapon layer)
+1975	-1	-1	-1	-1	-1	624	# preclass-male sword (3D weapon layer)
+1976	-1	-1	-1	-1	-1	625	# preclass-male dagger (3D weapon layer)
+1977	-1	-1	-1	-1	-1	626	# preclass-male mace (3D weapon layer)
+1978	-1	-1	-1	-1	-1	627	# preclass-male hammer (3D weapon layer)
+1979	-1	-1	-1	-1	-1	628	# preclass-male axe2 (3D weapon layer)
+1980	-1	-1	-1	-1	-1	629	# preclass-male staff (3D weapon layer)
+1981	-1	-1	-1	-1	-1	630	# preclass-male spear (3D weapon layer)
+1982	-1	-1	-1	-1	-1	631	# preclass-male bow (3D weapon layer)
+1983	-1	-1	-1	-1	-1	632	# preclass-male crossbow (3D weapon layer)
+1984	-1	-1	-1	-1	-1	633	# preclass-male shield_round (3D weapon layer)
+1985	-1	-1	-1	-1	-1	634	# preclass-male shield_kite (3D weapon layer)
+1986	-1	-1	-1	-1	-1	635	# preclass-female katana (3D weapon layer)
+1987	-1	-1	-1	-1	-1	636	# preclass-female sword (3D weapon layer)
+1988	-1	-1	-1	-1	-1	637	# preclass-female dagger (3D weapon layer)
+1989	-1	-1	-1	-1	-1	638	# preclass-female mace (3D weapon layer)
+1990	-1	-1	-1	-1	-1	639	# preclass-female hammer (3D weapon layer)
+1991	-1	-1	-1	-1	-1	640	# preclass-female axe2 (3D weapon layer)
+1992	-1	-1	-1	-1	-1	641	# preclass-female staff (3D weapon layer)
+1993	-1	-1	-1	-1	-1	642	# preclass-female spear (3D weapon layer)
+1994	-1	-1	-1	-1	-1	643	# preclass-female bow (3D weapon layer)
+1995	-1	-1	-1	-1	-1	644	# preclass-female crossbow (3D weapon layer)
+1996	-1	-1	-1	-1	-1	645	# preclass-female shield_round (3D weapon layer)
+1997	-1	-1	-1	-1	-1	646	# preclass-female shield_kite (3D weapon layer)
+1998	-1	-1	-1	-1	-1	647	# preclass-2d-equipment-pilot
+1999	-1	-1	-1	-1	-1	648	# preclass-2d-equipment-pilot-plate-legs
+2000	-1	-1	-1	-1	-1	649	# preclass-2d-equipment-pilot-plate-chest
+2001	-1	-1	-1	-1	-1	650	# preclass-2d-equipment-pilot-plate-arms
+2002	-1	-1	-1	-1	-1	651	# preclass-2d-equipment-pilot-plate-hands
+2003	-1	-1	-1	-1	-1	652	# preclass-2d-equipment-pilot-plate-head
+2004	-1	-1	-1	-1	-1	653	# preclass-2d-equipment-pilot-sword
+2005	-1	-1	-1	-1	-1	654	# preclass-2d-equipment-pilot-axe
+2006	-1	-1	-1	-1	-1	655	# preclass-2d-equipment-pilot-shield
+2012	-1	-1	-1	-1	-1	656	# Drawn Male (plain)
+2013	-1	-1	-1	-1	-1	657	# Drawn Female (plain)
+2014	-1	-1	-1	-1	-1	658	# Drawn Male Leather
+2015	-1	-1	-1	-1	-1	659	# Drawn Female Leather
+2016	-1	-1	-1	-1	-1	660	# Drawn Male Studded Leather
+2017	-1	-1	-1	-1	-1	661	# Drawn Female Studded Leather
+2018	-1	-1	-1	-1	-1	662	# Drawn Male Chainmail
+2019	-1	-1	-1	-1	-1	663	# Drawn Female Chainmail
+2020	-1	-1	-1	-1	-1	664	# Drawn Male Plate
+2021	-1	-1	-1	-1	-1	665	# Drawn Female Plate
+2022	-1	-1	-1	-1	-1	666	# Drawn Robed Male
+2023	-1	-1	-1	-1	-1	667	# Drawn Robed Female
+2024	-1	-1	-1	-1	-1	668	# Drawn Sword Male
+2025	-1	-1	-1	-1	-1	669	# Drawn Female Sword
+2026	-1	-1	-1	-1	-1	670	# Drawn Kite Male
+2027	-1	-1	-1	-1	-1	671	# Drawn Female Kite Shield
+2028	-1	-1	-1	-1	-1	672	# Drawn Male Quarterstaff
+2029	-1	-1	-1	-1	-1	673	# Drawn Female Quarterstaff
+2030	-1	-1	-1	-1	-1	674	# Drawn Male Bow
+2031	-1	-1	-1	-1	-1	675	# Drawn Female Bow
+2032	-1	-1	-1	-1	-1	676	# Drawn Male Double Axe
+2033	-1	-1	-1	-1	-1	677	# Drawn Female Double Axe
+2034	-1	-1	-1	-1	-1	678	# Drawn Male Small Blade
+2035	-1	-1	-1	-1	-1	679	# Drawn Female Small Blade
+2036	-1	-1	-1	-1	-1	680	# Drawn Male Mace / Hammer
+2037	-1	-1	-1	-1	-1	681	# Drawn Female Mace / Hammer
+2038	-1	-1	-1	-1	-1	682	# Drawn Male Crossbow
+2039	-1	-1	-1	-1	-1	683	# Drawn Female Crossbow
+2040	-1	-1	-1	-1	-1	684	# Drawn Male Spear
+2041	-1	-1	-1	-1	-1	685	# Drawn Female Spear
+2042	-1	-1	-1	-1	-1	686	# Drawn Male Buckler
+2043	-1	-1	-1	-1	-1	687	# Drawn Female Buckler
