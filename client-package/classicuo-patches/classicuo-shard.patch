@@ -497,7 +497,7 @@ index ad8a8514d..ea55c0548 100644
  
                  direction = newDir;
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
-index 3fe3530f7..97f2d19f4 100644
+index 3fe3530f7..771273c2c 100644
 --- a/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/MobileView.cs
 @@ -1,5 +1,6 @@
@@ -713,7 +713,20 @@ index 3fe3530f7..97f2d19f4 100644
  
              SKIP:
  
-@@ -803,12 +918,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -742,6 +857,12 @@ namespace ClassicUO.Game.GameObjects
+                     hue = entity?.Hue ?? owner.Hue;
+                     partialHue = !isMount && entity != null && entity.ItemData.IsPartialHue;
+ 
++                    // Shard: a drawn outfit body (armour set, robe) dyes only its grey cloth, not the skin
++                    if (!isMount && entity != null && ShardHeldEquipment.IsDrawnOutfit(id))
++                    {
++                        partialHue = true;
++                    }
++
+                     if ((hue & 0x8000) != 0)
+                     {
+                         partialHue = true;
+@@ -803,12 +924,12 @@ namespace ClassicUO.Game.GameObjects
                                  hueVec,
                                  0f,
                                  Vector2.Zero,
@@ -728,7 +741,7 @@ index 3fe3530f7..97f2d19f4 100644
                              rect.Y += rect.Height;
                              rect.Height = remains;
                              remains -= rect.Height;
-@@ -1009,12 +1124,12 @@ namespace ClassicUO.Game.GameObjects
+@@ -1009,12 +1130,12 @@ namespace ClassicUO.Game.GameObjects
              SpriteInfo spriteInfo;
              bool isUop;
  
@@ -743,7 +756,7 @@ index 3fe3530f7..97f2d19f4 100644
  
                      if (mountGraphic != 0xFFFF)
                      {
-@@ -1059,7 +1174,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1059,7 +1180,7 @@ namespace ClassicUO.Game.GameObjects
                                  return true;
                              }
  
@@ -752,7 +765,7 @@ index 3fe3530f7..97f2d19f4 100644
                              {
                                  position.Y += moutInfo.OffsetY;
                              }
-@@ -1095,7 +1210,8 @@ namespace ClassicUO.Game.GameObjects
+@@ -1095,7 +1216,8 @@ namespace ClassicUO.Game.GameObjects
                  }
              }
  
@@ -762,7 +775,7 @@ index 3fe3530f7..97f2d19f4 100644
              {
                  for (Layer layer = Layer.Invalid + 1; layer < Layer.Mount; ++layer)
                  {
-@@ -1103,6 +1219,7 @@ namespace ClassicUO.Game.GameObjects
+@@ -1103,6 +1225,7 @@ namespace ClassicUO.Game.GameObjects
  
                      if (
                          item == null
@@ -772,10 +785,10 @@ index 3fe3530f7..97f2d19f4 100644
                      )
 diff --git a/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
 new file mode 100644
-index 000000000..a066b705b
+index 000000000..a807fcc30
 --- /dev/null
 +++ b/src/ClassicUO.Client/Game/GameObjects/Views/ShardHeldEquipment.cs
-@@ -0,0 +1,859 @@
+@@ -0,0 +1,872 @@
 +// SPDX-License-Identifier: BSD-2-Clause
 +// Shard: equipment drawn on our player bodies while standing.
 +// - Bulwark pilot (male Bulwark, body 1075): the helper's clean standing frames (no painted weapon), then the equipped
@@ -935,6 +948,18 @@ index 000000000..a066b705b
 +        // the body like a robe, in the item's dye. Robe tiers by item graphic ("drawnRobes": graphic -> outfit).
 +        private static readonly Dictionary<(ushort Body, string Outfit), ushort> _drawn = new();
 +        private static readonly HashSet<ushort> _drawnFigures = new();
++        private static readonly HashSet<ushort> _drawnOutfits = new();
++
++        /// <summary>A drawn set or robe body: dye colours only its grey cloth (partial hue), never the skin.</summary>
++        public static bool IsDrawnOutfit(ushort body)
++        {
++            if (!_tried)
++            {
++                Load();
++            }
++
++            return _drawnOutfits.Contains(body);
++        }
 +        private static readonly Dictionary<ushort, string> _drawnRobes = new();
 +
 +        public static bool IsDrawnFigure(ushort body)
@@ -1219,6 +1244,7 @@ index 000000000..a066b705b
 +                    foreach (var o in b.Value.EnumerateObject())
 +                    {
 +                        _drawn[(body, o.Name)] = (ushort)o.Value.GetInt32();
++                        _drawnOutfits.Add((ushort)o.Value.GetInt32());
 +                    }
 +                }
 +            }
