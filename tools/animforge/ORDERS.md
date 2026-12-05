@@ -96,3 +96,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 4 Dec: ranger (1895) done, art/redraw-erika-3d, 6661b26249.
 - 5 Dec: Protector (1961) done, art/redraw-protector-3d, 45b0f7519c.
 - 5 Dec: Cursed wanderer (1957) done, art/redraw-cursed-3d, dae05940c7.
+- 5 Dec: Savage (1958) done, art/redraw-savage-3d, 4ebc6dacb2.
