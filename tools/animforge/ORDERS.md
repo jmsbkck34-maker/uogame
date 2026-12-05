@@ -100,3 +100,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Savage shaman (1959) done, art/redraw-savage-shaman-3d, d601c30571.
 - 5 Dec: Evil Mage Lord (1892) done, art/redraw-vampire-3d, a91a593a11.
 - 5 Dec: Brute (1885) done, art/redraw-brute-3d, 30b532616b.
+- 5 Dec: Winter Tyrant (1897) done, art/redraw-boss-winter-tyrant-3d, 4a176bec18.
