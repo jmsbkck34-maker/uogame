@@ -33,6 +33,26 @@ public static class ShardClasses
 
     public static bool PreclassLook => ServerConfiguration.GetSetting("shard.classes.preclassBody", true);
 
+    /// <summary>
+    /// The hand-drawn starting figure (tools/animforge/guides/preclass-2d-drawn; man 2012, woman 2013). Its armour sets
+    /// and robes are whole drawn bodies the client swaps in by the worn chest piece or robe. On by default once the art
+    /// is built; shard.classes.drawnFigure = false goes back to the 3D figure.
+    /// </summary>
+    public const int DrawnBody = 2012, FemaleDrawnBody = 2013;
+
+    public static bool DrawnFigure => ServerConfiguration.GetSetting("shard.classes.drawnFigure", true);
+
+    /// <summary>The starting-look body for this player: the drawn figure if built and on, else the 3D one.</summary>
+    public static int StartingBody(PlayerMobile pm)
+    {
+        if (DrawnFigure && BodyAvailable(pm.Female ? FemaleDrawnBody : DrawnBody))
+        {
+            return pm.Female ? FemaleDrawnBody : DrawnBody;
+        }
+
+        return pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
+    }
+
     /// <summary>Off by default: the shard ships its own ClassicUO build, which draws mounts under the shard's player bodies. Turn on for stock clients.</summary>
     public static bool MountSwap => ServerConfiguration.GetSetting("shard.classes.mountSwap", false);
 
@@ -65,11 +85,11 @@ public static class ShardClasses
         }
         else if (player && cls == null && PreclassLook)
         {
-            wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
+            wanted = StartingBody(pm);
         }
         else if (player && cls != null && (cls == TalismanKind.Adventurer || ShardData.HasFlag(pm, PreclassLookFlag)))
         {
-            wanted = pm.Female && BodyAvailable(FemalePreclassBody) ? FemalePreclassBody : PreclassBody;
+            wanted = StartingBody(pm);
         }
         else if (player && cls != null && WantsClassLook(pm) && BodyAvailable(ClassBodyFor(cls.Value, pm.Female)))
         {
@@ -157,7 +177,7 @@ public static class ShardClasses
 
     public static bool IsShardPlayerBody(Body body)
     {
-        if (body == PreclassBody || body == FemalePreclassBody || body == OldPreclassBody)
+        if (body == PreclassBody || body == FemalePreclassBody || body == OldPreclassBody || body == DrawnBody || body == FemaleDrawnBody)
         {
             return true;
         }

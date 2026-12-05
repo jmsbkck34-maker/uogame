@@ -19,11 +19,23 @@ public static class Human3D
 
     public static bool Available => new Body(MaleBody).Type == BodyType.Human;
 
-    /// <summary>The 3D body for this gender, or the plain human body when the 3D art isn't installed.</summary>
-    public static int BodyFor(bool female) =>
-        Enabled && Available ? female ? FemaleBody : MaleBody : female ? 0x191 : 0x190;
+    /// <summary>
+    /// The body for this gender: the hand-drawn figure when it's built and on (shard.classes.drawnFigure; its worn
+    /// chest piece or robe picks the drawn outfit in the client), else the 3D body, else the plain human body.
+    /// </summary>
+    public static int BodyFor(bool female)
+    {
+        var drawn = female ? Classes.ShardClasses.FemaleDrawnBody : Classes.ShardClasses.DrawnBody;
+        if (Enabled && Classes.ShardClasses.DrawnFigure && new Body(drawn).Type == BodyType.Human)
+        {
+            return drawn;
+        }
 
-    public static bool Is3D(int body) => body is MaleBody or FemaleBody;
+        return Enabled && Available ? female ? FemaleBody : MaleBody : female ? 0x191 : 0x190;
+    }
+
+    public static bool Is3D(int body) =>
+        body is MaleBody or FemaleBody or Classes.ShardClasses.DrawnBody or Classes.ShardClasses.FemaleDrawnBody;
 
     /// <summary>Town guards: Mixamo's castle guard (helm, red tabard), rendered like the 3D bodies (body 1888).</summary>
     public const int GuardBody = 1888;
@@ -55,9 +67,22 @@ public static class Human3D
     /// <summary>Puts one of the listed people on the 3D body and dresses them; true if it changed.</summary>
     public static bool Apply(BaseCreature bc)
     {
-        if (!Enabled || !Available || !_outfits.TryGetValue(bc.GetType(), out var dress) || Is3D(bc.Body))
+        if (!Enabled || !Available || !_outfits.TryGetValue(bc.GetType(), out var dress))
         {
             return false;
+        }
+
+        if (Is3D(bc.Body))
+        {
+            // already dressed: only moves between the 3D body and the drawn figure (same armour, other art)
+            var want = BodyFor(bc.Female);
+            if (bc.Body == want)
+            {
+                return false;
+            }
+
+            bc.Body = want;
+            return true;
         }
 
         bc.Body = BodyFor(bc.Female);

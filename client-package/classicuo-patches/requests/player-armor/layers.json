@@ -102,5 +102,27 @@
     "head": 2003
    }
   }
- }
+ },
+ "drawn": {
+  "2012": {
+   "robe": 2022,
+   "magerobe": 1014,
+   "regalia": 1016,
+   "leather": 2014,
+   "studded": 2016,
+   "chainmail": 2018,
+   "plate": 2020
+  },
+  "2013": {
+   "robe": 2023,
+   "magerobe": 1015,
+   "regalia": 1017,
+   "leather": 2015,
+   "studded": 2017,
+   "chainmail": 2019,
+   "plate": 2021
+  }
+ },
+ "drawnRobes": {},
+ "note_drawn": "Hand-drawn starting figure (guides/preclass-2d-drawn): plain body -> outfit -> whole drawn body. drawnRobes: robe item graphic -> robe tier (set by the server's robe tier items)."
 }

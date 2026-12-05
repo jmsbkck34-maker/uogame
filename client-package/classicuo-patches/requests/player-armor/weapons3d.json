@@ -45,13 +45,43 @@
    "Katana": 2024,
    "Broadsword": 2024,
    "HeaterShield": 2026,
-   "MetalKiteShield": 2026
+   "MetalKiteShield": 2026,
+   "QuarterStaff": 2028,
+   "Bow": 2030,
+   "DoubleAxe": 2032,
+   "Dagger": 2034,
+   "Kryss": 2034,
+   "Mace": 2036,
+   "WarHammer": 2036,
+   "Crossbow": 2038,
+   "HeavyCrossbow": 2038,
+   "Spear": 2040,
+   "Buckler": 2042,
+   "Spellbook": 1018,
+   "HolySymbol": 1020,
+   "Lantern": 1022,
+   "Totem": 1024
   },
-  "2020": {
-   "Katana": 2024,
-   "Broadsword": 2024,
-   "HeaterShield": 2026,
-   "MetalKiteShield": 2026
+  "2013": {
+   "Katana": 2025,
+   "Broadsword": 2025,
+   "HeaterShield": 2027,
+   "MetalKiteShield": 2027,
+   "QuarterStaff": 2029,
+   "Bow": 2031,
+   "DoubleAxe": 2033,
+   "Dagger": 2035,
+   "Kryss": 2035,
+   "Mace": 2037,
+   "WarHammer": 2037,
+   "Crossbow": 2039,
+   "HeavyCrossbow": 2039,
+   "Spear": 2041,
+   "Buckler": 2043,
+   "Spellbook": 1019,
+   "HolySymbol": 1021,
+   "Lantern": 1023,
+   "Totem": 1025
   }
  },
  "graphics": {
@@ -138,6 +168,17 @@
   "0x1BC4": "HeaterShield",
   "0x1BC3": "HeaterShield",
   "0x1B75": "HeaterShield",
-  "0x1B77": "HeaterShield"
+  "0x1B77": "HeaterShield",
+  "0x0EFA": "Spellbook",
+  "0x2252": "Spellbook",
+  "0x2253": "Spellbook",
+  "0x238C": "Spellbook",
+  "0x23A0": "Spellbook",
+  "0x2D50": "Spellbook",
+  "0x0A25": "Lantern",
+  "0x0A22": "Lantern",
+  "0x0A15": "Lantern",
+  "0x0A17": "Lantern",
+  "0x0A18": "Lantern"
  }
 }
