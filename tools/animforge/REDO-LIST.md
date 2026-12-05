@@ -110,7 +110,7 @@ monsters: don't trace or recolour the 3D renders. One at a time, a preview to th
 | 1958 | savage-3d | to do | A tribal savage: bone and hide, war paint, a spear or club (savage riders use him too). |
 | 1959 | savage-shaman-3d | to do | The savage shaman: feathered headdress, bones and fetishes, **blue** war paint, a staff. |
 | 1892 | vampire-3d | to do | The Evil Mage Lord: a pale vampiric sorcerer in a high-collared dark robe with red lining. |
-| 1885 | brute-3d | to do | The brute (orc warlord and other brute bosses): a huge armoured brawler, heavy plates, a big weapon. |
+| 1885 | brute-3d | done | The brute (orc warlord and other brute bosses): a huge armoured brawler, heavy plates, a big weapon. |
 | 1897 | boss-winter-tyrant-3d | to do | Boss: the Winter Tyrant, a horned blue-furred beast, frost on its fur. Boss scale. |
 | 1898 | boss-crypt-queen-3d | to do | Boss: the Crypt Queen, a crowned undead sorceress queen. Boss scale. |
 | 1899 | boss-bone-king-3d | to do | Boss: the Bone King, a gaunt grey warlord in bone armour and a crown. Boss scale. |
