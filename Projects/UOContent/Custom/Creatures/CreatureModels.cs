@@ -191,6 +191,7 @@ public static class CreatureModels
         [typeof(BlackSolenWorker)] = new[] { 1372 },
         [typeof(Succubus)] = new[] { 1373 },
         [typeof(GiantToad)] = new[] { 1374 },
+        [typeof(RedSolenWorker)] = new[] { 1815 },        // its own red redraw
         [typeof(Shade)] = new[] { 1375 },
         [typeof(LavaSnake)] = new[] { 1376 },
         [typeof(IceElemental)] = new[] { 1377 },
@@ -314,12 +315,7 @@ public static class CreatureModels
 
         // When a creature's redraw is done, delete its line here, or the stand-in hides the new art.
 
-        // The Giant Toad and Bull Frog on the Scenario frog (not yet redrawn)
-        [typeof(GiantToad)] = (FrogBody, new[] { 0 }),      // the frog model as drawn (olive)
-        [typeof(BullFrog)] = (SmallFrogBody, new[] { 70 }), // smaller, bright green
 
-        // The red solen worker: no red worker drawn yet, so the Scenario ant in red
-        [typeof(RedSolenWorker)] = (SolenWorkerBody, new[] { 39 }),                // red-orange
     };
 
     public static void Initialize()

@@ -2,6 +2,8 @@
 
 
 
+FIX: red-solen-worker `die1` (at least downleft frame 3): the top of the abdomen is cut off flat by the canvas edge. Lower or shrink it so the whole body fits in every die1 frame and facing; push to `art/redraw-red-solen-worker`.
+
 **Work straight through this whole list without stopping.** Don't wait for approval, don't ask "may I start the
 next one", don't stop to report between items. Finish an item, check it yourself (below), push it, write one line in
 the log at the bottom of this file, and **go straight on to the next**. Only stop if you are truly blocked, and then
