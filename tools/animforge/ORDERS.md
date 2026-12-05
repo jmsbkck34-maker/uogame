@@ -36,9 +36,40 @@ file as a `FIX:` line: check this file (git pull) each time you finish an item a
 Descriptions for 1–14 are in `REDO-LIST.md` section 5. Each is drawn **by hand in your monster style**, like the town
 guard: use the current frames only for pose and timing; never trace or recolour 3D renders.
 
+## How much to draw: only each character's own actions (owner, 4 Dec)
+
+NPCs and bosses are drawn like the townsfolk and monsters (~200-255 frames), **not** the player's full 30-35 actions.
+The guard and brigand are already full; leave them. For items 2-14, in the character's folder:
+
+1. **Draw only these actions** (all five facings, the folder's frame count for each):
+   `stand`, `walk_armed`, `run_armed`, `walk_warmode`, `gethit`, `die1`, `fidget1`, plus the character's own attacks
+   from the table below.
+2. **Delete every other action folder** in that model folder (the old 3D frames must not stay). AnimForge borrows the
+   missing ones automatically (e.g. `die2` from `die1`, `attack_unarmed1` from `attack_onehanded`).
+
+| # | Character | Its own attacks (draw these too) |
+|---|---|---|
+| 2 | Hired fighter | `attack_onehanded` |
+| 3 | Paladin | `attack_onehanded` |
+| 4 | Ranger / archer | `attack_bow`, `attack_onehanded` |
+| 5 | Protector | `attack_onehanded` |
+| 6 | Cursed | `attack_onehanded` |
+| 7 | Savage | `attack_onehanded`, plus riding: `onmount_ride_slow`, `onmount_ride_fast`, `onmount_attack` |
+| 8 | Savage shaman | `attack_onehanded`, `cast_directed` |
+| 9 | Evil Mage Lord | `attack_onehanded`, `cast_directed`, `cast_area` |
+| 10 | Brute | `attack_twohanded_down`, `attack_twohanded_wide` |
+| 11 | Winter Tyrant | `attack_onehanded`, `attack_twohanded_down` |
+| 12 | Crypt Queen | `attack_onehanded`, `cast_directed`, `cast_area` |
+| 13 | Bone King | `attack_onehanded`, `attack_twohanded_down` |
+| 14 | Daemon Prince | `attack_onehanded`, `attack_twohanded_down`, `cast_area` |
+
+Items 15-18 (Hydra, Giant Toad, Bull Frog, Red Solen Worker) are monsters: draw exactly the actions their folder has
+now (about 6, ~200 frames); nothing to delete.
+
 ## Self-check before each push (do it yourself, no need to ask)
 
-- Every action, facing and frame count of the folder kept; same canvas and anchor; `animforge.py check` passes.
+- The actions above (and only those) in every facing, with the folder's frame counts; same canvas and anchor;
+  `animforge.py check` passes and reports the rest as borrowed.
 - Walk and run: **8 distinct frames** per facing.
 - Weapons held in the hand in every frame; size in proportion to the body (never bigger than the torso unless it's a
   boss's signature weapon).
