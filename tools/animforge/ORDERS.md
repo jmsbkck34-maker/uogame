@@ -92,3 +92,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 4 Dec: brigand (1956) done, art/redraw-brigand-3d, 588f188727.
 - 4 Dec: brigand (1956) armed run cleanup, art/redraw-brigand-3d, 65621d25c0.
 - 4 Dec: hired fighter (1960) done, art/redraw-hired-fighter-3d, 820d1ae097.
+- 4 Dec: paladin (1894) done, art/redraw-paladin-3d, 602c965f5e.
