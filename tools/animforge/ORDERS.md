@@ -1,6 +1,8 @@
 # Standing orders for the art helper (owner, 4 Dec 2026)
 
 
+FIX: savage-3d `attack_onehanded` (at least downleft frame 4): faint stray pale pixels around the figure. Clean them in every attack frame and facing, push to `art/redraw-savage-3d`, then carry on.
+
 **Work straight through this whole list without stopping.** Don't wait for approval, don't ask "may I start the
 next one", don't stop to report between items. Finish an item, check it yourself (below), push it, write one line in
 the log at the bottom of this file, and **go straight on to the next**. Only stop if you are truly blocked, and then
