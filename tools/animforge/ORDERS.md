@@ -104,3 +104,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Winter Tyrant (1897) done, art/redraw-boss-winter-tyrant-3d, 4a176bec18.
 - 5 Dec: Crypt Queen (1898) done, art/redraw-boss-crypt-queen-3d, ba91d56a45.
 - 5 Dec: Bone King (1899) done, art/redraw-boss-bone-king-3d, cc5270cc23.
+- 5 Dec: Savage (1958) attack fringe fix, art/redraw-savage-3d, 1512628604.
