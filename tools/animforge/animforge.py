@@ -168,6 +168,9 @@ def load_model(folder):
     if unknown:
         sys.exit(f"{folder}: unknown action folder(s) {unknown}. Valid for {kind}: {', '.join(am.GROUPS[kind][0])}")
     missing = [a for a in REQUIRED[kind] if a not in drawn]
+    # Armed NPCs can borrow their armed walk for the unarmed animation slot.
+    if kind == "people" and "walk_armed" in drawn and "walk_unarmed" in missing:
+        missing.remove("walk_unarmed")
     if missing:
         sys.exit(f"{folder}: draw at least {', '.join(REQUIRED[kind])} (missing {', '.join(missing)})")
 
