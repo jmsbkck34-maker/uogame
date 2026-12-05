@@ -94,3 +94,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 4 Dec: hired fighter (1960) done, art/redraw-hired-fighter-3d, 820d1ae097.
 - 4 Dec: paladin (1894) done, art/redraw-paladin-3d, 602c965f5e.
 - 4 Dec: ranger (1895) done, art/redraw-erika-3d, 6661b26249.
+- 5 Dec: Winter Tyrant (1897) done, art/redraw-boss-winter-tyrant-3d, 4a176bec18.
