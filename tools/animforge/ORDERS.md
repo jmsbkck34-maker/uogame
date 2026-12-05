@@ -107,3 +107,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 - 5 Dec: Daemon Prince (1955) done, art/redraw-boss-daemon-prince-3d, eab2963145.
 - 5 Dec: Hydra (1787) done, art/redraw-hydra, 62865fa72e.
 - 5 Dec: Savage (1958) attack fringe fix, art/redraw-savage-3d, 1512628604.
+- 5 Dec: Bull Frog (1366) done, art/redraw-bull-frog, 8fcf1b869f.
