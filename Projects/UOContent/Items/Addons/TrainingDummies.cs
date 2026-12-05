@@ -65,6 +65,17 @@ namespace Server.Items
             weapon.PlaySwingAnimation(from);
 
             from.CheckSkill(weapon.Skill, MinSkill, MaxSkill);
+
+            // Shard: practice also trains Tactics and Anatomy, to the same cap
+            if (from.Skills[SkillName.Tactics].Base < MaxSkill)
+            {
+                from.CheckSkill(SkillName.Tactics, MinSkill, MaxSkill);
+            }
+
+            if (from.Skills[SkillName.Anatomy].Base < MaxSkill)
+            {
+                from.CheckSkill(SkillName.Anatomy, MinSkill, MaxSkill);
+            }
         }
 
         public override void OnDoubleClick(Mobile from)
@@ -83,7 +94,8 @@ namespace Server.Items
             {
                 SendLocalizedMessageTo(from, 501815); // You have to wait until it stops swinging.
             }
-            else if (from.Skills[weapon.Skill].Base >= MaxSkill)
+            else if (from.Skills[weapon.Skill].Base >= MaxSkill && from.Skills[SkillName.Tactics].Base >= MaxSkill
+                     && from.Skills[SkillName.Anatomy].Base >= MaxSkill) // Shard: until weapon, Tactics and Anatomy are all capped
             {
                 SendLocalizedMessageTo(
                     from,
