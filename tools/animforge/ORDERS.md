@@ -1,6 +1,5 @@
 # Standing orders for the art helper (owner, 4 Dec 2026)
 
-FIX: brigand-3d `run_armed` (at least downleft frame 4): a thin stray line of pixels above the head. Clean it in every run frame and facing, push to `art/redraw-brigand-3d`, then carry on.
 
 **Work straight through this whole list without stopping.** Don't wait for approval, don't ask "may I start the
 next one", don't stop to report between items. Finish an item, check it yourself (below), push it, write one line in
