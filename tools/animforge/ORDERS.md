@@ -91,3 +91,4 @@ Riding (mounted) ostards, large paperdoll pictures, grey plain-figure clothes: t
 
 - 4 Dec: town guard (1888) done, merged.
 - 4 Dec: brigand (1956) done, art/redraw-brigand-3d, 588f188727.
+- 4 Dec: ranger (1895) done, art/redraw-erika-3d, 6661b26249.
